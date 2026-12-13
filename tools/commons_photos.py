@@ -140,7 +140,7 @@ def main_build():
             print("not in candidates:", p["file"]); continue
         photos[key] = {"src": c["thumb"], "w": c["w"], "h": c["h"], "page": c["page"], "license": c["license"], "license_url": c["license_url"],
                        "author": c["author"], "alt": p["alt"], "caption": p.get("caption", "")}
-    out = {"photos": photos, "pages": picks["pages"]}
+    out = {"photos": photos, "pages": picks["pages"], "records": picks.get("records", {})}
     json.dump(out, open(os.path.join(ROOT, "data", "site", "photos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(photos), "photos for", len(picks["pages"]), "pages")
 

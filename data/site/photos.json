@@ -799,5 +799,50 @@
 ]
 }
 ]
+},
+"records": {
+"google-the-dalles": [
+"google-dalles",
+"google-dalles-power"
+],
+"w231769626": [
+"google-dalles",
+"google-dalles-power"
+],
+"google-pryor-north": [
+"google-mayes",
+"google-mayes-2"
+],
+"w706759845": [
+"prineville"
+],
+"w772827597": [
+"prineville"
+],
+"w772827601": [
+"prineville"
+],
+"w1152747559": [
+"prineville"
+],
+"w1071772119": [
+"wenatchee-1",
+"wenatchee-2",
+"wenatchee-3"
+],
+"w1173537117": [
+"wenatchee-1",
+"wenatchee-2",
+"wenatchee-3"
+],
+"w260883600": [
+"lulea"
+],
+"w1060239750": [
+"lulea"
+],
+"w441605807": [
+"equinix-ams"
+]
 }
 }

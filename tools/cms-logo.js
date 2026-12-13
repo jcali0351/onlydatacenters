@@ -96,7 +96,8 @@
   if (!O.deploy) { window.ODC_DONE = true; return; }
   await deploy("Only Data Centers: the logo");
   const host = "https://onlydatacenters.tenshisystems.com/";
-  const about = await (await fetch(host + "about.html?x=" + Date.now(), { cache: "no-store" })).text().catch(() => "");
+  let about = "";   // usually blocked across domains: then set tc-default-image by hand from the live about.html
+  try { about = await (await fetch(host + "about.html?x=" + Date.now(), { cache: "no-store" })).text(); } catch (e) {}
   const m = about.match(/<main[\s\S]*?<img[^>]+src="([^"]*media\/[^"]+)"/);
   if (m) {
     const url = new URL(m[1], host).href;

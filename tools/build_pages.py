@@ -240,7 +240,7 @@ def money_html(op, c):
     top = max(b[1] for b in bars) or 1
     who = c["note"] or c["entity"]
     cards = [(bn(t["capex"]) if t else "", f"spent on buildings and equipment in the 12 months to {qlabel(t['end'])}" if t else ""),
-             (bn(last["capex"]), f"in fiscal year {fy(last['end'])}" + (f", {'up' if grow >= 0 else 'down'} {abs(grow):.0f}% on the year before" if grow is not None else "")),
+             (bn(last["capex"]), (f"in fiscal year {last['end'][:4]}" if last["end"][5:7] != "12" else f"in {last['end'][:4]}") + (f", {'up' if grow >= 0 else 'down'} {abs(grow):.0f}% on the year before" if grow is not None else "")),
              (f"{share:.0f}%" if share else "", "of revenue went back into buildings and equipment over the last 12 months" if share else "")]
     qs = c["quarters"][-8:]
     return ('<section class="dc-co-money"><h2>Spending on data centers and equipment</h2>'

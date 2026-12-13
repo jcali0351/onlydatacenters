@@ -10,12 +10,21 @@ https://onlydatacenters.tenshisystems.com (a native Tenshi CMS site, template `o
 3. Boundaries in data/raw/geo/: Natural Earth admin 0 and admin 1 GeoJSON, Census cb_2024_us_county_500k.zip
 4. `python tools/build_catalog.py` -> data/site/ (points.json, ai.json, summary.json, sites/<CC>.json)
 
+## Context (why here)
+5. `python tools/context_osm.py` - towns, transmission substations, power plants from OpenStreetMap -> data/raw/ctx/
+6. Downloads into data/raw/ctx/: owid-energy.csv (github.com/owid/energy-data), EIA annual_generation_state.xls and
+   electricity/monthly/xls/table_5_06_b.xlsx, ACS 5-year table files acs-b01003/b19013/b17001.dat (www2.census.gov table-based
+   summary file), WRI aqueduct-4-0-water-risk-data.zip unzipped to aq/ (needs pyogrio, openpyxl, xlrd)
+7. `python tools/build_context.py` -> data/site/ctx/<CC>.json, data/site/grid.json, and the nearest town in points.json
+8. `python tools/build_ai.py` -> data/site/ai/ (the AI hub)
+
 ## Publish to the CMS
 Commit and push, then in a tab signed in to cms.tenshisystems.com:
 ```js
 window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: <id>, deploy: true };
 eval(await (await fetch(ODC.raw + "tools/cms-build.js")).text())
 ```
+Then the AI hub: the same with tools/cms-ai.js. Options: refreshPages: ["sources"] rewrites just those pages.
 Front end: cms/dc.js and cms/dc.css (appended to Atlas's site.js and style.css).
 
 ## Licences

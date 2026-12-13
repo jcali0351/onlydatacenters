@@ -45,8 +45,8 @@
     return DATA || (DATA = Promise.all([getJSON("points.json"), getJSON("summary.json")]).then(([p, s]) => {
       const c = {}; p.cols.forEach((k, i) => (c[k] = i));
       const rows = p.rows.map((r) => ({ id: r[c.id], lat: r[c.lat], lon: r[c.lon], name: r[c.name], op: r[c.operator], cc: r[c.cc], st: r[c.state],
-        county: r[c.county], area: r[c.area_m2], status: r[c.status], ai: r[c.flags].includes("a"), approx: r[c.flags].includes("~"), named: r[c.flags].includes("n"), mw: r[c.power_mw] }));
-      rows.forEach((r) => (r.q = (r.name + " " + r.op + " " + r.county + " " + (US[r.st] || r.st) + " " + (s.country_names[r.cc] || "")).toLowerCase()));
+        county: r[c.county], area: r[c.area_m2], status: r[c.status], ai: r[c.flags].includes("a"), approx: r[c.flags].includes("~"), named: r[c.flags].includes("n"), mw: r[c.power_mw], town: c.town != null ? r[c.town] || "" : "" }));
+      rows.forEach((r) => (r.q = (r.name + " " + r.op + " " + r.town + " " + r.county + " " + (US[r.st] || r.st) + " " + (s.country_names[r.cc] || "")).toLowerCase()));
       return { rows, sum: s, byId: Object.fromEntries(rows.map((r) => [r.id, r])) };
     }));
   }
@@ -159,7 +159,7 @@
         list.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * (sort.k === "size" ? sort.dir : -sort.dir); });
         out.innerHTML = '<p class="dc-small">' + fmt(list.length) + (list.length === 1 ? " site" : " sites") + "</p>" +
           '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (sort.k === c ? "on" : "") + '">' + t + (sort.k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
-          list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" + esc(r.op || "—") + "</td><td>" + esc(place(D, r)) +
+          list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" + esc(r.op || "—") + "</td><td>" + (r.town ? "<b>" + esc(r.town) + "</b>, " : "") + esc(place(D, r)) +
             "</td><td>" + (mw(r.mw) || area(r.area) || "—") + "</td><td>" + esc(r.status) + "</td></tr>").join("") + "</tbody></table></div>" +
           (list.length > shown ? '<button type="button" class="dc-more">Show more (' + fmt(list.length - shown) + " left)</button>" : "");
       }
@@ -205,7 +205,9 @@
     load().then((D) => {
       const r = D.byId[id];
       if (!r) { host.innerHTML = '<h1>Site not found</h1><p>This site isn\'t in the catalogue (it may have been merged or renamed). Try the <a href="directory.html">directory</a>.</p>'; return; }
-      return Promise.all([getJSON("sites/" + (r.cc || "XX") + ".json"), r.ai ? getJSON("ai.json") : Promise.resolve([])]).then(([recs, ai]) => {
+      return Promise.all([getJSON("sites/" + (r.cc || "XX") + ".json"), r.ai ? getJSON("ai.json") : Promise.resolve([]),
+        getJSON("ctx/" + (r.cc || "XX") + ".json").catch(() => ({})), getJSON("grid.json").catch(() => ({}))]).then(([recs, ai, CX, G]) => {
+        const cx = CX[id] || {};
         const s = recs.find((x) => x.id === id) || {};
         const e = r.ai ? ai.find((x) => x.slug === s.ai) : null;
         const where = place(D, r);
@@ -219,6 +221,7 @@
           row("Company", esc(r.op || (e && e.owner[0] && e.owner[0].name) || "")) +
           (e ? row("Owner", who(e.owner)) + row("Used by", who(e.users)) + row("Project", esc((e.project || "").replace(/\s*#\w+/g, ""))) : "") +
           row("Status", esc(r.status)) +
+          row("Nearest town", cx.town ? esc(cx.town.name) + " · " + fmt(cx.town.km, 1) + " km" + (cx.town.pop ? " (pop. " + fmt(cx.town.pop) + ")" : "") : "") +
           row("Location", esc(where) + (s.address ? "<br>" + esc(s.address) + (s.city ? ", " + esc(s.city) : "") : ""), r.approx ? "Placed at the town or county: the exact site isn't public." : "") +
           (e ? row("Power today", mw(e.power_mw), homes(e.power_mw)) + row("Power when finished", mw(e.power_mw_planned), homes(e.power_mw_planned)) +
             row("AI computing power", e.h100e ? "about " + fmt(Math.round(e.h100e / 1000) * 1000) + " H100-equivalents" + (e.h100e_planned > e.h100e * 1.05 ? ", rising to about " + fmt(Math.round(e.h100e_planned / 1000) * 1000) : "") : "", "One H100-equivalent is the computing power of one NVIDIA H100 chip.") +
@@ -248,7 +251,7 @@
           '<p class="dc-lead">' + esc(desc) + "</p></header>" +
           '<div class="dc-recgrid"><table class="dc-facts">' + facts + '</table><div><div class="dc-minimap"></div>' +
           (near.length ? '<h3>Nearby</h3><ul class="dc-near">' + near.map(([x, d]) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a><span>" + esc(x.op || "") + " · " + fmt(d, d < 10 ? 1 : 0) + " km</span></li>").join("") + "</ul>" : "") +
-          "</div></div>" + tl +
+          "</div></div>" + context(r, cx, G, D) + tl +
           '<h2>Sources</h2><ul class="dc-sources">' + srcs.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
           '<p class="dc-small">Facts come from public sources and carry their confidence where the source gives one. ' +
           (e ? "Power, chips and costs are Epoch AI's estimates from satellite images, permits and announcements. " : "") +
@@ -257,10 +260,103 @@
           const mm = L.map($(".dc-minimap", host), { scrollWheelZoom: false }).setView([r.lat, r.lon], r.approx ? 9 : 14);
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
           near.forEach(([x]) => L.circleMarker([x.lat, x.lon], { radius: 5, color: "#0E7490", fillColor: "#22D3EE", fillOpacity: 0.85, weight: 1 }).bindTooltip(x.name).addTo(mm));
+          const fit = [[r.lat, r.lon]];
+          if (cx.substation && cx.substation.ll && cx.substation.km <= 15) {
+            L.circleMarker(cx.substation.ll, { radius: 7, color: "#B45309", fillColor: "#F59E0B", fillOpacity: 0.95, weight: 2 })
+              .bindTooltip("Substation" + (cx.substation.name ? ": " + cx.substation.name : "") + " · " + cx.substation.kv + " kV").addTo(mm);
+            fit.push(cx.substation.ll);
+          }
+          ((cx.plants || {}).top || []).filter((x) => x.ll && x.km <= 15).forEach((x) => {
+            L.circleMarker(x.ll, { radius: 7, color: "#1F2937", fillColor: SRCC[x.source] || "#94A3B8", fillOpacity: 0.95, weight: 2 }).bindTooltip(x.name + " · " + x.source + " · " + fmt(x.mw) + " MW").addTo(mm);
+            fit.push(x.ll);
+          });
+          if (fit.length > 1 && !r.approx) mm.fitBounds(L.latLngBounds(fit).pad(0.25), { maxZoom: 14 });
           L.circleMarker([r.lat, r.lon], { radius: 10, color: r.ai ? "#5B21B6" : "#0E7490", fillColor: r.ai ? "#8B5CF6" : "#22D3EE", fillOpacity: 0.9, weight: 2 }).bindTooltip(r.name).addTo(mm);
         });
       });
     }).catch(fail(host));
+  }
+  // ------------------------------------------------------------------ context: why here (build_context.py)
+  const MIX = [["coal", "Coal", "#4B5563"], ["gas", "Gas", "#F59E0B"], ["oil", "Oil", "#92400E"], ["nuclear", "Nuclear", "#8B5CF6"], ["hydro", "Hydro", "#3B82F6"],
+    ["wind", "Wind", "#22D3EE"], ["solar", "Solar", "#FACC15"], ["biofuel", "Bioenergy", "#10B981"], ["other_renewables", "Other renewables", "#14B8A6"]];
+  const SRCC = { Coal: "#4B5563", Gas: "#F59E0B", Oil: "#92400E", Nuclear: "#8B5CF6", Hydro: "#3B82F6", Wind: "#22D3EE", Solar: "#FACC15", Bioenergy: "#10B981", Geothermal: "#14B8A6", Battery: "#EC4899", Other: "#94A3B8" };
+  function mixBar(mix) {
+    const parts = MIX.filter(([k]) => mix[k] > 0.2);
+    return '<div class="dc-mix">' + parts.map(([k, n, c]) => '<i style="width:' + mix[k] + "%;background:" + c + '" title="' + n + " " + mix[k] + '%"></i>').join("") + "</div>" +
+      '<p class="dc-mixkey">' + parts.sort((a, b) => mix[b[0]] - mix[a[0]]).map(([k, n, c]) => '<span><i style="background:' + c + '"></i>' + n + " <b>" + fmt(mix[k], 1) + "%</b></span>").join("") + "</p>";
+  }
+  function srcBar(by, total) {
+    const parts = Object.entries(by).filter((x) => x[1] > 0);
+    return '<div class="dc-mix">' + parts.map(([k, v]) => '<i style="width:' + (v / total * 100).toFixed(1) + "%;background:" + (SRCC[k] || "#94A3B8") + '" title="' + k + " " + fmt(v) + ' MW"></i>').join("") + "</div>" +
+      '<p class="dc-mixkey">' + parts.map(([k, v]) => '<span><i style="background:' + (SRCC[k] || "#94A3B8") + '"></i>' + k + " <b>" + fmt(v) + " MW</b></span>").join("") + "</p>";
+  }
+  const WLEVEL = (l) => /extremely/i.test(l) ? 5 : /medium-high|medium - high/i.test(l) ? 3 : /^high/i.test(l) ? 4 : /low-medium|low - medium/i.test(l) ? 2 : /^medium/i.test(l) ? 3 : /^low/i.test(l) ? 1 : 0;
+  const wchip = (label, what) => label ? '<div class="dc-wchip w' + WLEVEL(label) + '"><small>' + what + "</small><b>" + esc(label.replace(/\s*\(.*\)$/, "")) + "</b><span>" + esc((label.match(/\((.*)\)$/) || [])[1] || "") + "</span></div>" : "";
+  function gridFor(G, cc, st) {
+    if (cc === "US" && G.us_states && G.us_states[st] && G.us_states[st].mix) return [G.us_states[st], US[st] || st];
+    if (G.countries && G.countries[cc]) return [G.countries[cc], null];
+    return [null, null];
+  }
+  function priceHtml(p) {
+    if (!p || !p.residential) return "";
+    const ch = (a, b) => a && b ? ' <small class="' + (a >= b ? "up" : "down") + '">' + (a >= b ? "▲ " : "▼ ") + fmt(Math.abs((a - b) / b * 100), 1) + "% on last year</small>" : "";
+    return '<div class="dc-prices"><div><small>Homes</small><b>' + fmt(p.residential, 1) + "¢</b><span>per kWh" + ch(p.residential, p.residential_prev) + "</span></div>" +
+      "<div><small>Businesses</small><b>" + fmt(p.commercial, 1) + "¢</b><span>per kWh</span></div><div><small>Industry</small><b>" + fmt(p.industrial, 1) + "¢</b><span>per kWh" + ch(p.industrial, p.industrial_prev) + "</span></div></div>" +
+      '<p class="dc-small">Average prices, ' + esc((p.this || "").replace(" YTD", "")) + " year to date (U.S. Energy Information Administration, Electric Power Monthly).</p>";
+  }
+  function gridHtml(G, cc, st, D) {
+    const [g, stName] = gridFor(G, cc, st);
+    if (!g) return "";
+    const who = stName || (D ? cname(D, cc) : cc);
+    return '<div class="dc-card"><h3>The grid in ' + esc(who) + "</h3><p>Where " + esc(who) + "'s electricity came from in " + g.year + ": <b>" + fmt(g.low_carbon, 0) + "% low-carbon</b> (nuclear and renewables)" +
+      (g.carbon ? ", " + fmt(g.carbon) + " g of CO₂ per kWh on average" : "") + ".</p>" + mixBar(g.mix) +
+      (g.price ? priceHtml(g.price) : "") + '<p class="dc-small">Source: ' + esc(g.source) + (stName ? " (state generation, " + g.year + ")" : " (" + g.year + ")") + ".</p></div>";
+  }
+  function context(r, cx, G, D) {
+    const cards = [];
+    if (cx.substation || cx.plants) {
+      const sb = cx.substation, pl = cx.plants;
+      cards.push('<div class="dc-card"><h3>Power nearby</h3>' +
+        (sb ? "<p>Nearest transmission substation: <b>" + (sb.name ? esc(sb.name) : "unnamed") + "</b>, " + sb.kv + " kV, " + fmt(sb.km, 1) + " km away" + (sb.operator ? " (" + esc(sb.operator) + ")" : "") + ". " +
+          (sb.within_10km > 1 ? fmt(sb.within_10km) + " substations of 60 kV or more lie within 10 km" + (sb.hv_10km ? ", " + fmt(sb.hv_10km) + " of them 230 kV or more" : "") + "." : "") + "</p>" : "") +
+        (pl ? "<p><b>" + fmt(pl.count) + " power plants</b> of 1 MW or more within 50 km, about <b>" + mw(pl.mw) + "</b> in all:</p>" + srcBar(pl.by_source, pl.mw) +
+          '<ul class="dc-near">' + pl.top.map((x) => "<li><span>" + esc(x.name) + "</span><span>" + esc(x.source) + " · " + fmt(x.mw) + " MW · " + fmt(x.km, 1) + " km</span></li>").join("") + "</ul>" : "") +
+        '<p class="dc-small">From OpenStreetMap: substations and plants as mapped, which may be incomplete. Distances are straight lines, not a connection.</p></div>');
+    }
+    const g = gridHtml(G, r.cc, r.st, D);
+    if (g) cards.push(g);
+    if (cx.water) {
+      const w = cx.water;
+      cards.push('<div class="dc-card"><h3>Water</h3><p>Water risks for the river basin around the site, from the World Resources Institute\'s Aqueduct atlas.</p><div class="dc-wchips">' +
+        wchip(w.stress, "Water stress today") + wchip(w.stress_2050, "Water stress in 2050") + wchip(w.drought, "Drought risk") + wchip(w.flood, "River flood risk") + wchip(w.overall, "Overall water risk") + "</div>" +
+        '<p class="dc-small">Water stress is the share of available water that people, farms and industry already use. 2050 assumes current trends continue. These describe the area, not this site\'s own use. Source: <a href="https://www.wri.org/aqueduct" target="_blank" rel="noopener">WRI Aqueduct 4.0</a> (CC BY 4.0).</p></div>');
+    }
+    if (cx.county && r.county) {
+      const c = cx.county, S = (G.census && G.census.states && G.census.states[r.st]) || {};
+      const vs = (a, b, money) => b ? ' <small>(' + (US[r.st] || r.st) + ": " + (money ? "$" + fmt(b) : fmt(b, 1) + "%") + ")</small>" : "";
+      cards.push('<div class="dc-card"><h3>' + esc(r.county) + "</h3><div class=\"dc-prices\">" +
+        (c.pop ? "<div><small>People</small><b>" + fmt(c.pop) + "</b><span>live in the county</span></div>" : "") +
+        (c.income ? "<div><small>Median household income</small><b>$" + fmt(c.income) + "</b><span>" + vs(c.income, S.income, true) + "</span></div>" : "") +
+        (c.poverty != null ? "<div><small>Below the poverty line</small><b>" + fmt(c.poverty, 1) + "%</b><span>" + vs(c.poverty, S.poverty) + "</span></div>" : "") +
+        '</div><p class="dc-small">U.S. Census Bureau, American Community Survey 2020–2024 five-year estimates.</p></div>');
+    }
+    cards.push('<div class="dc-card dc-live" data-lat="' + r.lat + '" data-lon="' + r.lon + '" data-cc="' + esc(r.cc) + '"><h3>Right now at the site</h3><p class="dc-small">Loading the weather…</p></div>');
+    setTimeout(() => live(r), 0);
+    return "<h2>Why here: power, water and people</h2><div class=\"dc-cards\">" + cards.join("") + "</div>";
+  }
+  function live(r) {
+    const box = $(".dc-live");
+    if (!box) return;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + r.lat + "&longitude=" + r.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,is_day&timezone=auto")
+      .then((x) => x.json()).then((j) => {
+        const c = j.current; if (!c) throw 0;
+        const t = c.temperature_2m, f = Math.round(t * 9 / 5 + 32);
+        const note = t <= 18 ? "Cool enough that outside air alone could cool many data centers (\"free cooling\")." : t <= 27 ? "Mild: within the 18–27 °C range recommended for server intake air, so cooling works moderately." : "Hot: cooling systems are working hard right now.";
+        box.innerHTML = "<h3>Right now at the site</h3><div class=\"dc-prices\"><div><small>Temperature</small><b>" + fmt(t, 0) + " °C</b><span>" + f + " °F</span></div><div><small>Humidity</small><b>" + fmt(c.relative_humidity_2m) +
+          "%</b><span>relative</span></div><div><small>Wind</small><b>" + fmt(c.wind_speed_10m) + "</b><span>km/h</span></div></div><p>" + note + '</p><div class="dc-gb"></div><p class="dc-small">Live weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. The 18–27 °C range is ASHRAE\'s recommendation for data center intake air.</p>';
+        if (r.cc === "GB") fetch("https://api.carbonintensity.org.uk/intensity").then((x) => x.json()).then((k) => { const d = k.data && k.data[0]; if (!d) return;
+          $(".dc-gb", box).innerHTML = "<p>Great Britain's grid right now: <b>" + (d.intensity.actual || d.intensity.forecast) + " g CO₂/kWh</b> (" + esc(d.intensity.index) + '), from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">National Energy System Operator</a>.</p>'; }).catch(() => {});
+      }).catch(() => { box.innerHTML = "<h3>Right now at the site</h3><p class=\"dc-small\">Live weather isn't available right now.</p>"; });
   }
   function dist(a, b) {
     const R = Math.PI / 180, la1 = a.lat * R, la2 = b.lat * R, dl = (b.lon - a.lon) * R;
@@ -324,7 +420,16 @@
           .map(([n, w]) => "<div><b>" + n + "</b><span>" + w + "</span></div>").join("") + "</div>" +
         (topOps.length ? "<h2>Biggest operators here</h2><p class=\"dc-chips\">" + topOps.map(([o, n]) => '<a href="directory.html?cc=' + cc + "&op=" + encodeURIComponent(o) + '">' + esc(o) + " <b>" + n + "</b></a>").join("") + "</p>" : "") +
         (subList.length > 1 ? "<h2>" + (!st ? (cc === "US" ? "By state" : "By region") : "By county") + '</h2><p class="dc-chips">' + subList.map(([k, n]) => '<a href="' + (!st ? placeUrl(cc, k) : placeUrl(cc, st, k)) + '">' + esc(cc === "US" && !st ? US[k] || k : k) + " <b>" + n + "</b></a>").join("") + "</p>" : "") +
-        '<h2>The map</h2><div class="dc-map-here"></div><h2>Every site</h2><div class="dc-dir-here"></div>';
+        '<div class="dc-cards dc-place-ctx"></div><h2>The map</h2><div class="dc-map-here"></div><h2>Every site</h2><div class="dc-dir-here"></div>';
+      Promise.all([getJSON("grid.json"), county ? getJSON("ctx/" + cc + ".json") : Promise.resolve({})]).then(([G, CX]) => {
+        let h = gridHtml(G, cc, cc === "US" ? st : "", D);
+        const S = cc === "US" && G.census && G.census.states ? G.census.states[st] : null;
+        let ppl = county ? (list.map((r) => (CX[r.id] || {}).county).find(Boolean) || null) : S;
+        if (ppl && cc === "US" && st) h += '<div class="dc-card"><h3>' + esc(county || US[st] || st) + "</h3><div class=\"dc-prices\">" + (ppl.pop ? "<div><small>People</small><b>" + fmt(ppl.pop) + "</b><span>residents</span></div>" : "") +
+          (ppl.income ? "<div><small>Median household income</small><b>$" + fmt(ppl.income) + "</b><span></span></div>" : "") + (ppl.poverty != null ? "<div><small>Below the poverty line</small><b>" + fmt(ppl.poverty, 1) + "%</b><span></span></div>" : "") +
+          '</div><p class="dc-small">U.S. Census Bureau, American Community Survey 2020–2024 five-year estimates.</p></div>';
+        const box = $(".dc-place-ctx", host); if (box && h) box.innerHTML = h;
+      }).catch(() => {});
       map($(".dc-map-here", host), { fixedCc: cc, fixedSt: st, fixedCounty: county, noFilters: true });
       dir($(".dc-dir-here", host), { fixedCc: cc, fixedSt: st, fixedCounty: county });
     }).catch(fail(host));

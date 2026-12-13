@@ -269,7 +269,7 @@ def main():
     by_cc = collections.defaultdict(list)
     for s in sites:
         flags = ("a" if s.get("ai") else "") + ("~" if s.get("approx") else "") + ("n" if s["name"] else "")
-        pts.append([s["id"], round(s["lat"], 5), round(s["lon"], 5), s["title"], s["operator"], s["cc"], s["state_code"] or s["state"],
+        pts.append([s["id"], round(s["lat"], 5), round(s["lon"], 5), s["title"], s["operator"], s["cc"], (s["state_code"] if s["cc"] == "US" else "") or s["state"],
                     s["county"], s["area_m2"] or 0, s["status"], flags, round(s.get("power_mw_planned") or s.get("power_mw") or 0)])
         rec = {k: v for k, v in s.items() if v not in ("", None, [], 0) or k in ("lat", "lon")}
         by_cc[s["cc"] or "XX"].append(rec)

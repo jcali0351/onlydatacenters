@@ -40,8 +40,9 @@
     await put("vendor/" + f, "/* Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com */\n" + await r.text());
   }
   const S = await (await raw("data/site/summary.json")).json();
-  const files = ["points.json", "summary.json", "ai.json"].concat(S.countries.map((c) => "sites/" + c[0] + ".json"));
-  for (const f of files) await put("dc/" + f, await (await raw("data/site/" + f)).text());
+  const files = ["points.json", "summary.json", "ai.json", "grid.json"].concat(S.countries.map((c) => "sites/" + c[0] + ".json"), S.countries.map((c) => "ctx/" + c[0] + ".json"));
+  const pool = async (items, n, fn) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k]); } })); };
+  await pool(files, 4, async (f) => { const r = await fetch(O.raw + "data/site/" + f, { cache: "no-store" }); if (r.ok) await put("dc/" + f, await r.text()); else if (!f.startsWith("ctx/")) throw new Error(f + " " + r.status); });
   await api("PATCH", "/api/templates/" + TPL, { name: "Only Data Centers", description: "Server-room navy, cooling cyan and AI violet, for Only Data Centers. Copied from Atlas." }).catch(() => {});
   say("template ready: " + files.length + " data files");
   if (O.dataOnly) { window.ODC_DONE = true; return; }
@@ -57,7 +58,7 @@
   await api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0E7490", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "space-grotesk", body: "inter" }, radius: 8, style: "bold" } })
     .catch(() => api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0E7490", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "inter", body: "inter" }, radius: 8, style: "bold" } }));
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org"]))], report_only: !!st.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "api.open-meteo.com", "api.carbonintensity.org.uk"]))], report_only: !!st.report_only });
   if (O.leadFrom) {
     try { const le = await api("GET", "/api/sites/" + O.leadFrom + "/lead-email"); if (le.settings) await api("PUT", "/api/sites/" + sid + "/lead-email", le.settings); }
     catch (e) { say("lead email: " + e.message); }
@@ -72,7 +73,7 @@
   async function page(slug, title, blocks, opts) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || fresh.has(slug) || O.refresh) await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks, in_menu: false }, opts || {}));
+    if (isNew || fresh.has(slug) || O.refresh || (O.refreshPages || []).includes(slug)) await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks, in_menu: false }, opts || {}));
     order.push(id);
   }
   const gw = (v) => (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " GW";
@@ -112,6 +113,12 @@
     "<ul><li><strong>Data center sites:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License (ODbL)</a>. Our catalogue of sites is a derived database under the same licence.</li>" +
     "<li><strong>AI campuses:</strong> <a href=\"https://epoch.ai/data/ai-data-centers\">Epoch AI, ‘AI data centers’</a>, published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.</li>" +
     "<li><strong>Places:</strong> countries and regions from <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a> (public domain); U.S. counties from the U.S. Census Bureau (public domain).</li>" +
+    "<li><strong>Power near each site:</strong> substations, power lines and power plants as mapped in <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL); nearest towns from OpenStreetMap.</li>" +
+    "<li><strong>Electricity mix:</strong> countries from <a href=\"https://ember-energy.org/data/yearly-electricity-data/\">Ember</a> via <a href=\"https://github.com/owid/energy-data\">Our World in Data</a> (CC BY 4.0); U.S. states from the <a href=\"https://www.eia.gov/electricity/data/state/\">U.S. Energy Information Administration</a>.</li>" +
+    "<li><strong>Electricity prices:</strong> U.S. Energy Information Administration, <a href=\"https://www.eia.gov/electricity/monthly/\">Electric Power Monthly</a>, table 5.6.B.</li>" +
+    "<li><strong>Water risk:</strong> World Resources Institute, <a href=\"https://www.wri.org/aqueduct\">Aqueduct 4.0</a> (CC BY 4.0).</li>" +
+    "<li><strong>People:</strong> U.S. Census Bureau, American Community Survey 2020–2024 five-year estimates (public domain).</li>" +
+    "<li><strong>Live conditions:</strong> weather from <a href=\"https://open-meteo.com/\">Open-Meteo</a> (CC BY 4.0); Great Britain's grid carbon intensity from the <a href=\"https://carbonintensity.org.uk/\">Carbon Intensity API</a> (National Energy System Operator, CC BY 4.0).</li>" +
     "<li><strong>Geocoding:</strong> <a href=\"https://nominatim.org/\">Nominatim</a>, OpenStreetMap data.</li>" +
     "<li><strong>Maps:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, drawn with <a href=\"https://leafletjs.com/\">Leaflet</a>.</li>" +
     "<li><strong>Household comparison:</strong> an average U.S. home uses about 10,800 kWh of electricity a year (U.S. Energy Information Administration), an average draw of about 1.23 kW.</li></ul>" })]);

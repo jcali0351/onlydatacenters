@@ -504,6 +504,35 @@
      "generator-bank"
     ]
    }
+  ],
+  "debate": [
+   {
+    "after": "top",
+    "photos": [
+     "wenatchee-2"
+    ]
+   },
+   {
+    "after": "Power supply and the grid",
+    "photos": [
+     "tmi",
+     "substation"
+    ]
+   },
+   {
+    "after": "Water",
+    "photos": [
+     "cooling-tower",
+     "chiller"
+    ]
+   },
+   {
+    "after": "Land, noise and air",
+    "photos": [
+     "prineville",
+     "generator-bank"
+    ]
+   }
   ]
  },
  "records": {

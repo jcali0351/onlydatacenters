@@ -47,3 +47,22 @@
 .ai-hubgrid small { color: #8B5CF6; font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
 .ai-gloss dt { font-weight: 700; margin-top: 1rem; color: #0D1B2A; } .ai-gloss dd { margin: .2rem 0 0; line-height: 1.6; color: #2C3A48; }
 .ai-gloss-nav { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1rem 0; } .ai-gloss-nav a { padding: .2rem .5rem; border-radius: 6px; background: #F2F6F9; text-decoration: none; font-weight: 600; }
+
+/* the debate page */
+.dc-debate-table { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.5; }
+.dc-debate-table thead th { background: #0D1B2A; color: #E6EEF5; text-align: left; padding: .7rem .8rem; font-size: .8rem; letter-spacing: .03em; }
+.dc-debate-table thead th:nth-child(2) { color: #7CE0A3; } .dc-debate-table thead th:nth-child(3) { color: #FFB4A8; } .dc-debate-table thead th:nth-child(4) { color: #9FCBFF; }
+.dc-debate-table tbody th { text-align: left; vertical-align: top; padding: .8rem; width: 15%; color: #0D1B2A; background: #F2F6F9; border-top: 1px solid #DCE3EA; }
+.dc-debate-table td { vertical-align: top; padding: .8rem; border-top: 1px solid #DCE3EA; width: 28%; }
+.dc-debate-table td:nth-child(2) { background: #F3FBF6; } .dc-debate-table td:nth-child(3) { background: #FFF6F4; } .dc-debate-table td:nth-child(4) { background: #F2F7FF; color: #1F3A5F; }
+@media (max-width: 760px) {
+  .dc-debate-table thead { display: none; }
+  .dc-debate-table tr { display: block; border-top: 2px solid #0D1B2A; }
+  .dc-debate-table tbody th, .dc-debate-table td { display: block; width: auto; border-top: 0; }
+  .dc-debate-table td:nth-child(2)::before { content: "The case for: "; font-weight: 700; color: #1E7A44; }
+  .dc-debate-table td:nth-child(3)::before { content: "The case against: "; font-weight: 700; color: #B42318; }
+  .dc-debate-table td:nth-child(4)::before { content: "What settles it: "; font-weight: 700; color: #0068E8; }
+}
+.dc-points { padding-left: 1.3rem; } .dc-points li { margin: .35rem 0; }
+.dc-checks { list-style: none; padding: 0; } .dc-checks li { position: relative; padding-left: 1.7rem; margin: .5rem 0; }
+.dc-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: #0068E8; }

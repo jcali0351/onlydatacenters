@@ -38,7 +38,7 @@
   }
   // 3. The homepage globe: World Pulse in its data centre mode (tenshisystems.com/viz/world-pulse.html?embed&dc), put into
   //    .dc-globe here because the CMS only lets YouTube, Vimeo and map iframes through. It loads when it nears the screen,
-  //    and a layer over it lets the page scroll past until the visitor clicks to explore.
+  //    Drag, pinch and tap work at once; the wheel scrolls the page until the globe has been touched (World Pulse ?dc).
   const GLOBE = "https://tenshisystems.com/viz/world-pulse.html?embed&dc";
   function globes() {
     document.querySelectorAll(".dc-globe").forEach((box) => {
@@ -52,10 +52,6 @@
       };
       if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "400px" }); io.observe(box); }
       else load();
-      const shield = document.createElement("button");
-      shield.type = "button"; shield.className = "dc-globe-shield"; shield.innerHTML = "<span>&#9679; Click to explore the globe</span>";
-      shield.addEventListener("click", () => { load(); box.classList.add("live"); shield.remove(); });
-      box.appendChild(shield);
     });
   }
   function boot() {

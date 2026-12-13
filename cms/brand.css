@@ -1,15 +1,26 @@
 /* ===================== ONLY DATA CENTERS: THE BRAND (the logo on a white header; script: cms/brand.js) =====================
    The logo artwork is made for white, so the header is white with navy links; the "bold" theme style makes it dark,
-   which these rules undo. */
+   which these rules undo. Buttons use the logo's blue (#0068E8). The menu (Home ... Contact) folds into the Menu button
+   below 1100 px, where it would otherwise wrap (Atlas only folds it below 760 px). */
 .style-bold .top, .top.tc-header { background: #fff; border-bottom: 1px solid #E3E9EF; box-shadow: 0 2px 14px rgba(13, 27, 42, .07); backdrop-filter: none; }
 .style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }
 .style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #0068E8; border-bottom-color: #0068E8; background: none; }
-.top .brand { display: flex; align-items: center; }
+.top .brand { display: flex; align-items: center; flex: none; }
 .top .brand img { height: 54px; width: auto; display: block; }
+.top .menu a { white-space: nowrap; padding-left: 11px; padding-right: 11px; }
 .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { background: #0068E8; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; margin-left: 12px; align-self: center; }
 .style-bold .top .menu a.btn.tc-cta:hover, .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { background: #0057C2; color: #fff; }
-@media (max-width: 860px) {
-  .top .brand img { height: 38px; }
-  .style-bold .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); }
+main button[type="submit"], main .btn:not(.dc-more) { background: #0068E8; border-color: #0068E8; color: #fff; }
+main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0057C2; border-color: #0057C2; color: #fff; }
+@media (max-width: 1100px) {
+  .top-in { position: relative; }
+  .menu-btn { display: block; margin-left: auto; }
+  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; }
+  .style-bold .menu, .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); border-bottom: 1px solid #E3E9EF; }
+  .menu.open { display: flex; }
+  .top .menu a { padding: 12px; border-bottom: 0; text-align: center; }
   .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
+}
+@media (max-width: 760px) {
+  .top .brand img { height: 38px; }
 }

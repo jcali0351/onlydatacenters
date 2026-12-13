@@ -58,3 +58,23 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .top .dd.open .dd-menu { display: block; }
   .top .dd-menu a { text-align: center; }
 }
+/* the homepage globe (cms/brand.js puts World Pulse in .dc-globe): full width, edge to edge */
+.dc-globe-sec { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #04060c; color: #fff; overflow: hidden; }
+.dc-globe { position: relative; height: min(86vh, 820px); }
+.dc-globe iframe { display: block; width: 100%; height: 100%; border: 0; }
+.dc-globe-head { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 2.2rem max(1.25rem, calc((100vw - 1180px) / 2)) 4rem; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 6, 12, .9), rgba(4, 6, 12, 0)); }
+.dc-globe-head > * { pointer-events: auto; }
+.dc-globe-head .dc-kicker { color: #38A3FF; }
+.dc-globe-head h2 { color: #fff; margin: .2rem 0 .5rem; }
+.dc-globe-head p { color: #C9D6E2; max-width: 40rem; margin: 0 0 1rem; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.dc-globe-head .dc-globe-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.dc-globe-head .dc-globe-links a { display: inline-block; padding: .6rem 1.1rem; border-radius: 6px; font-weight: 700; text-decoration: none; background: #0068E8; color: #fff; }
+.dc-globe-head .dc-globe-links a + a { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); }
+.dc-globe-shield { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5.5rem; border: 0; background: transparent; cursor: pointer; }
+.dc-globe-shield span { padding: .55rem 1.1rem; border-radius: 999px; background: rgba(4, 6, 12, .72); color: #fff; font-weight: 700; font-size: .9rem; border: 1px solid rgba(56, 163, 255, .55); box-shadow: 0 0 22px rgba(56, 163, 255, .35); }
+.dc-globe-shield:hover span { background: #0068E8; }
+@media (max-width: 760px) {
+  .dc-globe { height: 78vh; }
+  .dc-globe-head { position: relative; padding: 1.6rem 1.25rem 1rem; background: #04060c; }
+}

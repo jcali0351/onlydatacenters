@@ -1,0 +1,15 @@
+/* ===================== ONLY DATA CENTERS: THE BRAND (the logo on a white header; script: cms/brand.js) =====================
+   The logo artwork is made for white, so the header is white with navy links; the "bold" theme style makes it dark,
+   which these rules undo. */
+.style-bold .top, .top.tc-header { background: #fff; border-bottom: 1px solid #E3E9EF; box-shadow: 0 2px 14px rgba(13, 27, 42, .07); backdrop-filter: none; }
+.style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }
+.style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #0E7490; border-bottom-color: #0E7490; background: none; }
+.top .brand { display: flex; align-items: center; }
+.top .brand img { height: 56px; width: auto; display: block; }
+.style-bold .menu a.tc-cta, .menu a.tc-cta { background: #0E7490; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; margin-left: 12px; align-self: center; }
+.style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { background: #0B5F75; color: #fff; }
+@media (max-width: 860px) {
+  .top .brand img { height: 44px; }
+  .style-bold .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); }
+  .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
+}

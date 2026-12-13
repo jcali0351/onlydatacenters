@@ -1,0 +1,29 @@
+/* ===================== ONLY DATA CENTERS: THE PIPELINE AND THE NEWS (script: cms/pipeline.js) ===================== */
+.dc-gantt { margin: .5rem 0 2rem; font-size: .85rem; }
+.dc-gantt .gh, .dc-gantt .gr { display: grid; grid-template-columns: minmax(150px, 240px) 1fr 74px; gap: .6rem; align-items: center; }
+.dc-gantt .gh { position: sticky; top: 0; background: var(--surface, #F4F7FA); z-index: 1; padding: .3rem 0; }
+.dc-gantt .ax { position: relative; height: 34px; border-bottom: 1px solid #C5D0DB; }
+.dc-gantt .ax i { position: absolute; top: 0; bottom: 0; border-left: 1px solid #DCE3EA; } .dc-gantt .ax i span { position: absolute; left: 4px; top: 2px; font-style: normal; color: #5B6B7B; font-size: .75rem; }
+.dc-gantt .now { position: absolute; top: 0; bottom: 0; border-left: 2px dashed #F59E0B; } .dc-gantt .ax .now span { position: absolute; left: 4px; top: 17px; color: #B45309; font-size: .72rem; font-weight: 700; }
+.dc-gantt .gr { padding: .28rem 0; border-bottom: 1px solid #EEF2F6; text-decoration: none; color: inherit; }
+.dc-gantt .gr:hover { background: #F5F0FF; }
+.dc-gantt .n { line-height: 1.2; font-weight: 600; color: #0D1B2A; } .dc-gantt .n small { display: block; font-weight: 400; color: #6B7B8B; font-size: .75rem; }
+.dc-gantt .tr { position: relative; height: 16px; background: #F2F6F9; border-radius: 4px; }
+.dc-gantt .tr i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.dc-gantt .tr .built { background: #8B5CF6; } .dc-gantt .tr .plan { background: repeating-linear-gradient(45deg, #C4B5FD, #C4B5FD 4px, #EDE9FE 4px, #EDE9FE 8px); }
+.dc-gantt .v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .dc-gantt .gh, .dc-gantt .gr { grid-template-columns: 110px 1fr 58px; } }
+.dc-quarters { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; margin: .5rem 0 1rem; }
+.dc-quarters .q { padding: .8rem .9rem; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; }
+.dc-quarters h3 { margin: 0 0 .4rem; font-size: 1rem; } .dc-quarters h3 small { color: #5B21B6; font-weight: 700; }
+.dc-quarters ul { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.dc-quarters li { display: flex; justify-content: space-between; gap: .5rem; padding: .2rem 0; border-top: 1px solid #F0F3F6; } .dc-quarters li span { color: #5B21B6; font-weight: 600; white-space: nowrap; }
+.dc-newslist { list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.dc-ni { padding: .6rem 0; border-bottom: 1px solid #E6ECF1; display: grid; gap: .15rem; }
+.dc-ni a { font-weight: 600; color: #0D1B2A; text-decoration: none; line-height: 1.35; } .dc-ni a:hover { text-decoration: underline; }
+.dc-ni small { color: #6B7B8B; font-size: .8rem; }
+.dc-ni .k { justify-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--k); border: 1px solid var(--k); border-radius: 4px; padding: 0 .35rem; }
+.dc-nd { margin-top: 1rem; font-size: .78rem; font-weight: 700; color: #0E7490; text-transform: uppercase; letter-spacing: .06em; }
+.dc-kinds a { cursor: pointer; } .dc-kinds a.on { border-color: #0E7490; background: #0E7490; color: #fff; } .dc-kinds a.on b { color: #fff; }
+.dc-kinds i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.dc-recnews { margin: 1.5rem 0; }

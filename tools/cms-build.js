@@ -58,7 +58,7 @@
   await api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0E7490", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "space-grotesk", body: "inter" }, radius: 8, style: "bold" } })
     .catch(() => api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0E7490", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "inter", body: "inter" }, radius: 8, style: "bold" } }));
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "api.open-meteo.com", "api.carbonintensity.org.uk"]))], report_only: !!st.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "api.open-meteo.com", "api.carbonintensity.org.uk", "raw.githubusercontent.com"]))], report_only: !!st.report_only });
   if (O.leadFrom) {
     try { const le = await api("GET", "/api/sites/" + O.leadFrom + "/lead-email"); if (le.settings) await api("PUT", "/api/sites/" + sid + "/lead-email", le.settings); }
     catch (e) { say("lead email: " + e.message); }
@@ -137,10 +137,10 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
   ch.header = Object.assign(ch.header || {}, { enabled: true, show_name: true, show_phone: false, menu: "custom", cta_text: "AI campuses", cta_link: "ai",
-    links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["AI hub", "ai-hub"], ["Places", "places"], ["About", "about"]]) });
+    links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"]]) });
   ch.footer = Object.assign(ch.footer || {}, { enabled: true, show_contact: false,
     about: "Every data center we can find and the AI campuses being built, on one map, with a source for every fact. A free public project from Tenshi Systems.",
-    columns: [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Places", "places"]]) },
+    columns: [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["Places", "places"]]) },
               { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Glossary", "glossary"]]) },
               { heading: "About", links: L([["About", "about"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }],
     copyright: "© {year} Tenshi Systems · Sites © OpenStreetMap contributors (ODbL) · AI data: Epoch AI (CC BY 4.0) · Water: WRI Aqueduct (CC BY 4.0)" });

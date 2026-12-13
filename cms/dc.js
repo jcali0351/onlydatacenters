@@ -256,6 +256,7 @@
           '<p class="dc-small">Facts come from public sources and carry their confidence where the source gives one. ' +
           (e ? "Power, chips and costs are Epoch AI's estimates from satellite images, permits and announcements. " : "") +
           'Something wrong or missing? <a href="contact.html">Tell us</a>.</p>';
+        document.dispatchEvent(new CustomEvent("dc:record", { detail: { r, s, host } }));
         leaflet().then((L) => {
           const mm = L.map($(".dc-minimap", host), { scrollWheelZoom: false }).setView([r.lat, r.lon], r.approx ? 9 : 14);
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
@@ -431,6 +432,7 @@
         const box = $(".dc-place-ctx", host); if (box && h) box.innerHTML = h;
       }).catch(() => {});
       map($(".dc-map-here", host), { fixedCc: cc, fixedSt: st, fixedCounty: county, noFilters: true });
+      document.dispatchEvent(new CustomEvent("dc:place", { detail: { cc, st, county, host } }));
       dir($(".dc-dir-here", host), { fixedCc: cc, fixedSt: st, fixedCounty: county });
     }).catch(fail(host));
   }

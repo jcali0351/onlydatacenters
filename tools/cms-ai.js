@@ -222,8 +222,8 @@
   // 3. menu, footer and the homepage card
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
-  ch.header.links = L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["AI hub", "ai-hub"], ["Places", "places"], ["About", "about"]]);
-  ch.footer.columns = [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Places", "places"]]) },
+  ch.header.links = L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"]]);
+  ch.footer.columns = [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["Places", "places"]]) },
     { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Glossary", "glossary"]]) },
     { heading: "About", links: L([["About", "about"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   ch.footer.copyright = "© {year} Tenshi Systems · Sites © OpenStreetMap contributors (ODbL) · AI data: Epoch AI (CC BY 4.0)";

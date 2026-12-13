@@ -72,6 +72,7 @@
       sec.appendChild(player(rec, { start: "first" }));
       const h = [...host.querySelectorAll("h2")].find((x) => /^(How it was built|Sources)$/i.test(x.textContent.trim()));
       if (h) h.before(sec); else host.appendChild(sec);
+      if (location.hash === "#from-space") requestAnimationFrame(() => sec.scrollIntoView({ block: "start" }));
     }).catch(() => {});
   });
 

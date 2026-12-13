@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-13 19:40 UTC",
+"updated": "2026-12-13 19:44 UTC",
 "projects": [
 {
 "id": "cochise-county-az",
@@ -181,6 +181,34 @@
 "title": "Kentucky economic incentive board gives $1 billion sales tax break to Carroll County data center",
 "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPT2ZqcFo1RWlILS10THEzNzM4WFBDdkpkRzB3anFrREdBS2FfNW90bS12VkxNU05iQzJib1lyUWVJdHBYSThaQVdvcTFJY2o3YjlLMlRnak1IUzVlN3ZLdzlhTXNZTVdPbEpsbXhSc0dDcG83cmtmamU1QkdRVGcwRE1PNXdNbEUzSzhKRTFqb2ItYVNWZG9SZ1NNeFNkV3dQWWJMSHRGQ2Fja083akwwMTNQYmVuOEItNFFjUDRpbEVoX0gwYVE?oc=5",
 "source": "nkytribune.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "rockland-county-ny",
+"name": "Data center activity in Rockland County, New York",
+"county": "Rockland County",
+"state": "NY",
+"lat": 41.1546,
+"lon": -74.0247,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-13",
+"last": "2026-12-13",
+"n": 1,
+"sites": 4,
+"ai_campuses": 0,
+"page": "data-centers-in-rockland-county-new-york.html",
+"headlines": [
+{
+"date": "2026-12-13",
+"title": "Letter to the Editor : Rockland Data Center Audit Should Compare Promises With Results , One Deal at a Time | Rockland County Times Newspaper : Real News Since 1888",
+"url": "https://rocklandtimes.com/2026/12/13/letter-to-the-editor-rocklands-data-center-audit-should-compare-promises-with-results-one-deal-at-a-time/",
+"source": "rocklandtimes.com",
 "kind": "Investment and plans"
 }
 ]
@@ -1735,7 +1763,7 @@
 ],
 [
 "Proposed or planned",
-5
+6
 ],
 [
 "Approved",

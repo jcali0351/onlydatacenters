@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-13 15:36 UTC",
+"updated": "2026-12-13 19:44 UTC",
 "items": [
 {
 "url": "http://www.dailyrecordnews.com/news/how-much-power-do-wa-data-centers-use-how-much-water-the-state-doesn-t/article_0366f423-988f-4792-814b-d1c3572c09fe.html",
@@ -1104,6 +1104,17 @@
 "date": "2026-12-13",
 "country": "",
 "kind": "Environment"
+},
+{
+"url": "https://rocklandtimes.com/2026/12/13/letter-to-the-editor-rocklands-data-center-audit-should-compare-promises-with-results-one-deal-at-a-time/",
+"title": "Letter to the Editor : Rockland Data Center Audit Should Compare Promises With Results , One Deal at a Time | Rockland County Times Newspaper : Real News Since 1888",
+"source": "rocklandtimes.com",
+"date": "2026-12-13",
+"country": "United States",
+"counties": [
+"Rockland County, NY"
+],
+"kind": "Investment and plans"
 },
 {
 "url": "https://www.texastribune.org/2026/12/11/texas-data-centers-tax-breaks-incentives-abatements/",

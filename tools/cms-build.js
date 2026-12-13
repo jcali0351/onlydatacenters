@@ -142,7 +142,7 @@
   ch.footer = Object.assign(ch.footer || {}, { enabled: true, show_contact: false,
     about: "Every data center we can find and the AI campuses being built, on one map, with a source for every fact. A free public project from Tenshi Systems.",
     columns: [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["Places", "places"]]) },
-              { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Glossary", "glossary"]]) },
+              { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Glossary", "glossary"]]) },
               { heading: "About", links: L([["About", "about"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }],
     copyright: "© {year} Tenshi Systems · Sites © OpenStreetMap contributors (ODbL) · AI data: Epoch AI (CC BY 4.0) · Water: WRI Aqueduct (CC BY 4.0)" });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);

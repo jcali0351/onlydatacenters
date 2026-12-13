@@ -538,6 +538,248 @@
 "author": "Stealth Communications",
 "alt": "A crew pulling fiber optic cable from a street manhole",
 "caption": "Laying fiber optic cable, the links every data center needs"
+},
+"eniac": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg/1280px-Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1340,
+"h": 1024,
+"page": "https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "Unknown authorUnknown author",
+"alt": "Two programmers setting switches on the ENIAC's panels",
+"caption": "Glen Beck and Betty Snyder programming ENIAC, the first general-purpose electronic computer"
+},
+"eniac-tube": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/e5/ENIAC-changing_a_tube.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 1239,
+"h": 1024,
+"page": "https://commons.wikimedia.org/wiki/File:ENIAC-changing_a_tube.jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "M. Weik",
+"alt": "A technician replacing a vacuum tube in the ENIAC",
+"caption": "Replacing one of ENIAC's roughly 18,000 vacuum tubes, which failed often"
+},
+"univac": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Univac_I_Census_dedication.jpg/1280px-Univac_I_Census_dedication.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3748,
+"h": 2728,
+"page": "https://commons.wikimedia.org/wiki/File:Univac_I_Census_dedication.jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "U.S. Census Bureau employees",
+"alt": "Engineers at the UNIVAC I console and tape drives",
+"caption": "UNIVAC I, dedicated at the U.S. Census Bureau in 1951"
+},
+"univac-ops": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Univac_I_at_Census_Bureau_with_two_operators.jpg/1280px-Univac_I_at_Census_Bureau_with_two_operators.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1329,
+"h": 1091,
+"page": "https://commons.wikimedia.org/wiki/File:Univac_I_at_Census_Bureau_with_two_operators.jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "U.S. Census Bureau employees",
+"alt": "Two operators at a UNIVAC console with tape drives behind",
+"caption": "Census Bureau operators at a UNIVAC around 1960"
+},
+"ibm704": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Human_computer_with_IBM_704_in_1959.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 985,
+"h": 554,
+"page": "https://commons.wikimedia.org/wiki/File:Human_computer_with_IBM_704_in_1959.jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "NASA",
+"alt": "A NASA mathematician at an IBM 704 console in 1959",
+"caption": "An IBM 704 at NASA in 1959, operated by one of the agency's human computers"
+},
+"nasa-704-lab": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/ARC-1958-A-24321.jpg/1280px-ARC-1958-A-24321.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2420,
+"h": 1943,
+"page": "https://commons.wikimedia.org/wiki/File:ARC-1958-A-24321.jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "NASA Ames Research Center",
+"alt": "The IBM 704 computing lab at NASA Ames in 1958",
+"caption": "NASA Ames Research Center's IBM 704 lab in 1958: a computer filled a room"
+},
+"s360": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/IBM_System_360_model_30_profile.agr.jpg/1280px-IBM_System_360_model_30_profile.agr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4032,
+"h": 3024,
+"page": "https://commons.wikimedia.org/wiki/File:IBM_System_360_model_30_profile.agr.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "ArnoldReinhold",
+"alt": "An IBM System/360 Model 30 mainframe with a red cabinet",
+"caption": "An IBM System/360 Model 30, from the family that set the shape of business computing in 1964"
+},
+"cineca-1971": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Sala_macchina_del_Cineca_1971.jpg/1280px-Sala_macchina_del_Cineca_1971.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2726,
+"h": 1937,
+"page": "https://commons.wikimedia.org/wiki/File:Sala_macchina_del_Cineca_1971.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Tukulti65",
+"alt": "A 1971 machine room with rows of cabinets on a raised floor",
+"caption": "The machine room at Cineca, Italy, in 1971: raised floors and rows of cabinets"
+},
+"cray1": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cray-1-p1010221.jpg/1280px-Cray-1-p1010221.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2560,
+"h": 1920,
+"page": "https://commons.wikimedia.org/wiki/File:Cray-1-p1010221.jpg",
+"license": "CC BY-SA 2.0 fr",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+"author": "Rama",
+"alt": "A Cray-1 supercomputer with its circular bench of power supplies",
+"caption": "A Cray-1 (1976): the bench around its base held the power supplies and cooling"
+},
+"perceptron": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/330-PSA-80-60_%28USN_710739%29_%2820897323365%29.jpg/1280px-330-PSA-80-60_%28USN_710739%29_%2820897323365%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2836,
+"h": 2220,
+"page": "https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg",
+"license": "Public domain",
+"license_url": "",
+"author": "National Museum of the U.S. Navy",
+"alt": "A researcher adjusting the Mark I Perceptron's camera",
+"caption": "The Mark I Perceptron, a machine that learned to recognise letters, announced by the U.S. Navy in 1958"
+},
+"deepblue": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Say_hello_to_Deep_Blue_%282586059148%29.jpg/1280px-Say_hello_to_Deep_Blue_%282586059148%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2112,
+"h": 2816,
+"page": "https://commons.wikimedia.org/wiki/File:Say_hello_to_Deep_Blue_(2586059148).jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "Erik Pitti from San Diego, CA, USA",
+"alt": "The black cabinet of IBM's Deep Blue in a museum",
+"caption": "IBM's Deep Blue, which beat world chess champion Garry Kasparov in 1997"
+},
+"imp": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Interface_Message_Processor_Front_Panel.jpg/1280px-Interface_Message_Processor_Front_Panel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3872,
+"h": 2592,
+"page": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "FastLizard4",
+"alt": "The front panel of the first Interface Message Processor",
+"caption": "The first ARPANET router, the Interface Message Processor at UCLA that sent the first message in 1969"
+},
+"arpanet-1969": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/A_sketch_of_the_ARPANET_in_December_1969.png/1280px-A_sketch_of_the_ARPANET_in_December_1969.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2057,
+"h": 3003,
+"page": "https://commons.wikimedia.org/wiki/File:A_sketch_of_the_ARPANET_in_December_1969.png",
+"license": "Public domain",
+"license_url": "",
+"author": "DARPA",
+"alt": "A hand-drawn sketch of four connected computer sites",
+"caption": "The whole ARPANET in December 1969: four sites, at UCLA, SRI, UC Santa Barbara and the University of Utah"
+},
+"arpanet-1972": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Arpanet_1972_Map.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 1024,
+"h": 629,
+"page": "https://commons.wikimedia.org/wiki/File:Arpanet_1972_Map.png",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "UCLA and BBN",
+"alt": "A map of the United States with ARPANET links",
+"caption": "The ARPANET in March 1972"
+},
+"first-web-server": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/1280px-First_Web_Server.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2048,
+"h": 1536,
+"page": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"author": "User:Coolcaesar at en.wikipedia",
+"alt": "A black NeXT computer with a label reading do not power down",
+"caption": "The NeXT computer at CERN that Tim Berners-Lee used as the first web server"
+},
+"ibm-pc": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/6/69/IBM_PC_5150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 962,
+"h": 708,
+"page": "https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+"author": "",
+"alt": "An IBM PC model 5150 with its monitor and keyboard",
+"caption": "The IBM PC (1981): computing spread to desks, and then to networks of servers"
+},
+"google-1999": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Google_Server%2C_1999_%2812935450583%29.jpg/1280px-Google_Server%2C_1999_%2812935450583%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3386,
+"h": 5079,
+"page": "https://commons.wikimedia.org/wiki/File:Google_Server,_1999_(12935450583).jpg",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"author": "Atomic Taco from Seattle, WA, USA",
+"alt": "A rack of bare circuit boards and hard drives with many cables",
+"caption": "A Google server rack from 1999, built from cheap off-the-shelf PC parts"
+},
+"google-cork": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Google_Corkboard_Server_Rack.jpg/1280px-Google_Corkboard_Server_Rack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2448,
+"h": 3264,
+"page": "https://commons.wikimedia.org/wiki/File:Google_Corkboard_Server_Rack.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Runner1928",
+"alt": "An early Google rack with boards mounted on corkboard",
+"caption": "Google's 'corkboard' rack: motherboards laid on cork to save money and space"
+},
+"blades": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/e/eb/HP_BladeSystem_c7000_Enclosure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 1152,
+"h": 768,
+"page": "https://commons.wikimedia.org/wiki/File:HP_BladeSystem_c7000_Enclosure.jpg",
+"license": "CC BY-SA 2.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+"author": "Seeweb",
+"alt": "An HP blade server enclosure full of thin servers",
+"caption": "Blade servers (2000s): many thin servers sharing power and cooling in one chassis"
+},
+"geforce-8800": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/NVIDIA_GeForce_8800_Ultra.png/1280px-NVIDIA_GeForce_8800_Ultra.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1600,
+"h": 1200,
+"page": "https://commons.wikimedia.org/wiki/File:NVIDIA_GeForce_8800_Ultra.png",
+"license": "Public domain",
+"license_url": "",
+"author": "Hyins",
+"alt": "An NVIDIA GeForce 8800 Ultra graphics card",
+"caption": "The GeForce 8800 generation (2006–07) brought CUDA, letting graphics chips run general computations"
+},
+"alphago-rack": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/AlphaGo_computer_rack.jpg/1280px-AlphaGo_computer_rack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4080,
+"h": 3072,
+"page": "https://commons.wikimedia.org/wiki/File:AlphaGo_computer_rack.jpg",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"author": "Immigrant laborer",
+"alt": "A decommissioned rack of servers that ran AlphaGo",
+"caption": "A rack that ran AlphaGo, which beat Go champion Lee Sedol in 2016"
+},
+"alphago-move": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/0/03/Lee-sedol-alphago-divine-move.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 959,
+"h": 959,
+"page": "https://commons.wikimedia.org/wiki/File:Lee-sedol-alphago-divine-move.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Axd",
+"alt": "A Go board showing a game position",
+"caption": "Game 4 of AlphaGo against Lee Sedol (2016): Lee's celebrated move 78 won the only game a human took from it"
 }
 },
 "pages": {
@@ -825,6 +1067,75 @@
 "photos": [
 "prineville",
 "generator-bank"
+]
+}
+],
+"history": [
+{
+"after": "The computer room (1940s–1950s)",
+"photos": [
+"eniac",
+"eniac-tube",
+"univac"
+]
+},
+{
+"after": "Mainframes and the machine room (1960s–1970s)",
+"photos": [
+"s360",
+"nasa-704-lab",
+"cineca-1971",
+"cray1"
+]
+},
+{
+"after": "Thinking machines: the first age of AI (1950–1997)",
+"photos": [
+"perceptron",
+"deepblue"
+]
+},
+{
+"after": "Networks and the internet (1969–2001)",
+"photos": [
+"imp",
+"arpanet-1969",
+"first-web-server",
+"ibm-pc"
+]
+},
+{
+"after": "Google and the warehouse-scale computer (1998–2010)",
+"photos": [
+"google-1999",
+"google-cork",
+"blades",
+"google-dalles"
+]
+},
+{
+"after": "The cloud (2006–2020)",
+"photos": [
+"prineville",
+"lulea",
+"cern-hall"
+]
+},
+{
+"after": "Deep learning and the GPU (2006–2021)",
+"photos": [
+"geforce-8800",
+"tpu-v3",
+"alphago-rack",
+"alphago-move"
+]
+},
+{
+"after": "The generative AI boom (2022–today)",
+"photos": [
+"frontier",
+"gb200-rack",
+"wenatchee-1"
 ]
 }
 ]

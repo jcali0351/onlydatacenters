@@ -66,3 +66,13 @@
 .dc-points { padding-left: 1.3rem; } .dc-points li { margin: .35rem 0; }
 .dc-checks { list-style: none; padding: 0; } .dc-checks li { position: relative; padding-left: 1.7rem; margin: .5rem 0; }
 .dc-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: #0068E8; }
+
+/* the history page's timeline and power figures */
+.dc-fig .era { fill: #C9D6E2; font-size: 12px; font-weight: 700; text-anchor: middle; letter-spacing: .04em; }
+.dc-fig .yr { fill: #8FA4B8; font-size: 11px; text-anchor: middle; }
+.dc-fig .lane { font-size: 11.5px; font-weight: 800; }
+.dc-fig .ml { fill: #fff; font-size: 11px; font-weight: 600; } .dc-fig .my { fill: #9FB3C6; font-weight: 400; }
+.dc-fig .ms { cursor: help; } .dc-fig .ms:hover circle { r: 8; } .dc-fig .ms:hover .ml { fill: #FFE08A; }
+.dc-fig .rn { fill: #9FB3C6; font-weight: 400; font-size: 11.5px; }
+.dc-then { font-size: .92rem; }
+.dc-then th { white-space: nowrap; }

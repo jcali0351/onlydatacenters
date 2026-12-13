@@ -255,6 +255,60 @@
         '<text x="490" y="262" class="cap">Circle areas to scale. 1 GW is about the average use of 800,000 U.S. homes.</text></svg>'; },
     "fig-siting": () => { const it = [["Power", "a big grid connection, or room to build one"], ["Fiber", "fast links to networks and other data centers"], ["Land", "flat, zoned, room to grow"], ["Water or climate", "for cooling, or cool air instead"], ["People and rules", "skilled workers, permits, taxes, a welcoming community"]];
       return '<svg viewBox="0 20 980 150" role="img" aria-label="What a data center site needs">' + it.map(([a, b], i) => box(10 + i * 194, 40, 180, 110, a, "", i === 0 ? "bx hot" : "bx") + '<foreignObject x="' + (20 + i * 194) + '" y="98" width="160" height="50"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">' + b + "</div></foreignObject>").join("") + "</svg>"; },
+    // the history page: three lanes of milestones across five eras (hover a dot for the detail)
+    "fig-history": () => {
+      const X = (y) => 128 + (y - 1940) / 90 * 832;
+      const eras = [[1940, 1970, "Mainframes", "#12263A"], [1970, 1990, "Minis, PCs, networks", "#162D44"], [1990, 2006, "The internet", "#12263A"], [2006, 2017, "The cloud", "#162D44"], [2017, 2030, "AI", "#2A1C55"]];
+      const lanes = [["Data centers", 128, "#38A3FF"], ["Networks and cloud", 258, "#7CE0A3"], ["AI", 388, "#A78BFA"]];
+      const M = [
+        [0, 1946, "ENIAC", -1, "ENIAC, the first general-purpose electronic computer, fills a 1,800 sq ft room and draws about 150 kW"],
+        [0, 1951, "UNIVAC I", 1, "UNIVAC I, the first U.S. commercial computer, goes to the Census Bureau"],
+        [0, 1964, "System/360", -1, "IBM's System/360 sets the pattern for corporate machine rooms: raised floors, chilled air, rows of cabinets"],
+        [0, 1976, "Cray-1", 1, "The Cray-1 supercomputer, cooled with Freon refrigerant"],
+        [0, 1998, "Colocation boom", -1, "Equinix is founded; carrier hotels and colocation spread in the dot-com build-out"],
+        [0, 2006, "Google The Dalles", 1, "Google opens its data center at The Dalles, Oregon, beside cheap Columbia River hydropower"],
+        [0, 2011, "Open Compute", -2, "Facebook opens Prineville and launches the Open Compute Project to share data center designs"],
+        [0, 2022, "Exascale", 1, "Frontier becomes the first exascale supercomputer"],
+        [0, 2025, "Gigawatt campuses", -1, "AI campuses of a gigawatt or more are built"],
+        [1, 1961, "Utility computing", -1, "John McCarthy suggests computing could one day be sold like a public utility"],
+        [1, 1969, "ARPANET", 1, "The first ARPANET message travels from UCLA to SRI on 29 October 1969"],
+        [1, 1983, "TCP/IP", -1, "The ARPANET switches to TCP/IP on 1 January 1983, the start of the internet"],
+        [1, 1991, "World Wide Web", 1, "The World Wide Web, served from a NeXT computer at CERN, opens to the public"],
+        [1, 1999, "Software as a service", -1, "Salesforce launches; VMware ships virtualization for PCs"],
+        [1, 2006, "AWS", 1, "Amazon Web Services launches S3 storage and the EC2 cloud computers"],
+        [1, 2010, "Azure", -2, "Microsoft Azure opens; the big three public clouds take shape"],
+        [2, 1950, "Turing test", -1, "Alan Turing asks whether machines can think and proposes the imitation game"],
+        [2, 1956, "AI named", 1, "The Dartmouth workshop gives artificial intelligence its name"],
+        [2, 1958, "Perceptron", -2, "Frank Rosenblatt's Mark I Perceptron learns to recognise letters"],
+        [2, 1974, "AI winter", -1, "Funding dries up after early promises fail: the first AI winter"],
+        [2, 1986, "Backpropagation", 1, "Rumelhart, Hinton and Williams popularise backpropagation for training neural networks"],
+        [2, 1997, "Deep Blue", -1, "IBM's Deep Blue beats world chess champion Garry Kasparov"],
+        [2, 2012, "AlexNet", 1, "AlexNet, trained on two gaming GPUs, wins ImageNet and starts the deep learning era"],
+        [2, 2016, "AlphaGo", -1, "AlphaGo beats Lee Sedol at Go, 4 games to 1"],
+        [2, 2017, "Transformer", 2, "Google researchers publish the Transformer, the design behind today's language models"],
+        [2, 2022, "ChatGPT", -2, "ChatGPT launches on 30 November 2022 and reaches a mass audience within weeks"],
+      ];
+      let s = '<svg viewBox="0 0 980 450" role="img" aria-label="Timeline of data centers, networks and cloud, and artificial intelligence from 1940 to today">';
+      eras.forEach(([a, b, n, c]) => { s += '<rect x="' + X(a) + '" y="34" width="' + (X(b) - X(a)) + '" height="400" fill="' + c + '"/><text x="' + (X(a) + X(b)) / 2 + '" y="24" class="era">' + n + "</text>"; });
+      for (let y = 1940; y <= 2030; y += 10) s += '<text x="' + X(y) + '" y="446" class="yr">' + y + "</text>";
+      lanes.forEach(([n, y, c]) => { s += '<line x1="' + X(1940) + '" x2="' + X(2030) + '" y1="' + y + '" y2="' + y + '" stroke="' + c + '" stroke-opacity=".55" stroke-width="2"/><text x="8" y="' + (y + 4) + '" class="lane" fill="' + c + '">' + n.replace(" and ", " &amp; ") + "</text>"; });
+      M.forEach(([l, y, t, row, d]) => {
+        const [, ly, c] = lanes[l], x = X(y), ty = ly + (row < 0 ? -14 + (row + 1) * 18 : 22 + (row - 1) * 18);
+        const anchor = x > 905 ? "end" : x < 150 ? "start" : "middle";
+        s += '<g class="ms"><title>' + y + ": " + d + '</title><line x1="' + x + '" x2="' + x + '" y1="' + ly + '" y2="' + (row < 0 ? ty + 3 : ty - 11) + '" stroke="' + c + '" stroke-opacity=".5"/><circle cx="' + x + '" cy="' + ly + '" r="5.5" fill="' + c + '" stroke="#0D1B2A" stroke-width="2"/>' +
+          '<text x="' + x + '" y="' + ty + '" class="ml" text-anchor="' + anchor + '">' + t + ' <tspan class="my">' + y + "</tspan></text></g>";
+      });
+      return s + "</svg>";
+    },
+    // power drawn by landmark machines and campuses, on a log scale
+    "fig-power-history": () => {
+      const rows = [["ENIAC (1946)", 0.15, "one room"], ["Cray-1 (1976)", 0.115, "one machine"], ["Frontier supercomputer (2022)", 21, "one machine"], ["Colossus 2 AI campus (2026)", 1680, "today (Epoch AI)"], ["Meta Hyperion AI campus (planned)", 2786, "when finished (Epoch AI)"]];
+      const W = (v) => Math.max(4, (Math.log10(v) + 1) / 5 * 470);
+      return '<svg viewBox="0 0 980 300" role="img" aria-label="Power drawn by landmark computers and campuses">' + rows.map(([n, v, note], i) => {
+        const y = 30 + i * 48, w = W(v);
+        return '<text x="300" y="' + (y + 17) + '" class="rl">' + n + '</text><rect x="312" y="' + y + '" width="' + w.toFixed(0) + '" height="26" rx="4" class="' + (i >= 3 ? "rb hot" : "rb") + '"/><text x="' + (322 + w) + '" y="' + (y + 18) + '" class="rv">' + (v >= 1000 ? (v / 1000).toFixed(2).replace(/0$/, "") + " GW" : v >= 1 ? v + " MW" : Math.round(v * 1000) + " kW") + ' <tspan class="rn">' + note + "</tspan></text>";
+      }).join("") + '<text x="490" y="290" class="cap">Power on a log scale: each step is ten times more. From one room of vacuum tubes to campuses that draw as much as a city.</text></svg>';
+    },
   };
   function figs() { $$(".dc-fig").forEach((h) => { const k = [...h.classList].find((c) => FIG[c]); if (k && !h.firstChild) h.innerHTML = FIG[k](); }); }
 

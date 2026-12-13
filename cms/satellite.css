@@ -1,0 +1,23 @@
+/* ===================== ONLY DATA CENTERS: FROM SPACE (script: cms/satellite.js) ===================== */
+.dc-sat { margin: 1rem 0 1.5rem; }
+.dc-sat .stage { position: relative; width: 100%; overflow: hidden; border-radius: 12px; background: #1B2733; }
+.dc-sat .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.dc-sat .stage img.on { opacity: 1; }
+.dc-sat .date { position: absolute; left: .6rem; top: .6rem; padding: .2rem .55rem; border-radius: 6px; background: rgba(13, 27, 42, .78); color: #fff; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.dc-sat .scale { position: absolute; right: .7rem; bottom: .6rem; color: #fff; font-size: .72rem; font-weight: 700; text-align: center; text-shadow: 0 1px 2px #000; }
+.dc-sat .scale i { display: block; height: 5px; border: 2px solid #fff; border-top: 0; box-shadow: 0 1px 2px rgba(0, 0, 0, .6); margin-bottom: 1px; }
+.dc-sat .pin { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid rgba(255, 255, 255, .85); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.dc-sat .ctl { display: flex; align-items: center; gap: .7rem; margin-top: .5rem; }
+.dc-sat .play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #0068E8; color: #fff; cursor: pointer; font-size: .95rem; display: grid; place-items: center; }
+.dc-sat .play:hover { background: #0057C2; }
+.dc-sat .play:focus-visible, .dc-sat input:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-sat input[type=range] { flex: 1; accent-color: #0068E8; min-width: 0; }
+.dc-sat .ends { font-size: .8rem; color: #5B6B7B; white-space: nowrap; }
+.dc-sat figcaption { margin-top: .5rem; font-size: .8rem; color: #5B6B7B; }
+.dc-sat.small { margin: 0; } .dc-sat.small .play { width: 34px; height: 34px; font-size: .8rem; } .dc-sat.small .date { font-size: .8rem; } .dc-sat.small .stage { border-radius: 10px 10px 0 0; }
+.dc-satgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; margin: 1rem 0; }
+.dc-satcard { border: 1px solid #DCE3EA; border-radius: 12px; background: #fff; overflow: hidden; }
+.dc-satcard .ctl { padding: 0 .7rem; }
+.dc-satcard h3 { margin: .5rem .8rem .15rem; font-size: 1.02rem; } .dc-satcard h3 a { color: #0D1B2A; text-decoration: none; } .dc-satcard h3 a:hover { color: #0068E8; text-decoration: underline; }
+.dc-satcard p { margin: 0 .8rem .8rem; font-size: .82rem; color: #5B6B7B; }
+@media (prefers-reduced-motion: reduce) { .dc-sat .stage img { transition: none; } }

@@ -1,0 +1,38 @@
+# Satellite time-lapses of the AI campuses: once a month, tools/satellite.py refreshes each campus's current half-year
+# frame with the newest clear Sentinel-2 picture (and adds a frame when a new half year begins) in data/sat/. The site reads
+# the pictures straight from GitHub, so no CMS deploy is needed. Contains modified Copernicus Sentinel data.
+name: Satellite time-lapses
+on:
+  schedule:
+    - cron: "41 4 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: satellite
+  cancel-in-progress: false
+
+jobs:
+  satellite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install numpy pillow
+      - name: Look for new pictures
+        run: python tools/satellite.py
+      - name: Commit
+        run: |
+          git config user.name "onlydatacenters-satellite"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/sat
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Satellite time-lapses $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1

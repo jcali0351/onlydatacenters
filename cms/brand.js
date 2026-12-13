@@ -10,6 +10,7 @@
   const SUB = {
     "ai-hub": [["AI hub overview", "ai-hub"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"],
       ["Who owns the compute", "compute"], ["Glossary", "glossary"]],
+    ai: [["All AI campuses", "ai"], ["From space", "satellite"]],
     pipeline: [["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"]],
   };
   const page = (href) => (href || "").split("?")[0].split("#")[0].split("/").pop().replace(/\.html$/, "") || "index";

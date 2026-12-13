@@ -56,6 +56,11 @@ def load():
             ctx.update(json.load(open(p, encoding="utf-8")))
     return pts, rows, summ, grid, ai, recs, ctx
 
+CO = {"companies": {}}
+def companies():
+    p = os.path.join(SITE, "companies.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"companies": {}}
+
 def names(rows, summ, recs):
     """file name for every page"""
     cn = summ["country_names"]
@@ -214,9 +219,78 @@ def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None,
     body += f"<h2>Every site ({len(rows):,})</h2>" + site_list(rows, N) + "</div>" + updated()
     return f"Data centers in {title_place}: map and directory | Only Data Centers", desc, body, [bc_ld(items)]
 
+# ------------------------------------------------------------------ company profiles
+# names a company goes by in Epoch AI's campus data and in the news, beyond its operator name on the site
+ALIAS = {"Amazon Web Services": {"Amazon", "AWS"}, "Google": {"Alphabet"}, "Meta": {"Facebook"}}
+def bn(v):
+    return "" if v is None else (f"${v / 1e9:,.1f} billion" if abs(v) >= 1e9 else f"${v / 1e6:,.0f} million")
+def fy(end):
+    """fiscal-year label: the calendar year the year ends in"""
+    return "FY" + end[:4] if end[5:7] != "12" else end[:4]
+def qlabel(end):
+    return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(end[5:7]) - 1] + " " + end[:4]
+
+def money_html(op, c):
+    if not c: return ""
+    ys, t = c["years"], c["ttm"]
+    last, prev = ys[-1], (ys[-2] if len(ys) > 1 else None)
+    grow = (last["capex"] / prev["capex"] - 1) * 100 if prev and prev["capex"] else None
+    share = t["capex"] / t["revenue"] * 100 if t and t.get("revenue") else None
+    bars = [(fy(y["end"]), y["capex"], False) for y in ys[-10:]] + ([("Last 12 mo.", t["capex"], True)] if t and t["end"] > last["end"] else [])
+    top = max(b[1] for b in bars) or 1
+    who = c["note"] or c["entity"]
+    cards = [(bn(t["capex"]) if t else "", f"spent on buildings and equipment in the 12 months to {qlabel(t['end'])}" if t else ""),
+             (bn(last["capex"]), f"in fiscal year {fy(last['end'])}" + (f", {'up' if grow >= 0 else 'down'} {abs(grow):.0f}% on the year before" if grow is not None else "")),
+             (f"{share:.0f}%" if share else "", "of revenue went back into buildings and equipment over the last 12 months" if share else "")]
+    qs = c["quarters"][-8:]
+    return ('<section class="dc-co-money"><h2>Spending on data centers and equipment</h2>'
+            f'<p>Capital spending is the cash a company pays for buildings, land, servers, chips and other equipment. At {E(op)} most of it now goes into data centers. These are the whole company\'s figures from its own filings with the U.S. Securities and Exchange Commission{" (" + E(who) + ")" if c["note"] else ""}: filings don\'t split out data centers, and equipment taken on finance leases is not included.</p>'
+            '<div class="dc-co-cards">' + "".join(f"<div><b>{E(v)}</b>{E(k)}</div>" for v, k in cards if v) + "</div>"
+            '<figure class="dc-co-bars" role="img" aria-label="' + E(op) + ' capital spending by year"><div class="bars">' +
+            "".join(f'<div class="bar{" ttm" if x else ""}"><span class="v">{E(bn(v).replace(" billion", "B").replace(" million", "M"))}</span><i style="height:{max(1.5, v / top * 100):.1f}%"></i><span class="k">{E(k)}</span></div>' for k, v, x in bars) +
+            "</div><figcaption>Capital spending by fiscal year" + (", and over the last 12 months" if t and t["end"] > last["end"] else "") + ".</figcaption></figure>"
+            + ('<table class="dc-co-q"><caption>By quarter</caption><thead><tr><th>Quarter ending</th><th>Capital spending</th><th>Revenue</th></tr></thead><tbody>' +
+               "".join(f"<tr><td>{qlabel(q['end'])}</td><td>{bn(q['capex'])}</td><td>{bn(q.get('revenue'))}</td></tr>" for q in reversed(qs)) + "</tbody></table>" if qs else "")
+            + f'<p class="dc-small">Source: <a href="{E(c["filings"])}" target="_blank" rel="noopener">{E(c["entity"])} filings on SEC EDGAR</a> (10-K and 10-Q, XBRL tag {E(c["capex_concept"])}). Quarters are worked out from the year-to-date figures where a filing gives only those.</p></section>')
+
+def race_html(N):
+    """The spending race on the companies index: each company's last 12 months of capital spending."""
+    lst = sorted(((op, c) for op, c in CO["companies"].items() if c.get("ttm")), key=lambda x: -x[1]["ttm"]["capex"])
+    if not lst: return ""
+    top = lst[0][1]["ttm"]["capex"]
+    row = lambda op, c: (f'<li><a href="{N["company"][op]}">{E(op)}</a>' if op in N["company"] else f"<li><span>{E(op)}</span>") +         f'<i style="width:{max(0.8, c["ttm"]["capex"] / top * 100):.1f}%"></i><b>{E(bn(c["ttm"]["capex"]))}</b></li>'
+    tot = sum(c["ttm"]["capex"] for _, c in lst)
+    return ('<section class="dc-co-race"><h2>The spending race</h2>'
+            f'<p>What the public companies behind the biggest data center fleets spent on buildings and equipment over their last four reported quarters: {E(bn(tot))} between them. Most of it is data centers, servers and AI chips.</p>'
+            '<ul class="dc-race">' + "".join(row(op, c) for op, c in lst) + "</ul>"
+            '<p class="dc-small">Whole-company capital spending from each company’s own SEC filings (10-K and 10-Q), finance leases excluded; four-quarter periods end on each company’s latest reported quarter. Amazon is Amazon.com and Google is Alphabet.</p></section>')
+
+def ai_html(op, ai, N):
+    names = {op} | ALIAS.get(op, set())
+    mine = []
+    for e in ai.values():
+        role = "Owner" if any(o["name"] in names for o in e["owner"]) else "User" if any(u["name"] in names for u in e["users"]) else None
+        if role: mine.append((role, e))
+    if not mine: return ""
+    mine.sort(key=lambda x: (x[0] != "Owner", -(x[1].get("power_mw_planned") or 0)))
+    plan = sum(e.get("power_mw_planned") or 0 for _, e in mine)
+    capex = sum(e.get("capex_busd_planned") or 0 for r, e in mine if r == "Owner")
+    energy = collections.Counter(x["name"] for _, e in mine for x in e.get("energy") or [])
+    link = lambda e: f'<a href="{N["site"][e["slug"]]}">{E(e["name"])}</a>' if e["slug"] in N["site"] else E(e["name"])
+    return ('<section class="dc-co-ai"><h2>AI campuses</h2>'
+            f'<p>{E(op)} owns or uses {len(mine)} of the frontier AI campuses tracked by Epoch AI, with about {mw(plan)} of power planned across them'
+            + (f" and an estimated ${capex:,.0f} billion of building and chip costs at the ones it owns" if capex else "") + ".</p>"
+            '<table class="dc-co-camps"><thead><tr><th>Campus</th><th>Role</th><th>Where</th><th>Power today</th><th>When finished</th><th>Status</th></tr></thead><tbody>' +
+            "".join(f"<tr><td>{link(e)}</td><td>{r}</td><td>{E(e.get('country') or '')}</td><td>{mw(e.get('power_mw')) or '—'}</td><td>{mw(e.get('power_mw_planned')) or '—'}</td><td>{E(e.get('status') or '')}</td></tr>" for r, e in mine) +
+            "</tbody></table>"
+            + (('<h3>Energy partners at these campuses</h3><p class="dc-chips">' + "".join(f"<span>{E(k)} <b>{n}</b></span>" for k, n in energy.most_common()) + "</p>") if energy else "")
+            + '<p class="dc-small">Campus figures: <a href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">Epoch AI, Frontier AI data centers</a> (CC BY 4.0), estimated from satellite images, permits and announcements. Costs are in 2025 U.S. dollars and include chips.</p></section>')
+
 def main():
     pts, rows, summ, G, ai, recs, ctx = load()
     N = names(rows, summ, recs)
+    global CO
+    CO = companies()
     cn = summ["country_names"]
     sh = shell()
     os.makedirs(OUT, exist_ok=True)
@@ -281,8 +355,11 @@ def main():
         intro = f"{op} runs {len(lst):,} of the data center sites in our catalogue, in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}" + (f", with about {mw(ai_mw)} planned at its AI campuses" if ai_mw else "") + "."
         sub = "<h2>Where</h2><p class=\"dc-chips\">" + "".join(f"<span>{E(k)} <b>{n}</b></span>" for k, n in ccs.most_common(20)) + "</p>"
         items = [("Home", "index.html"), ("Companies", "companies.html"), (op, f)]
-        body = crumbs(items[:-1] + [(op, None)]) + f'<div class="dc-company" data-op="{E(op)}"><header class="dc-head"><p class="dc-kicker">Company</p><h1>{E(op)} data centers</h1><p class="dc-lead">{E(intro)}</p></header>' \
-            + sub + f'<h2>Map</h2><div class="dc-map" data-op="{E(op)}"></div><h2>Every site ({len(lst):,})</h2>' + site_list(lst, N) + "</div>" + updated()
+        co = CO["companies"].get(op)
+        if co and co.get("ttm"):
+            intro += f" It spent {bn(co['ttm']['capex'])} on buildings and equipment in the 12 months to {qlabel(co['ttm']['end'])}."
+        body = crumbs(items[:-1] + [(op, None)]) + f'<div class="dc-company" data-op="{E(op)}" data-alias="{E("|".join(sorted(ALIAS.get(op, set()))))}"><header class="dc-head"><p class="dc-kicker">Company</p><h1>{E(op)} data centers</h1><p class="dc-lead">{E(intro)}</p></header>' \
+            + sub + money_html(op, co) + ai_html(op, ai, N) + f'<h2>Map</h2><div class="dc-map" data-op="{E(op)}"></div><h2>Every site ({len(lst):,})</h2>' + site_list(lst, N) + "</div>" + updated()
         desc = f"Every {op} data center we can find: {len(lst):,} sites in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}, on a map with their power and location."
         files[f] = page(sh, f, f"{op} data centers: locations and map | Only Data Centers", desc, body,
                         [{"@context": "https://schema.org", "@type": "Organization", "name": op, "url": BASE + f}, bc_ld(items)])
@@ -290,7 +367,7 @@ def main():
     ops = collections.Counter(r["operator"] for r in rows if r["operator"] in N["company"])
     body = crumbs([("Home", "index.html"), ("Companies", None)]) + '<header class="dc-head"><p class="dc-kicker">Directory</p><h1>Data center companies</h1>' \
         f'<p class="dc-lead">{len(ops):,} companies that run two or more of the sites in our catalogue, from the cloud giants to local operators.</p></header>' \
-        '<p class="dc-chips">' + "".join(f'<a href="{N["company"][o]}">{E(o)} <b>{n}</b></a>' for o, n in ops.most_common()) + "</p>" + updated()
+        + race_html(N) + '<h2>Every company</h2><p class="dc-chips">' + "".join(f'<a href="{N["company"][o]}">{E(o)} <b>{n}</b></a>' for o, n in ops.most_common()) + "</p>" + updated()
     files["companies.html"] = page(sh, "companies.html", "Data center companies and operators | Only Data Centers",
                                    f"{len(ops):,} data center companies and operators, each with its sites on a map.", body, [bc_ld([("Home", "index.html"), ("Companies", "companies.html")])])
     for f, h in files.items():

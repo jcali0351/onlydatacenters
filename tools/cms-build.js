@@ -83,7 +83,7 @@
         " giant AI campuses being built right now, with their power, chips and costs.",
       button_text: "Explore the map", button_link: "map", call_button: false }),
     nb("html", { html: '<div class="dc-stats"></div>' }),
-    nb("html", { html: "<h2>The map</h2><p>Every data center site we can find. Violet circles are the frontier AI campuses, sized by power; blue dots are data centers; amber ones are still being built. Click any of them for its record.</p><div class=\"dc-map\"></div>" }),
+    nb("html", { html: '<section class="dc-globe-sec"><div class="dc-globe-head"><p class="dc-kicker">Live 3D globe</p><h2>Every data center on Earth</h2><p>' + fmt(S.total) + " data center sites in " + S.countries.length + ' countries, with the largest AI campuses glowing violet and sized by power. Spin it, zoom in and click any point for its page.</p><p class="dc-globe-links"><a href="map.html">Open the full map</a><a href="ai.html">The AI campuses</a></p></div><div class="dc-globe"></div></section>' }),
     nb("columns", { heading: "Inside Only Data Centers", style: "cards", areas: [
       { heading: "The AI campuses", text: "<p>The " + S.ai + " largest AI data centers on Earth: " + gw(S.ai_power_mw) + " running today and " + gw(S.ai_power_mw_planned) + " when they are finished, with their chips, owners, costs and how they were built.</p>", button_text: "See the AI campuses", button_link: "ai" },
       { heading: "The directory", text: "<p>Search every site by name, company or place, and filter by country, operator and status. Each site has its own record with its size, power, neighbours and sources.</p>", button_text: "Open the directory", button_link: "directory" },

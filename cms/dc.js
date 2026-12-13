@@ -217,7 +217,7 @@
         const homes = (v) => v ? "about " + fmt(Math.round(v * 1000 / HOME_KW / 1000) * 1000) + " U.S. homes' average use" : "";
         const facts =
           row("Company", esc(r.op || (e && e.owner[0] && e.owner[0].name) || "")) +
-          (e ? row("Owner", who(e.owner)) + row("Used by", who(e.users)) + row("Project", esc(e.project)) : "") +
+          (e ? row("Owner", who(e.owner)) + row("Used by", who(e.users)) + row("Project", esc((e.project || "").replace(/\s*#\w+/g, ""))) : "") +
           row("Status", esc(r.status)) +
           row("Location", esc(where) + (s.address ? "<br>" + esc(s.address) + (s.city ? ", " + esc(s.city) : "") : ""), r.approx ? "Placed at the town or county: the exact site isn't public." : "") +
           (e ? row("Power today", mw(e.power_mw), homes(e.power_mw)) + row("Power when finished", mw(e.power_mw_planned), homes(e.power_mw_planned)) +

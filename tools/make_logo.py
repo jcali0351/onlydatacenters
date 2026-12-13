@@ -35,7 +35,7 @@ w600.save(os.path.join(B, "logo-600.png"), optimize=True)
 print("logo", logo.size, "-> 600 x", w600.height)
 
 # the towers and ring: the left part of the artwork, up to where the wordmark starts
-icon = crop(im.crop((0, 0, 752, im.height)), pad=4)
+icon = crop(im.crop((0, 0, 712, im.height)), pad=4)
 side = max(icon.size)
 sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
 sq.paste(icon, ((side - icon.width) // 2, (side - icon.height) // 2), icon)

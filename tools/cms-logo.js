@@ -43,8 +43,10 @@
     say("uploaded " + title + " " + media[title]);
     return media[title];
   }
-  const logo = await upload("only-data-centers-logo", "img/brand/logo-600.png", "Only Data Centers", "Only Data Centers logo");
-  const card = await upload("only-data-centers-card", "img/brand/og.png", "Only Data Centers: data centers and AI, mapped", "The Only Data Centers logo");
+  // a new version of the artwork gets new titles (ODC.v), so the library keeps the old files and the new ones go up
+  const V = O.v || "v2";
+  const logo = await upload("only-data-centers-logo-" + V, "img/brand/logo-600.png", "Only Data Centers", "Only Data Centers logo");
+  const card = await upload("only-data-centers-card-" + V, "img/brand/og.png", "Only Data Centers: data centers and AI, mapped", "The Only Data Centers logo");
 
   // 2. profile and header
   const biz = (await (await fetch("/sites/" + sid + "/business")).text()).match(/<script id="biz-data" type="application\/json">([\s\S]*?)<\/script>/);
@@ -67,7 +69,7 @@
     await put(path, block(live, await (await raw(src)).text()));
   }
   await put("brand/logo.svg", await (await raw("img/brand/logo.svg")).text());
-  await put("favicon.svg", await (await raw("img/brand/favicon.svg")).text());
+  if (!O.keepIcon) await put("favicon.svg", await (await raw("img/brand/favicon.svg")).text());   // keepIcon: leave the live tab icon alone
   const layoutText = async () => (new DOMParser().parseFromString(await (await fetch("/templates/" + TPL + "?file=layout.html.j2", { cache: "no-store" })).text(), "text/html").querySelector("textarea") || {}).value || "";
   const NL = String.fromCharCode(10);
   async function setHead(extra) {
@@ -88,8 +90,9 @@
     const bd = new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + P.about, { cache: "no-store" })).text(), "text/html");
     const blocks = JSON.parse((bd.querySelector("#builder-data") || {}).textContent || "{}").blocks || [];
     if (blocks.length && !blocks.some((b) => b.type === "image" && String((b.data || {}).image) === String(card))) {
-      blocks.push(nb("image", { image: String(card), caption: "The Only Data Centers logo", width: "narrow" }));
-      await api("PATCH", "/api/pages/" + P.about, { blocks });
+      const keep = blocks.filter((b) => !(b.type === "image" && (b.data || {}).caption === "The Only Data Centers logo"));   // replace an older logo picture
+      keep.push(nb("image", { image: String(card), caption: "The Only Data Centers logo", width: "narrow" }));
+      await api("PATCH", "/api/pages/" + P.about, { blocks: keep });
       say("About page: logo picture");
     }
   }

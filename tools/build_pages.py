@@ -1,0 +1,317 @@
+"""Real, indexable HTML pages for every site, country, U.S. state, U.S. county and company -> data/pages/ (gitignored),
+wrapped in the live site's own header, footer, styles and scripts, plus sitemaps, robots.txt and data/site/pages.json
+(the address of each page, for the site's own links). The interactive record, place and company views still load on top
+(dc.js reads the data- attributes), so people get the maps and search engines get the text.
+
+  python tools/build_pages.py              build data/pages/ from data/site/ and the live shell
+  python tools/build_pages.py --pack OUT   also pack them as a tar for the template folder (see README: publish pages)
+
+Run after build_catalog.py, build_context.py and build_ai.py.
+"""
+import collections, datetime, html, json, math, os, re, sys, tarfile, unicodedata, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "data", "site")
+OUT = os.path.join(ROOT, "data", "pages")
+BASE = "https://onlydatacenters.tenshisystems.com/"
+UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com)"
+TODAY = datetime.date.today().isoformat()
+US = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+      "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa",
+      "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+      "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey",
+      "NM": "New Mexico", "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
+      "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+      "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming", "PR": "Puerto Rico"}
+MIXN = [("coal", "coal"), ("gas", "gas"), ("oil", "oil"), ("nuclear", "nuclear"), ("hydro", "hydro"), ("wind", "wind"), ("solar", "solar"),
+        ("biofuel", "bioenergy"), ("other_renewables", "other renewables")]
+
+E = lambda s: html.escape(str(s if s is not None else ""), quote=True)
+def slugify(s):
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:80] or "x"
+def fmt(n, d=0):
+    return f"{n:,.{d}f}"
+def mw(v):
+    return "" if not v else (f"{v / 1000:,.2f} GW" if v >= 1000 else f"{v:,.0f} MW")
+def km(a, b, c, d):
+    la1, lo1, la2, lo2 = map(math.radians, (a, b, c, d))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(min(1, h)))
+
+# ------------------------------------------------------------------ data
+def load():
+    pts = json.load(open(os.path.join(SITE, "points.json"), encoding="utf-8"))
+    c = {k: i for i, k in enumerate(pts["cols"])}
+    rows = [{k: r[i] for k, i in c.items()} for r in pts["rows"]]
+    summ = json.load(open(os.path.join(SITE, "summary.json"), encoding="utf-8"))
+    grid = json.load(open(os.path.join(SITE, "grid.json"), encoding="utf-8"))
+    ai = {e["slug"]: e for e in json.load(open(os.path.join(SITE, "ai.json"), encoding="utf-8"))}
+    recs, ctx = {}, {}
+    for cc in {r["cc"] or "XX" for r in rows}:
+        for s in json.load(open(os.path.join(SITE, "sites", cc + ".json"), encoding="utf-8")):
+            recs[s["id"]] = s
+        p = os.path.join(SITE, "ctx", cc + ".json")
+        if os.path.exists(p):
+            ctx.update(json.load(open(p, encoding="utf-8")))
+    return pts, rows, summ, grid, ai, recs, ctx
+
+def names(rows, summ, recs):
+    """file name for every page"""
+    cn = summ["country_names"]
+    site = {r["id"]: "data-center-" + recs.get(r["id"], {}).get("slug", slugify(r["name"])) + ".html" for r in rows}
+    state = {st: "data-centers-in-" + slugify(US[st]) + ".html" for st in US}
+    country = {}
+    for cc, name in cn.items():
+        f = "data-centers-in-" + slugify(name) + ".html"
+        if f in state.values():
+            f = "data-centers-in-" + slugify(name) + "-country.html"
+        country[cc] = f
+    county = {}
+    for r in rows:
+        if r["cc"] == "US" and r["county"] and r["state"] in US:
+            county[(r["state"], r["county"])] = "data-centers-in-" + slugify(r["county"] + " " + US[r["state"]]) + ".html"
+    ops = collections.Counter(r["operator"] for r in rows if r["operator"])
+    company = {o: slugify(o) + "-data-centers.html" for o, n in ops.items() if n >= 2}
+    return {"site": site, "state": state, "country": country, "county": county, "company": company}
+
+# ------------------------------------------------------------------ the shell
+def shell():
+    req = urllib.request.Request(BASE + "site.html", headers={"User-Agent": UA})
+    s = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    s = re.sub(r"<title>[\s\S]*?</title>", "", s, flags=re.I)
+    s = re.sub(r'<meta\s+(name="description"|property="og:(title|description|url|image|image:alt|image:width|image:height|type)"|name="twitter:[a-z]+")[^>]*>\s*', "", s, flags=re.I)
+    s = re.sub(r'<link rel="canonical"[^>]*>\s*', "", s, flags=re.I)
+    s = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>', "", s, flags=re.I)
+    s = re.sub(r'(href|src)="(style\.css|site\.js)\?v=[^"]*"', r'\1="\2"', s)
+    m = re.search(r"(<main\b[^>]*>)[\s\S]*?(</main>)", s)
+    if not m or "</head>" not in s:
+        raise SystemExit("the live page doesn't look like a site page")
+    return s, m
+
+def page(sh, f, title, desc, body, ld=None, image=None):
+    s, m = sh
+    head = (f"<title>{E(title)}</title>\n<meta name=\"description\" content=\"{E(desc)}\">\n<link rel=\"canonical\" href=\"{BASE}{f}\">\n"
+            f"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"{E(title.replace(' | Only Data Centers', ''))}\">\n"
+            f"<meta property=\"og:description\" content=\"{E(desc)}\">\n<meta property=\"og:url\" content=\"{BASE}{f}\">\n"
+            + (f"<meta property=\"og:image\" content=\"{E(image)}\">\n" if image else "")
+            + "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
+            + "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n" for x in (ld or [])))
+    out = s[: m.start()] + m.group(1) + '<div class="wrap">' + body + "</div>" + m.group(2) + s[m.end():]
+    return out.replace("</head>", head + "</head>", 1)
+
+def crumbs(items):
+    return '<nav class="dc-crumbs">' + " / ".join(f'<a href="{E(u)}">{E(t)}</a>' if u else E(t) for t, u in items) + "</nav>"
+def bc_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
+            [{"@type": "ListItem", "position": i + 1, "name": t, "item": BASE + u} for i, (t, u) in enumerate(items) if u] }
+def site_list(rows, N, limit=None):
+    rows = sorted(rows, key=lambda r: (-(r["power_mw"] or 0), -(r["area_m2"] or 0), r["name"]))
+    lim = rows[:limit] if limit else rows
+    return '<ul class="dc-seo-list">' + "".join(
+        f'<li><a href="{N["site"][r["id"]]}">{E(r["name"])}</a><span>{E(r["operator"] or "")}{" · " + E(r["town"]) if r.get("town") else ""}'
+        f'{" · " + mw(r["power_mw"]) if r["power_mw"] else ""}{" · AI campus" if "a" in r["flags"] else ""}</span></li>' for r in lim) + "</ul>"
+def updated(note=""):
+    return f'<p class="dc-small dc-updated">Last updated {TODAY}{". " + note if note else ""}. <a href="methodology.html">How this is built</a> · <a href="contact.html">Suggest a correction</a></p>'
+
+# ------------------------------------------------------------------ site pages
+def site_page(r, s, cx, e, G, N, near, cname):
+    stname = US.get(r["state"], r["state"]) if r["cc"] == "US" else r["state"]
+    where = ", ".join(x for x in dict.fromkeys([r["county"], stname, cname]) if x)
+    kind = "AI data center campus" if e else "data center"
+    desc = f'{r["name"]}{", operated by " + r["operator"] + "," if r["operator"] else ""} is {"an" if e else "a"} {kind} in {where}.'
+    if e and e.get("power_mw_planned"):
+        desc += f' Planned power: {mw(e["power_mw_planned"])}.'
+    if cx.get("town"):
+        desc += f' Near {cx["town"]["name"]}.'
+    items = [("Home", "index.html"), (cname, N["country"].get(r["cc"]))]
+    if r["cc"] == "US" and r["state"] in US:
+        items.append((stname, N["state"][r["state"]]))
+        if r["county"] and (r["state"], r["county"]) in N["county"]:
+            items.append((r["county"], N["county"][(r["state"], r["county"])]))
+    items.append((r["name"], N["site"][r["id"]]))
+    rows = []
+    add = lambda k, v: rows.append(f"<tr><th>{k}</th><td>{v}</td></tr>") if v else None
+    op = r["operator"]
+    add("Company", f'<a href="{N["company"][op]}">{E(op)}</a>' if op in N["company"] else E(op))
+    if e:
+        add("Owner", E(", ".join(o["name"] for o in e["owner"])))
+        add("Used by", E(", ".join(o["name"] for o in e["users"])))
+    add("Status", E(r["status"]))
+    if cx.get("town"):
+        add("Nearest town", f'{E(cx["town"]["name"])}, {fmt(cx["town"]["km"], 1)} km')
+    add("Location", E(where) + (("<br>" + E(s.get("address", ""))) if s.get("address") else "") + (" (approximate)" if "~" in r["flags"] else ""))
+    if e:
+        add("Power today", mw(e.get("power_mw")))
+        add("Power when finished", mw(e.get("power_mw_planned")))
+        if e.get("h100e"):
+            add("AI computing power", f'about {fmt(round(e["h100e"], -3))} H100-equivalents')
+        add("Chips", E(", ".join(e.get("chips_all") or [])))
+        if e.get("capex_busd"):
+            add("Capital cost", f'about ${fmt(e["capex_busd"], 1)} billion' + (f', about ${fmt(e["capex_busd_planned"], 1)} billion when finished' if (e.get("capex_busd_planned") or 0) > e["capex_busd"] * 1.05 else ""))
+    if s.get("area_m2"):
+        add("Footprint", f'{fmt(round(s["area_m2"] * 10.7639, -3))} sq ft ({fmt(s["area_m2"])} m²)')
+    add("Buildings mapped", fmt(s["buildings"]) if s.get("buildings") else "")
+    add("Opened", E(s.get("opened", "")))
+    add("Also known as", E(" · ".join(s.get("aka", []))))
+    ctxp = []
+    if cx.get("substation"):
+        sb = cx["substation"]
+        ctxp.append(f'The nearest transmission substation{" (" + E(sb["name"]) + ")" if sb.get("name") else ""} is {sb["kv"]} kV, {fmt(sb["km"], 1)} km away.')
+    if cx.get("plants"):
+        pl = cx["plants"]
+        top = ", ".join(f'{E(x["name"])} ({E(x["source"]).lower()}, {fmt(x["mw"])} MW)' for x in pl["top"][:3])
+        ctxp.append(f'There are {pl["count"]} power plants of 1 MW or more within 50 km, about {mw(pl["mw"])} in all, including {top}.')
+    g = (G["us_states"].get(r["state"]) if r["cc"] == "US" else None) or G["countries"].get(r["cc"])
+    if g and g.get("mix"):
+        mix = sorted(((g["mix"].get(k) or 0, n) for k, n in MIXN), reverse=True)[:3]
+        ctxp.append(f'{E(stname if r["cc"] == "US" else cname)} got {fmt(g["low_carbon"], 0)}% of its electricity from low-carbon sources in {g["year"]}; the largest sources were '
+                    + ", ".join(f"{n} ({v:.0f}%)" for v, n in mix) + ".")
+        if g.get("price", {}).get("residential"):
+            p = g["price"]
+            ctxp.append(f'Average electricity prices this year: {p["residential"]:.1f}¢ per kWh for homes and {p["industrial"]:.1f}¢ for industry.')
+    if cx.get("water"):
+        w = cx["water"]
+        ctxp.append(f'Water stress in the area is {E(w["stress"]).lower()} today and projected to be {E(w["stress_2050"]).lower()} by 2050 (WRI Aqueduct).')
+    if cx.get("county") and r["county"]:
+        k = cx["county"]
+        ctxp.append(f'{E(r["county"])} has about {fmt(k["pop"] or 0)} residents' + (f' and a median household income of ${fmt(k["income"])}' if k.get("income") else "") + ".")
+    tl = ""
+    if e and e.get("timeline"):
+        tl = "<h2>How it was built</h2><ol class=\"dc-timeline\">" + "".join(
+            f'<li><time>{E(t["date"])}{" · projected" if t["projected"] else ""}</time><p>{E(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t["note"]))}</p></li>' for t in e["timeline"]) + "</ol>"
+    near_html = ""
+    if near:
+        near_html = "<h2>Nearby data centers</h2>" + '<ul class="dc-seo-list">' + "".join(
+            f'<li><a href="{N["site"][x["id"]]}">{E(x["name"])}</a><span>{E(x["operator"] or "")} · {fmt(d, 1)} km</span></li>' for x, d in near) + "</ul>"
+    src = [f'<li><a href="https://www.openstreetmap.org/{ {"n": "node", "w": "way", "r": "relation"}[o[0]] }/{o[1:]}" rel="noopener">OpenStreetMap {E(o)}</a></li>' for o in s.get("osm", [])[:6]]
+    if e:
+        src.append('<li><a href="https://epoch.ai/data/ai-data-centers" rel="noopener">Epoch AI, AI data centers</a> (CC BY 4.0)</li>')
+        src += [f'<li><a href="{E(x["url"])}" rel="nofollow noopener">{E(x["title"])}</a></li>' for x in (e.get("sources") or [])[:8]]
+    body = (crumbs(items[:-1] + [(r["name"], None)]) +
+            f'<div class="dc-record" data-id="{E(r["id"])}"><header class="dc-head"><p class="dc-kicker">{"AI campus · " if e else "Data center · "}{E(where)}</p><h1>{E(r["name"])}</h1>'
+            f'<p class="dc-lead">{E(desc)}</p></header><table class="dc-facts">{"".join(rows)}</table>'
+            + ("<h2>Why here: power, water and people</h2>" + "".join(f"<p>{x}</p>" for x in ctxp) if ctxp else "")
+            + tl + near_html + "<h2>Sources</h2><ul class=\"dc-sources\">" + "".join(src) + "</ul></div>" + updated())
+    ld = [{"@context": "https://schema.org", "@type": "Place", "name": r["name"], "description": desc, "url": BASE + N["site"][r["id"]],
+           "geo": {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lon"]},
+           "address": {"@type": "PostalAddress", "addressLocality": (cx.get("town") or {}).get("name", ""), "addressRegion": stname or "", "addressCountry": r["cc"]}},
+          bc_ld(items)]
+    return f'{r["name"]}: {kind} in {where} | Only Data Centers', desc, body, ld
+
+# ------------------------------------------------------------------ place and company pages
+def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None, gkey=None):
+    ai = [r for r in rows if "a" in r["flags"]]
+    ops = collections.Counter(r["operator"] for r in rows if r["operator"]).most_common(12)
+    desc = f'{len(rows):,} data center sites in {title_place}' + (f', including {len(ai)} AI campuses' if ai else "") + ", on a map with their operators, power and the local grid."
+    body = crumbs(items[:-1] + [(items[-1][0], None)]) + f'<div class="dc-place" {data_attrs}><header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>{E(title_place)}</h1>' \
+        f'<p class="dc-lead">{E(intro)}</p></header>'
+    if ops:
+        body += "<h2>Biggest operators</h2><p class=\"dc-chips\">" + "".join(
+            (f'<a href="{N["company"][o]}">{E(o)} <b>{n}</b></a>' if o in N["company"] else f"<span>{E(o)} <b>{n}</b></span>") for o, n in ops) + "</p>"
+    if sub:
+        body += sub
+    body += f"<h2>Every site ({len(rows):,})</h2>" + site_list(rows, N) + "</div>" + updated()
+    return f"Data centers in {title_place}: map and directory | Only Data Centers", desc, body, [bc_ld(items)]
+
+def main():
+    pts, rows, summ, G, ai, recs, ctx = load()
+    N = names(rows, summ, recs)
+    cn = summ["country_names"]
+    sh = shell()
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):
+        os.remove(os.path.join(OUT, f))
+    files = {}
+    # nearby: a coarse grid
+    cells = collections.defaultdict(list)
+    for r in rows:
+        cells[(round(r["lat"]), round(r["lon"]))].append(r)
+    for r in rows:
+        cand = [x for dy in (-1, 0, 1) for dx in (-1, 0, 1) for x in cells.get((round(r["lat"]) + dy, round(r["lon"]) + dx), []) if x["id"] != r["id"]]
+        near = sorted(((x, km(r["lat"], r["lon"], x["lat"], x["lon"])) for x in cand), key=lambda p: p[1])
+        near = [p for p in near if p[1] <= 50][:10]
+        s = recs.get(r["id"], {})
+        e = ai.get(s.get("ai")) if s.get("ai") else None
+        t, d, b, ld = site_page(r, s, ctx.get(r["id"], {}), e, G, N, near, cn.get(r["cc"], r["cc"]))
+        files[N["site"][r["id"]]] = page(sh, N["site"][r["id"]], t, d, b, ld)
+    # countries
+    by_cc = collections.defaultdict(list)
+    for r in rows:
+        by_cc[r["cc"]].append(r)
+    for cc, lst in by_cc.items():
+        if cc not in N["country"]:
+            continue
+        name = cn[cc]
+        sub = ""
+        if cc == "US":
+            st = collections.Counter(r["state"] for r in lst if r["state"] in US)
+            sub = "<h2>By state</h2><p class=\"dc-chips\">" + "".join(f'<a href="{N["state"][k]}">{E(US[k])} <b>{n}</b></a>' for k, n in sorted(st.items(), key=lambda x: -x[1])) + "</p>"
+            lst_show = [r for r in lst if "a" in r["flags"]]
+            items = [("Home", "index.html"), (name, N["country"][cc])]
+            t, d, b, ld = place_page(name, lst, N, items, f'data-cc="{cc}"', f"Every data center we can find in the United States, by state, with the AI campuses being built.", sub)
+            b = b.replace(f"<h2>Every site ({len(lst):,})</h2>" + site_list(lst, N), "<h2>AI campuses</h2>" + site_list(lst_show, N))
+        else:
+            items = [("Home", "index.html"), (name, N["country"][cc])]
+            t, d, b, ld = place_page(name, lst, N, items, f'data-cc="{cc}"', f"Every data center we can find in {name}, with its operator, size and power.")
+        files[N["country"][cc]] = page(sh, N["country"][cc], t, d, b, ld)
+    # U.S. states and counties
+    us = by_cc.get("US", [])
+    for st, name in US.items():
+        lst = [r for r in us if r["state"] == st]
+        if not lst:
+            continue
+        co = collections.Counter(r["county"] for r in lst if r["county"])
+        sub = "<h2>By county</h2><p class=\"dc-chips\">" + "".join(f'<a href="{N["county"][(st, k)]}">{E(k)} <b>{n}</b></a>' for k, n in co.most_common()) + "</p>"
+        g = G["us_states"].get(st, {})
+        intro = f"Every data center we can find in {name}." + (f' {name} got {fmt(g["low_carbon"], 0)}% of its electricity from low-carbon sources in {g["year"]}.' if g.get("low_carbon") is not None else "")
+        items = [("Home", "index.html"), ("United States", N["country"]["US"]), (name, N["state"][st])]
+        t, d, b, ld = place_page(name, lst, N, items, f'data-cc="US" data-st="{st}"', intro, sub)
+        files[N["state"][st]] = page(sh, N["state"][st], t, d, b, ld)
+        for cty in co:
+            l2 = [r for r in lst if r["county"] == cty]
+            items2 = items + [(cty, N["county"][(st, cty)])]
+            t, d, b, ld = place_page(f"{cty}, {name}", l2, N, items2, f'data-cc="US" data-st="{st}" data-county="{E(cty)}"', f"Every data center we can find in {cty}, {name}.")
+            files[N["county"][(st, cty)]] = page(sh, N["county"][(st, cty)], t, d, b, ld)
+    # companies
+    for op, f in N["company"].items():
+        lst = [r for r in rows if r["operator"] == op]
+        ccs = collections.Counter(cn.get(r["cc"], r["cc"]) for r in lst)
+        ai_mw = sum(r["power_mw"] or 0 for r in lst if "a" in r["flags"])
+        intro = f"{op} runs {len(lst):,} of the data center sites in our catalogue, in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}" + (f", with about {mw(ai_mw)} planned at its AI campuses" if ai_mw else "") + "."
+        sub = "<h2>Where</h2><p class=\"dc-chips\">" + "".join(f"<span>{E(k)} <b>{n}</b></span>" for k, n in ccs.most_common(20)) + "</p>"
+        items = [("Home", "index.html"), ("Companies", "companies.html"), (op, f)]
+        body = crumbs(items[:-1] + [(op, None)]) + f'<div class="dc-company" data-op="{E(op)}"><header class="dc-head"><p class="dc-kicker">Company</p><h1>{E(op)} data centers</h1><p class="dc-lead">{E(intro)}</p></header>' \
+            + sub + f'<h2>Map</h2><div class="dc-map" data-op="{E(op)}"></div><h2>Every site ({len(lst):,})</h2>' + site_list(lst, N) + "</div>" + updated()
+        desc = f"Every {op} data center we can find: {len(lst):,} sites in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}, on a map with their power and location."
+        files[f] = page(sh, f, f"{op} data centers: locations and map | Only Data Centers", desc, body,
+                        [{"@context": "https://schema.org", "@type": "Organization", "name": op, "url": BASE + f}, bc_ld(items)])
+    # the companies index
+    ops = collections.Counter(r["operator"] for r in rows if r["operator"] in N["company"])
+    body = crumbs([("Home", "index.html"), ("Companies", None)]) + '<header class="dc-head"><p class="dc-kicker">Directory</p><h1>Data center companies</h1>' \
+        f'<p class="dc-lead">{len(ops):,} companies that run two or more of the sites in our catalogue, from the cloud giants to local operators.</p></header>' \
+        '<p class="dc-chips">' + "".join(f'<a href="{N["company"][o]}">{E(o)} <b>{n}</b></a>' for o, n in ops.most_common()) + "</p>" + updated()
+    files["companies.html"] = page(sh, "companies.html", "Data center companies and operators | Only Data Centers",
+                                   f"{len(ops):,} data center companies and operators, each with its sites on a map.", body, [bc_ld([("Home", "index.html"), ("Companies", "companies.html")])])
+    for f, h in files.items():
+        open(os.path.join(OUT, f), "w", encoding="utf-8").write(h)
+    # sitemaps and robots.txt
+    groups = {"sitemap-sites.txt": [f for f in files if f.startswith("data-center-")],
+              "sitemap-places.txt": [f for f in files if f.startswith("data-centers-in-")],
+              "sitemap-companies.txt": [f for f in files if f.endswith("-data-centers.html") or f == "companies.html"]}
+    for g, lst in groups.items():
+        open(os.path.join(OUT, g), "w", encoding="utf-8").write("\n".join(BASE + f for f in sorted(lst)) + "\n")
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n" + "".join(f"Sitemap: {BASE}{g}\n" for g in groups))
+    # the pages' addresses, for dc.js
+    pages = {"site": N["site"], "state": N["state"], "country": N["country"], "county": {f"{k[0]}|{k[1]}": v for k, v in N["county"].items()}, "company": N["company"]}
+    json.dump(pages, open(os.path.join(SITE, "pages.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(files):,} pages ({sum(len(v) for v in groups.values()):,} in sitemaps), {sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)) / 1e6:.1f} MB")
+    if "--pack" in sys.argv:
+        out = sys.argv[sys.argv.index("--pack") + 1]
+        with tarfile.open(out, "w") as t:
+            for f in os.listdir(OUT):
+                t.add(os.path.join(OUT, f), arcname=f)
+        print("packed", out)
+
+if __name__ == "__main__":
+    main()

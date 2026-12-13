@@ -42,7 +42,8 @@
   // ------------------------------------------------------------------ the catalogue
   let DATA = null;
   function load() {
-    return DATA || (DATA = Promise.all([getJSON("points.json"), getJSON("summary.json")]).then(([p, s]) => {
+    return DATA || (DATA = Promise.all([getJSON("points.json"), getJSON("summary.json"), getJSON("pages.json").catch(() => null)]).then(([p, s, pg]) => {
+      PAGES = pg;
       const c = {}; p.cols.forEach((k, i) => (c[k] = i));
       const rows = p.rows.map((r) => ({ id: r[c.id], lat: r[c.lat], lon: r[c.lon], name: r[c.name], op: r[c.operator], cc: r[c.cc], st: r[c.state],
         county: r[c.county], area: r[c.area_m2], status: r[c.status], ai: r[c.flags].includes("a"), approx: r[c.flags].includes("~"), named: r[c.flags].includes("n"), mw: r[c.power_mw], town: c.town != null ? r[c.town] || "" : "" }));
@@ -55,8 +56,18 @@
     const st = r.cc === "US" ? US[r.st] || r.st : r.st;
     return [r.county, st, cname(D, r.cc)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
   }
-  const siteUrl = (id) => "site.html?id=" + encodeURIComponent(id);
-  const placeUrl = (cc, st, county) => "place.html?cc=" + cc + (st ? "&st=" + encodeURIComponent(st) : "") + (county ? "&county=" + encodeURIComponent(county) : "");
+  // the real pages built by tools/build_pages.py (dc/pages.json); the query-string pages are the fallback
+  let PAGES = null;
+  const siteUrl = (id) => (PAGES && PAGES.site[id]) || "site.html?id=" + encodeURIComponent(id);
+  const placeUrl = (cc, st, county) => {
+    if (PAGES) {
+      if (county && PAGES.county[st + "|" + county]) return PAGES.county[st + "|" + county];
+      if (!county && st && cc === "US" && PAGES.state[st]) return PAGES.state[st];
+      if (!county && !st && PAGES.country[cc]) return PAGES.country[cc];
+    }
+    return "place.html?cc=" + cc + (st ? "&st=" + encodeURIComponent(st) : "") + (county ? "&county=" + encodeURIComponent(county) : "");
+  };
+  const companyUrl = (op) => PAGES && PAGES.company[op];
   const area = (m2) => m2 ? fmt(Math.round(m2 * SQFT / 1000) * 1000) + " sq ft" : "";
   const mw = (v) => !v ? "" : v >= 1000 ? fmt(v / 1000, 2) + " GW" : fmt(v) + " MW";
 
@@ -76,7 +87,7 @@
     ["q", "cc", "op", "status"].forEach((k) => { if (bar[k] && p.get(k)) bar[k].value = p.get(k); });
     if (p.get("ai") === "1") bar.ai.checked = true;
     const read = () => ({ q: bar.q.value.trim().toLowerCase(), cc: opts.fixedCc || (bar.cc ? bar.cc.value : ""), st: opts.fixedSt || "", county: opts.fixedCounty || "",
-      op: bar.op.value, status: bar.status.value, ai: bar.ai.checked });
+      op: opts.fixedOp || bar.op.value, status: bar.status.value, ai: bar.ai.checked });
     let t;
     bar.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => onChange(read()), 150); });
     bar.addEventListener("submit", (e) => { e.preventDefault(); onChange(read()); });
@@ -106,7 +117,7 @@
     host.innerHTML = '<div class="dc-loading">Loading the map…</div>';
     Promise.all([load(), leaflet()]).then(([D, L]) => {
       host.innerHTML = "";
-      const read = opts.noFilters ? () => ({ cc: opts.fixedCc || "", st: opts.fixedSt || "", county: opts.fixedCounty || "" }) : filterBar(D, host, opts, draw);
+      const read = opts.noFilters ? () => ({ cc: opts.fixedCc || "", st: opts.fixedSt || "", county: opts.fixedCounty || "", op: opts.fixedOp || "" }) : filterBar(D, host, opts, draw);
       const box = document.createElement("div"); box.className = "dc-mapbox"; host.appendChild(box);
       const legend = document.createElement("div"); legend.className = "dc-legend";
       legend.innerHTML = '<span><i class="dc-dot ai"></i>AI campus (size: power)</span><span><i class="dc-dot"></i>Data center</span><span><i class="dc-dot uc"></i>Under construction or planned</span><span class="dc-count"></span>';
@@ -199,7 +210,7 @@
       "<figcaption>Facility power over time. Solid: built; dashed: Epoch AI's projection from announced plans.</figcaption></figure>";
   }
   function record(host) {
-    const id = params().get("id");
+    const id = params().get("id") || host.getAttribute("data-id");
     if (!id) return;
     host.innerHTML = '<div class="dc-loading">Loading the record…</div>';
     load().then((D) => {
@@ -218,7 +229,7 @@
         if (meta) meta.setAttribute("content", desc);
         const homes = (v) => v ? "about " + fmt(Math.round(v * 1000 / HOME_KW / 1000) * 1000) + " U.S. homes' average use" : "";
         const facts =
-          row("Company", esc(r.op || (e && e.owner[0] && e.owner[0].name) || "")) +
+          row("Company", r.op && companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op || (e && e.owner[0] && e.owner[0].name) || "")) +
           (e ? row("Owner", who(e.owner)) + row("Used by", who(e.users)) + row("Project", esc((e.project || "").replace(/\s*#\w+/g, ""))) : "") +
           row("Status", esc(r.status)) +
           row("Nearest town", cx.town ? esc(cx.town.name) + " · " + fmt(cx.town.km, 1) + " km" + (cx.town.pop ? " (pop. " + fmt(cx.town.pop) + ")" : "") : "") +
@@ -401,7 +412,8 @@
 
   // ------------------------------------------------------------------ .dc-place and .dc-places
   function placePage(host) {
-    const p = params(), cc = (p.get("cc") || "").toUpperCase(), st = p.get("st") || "", county = p.get("county") || "";
+    const p = params(), cc = (p.get("cc") || host.getAttribute("data-cc") || "").toUpperCase(), st = p.get("st") || host.getAttribute("data-st") || "",
+      county = p.get("county") || host.getAttribute("data-county") || "";
     if (!cc) return;
     load().then((D) => {
       const list = D.rows.filter((r) => r.cc === cc && (!st || r.st === st) && (!county || r.county === county));
@@ -447,8 +459,10 @@
 
   function boot() {
     $$(".dc-stats:not(.dc-done)").forEach((h) => { if (!h.closest(".dc-ai,.dc-place")) { h.classList.add("dc-done"); stats(h); } });
-    $$(".dc-map").forEach((h) => map(h, { wheel: false }));
-    $$(".dc-dir").forEach((h) => dir(h));
+    const fixed = (h) => ({ fixedCc: h.getAttribute("data-cc") || "", fixedSt: h.getAttribute("data-st") || "", fixedCounty: h.getAttribute("data-county") || "",
+      fixedOp: h.getAttribute("data-op") || "", noFilters: !!h.getAttribute("data-op") });
+    $$(".dc-map").forEach((h) => map(h, Object.assign({ wheel: false }, fixed(h))));
+    $$(".dc-dir").forEach((h) => dir(h, fixed(h)));
     $$(".dc-record").forEach(record);
     $$(".dc-ai").forEach(aiPage);
     $$(".dc-place").forEach(placePage);

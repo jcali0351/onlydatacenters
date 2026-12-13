@@ -103,3 +103,11 @@
 .dc-wchip small { font-size: .72rem; color: #5B6B7B; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .dc-wchip b { font-size: 1rem; } .dc-wchip span { font-size: .76rem; color: #5B6B7B; }
 .dc-wchip.w1 { border-color: #22C55E; } .dc-wchip.w2 { border-color: #A3E635; } .dc-wchip.w3 { border-color: #F59E0B; } .dc-wchip.w4 { border-color: #F97316; } .dc-wchip.w5 { border-color: #DC2626; }
+
+/* the real pages (tools/build_pages.py): lists of sites, last-updated line */
+.dc-seo-list { list-style: none; padding: 0; margin: .5rem 0 1.5rem; columns: 2 340px; column-gap: 2rem; }
+.dc-seo-list li { break-inside: avoid; padding: .35rem 0; border-bottom: 1px solid var(--dc-line); display: flex; flex-direction: column; }
+.dc-seo-list a { font-weight: 600; }
+.dc-seo-list span { font-size: .82rem; color: #5B6B7B; }
+.dc-chips span { display: inline-flex; gap: .35rem; align-items: center; padding: .3rem .65rem; border-radius: 999px; border: 1px solid var(--dc-line); background: #fff; font-size: .86rem; }
+.dc-updated { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--dc-line); }

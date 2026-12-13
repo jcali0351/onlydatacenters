@@ -21,3 +21,4 @@
 .dc-satcard h3 { margin: .5rem .8rem .15rem; font-size: 1.02rem; } .dc-satcard h3 a { color: #0D1B2A; text-decoration: none; } .dc-satcard h3 a:hover { color: #0068E8; text-decoration: underline; }
 .dc-satcard p { margin: 0 .8rem .8rem; font-size: .82rem; color: #5B6B7B; }
 @media (prefers-reduced-motion: reduce) { .dc-sat .stage img { transition: none; } }
+.dc-satrec { scroll-margin-top: 96px; }

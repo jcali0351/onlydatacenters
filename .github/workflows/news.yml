@@ -1,5 +1,5 @@
 # The data center news feed: twice a day, tools/news.py adds new headlines (GDELT, or Google News search feeds when GDELT
-# refuses) to data/news/news.json. The site reads that file straight from GitHub, so no CMS deploy is needed.
+# refuses) to data/news/news.json, then tools/projects.py groups them by U.S. county into data/news/projects.json. The site reads both files straight from GitHub, so no CMS deploy is needed.
 name: News feed
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [tools/news.py, .github/workflows/news.yml]
+    paths: [tools/news.py, tools/projects.py, .github/workflows/news.yml]
 
 permissions:
   contents: write
@@ -27,11 +27,13 @@ jobs:
           python-version: "3.12"
       - name: Gather headlines
         run: python tools/news.py 2d
+      - name: Group them into projects
+        run: python tools/projects.py
       - name: Commit
         run: |
           git config user.name "onlydatacenters-news"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news/news.json
+          git add data/news/news.json data/news/projects.json
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "News feed $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3; do git push && exit 0; git pull --rebase; sleep 5; done

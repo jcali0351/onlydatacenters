@@ -1,7 +1,7 @@
 /* Only Data Centers: the pipeline and the news -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-pipeline.js")).text())
-   Adds cms/pipeline.js and cms/pipeline.css to the template as the PIPE block, the pipeline and news pages, the latest
+   Adds cms/pipeline.js and cms/pipeline.css to the template as the PIPE block, the pipeline, news and projects pages, the latest
    news on the homepage, and the menu and footer (the same menu cms-build.js and cms-ai.js write). The news itself is read
    from GitHub (data/news/news.json, refreshed by .github/workflows/news.yml), so raw.githubusercontent.com is allowed. */
 (async () => {
@@ -49,7 +49,10 @@
   await page("news", "News",
     '<p class="dc-kicker">Updated daily</p><h1>Data center news</h1><p class="dc-lead">Headlines about data centers from around the world, sorted by what they are about: approvals, votes and hearings, opposition, pauses, power, water and new projects. Filter by U.S. state or company.</p><div class="dc-news"></div>',
     "Data center news: approvals, votes, power and water", "Daily data center headlines tagged by topic, state and company: approvals, local votes, moratoriums, power deals, water and new projects.");
-  say("pages: pipeline, news");
+  await page("projects", "Proposed projects",
+    '<p class="dc-kicker">Updated daily</p><h1>Proposed data center projects</h1><p class="dc-lead">Where data centers are being proposed, debated, approved or paused across the United States, county by county, gathered from the news. Each place shows the companies, investment, power and land the headlines name, and the headlines themselves.</p><div class="dc-projects"></div>',
+    "Proposed data center projects in the U.S., county by county", "A daily map of proposed U.S. data center projects: approvals, votes, moratoriums and opposition by county, with the investment, power and acreage named in the news.");
+  say("pages: pipeline, news, projects");
 
   // 3. the homepage: the latest news after the map
   const bd = new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + P.index, { cache: "no-store" })).text(), "text/html");
@@ -65,7 +68,7 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
   ch.header.links = L([["Home", "index"], ["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"], ["Contact", "contact"]]);
-  ch.footer.columns = [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["Places", "places"], ["Companies", "companies"]]) },
+  ch.footer.columns = [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["Places", "places"], ["Companies", "companies"]]) },
     { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Glossary", "glossary"]]) },
     { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);

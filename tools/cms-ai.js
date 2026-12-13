@@ -3,7 +3,7 @@
      eval(await (await fetch(ODC.raw + "tools/cms-ai.js")).text())
    Adds the AI hub's data files and script (cms/ai.js, cms/ai.css, appended to the template as the AIHUB block), the hub,
    eight explainers, the glossary and the models / chips / compute pages, and puts "AI hub" in the menu and footer.
-   Pages someone has edited in the CMS keep their text unless refresh: true. */
+   Pages someone has edited in the CMS keep their text unless refresh: true. (The CMS strips <nav>, <svg> and <header> from HTML blocks.) */
 (async () => {
   const O = Object.assign({ deploy: true, refresh: false }, window.ODC || {});
   const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;
@@ -206,7 +206,7 @@
   ];
   const letters = [...new Set(G.map((g) => g[0][0].toUpperCase()))];
   await page("glossary", "Glossary",
-    '<p class="dc-kicker">The AI hub · Reference</p><h1>Glossary</h1><p class="dc-lead">The words you will meet on this site, from accelerator to WUE.</p><nav class="ai-gloss-nav">' + letters.map((l) => '<a href="#g-' + l + '">' + l + "</a>").join("") + "</nav>" +
+    '<p class="dc-kicker">The AI hub · Reference</p><h1>Glossary</h1><p class="dc-lead">The words you will meet on this site, from accelerator to WUE.</p><p class="ai-gloss-nav">' + letters.map((l) => '<a href="#g-' + l + '">' + l + "</a>").join("") + "</p>" +
     '<dl class="ai-gloss">' + G.map((g, i) => { const l = g[0][0].toUpperCase(), first = G.findIndex((x) => x[0][0].toUpperCase() === l) === i; return "<dt" + (first ? ' id="g-' + l + '"' : "") + ">" + g[0] + "</dt><dd>" + g[1] + "</dd>"; }).join("") + "</dl>" +
     '<p><a href="ai-hub.html">← The AI hub</a></p>',
     "Glossary of data center and AI terms", "Plain-language definitions of data center and AI terms: FLOP, GPU, H100-equivalent, inference, PUE, WUE, liquid cooling and more.");

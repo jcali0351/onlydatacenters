@@ -5,11 +5,11 @@
 .style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }
 .style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #0E7490; border-bottom-color: #0E7490; background: none; }
 .top .brand { display: flex; align-items: center; }
-.top .brand img { height: 68px; width: auto; display: block; }
+.top .brand img { height: 54px; width: auto; display: block; }
 .style-bold .menu a.tc-cta, .menu a.tc-cta { background: #0E7490; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; margin-left: 12px; align-self: center; }
 .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { background: #0B5F75; color: #fff; }
 @media (max-width: 860px) {
-  .top .brand img { height: 48px; }
+  .top .brand img { height: 38px; }
   .style-bold .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); }
   .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
 }

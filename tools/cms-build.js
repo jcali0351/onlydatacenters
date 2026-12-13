@@ -137,7 +137,7 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
   ch.header = Object.assign(ch.header || {}, { enabled: true, show_name: !(ch.header || {}).logo_media, show_phone: false, menu: "custom", cta_text: "Find a data center", cta_link: "directory",
-    links: L([["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"]]) });
+    links: L([["Home", "index"], ["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"], ["Contact", "contact"]]) });
   ch.footer = Object.assign(ch.footer || {}, { enabled: true, show_contact: false,
     about: "Every data center we can find and the AI campuses being built, on one map, with a source for every fact. A free public project from Tenshi Systems.",
     columns: [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["Places", "places"]]) },

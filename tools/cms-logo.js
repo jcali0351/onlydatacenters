@@ -58,7 +58,7 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
   ch.header = Object.assign(ch.header || {}, { enabled: true, logo_media: logo, show_name: false, cta_text: "Find a data center", cta_link: "directory",
-    links: L([["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"]]) });
+    links: L([["Home", "index"], ["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"], ["Contact", "contact"]]) });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("profile and header logo " + logo);
 

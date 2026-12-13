@@ -23,7 +23,7 @@
 .dc-ni a { font-weight: 600; color: #0D1B2A; text-decoration: none; line-height: 1.35; } .dc-ni a:hover { text-decoration: underline; }
 .dc-ni small { color: #6B7B8B; font-size: .8rem; }
 .dc-ni .k { justify-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--k); border: 1px solid var(--k); border-radius: 4px; padding: 0 .35rem; }
-.dc-nd { margin-top: 1rem; font-size: .78rem; font-weight: 700; color: #0E7490; text-transform: uppercase; letter-spacing: .06em; }
-.dc-kinds a { cursor: pointer; } .dc-kinds a.on { border-color: #0E7490; background: #0E7490; color: #fff; } .dc-kinds a.on b { color: #fff; }
+.dc-nd { margin-top: 1rem; font-size: .78rem; font-weight: 700; color: #0068E8; text-transform: uppercase; letter-spacing: .06em; }
+.dc-kinds a { cursor: pointer; } .dc-kinds a.on { border-color: #0068E8; background: #0068E8; color: #fff; } .dc-kinds a.on b { color: #fff; }
 .dc-kinds i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
 .dc-recnews { margin: 1.5rem 0; }

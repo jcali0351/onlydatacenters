@@ -34,7 +34,7 @@
   const hideTip = () => { if (tip) tip.style.display = "none"; };
 
   // ------------------------------------------------------------------ the models
-  const DOM = { Language: "#8B5CF6", Multimodal: "#F59E0B", Vision: "#22D3EE", "Image generation": "#EC4899", Biology: "#10B981", Speech: "#3B82F6", Video: "#EF4444" };
+  const DOM = { Language: "#8B5CF6", Multimodal: "#F59E0B", Vision: "#38A3FF", "Image generation": "#EC4899", Biology: "#10B981", Speech: "#3B82F6", Video: "#EF4444" };
   const domColor = (d) => DOM[d] || "#94A3B8";
   const OPEN = (a) => /^Open weights/.test(a || "");
   function models(host) {
@@ -220,7 +220,7 @@
   // ------------------------------------------------------------------ explainer diagrams
   const box = (x, y, w, h, t, s, cls) => '<g class="' + (cls || "bx") + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/><text x="' + (x + w / 2) + '" y="' + (y + h / 2 - (s ? 6 : -5)) + '" class="t">' + t + "</text>" + (s ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 14) + '" class="s">' + s + "</text>" : "") + "</g>";
   const arrow = (x1, y1, x2, y2, cls) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + (cls || "ar") + '" marker-end="url(#ah)"/>';
-  const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22D3EE"/></marker></defs>';
+  const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38A3FF"/></marker></defs>';
   const FIG = {
     "fig-power": () => '<svg viewBox="0 0 980 250" role="img" aria-label="How power reaches the chips">' + DEFS +
       box(10, 70, 130, 70, "The grid", "high voltage") + arrow(140, 105, 170, 105) + box(170, 70, 130, 70, "Substation", "steps voltage down") + arrow(300, 105, 330, 105) +

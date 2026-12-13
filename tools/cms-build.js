@@ -55,8 +55,8 @@
     sid = r.site.id; say("created site " + sid);
   }
   window.ODC_SITE = sid;
-  await api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0E7490", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "space-grotesk", body: "inter" }, radius: 8, style: "bold" } })
-    .catch(() => api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0E7490", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "inter", body: "inter" }, radius: 8, style: "bold" } }));
+  await api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0068E8", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "space-grotesk", body: "inter" }, radius: 8, style: "bold" } })
+    .catch(() => api("POST", "/api/sites/" + sid + "/settings", { template: TPL, theme: { colors: { primary: "#0D1B2A", accent: "#0068E8", surface: "#F4F7FA", ink: "#0F1720" }, fonts: { heading: "inter", body: "inter" }, radius: 8, style: "bold" } }));
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
   await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "api.open-meteo.com", "api.carbonintensity.org.uk", "raw.githubusercontent.com"]))], report_only: !!st.report_only });
   if (O.leadFrom) {

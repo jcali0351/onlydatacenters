@@ -122,8 +122,8 @@
         list.forEach((r) => {
           const uc = r.status === "Under construction" || r.status === "Planned";
           const rad = r.ai ? Math.max(6, Math.min(22, Math.sqrt(r.mw || 50) * 0.55)) : 4;
-          const mk = L.circleMarker([r.lat, r.lon], { radius: rad, weight: r.ai ? 2 : 1, color: r.ai ? "#5B21B6" : uc ? "#B45309" : "#0E7490",
-            fillColor: r.ai ? "#8B5CF6" : uc ? "#F59E0B" : "#22D3EE", fillOpacity: r.ai ? 0.75 : 0.85 });
+          const mk = L.circleMarker([r.lat, r.lon], { radius: rad, weight: r.ai ? 2 : 1, color: r.ai ? "#5B21B6" : uc ? "#B45309" : "#0068E8",
+            fillColor: r.ai ? "#8B5CF6" : uc ? "#F59E0B" : "#38A3FF", fillOpacity: r.ai ? 0.75 : 0.85 });
           mk.bindPopup(() => '<div class="dc-pop"><b>' + esc(r.name) + "</b>" + (r.op ? "<span>" + esc(r.op) + "</span>" : "") + "<span>" + esc(place(D, r)) + "</span>" +
             (r.mw ? "<span>" + mw(r.mw) + (r.status === "Operating" ? "" : " planned") + "</span>" : "") + (r.approx ? '<span class="dc-small">Location approximate (town)</span>' : "") +
             '<a href="' + siteUrl(r.id) + '">Open the record →</a></div>');
@@ -260,7 +260,7 @@
         leaflet().then((L) => {
           const mm = L.map($(".dc-minimap", host), { scrollWheelZoom: false }).setView([r.lat, r.lon], r.approx ? 9 : 14);
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
-          near.forEach(([x]) => L.circleMarker([x.lat, x.lon], { radius: 5, color: "#0E7490", fillColor: "#22D3EE", fillOpacity: 0.85, weight: 1 }).bindTooltip(x.name).addTo(mm));
+          near.forEach(([x]) => L.circleMarker([x.lat, x.lon], { radius: 5, color: "#0068E8", fillColor: "#38A3FF", fillOpacity: 0.85, weight: 1 }).bindTooltip(x.name).addTo(mm));
           const fit = [[r.lat, r.lon]];
           if (cx.substation && cx.substation.ll && cx.substation.km <= 15) {
             L.circleMarker(cx.substation.ll, { radius: 7, color: "#B45309", fillColor: "#F59E0B", fillOpacity: 0.95, weight: 2 })
@@ -272,15 +272,15 @@
             fit.push(x.ll);
           });
           if (fit.length > 1 && !r.approx) mm.fitBounds(L.latLngBounds(fit).pad(0.25), { maxZoom: 14 });
-          L.circleMarker([r.lat, r.lon], { radius: 10, color: r.ai ? "#5B21B6" : "#0E7490", fillColor: r.ai ? "#8B5CF6" : "#22D3EE", fillOpacity: 0.9, weight: 2 }).bindTooltip(r.name).addTo(mm);
+          L.circleMarker([r.lat, r.lon], { radius: 10, color: r.ai ? "#5B21B6" : "#0068E8", fillColor: r.ai ? "#8B5CF6" : "#38A3FF", fillOpacity: 0.9, weight: 2 }).bindTooltip(r.name).addTo(mm);
         });
       });
     }).catch(fail(host));
   }
   // ------------------------------------------------------------------ context: why here (build_context.py)
   const MIX = [["coal", "Coal", "#4B5563"], ["gas", "Gas", "#F59E0B"], ["oil", "Oil", "#92400E"], ["nuclear", "Nuclear", "#8B5CF6"], ["hydro", "Hydro", "#3B82F6"],
-    ["wind", "Wind", "#22D3EE"], ["solar", "Solar", "#FACC15"], ["biofuel", "Bioenergy", "#10B981"], ["other_renewables", "Other renewables", "#14B8A6"]];
-  const SRCC = { Coal: "#4B5563", Gas: "#F59E0B", Oil: "#92400E", Nuclear: "#8B5CF6", Hydro: "#3B82F6", Wind: "#22D3EE", Solar: "#FACC15", Bioenergy: "#10B981", Geothermal: "#14B8A6", Battery: "#EC4899", Other: "#94A3B8" };
+    ["wind", "Wind", "#38A3FF"], ["solar", "Solar", "#FACC15"], ["biofuel", "Bioenergy", "#10B981"], ["other_renewables", "Other renewables", "#14B8A6"]];
+  const SRCC = { Coal: "#4B5563", Gas: "#F59E0B", Oil: "#92400E", Nuclear: "#8B5CF6", Hydro: "#3B82F6", Wind: "#38A3FF", Solar: "#FACC15", Bioenergy: "#10B981", Geothermal: "#14B8A6", Battery: "#EC4899", Other: "#94A3B8" };
   function mixBar(mix) {
     const parts = MIX.filter(([k]) => mix[k] > 0.2);
     return '<div class="dc-mix">' + parts.map(([k, n, c]) => '<i style="width:' + mix[k] + "%;background:" + c + '" title="' + n + " " + mix[k] + '%"></i>').join("") + "</div>" +

@@ -1,0 +1,2804 @@
+{
+"total": 3637,
+"named": 3084,
+"ai": 101,
+"ai_power_mw": 20985,
+"ai_power_mw_planned": 53928,
+"countries": [
+[
+"US",
+1185
+],
+[
+"FR",
+304
+],
+[
+"GB",
+235
+],
+[
+"DE",
+196
+],
+[
+"CN",
+127
+],
+[
+"AU",
+108
+],
+[
+"JP",
+100
+],
+[
+"NL",
+90
+],
+[
+"CA",
+86
+],
+[
+"IN",
+70
+],
+[
+"SG",
+62
+],
+[
+"RU",
+56
+],
+[
+"IT",
+50
+],
+[
+"BR",
+47
+],
+[
+"IE",
+45
+],
+[
+"ES",
+43
+],
+[
+"ZA",
+37
+],
+[
+"AR",
+37
+],
+[
+"BE",
+34
+],
+[
+"MX",
+34
+],
+[
+"ID",
+33
+],
+[
+"MY",
+31
+],
+[
+"CH",
+30
+],
+[
+"SE",
+27
+],
+[
+"PL",
+26
+],
+[
+"NZ",
+25
+],
+[
+"FI",
+24
+],
+[
+"CZ",
+24
+],
+[
+"CL",
+22
+],
+[
+"HU",
+21
+],
+[
+"DK",
+20
+],
+[
+"IR",
+20
+],
+[
+"PH",
+19
+],
+[
+"TR",
+18
+],
+[
+"AT",
+16
+],
+[
+"PT",
+15
+],
+[
+"NO",
+14
+],
+[
+"AE",
+13
+],
+[
+"KR",
+13
+],
+[
+"HR",
+13
+],
+[
+"CO",
+13
+],
+[
+"VE",
+13
+],
+[
+"VN",
+10
+],
+[
+"HK",
+10
+],
+[
+"PE",
+10
+],
+[
+"GR",
+10
+],
+[
+"PK",
+10
+],
+[
+"EC",
+9
+],
+[
+"TW",
+8
+],
+[
+"LU",
+8
+],
+[
+"TH",
+8
+],
+[
+"BG",
+7
+],
+[
+"IS",
+6
+],
+[
+"KZ",
+6
+],
+[
+"CR",
+6
+],
+[
+"MA",
+6
+],
+[
+"IL",
+6
+],
+[
+"UA",
+6
+],
+[
+"LT",
+5
+],
+[
+"SK",
+5
+],
+[
+"RO",
+5
+],
+[
+"BD",
+4
+],
+[
+"BH",
+4
+],
+[
+"LV",
+4
+],
+[
+"AZ",
+4
+],
+[
+"IQ",
+4
+],
+[
+"SV",
+3
+],
+[
+"BY",
+3
+],
+[
+"GE",
+3
+],
+[
+"SI",
+3
+],
+[
+"MK",
+3
+],
+[
+"SA",
+2
+],
+[
+"GH",
+2
+],
+[
+"UY",
+2
+],
+[
+"RS",
+2
+],
+[
+"UG",
+2
+],
+[
+"IM",
+2
+],
+[
+"PR",
+2
+],
+[
+"LK",
+2
+],
+[
+"AM",
+2
+],
+[
+"LB",
+2
+],
+[
+"PG",
+2
+],
+[
+"BO",
+2
+],
+[
+"MG",
+2
+],
+[
+"MW",
+2
+],
+[
+"KE",
+2
+],
+[
+"NP",
+2
+],
+[
+"MD",
+2
+],
+[
+"LA",
+1
+],
+[
+"TZ",
+1
+],
+[
+"EE",
+1
+],
+[
+"CW",
+1
+],
+[
+"CI",
+1
+],
+[
+"MU",
+1
+],
+[
+"LS",
+1
+],
+[
+"BA",
+1
+],
+[
+"PA",
+1
+],
+[
+"MO",
+1
+],
+[
+"TT",
+1
+],
+[
+"TV",
+1
+],
+[
+"AL",
+1
+],
+[
+"NC",
+1
+],
+[
+"ET",
+1
+],
+[
+"AO",
+1
+],
+[
+"SY",
+1
+],
+[
+"BT",
+1
+],
+[
+"MZ",
+1
+],
+[
+"TN",
+1
+],
+[
+"NR",
+1
+],
+[
+"UZ",
+1
+],
+[
+"EG",
+1
+],
+[
+"NG",
+1
+],
+[
+"MV",
+1
+],
+[
+"DO",
+1
+],
+[
+"DZ",
+1
+],
+[
+"RW",
+1
+],
+[
+"CV",
+1
+],
+[
+"FO",
+1
+],
+[
+"PY",
+1
+]
+],
+"country_names": {
+"US": "United States",
+"AE": "United Arab Emirates",
+"CN": "People's Republic of China",
+"MY": "Malaysia",
+"PT": "Portugal",
+"FI": "Finland",
+"GB": "United Kingdom",
+"NO": "Norway",
+"ID": "Indonesia",
+"SE": "Sweden",
+"AU": "Australia",
+"FR": "France",
+"IS": "Iceland",
+"BE": "Belgium",
+"BR": "Brazil",
+"NL": "Netherlands",
+"DK": "Denmark",
+"ES": "Spain",
+"CL": "Chile",
+"KZ": "Kazakhstan",
+"MX": "Mexico",
+"RU": "Russia",
+"DE": "Germany",
+"CA": "Canada",
+"ZA": "South Africa",
+"SA": "Saudi Arabia",
+"JP": "Japan",
+"KR": "South Korea",
+"HR": "Croatia",
+"NZ": "New Zealand",
+"IN": "India",
+"SV": "El Salvador",
+"IE": "Ireland",
+"IT": "Italy",
+"BD": "Bangladesh",
+"AT": "Austria",
+"SG": "Singapore",
+"PL": "Poland",
+"TW": "Taiwan",
+"TR": "Turkey",
+"VN": "Vietnam",
+"HK": "Hong Kong",
+"CR": "Costa Rica",
+"LU": "Luxembourg",
+"HU": "Hungary",
+"MA": "Morocco",
+"CO": "Colombia",
+"BH": "Bahrain",
+"GH": "Ghana",
+"LA": "Laos",
+"PH": "Philippines",
+"AR": "Argentina",
+"CH": "Switzerland",
+"TZ": "Tanzania",
+"IL": "Israel",
+"EE": "Estonia",
+"UY": "Uruguay",
+"RS": "Serbia",
+"BY": "Belarus",
+"TH": "Thailand",
+"UA": "Ukraine",
+"CW": "Curaçao",
+"CZ": "Czechia",
+"VE": "Venezuela",
+"EC": "Ecuador",
+"LV": "Latvia",
+"PE": "Peru",
+"LT": "Lithuania",
+"UG": "Uganda",
+"GE": "Georgia",
+"IR": "Iran",
+"CI": "Ivory Coast",
+"IM": "Isle of Man",
+"GR": "Greece",
+"AZ": "Azerbaijan",
+"PR": "Puerto Rico",
+"LK": "Sri Lanka",
+"MU": "Mauritius",
+"SI": "Slovenia",
+"LS": "Lesotho",
+"BG": "Bulgaria",
+"BA": "Bosnia and Herzegovina",
+"AM": "Armenia",
+"LB": "Lebanon",
+"IQ": "Iraq",
+"PG": "Papua New Guinea",
+"PA": "Panama",
+"BO": "Bolivia",
+"MO": "Macau",
+"MK": "North Macedonia",
+"PK": "Pakistan",
+"MG": "Madagascar",
+"TT": "Trinidad and Tobago",
+"SK": "Slovakia",
+"TV": "Tuvalu",
+"MW": "Malawi",
+"AL": "Albania",
+"NC": "New Caledonia",
+"ET": "Ethiopia",
+"AO": "Angola",
+"SY": "Syria",
+"BT": "Bhutan",
+"RO": "Romania",
+"MZ": "Mozambique",
+"TN": "Tunisia",
+"NR": "Nauru",
+"UZ": "Uzbekistan",
+"KE": "Kenya",
+"EG": "Egypt",
+"NP": "Nepal",
+"NG": "Nigeria",
+"MV": "Maldives",
+"DO": "Dominican Republic",
+"DZ": "Algeria",
+"RW": "Rwanda",
+"MD": "Moldova",
+"CV": "Cape Verde",
+"FO": "Faroe Islands",
+"PY": "Paraguay"
+},
+"us_states": [
+[
+"VA",
+190
+],
+[
+"TX",
+124
+],
+[
+"CA",
+84
+],
+[
+"OR",
+63
+],
+[
+"OH",
+59
+],
+[
+"AZ",
+50
+],
+[
+"IL",
+49
+],
+[
+"NJ",
+47
+],
+[
+"GA",
+46
+],
+[
+"WA",
+41
+],
+[
+"NY",
+29
+],
+[
+"TN",
+26
+],
+[
+"IA",
+26
+],
+[
+"CO",
+24
+],
+[
+"NE",
+23
+],
+[
+"NV",
+23
+],
+[
+"NC",
+22
+],
+[
+"MO",
+21
+],
+[
+"UT",
+19
+],
+[
+"NM",
+17
+],
+[
+"MN",
+16
+],
+[
+"PA",
+16
+],
+[
+"FL",
+16
+],
+[
+"MD",
+14
+],
+[
+"WI",
+13
+],
+[
+"IN",
+13
+],
+[
+"MI",
+13
+],
+[
+"AL",
+13
+],
+[
+"OK",
+13
+],
+[
+"WY",
+11
+],
+[
+"KS",
+7
+],
+[
+"SC",
+7
+],
+[
+"MS",
+6
+],
+[
+"LA",
+5
+],
+[
+"ID",
+5
+],
+[
+"KY",
+5
+],
+[
+"CT",
+5
+],
+[
+"ND",
+4
+],
+[
+"MA",
+3
+],
+[
+"ME",
+3
+],
+[
+"NH",
+3
+],
+[
+"MT",
+3
+],
+[
+"SD",
+2
+],
+[
+"AR",
+2
+],
+[
+"WV",
+2
+],
+[
+"VT",
+1
+],
+[
+"DC",
+1
+]
+],
+"us_counties": [
+[
+"Loudoun County, VA",
+103
+],
+[
+"Maricopa County, AZ",
+48
+],
+[
+"Santa Clara County, CA",
+46
+],
+[
+"Prince William County, VA",
+35
+],
+[
+"Cook County, IL",
+30
+],
+[
+"Bexar County, TX",
+27
+],
+[
+"Franklin County, OH",
+23
+],
+[
+"Washington County, OR",
+22
+],
+[
+"Dallas County, TX",
+20
+],
+[
+"Fairfax County, VA",
+19
+],
+[
+"Fulton County, GA",
+18
+],
+[
+"Clark County, NV",
+18
+],
+[
+"Henrico County, VA",
+16
+],
+[
+"Douglas County, GA",
+14
+],
+[
+"Travis County, TX",
+14
+],
+[
+"Licking County, OH",
+13
+],
+[
+"DuPage County, IL",
+13
+],
+[
+"Polk County, IA",
+13
+],
+[
+"Collin County, TX",
+12
+],
+[
+"Sarpy County, NE",
+11
+],
+[
+"Somerset County, NJ",
+11
+],
+[
+"Morrow County, OR",
+11
+],
+[
+"Douglas County, NE",
+10
+],
+[
+"Laramie County, WY",
+10
+],
+[
+"Tarrant County, TX",
+10
+],
+[
+"Grant County, WA",
+10
+],
+[
+"King County, WA",
+10
+],
+[
+"Middlesex County, NJ",
+9
+],
+[
+"Umatilla County, OR",
+9
+],
+[
+"Arapahoe County, CO",
+9
+],
+[
+"Salt Lake County, UT",
+9
+],
+[
+"Los Angeles County, CA",
+9
+],
+[
+"Madison County, AL",
+8
+],
+[
+"Hudson County, NJ",
+8
+],
+[
+"Tulsa County, OK",
+8
+],
+[
+"Bernalillo County, NM",
+8
+],
+[
+"Utah County, UT",
+7
+],
+[
+"Douglas County, WA",
+7
+],
+[
+"Alameda County, CA",
+7
+],
+[
+"Williamson County, TN",
+6
+],
+[
+"Crook County, OR",
+6
+],
+[
+"Harris County, TX",
+6
+],
+[
+"Hennepin County, MN",
+6
+],
+[
+"Baltimore city, MD",
+6
+],
+[
+"Madison County, MS",
+5
+],
+[
+"Niagara County, NY",
+5
+],
+[
+"Pottawattamie County, IA",
+5
+],
+[
+"Valencia County, NM",
+5
+],
+[
+"Ellis County, TX",
+5
+],
+[
+"Sumner County, TN",
+5
+],
+[
+"Clay County, MO",
+5
+],
+[
+"Davidson County, TN",
+5
+],
+[
+"Mecklenburg County, VA",
+5
+],
+[
+"Platte County, MO",
+5
+],
+[
+"Douglas County, CO",
+5
+],
+[
+"Snohomish County, WA",
+5
+],
+[
+"Monmouth County, NJ",
+5
+],
+[
+"Mecklenburg County, NC",
+5
+],
+[
+"San Diego County, CA",
+5
+],
+[
+"St. Joseph County, IN",
+4
+],
+[
+"Taylor County, TX",
+4
+],
+[
+"Fayette County, GA",
+4
+],
+[
+"Bell County, TX",
+4
+],
+[
+"Chesterfield County, VA",
+4
+],
+[
+"Jackson County, MO",
+4
+],
+[
+"Ocean County, NJ",
+4
+],
+[
+"Pierce County, WA",
+4
+],
+[
+"Cuyahoga County, OH",
+4
+],
+[
+"Carver County, MN",
+4
+],
+[
+"Durham County, NC",
+4
+],
+[
+"Rockland County, NY",
+4
+],
+[
+"El Paso County, CO",
+4
+],
+[
+"Sacramento County, CA",
+4
+],
+[
+"Passaic County, NJ",
+4
+],
+[
+"Johnson County, KS",
+4
+],
+[
+"Wake County, NC",
+4
+],
+[
+"Miami-Dade County, FL",
+4
+],
+[
+"Montgomery County, PA",
+4
+],
+[
+"Wayne County, MI",
+4
+],
+[
+"New York County, NY",
+4
+],
+[
+"Multnomah County, OR",
+4
+],
+[
+"Spokane County, WA",
+4
+],
+[
+"Doña Ana County, NM",
+3
+],
+[
+"Shelby County, TN",
+3
+],
+[
+"Denton County, TX",
+3
+],
+[
+"Storey County, NV",
+3
+],
+[
+"Ada County, ID",
+3
+],
+[
+"Wasco County, OR",
+3
+],
+[
+"Newton County, GA",
+3
+],
+[
+"DeKalb County, IL",
+3
+],
+[
+"Dallas County, IA",
+3
+],
+[
+"Union County, OH",
+3
+],
+[
+"Orange County, FL",
+3
+],
+[
+"San Francisco County, CA",
+3
+],
+[
+"Hillsborough County, FL",
+3
+],
+[
+"Orange County, CA",
+3
+],
+[
+"Allegheny County, PA",
+3
+],
+[
+"Denver County, CO",
+3
+],
+[
+"Hamilton County, OH",
+3
+],
+[
+"Milwaukee County, WI",
+3
+],
+[
+"St. Louis city, MO",
+3
+],
+[
+"Albany County, NY",
+3
+],
+[
+"Racine County, WI",
+2
+],
+[
+"Linn County, IA",
+2
+],
+[
+"Dickens County, TX",
+2
+],
+[
+"Dakota County, MN",
+2
+],
+[
+"Luzerne County, PA",
+2
+],
+[
+"Muskogee County, OK",
+2
+],
+[
+"Fairfield County, OH",
+2
+],
+[
+"Montgomery County, TN",
+2
+],
+[
+"Butler County, OH",
+2
+],
+[
+"Gwinnett County, GA",
+2
+],
+[
+"Jefferson County, AL",
+2
+],
+[
+"Caldwell County, NC",
+2
+],
+[
+"Catawba County, NC",
+2
+],
+[
+"Washoe County, NV",
+2
+],
+[
+"Minnehaha County, SD",
+2
+],
+[
+"Warren County, OH",
+2
+],
+[
+"Bartholomew County, IN",
+2
+],
+[
+"Lehigh County, PA",
+2
+],
+[
+"Middlesex County, MA",
+2
+],
+[
+"Manassas city, VA",
+2
+],
+[
+"Howard County, MD",
+2
+],
+[
+"Essex County, NJ",
+2
+],
+[
+"Fauquier County, VA",
+2
+],
+[
+"Anne Arundel County, MD",
+2
+],
+[
+"Western Connecticut Planning Region, CT",
+2
+],
+[
+"Cobb County, GA",
+2
+],
+[
+"Broward County, FL",
+2
+],
+[
+"Eaton County, MI",
+2
+],
+[
+"Richmond County, NY",
+2
+],
+[
+"Reeves County, TX",
+2
+],
+[
+"Cumberland County, ME",
+2
+],
+[
+"Marion County, OR",
+2
+],
+[
+"Erie County, NY",
+2
+],
+[
+"Oakland County, MI",
+2
+],
+[
+"Jefferson County, KY",
+2
+],
+[
+"Duval County, FL",
+2
+],
+[
+"Deschutes County, OR",
+2
+],
+[
+"Cass County, ND",
+2
+],
+[
+"Angelina County, TX",
+2
+],
+[
+"Rockingham County, NH",
+2
+],
+[
+"Dane County, WI",
+2
+],
+[
+"Washington County, UT",
+2
+],
+[
+"East Baton Rouge Parish, LA",
+2
+],
+[
+"Tippecanoe County, IN",
+2
+],
+[
+"Richland Parish, LA",
+1
+],
+[
+"Shackelford County, TX",
+1
+],
+[
+"Washtenaw County, MI",
+1
+],
+[
+"Ozaukee County, WI",
+1
+],
+[
+"Armstrong County, TX",
+1
+],
+[
+"Milam County, TX",
+1
+],
+[
+"Allen County, IN",
+1
+],
+[
+"Wood County, OH",
+1
+],
+[
+"Dickey County, ND",
+1
+],
+[
+"Montgomery County, AL",
+1
+],
+[
+"Mayes County, OK",
+1
+],
+[
+"Lancaster County, NE",
+1
+],
+[
+"West Feliciana Parish, LA",
+1
+],
+[
+"Trumbull County, OH",
+1
+],
+[
+"Decatur County, KS",
+1
+],
+[
+"Clark County, IN",
+1
+],
+[
+"Hale County, TX",
+1
+],
+[
+"Warren County, IA",
+1
+],
+[
+"Edgefield County, SC",
+1
+],
+[
+"Lancaster County, PA",
+1
+],
+[
+"Cherokee County, NC",
+1
+],
+[
+"Cumberland County, NJ",
+1
+],
+[
+"Whitfield County, GA",
+1
+],
+[
+"Berkeley County, SC",
+1
+],
+[
+"Jackson County, AL",
+1
+],
+[
+"Ward County, TX",
+1
+],
+[
+"Hood County, TX",
+1
+],
+[
+"Williams County, ND",
+1
+],
+[
+"Culpeper County, VA",
+1
+],
+[
+"DeSoto County, MS",
+1
+],
+[
+"Franklin County, NY",
+1
+],
+[
+"Erie County, OH",
+1
+],
+[
+"Union County, NC",
+1
+],
+[
+"Cass County, MI",
+1
+],
+[
+"Harrisonburg city, VA",
+1
+],
+[
+"Hopkins County, KY",
+1
+],
+[
+"Muscogee County, GA",
+1
+],
+[
+"Cleveland County, NC",
+1
+],
+[
+"Buffalo County, NE",
+1
+],
+[
+"Rutherford County, NC",
+1
+],
+[
+"Delaware County, OH",
+1
+],
+[
+"Frederick County, VA",
+1
+],
+[
+"Medina County, TX",
+1
+],
+[
+"Rutherford County, TN",
+1
+],
+[
+"Bergen County, NJ",
+1
+],
+[
+"Winkler County, TX",
+1
+],
+[
+"Broomfield County, CO",
+1
+],
+[
+"Williamson County, TX",
+1
+],
+[
+"Forsyth County, GA",
+1
+],
+[
+"Napa County, CA",
+1
+],
+[
+"Montgomery County, MD",
+1
+],
+[
+"Boone County, KY",
+1
+],
+[
+"Greater Bridgeport Planning Region, CT",
+1
+],
+[
+"Montgomery County, TX",
+1
+],
+[
+"Philadelphia County, PA",
+1
+],
+[
+"Lake County, IN",
+1
+],
+[
+"Ramsey County, MN",
+1
+],
+[
+"Yates County, NY",
+1
+],
+[
+"Union County, NJ",
+1
+],
+[
+"Monroe County, IN",
+1
+],
+[
+"Horry County, SC",
+1
+],
+[
+"Adams County, CO",
+1
+],
+[
+"Henry County, TN",
+1
+],
+[
+"Clark County, OH",
+1
+],
+[
+"Mahoning County, OH",
+1
+],
+[
+"Anoka County, MN",
+1
+],
+[
+"Dutchess County, NY",
+1
+],
+[
+"Frederick County, MD",
+1
+],
+[
+"Calumet County, WI",
+1
+],
+[
+"Summit County, OH",
+1
+],
+[
+"St. Charles County, MO",
+1
+],
+[
+"Solano County, CA",
+1
+],
+[
+"Lake County, IL",
+1
+],
+[
+"Scott County, IA",
+1
+],
+[
+"South Central Connecticut Planning Region, CT",
+1
+],
+[
+"Essex County, MA",
+1
+],
+[
+"Olmsted County, MN",
+1
+],
+[
+"Waukesha County, WI",
+1
+],
+[
+"Champaign County, IL",
+1
+],
+[
+"Prince George's County, MD",
+1
+],
+[
+"Gloucester County, NJ",
+1
+],
+[
+"Boone County, MO",
+1
+],
+[
+"Wichita County, TX",
+1
+],
+[
+"Pike County, PA",
+1
+],
+[
+"Genesee County, MI",
+1
+],
+[
+"Suffolk County, NY",
+1
+],
+[
+"Alachua County, FL",
+1
+],
+[
+"Pulaski County, AR",
+1
+],
+[
+"Santa Fe County, NM",
+1
+],
+[
+"Strafford County, NH",
+1
+],
+[
+"Jefferson County, CO",
+1
+],
+[
+"St. Louis County, MN",
+1
+],
+[
+"Clackamas County, OR",
+1
+],
+[
+"St. Lawrence County, NY",
+1
+],
+[
+"Polk County, FL",
+1
+],
+[
+"Pecos County, TX",
+1
+],
+[
+"Hancock County, IN",
+1
+],
+[
+"Madison County, ID",
+1
+],
+[
+"Floyd County, KY",
+1
+],
+[
+"Pima County, AZ",
+1
+],
+[
+"Charleston County, SC",
+1
+],
+[
+"Bryan County, OK",
+1
+],
+[
+"Westchester County, NY",
+1
+],
+[
+"Uintah County, UT",
+1
+],
+[
+"Onondaga County, NY",
+1
+],
+[
+"Spartanburg County, SC",
+1
+],
+[
+"Ellis County, KS",
+1
+],
+[
+"Houston County, AL",
+1
+],
+[
+"El Paso County, TX",
+1
+],
+[
+"Custer County, MT",
+1
+],
+[
+"Adair County, MO",
+1
+],
+[
+"Aroostook County, ME",
+1
+],
+[
+"Marquette County, WI",
+1
+],
+[
+"Hamilton County, TN",
+1
+],
+[
+"Cochise County, AZ",
+1
+],
+[
+"Stanislaus County, CA",
+1
+],
+[
+"Campbell County, WY",
+1
+],
+[
+"White County, AR",
+1
+],
+[
+"Whatcom County, WA",
+1
+],
+[
+"Bear Lake County, ID",
+1
+],
+[
+"Dunn County, WI",
+1
+],
+[
+"Johnson County, IA",
+1
+],
+[
+"Linn County, OR",
+1
+],
+[
+"Jackson County, OR",
+1
+],
+[
+"Granite County, MT",
+1
+],
+[
+"Monroe County, NY",
+1
+],
+[
+"Caldwell County, MO",
+1
+],
+[
+"Grainger County, TN",
+1
+],
+[
+"San Bernardino County, CA",
+1
+],
+[
+"Venango County, PA",
+1
+],
+[
+"Barber County, KS",
+1
+],
+[
+"Columbia County, WI",
+1
+],
+[
+"Madison County, IL",
+1
+],
+[
+"Windham County, VT",
+1
+],
+[
+"Roane County, TN",
+1
+],
+[
+"Contra Costa County, CA",
+1
+],
+[
+"Baltimore County, MD",
+1
+],
+[
+"Monroe County, MI",
+1
+],
+[
+"Riverside County, CA",
+1
+],
+[
+"Richland County, SC",
+1
+],
+[
+"Kings County, NY",
+1
+],
+[
+"Kanawha County, WV",
+1
+],
+[
+"Yellowstone County, MT",
+1
+],
+[
+"Lane County, OR",
+1
+],
+[
+"Clearfield County, PA",
+1
+],
+[
+"Caddo Parish, LA",
+1
+],
+[
+"Buncombe County, NC",
+1
+],
+[
+"Lynchburg city, VA",
+1
+],
+[
+"Oklahoma County, OK",
+1
+],
+[
+"Morgan County, WV",
+1
+],
+[
+"District of Columbia, DC",
+1
+],
+[
+"Greenville County, SC",
+1
+],
+[
+"San Luis Obispo County, CA",
+1
+],
+[
+"Macomb County, MI",
+1
+],
+[
+"Capitol Planning Region, CT",
+1
+]
+],
+"operators": [
+[
+"Amazon Web Services",
+124
+],
+[
+"Equinix",
+119
+],
+[
+"Digital Realty",
+98
+],
+[
+"Meta",
+73
+],
+[
+"Microsoft",
+70
+],
+[
+"Google",
+66
+],
+[
+"NTT",
+56
+],
+[
+"Flexential",
+40
+],
+[
+"CyrusOne",
+37
+],
+[
+"QTS",
+33
+],
+[
+"Vantage Data Centers",
+22
+],
+[
+"Lumen Technologies",
+22
+],
+[
+"Bouygues Télécom",
+21
+],
+[
+"STACK Infrastructure",
+19
+],
+[
+"NorthC",
+16
+],
+[
+"EdgeConneX",
+15
+],
+[
+"SFR",
+15
+],
+[
+"Cogent",
+15
+],
+[
+"Verizon",
+14
+],
+[
+"NextDC",
+13
+],
+[
+"Iron Mountain",
+12
+],
+[
+"Switch",
+12
+],
+[
+"Centersquare",
+12
+],
+[
+"CloudHQ",
+11
+],
+[
+"CoreSite",
+11
+],
+[
+"DataBank",
+10
+],
+[
+"Cologix",
+10
+],
+[
+"CoreWeave",
+9
+],
+[
+"Aligned Data Centers",
+9
+],
+[
+"KIO",
+9
+],
+[
+"DartPoints",
+9
+],
+[
+"Orange",
+9
+],
+[
+"Datacenter United",
+9
+],
+[
+"Pulsant",
+8
+],
+[
+"Apple",
+7
+],
+[
+"TierPoint",
+7
+],
+[
+"IBM",
+7
+],
+[
+"Kolo",
+7
+],
+[
+"CANTV",
+7
+],
+[
+"KDDI",
+7
+],
+[
+"REFSA",
+7
+],
+[
+"Oracle",
+6
+],
+[
+"Data4",
+6
+],
+[
+"OVHcloud",
+6
+],
+[
+"Colt",
+6
+],
+[
+"Telehouse",
+6
+],
+[
+"AirTrunk",
+6
+],
+[
+"OPCORE",
+6
+],
+[
+"xAI",
+5
+],
+[
+"Yandex",
+5
+],
+[
+"CDC",
+5
+],
+[
+"Global Switch",
+5
+],
+[
+"Cyxtera",
+5
+],
+[
+"Rostelecom",
+5
+],
+[
+"H5 Data Centers",
+5
+],
+[
+"ST Telemedia Global Data Centres",
+5
+],
+[
+"DigiCo",
+5
+],
+[
+"Keppel Data Centres",
+5
+],
+[
+"nLighten",
+5
+],
+[
+"Redcentric",
+5
+],
+[
+"ETIX",
+5
+],
+[
+"TelemaxX Telekommunikation GmbH",
+5
+],
+[
+"Eurofiber",
+5
+],
+[
+"Leading Edge Data Centres",
+5
+],
+[
+"Sveučilišni računski centar",
+5
+],
+[
+"ODATA",
+4
+],
+[
+"T5 Data Centers",
+4
+],
+[
+"Interxion",
+4
+],
+[
+"TIM",
+4
+],
+[
+"Sabey Data Centers",
+4
+],
+[
+"Telstra",
+4
+],
+[
+"Turkcell",
+4
+],
+[
+"Teraco",
+4
+],
+[
+"Csquare",
+4
+],
+[
+"Virtus",
+4
+],
+[
+"BNP Paribas",
+4
+],
+[
+"CapitaLand Ascendas REIT",
+4
+],
+[
+"Ark Data Centres",
+4
+],
+[
+"Cirion Technologies",
+4
+],
+[
+"Vodafone",
+4
+],
+[
+"O2 Czech Republic a.s.",
+4
+],
+[
+"Expedient",
+4
+],
+[
+"VNPT",
+4
+],
+[
+"Selectel",
+4
+],
+[
+"Euclyde",
+4
+],
+[
+"AI XPV Platform",
+3
+],
+[
+"Nscale",
+3
+],
+[
+"Verne Global",
+3
+],
+[
+"EDF",
+3
+],
+[
+"Deutsche Telekom",
+3
+],
+[
+"Stream",
+3
+],
+[
+"DataPro",
+3
+],
+[
+"Kao Data",
+3
+],
+[
+"noris network AG",
+3
+],
+[
+"Canberra Data Centres",
+3
+],
+[
+"Rackspace",
+3
+],
+[
+"H5",
+3
+],
+[
+"Evocative",
+3
+],
+[
+"中国电信",
+3
+],
+[
+"Prime",
+3
+],
+[
+"Tata Communications",
+3
+],
+[
+"AtlasEdge",
+3
+],
+[
+"Bouygues Telecom",
+3
+],
+[
+"FirstLight",
+3
+],
+[
+"Aruba s.p.a.",
+3
+],
+[
+"Verizon Wireless",
+3
+],
+[
+"CenturyLink",
+3
+],
+[
+"US Signal",
+3
+],
+[
+"Asanti",
+3
+],
+[
+"Magyar Telekom",
+3
+],
+[
+"TDF",
+3
+],
+[
+"Interoute",
+3
+],
+[
+"PT Era Daya Cipta",
+3
+],
+[
+"RTE",
+3
+],
+[
+"Softbank",
+2
+],
+[
+"ByteDance",
+2
+],
+[
+"Huawei",
+2
+],
+[
+"Nebius",
+2
+],
+[
+"Mistral AI",
+2
+],
+[
+"Firmus",
+2
+],
+[
+"Hetzner Online GmbH",
+2
+],
+[
+"atNorth",
+2
+],
+[
+"Africa Data Centres",
+2
+],
+[
+"Edged",
+2
+],
+[
+"noris network",
+2
+],
+[
+"Scala",
+2
+],
+[
+"Triara",
+2
+],
+[
+"DXC Technology",
+2
+],
+[
+"Barclays",
+2
+],
+[
+"Skybox",
+2
+],
+[
+"Yondr",
+2
+],
+[
+"Morgan Stanley",
+2
+],
+[
+"Stream Data Centers",
+2
+],
+[
+"Pure DC",
+2
+],
+[
+"IXcellerate",
+2
+],
+[
+"Rowan Green Data LLC",
+2
+],
+[
+"JPMorgan Chase",
+2
+],
+[
+"Hurricane Electric",
+2
+],
+[
+"Khazna Data Centers",
+2
+],
+[
+"Compass Datacenters",
+2
+],
+[
+"MTN",
+2
+],
+[
+"Invitech Megoldások Zrt.",
+2
+],
+[
+"VIRTUS",
+2
+],
+[
+"Crédit Agricole",
+2
+],
+[
+"EdgeCore",
+2
+],
+[
+"Natixis",
+2
+],
+[
+"Banque de France",
+2
+],
+[
+"BCX",
+2
+],
+[
+"Angola Cables",
+2
+],
+[
+"AiNET",
+2
+],
+[
+"Borealis",
+2
+],
+[
+"Nxera",
+2
+],
+[
+"Nabiax",
+2
+],
+[
+"Albiant IT",
+2
+],
+[
+"Centurylink",
+2
+],
+[
+"LCL",
+2
+],
+[
+"Worldline",
+2
+],
+[
+"BT Ireland",
+2
+],
+[
+"NeutraDC",
+2
+],
+[
+"Euroclear",
+2
+],
+[
+"DataVita",
+2
+],
+[
+"Serverfarm",
+2
+],
+[
+"Green Datacenter AG",
+2
+],
+[
+"Santander",
+2
+],
+[
+"Telkom",
+2
+],
+[
+"Cogent Communications, Inc.",
+2
+],
+[
+"Free Pro (Ex. Jaguar Network - DCForData)",
+2
+],
+[
+"EXA Infrastructure",
+2
+],
+[
+"Stellanor Data Centers",
+2
+],
+[
+"Digitel",
+2
+],
+[
+"SNCF",
+2
+],
+[
+"CapitaLand",
+2
+],
+[
+"Maincubes",
+2
+],
+[
+"Groupama",
+2
+],
+[
+"Delska",
+2
+],
+[
+"Pfalzkom GmbH",
+2
+],
+[
+"CERN",
+2
+],
+[
+"Stack IT",
+2
+],
+[
+"Air France",
+2
+],
+[
+"Polcom",
+2
+],
+[
+"Viettel",
+2
+],
+[
+"Interactive",
+2
+],
+[
+"Open Access Data Centres",
+2
+],
+[
+"Euro Information",
+2
+],
+[
+"KIO Networks España",
+2
+],
+[
+"Qu Data Centres",
+2
+],
+[
+"Spark New Zealand",
+2
+],
+[
+"KPN",
+2
+],
+[
+"万国数据",
+2
+],
+[
+"AT&T",
+2
+],
+[
+"Bell Canada",
+2
+],
+[
+"DirecTV",
+2
+],
+[
+"Telenet Group NV",
+2
+],
+[
+"FPT",
+2
+],
+[
+"Digital Edge",
+2
+],
+[
+"Nexeren",
+2
+],
+[
+"Zayo",
+2
+],
+[
+"Nasertic",
+2
+],
+[
+"Kyndryl Deutschland GmbH",
+2
+],
+[
+"Comcast",
+2
+]
+]
+}

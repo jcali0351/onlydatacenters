@@ -1,0 +1,6 @@
+# big downloads: rebuilt by the tools (see README)
+data/raw/geo/
+data/raw/epoch/
+.wrangler/
+__pycache__/
+nul

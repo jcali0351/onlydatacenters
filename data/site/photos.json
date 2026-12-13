@@ -1,0 +1,803 @@
+{
+"photos": {
+"cern-hall": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cern_datacenter.jpg/1280px-Cern_datacenter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4272,
+"h": 2848,
+"page": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Hugovanmeijeren",
+"alt": "Rows of server racks in CERN's computer centre",
+"caption": "The data hall at CERN's computer centre near Geneva"
+},
+"cern-aisle": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/CERN_Computer_Center_02.jpg/1280px-CERN_Computer_Center_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 5346,
+"h": 3564,
+"page": "https://commons.wikimedia.org/wiki/File:CERN_Computer_Center_02.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "SimonWaldherr",
+"alt": "A long aisle between server racks at CERN",
+"caption": "An aisle in CERN's computer centre: each cabinet is a rack of servers"
+},
+"cern-cold": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/CERN_Computer_Center_07.jpg/1280px-CERN_Computer_Center_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3911,
+"h": 3128,
+"page": "https://commons.wikimedia.org/wiki/File:CERN_Computer_Center_07.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "SimonWaldherr",
+"alt": "A narrow aisle between black server cabinets",
+"caption": "Racks face each other across an aisle so cool air goes in one side and warm air out the other"
+},
+"archives-room": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/A_view_of_the_server_room_at_The_National_Archives.jpg/1280px-A_view_of_the_server_room_at_The_National_Archives.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3600,
+"h": 2100,
+"page": "https://commons.wikimedia.org/wiki/File:A_view_of_the_server_room_at_The_National_Archives.jpg",
+"license": "CC BY 3.0",
+"license_url": "https://creativecommons.org/licenses/by/3.0",
+"author": "The National Archives (UK)",
+"alt": "A server room aisle lit by blue and green status lights",
+"caption": "A server room at the UK National Archives"
+},
+"baltic": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/BalticServers_data_center.jpg/1280px-BalticServers_data_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2048,
+"h": 1360,
+"page": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "BalticServers.com",
+"alt": "Rows of servers glowing blue in a data center",
+"caption": "Inside a colocation data center in Lithuania"
+},
+"cabinet-aisle": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Cabinet_Asile.jpg/1280px-Cabinet_Asile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2592,
+"h": 3456,
+"page": "https://commons.wikimedia.org/wiki/File:Cabinet_Asile.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Robert.Harker",
+"alt": "A data center aisle between black cabinets on a raised floor",
+"caption": "Cabinets on a raised floor; cool air rises through the perforated tiles"
+},
+"underfloor": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Under_Floor_Cable_Runs_Str_1.jpg/1280px-Under_Floor_Cable_Runs_Str_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2592,
+"h": 3456,
+"page": "https://commons.wikimedia.org/wiki/File:Under_Floor_Cable_Runs_Str_1.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Robert.Harker",
+"alt": "Bundles of blue network cables running in trays under a raised floor",
+"caption": "Network cables run in trays under the raised floor to every rack"
+},
+"generator": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Power_generator_of_a_hospital_data_center.jpg/1280px-Power_generator_of_a_hospital_data_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4032,
+"h": 3024,
+"page": "https://commons.wikimedia.org/wiki/File:Power_generator_of_a_hospital_data_center.jpg",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"author": "Mikael Häggström",
+"alt": "A large green diesel generator in an equipment room",
+"caption": "A backup generator: if the grid fails it takes over within seconds"
+},
+"generator-bank": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Una_batteria_di_grossi_generatori_alimentati_a_gasolio_in_un_Data_Center_in_via_di_ultimazione.jpg/1280px-Una_batteria_di_grossi_generatori_alimentati_a_gasolio_in_un_Data_Center_in_via_di_ultimazione.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1920,
+"h": 1080,
+"page": "https://commons.wikimedia.org/wiki/File:Una_batteria_di_grossi_generatori_alimentati_a_gasolio_in_un_Data_Center_in_via_di_ultimazione.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Lapalmauz",
+"alt": "A row of large generator enclosures beside a new data center",
+"caption": "A row of backup generators at a new data center: tested regularly, and part of what neighbors hear"
+},
+"batteries": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Datacenter_Backup_Batteries.jpg/1280px-Datacenter_Backup_Batteries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2124,
+"h": 2118,
+"page": "https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg",
+"license": "CC BY 3.0",
+"license_url": "https://creativecommons.org/licenses/by/3.0",
+"author": "Jelson25",
+"alt": "Long racks of batteries in a data center",
+"caption": "UPS batteries keep the power steady for the seconds before the generators start"
+},
+"equinix-ams": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Datacenter_Equinix_AM3_%26_AM4_Amsterdam.jpg/1280px-Datacenter_Equinix_AM3_%26_AM4_Amsterdam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 5058,
+"h": 3372,
+"page": "https://commons.wikimedia.org/wiki/File:Datacenter_Equinix_AM3_%26_AM4_Amsterdam.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Choinowski",
+"alt": "A modern data center tower clad in metal fins beside a low black building",
+"caption": "Equinix AM3 and AM4 at Amsterdam Science Park: colocation, where networks meet"
+},
+"equinix-sv": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Equinix_-_Silicon_Valley_Data_Center_%282026%29.jpg/1280px-Equinix_-_Silicon_Valley_Data_Center_%282026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4032,
+"h": 3024,
+"page": "https://commons.wikimedia.org/wiki/File:Equinix_-_Silicon_Valley_Data_Center_(2026).jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Equinix, Inc.",
+"alt": "Aerial view of a large data center among houses in Silicon Valley",
+"caption": "An Equinix data center in Silicon Valley, close to the people and companies it serves"
+},
+"dr-hillsboro": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Digital_Realty_data_center_-_Hillsboro%2C_Oregon.jpg/1280px-Digital_Realty_data_center_-_Hillsboro%2C_Oregon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2367,
+"h": 2011,
+"page": "https://commons.wikimedia.org/wiki/File:Digital_Realty_data_center_-_Hillsboro,_Oregon.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "M.O. Stevens",
+"alt": "A gated data center building behind a fence",
+"caption": "A Digital Realty data center in Hillsboro, Oregon"
+},
+"google-dalles": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Google_Datacenter_-_The_Dalles%2C_Oregon_%2817832143871%29.jpg/1280px-Google_Datacenter_-_The_Dalles%2C_Oregon_%2817832143871%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 5294,
+"h": 3357,
+"page": "https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "Tony Webster from Minneapolis, Minnesota, United States",
+"alt": "Google's data center buildings in The Dalles, Oregon, below dry hills",
+"caption": "Google's data center in The Dalles, Oregon, on the Columbia River"
+},
+"google-dalles-power": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Google_Data_Center%2C_The_Dalles.jpg/1280px-Google_Data_Center%2C_The_Dalles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4608,
+"h": 3072,
+"page": "https://commons.wikimedia.org/wiki/File:Google_Data_Center,_The_Dalles.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Visitor7",
+"alt": "A high-voltage switchyard in front of Google's data center",
+"caption": "The switchyard that feeds Google's data center in The Dalles"
+},
+"google-mayes": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Google_Mayes_County_P0004991a.jpg/1280px-Google_Mayes_County_P0004991a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4255,
+"h": 3176,
+"page": "https://commons.wikimedia.org/wiki/File:Google_Mayes_County_P0004991a.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Xpda",
+"alt": "Aerial view of Google's data center campus in Mayes County, Oklahoma",
+"caption": "Google's campus at Pryor, Mayes County, Oklahoma, from the air"
+},
+"google-mayes-2": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Google_Mayes_County_P0004974a.jpg/1280px-Google_Mayes_County_P0004974a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4308,
+"h": 2178,
+"page": "https://commons.wikimedia.org/wiki/File:Google_Mayes_County_P0004974a.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Xpda",
+"alt": "Aerial view of long data center buildings on open land",
+"caption": "Google's Mayes County campus: room to grow on flat, open land"
+},
+"google-build": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Inside_Google_datacenter_during_construction_%282007%29_-_panoramio.jpg/1280px-Inside_Google_datacenter_during_construction_%282007%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2240,
+"h": 1488,
+"page": "https://commons.wikimedia.org/wiki/File:Inside_Google_datacenter_during_construction_(2007)_-_panoramio.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "erwinboogert",
+"alt": "The bare inside of a data center hall under construction with lifts and forklifts",
+"caption": "Inside a Google data center during construction"
+},
+"prineville": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Facebook%2C_Highway_126%2C_Prineville_-_DPLA_-_fd9c0cae95b43c5864c55d3eef1bf5a6.jpg/1280px-Facebook%2C_Highway_126%2C_Prineville_-_DPLA_-_fd9c0cae95b43c5864c55d3eef1bf5a6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2000,
+"h": 1335,
+"page": "https://commons.wikimedia.org/wiki/File:Facebook,_Highway_126,_Prineville_-_DPLA_-_fd9c0cae95b43c5864c55d3eef1bf5a6.jpg",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "Gary Halvorson, Oregon State Archives",
+"alt": "A long white data center building behind pine trees in high desert grass",
+"caption": "Meta's data center at Prineville, Oregon, screened by trees"
+},
+"lulea": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Lulea_Facebook_datacenter_building.jpg/1280px-Lulea_Facebook_datacenter_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4000,
+"h": 3000,
+"page": "https://commons.wikimedia.org/wiki/File:Lulea_Facebook_datacenter_building.jpg",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "Christopher Down",
+"alt": "A large grey data center building in northern Sweden",
+"caption": "Meta's data center at Luleå, Sweden, where the cold air does much of the cooling"
+},
+"ms-staffanstorp": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/20210925_Microsoft_datacenter_i_Staffanstorp_60_%2851515782920%29.jpg/1280px-20210925_Microsoft_datacenter_i_Staffanstorp_60_%2851515782920%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 5460,
+"h": 3595,
+"page": "https://commons.wikimedia.org/wiki/File:20210925_Microsoft_datacenter_i_Staffanstorp_60_(51515782920).jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "Johan Wessman / News Oresund",
+"alt": "A Microsoft data center behind a fence and road",
+"caption": "A Microsoft data center at Staffanstorp, Sweden"
+},
+"wenatchee-1": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Wenatchee_washington_azure_datacenter_aerial_4.jpg/1280px-Wenatchee_washington_azure_datacenter_aerial_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4032,
+"h": 3024,
+"page": "https://commons.wikimedia.org/wiki/File:Wenatchee_washington_azure_datacenter_aerial_4.jpg",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "Tedder",
+"alt": "Aerial view of two long data center buildings and new construction in dry hills",
+"caption": "Microsoft's Azure data centers near Wenatchee, Washington, with more being built"
+},
+"wenatchee-2": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Wenatchee_washington_azure_datacenter_aerial_3.jpg/1280px-Wenatchee_washington_azure_datacenter_aerial_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4032,
+"h": 3024,
+"page": "https://commons.wikimedia.org/wiki/File:Wenatchee_washington_azure_datacenter_aerial_3.jpg",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "Tedder",
+"alt": "Aerial view of data center buildings beside orchards and a river valley",
+"caption": "Data centers near Wenatchee, close to the Columbia River's hydropower"
+},
+"wenatchee-3": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Wenatchee_washington_azure_datacenter_aerial_2.jpg/1280px-Wenatchee_washington_azure_datacenter_aerial_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4032,
+"h": 3024,
+"page": "https://commons.wikimedia.org/wiki/File:Wenatchee_washington_azure_datacenter_aerial_2.jpg",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "Tedder",
+"alt": "Aerial view of a data center campus in open hills",
+"caption": "A data center campus in the hills near Wenatchee, Washington"
+},
+"ashburn-aerial": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Data_centers_in_Ashburn.jpg/1280px-Data_centers_in_Ashburn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3701,
+"h": 2361,
+"page": "https://commons.wikimedia.org/wiki/File:Data_centers_in_Ashburn.jpg",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"author": "Theodore Christopher",
+"alt": "Aerial view of many large data center buildings in Ashburn, Virginia",
+"caption": "Data centers in Ashburn, Loudoun County, Virginia, often called the world's largest data center market"
+},
+"aws-ashburn": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/AWS_servers_in_Ashburn%2C_group_1%2C_2020-10-09_1.jpg/1280px-AWS_servers_in_Ashburn%2C_group_1%2C_2020-10-09_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3264,
+"h": 2448,
+"page": "https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_1.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Vahurzpu",
+"alt": "Low data center buildings beside a road in Ashburn",
+"caption": "Amazon Web Services buildings in Ashburn, Virginia"
+},
+"utah": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Utah_Data_Center_Panorama_%28cropped%29.jpg/1280px-Utah_Data_Center_Panorama_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 5193,
+"h": 2280,
+"page": "https://commons.wikimedia.org/wiki/File:Utah_Data_Center_Panorama_(cropped).jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Swilsonmc",
+"alt": "A data center complex at the foot of hills in Utah",
+"caption": "The Utah Data Center at Bluffdale, a government data center"
+},
+"frontier": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Frontier_Supercomputer_%281%29.jpg/1280px-Frontier_Supercomputer_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3000,
+"h": 1992,
+"page": "https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(1).jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "OLCF at ORNL",
+"alt": "Rows of black Frontier supercomputer cabinets with the Frontier logo",
+"caption": "Frontier at Oak Ridge National Laboratory: tens of thousands of GPUs working as one"
+},
+"frontier-wide": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Frontier_supercomputer_%2852280657003%29.jpg/1280px-Frontier_supercomputer_%2852280657003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3000,
+"h": 2002,
+"page": "https://commons.wikimedia.org/wiki/File:Frontier_supercomputer_(52280657003).jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "Oak Ridge National Laboratory",
+"alt": "A long wall of supercomputer cabinets",
+"caption": "The Frontier supercomputer, built from AMD GPUs and CPUs"
+},
+"dgx-b200": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Nvidia_DGX-B200-HGX.jpg/1280px-Nvidia_DGX-B200-HGX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2977,
+"h": 3021,
+"page": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX-B200-HGX.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Pokiiri",
+"alt": "An NVIDIA DGX B200 AI server with eight GPUs",
+"caption": "An NVIDIA DGX B200: eight AI chips in one server"
+},
+"gb200-rack": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Nvidia_DGX_GB200.jpg/1280px-Nvidia_DGX_GB200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1348,
+"h": 3875,
+"page": "https://commons.wikimedia.org/wiki/File:Nvidia_DGX_GB200.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Pokiiri",
+"alt": "A full NVIDIA GB200 rack",
+"caption": "An NVIDIA GB200 rack: 72 chips linked to act as one, liquid cooled"
+},
+"h100-stack": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_022.png/1280px-NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_022.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3840,
+"h": 2160,
+"page": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_022.png",
+"license": "CC BY 3.0",
+"license_url": "https://creativecommons.org/licenses/by/3.0",
+"author": "极客湾Geekerwan",
+"alt": "Four NVIDIA H100 accelerator cards stacked",
+"caption": "NVIDIA H100 cards, the yardstick for H100-equivalents"
+},
+"h100-card": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_018.png/1280px-NVIDIA_H100_%28%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan%29_018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3840,
+"h": 2160,
+"page": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_018.png",
+"license": "CC BY 3.0",
+"license_url": "https://creativecommons.org/licenses/by/3.0",
+"author": "极客湾Geekerwan",
+"alt": "A single NVIDIA H100 accelerator card",
+"caption": "One NVIDIA H100: about 990 trillion 16-bit operations a second"
+},
+"tpu-v3": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tensor_Processing_Unit_3.0.jpg/1280px-Tensor_Processing_Unit_3.0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1960,
+"h": 1398,
+"page": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Zinskauf",
+"alt": "A Google TPU v3 board with four chips under copper cooling plates",
+"caption": "A Google TPU v3 board: four chips, each under a liquid cooling plate"
+},
+"tpu-v4": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/TPU_v4_%28cropped%29.png/1280px-TPU_v4_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1356,
+"h": 1233,
+"page": "https://commons.wikimedia.org/wiki/File:TPU_v4_(cropped).png",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "Norman P. Jouppi, George Kurian, Sheng Li, Peter Ma, Rahul Nagarajan, Lifeng Nai, Nishant Patil, Suvinay Subramanian, An",
+"alt": "A Google TPU v4 board with coloured cooling tubes",
+"caption": "A Google TPU v4 board with its liquid cooling loops"
+},
+"wafer": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/486_Wafer.jpg/1280px-486_Wafer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2000,
+"h": 1986,
+"page": "https://commons.wikimedia.org/wiki/File:486_Wafer.jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "Bill Smith",
+"alt": "A silicon wafer covered in rows of chips",
+"caption": "A silicon wafer: hundreds of chips are made at once and then cut apart"
+},
+"tsmc": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/TSMC_Fab_6_front_May_2025.jpg/1280px-TSMC_Fab_6_front_May_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 8256,
+"h": 5504,
+"page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_6_front_May_2025.jpg",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"author": "4300streetcar",
+"alt": "The front of a TSMC chip factory in Taiwan",
+"caption": "A TSMC chip factory in Taiwan, where most advanced AI chips are made"
+},
+"substation": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Transformer_at_substation.jpg/1280px-Transformer_at_substation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 3566,
+"h": 2573,
+"page": "https://commons.wikimedia.org/wiki/File:Transformer_at_substation.jpg",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"author": "Wikideas1",
+"alt": "Transformers and steel frames at an electrical substation",
+"caption": "Transformers at a substation step high-voltage power down"
+},
+"pylons": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/High_voltage_transmission_towers_-_Polder_Stein_-_Haastrecht_%2825374398535%29.jpg/1280px-High_voltage_transmission_towers_-_Polder_Stein_-_Haastrecht_%2825374398535%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4110,
+"h": 3083,
+"page": "https://commons.wikimedia.org/wiki/File:High_voltage_transmission_towers_-_Polder_Stein_-_Haastrecht_(25374398535).jpg",
+"license": "CC BY 2.0",
+"license_url": "https://creativecommons.org/licenses/by/2.0",
+"author": "Frans Berkelaar",
+"alt": "A line of high-voltage transmission towers across flat fields",
+"caption": "High-voltage lines carry power from plants to substations"
+},
+"tmi": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Exelon_Three_Mile_Island_Nuclear_Generating_Station_%28cropped%29.jpg/1280px-Exelon_Three_Mile_Island_Nuclear_Generating_Station_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1941,
+"h": 1293,
+"page": "https://commons.wikimedia.org/wiki/File:Exelon_Three_Mile_Island_Nuclear_Generating_Station_(cropped).jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Constellation Energy",
+"alt": "Cooling towers of the Three Mile Island nuclear plant on the Susquehanna River",
+"caption": "Three Mile Island, Pennsylvania: in 2024 Microsoft agreed to buy the power of its Unit 1 reactor once restarted"
+},
+"roscoe": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Roscoe_Wind_Farm_in_West_Texas.jpg/1280px-Roscoe_Wind_Farm_in_West_Texas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2871,
+"h": 1914,
+"page": "https://commons.wikimedia.org/wiki/File:Roscoe_Wind_Farm_in_West_Texas.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Matthew T Rader",
+"alt": "Wind turbines over farmland in West Texas",
+"caption": "The Roscoe Wind Farm in West Texas"
+},
+"mead-solar": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mead%2C_Nebraska_solar_farm_aerial_2026.jpg/1280px-Mead%2C_Nebraska_solar_farm_aerial_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4284,
+"h": 5712,
+"page": "https://commons.wikimedia.org/wiki/File:Mead,_Nebraska_solar_farm_aerial_2026.jpg",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"author": "AllTheUsernamesAreInUse",
+"alt": "Aerial view of a large solar farm among fields",
+"caption": "A solar farm near Mead, Nebraska"
+},
+"gas-plant": {
+"src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Gas_Turbine_Power_Plant.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+"w": 1024,
+"h": 673,
+"page": "https://commons.wikimedia.org/wiki/File:Gas_Turbine_Power_Plant.JPG",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Pro-Per Energy Services",
+"alt": "A gas turbine power plant with tall stacks",
+"caption": "A gas turbine power plant; some campuses build their own"
+},
+"roof-cooling": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Data_center_roof.jpg/1280px-Data_center_roof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4096,
+"h": 3072,
+"page": "https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"author": "Rsparks3",
+"alt": "Aerial view of a data center roof lined with rows of cooling units",
+"caption": "A data center roof lined with cooling equipment"
+},
+"cooling-tower": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Evaporative_Cooling_Tower.jpg/1280px-Evaporative_Cooling_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 6000,
+"h": 4000,
+"page": "https://commons.wikimedia.org/wiki/File:Evaporative_Cooling_Tower.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Saud",
+"alt": "Evaporative cooling tower units on a roof",
+"caption": "Evaporative cooling towers shed heat by evaporating water"
+},
+"chiller": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Air_Cooled_Liquid_Chiller.jpg/1280px-Air_Cooled_Liquid_Chiller.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 6000,
+"h": 4000,
+"page": "https://commons.wikimedia.org/wiki/File:Air_Cooled_Liquid_Chiller.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Saud",
+"alt": "An air-cooled chiller unit on a rooftop",
+"caption": "An air-cooled chiller: a closed loop that uses almost no water"
+},
+"immersion": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Asperitas_AIC24_Immersion_system.jpg/1280px-Asperitas_AIC24_Immersion_system.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 4724,
+"h": 3149,
+"page": "https://commons.wikimedia.org/wiki/File:Asperitas_AIC24_Immersion_system.jpg",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"author": "Rolf Brink",
+"alt": "Servers standing upright in an immersion cooling tank",
+"caption": "Immersion cooling: servers submerged in a fluid that does not conduct electricity"
+},
+"district-heating": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/District_heating_pipes_in_Jyv%C3%A4skyl%C3%A4.jpg/1280px-District_heating_pipes_in_Jyv%C3%A4skyl%C3%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 2048,
+"h": 1536,
+"page": "https://commons.wikimedia.org/wiki/File:District_heating_pipes_in_Jyv%C3%A4skyl%C3%A4.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Antti Leppänen",
+"alt": "Large insulated district heating pipes in a trench",
+"caption": "District heating pipes in Finland; data center heat can warm homes this way"
+},
+"fiber": {
+"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Stealth_Fiber_Crew_installing_fiber_cable_underneath_the_streets_of_Manhattan.jpg/1280px-Stealth_Fiber_Crew_installing_fiber_cable_underneath_the_streets_of_Manhattan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+"w": 1500,
+"h": 996,
+"page": "https://commons.wikimedia.org/wiki/File:Stealth_Fiber_Crew_installing_fiber_cable_underneath_the_streets_of_Manhattan.jpg",
+"license": "CC BY-SA 3.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+"author": "Stealth Communications",
+"alt": "A crew pulling fiber optic cable from a street manhole",
+"caption": "Laying fiber optic cable, the links every data center needs"
+}
+},
+"pages": {
+"index": [
+{
+"after": "Why data centers matter now",
+"photos": [
+"ashburn-aerial",
+"cern-aisle",
+"google-mayes"
+]
+}
+],
+"map": [
+{
+"after": "top",
+"photos": [
+"wenatchee-1"
+]
+}
+],
+"directory": [
+{
+"after": "top",
+"photos": [
+"baltic",
+"dr-hillsboro"
+]
+}
+],
+"ai": [
+{
+"after": "top",
+"photos": [
+"frontier",
+"gb200-rack"
+]
+}
+],
+"pipeline": [
+{
+"after": "top",
+"photos": [
+"wenatchee-3",
+"google-build"
+]
+}
+],
+"news": [
+{
+"after": "top",
+"photos": [
+"aws-ashburn"
+]
+}
+],
+"places": [
+{
+"after": "top",
+"photos": [
+"ashburn-aerial",
+"utah"
+]
+}
+],
+"ai-hub": [
+{
+"after": "top",
+"photos": [
+"cern-hall",
+"h100-stack",
+"roof-cooling"
+]
+}
+],
+"models": [
+{
+"after": "top",
+"photos": [
+"frontier-wide"
+]
+}
+],
+"chips": [
+{
+"after": "top",
+"photos": [
+"h100-card",
+"tpu-v4"
+]
+}
+],
+"compute": [
+{
+"after": "top",
+"photos": [
+"dgx-b200"
+]
+}
+],
+"learn-data-centers": [
+{
+"after": "What is inside",
+"photos": [
+"cern-hall",
+"underfloor"
+]
+},
+{
+"after": "How power gets to the chips",
+"photos": [
+"generator",
+"batteries"
+]
+},
+{
+"after": "The kinds of data centers",
+"photos": [
+"equinix-ams",
+"google-dalles",
+"wenatchee-2"
+]
+},
+{
+"after": "How much electricity they use",
+"photos": [
+"google-dalles-power"
+]
+}
+],
+"learn-training": [
+{
+"after": "Why it takes a data center",
+"photos": [
+"frontier"
+]
+},
+{
+"after": "What it costs",
+"photos": [
+"dgx-b200"
+]
+}
+],
+"learn-answering": [
+{
+"after": "Two very different jobs",
+"photos": [
+"cabinet-aisle"
+]
+},
+{
+"after": "Where answers are made",
+"photos": [
+"equinix-sv",
+"archives-room"
+]
+}
+],
+"learn-chips": [
+{
+"after": "GPUs, TPUs and other accelerators",
+"photos": [
+"h100-stack",
+"tpu-v3",
+"tsmc"
+]
+},
+{
+"after": "What the numbers mean",
+"photos": [
+"wafer"
+]
+},
+{
+"after": "From chip to rack",
+"photos": [
+"gb200-rack",
+"dgx-b200"
+]
+}
+],
+"learn-power": [
+{
+"after": "Watts and watt-hours",
+"photos": [
+"pylons"
+]
+},
+{
+"after": "Getting connected",
+"photos": [
+"tmi",
+"roscoe",
+"mead-solar",
+"gas-plant"
+]
+},
+{
+"after": "Who pays for the grid",
+"photos": [
+"substation",
+"google-dalles-power"
+]
+}
+],
+"learn-cooling": [
+{
+"after": "Air, liquid and immersion",
+"photos": [
+"tpu-v4",
+"immersion"
+]
+},
+{
+"after": "When water is used",
+"photos": [
+"roof-cooling",
+"cooling-tower",
+"chiller"
+]
+},
+{
+"after": "Designs that use less",
+"photos": [
+"lulea",
+"district-heating"
+]
+}
+],
+"learn-energy-per-answer": [
+{
+"after": "Why the total still matters",
+"photos": [
+"cern-cold"
+]
+}
+],
+"learn-siting": [
+{
+"after": "What a site needs",
+"photos": [
+"wenatchee-1",
+"fiber"
+]
+},
+{
+"after": "What a data center brings",
+"photos": [
+"google-mayes-2",
+"ms-staffanstorp"
+]
+},
+{
+"after": "What a community weighs",
+"photos": [
+"prineville",
+"generator-bank"
+]
+}
+]
+}
+}

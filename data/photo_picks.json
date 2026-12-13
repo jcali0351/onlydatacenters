@@ -1,0 +1,554 @@
+{
+ "photos": {
+  "cern-hall": {
+   "file": "Cern datacenter.jpg",
+   "alt": "Rows of server racks in CERN's computer centre",
+   "caption": "The data hall at CERN's computer centre near Geneva"
+  },
+  "cern-aisle": {
+   "file": "CERN Computer Center 02.jpg",
+   "alt": "A long aisle between server racks at CERN",
+   "caption": "An aisle in CERN's computer centre: each cabinet is a rack of servers"
+  },
+  "cern-cold": {
+   "file": "CERN Computer Center 07.jpg",
+   "alt": "A narrow aisle between black server cabinets",
+   "caption": "Racks face each other across an aisle so cool air goes in one side and warm air out the other"
+  },
+  "archives-room": {
+   "file": "A view of the server room at The National Archives.jpg",
+   "alt": "A server room aisle lit by blue and green status lights",
+   "caption": "A server room at the UK National Archives"
+  },
+  "baltic": {
+   "file": "BalticServers data center.jpg",
+   "alt": "Rows of servers glowing blue in a data center",
+   "caption": "Inside a colocation data center in Lithuania"
+  },
+  "cabinet-aisle": {
+   "file": "Cabinet Asile.jpg",
+   "alt": "A data center aisle between black cabinets on a raised floor",
+   "caption": "Cabinets on a raised floor; cool air rises through the perforated tiles"
+  },
+  "underfloor": {
+   "file": "Under Floor Cable Runs Str 1.jpg",
+   "alt": "Bundles of blue network cables running in trays under a raised floor",
+   "caption": "Network cables run in trays under the raised floor to every rack"
+  },
+  "generator": {
+   "file": "Power generator of a hospital data center.jpg",
+   "alt": "A large green diesel generator in an equipment room",
+   "caption": "A backup generator: if the grid fails it takes over within seconds"
+  },
+  "generator-bank": {
+   "file": "Una batteria di grossi generatori alimentati a gasolio in un Data Center in via di ultimazione.jpg",
+   "alt": "A row of large generator enclosures beside a new data center",
+   "caption": "A row of backup generators at a new data center: tested regularly, and part of what neighbors hear"
+  },
+  "batteries": {
+   "file": "Datacenter Backup Batteries.jpg",
+   "alt": "Long racks of batteries in a data center",
+   "caption": "UPS batteries keep the power steady for the seconds before the generators start"
+  },
+  "equinix-ams": {
+   "file": "Datacenter Equinix AM3 & AM4 Amsterdam.jpg",
+   "alt": "A modern data center tower clad in metal fins beside a low black building",
+   "caption": "Equinix AM3 and AM4 at Amsterdam Science Park: colocation, where networks meet"
+  },
+  "equinix-sv": {
+   "file": "Equinix - Silicon Valley Data Center (2026).jpg",
+   "alt": "Aerial view of a large data center among houses in Silicon Valley",
+   "caption": "An Equinix data center in Silicon Valley, close to the people and companies it serves"
+  },
+  "dr-hillsboro": {
+   "file": "Digital Realty data center - Hillsboro, Oregon.jpg",
+   "alt": "A gated data center building behind a fence",
+   "caption": "A Digital Realty data center in Hillsboro, Oregon"
+  },
+  "google-dalles": {
+   "file": "Google Datacenter - The Dalles, Oregon (17832143871).jpg",
+   "alt": "Google's data center buildings in The Dalles, Oregon, below dry hills",
+   "caption": "Google's data center in The Dalles, Oregon, on the Columbia River"
+  },
+  "google-dalles-power": {
+   "file": "Google Data Center, The Dalles.jpg",
+   "alt": "A high-voltage switchyard in front of Google's data center",
+   "caption": "The switchyard that feeds Google's data center in The Dalles"
+  },
+  "google-mayes": {
+   "file": "Google Mayes County P0004991a.jpg",
+   "alt": "Aerial view of Google's data center campus in Mayes County, Oklahoma",
+   "caption": "Google's campus at Pryor, Mayes County, Oklahoma, from the air"
+  },
+  "google-mayes-2": {
+   "file": "Google Mayes County P0004974a.jpg",
+   "alt": "Aerial view of long data center buildings on open land",
+   "caption": "Google's Mayes County campus: room to grow on flat, open land"
+  },
+  "google-build": {
+   "file": "Inside Google datacenter during construction (2007) - panoramio.jpg",
+   "alt": "The bare inside of a data center hall under construction with lifts and forklifts",
+   "caption": "Inside a Google data center during construction"
+  },
+  "prineville": {
+   "file": "Facebook, Highway 126, Prineville - DPLA - fd9c0cae95b43c5864c55d3eef1bf5a6.jpg",
+   "alt": "A long white data center building behind pine trees in high desert grass",
+   "caption": "Meta's data center at Prineville, Oregon, screened by trees"
+  },
+  "lulea": {
+   "file": "Lulea Facebook datacenter building.jpg",
+   "alt": "A large grey data center building in northern Sweden",
+   "caption": "Meta's data center at Luleå, Sweden, where the cold air does much of the cooling"
+  },
+  "ms-staffanstorp": {
+   "file": "20210925 Microsoft datacenter i Staffanstorp 60 (51515782920).jpg",
+   "alt": "A Microsoft data center behind a fence and road",
+   "caption": "A Microsoft data center at Staffanstorp, Sweden"
+  },
+  "wenatchee-1": {
+   "file": "Wenatchee washington azure datacenter aerial 4.jpg",
+   "alt": "Aerial view of two long data center buildings and new construction in dry hills",
+   "caption": "Microsoft's Azure data centers near Wenatchee, Washington, with more being built"
+  },
+  "wenatchee-2": {
+   "file": "Wenatchee washington azure datacenter aerial 3.jpg",
+   "alt": "Aerial view of data center buildings beside orchards and a river valley",
+   "caption": "Data centers near Wenatchee, close to the Columbia River's hydropower"
+  },
+  "wenatchee-3": {
+   "file": "Wenatchee washington azure datacenter aerial 2.jpg",
+   "alt": "Aerial view of a data center campus in open hills",
+   "caption": "A data center campus in the hills near Wenatchee, Washington"
+  },
+  "ashburn-aerial": {
+   "file": "Data centers in Ashburn.jpg",
+   "alt": "Aerial view of many large data center buildings in Ashburn, Virginia",
+   "caption": "Data centers in Ashburn, Loudoun County, Virginia, often called the world's largest data center market"
+  },
+  "aws-ashburn": {
+   "file": "AWS servers in Ashburn, group 1, 2020-10-09 1.jpg",
+   "alt": "Low data center buildings beside a road in Ashburn",
+   "caption": "Amazon Web Services buildings in Ashburn, Virginia"
+  },
+  "utah": {
+   "file": "Utah Data Center Panorama (cropped).jpg",
+   "alt": "A data center complex at the foot of hills in Utah",
+   "caption": "The Utah Data Center at Bluffdale, a government data center"
+  },
+  "frontier": {
+   "file": "Frontier Supercomputer (1).jpg",
+   "alt": "Rows of black Frontier supercomputer cabinets with the Frontier logo",
+   "caption": "Frontier at Oak Ridge National Laboratory: tens of thousands of GPUs working as one"
+  },
+  "frontier-wide": {
+   "file": "Frontier supercomputer (52280657003).jpg",
+   "alt": "A long wall of supercomputer cabinets",
+   "caption": "The Frontier supercomputer, built from AMD GPUs and CPUs"
+  },
+  "dgx-b200": {
+   "file": "Nvidia DGX-B200-HGX.jpg",
+   "alt": "An NVIDIA DGX B200 AI server with eight GPUs",
+   "caption": "An NVIDIA DGX B200: eight AI chips in one server"
+  },
+  "gb200-rack": {
+   "file": "Nvidia DGX GB200.jpg",
+   "alt": "A full NVIDIA GB200 rack",
+   "caption": "An NVIDIA GB200 rack: 72 chips linked to act as one, liquid cooled"
+  },
+  "h100-stack": {
+   "file": "NVIDIA H100 (极客湾Geekerwan) 022.png",
+   "alt": "Four NVIDIA H100 accelerator cards stacked",
+   "caption": "NVIDIA H100 cards, the yardstick for H100-equivalents"
+  },
+  "h100-card": {
+   "file": "NVIDIA H100 (极客湾Geekerwan) 018.png",
+   "alt": "A single NVIDIA H100 accelerator card",
+   "caption": "One NVIDIA H100: about 990 trillion 16-bit operations a second"
+  },
+  "tpu-v3": {
+   "file": "Tensor Processing Unit 3.0.jpg",
+   "alt": "A Google TPU v3 board with four chips under copper cooling plates",
+   "caption": "A Google TPU v3 board: four chips, each under a liquid cooling plate"
+  },
+  "tpu-v4": {
+   "file": "TPU v4 (cropped).png",
+   "alt": "A Google TPU v4 board with coloured cooling tubes",
+   "caption": "A Google TPU v4 board with its liquid cooling loops"
+  },
+  "wafer": {
+   "file": "486 Wafer.jpg",
+   "alt": "A silicon wafer covered in rows of chips",
+   "caption": "A silicon wafer: hundreds of chips are made at once and then cut apart"
+  },
+  "tsmc": {
+   "file": "TSMC Fab 6 front May 2025.jpg",
+   "alt": "The front of a TSMC chip factory in Taiwan",
+   "caption": "A TSMC chip factory in Taiwan, where most advanced AI chips are made"
+  },
+  "substation": {
+   "file": "Transformer at substation.jpg",
+   "alt": "Transformers and steel frames at an electrical substation",
+   "caption": "Transformers at a substation step high-voltage power down"
+  },
+  "pylons": {
+   "file": "High voltage transmission towers - Polder Stein - Haastrecht (25374398535).jpg",
+   "alt": "A line of high-voltage transmission towers across flat fields",
+   "caption": "High-voltage lines carry power from plants to substations"
+  },
+  "tmi": {
+   "file": "Exelon Three Mile Island Nuclear Generating Station (cropped).jpg",
+   "alt": "Cooling towers of the Three Mile Island nuclear plant on the Susquehanna River",
+   "caption": "Three Mile Island, Pennsylvania: in 2024 Microsoft agreed to buy the power of its Unit 1 reactor once restarted"
+  },
+  "roscoe": {
+   "file": "Roscoe Wind Farm in West Texas.jpg",
+   "alt": "Wind turbines over farmland in West Texas",
+   "caption": "The Roscoe Wind Farm in West Texas"
+  },
+  "mead-solar": {
+   "file": "Mead, Nebraska solar farm aerial 2026.jpg",
+   "alt": "Aerial view of a large solar farm among fields",
+   "caption": "A solar farm near Mead, Nebraska"
+  },
+  "gas-plant": {
+   "file": "Gas Turbine Power Plant.JPG",
+   "alt": "A gas turbine power plant with tall stacks",
+   "caption": "A gas turbine power plant; some campuses build their own"
+  },
+  "roof-cooling": {
+   "file": "Data center roof.jpg",
+   "alt": "Aerial view of a data center roof lined with rows of cooling units",
+   "caption": "A data center roof lined with cooling equipment"
+  },
+  "cooling-tower": {
+   "file": "Evaporative Cooling Tower.jpg",
+   "alt": "Evaporative cooling tower units on a roof",
+   "caption": "Evaporative cooling towers shed heat by evaporating water"
+  },
+  "chiller": {
+   "file": "Air Cooled Liquid Chiller.jpg",
+   "alt": "An air-cooled chiller unit on a rooftop",
+   "caption": "An air-cooled chiller: a closed loop that uses almost no water"
+  },
+  "immersion": {
+   "file": "Asperitas AIC24 Immersion system.jpg",
+   "alt": "Servers standing upright in an immersion cooling tank",
+   "caption": "Immersion cooling: servers submerged in a fluid that does not conduct electricity"
+  },
+  "district-heating": {
+   "file": "District heating pipes in Jyväskylä.jpg",
+   "alt": "Large insulated district heating pipes in a trench",
+   "caption": "District heating pipes in Finland; data center heat can warm homes this way"
+  },
+  "fiber": {
+   "file": "Stealth Fiber Crew installing fiber cable underneath the streets of Manhattan.jpg",
+   "alt": "A crew pulling fiber optic cable from a street manhole",
+   "caption": "Laying fiber optic cable, the links every data center needs"
+  }
+ },
+ "pages": {
+  "index": [
+   {
+    "after": "Why data centers matter now",
+    "photos": [
+     "ashburn-aerial",
+     "cern-aisle",
+     "google-mayes"
+    ]
+   }
+  ],
+  "map": [
+   {
+    "after": "top",
+    "photos": [
+     "wenatchee-1"
+    ]
+   }
+  ],
+  "directory": [
+   {
+    "after": "top",
+    "photos": [
+     "baltic",
+     "dr-hillsboro"
+    ]
+   }
+  ],
+  "ai": [
+   {
+    "after": "top",
+    "photos": [
+     "frontier",
+     "gb200-rack"
+    ]
+   }
+  ],
+  "pipeline": [
+   {
+    "after": "top",
+    "photos": [
+     "wenatchee-3",
+     "google-build"
+    ]
+   }
+  ],
+  "news": [
+   {
+    "after": "top",
+    "photos": [
+     "aws-ashburn"
+    ]
+   }
+  ],
+  "places": [
+   {
+    "after": "top",
+    "photos": [
+     "ashburn-aerial",
+     "utah"
+    ]
+   }
+  ],
+  "ai-hub": [
+   {
+    "after": "top",
+    "photos": [
+     "cern-hall",
+     "h100-stack",
+     "roof-cooling"
+    ]
+   }
+  ],
+  "models": [
+   {
+    "after": "top",
+    "photos": [
+     "frontier-wide"
+    ]
+   }
+  ],
+  "chips": [
+   {
+    "after": "top",
+    "photos": [
+     "h100-card",
+     "tpu-v4"
+    ]
+   }
+  ],
+  "compute": [
+   {
+    "after": "top",
+    "photos": [
+     "dgx-b200"
+    ]
+   }
+  ],
+  "learn-data-centers": [
+   {
+    "after": "What is inside",
+    "photos": [
+     "cern-hall",
+     "underfloor"
+    ]
+   },
+   {
+    "after": "How power gets to the chips",
+    "photos": [
+     "generator",
+     "batteries"
+    ]
+   },
+   {
+    "after": "The kinds of data centers",
+    "photos": [
+     "equinix-ams",
+     "google-dalles",
+     "wenatchee-2"
+    ]
+   },
+   {
+    "after": "How much electricity they use",
+    "photos": [
+     "google-dalles-power"
+    ]
+   }
+  ],
+  "learn-training": [
+   {
+    "after": "Why it takes a data center",
+    "photos": [
+     "frontier"
+    ]
+   },
+   {
+    "after": "What it costs",
+    "photos": [
+     "dgx-b200"
+    ]
+   }
+  ],
+  "learn-answering": [
+   {
+    "after": "Two very different jobs",
+    "photos": [
+     "cabinet-aisle"
+    ]
+   },
+   {
+    "after": "Where answers are made",
+    "photos": [
+     "equinix-sv",
+     "archives-room"
+    ]
+   }
+  ],
+  "learn-chips": [
+   {
+    "after": "GPUs, TPUs and other accelerators",
+    "photos": [
+     "h100-stack",
+     "tpu-v3",
+     "tsmc"
+    ]
+   },
+   {
+    "after": "What the numbers mean",
+    "photos": [
+     "wafer"
+    ]
+   },
+   {
+    "after": "From chip to rack",
+    "photos": [
+     "gb200-rack",
+     "dgx-b200"
+    ]
+   }
+  ],
+  "learn-power": [
+   {
+    "after": "Watts and watt-hours",
+    "photos": [
+     "pylons"
+    ]
+   },
+   {
+    "after": "Getting connected",
+    "photos": [
+     "tmi",
+     "roscoe",
+     "mead-solar",
+     "gas-plant"
+    ]
+   },
+   {
+    "after": "Who pays for the grid",
+    "photos": [
+     "substation",
+     "google-dalles-power"
+    ]
+   }
+  ],
+  "learn-cooling": [
+   {
+    "after": "Air, liquid and immersion",
+    "photos": [
+     "tpu-v4",
+     "immersion"
+    ]
+   },
+   {
+    "after": "When water is used",
+    "photos": [
+     "roof-cooling",
+     "cooling-tower",
+     "chiller"
+    ]
+   },
+   {
+    "after": "Designs that use less",
+    "photos": [
+     "lulea",
+     "district-heating"
+    ]
+   }
+  ],
+  "learn-energy-per-answer": [
+   {
+    "after": "Why the total still matters",
+    "photos": [
+     "cern-cold"
+    ]
+   }
+  ],
+  "learn-siting": [
+   {
+    "after": "What a site needs",
+    "photos": [
+     "wenatchee-1",
+     "fiber"
+    ]
+   },
+   {
+    "after": "What a data center brings",
+    "photos": [
+     "google-mayes-2",
+     "ms-staffanstorp"
+    ]
+   },
+   {
+    "after": "What a community weighs",
+    "photos": [
+     "prineville",
+     "generator-bank"
+    ]
+   }
+  ]
+ },
+ "records": {
+  "google-the-dalles": [
+   "google-dalles",
+   "google-dalles-power"
+  ],
+  "w231769626": [
+   "google-dalles",
+   "google-dalles-power"
+  ],
+  "google-pryor-north": [
+   "google-mayes",
+   "google-mayes-2"
+  ],
+  "w706759845": [
+   "prineville"
+  ],
+  "w772827597": [
+   "prineville"
+  ],
+  "w772827601": [
+   "prineville"
+  ],
+  "w1152747559": [
+   "prineville"
+  ],
+  "w1071772119": [
+   "wenatchee-1",
+   "wenatchee-2",
+   "wenatchee-3"
+  ],
+  "w1173537117": [
+   "wenatchee-1",
+   "wenatchee-2",
+   "wenatchee-3"
+  ],
+  "w260883600": [
+   "lulea"
+  ],
+  "w1060239750": [
+   "lulea"
+  ],
+  "w441605807": [
+   "equinix-ams"
+  ]
+ }
+}

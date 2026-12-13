@@ -1,0 +1,16 @@
+/* ===================== ONLY DATA CENTERS: PHOTOS (script: cms/photos.js) ===================== */
+.dc-photos { display: grid; gap: .9rem; margin: 1.3rem 0 1.8rem; }
+.dc-photos.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dc-photos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dc-photos.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dc-photos .ph { margin: 0; display: flex; flex-direction: column; gap: .4rem; }
+.dc-photos .ph-img { display: block; overflow: hidden; border-radius: 12px; background: #E8EEF4; box-shadow: 0 6px 20px rgba(13, 27, 42, .10); }
+.dc-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s ease; }
+.dc-photos.n1 img { aspect-ratio: 16 / 9; }
+.dc-photos .ph-img:hover img { transform: scale(1.03); }
+.dc-photos figcaption { font-size: .88rem; color: #2C3A48; line-height: 1.45; }
+.dc-photos figcaption small { display: block; margin-top: .15rem; font-size: .74rem; color: #6B7B8B; }
+.dc-photos figcaption small a { color: inherit; }
+.dc-photos.rec { margin-top: .5rem; }
+.ai-read .dc-photos.n1, .ai-read .dc-photos.n2 { max-width: 46rem; }
+@media (max-width: 700px) { .dc-photos.n2, .dc-photos.n3, .dc-photos.n4 { grid-template-columns: 1fr; } }

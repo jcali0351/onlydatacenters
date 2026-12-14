@@ -26,13 +26,13 @@
   }
   function mark(terms) {
     const main = document.querySelector("main"); if (!main) return;
-    const done = new Set([...main.querySelectorAll(".dc-gl")].map((x) => x.getAttribute("aria-describedby") && x.textContent.toLowerCase()));
+    const done = new Set([...main.querySelectorAll(".dc-gl")].map((x) => x._gl && x._gl.full.toLowerCase()));
     let count = main.querySelectorAll(".dc-gl").length; if (count >= MAX) return;
     const pat = new RegExp("\\b(" + terms.map((t) => t.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\w-])", "gi");
     const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode(n) {
       if (!n.nodeValue || n.nodeValue.length < 3) return NodeFilter.FILTER_REJECT;
       for (let p = n.parentElement; p && p !== main; p = p.parentElement) {
-        if (SKIP_TAGS.has(p.tagName) || p.classList.contains("dc-gl") || p.closest(".dc-cite, .dc-gl-pop, .leaflet-container, .dc-c3-stage, .ai-chart, .dc-fig, form")) return NodeFilter.FILTER_REJECT;
+        if (SKIP_TAGS.has(p.tagName) || p.classList.contains("dc-gl") || p.closest(".dc-cite, .dc-gl-pop, .leaflet-container, .dc-c3-stage, .ai-chart, .dc-fig, form, .dc-anatomy, .dc-failsim, .dc-flow, [class*='dc-calc-'], .dc-cmp-bar"))return NodeFilter.FILTER_REJECT;
       }
       return NodeFilter.FILTER_ACCEPT; } });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);

@@ -89,7 +89,7 @@
   }
 
   // ------------------------------------------------------------------ noise
-  const SOURCES = { gen: ["A backup generator during a test, in an acoustic enclosure", 75, 7, 1], cool: ["A large dry cooler or air-cooled chiller", 70, 10, 20], xfmr: ["A large substation transformer", 62, 10, 2] };
+  const SOURCES = { gen: ["Generator test (acoustic enclosure)", 75, 7, 1], cool: ["Dry cooler or air-cooled chiller", 70, 10, 20], xfmr: ["Substation transformer", 62, 10, 2] };
   const EVERY = [[20, "Rustling leaves"], [30, "A quiet bedroom at night"], [40, "A quiet library; a refrigerator"], [50, "Light traffic far away; a quiet office"],
     [60, "Normal conversation; a home AC unit from 3 m (10 ft)"], [70, "A busy highway from 15 m (50 ft)"], [80, "A garbage disposal; a loud truck passing"], [90, "A lawn mower at the handle"]];
   function noise(host) {
@@ -109,8 +109,8 @@
       host.querySelector('[data-o="d"]').textContent = fmt(d) + " m (" + (d < 1609 ? fmt(d * 3.281, 0) + " ft" : fmt(d / 1609.34, 1) + " miles") + ")";
       host.querySelector('[data-o="db"]').textContent = level < 10 ? "under 10" : fmt(level);
       host.querySelector(".dc-nz-scale").innerHTML = EVERY.map(([v, t]) => '<div class="' + (Math.abs(level - v) < 5 ? "on" : "") + '"><b>' + v + "</b><span>" + esc(t) + "</span></div>").join("");
-      host.querySelector(".dc-nz-low").innerHTML = "<b>Why the low hum carries:</b> the air absorbs high-pitched sound much faster than low rumble, so at this distance the low-frequency part of the noise has lost about <b>" + fmt(lowExtra, 1) +
-        " dB less</b> than the rest. dB(A) under-counts low sound, and low hum also passes through walls and windows more easily, which is why neighbours notice a drone even when the A-weighted number looks small.";
+      host.querySelector(".dc-nz-low").innerHTML = "<b>Why the low hum carries:</b> the air absorbs high-pitched sound much faster than low rumble, so over this distance the air takes about <b>" + fmt(lowExtra, 1) +
+        " dB more</b> off the higher-pitched sound than off the low hum. dB(A) under-counts low sound, and low hum also passes through walls and windows more easily, which is why neighbours notice a drone even when the A-weighted number looks small.";
     }
     host.querySelectorAll("[data-k]").forEach((i) => i.addEventListener("input", () => {
       S[i.dataset.k] = i.tagName === "SELECT" ? i.value : +i.value;

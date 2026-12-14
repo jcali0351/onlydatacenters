@@ -85,6 +85,7 @@
     Promise.all([loadL(), fetch(root() + "dc/ai.json").then((r) => r.json()).catch(() => [])]).then(([L, AI]) => {
       const m = L.map($(".dc-wr-map", host), { scrollWheelZoom: false, worldCopyJump: false, minZoom: 1 }).setView([30, -20], 2);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
+      const grp = L.featureGroup().addTo(m);
       const dot = (lat, lon, tag, r, html) => L.circleMarker([lat, lon], { radius: r, color: "#fff", weight: 1.5, fillColor: TAGS[tag][1], fillOpacity: 0.92 })
         .bindPopup('<p class="dc-wr-tag" style="--c:' + TAGS[tag][1] + '">' + TAGS[tag][0] + "</p>" + html).addTo(grp);
       function show(k) {

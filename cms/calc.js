@@ -133,10 +133,10 @@
       const A = HUBS[+f.a.value], B = HUBS[+f.b.value], r = Math.PI / 180;
       const h = Math.sin((B[1] - A[1]) * r / 2) ** 2 + Math.cos(A[1] * r) * Math.cos(B[1] * r) * Math.sin((B[2] - A[2]) * r / 2) ** 2, km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
       const vac = 2 * km / 299792.458 * 1000, fib = 2 * km / 204190 * 1000;   // light in fibre: c / ~1.468, about 204,000 km/s
-      const lo = fib * 1.3 + 2, hi = fib * 1.6 + 8;
+      const lo = fib * 1.3 + 2, hi = fib * (km > 6000 ? 2.3 : 1.6) + 8;   // long routes often detour far more (London-Tokyo runs via other continents)
       res.innerHTML = out([[fmt(km, 0) + " km", "straight-line distance (" + fmt(km / 1.609, 0) + " miles)"], [fmt(vac, 1) + " ms", "round trip at the speed of light in a vacuum"],
         [fmt(fib, 1) + " ms", "the physical limit through glass fibre, on a perfectly straight cable"], [fmt(lo, 0) + "–" + fmt(hi, 0) + " ms", "a typical real round trip (ping)"]]) +
-        '<p class="dc-small">Light in optical fibre travels about 204,000 km/s, about a third slower than in a vacuum, because glass slows it (refractive index ~1.47). Real cables follow coasts, roads and sea beds, so paths run roughly 1.3–1.6 times the straight line, and routers and switches add a few milliseconds. No network can beat the fibre limit: it is why AI training stays inside one campus and why services keep copies near their users.</p>';
+        '<p class="dc-small">Light in optical fibre travels about 204,000 km/s, about a third slower than in a vacuum, because glass slows it (refractive index ~1.47). Real cables follow coasts, roads and sea beds, so paths run roughly 1.3–1.6 times the straight line (often twice or more between continents, where traffic detours through other hubs), and routers and switches add a few milliseconds. No network can beat the fibre limit: it is why AI training stays inside one campus and why services keep copies near their users.</p>';
     }
     f.addEventListener("input", draw); f.addEventListener("submit", (e) => e.preventDefault()); draw();
   }

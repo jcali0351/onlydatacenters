@@ -135,3 +135,9 @@ html body main .dc-legend { margin: 1.25rem 0 0; }
 /* the narrow text column (Contact, About, Privacy and other text pages) keeps its readable width but starts at the site's
    left margin, in line with the logo and every other page, instead of centring */
 .wrap.narrow { margin-left: calc((100% - min(1160px, 100% - 40px)) / 2); margin-right: auto; }
+/* the AI hub's data pages (models, chips, compute, history...): room above every heading that follows a chart, table or
+   list, and around each chart and table */
+html body main .wrap > div > h2:not(:first-child) { margin-top: 3.25rem; margin-bottom: 1.35rem; }
+html body main .ai-chart { margin: 1.75rem 0 1.75rem; }
+html body main .dc-tablewrap { margin: 1.75rem 0 1.25rem; }
+html body main .ai-chart + .dc-tablewrap { margin-top: 1.25rem; }

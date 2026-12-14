@@ -83,7 +83,7 @@
       const s = document.createElement("script"); s.src = root() + "vendor/leaflet.js"; s.onload = () => ok(window.L); document.head.appendChild(s);
     });
     Promise.all([loadL(), fetch(root() + "dc/ai.json").then((r) => r.json()).catch(() => [])]).then(([L, AI]) => {
-      const m = L.map($(".dc-wr-map", host), { scrollWheelZoom: false, worldCopyJump: false, minZoom: 1 }).setView([30, -20], 2);
+      const m = L.map($(".dc-wr-map", host), { scrollWheelZoom: false, worldCopyJump: false, minZoom: 1, zoomSnap: 0.5 }).setView([30, -20], 2);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       const grp = L.featureGroup().addTo(m);
       const dot = (lat, lon, tag, r, html) => L.circleMarker([lat, lon], { radius: r, color: "#fff", weight: 1.5, fillColor: TAGS[tag][1], fillOpacity: 0.92 })
@@ -98,8 +98,12 @@
           if (l === "region") REGIONS.forEach((x) => { dot(x[1], x[2], "region", 8, "<b>" + esc(x[0]) + "</b><br>" + esc(x[3])); list.push(x[0]); });
           if (l === "trade") TRADING.forEach((x) => { dot(x[1], x[2], "trade", 7, "<b>" + esc(x[0]) + "</b><br>" + esc(x[3])); list.push(x[0]); });
         }
-        if (M.cor) CORRIDORS.filter((c) => [...M.cor].some((ch) => c[2].includes(ch))).forEach((c) => L.polyline(c[1], { color: M.c, weight: 2.5, opacity: 0.75, dashArray: "6 6" }).bindTooltip(esc(c[0]), { sticky: true }).addTo(grp));
-        if (k === "train") m.setView([37, -95], 4); else if (k === "trade") m.setView([47, -40], 3); else m.fitBounds(grp.getBounds().pad(0.05));
+        if (M.cor) CORRIDORS.filter((c) => [...M.cor].some((ch) => c[2].includes(ch))).forEach((c) => {
+          // a Pacific crossing is written with longitudes past -180; draw it again shifted a world east so it meets Asia
+          const copies = c[1].some((p) => p[1] < -180) ? [c[1], c[1].map(([la, lo]) => [la, lo + 360])] : [c[1]];
+          copies.forEach((pts) => L.polyline(pts, { color: M.c, weight: 2.5, opacity: 0.75, dashArray: "6 6" }).bindTooltip(esc(c[0]), { sticky: true }).addTo(grp));
+        });
+        if (k === "train") m.setView([37, -95], 4); else if (k === "trade") m.setView([47, -40], 3); else m.setView(k === "game" ? [38, -30] : [25, 10], k === "game" ? 2 : 1.5);
         const uniq = [...new Set(list)];
         $(".dc-wr-side", host).innerHTML = '<h3 style="color:' + M.c + '">' + esc(M.t) + "</h3>" +
           '<dl class="dc-wr-need">' + M.need.map(([a, b]) => "<div><dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd></div>").join("") + "</dl>" +

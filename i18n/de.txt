@@ -1,0 +1,480 @@
+Zum Inhalt springen
+Menü
+Start
+Karte
+Kommandozentrale
+KI-Campusse
+Alle KI-Campusse
+Aus dem All
+#D-Campus-Baukasten
+Bauvorhaben
+Bauzeitplan
+Geplante Projekte
+Nachrichten
+KI-Hub
+KI-Hub im Überblick
+So funktioniert die Cloud
+In einem Rechenzentrum
+Feldführer
+Geschichte
+Die Debatte
+KI-Modelle
+KI-Chips
+Wem die Rechenleistung gehört
+Rechner
+Karriere
+Glossar
+Orte
+Alle Orte
+In meiner Nähe
+Was läuft hier?
+Lärm und Wärme
+Bemerkenswerte Rechenzentren
+Unternehmen
+Kontakt
+Rechenzentrum finden
+Alle Rechenzentren, die wir finden können, und die KI-Campusse im Bau, auf einer Karte, mit einer Quelle für jede Angabe. Ein kostenloses öffentliches Projekt von Tenshi Systems.
+Entdecken
+Verstehen
+Über uns
+Methodik
+Offene Daten
+Datenschutz
+Nutzungsbedingungen
+Verzeichnis
+Quellen
+Hauptmenü
+Mehr zu KI-Campussen
+Mehr zu Bauvorhaben
+Mehr im KI-Hub
+Mehr zu Orten
+Teile dieser Seite sind noch auf Englisch.
+Diese Website auf Englisch oder in Ihrer Sprache lesen?
+Foto:
+Rechenzentren und KI, kartiert
+Only Data Centers
+Wo das Internet und die künstliche Intelligenz physisch zu Hause sind: # Rechenzentrumsstandorte in # Ländern auf einer Karte und die # riesigen KI-Campusse, die gerade gebaut werden, mit Leistung, Chips und Kosten.
+Karte erkunden
+Rechenzentrumsstandorte auf der Karte
+Länder
+erfasste KI-Campusse der Spitzenklasse
+Leistung heute an KI-Campussen
+wenn die KI-Campusse fertig sind
+Katalogstand
+Nachrichten aktualisiert
+so entsteht er
+Live-#D-Globus
+Alle Rechenzentren der Erde
+# Rechenzentrumsstandorte in # Ländern; die größten KI-Campusse leuchten elektrisch blau, ihre Größe zeigt die Leistung. Drehen, zoomen und einen Punkt anklicken, um seine Seite zu öffnen.
+Vollständige Karte öffnen
+Die KI-Campusse
+Warum Rechenzentren gerade jetzt wichtig sind
+Jede Suche, jeder Stream, jede Nachricht und jede KI-Antwort läuft in einem Rechenzentrum: einem Gebäude voller Computer, Stromtechnik und Kühlung. Die KI hat die größte Bauwelle ausgelöst, die die Branche je erlebt hat, mit einzelnen Campussen, die so viel Strom brauchen wie eine Stadt. Only Data Centers zeigt, wo sie stehen, wer sie baut und was sie brauchen, aus öffentlichen Quellen, jede Angabe mit ihrer Herkunft verlinkt.
+Einblick in Only Data Centers
+Die # größten KI-Rechenzentren der Welt: # GW heute in Betrieb und # GW nach Fertigstellung, mit Chips, Eigentümern, Kosten und Baugeschichte.
+KI-Campusse ansehen
+Das Verzeichnis
+Jeden Standort nach Name, Unternehmen oder Ort suchen und nach Land, Betreiber und Status filtern. Jeder Standort hat einen eigenen Eintrag mit Größe, Leistung, Umgebung und Quellen.
+Verzeichnis öffnen
+Nach Ort
+Rechenzentren nach Land, US-Bundesstaat und County, mit den größten Betreibern und allen Standorten auf einer Karte.
+Orte durchsuchen
+Der KI-Hub
+Wie KI trainiert wird und antwortet, was die Chips leisten, wie viel Strom und Wasser sie braucht, und alle bedeutenden KI-Modelle seit # in einem Diagramm.
+KI-Hub öffnen
+Die Kommandozentrale
+Die ganze Branche auf einem Bildschirm: jeder Standort auf einer dunklen Weltkarte, die als Nächstes ans Netz gehende KI-Leistung, die größten Betreiber, Länder im Vergleich und die Nachrichten des Tages.
+Kommandozentrale öffnen
+Kommandozentrale öffnen: die ganze Branche auf einem Bildschirm →
+Das Neueste
+Genehmigungen, Abstimmungen, Baustopps, Stromverträge und neue Projekte aus den heutigen Schlagzeilen.
+Sehen, was gebaut wird →
+Alle Nachrichten →
+Aktuell
+Die Rechenzentrumskarte
+Alle Rechenzentrumsstandorte im Katalog. Nach Unternehmen, Land oder Status filtern oder nur die KI-Campusse zeigen. Einen Standort anklicken, um seinen Eintrag zu öffnen.
+Suche
+Land
+Unternehmen
+Status
+Alle Länder
+Alle Unternehmen
+Jeder Status
+In Betrieb
+In Betrieb und Ausbau
+Im Bau
+Geplant
+Geschlossen
+Nur KI-Campusse
+KI-Campus
+(Größe: Leistung)
+KI-Campus (Größe: Leistung)
+Rechenzentrum
+Im Bau oder geplant
+# angezeigt
+Name, Unternehmen oder Ort
+Vergrößern
+Verkleinern
+Eintrag öffnen →
+Lage ungefähr (Ort)
+Ebenen
+Umspannwerke
+Kraftwerke
+Standorte nach Wasserstress einfärben
+Kraftwerke nach Energieträger:
+Wasserstress (WRI Aqueduct):
+Niedrig
+Niedrig bis mittel
+Mittel bis hoch
+Hoch
+Extrem hoch
+Keine Daten
+Gezeigt werden Umspannwerke und Kraftwerke in der Nähe der Rechenzentren (OpenStreetMap), nicht alle weltweit.
+Die Ebenen konnten gerade nicht geladen werden.
+Kartiert, nicht überprüft.
+Die Standorte stammen aus OpenStreetMap, wo Freiwillige Rechenzentren anhand von Luftbildern, Schildern und öffentlichen Registern kartieren. Ein Standort auf der Karte ist einer, den jemand kartiert hat, nicht einer, dessen Betrieb wir bestätigt haben; sein Status ist der eingetragene. Ein Ort mit wenigen Standorten ist vielleicht nur weniger kartiert. Die KI-Campusse sind die Ausnahme: Epoch AI verfolgt sie einzeln anhand von Satellitenbildern, Genehmigungen und Unterlagen.
+Wie der Katalog entsteht
+Das Rechenzentrumsverzeichnis
+# Standorte nach Name, Unternehmen oder Ort durchsuchen. Zum Sortieren eine Spalte anklicken; jeder Standort öffnet seinen eigenen Eintrag.
+# Standorte
+# Standort
+Name
+Wo
+Größe
+Größe ▾
+Mehr zeigen (noch #)
+Karte wird geladen…
+Verzeichnis wird geladen…
+Eintrag wird geladen…
+Die Daten konnten gerade nicht geladen werden. Bitte in einer Minute erneut versuchen.
+Die größten für künstliche Intelligenz gebauten Rechenzentren, verfolgt von
+anhand von Satellitenbildern, Baugenehmigungen und Unternehmensankündigungen: wie viel Leistung jedes heute und nach Fertigstellung aufnimmt, wie viele KI-Chips es beherbergt, wem es gehört, wer es nutzt und was es kostet.
+erfasste KI-Campusse
+Leistung heute in Betrieb
+wenn alle fertig sind
+# Millionen
+H#-Äquivalente an KI-Chips heute
+# Mrd. $
+geschätzte Gesamtkosten nach Fertigstellung
+Die größten, nach geplanter Leistung
+Heute in Betrieb
+Noch zu bauen
+Alle KI-Campusse
+Campus
+Eigentümer
+Leistung heute
+Nach Fertigstellung
+Nach Fertigstellung ▾
+Kosten
+Daten:
+Rechenzentren nach Ort
+Ein Land, einen US-Bundesstaat oder ein County wählen, um seine Rechenzentren, die Betreiber und die entstehenden KI-Campusse zu sehen.
+Länder
+US-Bundesstaaten
+US-Countys mit den meisten Standorten
+Rechenzentren in
+Rechenzentrumsstandorte
+mit Namen auf der Karte
+KI-Campusse der Spitzenklasse
+geplant an KI-Campussen
+Größte Betreiber hier
+Nach Bundesstaat
+Nach Region
+Nach County
+Die Karte
+Alle Standorte
+Einwohner
+Warum hier gebaut wird
+Klima und freie Kühlung
+Glasfaser und Internet
+Das Stromnetz
+Auch bekannt als
+Bauunternehmen
+Kartierte Gebäude
+Investitionskosten
+Chips
+Energiepartner
+Stockwerke
+Grundfläche
+Investoren
+Lage
+Nächster Ort
+Eröffnet
+Leistung heute
+Leistung nach Fertigstellung
+Projekt
+Genutzt von
+Wasserverbrauch
+Website
+KI-Rechenleistung
+In der Nähe
+Warum hier: Strom, Wasser und Menschen
+Strom in der Nähe
+Nächstes
+Umspannwerk
+ohne Namen
+# Kraftwerke
+insgesamt:
+Kohle
+Gas
+Öl
+Solar
+Wind
+Kernkraft
+Wasserkraft
+Bioenergie
+Batterie
+Geothermie
+Sonstige
+Aus OpenStreetMap: Umspannwerke und Kraftwerke wie kartiert, möglicherweise unvollständig. Entfernungen in Luftlinie, keine Anbindung.
+Haushalte
+Gewerbe
+Industrie
+pro kWh
+Wasser
+Wasserrisiken im Flusseinzugsgebiet um den Standort, aus dem Aqueduct-Atlas des World Resources Institute.
+Wasserstress heute
+Wasserstress #
+Dürrerisiko
+Hochwasserrisiko
+Gesamtes Wasserrisiko
+Menschen
+leben im County
+Mittleres Haushaltseinkommen
+Unter der Armutsgrenze
+Gerade jetzt am Standort
+Freie Kühlung
+Temperatur
+Luftfeuchtigkeit
+relativ
+Feuchtkugeltemperatur
+was Verdunstung erreichen kann
+Live-Wetter:
+Aus dem All gesehen
+Damals und heute
+Wie es gebaut wurde
+heute
+Leistung der Anlage im Zeitverlauf. Durchgezogen: gebaut; gestrichelt: Prognose von Epoch AI nach angekündigten Plänen.
+Diesen Eintrag zitieren
+Kopieren
+Link
++ Vergleichen
+In #D bauen
+Sag uns Bescheid
+In den Nachrichten
+Mehr Nachrichten →
+Standort nicht gefunden
+bestätigt
+wahrscheinlich
+spekulativ
+prognostiziert
+Was gebaut wird
+Die Rechenzentrums-Pipeline
+KI-Campusse noch im Bau oder Ausbau
+Leistung, die an diesen Campussen noch kommt
+in den nächsten # Monaten erwartet
+geplante Ausbaustufen
+Der Bauzeitplan
+Alle Eigentümer
+Sortieren
+Größte zuerst
+Früheste Fertigstellung
+Frühester Baubeginn
+Inbetriebnahmen, Quartal für Quartal
+Jede Stufe ist neue Leistung, die Epoch AI an einem Campus erwartet.
+Täglich aktualisiert
+Rechenzentrums-Nachrichten
+Schlagzeilen über Rechenzentren aus aller Welt, nach Thema sortiert: Genehmigungen, Abstimmungen und Anhörungen, Widerstand, Baustopps, Strom, Wasser und neue Projekte. Nach US-Bundesstaat oder Unternehmen filtern.
+US-Bundesstaat
+Alle
+Wörter in der Schlagzeile
+Keine passenden Schlagzeilen.
+Gestoppt oder abgesagt
+Regeln und Moratorien
+Genehmigt
+Abstimmungen und Anhörungen
+Widerstand
+Umwelt
+Strom und Energie
+Investitionen und Pläne
+Eröffnungen und Jobs
+Sonstige Nachrichten
+Geplante Rechenzentrumsprojekte
+Wo in den USA Rechenzentren vorgeschlagen, diskutiert, genehmigt oder gestoppt werden, County für County, aus den Nachrichten zusammengetragen. Jeder Ort zeigt die Unternehmen, Investitionen, Leistung und Flächen aus den Schlagzeilen, und die Schlagzeilen selbst.
+US-Countys mit Rechenzentrums-Nachrichten
+Schlagzeilen dahinter
+an in Schlagzeilen genannten Investitionen
+mit Moratorium oder Stopp in den jüngsten Nachrichten
+Bundesstaat
+Neueste Nachrichten
+Meiste Schlagzeilen
+Größte Investition
+Vorgeschlagen oder geplant
+Abgelehnt oder gestoppt
+Moratorium oder Stopp
+Regeln in Arbeit
+Abstimmung oder Anhörung
+Genannte Investition
+Genannte Fläche
+Schlagzeilen
+Schon vor Ort
+Noch keine im Katalog
+gestern
+vor # Tagen
+Rechenzentrumsunternehmen
+Das Investitionsrennen
+Alle Unternehmen
+So entsteht es
+Korrektur vorschlagen
+Live-Überblick
+Die Rechenzentrumsbranche, live
+Alle Standorte, die wir finden können, die KI-Campusse im Bau, die ans Netz gehende Leistung und die Nachrichten des Tages auf einem Bildschirm. Für mehr Details einfach anklicken.
+kartierte Rechenzentrumsstandorte
+KI-Leistung heute in Betrieb
+KI-Leistung nach Fertigstellung
+KI-Leistung in den nächsten # Monaten
+Standorte im Bau oder Ausbau
+Die Weltkarte
+Vollständige Karte mit Filtern
+Im Bau oder Ausbau
+KI-Campus (Größe: geplante Leistung)
+Geplantes Projekt in den Nachrichten
+Alle Nachrichten
+Als Nächstes ans Netz: KI-Leistung
+Die Pipeline
+Prognosen von Epoch AI nach angekündigten Plänen, Genehmigungen und Satellitenbildern: Termine verschieben sich, und manches wird nie gebaut.
+Wohin die KI-Leistung geht
+Geplante Leistung der von Epoch AI erfassten KI-Campusse, nach Land.
+Größte Betreiber
+Nach Zahl der Standorte auf der Karte (OpenStreetMap); Campusse mit vielen Gebäuden zählen einmal.
+Nachrichten nach Thema, letzte # Tage
+Nachrichten filtern
+# Schlagzeilen in # Tagen, automatisch nach jeder Schlagzeile eingeordnet.
+Länder vergleichen
+Standorte
+Standorte ▾
+Geplante KI-Leistung
+CO₂-armer Strom
+Netz-CO₂ (g/kWh)
+Die # Länder mit den meisten kartierten Standorten. Strom: Ember über Our World in Data, letztes Jahr; CO₂-arm heißt Kernkraft und Erneuerbare.
+Kommandozentrale wird geladen…
+Nachrichten werden geladen…
+Alle Quellen
+# Campusse
+# Campus
+# MW heute
+# GW heute
+KI-Hub · Werkzeuge
+Rechner für Rechenzentren
+Ergebnisse kopieren
+Diese Zahlen teilen
+Herunterladen
+Kopiert
+Link kopiert
+Eigener Wert…
+Andere…
+pro Tag
+pro Monat
+pro Jahr
+US-Haushalte verbrauchen so viel in einem Jahr
+US-Haushalte verbrauchen so viel in einem Jahr
+Von
+Nach
+GPU
+PUE
+¢ pro kWh
+Colocation: Leistung und Kosten
+Racks
+kW pro Rack
+Durchschnittliche Auslastung dieser Leistung (%)
+Racks laufen selten rund um die Uhr unter Volllast
+Strompreis aus
+Eigener Preis
+durchschnittliche IT-Last (die Server)
+aus dem Netz, mit Kühlung und Verlusten (× PUE)
+Stromrechnung pro Monat
+Stromrechnung pro Jahr
+der Rechnung entfallen auf Kühlung und Verluste, nicht auf Rechnen
+GPU-Cluster-Rechner
+Wie viele GPUs, Server, Racks und Kilowatt nötig sind, um ein KI-Modell überhaupt im Speicher zu halten, auszuführen oder zu trainieren.
+Modellgröße (Milliarden Parameter)
+Andere Größe (Milliarden)
+Genauigkeit
+Ausführen (Inferenz)
+Trainieren
+Rackdichte
+GPU-Speicher, der mindestens nötig ist
+GPUs, um es zu halten
+Rack
+Racks
+Verfügbarkeitsstufen und Redundanz
+Stufe
+Auslegung
+Verfügbarkeit
+Ausfallzeit pro Jahr
+Redundanz
+Was es bedeutet
+Lichtgeschwindigkeit: Wie schnell reisen Daten?
+Zwei Internetknoten wählen und die physikalische Grenze für einen Hin- und Rückweg über Glasfaser sehen, und was echte Verbindungen brauchen.
+Hin und zurück mit Lichtgeschwindigkeit im Vakuum
+die physikalische Grenze in Glasfaser, auf einem vollkommen geraden Kabel
+ein typischer echter Hin- und Rückweg (Ping)
+Was Ihre KI-Nutzung verbraucht
+Strom und Wasser für alltägliche Textanfragen, nur mit den Zahlen, die die KI-Unternehmen selbst veröffentlicht haben.
+Textanfragen pro Tag
+Mit der Zahl von
+Wasser pro Jahr (Kühlung im Rechenzentrum)
+des jährlichen Stromverbrauchs eines durchschnittlichen US-Haushalts
+Quelle:
+Eine ganze Anlage: Strom, Wasser und CO₂
+Jährlicher Strom, Stromrechnung, Kühlwasser und CO₂ eines Rechenzentrums aus Größe, Effizienz (PUE), Wassernutzung (WUE) und dem Netz, an dem es hängt.
+IT-Kapazität (MW)
+Durchschnittliche Auslastung dieser Kapazität (%)
+Wasser (Liter pro IT-kWh, WUE)
+Stromnetz
+kg CO₂ pro kWh
+durchschnittliche Netzlast (IT × PUE)
+CO₂ pro Jahr durch den Strom
+des Stroms entfallen auf Kühlung und Verluste
+Racks, Dichte und Fläche
+Wie viele Racks eine Anlage bestimmter Größe bei verschiedenen Dichten braucht, wie viel Fläche sie einnehmen und wann Luftkühlung nicht mehr reicht.
+Fläche pro Rack (sq ft)
+American-Football-Felder, Endzonen inklusive
+pro sq ft Serverraumfläche
+Wärme und Kühlung
+Jedes Watt, das die Server aufnehmen, wird zu Wärme: wie viele Tonnen Kälteleistung und Kältemaschinen das braucht und wie viel Luft oder Wasser sie abführen muss.
+IT-Last (kW)
+Lufttemperaturanstieg über die Server (°F)
+Flüssigkeitstemperaturanstieg (°C)
+Redundanz der Kältemaschinen
+Größe der Kältemaschine (Tonnen)
+Wärme: jedes Watt der Server wird zu Wärme
+Kälteleistung (1 Tonne = 3,517 kW)
+Luft, um sie mit Luftkühlung abzuführen
+Was der Bau kostet
+Baukosten pro Megawatt laut den Kostenleitfäden der Branche für 2026, und die Summe mit den KI-Chips an den von Epoch AI erfassten Campussen.
+Baukosten (Mio. $ pro MW)
+Mio. $ pro MW
+für Gebäude, Stromtechnik und Kühlung
+pro kW
+mit den KI-Chips, nach dem Median der KI-Campusse
+pro MW am mittleren KI-Campus, Chips inklusive
+Ein KI-Modell trainieren
+Rechenaufwand, GPU-Stunden, Tage, Mietkosten und Strom eines Trainingslaufs, aus der Größe des Modells und den Daten, aus denen es lernt.
+Trainingsdaten (Billionen Tokens)
+GPUs im Cluster
+Erreichter Anteil der Spitzenleistung (%)
+$ pro GPU-Stunde
+Gleitkommaoperationen (6 × Parameter × Tokens)
+GPU-Stunden
+für die Miete der GPUs
+Strom
+Stromrechnung
+Notstromaggregate
+Wie viele Dieselaggregate eine Anlage bei Netzausfall am Laufen halten und wie viel Kraftstoff sie lagert.
+PUE bei Volllast
+Aggregatgröße (MW)
+Stunden Kraftstoff vor Ort
+bei Volllast zu tragen
+insgesamt installiert
+Tanklaster zum Nachfüllen (je etwa 9.000 Gallonen)

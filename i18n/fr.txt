@@ -1,0 +1,480 @@
+Aller au contenu
+Menu
+Accueil
+Carte
+Centre de commande
+Campus d'IA
+Tous les campus d'IA
+Vu de l'espace
+Créateur de campus #D
+Projets en cours
+Calendrier des chantiers
+Projets proposés
+Actualités
+Pôle IA
+Vue d'ensemble de l'IA
+Comment fonctionne le cloud
+Dans un centre de données
+Guide de terrain
+Histoire
+Le débat
+Modèles d'IA
+Puces d'IA
+Qui détient la puissance de calcul
+Calculateurs
+Métiers
+Glossaire
+Lieux
+Tous les lieux
+Près de chez moi
+Qu'est-ce qui tourne ici ?
+Bruit et chaleur
+Centres de données remarquables
+Entreprises
+Contact
+Trouver un centre de données
+Tous les centres de données que nous pouvons trouver et les campus d'IA en construction, sur une seule carte, avec une source pour chaque fait. Un projet public et gratuit de Tenshi Systems.
+Explorer
+Comprendre
+À propos
+Méthodologie
+Données ouvertes
+Confidentialité
+Conditions
+Annuaire
+Sources
+Menu principal
+Plus dans les campus d'IA
+Plus dans les projets en cours
+Plus dans le pôle IA
+Plus dans les lieux
+Certaines parties de cette page sont encore en anglais.
+Lire ce site en anglais ou dans votre langue ?
+Photo :
+Centres de données et IA, sur la carte
+Only Data Centers
+Là où vivent physiquement Internet et l'intelligence artificielle : # sites de centres de données dans # pays sur une seule carte, et les # campus d'IA géants en construction en ce moment, avec leur puissance, leurs puces et leurs coûts.
+Explorer la carte
+sites de centres de données sur la carte
+pays
+campus d'IA de pointe suivis
+de puissance aujourd'hui dans les campus d'IA
+une fois les campus d'IA terminés
+Catalogue au
+Actualités mises à jour le
+comment il est construit
+Globe #D en direct
+Tous les centres de données de la Terre
+# sites de centres de données dans # pays, avec les plus grands campus d'IA en bleu électrique, à la taille de leur puissance. Faites-le tourner, zoomez et cliquez sur un point pour ouvrir sa page.
+Ouvrir la carte complète
+Les campus d'IA
+Pourquoi les centres de données comptent aujourd'hui
+Chaque recherche, vidéo, message et réponse d'IA passe par un centre de données : un bâtiment rempli d'ordinateurs, d'équipements électriques et de refroidissement. L'IA a lancé la plus grande vague de construction qu'ait connue le secteur, avec des campus qui consomment autant d'électricité qu'une ville. Only Data Centers montre où ils se trouvent, qui les construit et de quoi ils ont besoin, à partir de sources publiques, chaque fait étant relié à son origine.
+À l'intérieur d'Only Data Centers
+Les # plus grands centres de données d'IA du monde : # GW en service aujourd'hui et # GW une fois terminés, avec leurs puces, propriétaires, coûts et l'histoire de leur construction.
+Voir les campus d'IA
+L'annuaire
+Recherchez n'importe quel site par nom, entreprise ou lieu, et filtrez par pays, exploitant et statut. Chaque site a sa fiche : taille, puissance, voisinage et sources.
+Ouvrir l'annuaire
+Par lieu
+Les centres de données par pays, par État américain et par comté, avec les principaux exploitants de chacun et tous les sites sur une carte.
+Parcourir les lieux
+Le pôle IA
+Comment l'IA est entraînée et répond, ce que font les puces, combien d'électricité et d'eau elle consomme, et tous les modèles d'IA marquants depuis # sur un seul graphique.
+Ouvrir le pôle IA
+Le Centre de commande
+Tout le secteur sur un seul écran : chaque site sur une carte du monde sombre, la puissance d'IA qui arrive, les principaux exploitants, les pays côte à côte et l'actualité du jour.
+Ouvrir le Centre de commande
+Ouvrir le Centre de commande : tout le secteur sur un seul écran →
+Les dernières nouvelles
+Autorisations, votes, pauses, contrats d'électricité et nouveaux projets, d'après les titres du jour.
+Voir ce qui se construit →
+Toutes les actualités →
+En direct
+La carte des centres de données
+Tous les sites du catalogue. Filtrez par entreprise, pays ou statut, ou n'affichez que les campus d'IA. Cliquez sur un site pour ouvrir sa fiche.
+Rechercher
+Pays
+Entreprise
+Statut
+Tous les pays
+Toutes les entreprises
+Tous les statuts
+En service
+En service et en extension
+En construction
+Prévu
+Fermé
+Campus d'IA seulement
+Campus d'IA
+(taille : puissance)
+Campus d'IA (taille : puissance)
+Centre de données
+En construction ou prévu
+# affichés
+Nom, entreprise ou lieu
+Zoomer
+Dézoomer
+Ouvrir la fiche →
+Emplacement approximatif (localité)
+Calques
+Postes électriques
+Centrales électriques
+Colorer selon le stress hydrique
+Centrales par source :
+Stress hydrique (WRI Aqueduct) :
+Faible
+Faible à moyen
+Moyen à élevé
+Élevé
+Extrêmement élevé
+Pas de données
+Les postes et centrales affichés sont ceux proches des centres de données (OpenStreetMap), pas tous ceux du monde.
+Impossible de charger les calques pour le moment.
+Cartographié, non vérifié.
+Les sites proviennent d'OpenStreetMap, où des bénévoles cartographient les centres de données à partir de photos aériennes, de panneaux et de registres publics. Un site sur la carte est un site que quelqu'un a cartographié, pas un site dont nous avons confirmé l'activité ; son statut est celui indiqué. Un lieu avec peu de sites peut simplement être moins bien cartographié. Les campus d'IA font exception : Epoch AI les suit un par un grâce aux images satellite, aux permis et aux documents officiels.
+Comment le catalogue est construit
+L'annuaire des centres de données
+Recherchez parmi # sites par nom, entreprise ou lieu. Cliquez sur une colonne pour trier ; chaque site ouvre sa propre fiche.
+# sites
+# site
+Nom
+Où
+Taille
+Taille ▾
+Afficher plus (encore #)
+Chargement de la carte…
+Chargement de l'annuaire…
+Chargement de la fiche…
+Impossible de charger les données pour le moment. Réessayez dans une minute.
+Les plus grands centres de données construits pour l'intelligence artificielle, suivis par
+à partir d'images satellite, de permis de construire et d'annonces des entreprises : la puissance de chacun aujourd'hui et une fois terminé, le nombre de puces d'IA, qui le possède et l'utilise, et son coût.
+campus d'IA suivis
+de puissance en service aujourd'hui
+une fois tous terminés
+# millions
+équivalents H# en puces d'IA aujourd'hui
+# milliards $
+coût total estimé une fois terminé
+Les plus grands, par puissance prévue
+En service aujourd'hui
+Reste à construire
+Tous les campus d'IA
+Campus
+Propriétaire
+Puissance actuelle
+Une fois terminé
+Une fois terminé ▾
+Coût
+Données :
+Les centres de données par lieu
+Choisissez un pays, un État américain ou un comté pour voir ses centres de données, les entreprises qui les exploitent et les campus d'IA en construction.
+Pays
+États américains
+Comtés américains comptant le plus de sites
+Centres de données en
+sites de centres de données
+avec un nom sur la carte
+campus d'IA de pointe
+prévus dans les campus d'IA
+Principaux exploitants ici
+Par État
+Par région
+Par comté
+La carte
+Tous les sites
+habitants
+Pourquoi construire ici
+Climat et refroidissement gratuit
+Fibre et Internet
+Le réseau électrique
+Aussi appelé
+Constructeurs
+Bâtiments cartographiés
+Coût d'investissement
+Puces
+Partenaires énergétiques
+Étages
+Emprise au sol
+Investisseurs
+Emplacement
+Localité la plus proche
+Ouvert en
+Puissance actuelle
+Puissance une fois terminé
+Projet
+Utilisé par
+Consommation d'eau
+Site web
+Puissance de calcul d'IA
+À proximité
+Pourquoi ici : électricité, eau et population
+Électricité à proximité
+Poste de transport
+le plus proche
+sans nom
+# centrales électriques
+au total :
+Charbon
+Gaz
+Pétrole
+Solaire
+Éolien
+Nucléaire
+Hydraulique
+Bioénergie
+Batteries
+Géothermie
+Autres
+D'après OpenStreetMap : postes et centrales tels que cartographiés, parfois de façon incomplète. Les distances sont à vol d'oiseau, pas des raccordements.
+Ménages
+Entreprises
+Industrie
+par kWh
+Eau
+Risques liés à l'eau pour le bassin versant autour du site, d'après l'atlas Aqueduct du World Resources Institute.
+Stress hydrique aujourd'hui
+Stress hydrique en #
+Risque de sécheresse
+Risque de crue
+Risque hydrique global
+Population
+habitent le comté
+Revenu médian des ménages
+Sous le seuil de pauvreté
+En ce moment sur le site
+Refroidissement gratuit
+Température
+Humidité
+relative
+Température humide
+ce que l'évaporation peut atteindre
+Météo en direct :
+Vu de l'espace
+Avant et maintenant
+Comment il a été construit
+aujourd'hui
+Puissance du site au fil du temps. Trait plein : construit ; pointillés : projection d'Epoch AI d'après les plans annoncés.
+Citer cette fiche
+Copier
+Lien
++ Comparer
+Le construire en #D
+Signalez-le-nous
+Dans l'actualité
+Plus d'actualités →
+Site introuvable
+confirmé
+probable
+spéculatif
+projeté
+Ce qui se construit
+Les projets de centres de données
+Campus d'IA encore en construction ou en extension
+de puissance encore à venir sur ces campus
+prévus dans les # prochains mois
+étapes d'extension programmées
+Le calendrier des chantiers
+Tous les propriétaires
+Trier
+Les plus grands d'abord
+Fin la plus proche
+Début le plus ancien
+Mises en service, trimestre par trimestre
+Chaque palier est une nouvelle puissance qu'Epoch AI attend d'un campus.
+Mis à jour chaque jour
+Actualités des centres de données
+Titres sur les centres de données du monde entier, classés par sujet : autorisations, votes et audiences, oppositions, pauses, énergie, eau et nouveaux projets. Filtrez par État américain ou entreprise.
+État américain
+Tous
+Mots du titre
+Aucun titre ne correspond.
+Suspendu ou annulé
+Règles et moratoires
+Autorisé
+Votes et audiences
+Opposition
+Environnement
+Énergie
+Investissements et projets
+Ouvertures et emplois
+Autres actualités
+Projets de centres de données proposés
+Où des centres de données sont proposés, débattus, autorisés ou suspendus aux États-Unis, comté par comté, d'après l'actualité. Chaque lieu indique les entreprises, investissements, puissance et terrains cités dans les titres, et les titres eux-mêmes.
+Comtés américains concernés par l'actualité des centres de données
+titres concernés
+d'investissements cités dans les titres
+avec un moratoire ou une pause dans les dernières nouvelles
+État
+Dernières nouvelles
+Le plus de titres
+Plus gros investissement
+Proposé ou prévu
+Rejeté ou arrêté
+Moratoire ou pause
+Élaboration des règles
+Vote ou audience
+Investissement cité
+Terrain cité
+Titres
+Déjà présents
+Aucun catalogué pour l'instant
+hier
+il y a # jours
+Entreprises de centres de données
+La course aux investissements
+Toutes les entreprises
+Comment c'est construit
+Proposer une correction
+Vue d'ensemble en direct
+Le secteur des centres de données, en direct
+Tous les sites que nous pouvons trouver, les campus d'IA en construction, la puissance mise en service et l'actualité du jour, sur un seul écran. Cliquez sur n'importe quel élément pour en savoir plus.
+sites de centres de données cartographiés
+puissance d'IA en service aujourd'hui
+puissance d'IA une fois terminé
+puissance d'IA attendue dans les # prochains mois
+sites en construction ou en extension
+La carte du monde
+Carte complète avec filtres
+En construction ou en extension
+Campus d'IA (taille : puissance prévue)
+Projet proposé dans l'actualité
+Toutes les actualités
+Prochaines mises en service d'IA
+Les projets en cours
+Projections d'Epoch AI d'après les plans annoncés, les permis et les images satellite : les dates glissent et certains projets ne voient jamais le jour.
+Où va la puissance d'IA
+Puissance prévue dans les campus d'IA suivis par Epoch AI, par pays.
+Principaux exploitants
+Par nombre de sites sur la carte (OpenStreetMap) ; un campus de plusieurs bâtiments compte une fois.
+L'actualité par sujet, # derniers jours
+Filtrer l'actualité
+# titres en # jours, classés automatiquement à partir de chaque titre.
+Comparer les pays
+Sites
+Sites ▾
+Puissance d'IA prévue
+Électricité bas carbone
+CO₂ du réseau (g/kWh)
+Les # pays comptant le plus de sites cartographiés. Électricité : Ember via Our World in Data, dernière année ; bas carbone signifie nucléaire et renouvelables.
+Chargement du Centre de commande…
+Chargement de l'actualité…
+Toutes les sources
+# campus
+# campus
+# MW aujourd'hui
+# GW aujourd'hui
+Pôle IA · Outils
+Calculateurs pour centres de données
+Copier les résultats
+Partager ces chiffres
+Télécharger
+Copié
+Lien copié
+Ma propre valeur…
+Autre…
+par jour
+par mois
+par an
+foyers américains consomment autant en un an
+foyers américains consomment autant en un an
+De
+À
+GPU
+PUE
+¢ par kWh
+Puissance et coût en colocation
+Baies
+kW par baie
+Utilisation moyenne de cette puissance (%)
+les baies tournent rarement à pleine puissance jour et nuit
+Prix de l'électricité selon
+Mon propre prix
+charge informatique moyenne (les serveurs)
+prélevés sur le réseau, refroidissement et pertes compris (× PUE)
+facture d'électricité par mois
+facture d'électricité par an
+de la facture part dans le refroidissement et les pertes, pas dans le calcul
+Dimensionnement d'un cluster GPU
+Combien de GPU, de serveurs, de baies et de kilowatts il faut simplement pour charger un modèle d'IA en mémoire, l'exécuter ou l'entraîner.
+Taille du modèle (milliards de paramètres)
+Autre taille (milliards)
+Précision
+L'exécuter (inférence)
+L'entraîner
+Densité par baie
+de mémoire GPU nécessaire au minimum
+GPU pour le contenir
+baie
+baies
+Niveaux de disponibilité et redondance
+Niveau
+Conception
+Disponibilité
+Indisponibilité par an
+Redondance
+Ce que cela signifie
+La vitesse de la lumière : à quelle vitesse voyagent les données ?
+Choisissez deux nœuds Internet pour voir la limite physique d'un aller-retour par fibre, et le temps que prennent les connexions réelles.
+aller-retour à la vitesse de la lumière dans le vide
+la limite physique dans la fibre de verre, sur un câble parfaitement droit
+un aller-retour réel typique (ping)
+Ce que consomme votre usage de l'IA
+Électricité et eau des requêtes texte quotidiennes, en utilisant uniquement les chiffres publiés par les entreprises d'IA elles-mêmes.
+Requêtes texte par jour
+D'après le chiffre de
+d'eau par an (refroidissement du centre de données)
+de l'électricité annuelle d'un foyer américain moyen
+Source :
+Un site entier : électricité, eau et carbone
+L'électricité annuelle, la facture, l'eau de refroidissement et le CO₂ d'un centre de données selon sa taille, son efficacité (PUE), sa consommation d'eau (WUE) et le réseau qui l'alimente.
+Capacité informatique (MW)
+Utilisation moyenne de cette capacité (%)
+Eau (litres par kWh informatique, WUE)
+Réseau
+kg de CO₂ par kWh
+consommation moyenne sur le réseau (IT × PUE)
+de CO₂ par an dû à l'électricité
+de l'électricité part dans le refroidissement et les pertes
+Baies, densité et surface
+Combien de baies il faut pour un site d'une taille donnée selon la densité, la surface qu'elles occupent et quand le refroidissement par air ne suffit plus.
+Surface par baie (pi²)
+terrains de football américain, zones d'en-but comprises
+par pi² de salle informatique
+Chaleur et refroidissement
+Chaque watt consommé par les serveurs devient de la chaleur : combien de tonnes de froid et de groupes froids il faut, et combien d'air ou d'eau doit circuler pour l'évacuer.
+Charge informatique (kW)
+Hausse de température de l'air dans les serveurs (°F)
+Hausse de température du liquide (°C)
+Redondance des groupes froids
+Taille d'un groupe froid (tonnes)
+de chaleur : chaque watt des serveurs finit en chaleur
+de froid (1 tonne = 3,517 kW)
+d'air pour l'évacuer par refroidissement à air
+Combien coûte la construction
+Coût de construction par mégawatt d'après les guides de coûts 2026 du secteur, et le total avec les puces d'IA dans les campus suivis par Epoch AI.
+Coût du bâtiment (millions $ par MW)
+millions $ par MW
+pour le bâtiment, l'électricité et le refroidissement
+par kW
+avec les puces d'IA, à la médiane des campus d'IA
+par MW pour le campus d'IA médian, puces comprises
+Entraîner un modèle d'IA
+Le calcul, les heures GPU, les jours, le coût de location et l'électricité d'un entraînement, selon la taille du modèle et les données dont il apprend.
+Données d'entraînement (billions de tokens)
+GPU dans le cluster
+Part de la vitesse maximale atteinte (%)
+$ par heure GPU
+opérations en virgule flottante (6 × paramètres × tokens)
+heures GPU
+pour louer les GPU
+d'électricité
+facture d'électricité
+Groupes électrogènes de secours
+Combien de groupes diesel maintiennent un site en marche quand le réseau tombe, et combien de carburant il stocke.
+PUE à pleine charge
+Taille d'un groupe (MW)
+Heures de carburant sur place
+à fournir à pleine charge
+installés au total
+camions-citernes pour refaire le plein (environ 9 000 gallons chacun)

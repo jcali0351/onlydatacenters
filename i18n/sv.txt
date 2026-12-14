@@ -1,0 +1,480 @@
+Hoppa till innehållet
+Meny
+Hem
+Karta
+Kontrollcenter
+AI-campus
+Alla AI-campus
+Från rymden
+#D-campusbyggare
+Byggprojekt
+Byggtidslinje
+Föreslagna projekt
+Nyheter
+AI-hubben
+Översikt över AI-hubben
+Så fungerar molnet
+Inuti ett datacenter
+Fälthandbok
+Historia
+Debatten
+AI-modeller
+AI-chip
+Vem äger beräkningskraften
+Kalkylatorer
+Jobb
+Ordlista
+Platser
+Alla platser
+Nära mig
+Vad körs här?
+Buller och värme
+Anmärkningsvärda datacenter
+Företag
+Kontakt
+Hitta ett datacenter
+Alla datacenter vi kan hitta och AI-campusen som byggs, på en karta, med en källa för varje uppgift. Ett gratis offentligt projekt från Tenshi Systems.
+Utforska
+Lär dig
+Om
+Metod
+Öppna data
+Integritet
+Villkor
+Katalog
+Källor
+Huvudmeny
+Mer om AI-campus
+Mer om byggprojekt
+Mer i AI-hubben
+Mer om platser
+Delar av sidan är fortfarande på engelska.
+Läsa sajten på engelska eller på ditt språk?
+Foto:
+Datacenter och AI, på kartan
+Only Data Centers
+Där internet och artificiell intelligens fysiskt finns: # datacenterplatser i # länder på en karta, och de # jättelika AI-campus som byggs just nu, med effekt, chip och kostnader.
+Utforska kartan
+datacenterplatser på kartan
+länder
+AI-campus i framkant som vi följer
+effekt i dag vid AI-campusen
+när AI-campusen är klara
+Katalogen per
+Nyheter uppdaterade
+så byggs den
+#D-jordglob live
+Alla datacenter på jorden
+# datacenterplatser i # länder, där de största AI-campusen lyser elektriskt blått i storlek efter effekt. Snurra, zooma in och klicka på en punkt för att öppna dess sida.
+Öppna hela kartan
+AI-campusen
+Varför datacenter spelar roll nu
+Varje sökning, stream, meddelande och AI-svar körs i ett datacenter: en byggnad full av datorer, elutrustning och kylning. AI har satt igång den största byggvåg branschen har sett, med enskilda campus som drar lika mycket el som en stad. Only Data Centers visar var de finns, vem som bygger dem och vad de behöver, från offentliga källor, med varje uppgift länkad till sitt ursprung.
+Inuti Only Data Centers
+Världens # största AI-datacenter: # GW i drift i dag och # GW när de är klara, med chip, ägare, kostnader och hur de byggdes.
+Se AI-campusen
+Katalogen
+Sök efter valfri plats på namn, företag eller ort och filtrera på land, operatör och status. Varje plats har en egen post med storlek, effekt, omgivning och källor.
+Öppna katalogen
+Efter plats
+Datacenter per land, per amerikansk delstat och per county, med de största operatörerna och varje plats på en karta.
+Bläddra bland platser
+AI-hubben
+Hur AI tränas och svarar, vad chippen gör, hur mycket el och vatten det kräver, och alla viktiga AI-modeller sedan # i ett diagram.
+Öppna AI-hubben
+Kontrollcentret
+Hela branschen på en skärm: varje plats på en mörk världskarta, AI-effekten som kopplas in härnäst, de största operatörerna, länder sida vid sida och dagens nyheter.
+Öppna kontrollcentret
+Öppna kontrollcentret: hela branschen på en skärm →
+Det senaste
+Godkännanden, omröstningar, pauser, elavtal och nya projekt, från dagens rubriker.
+Se vad som byggs →
+Alla nyheter →
+Senaste
+Datacenterkartan
+Alla datacenterplatser i katalogen. Filtrera på företag, land eller status, eller visa bara AI-campusen. Klicka på en plats för dess post.
+Sök
+Land
+Företag
+Status
+Alla länder
+Alla företag
+Alla statusar
+I drift
+I drift och byggs ut
+Under byggnad
+Planerad
+Stängd
+Bara AI-campus
+AI-campus
+(storlek: effekt)
+AI-campus (storlek: effekt)
+Datacenter
+Under byggnad eller planerad
+# visas
+Namn, företag eller ort
+Zooma in
+Zooma ut
+Öppna posten →
+Ungefärligt läge (ort)
+Lager
+Ställverk
+Kraftverk
+Färga platser efter vattenstress
+Kraftverk efter källa:
+Vattenstress (WRI Aqueduct):
+Låg
+Låg till medel
+Medel till hög
+Hög
+Extremt hög
+Inga data
+Ställverk och kraftverk som visas är de nära datacentren (OpenStreetMap), inte alla i världen.
+Lagren kunde inte laddas just nu.
+Kartlagt, inte verifierat.
+Platserna kommer från OpenStreetMap, där frivilliga kartlägger datacenter utifrån flygbilder, skyltar och offentliga register. En plats på kartan är en som någon har kartlagt, inte en som vi har bekräftat är i drift; dess status är den kartlagda. En ort med få platser kan helt enkelt vara sämre kartlagd. AI-campusen är undantaget: Epoch AI följer dem ett och ett med satellitbilder, tillstånd och offentliga handlingar.
+Så byggs katalogen
+Datacenterkatalogen
+Sök bland # platser på namn, företag eller ort. Klicka på en kolumn för att sortera; varje plats öppnar sin egen post.
+# platser
+# plats
+Namn
+Var
+Storlek
+Storlek ▾
+Visa fler (# kvar)
+Laddar kartan…
+Laddar katalogen…
+Laddar posten…
+Uppgifterna kunde inte laddas just nu. Försök igen om en minut.
+De största datacentren byggda för artificiell intelligens, som följs av
+utifrån satellitbilder, bygglov och företagens tillkännagivanden: hur mycket effekt vart och ett drar i dag och när det är klart, hur många AI-chip det rymmer, vem som äger och använder det, och vad det kostar.
+AI-campus som följs
+effekt i drift i dag
+när alla är klara
+# miljoner
+H#-ekvivalenter av AI-chip i dag
+$# miljarder
+uppskattad total kostnad när klart
+De största, efter planerad effekt
+I drift i dag
+Återstår att bygga
+Alla AI-campus
+Campus
+Ägare
+Effekt nu
+När klart
+När klart ▾
+Kostnad
+Data:
+Datacenter efter plats
+Välj ett land, en amerikansk delstat eller ett county för att se dess datacenter, företagen som driver dem och AI-campusen som byggs där.
+Länder
+Amerikanska delstater
+Amerikanska countyn med flest platser
+Datacenter i
+datacenterplatser
+med namn på kartan
+AI-campus i framkant
+planerat vid AI-campus
+Största operatörerna här
+Per delstat
+Per region
+Per county
+Kartan
+Alla platser
+invånare
+Varför det byggs här
+Klimat och frikyla
+Fiber och internet
+Elnätet
+Även känt som
+Byggare
+Kartlagda byggnader
+Investeringskostnad
+Chip
+Energipartner
+Våningar
+Byggnadsyta
+Investerare
+Läge
+Närmaste ort
+Öppnat
+Effekt nu
+Effekt när klart
+Projekt
+Används av
+Vattenanvändning
+Webbplats
+AI-beräkningskraft
+I närheten
+Varför här: el, vatten och människor
+El i närheten
+Närmaste
+transformatorstation
+utan namn
+# kraftverk
+totalt:
+Kol
+Gas
+Olja
+Sol
+Vind
+Kärnkraft
+Vattenkraft
+Bioenergi
+Batteri
+Geotermi
+Övrigt
+Från OpenStreetMap: ställverk och kraftverk som de är kartlagda, kanske ofullständigt. Avstånden är fågelvägen, inte en anslutning.
+Hushåll
+Företag
+Industri
+per kWh
+Vatten
+Vattenrisker för avrinningsområdet runt platsen, från World Resources Institutes Aqueduct-atlas.
+Vattenstress i dag
+Vattenstress #
+Torkrisk
+Översvämningsrisk från vattendrag
+Total vattenrisk
+Människor
+bor i countyt
+Medianinkomst per hushåll
+Under fattigdomsgränsen
+Just nu på platsen
+Frikyla
+Temperatur
+Luftfuktighet
+relativ
+Våt temperatur
+vad avdunstning kan nå
+Väder live:
+Sett från rymden
+Då och nu
+Så byggdes det
+i dag
+Anläggningens effekt över tid. Heldragen: byggt; streckad: Epoch AI:s prognos utifrån tillkännagivna planer.
+Citera posten
+Kopiera
+Länk
++ Jämför
+Bygg det i #D
+Berätta för oss
+I nyheterna
+Fler nyheter →
+Platsen hittades inte
+bekräftat
+troligt
+spekulativt
+prognos
+Vad som byggs
+Datacenter på gång
+AI-campus som fortfarande byggs eller byggs ut
+effekt som återstår vid de campusen
+väntas inom de närmaste # månaderna
+planerade utbyggnadssteg
+Byggtidslinjen
+Alla ägare
+Sortera
+Största först
+Klara först
+Startade först
+Tas i drift, kvartal för kvartal
+Varje steg är ny effekt som Epoch AI väntar sig att ett campus kopplar in.
+Uppdateras dagligen
+Datacenternyheter
+Rubriker om datacenter från hela världen, sorterade efter ämne: godkännanden, omröstningar och utfrågningar, motstånd, pauser, el, vatten och nya projekt. Filtrera på amerikansk delstat eller företag.
+Amerikansk delstat
+Alla
+Ord i rubriken
+Inga rubriker matchar.
+Pausat eller stoppat
+Regler och moratorier
+Godkänt
+Omröstningar och utfrågningar
+Motstånd
+Miljö
+El och energi
+Investeringar och planer
+Invigningar och jobb
+Övriga nyheter
+Föreslagna datacenterprojekt
+Var datacenter föreslås, debatteras, godkänns eller pausas i USA, county för county, samlat från nyheterna. Varje plats visar företagen, investeringarna, effekten och marken som rubrikerna nämner, och själva rubrikerna.
+Amerikanska countyn med datacenternyheter
+rubriker bakom
+i investeringar som nämns i rubriker
+med moratorium eller paus i de senaste nyheterna
+Delstat
+Senaste nyheterna
+Flest rubriker
+Största investering
+Föreslaget eller planerat
+Avslaget eller stoppat
+Moratorium eller paus
+Regler tas fram
+Omröstning eller utfrågning
+Nämnd investering
+Nämnd mark
+Rubriker
+Finns redan
+Inga i katalogen än
+i går
+för # dagar sedan
+Datacenterföretag
+Investeringsracet
+Alla företag
+Så byggs det
+Föreslå en rättelse
+Översikt live
+Datacenterbranschen, live
+Alla platser vi kan hitta, AI-campusen som byggs, effekten som kopplas in och dagens nyheter, på en skärm. Klicka på vad som helst för att gå djupare.
+kartlagda datacenterplatser
+AI-effekt i drift i dag
+AI-effekt när klart
+AI-effekt som väntas inom # månader
+platser som byggs eller byggs ut
+Världskartan
+Hela kartan med filter
+Byggs eller byggs ut
+AI-campus (storlek: planerad effekt)
+Föreslaget projekt i nyheterna
+Alla nyheter
+AI-effekt som kopplas in härnäst
+Byggprojekten
+Epoch AI:s prognoser utifrån tillkännagivna planer, tillstånd och satellitbilder: datum glider och en del blir aldrig av.
+Vart AI-effekten går
+Planerad effekt vid de AI-campus Epoch AI följer, per land.
+Största operatörerna
+Efter antal platser på kartan (OpenStreetMap); campus med många byggnader räknas en gång.
+Nyheterna efter ämne, senaste # dagarna
+Filtrera nyheterna
+# rubriker på # dagar, automatiskt sorterade efter varje rubrik.
+Jämför länder
+Platser
+Platser ▾
+Planerad AI-effekt
+Fossilfri el
+Nätets CO₂ (g/kWh)
+De # länderna med flest kartlagda platser. El: Ember via Our World in Data, senaste året; fossilfri betyder kärnkraft och förnybart.
+Laddar kontrollcentret…
+Laddar nyheterna…
+Alla källor
+# campus
+# campus
+# MW i dag
+# GW i dag
+AI-hubben · Verktyg
+Kalkylatorer för datacenter
+Kopiera resultaten
+Dela siffrorna
+Ladda ner
+Kopierat
+Länken kopierad
+Eget värde…
+Annat…
+per dag
+per månad
+per år
+amerikanska hushåll använder lika mycket på ett år
+amerikanska hushåll använder lika mycket på ett år
+Från
+Till
+GPU
+PUE
+¢ per kWh
+Colocation: effekt och kostnad
+Rack
+kW per rack
+Genomsnittligt utnyttjande av effekten (%)
+rack går sällan på full effekt dygnet runt
+Elpris från
+Eget pris
+genomsnittlig IT-last (servrarna)
+från nätet, med kylning och förluster (× PUE)
+elräkning per månad
+elräkning per år
+av räkningen går till kylning och förluster, inte till beräkningar
+GPU-klusterberäknare
+Hur många GPU:er, servrar, rack och kilowatt som krävs bara för att hålla en AI-modell i minnet, köra den eller träna den.
+Modellstorlek (miljarder parametrar)
+Annan storlek (miljarder)
+Precision
+Köra den (inferens)
+Träna den
+Racktäthet
+GPU-minne som krävs som minst
+GPU:er för att rymma den
+rack
+rack
+Tillgänglighetsnivåer och redundans
+Nivå
+Utformning
+Tillgänglighet
+Avbrott per år
+Redundans
+Vad det betyder
+Ljusets hastighet: hur snabbt färdas data?
+Välj två internetnoder för att se den fysiska gränsen för en tur och retur genom fiber, och vad riktiga anslutningar tar.
+tur och retur med ljusets hastighet i vakuum
+den fysiska gränsen genom glasfiber, i en helt rak kabel
+en typisk verklig tur och retur (ping)
+Vad din AI-användning drar
+El och vatten för vardagliga textfrågor, med bara de siffror som AI-företagen själva har publicerat.
+Textfrågor per dag
+Med siffran från
+vatten per år (kylning i datacentret)
+av ett genomsnittligt amerikanskt hushålls årliga elanvändning
+Källa:
+En hel anläggning: el, vatten och koldioxid
+Den årliga elen, elräkningen, kylvattnet och koldioxiden för ett datacenter utifrån storlek, effektivitet (PUE), vattenanvändning (WUE) och elnätet det drivs av.
+IT-kapacitet (MW)
+Genomsnittligt utnyttjande av kapaciteten (%)
+Vatten (liter per IT-kWh, WUE)
+Elnät
+kg CO₂ per kWh
+genomsnittligt uttag från nätet (IT × PUE)
+CO₂ per år från elen
+av elen går till kylning och förluster
+Rack, täthet och golvyta
+Hur många rack en anläggning av viss storlek behöver vid olika tätheter, hur mycket golv de tar och när luftkylning inte längre räcker.
+Golvyta per rack (kvadratfot)
+amerikanska fotbollsplaner, målområden inräknade
+per kvadratfot serverhall
+Värme och kylning
+Varje watt servrarna drar blir värme: hur många ton kyla och kylmaskiner det kräver, och hur mycket luft eller vatten som måste flöda för att föra bort den.
+IT-last (kW)
+Lufttemperaturökning genom servrarna (°F)
+Vätsketemperaturökning (°C)
+Redundans för kylmaskiner
+Kylmaskinens storlek (ton)
+värme: varje watt från servrarna blir värme
+kyla (1 ton = 3,517 kW)
+luft för att föra bort den med luftkylning
+Vad det kostar att bygga
+Byggkostnad per megawatt enligt branschens kostnadsguider för 2026, och summan med AI-chippen vid de campus Epoch AI följer.
+Byggkostnad (miljoner $ per MW)
+miljoner $ per MW
+för byggnad, el och kylning
+per kW
+med AI-chippen, enligt medianen för AI-campusen
+per MW vid medianens AI-campus, chip inräknade
+Träna en AI-modell
+Beräkningarna, GPU-timmarna, dagarna, hyreskostnaden och elen för en träningskörning, utifrån modellens storlek och datan den lär sig av.
+Träningsdata (biljoner token)
+GPU:er i klustret
+Uppnådd andel av toppfarten (%)
+$ per GPU-timme
+flyttalsoperationer (6 × parametrar × token)
+GPU-timmar
+för att hyra GPU:erna
+el
+elräkning
+Reservgeneratorer
+Hur många dieselgeneratorer som håller en anläggning igång när nätet går ner, och hur mycket bränsle den lagrar.
+PUE vid full last
+Generatorstorlek (MW)
+Timmar bränsle på plats
+att bära vid full last
+installerat totalt
+tankbilar för påfyllning (cirka 9 000 gallon var)

@@ -1,0 +1,480 @@
+Naar de inhoud
+Menu
+Home
+Kaart
+Commandocentrum
+AI-campussen
+Alle AI-campussen
+Vanuit de ruimte
+#D-campusbouwer
+Bouwplannen
+Bouwtijdlijn
+Voorgestelde projecten
+Nieuws
+AI-hub
+AI-hub overzicht
+Zo werkt de cloud
+In een datacenter
+Veldgids
+Geschiedenis
+Het debat
+AI-modellen
+AI-chips
+Wie bezit de rekenkracht
+Rekenhulpen
+Werken in de sector
+Woordenlijst
+Plaatsen
+Alle plaatsen
+Bij mij in de buurt
+Wat draait hier?
+Geluid en warmte
+Opmerkelijke datacenters
+Bedrijven
+Contact
+Vind een datacenter
+Elk datacenter dat we kunnen vinden en de AI-campussen in aanbouw, op één kaart, met een bron voor elk feit. Een gratis openbaar project van Tenshi Systems.
+Ontdekken
+Leren
+Over
+Methode
+Open data
+Privacy
+Voorwaarden
+Overzicht
+Bronnen
+Hoofdmenu
+Meer over AI-campussen
+Meer over bouwplannen
+Meer in de AI-hub
+Meer over plaatsen
+Delen van deze pagina zijn nog in het Engels.
+Deze site in het Engels of in je eigen taal lezen?
+Foto:
+Datacenters en AI, in kaart gebracht
+Only Data Centers
+Waar internet en kunstmatige intelligentie fysiek wonen: # datacenterlocaties in # landen op één kaart, en de # gigantische AI-campussen die nu worden gebouwd, met hun vermogen, chips en kosten.
+Verken de kaart
+datacenterlocaties op de kaart
+landen
+gevolgde AI-campussen van de voorhoede
+vermogen vandaag bij AI-campussen
+als de AI-campussen af zijn
+Catalogus per
+Nieuws bijgewerkt
+hoe hij gemaakt wordt
+Live #D-globe
+Elk datacenter op aarde
+# datacenterlocaties in # landen, met de grootste AI-campussen elektrisch blauw oplichtend en geschaald naar vermogen. Draai, zoom in en klik op een punt voor de pagina.
+Open de volledige kaart
+De AI-campussen
+Waarom datacenters er nu toe doen
+Elke zoekopdracht, stream, elk bericht en elk AI-antwoord draait in een datacenter: een gebouw vol computers, stroomapparatuur en koeling. AI heeft de grootste bouwgolf ooit in de sector op gang gebracht, met losse campussen die evenveel stroom gebruiken als een stad. Only Data Centers laat zien waar ze staan, wie ze bouwt en wat ze nodig hebben, uit openbare bronnen, met elk feit gekoppeld aan de herkomst.
+In Only Data Centers
+De # grootste AI-datacenters ter wereld: # GW nu in bedrijf en # GW als ze klaar zijn, met hun chips, eigenaren, kosten en hoe ze zijn gebouwd.
+Bekijk de AI-campussen
+Het overzicht
+Zoek elke locatie op naam, bedrijf of plaats en filter op land, exploitant en status. Elke locatie heeft een eigen fiche met omvang, vermogen, omgeving en bronnen.
+Open het overzicht
+Per plaats
+Datacenters per land, per Amerikaanse staat en per county, met de grootste exploitanten en elke locatie op een kaart.
+Bekijk plaatsen
+De AI-hub
+Hoe AI wordt getraind en vragen beantwoordt, wat de chips doen, hoeveel stroom en water het kost, en elk belangrijk AI-model sinds # in één grafiek.
+Open de AI-hub
+Het Commandocentrum
+De hele sector op één scherm: elke locatie op een donkere wereldkaart, het AI-vermogen dat eraan komt, de grootste exploitanten, landen naast elkaar en het nieuws van vandaag.
+Open het Commandocentrum
+Open het Commandocentrum: de hele sector op één scherm →
+Het laatste nieuws
+Goedkeuringen, stemmingen, pauzes, stroomdeals en nieuwe projecten uit de krantenkoppen van vandaag.
+Zie wat er wordt gebouwd →
+Al het nieuws →
+Actueel
+De datacenterkaart
+Elke datacenterlocatie in de catalogus. Filter op bedrijf, land of status, of toon alleen de AI-campussen. Klik op een locatie voor de fiche.
+Zoeken
+Land
+Bedrijf
+Status
+Alle landen
+Alle bedrijven
+Elke status
+In bedrijf
+In bedrijf en uitbreidend
+In aanbouw
+Gepland
+Gesloten
+Alleen AI-campussen
+AI-campus
+(grootte: vermogen)
+AI-campus (grootte: vermogen)
+Datacenter
+In aanbouw of gepland
+# getoond
+Naam, bedrijf of plaats
+Inzoomen
+Uitzoomen
+Open de fiche →
+Locatie bij benadering (plaats)
+Lagen
+Onderstations
+Elektriciteitscentrales
+Kleur locaties naar waterstress
+Centrales per bron:
+Waterstress (WRI Aqueduct):
+Laag
+Laag tot gemiddeld
+Gemiddeld tot hoog
+Hoog
+Extreem hoog
+Geen gegevens
+Getoond worden onderstations en centrales in de buurt van de datacenters (OpenStreetMap), niet alle ter wereld.
+De lagen konden nu niet worden geladen.
+In kaart gebracht, niet geverifieerd.
+Locaties komen uit OpenStreetMap, waar vrijwilligers datacenters in kaart brengen aan de hand van luchtfoto's, borden en openbare registers. Een locatie op de kaart is er een die iemand heeft ingetekend, niet een waarvan wij hebben bevestigd dat hij in bedrijf is; de status is zoals ingetekend. Een plaats met weinig locaties is misschien gewoon minder goed in kaart gebracht. De AI-campussen zijn de uitzondering: Epoch AI volgt ze een voor een via satellietbeelden, vergunningen en officiële stukken.
+Hoe de catalogus wordt gemaakt
+Het datacenteroverzicht
+Zoek in # locaties op naam, bedrijf of plaats. Klik op een kolom om te sorteren; elke locatie opent een eigen fiche.
+# locaties
+# locatie
+Naam
+Waar
+Omvang
+Omvang ▾
+Meer tonen (nog #)
+De kaart wordt geladen…
+Het overzicht wordt geladen…
+De fiche wordt geladen…
+De gegevens konden nu niet worden geladen. Probeer het over een minuut opnieuw.
+De grootste datacenters gebouwd voor kunstmatige intelligentie, gevolgd door
+via satellietbeelden, bouwvergunningen en aankondigingen van bedrijven: hoeveel vermogen elk vandaag en na voltooiing gebruikt, hoeveel AI-chips erin staan, wie het bezit en gebruikt, en wat het kost.
+gevolgde AI-campussen
+vermogen vandaag in bedrijf
+als ze allemaal af zijn
+# miljoen
+H#-equivalenten aan AI-chips vandaag
+$# miljard
+geschatte totale kosten na voltooiing
+De grootste, naar gepland vermogen
+Vandaag in bedrijf
+Nog te bouwen
+Alle AI-campussen
+Campus
+Eigenaar
+Vermogen nu
+Na voltooiing
+Na voltooiing ▾
+Kosten
+Gegevens:
+Datacenters per plaats
+Kies een land, een Amerikaanse staat of een county om de datacenters te zien, de bedrijven die ze beheren en de AI-campussen in aanbouw.
+Landen
+Amerikaanse staten
+Amerikaanse county's met de meeste locaties
+Datacenters in
+datacenterlocaties
+met een naam op de kaart
+AI-campussen van de voorhoede
+gepland bij AI-campussen
+Grootste exploitanten hier
+Per staat
+Per regio
+Per county
+De kaart
+Elke locatie
+inwoners
+Waarom hier gebouwd wordt
+Klimaat en gratis koeling
+Glasvezel en internet
+Het stroomnet
+Ook bekend als
+Bouwers
+In kaart gebrachte gebouwen
+Investeringskosten
+Chips
+Energiepartners
+Verdiepingen
+Grondoppervlak
+Investeerders
+Locatie
+Dichtstbijzijnde plaats
+Geopend
+Vermogen nu
+Vermogen na voltooiing
+Project
+Gebruikt door
+Waterverbruik
+Website
+AI-rekenkracht
+In de buurt
+Waarom hier: stroom, water en mensen
+Stroom in de buurt
+Dichtstbijzijnde
+hoogspanningsstation
+zonder naam
+# elektriciteitscentrales
+in totaal:
+Steenkool
+Gas
+Olie
+Zon
+Wind
+Kernenergie
+Waterkracht
+Bio-energie
+Batterij
+Geothermie
+Overig
+Uit OpenStreetMap: onderstations en centrales zoals ingetekend, mogelijk onvolledig. Afstanden zijn hemelsbreed, geen aansluiting.
+Huishoudens
+Bedrijven
+Industrie
+per kWh
+Water
+Waterrisico's voor het stroomgebied rond de locatie, uit de Aqueduct-atlas van het World Resources Institute.
+Waterstress vandaag
+Waterstress in #
+Droogterisico
+Overstromingsrisico rivieren
+Totaal waterrisico
+Mensen
+wonen in de county
+Mediaan huishoudinkomen
+Onder de armoedegrens
+Nu op de locatie
+Gratis koeling
+Temperatuur
+Luchtvochtigheid
+relatief
+Natteboltemperatuur
+wat verdamping kan bereiken
+Live weer:
+Gezien vanuit de ruimte
+Toen en nu
+Hoe het is gebouwd
+vandaag
+Vermogen van de locatie door de tijd. Doorgetrokken: gebouwd; gestreept: projectie van Epoch AI op basis van aangekondigde plannen.
+Deze fiche citeren
+Kopiëren
+Link
++ Vergelijken
+Bouw het in #D
+Laat het ons weten
+In het nieuws
+Meer nieuws →
+Locatie niet gevonden
+bevestigd
+waarschijnlijk
+speculatief
+verwacht
+Wat er wordt gebouwd
+De datacenterpijplijn
+AI-campussen nog in aanbouw of uitbreiding
+vermogen dat nog komt bij die campussen
+verwacht in de komende # maanden
+geplande uitbreidingsstappen
+De bouwtijdlijn
+Alle eigenaren
+Sorteren
+Grootste eerst
+Eerst klaar
+Eerst begonnen
+In bedrijf genomen, kwartaal per kwartaal
+Elke stap is nieuw vermogen dat Epoch AI van een campus verwacht.
+Dagelijks bijgewerkt
+Datacenternieuws
+Krantenkoppen over datacenters van over de hele wereld, gesorteerd op onderwerp: goedkeuringen, stemmingen en hoorzittingen, verzet, pauzes, stroom, water en nieuwe projecten. Filter op Amerikaanse staat of bedrijf.
+Amerikaanse staat
+Alle
+Woorden in de kop
+Geen koppen gevonden.
+Gepauzeerd of geschrapt
+Regels en moratoria
+Goedgekeurd
+Stemmingen en hoorzittingen
+Verzet
+Milieu
+Stroom en energie
+Investeringen en plannen
+Openingen en banen
+Overig nieuws
+Voorgestelde datacenterprojecten
+Waar in de VS datacenters worden voorgesteld, besproken, goedgekeurd of gepauzeerd, county voor county, verzameld uit het nieuws. Elke plaats toont de bedrijven, investeringen, het vermogen en de grond die de koppen noemen, en de koppen zelf.
+Amerikaanse county's met datacenternieuws
+koppen erachter
+aan investeringen genoemd in koppen
+met een moratorium of pauze in het laatste nieuws
+Staat
+Laatste nieuws
+Meeste koppen
+Grootste investering
+Voorgesteld of gepland
+Afgewezen of stilgelegd
+Moratorium of pauze
+Regels in de maak
+Stemming of hoorzitting
+Genoemde investering
+Genoemde grond
+Koppen
+Al aanwezig
+Nog niets in de catalogus
+gisteren
+# dagen geleden
+Datacenterbedrijven
+De investeringsrace
+Elk bedrijf
+Hoe dit wordt gemaakt
+Stel een correctie voor
+Live overzicht
+De datacentersector, live
+Elke locatie die we kunnen vinden, de AI-campussen in aanbouw, het vermogen dat in bedrijf gaat en het nieuws van vandaag, op één scherm. Klik op iets om dieper te gaan.
+datacenterlocaties in kaart gebracht
+AI-vermogen vandaag in bedrijf
+AI-vermogen na voltooiing
+AI-vermogen verwacht in de komende # maanden
+locaties in aanbouw of uitbreiding
+De wereldkaart
+Volledige kaart met filters
+In aanbouw of uitbreiding
+AI-campus (grootte: gepland vermogen)
+Voorgesteld project in het nieuws
+Al het nieuws
+AI-vermogen dat binnenkort in bedrijf gaat
+De pijplijn
+Projecties van Epoch AI op basis van aangekondigde plannen, vergunningen en satellietbeelden: data schuiven op en sommige komen er nooit.
+Waar het AI-vermogen naartoe gaat
+Gepland vermogen bij de AI-campussen die Epoch AI volgt, per land.
+Grootste exploitanten
+Naar aantal locaties op de kaart (OpenStreetMap); campussen met veel gebouwen tellen één keer.
+Het nieuws per onderwerp, laatste # dagen
+Filter het nieuws
+# koppen in # dagen, automatisch ingedeeld op basis van elke kop.
+Landen vergelijken
+Locaties
+Locaties ▾
+Gepland AI-vermogen
+Koolstofarme stroom
+CO₂ van het net (g/kWh)
+De # landen met de meeste locaties in kaart. Stroom: Ember via Our World in Data, laatste jaar; koolstofarm betekent kernenergie en hernieuwbaar.
+Het Commandocentrum wordt geladen…
+Het nieuws wordt geladen…
+Alle bronnen
+# campussen
+# campus
+# MW vandaag
+# GW vandaag
+AI-hub · Hulpmiddelen
+Rekenhulpen voor datacenters
+Resultaten kopiëren
+Deze cijfers delen
+Downloaden
+Gekopieerd
+Link gekopieerd
+Eigen waarde…
+Anders…
+per dag
+per maand
+per jaar
+Amerikaanse huishoudens verbruiken evenveel in een jaar
+Amerikaanse huishoudens verbruiken evenveel in een jaar
+Van
+Naar
+GPU
+PUE
+¢ per kWh
+Colocation: vermogen en kosten
+Racks
+kW per rack
+Gemiddeld gebruik van dat vermogen (%)
+racks draaien zelden de klok rond op vol vermogen
+Stroomprijs uit
+Eigen prijs
+gemiddelde IT-last (de servers)
+van het net, met koeling en verliezen (× PUE)
+stroomrekening per maand
+stroomrekening per jaar
+van de rekening gaat naar koeling en verliezen, niet naar rekenwerk
+GPU-cluster rekenhulp
+Hoeveel GPU's, servers, racks en kilowatt er nodig zijn om een AI-model alleen al in het geheugen te houden, te draaien of te trainen.
+Modelgrootte (miljard parameters)
+Andere grootte (miljard)
+Precisie
+Draaien (inferentie)
+Trainen
+Rackdichtheid
+aan GPU-geheugen minimaal nodig
+GPU's om het te bevatten
+rack
+racks
+Beschikbaarheidsniveaus en redundantie
+Niveau
+Ontwerp
+Beschikbaarheid
+Uitval per jaar
+Redundantie
+Wat het betekent
+De lichtsnelheid: hoe snel reizen data?
+Kies twee internetknooppunten om de natuurkundige grens van een retour via glasvezel te zien, en wat echte verbindingen nodig hebben.
+retour met de lichtsnelheid in vacuüm
+de natuurkundige grens door glasvezel, over een volkomen rechte kabel
+een typische echte retour (ping)
+Wat jouw AI-gebruik kost
+Stroom en water voor alledaagse tekstvragen, alleen met de cijfers die AI-bedrijven zelf hebben gepubliceerd.
+Tekstvragen per dag
+Met het cijfer van
+water per jaar (koeling in het datacenter)
+van het jaarlijkse stroomverbruik van een gemiddeld Amerikaans huishouden
+Bron:
+Een hele locatie: stroom, water en CO₂
+Het jaarlijkse stroomverbruik, de stroomrekening, het koelwater en de CO₂ van een datacenter op basis van omvang, efficiëntie (PUE), watergebruik (WUE) en het net waarop het draait.
+IT-capaciteit (MW)
+Gemiddeld gebruik van die capaciteit (%)
+Water (liter per IT-kWh, WUE)
+Stroomnet
+kg CO₂ per kWh
+gemiddelde afname van het net (IT × PUE)
+CO₂ per jaar door de stroom
+van de stroom gaat naar koeling en verliezen
+Racks, dichtheid en vloeroppervlak
+Hoeveel racks een locatie van een bepaalde omvang nodig heeft bij verschillende dichtheden, hoeveel vloer ze innemen en wanneer luchtkoeling niet meer volstaat.
+Vloer per rack (sq ft)
+Amerikaanse footballvelden, eindzones inbegrepen
+per sq ft serverzaal
+Warmte en koeling
+Elke watt die de servers gebruiken wordt warmte: hoeveel ton koeling en koelmachines dat vraagt, en hoeveel lucht of water moet stromen om het af te voeren.
+IT-last (kW)
+Temperatuurstijging van de lucht over de servers (°F)
+Temperatuurstijging van de vloeistof (°C)
+Redundantie koelmachines
+Grootte koelmachine (ton)
+warmte: elke watt van de servers wordt warmte
+koeling (1 ton = 3,517 kW)
+lucht om het af te voeren met luchtkoeling
+Wat de bouw kost
+Bouwkosten per megawatt volgens de kostengidsen van de sector voor 2026, en het totaal met de AI-chips bij de campussen die Epoch AI volgt.
+Bouwkosten ($ miljoen per MW)
+$ miljoen per MW
+voor gebouw, stroom en koeling
+per kW
+met de AI-chips, volgens de mediaan van de AI-campussen
+per MW bij de mediane AI-campus, chips inbegrepen
+Een AI-model trainen
+Het rekenwerk, de GPU-uren, dagen, huurkosten en stroom van één trainingsrun, op basis van de grootte van het model en de data waarvan het leert.
+Trainingsdata (biljoen tokens)
+GPU's in het cluster
+Bereikt deel van de piekprestatie (%)
+$ per GPU-uur
+drijvendekommabewerkingen (6 × parameters × tokens)
+GPU-uren
+om de GPU's te huren
+aan stroom
+stroomrekening
+Noodstroomaggregaten
+Hoeveel dieselaggregaten een locatie draaiende houden als het net uitvalt, en hoeveel brandstof er ligt opgeslagen.
+PUE bij vollast
+Grootte aggregaat (MW)
+Uren brandstof op locatie
+te dragen bij vollast
+in totaal geïnstalleerd
+tankwagens om bij te vullen (elk ongeveer 9.000 gallon)

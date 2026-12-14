@@ -1,0 +1,480 @@
+Vai al contenuto
+Menu
+Home
+Mappa
+Centro di comando
+Campus IA
+Tutti i campus IA
+Dallo spazio
+Costruttore di campus #D
+Progetti in corso
+Cronologia dei cantieri
+Progetti proposti
+Notizie
+Hub IA
+Panoramica dell'IA
+Come funziona il cloud
+Dentro un data center
+Guida sul campo
+Storia
+Il dibattito
+Modelli di IA
+Chip per l'IA
+Chi possiede la capacità di calcolo
+Calcolatori
+Carriere
+Glossario
+Luoghi
+Tutti i luoghi
+Cosa c'è vicino a me
+Cosa gira qui?
+Rumore e calore
+Data center notevoli
+Aziende
+Contatti
+Trova un data center
+Tutti i data center che riusciamo a trovare e i campus IA in costruzione, su un'unica mappa, con una fonte per ogni dato. Un progetto pubblico e gratuito di Tenshi Systems.
+Esplora
+Impara
+Chi siamo
+Metodologia
+Dati aperti
+Privacy
+Termini
+Elenco
+Fonti
+Menu principale
+Altro sui campus IA
+Altro sui progetti in corso
+Altro sull'hub IA
+Altro sui luoghi
+Alcune parti di questa pagina sono ancora in inglese.
+Leggere questo sito in inglese o nella tua lingua?
+Foto:
+Data center e IA, sulla mappa
+Only Data Centers
+Dove vivono fisicamente internet e l'intelligenza artificiale: # data center in # paesi su un'unica mappa, e i # enormi campus IA in costruzione proprio ora, con potenza, chip e costi.
+Esplora la mappa
+data center sulla mappa
+paesi
+campus IA di frontiera monitorati
+di potenza oggi nei campus IA
+quando i campus IA saranno completati
+Catalogo aggiornato al
+Notizie aggiornate al
+come è costruito
+Globo #D dal vivo
+Tutti i data center della Terra
+# data center in # paesi, con i maggiori campus IA che brillano di blu elettrico, dimensionati in base alla potenza. Ruotalo, ingrandisci e clicca su un punto per aprirne la pagina.
+Apri la mappa completa
+I campus IA
+Perché i data center contano adesso
+Ogni ricerca, streaming, messaggio e risposta dell'IA passa da un data center: un edificio pieno di computer, apparecchiature elettriche e impianti di raffreddamento. L'IA ha avviato la più grande ondata di costruzioni mai vista nel settore, con singoli campus che consumano quanto una città. Only Data Centers mostra dove si trovano, chi li costruisce e di cosa hanno bisogno, da fonti pubbliche e con ogni dato collegato alla sua origine.
+Dentro Only Data Centers
+I # maggiori data center per l'IA al mondo: # GW in funzione oggi e # GW a lavori finiti, con chip, proprietari, costi e storia della costruzione.
+Vedi i campus IA
+L'elenco
+Cerca qualsiasi sito per nome, azienda o luogo e filtra per paese, operatore e stato. Ogni sito ha la sua scheda con dimensioni, potenza, dintorni e fonti.
+Apri l'elenco
+Per luogo
+Data center per paese, per stato USA e per contea, con i principali operatori di ciascuno e tutti i siti su una mappa.
+Sfoglia i luoghi
+L'hub IA
+Come l'IA viene addestrata e risponde, cosa fanno i chip, quanta energia e acqua consuma, e tutti i modelli di IA rilevanti dal # in un solo grafico.
+Apri l'hub IA
+Il Centro di comando
+Tutto il settore in una schermata: ogni sito su una mappa del mondo scura, la potenza IA in arrivo, i principali operatori, i paesi a confronto e le notizie del giorno.
+Apri il Centro di comando
+Apri il Centro di comando: tutto il settore in una schermata →
+Le ultime
+Approvazioni, votazioni, sospensioni, accordi sull'energia e nuovi progetti, dai titoli di oggi.
+Guarda cosa si sta costruendo →
+Tutte le notizie →
+Ultim'ora
+La mappa dei data center
+Tutti i siti del catalogo. Filtra per azienda, paese o stato, oppure mostra solo i campus IA. Clicca su un sito per aprirne la scheda.
+Cerca
+Paese
+Azienda
+Stato
+Tutti i paesi
+Tutte le aziende
+Qualsiasi stato
+In funzione
+In funzione e in espansione
+In costruzione
+Pianificato
+Chiuso
+Solo campus IA
+Campus IA
+(dimensione: potenza)
+Campus IA (dimensione: potenza)
+Data center
+In costruzione o pianificato
+# mostrati
+Nome, azienda o luogo
+Ingrandisci
+Riduci
+Apri la scheda →
+Posizione approssimativa (località)
+Livelli
+Sottostazioni
+Centrali elettriche
+Colora i siti per stress idrico
+Centrali per fonte:
+Stress idrico (WRI Aqueduct):
+Basso
+Da basso a medio
+Da medio ad alto
+Alto
+Estremamente alto
+Nessun dato
+Sottostazioni e centrali mostrate sono quelle vicine ai data center (OpenStreetMap), non tutte quelle del mondo.
+Impossibile caricare i livelli in questo momento.
+Mappato, non verificato.
+I siti provengono da OpenStreetMap, dove volontari mappano i data center da foto aeree, insegne e registri pubblici. Un sito sulla mappa è uno che qualcuno ha mappato, non uno di cui abbiamo confermato l'attività; il suo stato è quello registrato. Un luogo con pochi siti potrebbe solo essere meno mappato. I campus IA sono l'eccezione: Epoch AI li segue uno per uno con immagini satellitari, permessi e documenti ufficiali.
+Come è costruito il catalogo
+L'elenco dei data center
+Cerca tra # siti per nome, azienda o luogo. Clicca su una colonna per ordinare; ogni sito apre la sua scheda.
+# siti
+# sito
+Nome
+Dove
+Dimensione
+Dimensione ▾
+Mostra altri (ne restano #)
+Caricamento della mappa…
+Caricamento dell'elenco…
+Caricamento della scheda…
+Impossibile caricare i dati in questo momento. Riprova tra un minuto.
+I più grandi data center costruiti per l'intelligenza artificiale, monitorati da
+tramite immagini satellitari, permessi edilizi e annunci delle aziende: quanta potenza assorbe ciascuno oggi e a lavori finiti, quanti chip IA ospita, chi lo possiede e lo usa, e quanto costa.
+campus IA monitorati
+di potenza in funzione oggi
+quando saranno tutti completati
+# milioni
+equivalenti H# in chip IA oggi
+# miliardi di $
+costo totale stimato a lavori finiti
+I più grandi, per potenza prevista
+In funzione oggi
+Ancora da costruire
+Tutti i campus IA
+Campus
+Proprietario
+Potenza attuale
+A lavori finiti
+A lavori finiti ▾
+Costo
+Dati:
+Data center per luogo
+Scegli un paese, uno stato USA o una contea per vedere i suoi data center, le aziende che li gestiscono e i campus IA in costruzione.
+Paesi
+Stati USA
+Contee USA con più siti
+Data center in
+data center
+con un nome sulla mappa
+campus IA di frontiera
+previsti nei campus IA
+Principali operatori qui
+Per stato
+Per regione
+Per contea
+La mappa
+Tutti i siti
+abitanti
+Perché si costruisce qui
+Clima e free cooling
+Fibra e internet
+La rete elettrica
+Noto anche come
+Costruttori
+Edifici mappati
+Costo di investimento
+Chip
+Partner energetici
+Piani
+Impronta a terra
+Investitori
+Posizione
+Località più vicina
+Aperto nel
+Potenza attuale
+Potenza a lavori finiti
+Progetto
+Usato da
+Consumo d'acqua
+Sito web
+Capacità di calcolo IA
+Nelle vicinanze
+Perché qui: energia, acqua e persone
+Energia nelle vicinanze
+Sottostazione di trasmissione
+più vicina
+senza nome
+# centrali elettriche
+in totale:
+Carbone
+Gas
+Petrolio
+Solare
+Eolico
+Nucleare
+Idroelettrico
+Bioenergia
+Batterie
+Geotermico
+Altro
+Da OpenStreetMap: sottostazioni e centrali come mappate, forse in modo incompleto. Le distanze sono in linea d'aria, non collegamenti.
+Famiglie
+Imprese
+Industria
+per kWh
+Acqua
+Rischi idrici del bacino fluviale intorno al sito, dall'atlante Aqueduct del World Resources Institute.
+Stress idrico oggi
+Stress idrico nel #
+Rischio di siccità
+Rischio di esondazione
+Rischio idrico complessivo
+Persone
+vivono nella contea
+Reddito familiare mediano
+Sotto la soglia di povertà
+In questo momento al sito
+Free cooling
+Temperatura
+Umidità
+relativa
+Bulbo umido
+ciò che l'evaporazione può raggiungere
+Meteo in diretta:
+Visto dallo spazio
+Prima e adesso
+Come è stato costruito
+oggi
+Potenza dell'impianto nel tempo. Linea continua: costruito; tratteggiata: proiezione di Epoch AI dai piani annunciati.
+Cita questa scheda
+Copia
+Link
++ Confronta
+Costruiscilo in #D
+Segnalacelo
+Nelle notizie
+Altre notizie →
+Sito non trovato
+confermato
+probabile
+ipotetico
+previsto
+Cosa si sta costruendo
+I progetti di data center in corso
+Campus IA ancora in costruzione o in espansione
+di potenza ancora in arrivo in quei campus
+previsti nei prossimi # mesi
+fasi di espansione programmate
+La cronologia dei cantieri
+Tutti i proprietari
+Ordina
+Prima i più grandi
+Prima chi finisce
+Prima chi ha iniziato
+Entrata in servizio, trimestre per trimestre
+Ogni gradino è nuova potenza che Epoch AI prevede che un campus metta in funzione.
+Aggiornato ogni giorno
+Notizie sui data center
+Titoli sui data center da tutto il mondo, ordinati per argomento: approvazioni, votazioni e udienze, opposizione, sospensioni, energia, acqua e nuovi progetti. Filtra per stato USA o azienda.
+Stato USA
+Tutti
+Parole nel titolo
+Nessun titolo corrisponde.
+Sospeso o annullato
+Regole e moratorie
+Approvato
+Votazioni e udienze
+Opposizione
+Ambiente
+Energia
+Investimenti e piani
+Aperture e lavoro
+Altre notizie
+Progetti di data center proposti
+Dove si propongono, discutono, approvano o sospendono data center negli Stati Uniti, contea per contea, secondo le notizie. Ogni luogo mostra le aziende, gli investimenti, la potenza e i terreni citati nei titoli, e i titoli stessi.
+Contee USA con notizie sui data center
+titoli alla base
+di investimenti citati nei titoli
+con una moratoria o sospensione nelle ultime notizie
+Stato
+Ultime notizie
+Più titoli
+Investimento maggiore
+Proposto o pianificato
+Respinto o fermato
+Moratoria o sospensione
+Regole in preparazione
+Votazione o udienza
+Investimento citato
+Terreno citato
+Titoli
+Già presenti
+Nessuno ancora a catalogo
+ieri
+# giorni fa
+Aziende di data center
+La corsa agli investimenti
+Tutte le aziende
+Come è costruito
+Suggerisci una correzione
+Panoramica in diretta
+Il settore dei data center, in diretta
+Tutti i siti che riusciamo a trovare, i campus IA in costruzione, la potenza che entra in funzione e le notizie del giorno, in una schermata. Clicca su qualsiasi elemento per approfondire.
+data center mappati
+potenza IA in funzione oggi
+potenza IA a lavori finiti
+potenza IA prevista nei prossimi # mesi
+siti in costruzione o in espansione
+La mappa del mondo
+Mappa completa con filtri
+In costruzione o in espansione
+Campus IA (dimensione: potenza prevista)
+Progetto proposto nelle notizie
+Tutte le notizie
+Prossima potenza IA in funzione
+I progetti in corso
+Proiezioni di Epoch AI da piani annunciati, permessi e immagini satellitari: le date slittano e alcuni progetti non si realizzano mai.
+Dove va la potenza IA
+Potenza prevista nei campus IA monitorati da Epoch AI, per paese.
+Principali operatori
+Per numero di siti sulla mappa (OpenStreetMap); i campus con molti edifici contano una volta.
+Le notizie per argomento, ultimi # giorni
+Filtra le notizie
+# titoli in # giorni, classificati automaticamente da ogni titolo.
+Confronta i paesi
+Siti
+Siti ▾
+Potenza IA prevista
+Elettricità a basse emissioni
+CO₂ della rete (g/kWh)
+I # paesi con più siti mappati. Elettricità: Ember tramite Our World in Data, ultimo anno; basse emissioni significa nucleare e rinnovabili.
+Caricamento del Centro di comando…
+Caricamento delle notizie…
+Tutte le fonti
+# campus
+# campus
+# MW oggi
+# GW oggi
+Hub IA · Strumenti
+Calcolatori per data center
+Copia i risultati
+Condividi questi dati
+Scarica
+Copiato
+Link copiato
+Un mio valore…
+Altro…
+al giorno
+al mese
+all'anno
+case negli USA consumano altrettanto in un anno
+case negli USA consumano altrettanto in un anno
+Da
+A
+GPU
+PUE
+¢ per kWh
+Potenza e costi in colocation
+Rack
+kW per rack
+Uso medio di quella potenza (%)
+i rack raramente funzionano a piena potenza tutto il giorno
+Prezzo dell'energia da
+Un mio prezzo
+carico IT medio (i server)
+prelevati dalla rete, con raffreddamento e perdite (× PUE)
+bolletta al mese
+bolletta all'anno
+della bolletta va in raffreddamento e perdite, non in calcolo
+Dimensionamento di un cluster GPU
+Quante GPU, server, rack e kilowatt servono solo per tenere in memoria un modello di IA, eseguirlo o addestrarlo.
+Dimensione del modello (miliardi di parametri)
+Altra dimensione (miliardi)
+Precisione
+Eseguirlo (inferenza)
+Addestrarlo
+Densità del rack
+di memoria GPU necessaria come minimo
+GPU per contenerlo
+rack
+rack
+Livelli di disponibilità e ridondanza
+Livello
+Progetto
+Disponibilità
+Fermo all'anno
+Ridondanza
+Cosa significa
+La velocità della luce: quanto viaggiano veloci i dati?
+Scegli due nodi internet per vedere il limite fisico di un viaggio di andata e ritorno in fibra, e quanto impiegano le connessioni reali.
+andata e ritorno alla velocità della luce nel vuoto
+il limite fisico nella fibra di vetro, su un cavo perfettamente dritto
+un tipico andata e ritorno reale (ping)
+Quanto consuma il tuo uso dell'IA
+Elettricità e acqua per le richieste di testo di tutti i giorni, usando solo i dati pubblicati dalle stesse aziende di IA.
+Richieste di testo al giorno
+Usando il dato di
+di acqua all'anno (raffreddamento del data center)
+dell'elettricità annua di una casa media negli USA
+Fonte:
+Un impianto intero: energia, acqua e carbonio
+L'elettricità annua, la bolletta, l'acqua di raffreddamento e la CO₂ di un data center in base a dimensione, efficienza (PUE), uso d'acqua (WUE) e rete a cui è collegato.
+Capacità IT (MW)
+Uso medio di quella capacità (%)
+Acqua (litri per kWh IT, WUE)
+Rete
+kg di CO₂ per kWh
+prelievo medio dalla rete (IT × PUE)
+di CO₂ all'anno dall'elettricità
+dell'energia va in raffreddamento e perdite
+Rack, densità e superficie
+Quanti rack servono a un impianto di una certa dimensione con diverse densità, la superficie che occupano e quando il raffreddamento ad aria non basta più.
+Superficie per rack (piedi²)
+campi da football americano, end zone comprese
+per piede² di sala dati
+Calore e raffreddamento
+Ogni watt assorbito dai server diventa calore: quante tonnellate di raffreddamento e quanti chiller servono, e quanta aria o acqua deve muoversi per portarlo via.
+Carico IT (kW)
+Aumento di temperatura dell'aria nei server (°F)
+Aumento di temperatura del liquido (°C)
+Ridondanza dei chiller
+Taglia del chiller (tonnellate)
+di calore: ogni watt dei server diventa calore
+di raffreddamento (1 tonnellata = 3,517 kW)
+di aria per portarlo via con raffreddamento ad aria
+Quanto costa costruirlo
+Costo di costruzione per megawatt secondo le guide ai costi del settore 2026, e il totale con i chip IA nei campus monitorati da Epoch AI.
+Costo dell'edificio (milioni di $ per MW)
+milioni di $ per MW
+per edificio, energia e raffreddamento
+per kW
+con i chip IA, alla mediana dei campus IA
+per MW nel campus IA mediano, chip inclusi
+Addestrare un modello di IA
+Il calcolo, le ore GPU, i giorni, il costo di noleggio e l'elettricità di un addestramento, in base alla dimensione del modello e ai dati da cui impara.
+Dati di addestramento (bilioni di token)
+GPU nel cluster
+Quota della velocità di picco raggiunta (%)
+$ per ora GPU
+operazioni in virgola mobile (6 × parametri × token)
+ore GPU
+per noleggiare le GPU
+di elettricità
+bolletta
+Generatori di emergenza
+Quanti generatori diesel tengono in funzione un impianto quando la rete cade, e quanto carburante conserva.
+PUE a pieno carico
+Taglia del generatore (MW)
+Ore di carburante in loco
+da sostenere a pieno carico
+installati in totale
+autocisterne per il rifornimento (circa 9.000 galloni ciascuna)

@@ -1,0 +1,480 @@
+Pular para o conteúdo
+Menu
+Início
+Mapa
+Central de comando
+Campi de IA
+Todos os campi de IA
+Visto do espaço
+Construtor de campus #D
+Projetos em andamento
+Cronograma das obras
+Projetos propostos
+Notícias
+Central de IA
+Visão geral da IA
+Como a nuvem funciona
+Dentro de um data center
+Guia de campo
+História
+O debate
+Modelos de IA
+Chips de IA
+Quem controla a computação
+Calculadoras
+Carreiras
+Glossário
+Lugares
+Todos os lugares
+O que há perto de mim
+O que roda aqui?
+Ruído e calor
+Data centers notáveis
+Empresas
+Contato
+Encontrar um data center
+Todos os data centers que conseguimos encontrar e os campi de IA em construção, em um só mapa, com uma fonte para cada dado. Um projeto público e gratuito da Tenshi Systems.
+Explorar
+Aprender
+Sobre
+Metodologia
+Dados abertos
+Privacidade
+Termos
+Diretório
+Fontes
+Menu principal
+Mais em campi de IA
+Mais em projetos em andamento
+Mais na central de IA
+Mais em lugares
+Partes desta página ainda estão em inglês.
+Ler este site em inglês ou no seu idioma?
+Foto:
+Data centers e IA, no mapa
+Only Data Centers
+Onde a internet e a inteligência artificial vivem fisicamente: # data centers em # países em um só mapa, e os # gigantescos campi de IA sendo construídos agora, com sua potência, chips e custos.
+Explorar o mapa
+data centers no mapa
+países
+campi de IA de fronteira acompanhados
+de potência hoje nos campi de IA
+quando os campi de IA estiverem prontos
+Catálogo em
+Notícias atualizadas em
+como é feito
+Globo #D ao vivo
+Todos os data centers da Terra
+# data centers em # países, com os maiores campi de IA brilhando em azul elétrico e dimensionados pela potência. Gire, aproxime e clique em qualquer ponto para ver sua página.
+Abrir o mapa completo
+Os campi de IA
+Por que os data centers importam agora
+Cada busca, vídeo, mensagem e resposta de IA roda em um data center: um prédio cheio de computadores, equipamentos elétricos e refrigeração. A IA iniciou a maior onda de construção que o setor já viu, com campi que consomem tanta energia quanto uma cidade. O Only Data Centers mostra onde eles estão, quem os constrói e do que precisam, com fontes públicas e cada dado ligado à sua origem.
+Por dentro do Only Data Centers
+Os # maiores data centers de IA do planeta: # GW em operação hoje e # GW quando estiverem prontos, com seus chips, donos, custos e como foram construídos.
+Ver os campi de IA
+O diretório
+Pesquise qualquer local por nome, empresa ou lugar e filtre por país, operador e status. Cada local tem sua ficha com tamanho, potência, vizinhança e fontes.
+Abrir o diretório
+Por lugar
+Data centers por país, por estado dos EUA e por condado, com os maiores operadores de cada um e todos os locais em um mapa.
+Ver lugares
+A central de IA
+Como a IA é treinada e responde, o que os chips fazem, quanta energia e água ela consome, e todos os modelos de IA relevantes desde # em um só gráfico.
+Abrir a central de IA
+A Central de comando
+O setor inteiro em uma tela: cada local em um mapa-múndi escuro, a potência de IA que entra em operação, os maiores operadores, países lado a lado e as notícias do dia.
+Abrir a Central de comando
+Abrir a Central de comando: o setor inteiro em uma tela →
+O mais recente
+Aprovações, votações, pausas, acordos de energia e novos projetos, nas manchetes de hoje.
+Ver o que está sendo construído →
+Todas as notícias →
+Agora
+O mapa dos data centers
+Todos os data centers do catálogo. Filtre por empresa, país ou status, ou mostre só os campi de IA. Clique em um local para ver sua ficha.
+Buscar
+País
+Empresa
+Status
+Todos os países
+Todas as empresas
+Qualquer status
+Em operação
+Em operação e em expansão
+Em construção
+Planejado
+Fechado
+Só campi de IA
+Campus de IA
+(tamanho: potência)
+Campus de IA (tamanho: potência)
+Data center
+Em construção ou planejado
+# exibidos
+Nome, empresa ou lugar
+Aproximar
+Afastar
+Abrir a ficha →
+Localização aproximada (cidade)
+Camadas
+Subestações
+Usinas elétricas
+Colorir por estresse hídrico
+Usinas por fonte:
+Estresse hídrico (WRI Aqueduct):
+Baixo
+Baixo a médio
+Médio a alto
+Alto
+Extremamente alto
+Sem dados
+As subestações e usinas mostradas são as próximas aos data centers (OpenStreetMap), não todas do mundo.
+Não foi possível carregar as camadas agora.
+Mapeado, não verificado.
+Os locais vêm do OpenStreetMap, onde voluntários mapeiam data centers a partir de imagens aéreas, placas e registros públicos. Um local no mapa é um que alguém mapeou, não um que confirmamos estar em operação; seu status é o registrado. Um lugar com poucos locais pode apenas estar menos mapeado. Os campi de IA são a exceção: a Epoch AI acompanha cada um por imagens de satélite, licenças e documentos oficiais.
+Como o catálogo é feito
+O diretório de data centers
+Pesquise entre # locais por nome, empresa ou lugar. Clique em uma coluna para ordenar; cada local abre sua própria ficha.
+# locais
+# local
+Nome
+Onde
+Tamanho
+Tamanho ▾
+Mostrar mais (faltam #)
+Carregando o mapa…
+Carregando o diretório…
+Carregando a ficha…
+Não foi possível carregar os dados agora. Tente de novo em um minuto.
+Os maiores data centers construídos para inteligência artificial, acompanhados pela
+a partir de imagens de satélite, licenças de obra e anúncios das empresas: quanta potência cada um consome hoje e quando pronto, quantos chips de IA abriga, quem é o dono e quem usa, e quanto custa.
+campi de IA acompanhados
+de potência em operação hoje
+quando todos estiverem prontos
+# milhões
+equivalentes H# em chips de IA hoje
+US$ # bilhões
+custo total estimado quando pronto
+Os maiores, por potência planejada
+Em operação hoje
+Ainda por construir
+Todos os campi de IA
+Campus
+Dono
+Potência atual
+Quando pronto
+Quando pronto ▾
+Custo
+Dados:
+Data centers por lugar
+Escolha um país, um estado dos EUA ou um condado para ver seus data centers, as empresas que os operam e os campi de IA em construção.
+Países
+Estados dos EUA
+Condados dos EUA com mais locais
+Data centers em
+data centers
+com nome no mapa
+campi de IA de fronteira
+planejados em campi de IA
+Maiores operadores aqui
+Por estado
+Por região
+Por condado
+O mapa
+Todos os locais
+habitantes
+Por que é construído aqui
+Clima e resfriamento gratuito
+Fibra e internet
+A rede elétrica
+Também conhecido como
+Construtoras
+Prédios mapeados
+Custo de capital
+Chips
+Parceiros de energia
+Andares
+Área ocupada
+Investidores
+Localização
+Cidade mais próxima
+Inaugurado
+Potência atual
+Potência quando pronto
+Projeto
+Usado por
+Consumo de água
+Site
+Capacidade de computação de IA
+Nas proximidades
+Por que aqui: energia, água e pessoas
+Energia nas proximidades
+Subestação de transmissão
+mais próxima
+sem nome
+# usinas elétricas
+no total:
+Carvão
+Gás
+Petróleo
+Solar
+Eólica
+Nuclear
+Hidrelétrica
+Bioenergia
+Baterias
+Geotérmica
+Outras
+Do OpenStreetMap: subestações e usinas como mapeadas, possivelmente incompletas. As distâncias são em linha reta, não uma conexão.
+Residências
+Comércio
+Indústria
+por kWh
+Água
+Riscos hídricos da bacia ao redor do local, do atlas Aqueduct do World Resources Institute.
+Estresse hídrico hoje
+Estresse hídrico em #
+Risco de seca
+Risco de cheia de rios
+Risco hídrico geral
+Pessoas
+vivem no condado
+Renda mediana das famílias
+Abaixo da linha de pobreza
+Agora no local
+Resfriamento gratuito
+Temperatura
+Umidade
+relativa
+Bulbo úmido
+o que a evaporação consegue atingir
+Tempo ao vivo:
+Visto do espaço
+Antes e agora
+Como foi construído
+hoje
+Potência da instalação ao longo do tempo. Contínua: construído; tracejada: projeção da Epoch AI a partir dos planos anunciados.
+Citar esta ficha
+Copiar
+Link
++ Comparar
+Construa em #D
+Avise-nos
+Nas notícias
+Mais notícias →
+Local não encontrado
+confirmado
+provável
+especulativo
+projetado
+O que está sendo construído
+Projetos de data centers em andamento
+Campi de IA ainda em construção ou expansão
+de potência ainda por vir nesses campi
+previstos para os próximos # meses
+etapas de expansão programadas
+O cronograma das obras
+Todos os donos
+Ordenar
+Maiores primeiro
+Os que terminam antes
+Os que começaram antes
+Entrando em operação, trimestre a trimestre
+Cada degrau é nova potência que a Epoch AI espera que um campus coloque em operação.
+Atualizado diariamente
+Notícias de data centers
+Manchetes sobre data centers do mundo todo, separadas por assunto: aprovações, votações e audiências, oposição, pausas, energia, água e novos projetos. Filtre por estado dos EUA ou empresa.
+Estado dos EUA
+Todos
+Palavras da manchete
+Nenhuma manchete corresponde.
+Pausado ou cancelado
+Regras e moratórias
+Aprovado
+Votações e audiências
+Oposição
+Meio ambiente
+Energia
+Investimentos e planos
+Inaugurações e empregos
+Outras notícias
+Projetos de data centers propostos
+Onde data centers estão sendo propostos, debatidos, aprovados ou pausados nos EUA, condado por condado, segundo as notícias. Cada lugar mostra as empresas, investimentos, potência e terrenos citados nas manchetes, e as próprias manchetes.
+Condados dos EUA com notícias de data centers
+manchetes por trás
+em investimentos citados nas manchetes
+com moratória ou pausa nas últimas notícias
+Estado
+Notícias mais recentes
+Mais manchetes
+Maior investimento
+Proposto ou planejado
+Rejeitado ou suspenso
+Moratória ou pausa
+Criando as regras
+Votação ou audiência
+Investimento citado
+Terreno citado
+Manchetes
+Já presentes
+Nenhum catalogado ainda
+ontem
+há # dias
+Empresas de data centers
+A corrida dos investimentos
+Todas as empresas
+Como é feito
+Sugerir uma correção
+Visão geral ao vivo
+O setor de data centers, ao vivo
+Todos os locais que conseguimos encontrar, os campi de IA em construção, a potência que entra em operação e as notícias do dia, em uma tela. Clique em qualquer coisa para se aprofundar.
+data centers mapeados
+potência de IA em operação hoje
+potência de IA quando pronto
+potência de IA prevista para os próximos # meses
+locais em construção ou expansão
+O mapa-múndi
+Mapa completo com filtros
+Em construção ou expansão
+Campus de IA (tamanho: potência planejada)
+Projeto proposto nas notícias
+Todas as notícias
+Próxima potência de IA em operação
+Projetos em andamento
+Projeções da Epoch AI a partir de planos anunciados, licenças e imagens de satélite: datas atrasam e alguns nunca acontecem.
+Para onde vai a potência de IA
+Potência planejada nos campi de IA acompanhados pela Epoch AI, por país.
+Maiores operadores
+Por número de locais no mapa (OpenStreetMap); campi com muitos prédios contam uma vez.
+Notícias por assunto, últimos # dias
+Filtrar as notícias
+# manchetes em # dias, classificadas automaticamente a partir de cada manchete.
+Comparar países
+Locais
+Locais ▾
+Potência de IA planejada
+Energia de baixo carbono
+CO₂ da rede (g/kWh)
+Os # países com mais locais mapeados. Eletricidade: Ember via Our World in Data, último ano; baixo carbono significa nuclear e renováveis.
+Carregando a Central de comando…
+Carregando as notícias…
+Todas as fontes
+# campi
+# campus
+# MW hoje
+# GW hoje
+Central de IA · Ferramentas
+Calculadoras de data centers
+Copiar resultados
+Compartilhar estes números
+Baixar
+Copiado
+Link copiado
+Meu próprio valor…
+Outro…
+por dia
+por mês
+por ano
+residências dos EUA consomem o mesmo em um ano
+residências dos EUA consomem o mesmo em um ano
+De
+Para
+GPU
+PUE
+¢ por kWh
+Potência e custo de colocation
+Racks
+kW por rack
+Uso médio dessa potência (%)
+racks raramente rodam na potência máxima o dia todo
+Preço da energia de
+Meu próprio preço
+carga média de TI (os servidores)
+retirados da rede, com resfriamento e perdas (× PUE)
+conta de luz por mês
+conta de luz por ano
+da conta vai para resfriamento e perdas, não para computação
+Dimensionador de cluster de GPUs
+Quantas GPUs, servidores, racks e quilowatts são necessários só para manter um modelo de IA na memória, rodá-lo ou treiná-lo.
+Tamanho do modelo (bilhões de parâmetros)
+Outro tamanho (bilhões)
+Precisão
+Rodar (inferência)
+Treinar
+Densidade do rack
+de memória de GPU necessária no mínimo
+GPUs para comportá-lo
+rack
+racks
+Níveis de disponibilidade e redundância
+Nível
+Projeto
+Disponibilidade
+Indisponibilidade por ano
+Redundância
+O que significa
+A velocidade da luz: com que rapidez os dados viajam?
+Escolha dois polos de internet para ver o limite físico de uma ida e volta pela fibra, e quanto levam as conexões reais.
+ida e volta à velocidade da luz no vácuo
+o limite físico pela fibra de vidro, em um cabo perfeitamente reto
+uma ida e volta real típica (ping)
+Quanto consome o seu uso de IA
+Eletricidade e água de comandos de texto do dia a dia, usando só os números que as próprias empresas de IA publicaram.
+Comandos de texto por dia
+Usando o número de
+de água por ano (resfriamento do data center)
+da eletricidade anual de uma residência média dos EUA
+Fonte:
+Uma instalação inteira: energia, água e carbono
+A eletricidade anual, a conta de luz, a água de resfriamento e o CO₂ de um data center a partir do tamanho, eficiência (PUE), uso de água (WUE) e da rede em que está ligado.
+Capacidade de TI (MW)
+Uso médio dessa capacidade (%)
+Água (litros por kWh de TI, WUE)
+Rede elétrica
+kg de CO₂ por kWh
+consumo médio da rede (TI × PUE)
+de CO₂ por ano pela eletricidade
+da energia vai para resfriamento e perdas
+Racks, densidade e área
+Quantos racks uma instalação de certo tamanho precisa em diferentes densidades, a área que ocupam e quando o resfriamento a ar deixa de bastar.
+Área por rack (pés²)
+campos de futebol americano, com as end zones
+por pé² de sala técnica
+Calor e resfriamento
+Cada watt consumido pelos servidores vira calor: quantas toneladas de refrigeração e chillers isso exige, e quanto ar ou água precisa circular para retirá-lo.
+Carga de TI (kW)
+Aumento da temperatura do ar nos servidores (°F)
+Aumento da temperatura do líquido (°C)
+Redundância de chillers
+Tamanho do chiller (toneladas)
+de calor: cada watt dos servidores vira calor
+de refrigeração (1 tonelada = 3,517 kW)
+de ar para retirá-lo com resfriamento a ar
+Quanto custa construir
+Custo de construção por megawatt segundo os guias de custos do setor de 2026, e o total com os chips de IA nos campi acompanhados pela Epoch AI.
+Custo do prédio (US$ milhões por MW)
+US$ milhões por MW
+para o prédio, energia e resfriamento
+por kW
+com os chips de IA, pela mediana dos campi de IA
+por MW no campus de IA mediano, chips incluídos
+Treinar um modelo de IA
+A computação, horas de GPU, dias, custo de aluguel e eletricidade de um treinamento, a partir do tamanho do modelo e dos dados com que aprende.
+Dados de treinamento (trilhões de tokens)
+GPUs no cluster
+Fração da velocidade máxima atingida (%)
+US$ por hora de GPU
+operações de ponto flutuante (6 × parâmetros × tokens)
+horas de GPU
+para alugar as GPUs
+de eletricidade
+conta de luz
+Geradores de reserva
+Quantos geradores a diesel mantêm uma instalação funcionando quando a rede cai, e quanto combustível ela armazena.
+PUE em carga máxima
+Tamanho do gerador (MW)
+Horas de combustível no local
+a suportar em carga máxima
+instalados no total
+caminhões-tanque para reabastecer (cerca de 9.000 galões cada)

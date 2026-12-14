@@ -31,6 +31,8 @@
       const pv = D[pk];
       if (pv != null) { let i = 0; v = pv.replace(/#/g, () => (i < nums.length ? nums[i++] : "#")); }
     }
+    // "Photo: Jane Doe ·": a known label before a colon, then a name that stays as it is
+    if (v == null) { const m = k.match(/^([^:]{2,30}:) (.+)$/); if (m && D[m[1]] != null) v = D[m[1]] + " " + m[2]; }
     if (v == null) return null;
     const lead = src.match(/^\s*/)[0], trail = src.match(/\s*$/)[0];
     return lead + v + trail;
@@ -38,7 +40,8 @@
   // a text node keeps its English in __en; what we wrote is __set, so our own writes don't count as new text
   function doText(n) {
     const pe = n.parentElement; if (!pe || pe.closest(SKIP)) return;
-    if (n.__set !== undefined && n.nodeValue === n.__set) return;
+    const len = n.nodeValue.trim().length > 3 ? n.nodeValue.length : 0;
+    if (n.__set !== undefined && n.nodeValue === n.__set) { stats.all += len; stats.done += len; return; }
     if (n.__set === undefined || n.nodeValue !== n.__set) n.__en = n.nodeValue;
     if (lang === "en") return;
     const t = look(n.__en); stats.all += n.__en.length > 3 ? n.__en.length : 0;

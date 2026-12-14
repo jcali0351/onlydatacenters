@@ -1,0 +1,480 @@
+Langsung ke konten
+Menu
+Beranda
+Peta
+Pusat Kendali
+Kampus AI
+Semua kampus AI
+Dari luar angkasa
+Pembuat kampus #D
+Proyek berjalan
+Linimasa pembangunan
+Proyek yang diusulkan
+Berita
+Pusat AI
+Ikhtisar pusat AI
+Cara kerja cloud
+Di dalam pusat data
+Panduan lapangan
+Sejarah
+Perdebatan
+Model AI
+Cip AI
+Siapa pemilik daya komputasi
+Kalkulator
+Karier
+Glosarium
+Tempat
+Semua tempat
+Di dekat saya
+Apa yang berjalan di sini?
+Kebisingan dan panas
+Pusat data istimewa
+Perusahaan
+Kontak
+Cari pusat data
+Semua pusat data yang dapat kami temukan dan kampus AI yang sedang dibangun, dalam satu peta, dengan sumber untuk setiap fakta. Proyek publik gratis dari Tenshi Systems.
+Jelajahi
+Pelajari
+Tentang
+Metodologi
+Data terbuka
+Privasi
+Ketentuan
+Direktori
+Sumber
+Menu utama
+Lainnya di kampus AI
+Lainnya di proyek berjalan
+Lainnya di pusat AI
+Lainnya di tempat
+Sebagian halaman ini masih dalam bahasa Inggris.
+Baca situs ini dalam bahasa Inggris atau bahasa Anda?
+Foto:
+Pusat data dan AI, dalam peta
+Only Data Centers
+Tempat internet dan kecerdasan buatan benar-benar berada: # lokasi pusat data di # negara dalam satu peta, dan # kampus AI raksasa yang sedang dibangun saat ini, lengkap dengan daya, cip, dan biayanya.
+Jelajahi peta
+lokasi pusat data di peta
+negara
+kampus AI terdepan yang dipantau
+daya di kampus AI saat ini
+saat kampus AI selesai
+Katalog per
+Berita diperbarui
+cara menyusunnya
+Bola dunia #D langsung
+Semua pusat data di Bumi
+# lokasi pusat data di # negara, dengan kampus AI terbesar bersinar biru listrik dan berukuran sesuai daya. Putar, perbesar, dan klik titik mana pun untuk membuka halamannya.
+Buka peta lengkap
+Kampus AI
+Mengapa pusat data penting sekarang
+Setiap pencarian, streaming, pesan, dan jawaban AI berjalan di pusat data: gedung penuh komputer, peralatan listrik, dan pendingin. AI telah memicu gelombang pembangunan terbesar dalam industri ini, dengan satu kampus yang menyedot listrik sebanyak sebuah kota. Only Data Centers menunjukkan di mana mereka berada, siapa yang membangun, dan apa yang mereka butuhkan, dari sumber publik, dengan setiap fakta ditautkan ke asalnya.
+Di dalam Only Data Centers
+# pusat data AI terbesar di Bumi: # GW beroperasi hari ini dan # GW saat selesai, lengkap dengan cip, pemilik, biaya, dan cara pembangunannya.
+Lihat kampus AI
+Direktori
+Cari lokasi mana pun berdasarkan nama, perusahaan, atau tempat, lalu saring menurut negara, operator, dan status. Setiap lokasi punya catatan sendiri: ukuran, daya, sekitar, dan sumber.
+Buka direktori
+Menurut tempat
+Pusat data per negara, per negara bagian AS, dan per county, dengan operator terbesar di masing-masing dan semua lokasi di peta.
+Telusuri tempat
+Pusat AI
+Bagaimana AI dilatih dan menjawab, apa fungsi cip, berapa banyak listrik dan air yang dibutuhkan, serta semua model AI penting sejak # dalam satu grafik.
+Buka pusat AI
+Pusat Kendali
+Seluruh industri dalam satu layar: setiap lokasi di peta dunia gelap, daya AI yang segera beroperasi, operator terbesar, perbandingan negara, dan berita hari ini.
+Buka Pusat Kendali
+Buka Pusat Kendali: seluruh industri dalam satu layar →
+Terbaru
+Persetujuan, pemungutan suara, penundaan, kesepakatan listrik, dan proyek baru dari berita utama hari ini.
+Lihat apa yang sedang dibangun →
+Semua berita →
+Terkini
+Peta pusat data
+Semua lokasi pusat data dalam katalog. Saring menurut perusahaan, negara, atau status, atau tampilkan kampus AI saja. Klik lokasi untuk membuka catatannya.
+Cari
+Negara
+Perusahaan
+Status
+Semua negara
+Semua perusahaan
+Status apa pun
+Beroperasi
+Beroperasi dan diperluas
+Sedang dibangun
+Direncanakan
+Ditutup
+Hanya kampus AI
+Kampus AI
+(ukuran: daya)
+Kampus AI (ukuran: daya)
+Pusat data
+Sedang dibangun atau direncanakan
+# ditampilkan
+Nama, perusahaan, atau tempat
+Perbesar
+Perkecil
+Buka catatan →
+Lokasi perkiraan (kota)
+Lapisan
+Gardu induk
+Pembangkit listrik
+Warnai lokasi menurut tekanan air
+Pembangkit menurut sumber:
+Tekanan air (WRI Aqueduct):
+Rendah
+Rendah hingga sedang
+Sedang hingga tinggi
+Tinggi
+Sangat tinggi
+Tidak ada data
+Gardu dan pembangkit yang ditampilkan adalah yang dekat pusat data (OpenStreetMap), bukan semuanya di dunia.
+Lapisan tidak dapat dimuat saat ini.
+Dipetakan, belum diverifikasi.
+Lokasi berasal dari OpenStreetMap, tempat relawan memetakan pusat data dari foto udara, papan nama, dan catatan publik. Lokasi di peta adalah yang dipetakan seseorang, bukan yang kami pastikan beroperasi; statusnya sesuai yang dipetakan. Tempat dengan sedikit lokasi mungkin hanya kurang terpetakan. Kampus AI adalah pengecualian: Epoch AI memantaunya satu per satu lewat citra satelit, izin, dan dokumen resmi.
+Cara katalog disusun
+Direktori pusat data
+Cari di antara # lokasi berdasarkan nama, perusahaan, atau tempat. Klik kolom untuk mengurutkan; setiap lokasi membuka catatannya sendiri.
+# lokasi
+# lokasi
+Nama
+Di mana
+Ukuran
+Ukuran ▾
+Tampilkan lagi (sisa #)
+Memuat peta…
+Memuat direktori…
+Memuat catatan…
+Data tidak dapat dimuat saat ini. Coba lagi dalam satu menit.
+Pusat data terbesar yang dibangun untuk kecerdasan buatan, dipantau oleh
+dari citra satelit, izin bangunan, dan pengumuman perusahaan: berapa daya yang dipakai masing-masing hari ini dan saat selesai, berapa cip AI di dalamnya, siapa pemilik dan penggunanya, serta biayanya.
+kampus AI yang dipantau
+daya beroperasi hari ini
+saat semuanya selesai
+# juta
+setara H# cip AI hari ini
+$# miliar
+perkiraan biaya total saat selesai
+Terbesar, menurut daya yang direncanakan
+Beroperasi hari ini
+Masih akan dibangun
+Semua kampus AI
+Kampus
+Pemilik
+Daya sekarang
+Saat selesai
+Saat selesai ▾
+Biaya
+Data:
+Pusat data menurut tempat
+Pilih negara, negara bagian AS, atau county untuk melihat pusat datanya, perusahaan pengelolanya, dan kampus AI yang sedang dibangun di sana.
+Negara
+Negara bagian AS
+County AS dengan lokasi terbanyak
+Pusat data di
+lokasi pusat data
+bernama di peta
+kampus AI terdepan
+direncanakan di kampus AI
+Operator terbesar di sini
+Per negara bagian
+Per wilayah
+Per county
+Peta
+Semua lokasi
+penduduk
+Mengapa dibangun di sini
+Iklim dan pendinginan gratis
+Serat optik dan internet
+Jaringan listrik
+Juga dikenal sebagai
+Kontraktor
+Gedung yang dipetakan
+Biaya modal
+Cip
+Mitra energi
+Lantai
+Luas tapak
+Investor
+Lokasi
+Kota terdekat
+Dibuka
+Daya sekarang
+Daya saat selesai
+Proyek
+Digunakan oleh
+Pemakaian air
+Situs web
+Daya komputasi AI
+Di sekitar
+Mengapa di sini: listrik, air, dan penduduk
+Listrik di sekitar
+Gardu induk transmisi
+terdekat
+tanpa nama
+# pembangkit listrik
+total:
+Batu bara
+Gas
+Minyak
+Surya
+Angin
+Nuklir
+Air
+Bioenergi
+Baterai
+Panas bumi
+Lainnya
+Dari OpenStreetMap: gardu dan pembangkit sebagaimana dipetakan, mungkin tidak lengkap. Jarak berupa garis lurus, bukan sambungan.
+Rumah tangga
+Bisnis
+Industri
+per kWh
+Air
+Risiko air untuk daerah aliran sungai di sekitar lokasi, dari atlas Aqueduct World Resources Institute.
+Tekanan air saat ini
+Tekanan air pada #
+Risiko kekeringan
+Risiko banjir sungai
+Risiko air keseluruhan
+Penduduk
+tinggal di county ini
+Median pendapatan rumah tangga
+Di bawah garis kemiskinan
+Saat ini di lokasi
+Pendinginan gratis
+Suhu
+Kelembapan
+relatif
+Bola basah
+yang dapat dicapai penguapan
+Cuaca langsung:
+Dilihat dari luar angkasa
+Dulu dan sekarang
+Cara pembangunannya
+hari ini
+Daya fasilitas dari waktu ke waktu. Garis utuh: sudah dibangun; putus-putus: proyeksi Epoch AI dari rencana yang diumumkan.
+Kutip catatan ini
+Salin
+Tautan
++ Bandingkan
+Bangun dalam #D
+Beri tahu kami
+Dalam berita
+Berita lainnya →
+Lokasi tidak ditemukan
+terkonfirmasi
+kemungkinan besar
+spekulatif
+proyeksi
+Apa yang sedang dibangun
+Proyek pusat data yang berjalan
+Kampus AI yang masih dibangun atau diperluas
+daya yang masih akan datang di kampus tersebut
+dijadwalkan dalam # bulan ke depan
+tahap perluasan terjadwal
+Linimasa pembangunan
+Semua pemilik
+Urutkan
+Terbesar dulu
+Selesai lebih dulu
+Mulai lebih dulu
+Mulai beroperasi, per kuartal
+Setiap tahap adalah daya baru yang diperkirakan Epoch AI akan dioperasikan sebuah kampus.
+Diperbarui setiap hari
+Berita pusat data
+Berita utama tentang pusat data dari seluruh dunia, dikelompokkan menurut topik: persetujuan, pemungutan suara dan dengar pendapat, penolakan, penundaan, listrik, air, dan proyek baru. Saring menurut negara bagian AS atau perusahaan.
+Negara bagian AS
+Semua
+Kata dalam judul
+Tidak ada judul yang cocok.
+Ditunda atau dibatalkan
+Aturan dan moratorium
+Disetujui
+Pemungutan suara dan dengar pendapat
+Penolakan
+Lingkungan
+Listrik dan energi
+Investasi dan rencana
+Peresmian dan lapangan kerja
+Berita lainnya
+Proyek pusat data yang diusulkan
+Tempat pusat data diusulkan, diperdebatkan, disetujui, atau ditunda di Amerika Serikat, county demi county, dihimpun dari berita. Setiap tempat menampilkan perusahaan, investasi, daya, dan lahan yang disebut dalam berita, serta berita utamanya.
+County AS dengan berita pusat data
+berita di baliknya
+dalam investasi yang disebut di berita
+dengan moratorium atau penundaan di berita terbaru
+Negara bagian
+Berita terbaru
+Berita terbanyak
+Investasi terbesar
+Diusulkan atau direncanakan
+Ditolak atau dihentikan
+Moratorium atau penundaan
+Menyusun aturan
+Pemungutan suara atau dengar pendapat
+Investasi yang disebut
+Lahan yang disebut
+Berita utama
+Sudah ada
+Belum ada di katalog
+kemarin
+# hari lalu
+Perusahaan pusat data
+Perlombaan belanja modal
+Semua perusahaan
+Cara menyusunnya
+Usulkan koreksi
+Ikhtisar langsung
+Industri pusat data, langsung
+Semua lokasi yang dapat kami temukan, kampus AI yang sedang dibangun, daya yang mulai beroperasi, dan berita hari ini, dalam satu layar. Klik apa saja untuk melihat lebih dalam.
+lokasi pusat data dipetakan
+daya AI beroperasi hari ini
+daya AI saat selesai
+daya AI dijadwalkan dalam # bulan ke depan
+lokasi sedang dibangun atau diperluas
+Peta dunia
+Peta lengkap dengan filter
+Sedang dibangun atau diperluas
+Kampus AI (ukuran: daya yang direncanakan)
+Proyek usulan dalam berita
+Semua berita
+Daya AI yang segera beroperasi
+Proyek berjalan
+Proyeksi Epoch AI dari rencana yang diumumkan, izin, dan citra satelit: jadwal bisa mundur dan sebagian tidak pernah terwujud.
+Ke mana daya AI mengalir
+Daya yang direncanakan di kampus AI yang dipantau Epoch AI, per negara.
+Operator terbesar
+Menurut jumlah lokasi di peta (OpenStreetMap); kampus dengan banyak gedung dihitung sekali.
+Berita menurut topik, # hari terakhir
+Saring berita
+# berita utama dalam # hari, dikelompokkan otomatis dari setiap judul.
+Bandingkan negara
+Lokasi
+Lokasi ▾
+Daya AI yang direncanakan
+Listrik rendah karbon
+CO₂ jaringan (g/kWh)
+# negara dengan lokasi terpetakan terbanyak. Listrik: Ember melalui Our World in Data, tahun terakhir; rendah karbon berarti nuklir dan energi terbarukan.
+Memuat Pusat Kendali…
+Memuat berita…
+Semua sumber
+# kampus
+# kampus
+# MW hari ini
+# GW hari ini
+Pusat AI · Alat
+Kalkulator pusat data
+Salin hasil
+Bagikan angka ini
+Unduh
+Tersalin
+Tautan tersalin
+Angka saya sendiri…
+Lainnya…
+per hari
+per bulan
+per tahun
+rumah di AS memakai sebanyak ini dalam setahun
+rumah di AS memakai sebanyak ini dalam setahun
+Dari
+Ke
+GPU
+PUE
+¢ per kWh
+Daya dan biaya colocation
+Rak
+kW per rak
+Rata-rata pemakaian daya itu (%)
+rak jarang berjalan pada daya penuh sepanjang hari
+Harga listrik dari
+Harga saya sendiri
+rata-rata beban TI (server)
+diambil dari jaringan, termasuk pendinginan dan kerugian (× PUE)
+tagihan listrik per bulan
+tagihan listrik per tahun
+dari tagihan habis untuk pendinginan dan kerugian, bukan komputasi
+Kalkulator klaster GPU
+Berapa GPU, server, rak, dan kilowatt yang dibutuhkan hanya untuk memuat model AI di memori, menjalankannya, atau melatihnya.
+Ukuran model (miliar parameter)
+Ukuran lain (miliar)
+Presisi
+Menjalankan (inferensi)
+Melatih
+Kepadatan rak
+memori GPU minimal yang dibutuhkan
+GPU untuk memuatnya
+rak
+rak
+Tingkat ketersediaan dan redundansi
+Tingkat
+Desain
+Ketersediaan
+Waktu henti per tahun
+Redundansi
+Artinya
+Kecepatan cahaya: seberapa cepat data bergerak?
+Pilih dua simpul internet untuk melihat batas fisik perjalanan pulang-pergi lewat serat optik, dan berapa lama koneksi nyata.
+pulang-pergi pada kecepatan cahaya di ruang hampa
+batas fisik lewat serat kaca, pada kabel yang lurus sempurna
+pulang-pergi nyata yang umum (ping)
+Seberapa banyak penggunaan AI Anda
+Listrik dan air untuk perintah teks sehari-hari, hanya memakai angka yang dipublikasikan sendiri oleh perusahaan AI.
+Perintah teks per hari
+Memakai angka dari
+air per tahun (pendinginan pusat data)
+dari listrik tahunan rumah rata-rata di AS
+Sumber:
+Satu fasilitas utuh: listrik, air, dan karbon
+Listrik tahunan, tagihan, air pendingin, dan CO₂ sebuah pusat data berdasarkan ukuran, efisiensi (PUE), pemakaian air (WUE), dan jaringan listriknya.
+Kapasitas TI (MW)
+Rata-rata pemakaian kapasitas itu (%)
+Air (liter per kWh TI, WUE)
+Jaringan listrik
+kg CO₂ per kWh
+rata-rata tarikan dari jaringan (TI × PUE)
+CO₂ per tahun dari listrik
+dari listrik habis untuk pendinginan dan kerugian
+Rak, kepadatan, dan luas lantai
+Berapa rak yang dibutuhkan fasilitas berukuran tertentu pada berbagai kepadatan, luas lantai yang dipakai, dan kapan pendinginan udara tak lagi cukup.
+Luas lantai per rak (kaki persegi)
+lapangan sepak bola Amerika, termasuk end zone
+per kaki persegi ruang server
+Panas dan pendinginan
+Setiap watt yang dipakai server menjadi panas: berapa ton pendinginan dan chiller yang dibutuhkan, serta berapa banyak udara atau air yang harus mengalir untuk membuangnya.
+Beban TI (kW)
+Kenaikan suhu udara melewati server (°F)
+Kenaikan suhu cairan (°C)
+Redundansi chiller
+Ukuran chiller (ton)
+panas: setiap watt server berakhir menjadi panas
+pendinginan (1 ton = 3,517 kW)
+udara untuk membuangnya dengan pendinginan udara
+Biaya membangunnya
+Biaya konstruksi per megawatt menurut panduan biaya industri 2026, dan totalnya dengan cip AI di kampus yang dipantau Epoch AI.
+Biaya gedung (juta $ per MW)
+juta $ per MW
+untuk gedung, listrik, dan pendinginan
+per kW
+dengan cip AI, menurut median kampus AI
+per MW di kampus AI median, termasuk cip
+Melatih model AI
+Komputasi, jam GPU, hari, biaya sewa, dan listrik satu kali pelatihan, berdasarkan ukuran model dan data yang dipelajarinya.
+Data pelatihan (triliun token)
+GPU dalam klaster
+Porsi kecepatan puncak yang tercapai (%)
+$ per jam GPU
+operasi titik mengambang (6 × parameter × token)
+jam GPU
+untuk menyewa GPU
+listrik
+tagihan listrik
+Generator cadangan
+Berapa generator diesel yang menjaga fasilitas tetap berjalan saat jaringan padam, dan berapa banyak bahan bakar yang disimpan.
+PUE pada beban penuh
+Ukuran generator (MW)
+Jam bahan bakar di lokasi
+yang ditanggung pada beban penuh
+terpasang seluruhnya
+truk tangki untuk mengisi ulang (masing-masing sekitar 9.000 galon)

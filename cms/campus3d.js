@@ -186,7 +186,7 @@
     const place = () => { phi = Math.max(0.25, Math.min(1.45, phi)); radius = Math.max(120, Math.min(4000, radius));
       camera.position.set(target.x + radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.sin(theta)); camera.lookAt(target); dirty = true; };
     const pts = new Map(); let pinch = 0, moved = 0;
-    stage.addEventListener("pointerdown", (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener("pointerdown", (e) => { if (e.target.closest("button, .dc-c3-hud")) return; pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; stage.setPointerCapture(e.pointerId); });
     stage.addEventListener("pointermove", (e) => {
       if (!pts.has(e.pointerId)) return;
       const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
@@ -194,7 +194,8 @@
       moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py); theta += (e.clientX - px) * 0.006; phi -= (e.clientY - py) * 0.005; place();
     });
     const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; };
-    stage.addEventListener("pointerup", (e) => { if (moved < 6 && e.target === canvas) pick(e); up(e); });
+    // with pointer capture the release is reported on the stage, not the canvas: a short tap that isn't on a button is a pick
+    stage.addEventListener("pointerup", (e) => { if (moved < 6 && pts.size === 1 && !e.target.closest("button")) pick(e); up(e); });
     stage.addEventListener("pointercancel", up);
     stage.addEventListener("wheel", (e) => { e.preventDefault(); radius *= Math.exp(e.deltaY * 0.0012); place(); }, { passive: false });
     stage.addEventListener("keydown", (e) => { const k = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (k) { e.preventDefault(); theta += k[0]; phi += k[1]; place(); } if (e.key === "+" || e.key === "=") { radius *= 0.9; place(); } if (e.key === "-") { radius *= 1.1; place(); } });

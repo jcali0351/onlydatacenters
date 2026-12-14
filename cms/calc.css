@@ -1,0 +1,14 @@
+/* ===================== ONLY DATA CENTERS: CALCULATORS (script: cms/calc.js) ===================== */
+.dc-c-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem 1.25rem; padding: 1.25rem; border: 1px solid #DCE3EA; border-radius: 12px; background: #fff; }
+.dc-c-f { display: flex; flex-direction: column; gap: .3rem; font-size: .82rem; font-weight: 700; color: #3C4B5A; }
+.dc-c-f[hidden] { display: none; }
+.dc-c-f input, .dc-c-f select { font: inherit; font-size: .98rem; font-weight: 400; padding: .6rem .7rem; border: 1px solid #C5D0DB; border-radius: 8px; background: #fff; color: #0D1B2A; }
+.dc-c-f input:focus-visible, .dc-c-f select:focus-visible { outline: 3px solid #93C5FD; outline-offset: 1px; }
+.dc-c-f small { font-weight: 400; color: #6B7B8B; font-size: .76rem; line-height: 1.35; }
+.dc-c-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; margin: 1.25rem 0 .75rem; }
+.dc-c-out div { padding: 1rem 1.1rem; border-radius: 10px; background: linear-gradient(180deg, #0B2A55, #0D1B2A); color: #C9D6E2; font-size: .86rem; line-height: 1.35; }
+.dc-c-out b { display: block; font-size: 1.55rem; color: #7DBBFF; line-height: 1.2; margin-bottom: .2rem; font-variant-numeric: tabular-nums; }
+.dc-c-tiers th[scope], .dc-c-tiers tbody th { white-space: nowrap; color: #002870; }
+.dc-c-red { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1.5rem 0 .75rem; }
+.dc-c-red div { padding: .9rem 1rem; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; }
+.dc-c-red dt { font-weight: 800; color: #0068E8; font-size: 1.1rem; } .dc-c-red dd { margin: .25rem 0 0; font-size: .9rem; color: #3C4B5A; }

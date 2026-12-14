@@ -9,7 +9,7 @@
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const SUB = {
     "ai-hub": [["AI hub overview", "ai-hub"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"],
-      ["Who owns the compute", "compute"], ["Glossary", "glossary"]],
+      ["Who owns the compute", "compute"], ["Calculators", "calculators"], ["Glossary", "glossary"]],
     ai: [["All AI campuses", "ai"], ["From space", "satellite"]],
     places: [["All places", "places"], ["What's near me", "near"], ["Companies", "companies"]],
     pipeline: [["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"]],

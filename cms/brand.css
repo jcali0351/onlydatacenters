@@ -32,6 +32,8 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; }
   .style-bold .menu, .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); border-bottom: 1px solid #E3E9EF; }
   .menu.open { display: flex; }
+  /* the header stays on screen, so the open menu scrolls inside itself when it is taller than what is left of the screen */
+  .menu { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .top .menu a { padding: 12px; border-bottom: 0; text-align: center; }
   .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
 }

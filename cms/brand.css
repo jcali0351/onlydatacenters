@@ -2,14 +2,19 @@
    The logo artwork is made for white, so the header is white with navy links; the "bold" theme style makes it dark,
    which these rules undo. Buttons use the logo's blue (#0068E8). The menu (Home ... Contact) folds into the Menu button
    below 1100 px, where it would otherwise wrap (Atlas only folds it below 760 px). */
-/* Roboto everywhere (self-hosted in fonts/roboto/, SIL Open Font License); html:root beats the theme's own :root fonts */
-@font-face { font-family: "Roboto"; src: url("fonts/roboto/roboto-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Roboto"; src: url("fonts/roboto/roboto-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Roboto"; src: url("fonts/roboto/roboto-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Roboto"; src: url("fonts/roboto/roboto-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Roboto"; src: url("fonts/roboto/roboto-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Roboto"; src: url("fonts/roboto/roboto-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-html:root { --font-head: "Roboto", system-ui, "Segoe UI", Arial, sans-serif; --font-body: "Roboto", system-ui, "Segoe UI", Arial, sans-serif; }
+/* Inter for headings, Source Sans 3 for body copy (both self-hosted in fonts/, SIL Open Font License); html:root beats the theme's own :root fonts */
+@font-face { font-family: "Inter"; src: url("fonts/inter/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter/inter-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter/inter-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter/inter-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter/inter-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter/inter-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+html:root { --font-head: "Inter", system-ui, "Segoe UI", Arial, sans-serif; --font-body: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif; }
 body, button, input, select, textarea { font-family: var(--font-body); }
 .style-bold .top, .top.tc-header { background: #fff; border-bottom: 1px solid #E3E9EF; box-shadow: 0 2px 14px rgba(13, 27, 42, .07); backdrop-filter: none; }
 .style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }

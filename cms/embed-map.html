@@ -9,7 +9,11 @@
      ?cc=US&st=VA&county=Loudoun%20County  ?op=Equinix  ?ai=1 (AI campuses only)  &title=...  Every pin links to its page. -->
 <link rel="stylesheet" href="../vendor/leaflet.css">
 <style>
-  html, body { margin: 0; height: 100%; font: 14px/1.35 Roboto, "Helvetica Neue", Arial, sans-serif; color: #0D1B2A; background: #fff; }
+  @font-face { font-family: "Inter"; src: url("../fonts/inter/inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3/source-sans-3-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3/source-sans-3-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  html, body { margin: 0; height: 100%; font: 15px/1.35 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; color: #0D1B2A; background: #fff; }
+  .bar b { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
   .bar { position: absolute; z-index: 1000; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem; background: rgba(255,255,255,.94); border-bottom: 1px solid #DCE3EA; }
   .bar b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar span { color: #5B6B7B; font-size: 12px; white-space: nowrap; }

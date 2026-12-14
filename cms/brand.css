@@ -100,9 +100,7 @@ html body main :is(h1, h2, h3, h4) { color: #002870 !important; }
 html body main h1 { letter-spacing: -0.04em; } html body main h2 { letter-spacing: -0.035em; } html body main :is(h3, h4) { letter-spacing: -0.02em; }
 html body main :is(.hero, .at-hero, .dc-globe-head) :is(h1, h2, h3, h4) { color: #fff !important; }
 html body main .dc-satcard h3 a { color: inherit; }
-/* the rule under section headings: a navy track with an electric-blue highlight sweeping along it (still for reduced motion) */
-.band > .wrap > h2::after { width: 220px; max-width: 60%; height: 3px; border-radius: 3px; background-color: #002870;
-  background-image: linear-gradient(90deg, rgba(0, 104, 232, 0), #0068E8 30%, #7DBBFF 50%, #0068E8 70%, rgba(0, 104, 232, 0));
-  background-repeat: no-repeat; background-size: 45% 100%; background-position: -85% 0; animation: dc-rule-sweep 2.6s ease-in-out infinite; }
-@keyframes dc-rule-sweep { from { background-position: -85% 0; } to { background-position: 185% 0; } }
-@media (prefers-reduced-motion: reduce) { .band > .wrap > h2::after { animation: none; background-position: 0 0; } }
+/* the rule under section headings: a fine, still line exactly as long as the heading, fading from navy into electric blue
+   (the heading shrinks to its text so the rule can match it) */
+.band > .wrap > h2 { width: fit-content; max-width: 100%; }
+.band > .wrap > h2::after { width: 100%; height: 2px; margin-top: 14px; border-radius: 0; background: linear-gradient(90deg, #002870, #0068E8); }

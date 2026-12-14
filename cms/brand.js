@@ -8,10 +8,10 @@
   "use strict";
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const SUB = {
-    "ai-hub": [["AI hub overview", "ai-hub"], ["Inside a data center", "inside"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"],
-      ["Who owns the compute", "compute"], ["Calculators", "calculators"], ["Glossary", "glossary"]],
+    "ai-hub": [["AI hub overview", "ai-hub"], ["How the cloud works", "learn-cloud"], ["Inside a data center", "inside"], ["Field guide", "field-guide"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"],
+      ["Who owns the compute", "compute"], ["Calculators", "calculators"], ["Careers", "careers"], ["Glossary", "glossary"]],
     ai: [["All AI campuses", "ai"], ["From space", "satellite"], ["3D campus builder", "campus-3d"]],
-    places: [["All places", "places"], ["What's near me", "near"], ["Remarkable data centers", "remarkable"], ["Companies", "companies"]],
+    places: [["All places", "places"], ["What's near me", "near"], ["What runs here?", "what-runs-here"], ["Noise and heat", "neighbors"], ["Remarkable data centers", "remarkable"], ["Companies", "companies"]],
     pipeline: [["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"]],
   };
   const page = (href) => (href || "").split("?")[0].split("#")[0].split("/").pop().replace(/\.html$/, "") || "index";

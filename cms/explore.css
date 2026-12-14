@@ -1,0 +1,27 @@
+/* ===================== ONLY DATA CENTERS: WHAT RUNS HERE? (script: cms/explore.js) ===================== */
+.dc-whatruns { margin: 1.5rem 0 2.5rem; }
+.dc-wr-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.dc-wr-pick button { padding: .6rem 1rem; border: 1px solid #D3DBE4; border-radius: 8px; background: #fff; color: #0D1B2A; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; }
+.dc-wr-pick button:hover { border-color: #0068E8; }
+.dc-wr-pick button[aria-selected="true"] { background: #0068E8; border-color: #0068E8; color: #fff; }
+.dc-wr-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 1.5rem; align-items: start; }
+.dc-wr-map { height: 480px; border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; z-index: 0; }
+.dc-wr-side { padding: 1.25rem 1.4rem; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; }
+.dc-wr-side h3 { margin: 0 0 1rem; font-size: 1.25rem; }
+.dc-wr-need { margin: 0 0 1rem; display: grid; gap: .6rem; }
+.dc-wr-need div { display: grid; gap: .1rem; padding-bottom: .6rem; border-bottom: 1px solid #EEF2F6; }
+.dc-wr-need dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #5B6B7B; }
+.dc-wr-need dd { margin: 0; font-weight: 600; color: #0D1B2A; }
+.dc-wr-side p { margin: 0 0 .8rem; line-height: 1.6; }
+.dc-wr-count { font-size: .9rem; color: #5B6B7B; }
+.dc-wr-count b { color: #002870; }
+.dc-wr-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1rem 0 0; font-size: .85rem; color: #5B6B7B; }
+.dc-wr-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.dc-wr-legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dc-wr-legend i.ln { width: 22px; height: 0; border-radius: 0; border-top: 2.5px dashed #5B6B7B; }
+.dc-wr-tag { margin: 0 0 .25rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--c); }
+.dc-tvi { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; }
+.dc-tvi th, .dc-tvi td { padding: .85rem 1rem; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: middle; }
+.dc-tvi thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #5B6B7B; }
+.dc-tvi tbody th { color: #002870; width: 22%; }
+@media (max-width: 860px) { .dc-wr-body { grid-template-columns: 1fr; } .dc-wr-map { height: 380px; } }

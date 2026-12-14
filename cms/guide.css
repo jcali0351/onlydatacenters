@@ -1,0 +1,66 @@
+/* ===================== ONLY DATA CENTERS: FIELD GUIDE, RACKS, NOISE, HEAT REUSE, THE CLOUD WALK (script: cms/guide.js) ===================== */
+.dc-fieldguide, .dc-racks, .dc-noise, .dc-heatreuse, .dc-cloudwalk { margin: 1.5rem 0 2.75rem; }
+.dc-fg-grid, .dc-hr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.dc-fg-card, .dc-hr-card { display: flex; flex-direction: column; padding: 1.25rem 1.35rem; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; }
+.dc-fg-art { color: #002870; background: linear-gradient(180deg, #F4F8FD, #fff); border-radius: 8px; padding: .75rem; margin-bottom: 1rem; }
+.dc-fg-art svg { display: block; width: 100%; height: 120px; }
+.dc-fg-art .plume { stroke: #94A3B8; }
+.dc-fg-card h3, .dc-hr-card h3 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.dc-fg-card dl { margin: 0 0 .75rem; display: grid; gap: .65rem; }
+.dc-fg-card dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #5B6B7B; margin-bottom: .15rem; }
+.dc-fg-card dd { margin: 0; line-height: 1.55; }
+.dc-fg-note { margin: auto 0 0; padding: .7rem .9rem; border-left: 3px solid #0068E8; background: #F4F8FD; border-radius: 0 8px 8px 0; font-size: .92rem; line-height: 1.5; }
+.dc-rk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.dc-rk { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 1.25rem; align-items: start; padding: 1.25rem; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; }
+.dc-rk-art { color: #0D1B2A; } .dc-rk-art svg { display: block; width: 100%; height: auto; }
+.dc-rk h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.dc-rk-bar { height: 10px; border-radius: 5px; background: #EEF2F6; margin-bottom: 1rem; overflow: hidden; }
+.dc-rk-bar i { display: block; height: 100%; border-radius: 5px; background: #0068E8; }
+.dc-rk.new .dc-rk-bar i { background: linear-gradient(90deg, #0068E8, #DC2626); }
+.dc-rk dl { margin: 0; display: grid; gap: .6rem; }
+.dc-rk dt { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #5B6B7B; }
+.dc-rk dd { margin: 0; line-height: 1.5; }
+.dc-rk-sum { margin: 1.25rem 0 0; }
+.dc-nz-ctl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem 1.5rem; margin-bottom: 1.25rem; }
+.dc-nz-ctl label { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; font-size: .9rem; }
+.dc-nz-ctl b { color: #0068E8; }
+.dc-nz-ctl select { padding: .55rem .6rem; border: 1px solid #D3DBE4; border-radius: 8px; font: inherit; background: #fff; }
+.dc-nz-ctl input { accent-color: #0068E8; }
+.dc-nz-out { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: stretch; }
+.dc-nz-big { display: flex; flex-direction: column; justify-content: center; padding: 1.25rem; border-radius: 12px; background: #002870; color: #fff; }
+.dc-nz-big b { font-size: 3rem; line-height: 1; font-family: Inter, system-ui, sans-serif; }
+.dc-nz-big span { margin-top: .5rem; font-size: .88rem; color: #C9D8EE; }
+.dc-nz-scale { position: relative; display: flex; flex-direction: column-reverse; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; padding: .4rem 0; }
+.dc-nz-scale div { display: grid; grid-template-columns: 48px 1fr; gap: .75rem; padding: .3rem 1rem; font-size: .9rem; align-items: center; }
+.dc-nz-scale div b { color: #5B6B7B; }
+.dc-nz-scale div.on { background: #EEF5FF; } .dc-nz-scale div.on b { color: #0068E8; }
+.dc-nz-low { margin: 1.25rem 0 .5rem; line-height: 1.6; }
+.dc-nz-note { font-size: .85rem; color: #5B6B7B; line-height: 1.55; }
+.dc-hr-card .k { display: flex; justify-content: space-between; gap: .5rem; margin: 0 0 .6rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.dc-hr-card .kind { color: #0068E8; }
+.dc-hr-card .st { padding: .1rem .5rem; border-radius: 99px; background: #DCFCE7; color: #166534; }
+.dc-hr-card .st-beingbuilt { background: #FEF3C7; color: #92400E; } .dc-hr-card .st-planned { background: #E2E8F0; color: #334155; }
+.dc-hr-card p { margin: 0 0 .75rem; line-height: 1.55; }
+.dc-hr-card .more { margin: auto 0 0; font-size: .88rem; font-weight: 600; }
+.dc-hr-note { margin-top: 1.25rem; color: #5B6B7B; }
+.dc-cw-clock { position: sticky; top: 84px; z-index: 2; display: inline-flex; align-items: baseline; gap: .6rem; margin-bottom: 1rem; padding: .5rem 1rem; border-radius: 99px; background: #002870; color: #fff; box-shadow: 0 6px 18px rgba(0, 40, 112, .2); }
+.dc-cw-clock span { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: #C9D8EE; font-weight: 700; }
+.dc-cw-clock b { font-size: 1.15rem; }
+.dc-cw { list-style: none; margin: 0; padding: 0 0 0 0; position: relative; }
+.dc-cw::before { content: ""; position: absolute; left: 31px; top: 10px; bottom: 10px; width: 2px; background: #D3DBE4; }
+.dc-cw li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 1.25rem; padding: 1.25rem 0; opacity: .35; transform: translateY(12px); transition: opacity .6s, transform .6s; }
+.dc-cw li.on { opacity: 1; transform: none; }
+.dc-cw .ic { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid #D3DBE4; color: #5B6B7B; transition: border-color .6s, color .6s; }
+.dc-cw li.on .ic { border-color: #0068E8; color: #0068E8; }
+.dc-cw .ic svg { width: 34px; height: 34px; }
+.dc-cw .n { margin: .2rem 0 .2rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0068E8; }
+.dc-cw h3 { margin: 0 0 .4rem; }
+.dc-cw .tx p:last-child { margin: 0; line-height: 1.6; }
+.dc-cw-sum { margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 10px; background: #F4F8FD; }
+.dc-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
+.dc-jobs article { display: flex; flex-direction: column; padding: 1.25rem 1.35rem; border: 1px solid #E2E8F0; border-top: 4px solid #0068E8; border-radius: 12px; background: #fff; }
+.dc-jobs h3 { margin: 0 0 .6rem; }
+.dc-jobs p { margin: 0 0 .7rem; line-height: 1.55; }
+.dc-jobs .path { margin-top: auto; padding-top: .7rem; border-top: 1px solid #EEF2F6; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .dc-cw li { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 700px) { .dc-nz-out { grid-template-columns: 1fr; } .dc-rk { grid-template-columns: 110px 1fr; } }

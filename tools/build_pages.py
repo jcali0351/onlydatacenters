@@ -378,7 +378,8 @@ def main():
               "sitemap-companies.txt": [f for f in files if f.endswith("-data-centers.html") or f == "companies.html"]}
     for g, lst in groups.items():
         open(os.path.join(OUT, g), "w", encoding="utf-8").write("\n".join(BASE + f for f in sorted(lst)) + "\n")
-    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n" + "".join(f"Sitemap: {BASE}{g}\n" for g in groups))
+    # robots.txt points at the XML sitemaps from tools/build_sitemaps.py (run it after this script)
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap-index.xml\nSitemap: " + BASE + "sitemap.xml\n")
     # the pages' addresses, for dc.js
     pages = {"site": N["site"], "state": N["state"], "country": N["country"], "county": {f"{k[0]}|{k[1]}": v for k, v in N["county"].items()}, "company": N["company"]}
     json.dump(pages, open(os.path.join(SITE, "pages.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

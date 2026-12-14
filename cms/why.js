@@ -25,7 +25,7 @@
       let rank = "";
       if (cc === "US" && st && !county) {
         const list = Object.entries(J.us).filter(([k]) => k !== "PR").sort((a, b) => b[1].free - a[1].free), i = list.findIndex(([k]) => k === st);
-        if (i >= 0) rank = " That ranks <b>" + (i + 1) + " of " + list.length + "</b> among U.S. states and D.C.";
+        if (i >= 0) rank = " That ranks <b>" + (i + 1) + " of the " + list.length + "</b> states (counting D.C.) with data centers on our map.";
       }
       const rt = 2 * rec.hub_km * 1.5 / 204.19; // fibre at 204,190 km/s along a route about 1.5x the straight line
       const mi = rec.hub_km * 0.621371;

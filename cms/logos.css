@@ -3,3 +3,6 @@
 .dc-logo.big { width: 40px; height: 40px; vertical-align: -4px; margin-right: .3em; border-radius: 8px; box-shadow: 0 0 0 1px #DCE3EA; padding: 3px; }
 .dc-chips a .dc-logo, .dc-chips span .dc-logo { margin-right: .1em; }
 .dc-race li a, .dc-race li span { display: inline-flex; align-items: center; }
+/* in tables, a logo and its name are one unit: centred together, and a long name wraps beside its logo, not under it */
+.dc-logo-row { display: inline-flex; align-items: center; gap: .45em; vertical-align: middle; }
+.dc-logo-row > .dc-logo { margin-right: 0; vertical-align: 0; flex: none; }

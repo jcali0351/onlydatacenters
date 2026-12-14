@@ -120,3 +120,7 @@ html body main .dc-quarters li { padding-top: .5rem; padding-bottom: .5rem; }
 html body main .dc-ni { padding-top: .9rem; padding-bottom: .9rem; }
 html body main .dc-race { gap: .75rem; }
 html body main .dc-timeline li { padding-bottom: 1.4rem; }
+/* table cells centred vertically, so a row whose place or name wraps onto two lines still lines up (fact tables, label and
+   value, stay top-aligned) */
+html body main :is(.dc-table, .dc-co-q, .dc-co-camps, .dc-dl, .dc-ai-table table) :is(td, th) { vertical-align: middle; }
+html body main .dc-table td .dc-tag { vertical-align: middle; }

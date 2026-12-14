@@ -37,7 +37,14 @@
       // the build timeline's names carry the owner and country underneath: judge by the name alone
       const text = el.classList.contains("n") && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : target.textContent;
       const f = find(text);
-      if (f) target.prepend(icon(f));
+      if (!f) return;
+      // in a table, keep the logo and the name side by side as one unit, so a name that wraps stays beside its logo
+      if (target.tagName === "TD") {
+        const row = document.createElement("span"); row.className = "dc-logo-row";
+        while (target.firstChild) row.appendChild(target.firstChild);
+        target.appendChild(row); target = row;
+      } else if (target.tagName === "A" && target.parentElement && target.parentElement.tagName === "TD") target.classList.add("dc-logo-row");
+      target.prepend(icon(f));
     });
     const co = root.querySelector && root.querySelector(".dc-company[data-op] .dc-head h1");
     if (co && !co.querySelector(".dc-logo")) {

@@ -24,6 +24,10 @@ DC = re.compile(r"data ?cent(er|re)s?|datacent(er|re|rum|ret)|rechenzentrum|cent
                 r"centrum danych|datov[ée] centrum|serverpark|server farm|server room|serverraum|colocation|hyperscale|supercomput|computing cent|rechencent|computer cent|"
                 r"データセンター|数据中心|데이터 ?센터|центр обработки данных|дата-центр", re.I)
 BAD = re.compile(r"\b(map|logo|plan|diagram|chart|graph|screenshot|flag|coat of arms|signature|svg|seal|poster|portrait|selfie|interior of a car)\b", re.I)
+OPS = {"google": ["google", "alphabet"], "microsoft": ["microsoft", "azure"], "amazon": ["amazon", "aws "], "meta": ["meta platforms", "facebook"],
+       "apple": ["apple"], "equinix": ["equinix"], "digital realty": ["digital realty", "interxion"], "qts": ["qts "], "oracle": ["oracle"], "ibm": ["ibm "],
+       "coreweave": ["coreweave"], "switch": ["switch "], "cyrusone": ["cyrusone"], "vantage": ["vantage data"], "stack": ["stack infrastructure"],
+       "ntt": ["ntt "], "telstra": ["telstra"], "ovh": ["ovh"], "hetzner": ["hetzner"], "iron mountain": ["iron mountain"], "aligned": ["aligned data"]}
 GENERIC = set("data center centre centers centres datacenter campus building park the and of de la le du der die das site phase dc data inc llc ltd gmbh ag sa company "
               "corporation corp group cloud services service technologies technology systems north south east west new".split())
 
@@ -57,7 +61,7 @@ def radius(s):
 
 
 def candidates(s):
-    info = {"prop": "imageinfo|categories", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1280, "cllimit": 30, "clshow": "!hidden"}
+    info = {"prop": "imageinfo|categories|coordinates", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1280, "cllimit": 30, "clshow": "!hidden"}
     d = get(dict({"action": "query", "generator": "geosearch", "ggscoord": "%f|%f" % (s["lat"], s["lon"]), "ggsradius": radius(s),
                   "ggsnamespace": 6, "ggslimit": 40}, **info))
     return (d.get("query") or {}).get("pages") or []
@@ -93,22 +97,25 @@ def judge(p, s, block, via=""):
     if BAD.search(title):
         return None
     op = (s.get("operator") or "").lower()
+    low = text.lower()
+    # a photo that names another big operator is of their building, not this one
+    others = [k for k, alias in OPS.items() if any(a in low for a in alias) and not any(a in op for a in alias + [k])]
     why = ""
     if via == "wikidata":
         why = "Wikidata image of this site"
+    elif others:
+        return None
     elif DC.search(text):
-        why = "described as a data center"
-    elif op and len(op) >= 4 and op in text.lower():
-        why = "names the operator"
-    else:
+        # said to be a data center: best when it also names this operator or this site
         nw = words(s.get("name") or s.get("title"))
-        if len(nw & words(text)) >= 2 or (len(nw) == 1 and nw & words(title)):
-            why = "names the site"
+        why = "names the operator" if op and len(op) >= 3 and op in low else "names the site" if (nw and len(nw & words(text)) >= 1 and s.get("named")) else "described as a data center"
     if not why:
         return None
+    co = (p.get("coordinates") or [{}])[0]
     return {"file": title, "src": ii.get("thumburl"), "w": ii.get("width"), "h": ii.get("height"), "page": ii.get("descriptionurl"),
             "license": lic, "license_url": (m.get("LicenseUrl") or {}).get("value", ""), "author": clean((m.get("Artist") or {}).get("value"))[:120],
-            "desc": desc[:240], "date": clean((m.get("DateTimeOriginal") or {}).get("value"))[:20], "why": why}
+            "desc": desc[:240], "date": clean((m.get("DateTimeOriginal") or {}).get("value"))[:20], "why": why,
+            "ll": (co.get("lat"), co.get("lon")) if co.get("lat") is not None else None}
 
 
 def caption(c, s):
@@ -129,6 +136,10 @@ def main():
     sites = []
     for f in sorted(os.listdir(os.path.join(SITE, "sites"))):
         sites += [s for s in json.load(open(os.path.join(SITE, "sites", f), encoding="utf-8")) if not s.get("approx") and s["id"] not in bsites]
+    pts = json.load(open(os.path.join(SITE, "points.json"), encoding="utf-8"))
+    named = {r[0] for r in pts["rows"] if "n" in r[pts["cols"].index("flags")]}
+    for s in sites:
+        s["named"] = s["id"] in named
     sites.sort(key=lambda s: (-(s.get("power_mw_planned") or 0), -(s.get("area_m2") or 0)))
     if limit:
         sites = sites[:limit]
@@ -149,16 +160,31 @@ def main():
         order = {"Wikidata image of this site": 0, "names the site": 1, "described as a data center": 2, "names the operator": 3}
         found.sort(key=lambda c: (order[c["why"]], -(c["w"] or 0)))
         time.sleep(0.15)
-        return s, found[:3]
+        return s, found[:6]
 
     photos, records, n = {}, {}, 0
+    results = []
     with ThreadPoolExecutor(max_workers=4) as ex:
         for s, found in ex.map(one, sites):
             n += 1
             if n % 200 == 0:
-                print(n, "sites,", len(records), "with photos", flush=True)
-            if not found:
-                continue
+                print(n, "sites searched", flush=True)
+            if found:
+                results.append((s, found))
+    def km(a, b):
+        return math.hypot((a[0] - b[0]) * 111.0, (a[1] - b[1]) * 111.0 * math.cos(math.radians(a[0])))
+    best = {}
+    for s, found in results:
+        for c in found:
+            d = 0 if c["why"] == "Wikidata image of this site" else km((s["lat"], s["lon"]), c["ll"] or (s["lat"], s["lon"]))
+            rank = (0 if c["why"] in ("Wikidata image of this site", "names the operator", "names the site") else 1, d)
+            if c["file"] not in best or rank < best[c["file"]][0]:
+                best[c["file"]] = (rank, s["id"])
+    for s, found in results:
+        found = [c for c in found if best[c["file"]][1] == s["id"]][:3]
+        if not found:
+            continue
+        if True:
             keys = []
             for c in found:
                 k = "c-" + re.sub(r"[^a-z0-9]+", "-", c["file"].lower())[:80].strip("-")

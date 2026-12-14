@@ -41,9 +41,14 @@
   function doText(n) {
     const pe = n.parentElement; if (!pe || pe.closest(SKIP)) return;
     const len = n.nodeValue.trim().length > 3 ? n.nodeValue.length : 0;
-    if (n.__set !== undefined && n.nodeValue === n.__set) { stats.all += len; stats.done += len; return; }
+    if (n.__set !== undefined && n.nodeValue === n.__set) { if (pe.tagName !== "OPTION") { stats.all += len; stats.done += len; } return; }
     if (n.__set === undefined || n.nodeValue !== n.__set) n.__en = n.nodeValue;
     if (lang === "en") return;
+    // country names: the browser knows them in every language (the country menus carry the two-letter code as value)
+    if (pe.tagName === "OPTION" && /^[A-Z]{2}$/.test(pe.value) && pe.parentElement && pe.parentElement.name === "cc") {
+      const nm = region(pe.value); if (nm) { n.__set = nm; n.nodeValue = nm; } return;
+    }
+    if (pe.tagName === "OPTION") { const t = look(n.__en); if (t != null) { n.__set = t; n.nodeValue = t; } return; }   // menus of names don't count towards the notice
     const t = look(n.__en); stats.all += n.__en.length > 3 ? n.__en.length : 0;
     if (t != null) { stats.done += n.__en.length > 3 ? n.__en.length : 0; n.__set = t; n.nodeValue = t; } else n.__set = undefined;
   }
@@ -59,6 +64,8 @@
     });
   }
   let stats = { all: 0, done: 0 };
+  let DN = null, DNl = "";
+  function region(cc) { try { if (DNl !== lang) { DN = new Intl.DisplayNames([lang], { type: "region" }); DNl = lang; } return DN.of(cc); } catch (e) { return null; } }
   function walk(rootEl) {
     if (rootEl.nodeType === 3) return doText(rootEl);
     if (rootEl.nodeType !== 1) return;

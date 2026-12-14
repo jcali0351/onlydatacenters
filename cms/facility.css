@@ -79,3 +79,15 @@
   a[href^="http"]::after { content: ""; }
   .dc-record::after { content: "Only Data Centers · onlydatacenters.tenshisystems.com · Sites © OpenStreetMap contributors (ODbL) · AI campus data: Epoch AI (CC BY 4.0)"; display: block; margin-top: 2rem; font-size: 9pt; color: #6B7B8B; }
 }
+/* the evidence table: row labels are ordinary cells, not dark column headings; on phones each row becomes a card */
+html body main .fp-evid tbody th { background: #fff; color: #0D1B2A; white-space: normal; font-size: .9rem; font-weight: 700; letter-spacing: 0; cursor: auto; border-top: 1px solid var(--dc-line, #DCE3EA); }
+html body main .fp-evid tbody tr:nth-child(even) th { background: #FAFCFD; }
+@media (max-width: 700px) {
+  html body main .fp-evid thead { display: none; }
+  html body main .fp-evid, html body main .fp-evid tbody, html body main .fp-evid tr, html body main .fp-evid th, html body main .fp-evid td { display: block; width: auto; }
+  html body main .fp-evid tr { padding: .75rem .9rem; border-top: 1px solid var(--dc-line, #DCE3EA); }
+  html body main .fp-evid tr:first-child { border-top: 0; }
+  html body main .fp-evid tbody th, html body main .fp-evid td { border: 0; padding: .15rem 0 !important; background: none !important; }
+  html body main .fp-evid tbody th { font-size: 1rem; margin-bottom: .25rem; }
+  html body main .fp-evid td::before { content: attr(data-l); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #6B7B8B; margin-top: .35rem; }
+}

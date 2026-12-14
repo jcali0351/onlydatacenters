@@ -373,7 +373,7 @@
         (e ? e.sources : []).forEach((x) => srcs.push('<a href="' + esc(x.url) + '" target="_blank" rel="nofollow noopener">' + esc(x.title) + "</a>"));
         if (s.wikidata) srcs.push('<a href="https://www.wikidata.org/wiki/' + esc(s.wikidata) + '" target="_blank" rel="noopener">Wikidata ' + esc(s.wikidata) + "</a>");
         // ---- evidence: where each kind of fact comes from and how far to trust it
-        const ev = (f, src, how, conf, c) => "<tr><th>" + f + "</th><td>" + src + "</td><td>" + how + '</td><td><i class="fp-conf ' + c + '">' + conf + "</i></td></tr>";
+        const ev = (f, src, how, conf, c) => '<tr><th scope="row">' + f + '</th><td data-l="Source">' + src + '</td><td data-l="How it is known">' + how + '</td><td data-l="Confidence"><i class="fp-conf ' + c + '">' + conf + "</i></td></tr>";
         const evid = '<div class="dc-tablewrap"><table class="dc-table fp-evid"><thead><tr><th>Facts</th><th>Source</th><th>How it is known</th><th>Confidence</th></tr></thead><tbody>' +
           ev("Name, operator, address, outline", "OpenStreetMap", "Mapped by volunteers from aerial images, signs and public records", "As mapped", "mid") +
           ev("Location", "OpenStreetMap" + (r.approx ? " / Epoch AI" : ""), esc(prec), r.approx ? "Approximate" : "High", r.approx ? "low" : "high") +

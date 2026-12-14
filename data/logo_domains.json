@@ -143,8 +143,8 @@
  "IDSIA": "idsia.ch",
  "Beijing Academy of Artificial Intelligence / BAAI": "baai.ac.cn",
  "Kunlun Inc.": "kunlun.com",
- "China Mobile": "chinamobileltd.com",
- "China Unicom": "chinaunicom.com.cn",
+ "China Mobile": "10086.cn",
+ "China Unicom": "chinaunicom.com",
  "Softbank": "softbank.jp",
  "SoftBank": "softbank.jp",
  "Nebius": "nebius.com",
@@ -275,5 +275,14 @@
  "Microsoft AI": "microsoft.com",
  "Amazon AGI": "amazon.com",
  "Apple Machine Learning Research": "apple.com",
- "Mistral AI ": "mistral.ai"
+ "Mistral AI ": "mistral.ai",
+ "Vantage": "vantage-dc.com",
+ "DayOne": "dayonedc.com",
+ "Envision": "envision-group.com",
+ "YTL": "ytl.com",
+ "Stream": "streamdatacenters.com",
+ "VNET": "vnet.com",
+ "Bridge Data Centres": "bridgedatacentres.com",
+ "EcoDataCenter": "ecodatacenter.tech",
+ "Start Campus": "startcampus.pt"
 }

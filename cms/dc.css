@@ -1,5 +1,5 @@
 /* ===================== ONLY DATA CENTERS (script: cms/dc.js) ===================== */
-:root { --dc-ink: #0D1B2A; --dc-cyan: #38A3FF; --dc-teal: #0068E8; --dc-ai: #8B5CF6; --dc-ai-d: #5B21B6; --dc-amber: #F59E0B; --dc-line: #DCE3EA; --dc-soft: #F2F6F9; }
+:root { --dc-ink: #0D1B2A; --dc-cyan: #38A3FF; --dc-teal: #0068E8; --dc-ai: #0068E8; --dc-ai-d: #0050B5; --dc-amber: #F59E0B; --dc-line: #DCE3EA; --dc-soft: #F2F6F9; }
 .dc-loading { padding: 2rem; text-align: center; color: #5B6B7B; }
 .dc-small { font-size: .875rem; color: #5B6B7B; }
 .dc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; margin: 1.25rem 0; }
@@ -21,7 +21,7 @@
 .dc-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--dc-cyan); border: 1px solid var(--dc-teal); vertical-align: -1px; margin-right: .35rem; }
 .dc-dot.ai { background: var(--dc-ai); border-color: var(--dc-ai-d); width: 14px; height: 14px; }
 .dc-dot.uc { background: var(--dc-amber); border-color: #B45309; }
-.dc-dot.plan { background: repeating-linear-gradient(45deg, #C4B5FD, #C4B5FD 3px, #EDE9FE 3px, #EDE9FE 6px); border-color: var(--dc-ai); border-radius: 3px; }
+.dc-dot.plan { background: repeating-linear-gradient(45deg, #93C5FD, #93C5FD 3px, #DBEAFE 3px, #DBEAFE 6px); border-color: var(--dc-ai); border-radius: 3px; }
 .dc-pop { display: flex; flex-direction: column; gap: .15rem; font-size: .85rem; min-width: 180px; }
 .dc-pop b { font-size: .95rem; }
 .dc-pop a { margin-top: .3rem; font-weight: 600; }
@@ -59,12 +59,12 @@
 .dc-chart svg { width: 100%; height: auto; background: var(--dc-ink); border-radius: 10px; }
 .dc-chart .ax { stroke: #4A6074; } .dc-chart .grid { stroke: #1E3448; } .dc-chart .now { stroke: var(--dc-amber); stroke-dasharray: 3 3; }
 .dc-chart .lb { fill: #9FB3C6; font-size: 11px; text-anchor: middle; } .dc-chart .lb.l { text-anchor: start; }
-.dc-chart .past { fill: none; stroke: var(--dc-ai); stroke-width: 3; } .dc-chart .fut { fill: none; stroke: #C4B5FD; stroke-width: 2.5; stroke-dasharray: 6 5; }
+.dc-chart .past { fill: none; stroke: var(--dc-ai); stroke-width: 3; } .dc-chart .fut { fill: none; stroke: #93C5FD; stroke-width: 2.5; stroke-dasharray: 6 5; }
 .dc-chart figcaption { font-size: .8rem; color: #6B7B8B; margin-top: .3rem; }
 .dc-timeline { list-style: none; padding: 0; margin: 0 0 2rem; border-left: 3px solid var(--dc-ai); }
 .dc-timeline li { position: relative; padding: 0 0 1rem 1.1rem; }
 .dc-timeline li::before { content: ""; position: absolute; left: -8px; top: .3rem; width: 13px; height: 13px; border-radius: 50%; background: var(--dc-ai); border: 2px solid #fff; }
-.dc-timeline li.proj::before { background: #fff; border-color: #C4B5FD; }
+.dc-timeline li.proj::before { background: #fff; border-color: #93C5FD; }
 .dc-timeline time { font-size: .8rem; font-weight: 700; color: var(--dc-ai-d); }
 .dc-timeline p { margin: .15rem 0; }
 .dc-timeline small { color: #6B7B8B; }
@@ -74,7 +74,7 @@
 .dc-bars a { display: grid; grid-template-columns: minmax(140px, 260px) 1fr 80px; gap: .6rem; align-items: center; text-decoration: none; color: inherit; font-size: .88rem; }
 .dc-bars a:hover .n { text-decoration: underline; }
 .dc-bars .b { display: flex; height: 16px; background: var(--dc-soft); border-radius: 4px; overflow: hidden; }
-.dc-bars .now { background: var(--dc-ai); } .dc-bars .plan { background: repeating-linear-gradient(45deg, #C4B5FD, #C4B5FD 4px, #EDE9FE 4px, #EDE9FE 8px); }
+.dc-bars .now { background: var(--dc-ai); } .dc-bars .plan { background: repeating-linear-gradient(45deg, #93C5FD, #93C5FD 4px, #DBEAFE 4px, #DBEAFE 8px); }
 .dc-bars .v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 @media (max-width: 620px) { .dc-bars a { grid-template-columns: 1fr 64px; } .dc-bars .b { grid-column: 1 / -1; order: 3; } }
 .dc-chips { display: flex; flex-wrap: wrap; gap: .4rem; }

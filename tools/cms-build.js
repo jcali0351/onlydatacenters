@@ -43,7 +43,7 @@
   const files = ["points.json", "summary.json", "ai.json", "grid.json"].concat(S.countries.map((c) => "sites/" + c[0] + ".json"), S.countries.map((c) => "ctx/" + c[0] + ".json"));
   const pool = async (items, n, fn) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k]); } })); };
   await pool(files, 4, async (f) => { const r = await fetch(O.raw + "data/site/" + f, { cache: "no-store" }); if (r.ok) await put("dc/" + f, await r.text()); else if (!f.startsWith("ctx/")) throw new Error(f + " " + r.status); });
-  await api("PATCH", "/api/templates/" + TPL, { name: "Only Data Centers", description: "Server-room navy, cooling cyan and AI violet, for Only Data Centers. Copied from Atlas." }).catch(() => {});
+  await api("PATCH", "/api/templates/" + TPL, { name: "Only Data Centers", description: "Server-room navy, cooling cyan and electric blue, for Only Data Centers. Copied from Atlas." }).catch(() => {});
   say("template ready: " + files.length + " data files");
   if (O.dataOnly) { window.ODC_DONE = true; return; }
 

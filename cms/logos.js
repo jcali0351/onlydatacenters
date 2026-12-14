@@ -1,11 +1,12 @@
 /* ===================== ONLY DATA CENTERS: SMALL LOGOS (styles: cms/logos.css) =====================
    Puts an organisation's small logo (its website icon, from tools/logos.py, kept in data/logos/ on GitHub) before its name
-   wherever the name stands alone in a list: table cells, chips, the spending race, and the company page title. Tables the
+   wherever the name stands alone in a list: table cells, chips, the spending race, the pipeline's lists and timeline, the
+   satellite cards and the company page title. AI campuses are in the index by name (their company's logo). Tables the
    pages redraw (filters, sorting, "show more") are caught by watching the page. Names without a logo are left as they are. */
 (function () {
   "use strict";
   const BASE = window.ODC_LOGO_BASE || "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/logos/";
-  const SEL = "td, .dc-chips a, .dc-chips span, .dc-race a, .dc-race span";
+  const SEL = "td, .dc-chips a, .dc-chips span, .dc-race a, .dc-race span, .dc-quarters li > a, .dc-satcard h3 a, .dc-gantt .n";
   let IDX = null, LOW = null, busy = false;
   const key = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
   function find(text) {
@@ -33,7 +34,9 @@
         else if (kids.length) return;
       }
       if (target.querySelector(".dc-logo")) return;
-      const f = find(target.textContent);
+      // the build timeline's names carry the owner and country underneath: judge by the name alone
+      const text = el.classList.contains("n") && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : target.textContent;
+      const f = find(text);
       if (f) target.prepend(icon(f));
     });
     const co = root.querySelector && root.querySelector(".dc-company[data-op] .dc-head h1");

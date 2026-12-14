@@ -5,7 +5,8 @@ Names -> domains come from data/logo_domains.json (hand-checked), plus operators
 clearly matches their name. Each domain's icon is fetched once at build time through Google's favicon service (64 px), kept
 in data/logos/<domain>.png and served from GitHub, so visitors' browsers never contact a third party. Domains without an
 icon of their own (Google answers with a generic globe) or with one smaller than 32 px are left out, as are any listed in
-data/logo_skip.json after checking the contact sheet by eye. Writes data/logos/index.json: {name: file}.
+data/logo_skip.json after checking the contact sheet by eye. Writes data/logos/index.json: {name: file}, organisations and every AI campus (by the company its name starts with,
+else its owner, else its main user).
 Run: python tools/logos.py [--sheet OUT.png]
 """
 import collections, concurrent.futures as cf, glob, hashlib, io, json, os, re, sys, time, urllib.request
@@ -77,6 +78,16 @@ def main():
     for f in os.listdir(OUT):                             # icons no name uses any more
         if f.endswith(".png") and f not in good.values(): os.remove(os.path.join(OUT, f))
     idx = {n: good[d] for n, d in sorted(names.items()) if d in good}
+    # every AI campus by its own name: the company its name starts with ("OpenAI Stargate Abilene"), else its owner
+    # (Colossus 2 -> xAI), else its main user; lists of campuses then get logos by exact name, never by guessing
+    low = {k.lower(): v for k, v in idx.items()}
+    for e in json.load(open(os.path.join(SITE, "ai.json"), encoding="utf-8")):
+        n = e["name"].lower()
+        pre = next((low[k] for k in sorted(low, key=len, reverse=True) if n.startswith(k + " ") or n.startswith(k + "-")), None)
+        own = next((idx[o["name"]] for o in e["owner"] if o["name"] in idx), None)
+        use = next((idx[u["name"]] for u in e["users"] if u["name"] in idx), None)
+        f = pre or own or use
+        if f and e["name"] not in idx: idx[e["name"]] = f
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(names), "names,", len(domains), "domains,", len(good), "icons,", len(idx), "names with a logo")
     if "--sheet" in sys.argv:

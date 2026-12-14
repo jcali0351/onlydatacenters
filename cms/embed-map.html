@@ -58,7 +58,7 @@
     var g = L.featureGroup();
     rows.forEach(function (r) {
       var isAi = r[c.flags].indexOf("a") >= 0, url = SITE + (pages.site[r[c.id]] || "site.html?id=" + encodeURIComponent(r[c.id]));
-      L.circleMarker([r[c.lat], r[c.lon]], { radius: isAi ? 7 : 5, weight: 1.5, color: "#fff", fillColor: isAi ? "#7C3AED" : "#0068E8", fillOpacity: .9 })
+      L.circleMarker([r[c.lat], r[c.lon]], { radius: isAi ? 7 : 5, weight: 1.5, color: isAi ? "#0D1B2A" : "#fff", fillColor: isAi ? "#0068E8" : "#38A3FF", fillOpacity: .9 })
         .bindPopup('<a href="' + url + '" target="_blank" rel="noopener">' + esc(r[c.name]) + "</a><br>" + esc(r[c.operator] || "") +
           (r[c.power_mw] ? " · " + fmt(Math.round(r[c.power_mw])) + " MW" : "") + (r[c.town] ? "<br>" + esc(r[c.town]) : ""))
         .addTo(g);

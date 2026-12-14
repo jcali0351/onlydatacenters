@@ -22,8 +22,8 @@
   const ptsP = () => fetch(root() + "dc/points.json").then((r) => r.json());
   const TODAY = new Date().toISOString().slice(0, 10);
   const yr = (d) => +d.slice(0, 4) + ((+d.slice(5, 7) || 1) - 1) / 12 + ((+d.slice(8, 10) || 1) - 1) / 365;
-  const KC = { "Paused or cancelled": "#DC2626", "Rules and moratoriums": "#7C3AED", Approved: "#16A34A", "Votes and hearings": "#0EA5E9", Opposition: "#F97316",
-    Environment: "#65A30D", "Power and energy": "#F59E0B", Water: "#3B82F6", "Investment and plans": "#8B5CF6", "Openings and jobs": "#10B981", "Other news": "#94A3B8" };
+  const KC = { "Paused or cancelled": "#DC2626", "Rules and moratoriums": "#0F766E", Approved: "#16A34A", "Votes and hearings": "#0EA5E9", Opposition: "#F97316",
+    Environment: "#65A30D", "Power and energy": "#F59E0B", Water: "#3B82F6", "Investment and plans": "#0068E8", "Openings and jobs": "#10B981", "Other news": "#94A3B8" };
   const ago = (d) => { const n = Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5); return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 14 ? n + " days ago" : d; };
   function item(i) {
     return '<li class="dc-ni"><span class="k" style="--k:' + (KC[i.kind] || "#94A3B8") + '">' + esc(i.kind) + '</span><a href="' + esc(i.url) + '" target="_blank" rel="nofollow noopener">' + esc(i.title) + "</a>" +
@@ -149,7 +149,7 @@
   // ------------------------------------------------------------------ .dc-projects
   // Data center activity by U.S. county, grouped from the news feed by tools/projects.py (data/news/projects.json on GitHub).
   const PROJ = "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/news/projects.json";
-  const SC = { "Proposed or planned": "#8B5CF6", "Vote or hearing": "#0EA5E9", "Writing the rules": "#6366F1", "Moratorium or pause": "#7C3AED",
+  const SC = { "Proposed or planned": "#0068E8", "Vote or hearing": "#0EA5E9", "Writing the rules": "#0F766E", "Moratorium or pause": "#A16207",
     Opposition: "#F97316", Approved: "#16A34A", "Rejected or halted": "#DC2626", "Building or opening": "#10B981", "In the news": "#94A3B8" };
   const usd = (v) => !v ? "" : v >= 1e9 ? "$" + fmt(v / 1e9, 1) + " billion" : "$" + fmt(v / 1e6) + " million";
   function leaflet() {

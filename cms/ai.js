@@ -34,7 +34,7 @@
   const hideTip = () => { if (tip) tip.style.display = "none"; };
 
   // ------------------------------------------------------------------ the models
-  const DOM = { Language: "#8B5CF6", Multimodal: "#F59E0B", Vision: "#38A3FF", "Image generation": "#EC4899", Biology: "#10B981", Speech: "#3B82F6", Video: "#EF4444" };
+  const DOM = { Language: "#0068E8", Multimodal: "#F59E0B", Vision: "#38A3FF", "Image generation": "#EC4899", Biology: "#10B981", Speech: "#64748B", Video: "#EF4444" };
   const domColor = (d) => DOM[d] || "#94A3B8";
   const OPEN = (a) => /^Open weights/.test(a || "");
   function models(host) {
@@ -173,7 +173,7 @@
   }
 
   // ------------------------------------------------------------------ who owns the compute
-  const OWN = { Google: "#4285F4", Microsoft: "#00A4EF", Meta: "#8B5CF6", Amazon: "#FF9900", Oracle: "#C74634", CoreWeave: "#10B981", xAI: "#0F172A", "China (smuggled)": "#EF4444", Other: "#94A3B8" };
+  const OWN = { Google: "#4285F4", Microsoft: "#00A4EF", Meta: "#0F766E", Amazon: "#FF9900", Oracle: "#C74634", CoreWeave: "#10B981", xAI: "#0F172A", "China (smuggled)": "#EF4444", Other: "#94A3B8" };
   const oColor = (o, i) => OWN[o] || ["#14B8A6", "#F472B6", "#A3E635", "#FB923C"][i % 4];
   function lines(series, colors, unit) {
     const W = 980, H = 360, L = 70, R = 130, T = 14, B = 36;
@@ -210,7 +210,7 @@
         latest.map(([o, p]) => "<tr><td>" + esc(o) + "</td><td>" + fmt(p[1]) + "</td><td>" + (p[2] && p[3] ? fmt(p[2]) + " – " + fmt(p[3]) : "—") + "</td><td>" + fmt(p[4]) + " MW</td><td>" +
           Object.entries(c.designers_by_owner[o] || {}).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map(([d, v]) => esc(d) + " " + Math.round(v / p[1] * 100) + "%").join(", ") + "</td></tr>").join("") + "</tbody></table></div>" +
         "<h2>Chips sold, by designer</h2><p>All AI chips each designer has shipped since the start of 2022, in H100-equivalents.</p>" +
-        '<div class="ai-chart">' + lines(sales, (n, i) => ({ Nvidia: "#76B900", Google: "#4285F4", AMD: "#ED1C24", Amazon: "#FF9900", Huawei: "#C7000B", Cambricon: "#8B5CF6" }[n] || "#94A3B8"), "H100-equivalents sold") + "</div>" +
+        '<div class="ai-chart">' + lines(sales, (n, i) => ({ Nvidia: "#76B900", Google: "#4285F4", AMD: "#ED1C24", Amazon: "#FF9900", Huawei: "#C7000B", Cambricon: "#0F766E" }[n] || "#94A3B8"), "H100-equivalents sold") + "</div>" +
         "<h2>Where the chips go</h2><p>AI chips imported by each country or bloc since 2022, estimated from customs records, through " + esc(c.trade_quarter) + ".</p>" +
         '<div class="dc-bars">' + c.trade.slice(0, 15).map(([n, cc, h, v]) => '<div class="r"><span class="n">' + esc(n) + '</span><span class="b"><i class="now" style="width:' + (h / tmax * 100).toFixed(1) + '%"></i></span><span class="v">' + (h >= 1e6 ? fmt(h / 1e6, 1) + "M" : fmt(h / 1e3) + "k") + " H100e</span></div>").join("") + "</div>" +
         CREDIT;
@@ -259,7 +259,7 @@
     "fig-history": () => {
       const X = (y) => 128 + (y - 1940) / 90 * 832;
       const eras = [[1940, 1970, "Mainframes", "#12263A"], [1970, 1990, "Minis, PCs, networks", "#162D44"], [1990, 2006, "The internet", "#12263A"], [2006, 2017, "The cloud", "#162D44"], [2017, 2030, "AI", "#2A1C55"]];
-      const lanes = [["Data centers", 128, "#38A3FF"], ["Networks and cloud", 258, "#7CE0A3"], ["AI", 388, "#A78BFA"]];
+      const lanes = [["Data centers", 128, "#38A3FF"], ["Networks and cloud", 258, "#7CE0A3"], ["AI", 388, "#0068E8"]];
       const M = [
         [0, 1946, "ENIAC", -1, "ENIAC, the first general-purpose electronic computer, fills a 1,800 sq ft room and draws about 150 kW"],
         [0, 1951, "UNIVAC I", 1, "UNIVAC I, the first U.S. commercial computer, goes to the Census Bureau"],

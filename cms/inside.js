@@ -95,7 +95,7 @@
       host.querySelector(".dc-fl-legend").innerHTML = parts.map(([n, v, c]) => '<span><i style="background:' + c + '"></i>' + n + " <b>" + fmt(v, total < 50 ? 2 : 1) + " MW</b> (" + fmt(v / total * 100, 1) + "%)</span>").join("");
       const water = it * 1000 * wue;   // litres an hour: WUE (L/kWh of IT energy) x IT kW
       host.querySelector(".dc-fl-out").innerHTML = '<div class="dc-c-out"><div><b>' + fmt(pue, 2) + "</b>PUE: total power ÷ IT power</div><div><b>" + fmt(chips / total * 100, 0) + "%</b>of the grid power reaches the chips, memory and network</div>" +
-        "<div><b>" + fmt(water * 24 / 3785.41, 0) + "</b>gallons of water a day on site (WUE " + fmt(wue, 2) + " L/kWh)</div><div><b>" + fmt(total, 0) + " MW</b>all of it ends as heat, carried away by the cooling</div></div>" +
+        "<div><b>" + fmt(water * 24 / 3.78541, 0) + "</b>gallons of water a day on site (WUE " + fmt(wue, 2) + " L/kWh)</div><div><b>" + fmt(total, 0) + " MW</b>all of it ends as heat, carried away by the cooling</div></div>" +
         '<p class="dc-small">Illustrative, typical values: transformers ~1%, double-conversion UPS ~4% of IT power, server power supplies ~6% and fans ~4%; PUE and on-site water use (WUE) for ' + esc(name.toLowerCase()) + " are typical of new sites, and real sites vary with design and weather. Water used at the power plants is not counted.</p>";
     }
     f.addEventListener("input", draw); f.addEventListener("submit", (e) => e.preventDefault()); draw();

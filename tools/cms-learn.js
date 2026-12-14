@@ -3,7 +3,7 @@
      eval(await (await fetch(ODC.raw + "tools/cms-learn.js")).text())
    1. the template blocks EXPL (cms/explore.*), GUIDE (cms/guide.*) and WHY (cms/why.*), and dc/why.json
    2. the pages what-runs-here, field-guide, neighbors, learn-cloud and careers (refresh: true rewrites existing ones)
-   3. the footer gets links to them (added into the existing columns, nothing else changes). */
+   3. the footer gets a Learn column with them, before About (columns hold at most 10 links). */
 (async () => {
   const O = Object.assign({ deploy: true, refresh: false }, window.ODC || {});
   const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;
@@ -96,12 +96,9 @@
 
   // 3. footer: add the links into the existing columns
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
-  const addAfter = (col, after, label, link) => { const c = ch.footer.columns.find((x) => x.heading === col); if (!c || c.links.some((l) => l.link === link)) return; const i = c.links.findIndex((l) => l.link === after); c.links.splice(i < 0 ? c.links.length : i + 1, 0, { label, link }); };
-  addAfter("Explore", "near", "What runs here?", "what-runs-here");
-  addAfter("Explore", "what-runs-here", "Noise and heat", "neighbors");
-  addAfter("The AI hub", "ai-hub", "How the cloud works", "learn-cloud");
-  addAfter("The AI hub", "inside", "Field guide", "field-guide");
-  addAfter("The AI hub", "calculators", "Careers", "careers");
+  const LEARN = { heading: "Learn", links: [["How the cloud works", "learn-cloud"], ["Field guide", "field-guide"], ["What runs here?", "what-runs-here"], ["Noise and heat", "neighbors"], ["Careers", "careers"]].map(([label, link]) => ({ label, link })) };
+  const cols = ch.footer.columns.filter((c) => c.heading !== "Learn"), ab = cols.findIndex((c) => c.heading === "About");
+  cols.splice(ab < 0 ? cols.length : ab, 0, LEARN); ch.footer.columns = cols;
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer links");
   if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: explainers, field guide, why here" }); say("deployed: " + (d.build && d.build.status)); }

@@ -2,13 +2,14 @@
    Freely licensed photos from Wikimedia Commons, placed on pages by dc/photos.json (tools/commons_photos.py from
    data/photo_picks.json): each page lists where its photos go, either "top" (under the title and lead) or after the first
    paragraph that follows a heading with that text; site records get theirs under the title (dc:record from dc.js).
+   Site records without hand-picked photos get the ones tools/site_photos.py found for that site (dc/site_photos.json).
    Every photo carries its author, licence and a link to its Commons page. */
 (function () {
   "use strict";
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let P = null;
+  let P = null, SP = null;
   const data = () => P || (P = fetch(root() + "dc/photos.json").then((r) => { if (!r.ok) throw new Error("photos " + r.status); return r.json(); }));
   function one(p) {
     const big = p.src, small = /\/1280px-/.test(big) ? big.replace("/1280px-", "/960px-") : "";
@@ -52,9 +53,11 @@
   }
   document.addEventListener("dc:record", (ev) => {
     const { r, host } = ev.detail;
-    data().then((D) => {
+    // the hand-picked photos first; otherwise the ones tools/site_photos.py found on Commons for this very site
+    const site = () => SP || (SP = fetch(root() + "dc/site_photos.json").then((x) => (x.ok ? x.json() : { photos: {}, records: {} })).catch(() => ({ photos: {}, records: {} })));
+    data().catch(() => ({ photos: {}, records: {} })).then((D) => ((D.records || {})[r.id] ? D : site())).then((D) => {
       const keys = (D.records || {})[r.id];
-      if (!keys) return;
+      if (!keys || host.querySelector(".dc-photos.rec")) return;
       const fig = figure(keys, D);
       const head = host.querySelector(".dc-head");
       if (fig && head) { fig.classList.add("rec"); head.after(fig); }

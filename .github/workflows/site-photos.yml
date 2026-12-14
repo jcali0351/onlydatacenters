@@ -1,0 +1,38 @@
+# Photos of the data centers themselves from Wikimedia Commons (tools/site_photos.py): run by hand, or when the finder
+# or the block list changes. Commits data/site/site_photos.json and contact sheets in review/ for checking by eye.
+name: Site photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/site_photos.py, data/photo_block.json, .github/workflows/site-photos.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-photos
+  cancel-in-progress: true
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Find photos
+        run: python tools/site_photos.py
+      - name: Commit
+        run: |
+          git config user.name "onlydatacenters-photos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -rq --cached review 2>/dev/null || true
+          git add data/site/site_photos.json review/
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Site photos $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; sleep 5; done
+          exit 1

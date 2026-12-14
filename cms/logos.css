@@ -1,0 +1,5 @@
+/* ===================== ONLY DATA CENTERS: SMALL LOGOS (script: cms/logos.js) ===================== */
+.dc-logo { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: .4em; border-radius: 3px; object-fit: contain; background: #fff; flex: none; }
+.dc-logo.big { width: 40px; height: 40px; vertical-align: -4px; margin-right: .3em; border-radius: 8px; box-shadow: 0 0 0 1px #DCE3EA; padding: 3px; }
+.dc-chips a .dc-logo, .dc-chips span .dc-logo { margin-right: .1em; }
+.dc-race li a, .dc-race li span { display: inline-flex; align-items: center; }

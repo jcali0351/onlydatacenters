@@ -1,0 +1,45 @@
+/* Only Data Centers: small logos -> Tenshi CMS. Run in a tab signed in to the CMS:
+     window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
+     eval(await (await fetch(ODC.raw + "tools/cms-logos.js")).text())
+   Adds cms/logos.js and cms/logos.css to the template as the LOGO block (an organisation's small logo before its name in
+   lists; the logos and their index are read from GitHub, data/logos/ from tools/logos.py), then deploys. */
+(async () => {
+  const O = Object.assign({ deploy: true, refresh: false }, window.ODC || {});
+  const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;
+  const say = (m) => { LOG.push(m); console.log("[ODC-LOGO]", m); };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function api(method, url, body) {
+    for (let i = 0; i < 5; i++) {
+      const r = await fetch(url, { method, headers: { "X-Tenshi": "1", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+      const t = await r.text();
+      if (r.ok) { try { return t ? JSON.parse(t) : {}; } catch (e) { return t; } }
+      if (r.status === 429 || r.status >= 500) { await sleep(2500 * (i + 1)); continue; }
+      throw new Error(method + " " + url + " " + r.status + " " + t.slice(0, 300));
+    }
+    throw new Error(method + " " + url + " failed");
+  }
+  const raw = async (p) => { const r = await fetch(O.raw + p, { cache: "no-store" }); if (!r.ok) throw new Error(p + " " + r.status); return r; };
+  const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
+  const sid = O.siteId; if (!sid) throw new Error("set ODC.siteId");
+  const TPL = "only-data-centers";
+  const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
+
+  // 1. template blocks
+  const block = (live, name, body) => {
+    const re = new RegExp("/\\* " + name + "-START \\*/[\\s\\S]*?/\\* " + name + "-END \\*/");
+    const b = "/* " + name + "-START */\n" + body + "\n/* " + name + "-END */";
+    return re.test(live) ? live.replace(re, () => b) : live.trimEnd() + "\n" + b + "\n";
+  };
+  for (const path of ["site.js", "style.css"]) {
+    let live = await (await fetch("/t/" + TPL + "/" + path, { cache: "no-store" })).text();
+    const ext = path === "site.js" ? "js" : "css";
+    live = block(live, "LOGO", await (await raw("cms/logos." + ext)).text());
+    await put(path, live);
+  }
+  const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["raw.githubusercontent.com"]))], report_only: !!st.report_only });
+  say("template block and security");
+
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: small logos" }); say("deployed: " + (d.build && d.build.status)); }
+  window.ODC_DONE = true;
+})().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

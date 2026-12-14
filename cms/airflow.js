@@ -74,6 +74,7 @@
       rets.forEach((c) => (src[c] -= total / rets.length));
       let sum = 0, n = 0; for (let c = 0; c < N; c++) if (!solid(c)) { sum += src[c]; n++; }
       const mean = sum / n; for (let c = 0; c < N; c++) if (!solid(c)) src[c] -= mean; else src[c] = 0;
+      S.ceil = tiles.length && rets.length ? S.st + DT_RACK * 100 / Math.max(S.sup, 30) : S.st + 30;
       S.flow = flow; S.racks = ok.length; S.tiles = tiles.length; S.rets = rets.length; S.total = total;
     }
     rebuild();
@@ -111,6 +112,9 @@
         const c = id(x, y); if (solid(c)) { T[c] = T2[c]; continue; }
         let s = 0, n = 0; for (const o of [-1, 1, -W, W]) if (!solid(c + o)) { s += T2[c + o]; n++; }
         T[c] = n ? T2[c] + 0.12 * (s / n - T2[c]) : T2[c];
+        // the missing third dimension: air warmer than the ceiling layer rises into it, and the ceiling layer slowly
+        // mixes back down. The ceiling sits at the mixed return temperature (supply + rack rise scaled by the airflow).
+        T[c] += (T[c] > S.ceil ? -0.035 : -0.004) * (T[c] - S.ceil);
       }
       for (let c = 0; c < N; c++) if (g[c] === TILE) T[c] = S.st;
       for (const r of racks) if (r.inl >= 0) { T[r.c] = T[r.inl]; T[r.out] = T[r.inl] + DT_RACK; }

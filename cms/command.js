@@ -123,10 +123,10 @@
         const m = L.map(box, { worldCopyJump: true, preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.5 }).setView([28, 10], 1.5);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, className: "cc-tiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
         box.addEventListener("click", () => m.scrollWheelZoom.enable(), { once: true });
-        rows.filter((r) => !r.ai).forEach((r) => { const b = r.status !== "Operating" && r.status !== "Closed";
+        rows.filter((r) => !r.ai && r.lat != null).forEach((r) => { const b = r.status !== "Operating" && r.status !== "Closed";
           L.circleMarker([r.lat, r.lon], { radius: b ? 3.5 : 2.5, weight: 0, fillColor: b ? "#FBBF24" : "#3B8CFF", fillOpacity: 0.85 })
             .bindTooltip(esc(r.name) + (r.op ? " · " + esc(r.op) : "")).on("click", () => (location.href = site(r.id))).addTo(m); });
-        A.forEach((e) => {
+        A.filter((e) => e.lat != null && e.lon != null).forEach((e) => {
           const r = rows.find((x) => x.ai && Math.abs(x.lat - e.lat) < 0.05 && Math.abs(x.lon - e.lon) < 0.05);
           const rad = Math.max(5, Math.min(20, Math.sqrt(e.power_mw_planned || 50) * 0.45));
           L.circleMarker([e.lat, e.lon], { radius: rad * 1.9, weight: 0, fillColor: "#7DD3FC", fillOpacity: 0.12, interactive: false, className: "cc-glow" }).addTo(m);

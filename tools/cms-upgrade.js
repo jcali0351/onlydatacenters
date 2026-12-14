@@ -67,7 +67,7 @@
       changed = true;
     }
     const cols = bl.find((b) => b.type === "columns");
-    if (cols && cols.data && Array.isArray(cols.data.areas) && !cols.data.areas.some((a) => a.button_link === "command")) {
+    if (cols && cols.data && Array.isArray(cols.data.areas) && cols.data.areas.length < 4 && !cols.data.areas.some((a) => a.button_link === "command")) {   // the CMS allows 4 cards
       cols.data.areas.unshift({ heading: "The Command Center", text: "<p>The whole industry on one screen: every site on a dark world map, the AI power coming online next, the biggest operators, countries side by side and today's news.</p>", button_text: "Open the Command Center", button_link: "command" });
       changed = true;
     }

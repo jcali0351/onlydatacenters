@@ -1,0 +1,494 @@
+// Only Data Centers: the English strings the language menu translates. One per line; # stands for a number.
+// Each language file i18n/<code>.txt has the same lines in the same order. tools/build_i18n.py checks them and writes data/site/i18n/<code>.json.
+// Lines starting with "//" are comments and are skipped (keep them identical in every file).
+// ---- header, footer, site-wide
+Skip to content
+Menu
+Home
+Map
+Command Center
+AI campuses
+All AI campuses
+From space
+#D campus builder
+Pipeline
+Build timeline
+Proposed projects
+News
+AI hub
+AI hub overview
+How the cloud works
+Inside a data center
+Field guide
+History
+The debate
+AI models
+AI chips
+Who owns the compute
+Calculators
+Careers
+Glossary
+Places
+All places
+What's near me
+What runs here?
+Noise and heat
+Remarkable data centers
+Companies
+Contact
+Find a data center
+Every data center we can find and the AI campuses being built, on one map, with a source for every fact. A free public project from Tenshi Systems.
+Explore
+Learn
+About
+Methodology
+Open data
+Privacy
+Terms
+Directory
+Sources
+Main menu
+More in AI campuses
+More in Pipeline
+More in AI hub
+More in Places
+Parts of this page are still in English.
+Read this site in English or in your language?
+// ---- home
+Data centers and AI, mapped
+Only Data Centers
+Where the internet and artificial intelligence physically live: # data center sites in # countries on one map, and the # giant AI campuses being built right now, with their power, chips and costs.
+Explore the map
+data center sites on the map
+countries
+frontier AI campuses tracked
+of power at AI campuses today
+when the AI campuses are finished
+Catalogue as of
+News updated
+how it is built
+Live #D globe
+Every data center on Earth
+# data center sites in # countries, with the largest AI campuses glowing electric blue and sized by power. Spin it, zoom in and click any point for its page.
+Open the full map
+The AI campuses
+Why data centers matter now
+Every search, stream, message and AI answer runs in a data center: a building full of computers, power equipment and cooling. AI has started the largest building wave the industry has seen, with single campuses that draw as much power as a city. Only Data Centers shows where they are, who builds them and what they need, from public sources, with every fact linked to where it came from.
+Inside Only Data Centers
+The # largest AI data centers on Earth: # GW running today and # GW when they are finished, with their chips, owners, costs and how they were built.
+See the AI campuses
+The directory
+Search every site by name, company or place, and filter by country, operator and status. Each site has its own record with its size, power, neighbours and sources.
+Open the directory
+By place
+Data centers by country, by U.S. state and by county, with the biggest operators in each and every site on a map.
+Browse places
+The AI hub
+How AI is trained and answers questions, what the chips do, how much power and water it takes, and every notable AI model since # on one chart.
+Open the AI hub
+The Command Center
+The whole industry on one screen: every site on a dark world map, the AI power coming online next, the biggest operators, countries side by side and today's news.
+Open the Command Center
+Open the Command Center: the whole industry on one screen →
+The latest
+Approvals, votes, pauses, power deals and new projects, from today's headlines.
+See what is being built →
+All the news →
+Latest
+// ---- map, directory, filters
+The data center map
+Every data center site in the catalogue. Filter by company, country or status, or show only the AI campuses. Click a site for its record.
+Search
+Country
+Company
+Status
+All countries
+All companies
+Any status
+Operating
+Operating and expanding
+Under construction
+Planned
+Closed
+AI campuses only
+AI campus
+(size: power)
+AI campus (size: power)
+Data center
+Under construction or planned
+# shown
+Name, company or place
+Zoom in
+Zoom out
+Open the record →
+Location approximate (town)
+Layers
+Substations
+Power plants
+Colour sites by water stress
+Plants by source:
+Water stress (WRI Aqueduct):
+Low
+Low to medium
+Medium to high
+High
+Extremely high
+No data
+Substations and plants are those near the data centers (OpenStreetMap), not every one on Earth.
+The layers could not be loaded right now.
+Mapped, not verified.
+Sites come from OpenStreetMap, where volunteers map data centers from aerial images, signs and public records. A site on the map is one someone has mapped, not one we have confirmed is operating; its status is as mapped. A place with few sites may simply be less mapped. The AI campuses are the exception: Epoch AI tracks them one by one from satellite images, permits and filings.
+How the catalogue is built
+The data center directory
+Search # sites by name, company or place. Click a column to sort; every site opens its own record.
+# sites
+# site
+Name
+Where
+Size
+Size ▾
+Show more (# left)
+Loading the map…
+Loading the directory…
+Loading the record…
+The data could not be loaded right now. Please try again in a minute.
+// ---- AI campuses
+The largest data centers built for artificial intelligence, tracked by
+from satellite images, building permits and company announcements: how much power each draws today and when finished, how many AI chips it holds, who owns and uses it, and what it costs.
+AI campuses tracked
+of power running today
+when every one is finished
+# million
+H#-equivalents of AI chips today
+$# billion
+estimated total cost when finished
+The biggest, by planned power
+Running today
+Still to be built
+Every AI campus
+Campus
+Owner
+Power now
+When finished
+When finished ▾
+Cost
+Data:
+// ---- places
+Data centers by place
+Choose a country, a U.S. state or a county to see its data centers, the companies that run them and the AI campuses being built there.
+Countries
+U.S. states
+U.S. counties with the most sites
+Data centers in
+data center sites
+with a name on the map
+frontier AI campuses
+planned at AI campuses
+Biggest operators here
+By state
+By region
+By county
+The map
+Every site
+residents
+Why it's built here
+Climate and free cooling
+Fibre and the internet
+The power grid
+// ---- a site's record
+Also known as
+Builders
+Buildings mapped
+Capital cost
+Chips
+Energy partners
+Floors
+Footprint
+Investors
+Location
+Nearest town
+Opened
+Power today
+Power when finished
+Project
+Used by
+Water use
+Website
+AI computing power
+Nearby
+Why here: power, water and people
+Power nearby
+Nearest transmission
+substation
+unnamed
+# power plants
+in all:
+Coal
+Gas
+Oil
+Solar
+Wind
+Nuclear
+Hydro
+Bioenergy
+Battery
+Geothermal
+Other
+From OpenStreetMap: substations and plants as mapped, which may be incomplete. Distances are straight lines, not a connection.
+Homes
+Businesses
+Industry
+per kWh
+Water
+Water risks for the river basin around the site, from the World Resources Institute's Aqueduct atlas.
+Water stress today
+Water stress in #
+Drought risk
+River flood risk
+Overall water risk
+People
+live in the county
+Median household income
+Below the poverty line
+Right now at the site
+Free cooling
+Temperature
+Humidity
+relative
+Wet bulb
+what evaporation can reach
+Live weather:
+Seen from space
+Then and now
+How it was built
+today
+Facility power over time. Solid: built; dashed: Epoch AI's projection from announced plans.
+Cite this record
+Copy
+Link
++ Compare
+Build it in #D
+Tell us
+In the news
+More news →
+Site not found
+confirmed
+likely
+speculative
+projected
+// ---- pipeline and news
+What is being built
+The data center pipeline
+AI campuses still being built or expanded
+of power still to come at those campuses
+due to come online in the next # months
+expansion steps scheduled
+The build timeline
+All owners
+Sort
+Biggest first
+Finishing first
+Started first
+Coming online, quarter by quarter
+Each step is new power Epoch AI expects a campus to bring online.
+Updated daily
+Data center news
+Headlines about data centers from around the world, sorted by what they are about: approvals, votes and hearings, opposition, pauses, power, water and new projects. Filter by U.S. state or company.
+U.S. state
+All
+Words in the headline
+No headlines match.
+Paused or cancelled
+Rules and moratoriums
+Approved
+Votes and hearings
+Opposition
+Environment
+Power and energy
+Investment and plans
+Openings and jobs
+Other news
+Proposed data center projects
+Where data centers are being proposed, debated, approved or paused across the United States, county by county, gathered from the news. Each place shows the companies, investment, power and land the headlines name, and the headlines themselves.
+U.S. counties with data center news
+headlines behind them
+in investments named in headlines
+where a moratorium or pause is in the latest news
+State
+Latest news
+Most headlines
+Largest investment
+Proposed or planned
+Rejected or halted
+Moratorium or pause
+Writing the rules
+Vote or hearing
+Investment named
+Land named
+Headlines
+Already here
+None catalogued yet
+yesterday
+# days ago
+// ---- companies
+Data center companies
+The spending race
+Every company
+How this is built
+Suggest a correction
+// ---- Command Center
+Live overview
+The data center industry, live
+Every site we can find, the AI campuses being built, the power coming online and today's news, on one screen. Click anything to go deeper.
+data center sites mapped
+AI power running today
+AI power when finished
+AI power due in the next # months
+sites being built or expanded
+The world map
+Full map with filters
+Being built or expanded
+AI campus (size: planned power)
+Proposed project in the news
+All the news
+AI power coming online next
+The pipeline
+Epoch AI's projections from announced plans, permits and satellite images: dates slip, and some never happen.
+Where the AI power is going
+Planned power at the AI campuses Epoch AI tracks, by country.
+Biggest operators
+By number of sites on the map (OpenStreetMap); campuses with many buildings count once.
+The news by topic, last # days
+Filter the news
+# headlines in # days, tagged automatically from each headline.
+Compare countries
+Sites
+Sites ▾
+AI power planned
+Low-carbon power
+Grid CO₂ (g/kWh)
+The # countries with the most mapped sites. Electricity: Ember via Our World in Data, latest year; low-carbon means nuclear and renewables.
+Loading the Command Center…
+Loading the news…
+All sources
+# campuses
+# campus
+# MW today
+# GW today
+// ---- calculators: shared
+The AI hub · Tools
+Data center calculators
+Copy results
+Share these figures
+Download
+Copied
+Link copied
+My own figure…
+Other…
+a day
+a month
+a year
+U.S. homes use as much a year
+U.S. homes use as much in a year
+From
+To
+GPU
+PUE
+¢ per kWh
+// ---- calculators: the first five
+Colocation power and cost
+Racks
+kW per rack
+Average use of that power (%)
+racks rarely run at full rating around the clock
+Power price from
+My own price
+average IT load (the servers)
+drawn from the grid, with cooling and losses (× PUE)
+power bill a month
+power bill a year
+of the bill goes to cooling and losses, not computing
+GPU cluster sizer
+How many GPUs, servers, racks and kilowatts it takes just to hold an AI model in memory, to run it or to train it.
+Model size (billion parameters)
+Other size (billion)
+Precision
+Run it (inference)
+Train it
+Rack density
+of GPU memory needed at the least
+GPUs to hold it
+rack
+racks
+Uptime tiers and redundancy
+Tier
+Design
+Availability
+Downtime a year
+Redundancy
+What it means
+The speed of light: how fast can data travel?
+Pick two internet hubs to see the hard physical limit on a round trip through fibre, and what real connections take.
+round trip at the speed of light in a vacuum
+the physical limit through glass fibre, on a perfectly straight cable
+a typical real round trip (ping)
+What your AI use draws
+Electricity and water for everyday text prompts, using only the figures AI companies have published themselves.
+Text prompts a day
+Using the figure from
+of water a year (data center cooling)
+of an average U.S. home's yearly electricity
+Source:
+// ---- calculators: the new six
+A whole facility: power, water and carbon
+The yearly electricity, power bill, cooling water and CO₂ of a data center from its size, efficiency (PUE), water use (WUE) and the grid it runs on.
+IT capacity (MW)
+Average use of that capacity (%)
+Water (litres per IT kWh, WUE)
+Grid
+kg CO₂ per kWh
+average draw from the grid (IT × PUE)
+of CO₂ a year from the electricity
+of the power goes to cooling and losses
+Racks, density and floor space
+How many racks a facility of a given size needs at different densities, the floor space they take, and when air cooling stops being enough.
+Floor space per rack (sq ft)
+American football fields, end zones included
+per sq ft of white space
+Heat and cooling
+Every watt the servers draw becomes heat: how many tons of cooling and chillers that takes, and how much air or water must move to carry it away.
+IT load (kW)
+Air temperature rise across the servers (°F)
+Liquid temperature rise (°C)
+Chiller redundancy
+Chiller size (tons)
+of heat: every watt the servers draw ends up as heat
+of cooling (1 ton = 3.517 kW)
+of air to carry it away with air cooling
+What it costs to build
+Construction cost per megawatt from the 2026 industry cost guides, and the total with the AI chips at the AI campuses Epoch AI tracks.
+Building cost ($ million per MW)
+$ million per MW
+for the building, power and cooling
+per kW
+with the AI chips, at the AI campuses' median
+per MW at the median AI campus, chips included
+Training an AI model
+The computing, GPU-hours, days, rental cost and electricity of one training run, from the model's size and the data it learns from.
+Training data (trillion tokens)
+GPUs in the cluster
+Share of peak speed reached (%)
+$ per GPU-hour
+floating-point operations (6 × parameters × tokens)
+GPU-hours
+to rent the GPUs
+of electricity
+power bill
+Backup generators
+How many diesel generators keep a facility running when the grid fails, and how much fuel it stores.
+PUE at full load
+Generator size (MW)
+Hours of fuel on site
+to carry at full load
+installed in all
+tanker trucks to refill (about 9,000 gal each)

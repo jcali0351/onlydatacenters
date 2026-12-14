@@ -14,7 +14,7 @@ Inputs: data/raw/osm.json (tools/osm_dc.py), data/raw/epoch_dc.json (tools/epoch
    data/site/summary.json  counts by country, state, county and operator
 Run: python tools/build_catalog.py
 """
-import collections, json, math, os, re, shutil, unicodedata, zipfile, io
+import datetime, collections, json, math, os, re, shutil, unicodedata, zipfile, io
 
 import shapefile  # pyshp
 from shapely.geometry import shape, Point
@@ -278,7 +278,7 @@ def main():
         json.dump(recs, open(os.path.join(SITE, "sites", cc + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(ai, open(os.path.join(SITE, "ai.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
-    summ = {"total": len(sites), "named": sum(1 for s in sites if s["name"]), "ai": len(ai),
+    summ = {"updated": datetime.date.today().isoformat(), "total": len(sites), "named": sum(1 for s in sites if s["name"]), "ai": len(ai),
             "ai_power_mw": round(sum(e["power_mw"] or 0 for e in ai)), "ai_power_mw_planned": round(sum(e["power_mw_planned"] or 0 for e in ai)),
             "countries": collections.Counter(s["cc"] for s in sites if s["cc"]).most_common(),
             "country_names": {s["cc"]: s["country"] for s in sites if s["cc"]},

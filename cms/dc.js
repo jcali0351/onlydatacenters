@@ -107,7 +107,86 @@
         [s.ai, "frontier AI campuses tracked", "ai.html"], [mw(s.ai_power_mw), "of power at AI campuses today", "ai.html"],
         [mw(s.ai_power_mw_planned), "when the AI campuses are finished", "ai.html"]]
         .map(([n, w, u]) => '<a href="' + u + '"><b>' + (typeof n === "number" ? fmt(n) : n) + "</b><span>" + w + "</span></a>").join("");
+      if (s.updated) {
+        const d = new Date(s.updated + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+        const p = document.createElement("p"); p.className = "dc-asof";
+        p.innerHTML = "<span>Catalogue as of</span> <time>" + esc(d) + '</time> · <a href="methodology.html">how it is built</a>';
+        host.insertAdjacentElement("afterend", p);
+      }
+      countUp(host);
     }).catch(fail(host));
+  }
+  // numbers count up once, the first time they scroll into view (not at all for people who ask for less motion)
+  function countUp(host) {
+    if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    const els = $$("b", host).map((b) => {
+      const m = b.textContent.match(/^([\d,.]+)(.*)$/); if (!m) return null;
+      const to = parseFloat(m[1].replace(/,/g, "")), dec = (m[1].split(".")[1] || "").length;
+      return { b, to, dec, tail: m[2], text: b.textContent };
+    }).filter(Boolean);
+    if (!els.length) return;
+    els.forEach((e) => (e.b.textContent = (0).toFixed(e.dec) + e.tail));
+    const io = new IntersectionObserver((ent) => {
+      if (!ent.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        els.forEach((e) => (e.b.textContent = k >= 1 ? e.text : fmt(e.to * ease, e.dec) + e.tail));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }, { threshold: 0.3 });
+    io.observe(host);
+  }
+  // what the catalogue is and isn't: mapped by volunteers, not verified on the ground
+  const MAPPED_NOTE = '<p class="dc-mapped-note"><b>Mapped, not verified.</b> Sites come from OpenStreetMap, where volunteers map data centers from aerial images, signs and public records. ' +
+    "A site on the map is one someone has mapped, not one we have confirmed is operating; its status is as mapped. A place with few sites may simply be less mapped. " +
+    'The AI campuses are the exception: Epoch AI tracks them one by one from satellite images, permits and filings. <a href="methodology.html">How the catalogue is built</a></p>';
+
+  // ------------------------------------------------------------------ map layers (dc/layers.json, tools/build_layers.py)
+  let LAYERS = null;
+  const layersJSON = () => LAYERS || (LAYERS = getJSON("layers.json"));
+  const PLANT_C = { Coal: "#3F3F46", Gas: "#F97316", Oil: "#92400E", Nuclear: "#A855F7", Hydro: "#0EA5E9", Wind: "#14B8A6", Solar: "#EAB308", Bioenergy: "#65A30D", Geothermal: "#DC2626", Battery: "#64748B", Other: "#94A3B8" };
+  const WATER = [["Low", "#16A34A"], ["Low to medium", "#84CC16"], ["Medium to high", "#EAB308"], ["High", "#F97316"], ["Extremely high", "#DC2626"]];
+  function layerControl(L, m, host, D, redraw) {
+    const box = document.createElement("div"); box.className = "dc-layers";
+    box.innerHTML = '<span class="dc-layers-t">Layers</span>' +
+      '<label><input type="checkbox" name="subs"> <i class="sw" style="--c:#F59E0B"></i>Substations</label>' +
+      '<label><input type="checkbox" name="plants"> <i class="sw" style="--c:#F97316"></i>Power plants</label>' +
+      '<label><input type="checkbox" name="water"> <i class="sw" style="--c:linear-gradient(90deg,#16A34A,#EAB308,#DC2626)"></i>Colour sites by water stress</label>' +
+      '<div class="dc-layers-key" hidden></div>';
+    host.insertBefore(box, host.querySelector(".dc-mapbox"));
+    const groups = { subs: L.layerGroup(), plants: L.layerGroup() }, key = $(".dc-layers-key", box);
+    let built = false;
+    const state = { water: null };
+    function build(J) {
+      if (built) return; built = true;
+      J.subs.forEach(([la, lo, kv, nm]) => L.circleMarker([la, lo], { radius: kv >= 345 ? 5 : 3.5, color: "#B45309", weight: 1, fillColor: "#F59E0B", fillOpacity: 0.9 })
+        .bindTooltip((nm ? esc(nm) + " · " : "Substation · ") + (kv ? kv + " kV" : "voltage unknown")).addTo(groups.subs));
+      J.plants.forEach(([la, lo, w, si, nm]) => { const src = J.sources[si] || "Other";
+        L.circleMarker([la, lo], { radius: Math.max(3, Math.min(14, Math.sqrt(w) * 0.32)), color: "#1F2937", weight: 0.6, fillColor: PLANT_C[src] || "#94A3B8", fillOpacity: 0.8 })
+          .bindTooltip(esc(nm || "Power plant") + " · " + esc(src) + " · " + mw(w)).addTo(groups.plants); });
+    }
+    function keyHtml(f) {
+      const parts = [];
+      if (f.plants) parts.push("<span>Plants by source:</span>" + Object.entries(PLANT_C).filter(([k]) => k !== "Other").map(([k, c]) => '<span><i class="sw" style="--c:' + c + '"></i>' + k + "</span>").join(""));
+      if (f.water) parts.push("<span>Water stress (WRI Aqueduct):</span>" + WATER.map(([k, c]) => '<span><i class="sw" style="--c:' + c + '"></i>' + k + "</span>").join("") + '<span><i class="sw" style="--c:#CBD5E1"></i>No data</span>');
+      if (f.subs || f.plants) parts.push('<span class="dc-small">Substations and plants are those near the data centers (OpenStreetMap), not every one on Earth.</span>');
+      return parts.join("<br>");
+    }
+    box.addEventListener("change", () => {
+      const f = { subs: box.querySelector("[name=subs]").checked, plants: box.querySelector("[name=plants]").checked, water: box.querySelector("[name=water]").checked };
+      box.classList.add("dc-busy");
+      layersJSON().then((J) => {
+        build(J);
+        ["subs", "plants"].forEach((k) => (f[k] ? groups[k].addTo(m) : m.removeLayer(groups[k])));
+        if (groups.plants._map) groups.plants.bringToBack && groups.plants.eachLayer((l) => l.bringToBack());
+        const was = state.water; state.water = f.water ? J.water : null;
+        if (!!was !== !!state.water) redraw();
+        key.innerHTML = keyHtml(f); key.hidden = !(f.subs || f.plants || f.water);
+      }).catch(() => { key.hidden = false; key.textContent = "The layers could not be loaded right now."; }).then(() => box.classList.remove("dc-busy"));
+    });
+    return state;
   }
   const fail = (host) => (e) => { console.error(e); host.innerHTML = '<p class="dc-small">The data could not be loaded right now. Please try again in a minute.</p>'; };
 
@@ -126,28 +205,31 @@
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       box.addEventListener("click", () => m.scrollWheelZoom.enable(), { once: true });
       const layer = L.layerGroup().addTo(m);
-      let first = true;
+      let first = true, keepView = false;
+      const LS = opts.noFilters ? { water: null } : layerControl(L, m, host, D, () => { keepView = true; draw(read()); });
       function draw(f) {
         layer.clearLayers();
         const list = D.rows.filter((r) => match(r, f)).sort((a, b) => a.ai - b.ai || a.mw - b.mw);
         list.forEach((r) => {
           const uc = r.status === "Under construction" || r.status === "Planned";
           const rad = r.ai ? Math.max(6, Math.min(22, Math.sqrt(r.mw || 50) * 0.55)) : 4;
-          const mk = L.circleMarker([r.lat, r.lon], { radius: rad, weight: r.ai ? 2 : 1, color: r.ai ? "#0D1B2A" : uc ? "#B45309" : "#0068E8",
-            fillColor: r.ai ? "#0068E8" : uc ? "#F59E0B" : "#38A3FF", fillOpacity: r.ai ? 0.75 : 0.85 });
+          const ws = LS.water ? LS.water[r.id] : undefined, wc = LS.water ? (ws >= 0 ? WATER[ws][1] : "#CBD5E1") : null;
+          const mk = L.circleMarker([r.lat, r.lon], { radius: rad, weight: r.ai ? 2 : 1, color: wc ? "#1F2937" : r.ai ? "#0D1B2A" : uc ? "#B45309" : "#0068E8",
+            fillColor: wc || (r.ai ? "#0068E8" : uc ? "#F59E0B" : "#38A3FF"), fillOpacity: r.ai ? 0.75 : 0.85 });
           mk.bindPopup(() => '<div class="dc-pop"><b>' + esc(r.name) + "</b>" + (r.op ? "<span>" + esc(r.op) + "</span>" : "") + "<span>" + esc(place(D, r)) + "</span>" +
             (r.mw ? "<span>" + mw(r.mw) + (r.status === "Operating" ? "" : " planned") + "</span>" : "") + (r.approx ? '<span class="dc-small">Location approximate (town)</span>' : "") +
             '<a href="' + siteUrl(r.id) + '">Open the record →</a></div>');
           mk.addTo(layer);
         });
         $(".dc-count", legend).textContent = fmt(list.length) + " shown";
-        if (list.length && (first || f.cc || f.op || f.q)) {
+        if (list.length && !keepView && (first || f.cc || f.op || f.q)) {
           const b = L.latLngBounds(list.map((r) => [r.lat, r.lon]));
           if (list.length === 1) m.setView(b.getCenter(), 11); else m.fitBounds(b.pad(0.1), { maxZoom: 11 });
         }
-        first = false;
+        first = false; keepView = false;
       }
       draw(read());
+      if (!opts.noFilters && !host.closest(".dc-cc")) host.insertAdjacentHTML("beforeend", MAPPED_NOTE);
     }).catch(fail(host));
   }
 
@@ -159,6 +241,7 @@
       host.innerHTML = "";
       let sort = { k: opts.sort || "size", dir: -1 }, shown = 100, list = [];
       const read = filterBar(D, host, opts, () => { shown = 100; draw(); });
+      if (!opts.fixedCc && !opts.fixedOp) host.insertAdjacentHTML("beforeend", MAPPED_NOTE);
       const out = document.createElement("div"); host.appendChild(out);
       const COLS = [["name", "Name"], ["op", "Company"], ["place", "Where"], ["size", "Size"], ["status", "Status"]];
       const key = { name: (r) => (r.named ? "0" : "1") + r.name.toLowerCase(), op: (r) => (r.op || "~").toLowerCase(), place: (r) => place(D, r), status: (r) => r.status,

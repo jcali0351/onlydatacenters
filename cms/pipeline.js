@@ -4,6 +4,7 @@
                     histories and projections), and the power coming online quarter by quarter
      .dc-news       the news feed: headlines tagged by kind, state and company, filterable
      .dc-newsbox    a short "latest news" list (homepage)
+     .dc-ticker     a moving strip of the latest headlines (homepage and the Command Center); still for reduced motion
      .dc-projects   data center activity by U.S. county, grouped from the news (data/news/projects.json)
    Records and place pages get an "In the news" list: dc.js fires dc:record and dc:place when it has drawn them.
    News: data/news/news.json, refreshed daily by .github/workflows/news.yml (tools/news.py, GDELT), read from GitHub. */
@@ -96,6 +97,7 @@
       const f = $("form", host), ul = $(".dc-newslist", host);
       let kind = "", shown = 60;
       const p = new URLSearchParams(location.search); if (p.get("st")) f.st.value = p.get("st"); if (p.get("co")) f.co.value = p.get("co");
+      if (p.get("kind")) { kind = p.get("kind"); $$(".dc-kinds a", host).forEach((x) => x.classList.toggle("on", x.getAttribute("data-k") === kind)); }
       function draw() {
         const q = f.q.value.trim().toLowerCase(), st = f.st.value, co = f.co.value;
         const list = all.filter((i) => (!kind || i.kind === kind) && (!st || (i.states || []).includes(st)) && (!co || (i.companies || []).includes(co)) && (!q || i.title.toLowerCase().includes(q)));
@@ -116,6 +118,18 @@
       const items = (j.items || []).filter((i) => i.kind !== "Other news").slice(0, 8);
       host.innerHTML = items.length ? '<ul class="dc-newslist">' + items.map(item).join("") + '</ul><p><a href="news.html">All the news →</a></p>' : noNews;
     }).catch(() => { host.innerHTML = noNews; });
+  }
+
+  // ------------------------------------------------------------------ .dc-ticker
+  function ticker(host) {
+    news().then((j) => {
+      const items = (j.items || []).filter((i) => i.kind !== "Other news").slice(0, 14);
+      if (!items.length) { host.hidden = true; return; }
+      const one = items.map((i) => '<a href="' + esc(i.url) + '" target="_blank" rel="nofollow noopener"><span class="k" style="--k:' + (KC[i.kind] || "#94A3B8") + '">' + esc(i.kind) + "</span>" + esc(i.title) + " <small>" + esc(i.source) + " · " + esc(ago(i.date)) + "</small></a>").join("");
+      host.innerHTML = '<a class="dc-tk-lab" href="news.html">Latest</a><div class="dc-tk-win"><div class="dc-tk-run">' + one + '<span aria-hidden="true">' + one.replace(/<a /g, '<a tabindex="-1" ') + "</span></div></div>";
+      const run = $(".dc-tk-run", host);
+      run.style.setProperty("--dur", Math.max(40, items.length * 7) + "s");
+    }).catch(() => { host.hidden = true; });
   }
 
   // ------------------------------------------------------------------ news on records and place pages
@@ -214,6 +228,7 @@
     }).catch(() => { host.innerHTML = '<p class="dc-small">The project records could not be loaded just now. Please try again in a moment.</p>'; });
   }
 
-  function boot() { $$(".dc-projects").forEach(projects); $$(".dc-pipeline").forEach(pipeline); $$(".dc-news").forEach(feed); $$(".dc-newsbox").forEach(newsbox); }
+  window.dcTicker = ticker;
+  function boot() { $$(".dc-projects").forEach(projects); $$(".dc-pipeline").forEach(pipeline); $$(".dc-news").forEach(feed); $$(".dc-newsbox").forEach(newsbox); $$(".dc-ticker").forEach(ticker); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

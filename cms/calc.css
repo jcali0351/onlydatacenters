@@ -12,3 +12,9 @@
 .dc-c-red { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1.5rem 0 .75rem; }
 .dc-c-red div { padding: .9rem 1rem; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; }
 .dc-c-red dt { font-weight: 800; color: #0068E8; font-size: 1.1rem; } .dc-c-red dd { margin: .25rem 0 0; font-size: .9rem; color: #3C4B5A; }
+/* copy, share and download */
+.dc-c-kit { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .25rem 0 1.5rem; }
+.dc-c-kit button { font: inherit; font-size: .85rem; font-weight: 600; padding: .45rem .85rem; border-radius: 8px; border: 1px solid #C5D0DB; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-c-kit button:hover { border-color: #0068E8; background: #F0F6FF; }
+.dc-c-kit button:focus-visible { outline: 3px solid #93C5FD; outline-offset: 1px; }
+.dc-c-msg { font-size: .85rem; color: #16A34A; font-weight: 600; }

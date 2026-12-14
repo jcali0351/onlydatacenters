@@ -103,14 +103,14 @@
       history.replaceState(null, "", link);
       leaflet().then((Lf) => {
         const box = $(".dc-nm-map", out); if (!box) return;
-        const m = Lf.map(box, { scrollWheelZoom: false });
+        // a view first: a circle sized in metres can't measure itself on a map that has none
+        const m = Lf.map(box, { scrollWheelZoom: false }).fitBounds(Lf.latLng(place.lat, place.lon).toBounds(r * 1609.34 * 2), { padding: [10, 10] });
         Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
-        const circle = Lf.circle([place.lat, place.lon], { radius: r * 1609.34, color: "#0068E8", weight: 1.5, fillOpacity: 0.04 }).addTo(m);
+        Lf.circle([place.lat, place.lon], { radius: r * 1609.34, color: "#0068E8", weight: 1.5, fillOpacity: 0.04 }).addTo(m);
         Lf.circleMarker([place.lat, place.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#0D1B2A", fillOpacity: 1 }).addTo(m).bindTooltip(esc(place.label));
         sites.forEach((s) => Lf.circleMarker([s.lat, s.lon], { radius: s.ai ? 7 : 5, color: s.ai ? "#0D1B2A" : "#fff", weight: 1.5, fillColor: s.ai ? "#0068E8" : /construction|expanding/i.test(s.status) ? "#F59E0B" : "#38A3FF", fillOpacity: 0.95 })
           .addTo(m).bindPopup('<a href="' + esc(url(s.id)) + '">' + esc(s.name) + "</a><br>" + esc(s.op) + (s.mw ? " · " + mw(s.mw) : "") + "<br>" + fmt(s.d, 1) + " mi"));
         props.forEach(([p]) => Lf.circleMarker([p.lat, p.lon], { radius: 6, color: "#B45309", weight: 2, fillColor: "#FDE68A", fillOpacity: 0.9 }).addTo(m).bindPopup(esc(p.name) + "<br>" + esc(p.status)));
-        m.fitBounds(circle.getBounds(), { padding: [10, 10] });
       });
     }
     async function go(q, r) {

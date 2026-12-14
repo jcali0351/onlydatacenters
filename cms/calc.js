@@ -113,7 +113,36 @@
     f.addEventListener("input", draw); f.addEventListener("submit", (e) => e.preventDefault()); draw();
   }
 
+  // ---------------------------------------------------------------- the speed of light
+  const HUBS = [["Ashburn (N. Virginia)", 39.04, -77.49], ["New York", 40.71, -74.0], ["Chicago", 41.88, -87.63], ["Dallas", 32.78, -96.8], ["Atlanta", 33.75, -84.39],
+    ["Miami", 25.76, -80.19], ["Los Angeles", 34.05, -118.24], ["Silicon Valley", 37.34, -121.89], ["Seattle", 47.61, -122.33], ["Denver", 39.74, -104.99],
+    ["Phoenix", 33.45, -112.07], ["Toronto", 43.65, -79.38], ["Montreal", 45.5, -73.57], ["Mexico City", 19.43, -99.13], ["Bogotá", 4.71, -74.07],
+    ["São Paulo", -23.55, -46.63], ["Fortaleza", -3.73, -38.53], ["Santiago", -33.45, -70.67], ["Buenos Aires", -34.6, -58.38], ["London", 51.51, -0.13],
+    ["Dublin", 53.35, -6.26], ["Amsterdam", 52.37, 4.9], ["Frankfurt", 50.11, 8.68], ["Paris", 48.86, 2.35], ["Marseille", 43.3, 5.37], ["Madrid", 40.42, -3.7],
+    ["Milan", 45.46, 9.19], ["Stockholm", 59.33, 18.07], ["Warsaw", 52.23, 21.01], ["Istanbul", 41.01, 28.98], ["Moscow", 55.76, 37.62], ["Tel Aviv", 32.09, 34.78],
+    ["Dubai", 25.2, 55.27], ["Riyadh", 24.71, 46.68], ["Cairo", 30.04, 31.24], ["Lagos", 6.52, 3.38], ["Nairobi", -1.29, 36.82], ["Johannesburg", -26.2, 28.05],
+    ["Cape Town", -33.92, 18.42], ["Mumbai", 19.08, 72.88], ["Chennai", 13.08, 80.27], ["Delhi", 28.61, 77.21], ["Singapore", 1.35, 103.82], ["Jakarta", -6.21, 106.85],
+    ["Bangkok", 13.76, 100.5], ["Hong Kong", 22.32, 114.17], ["Shanghai", 31.23, 121.47], ["Beijing", 39.9, 116.41], ["Taipei", 25.03, 121.57], ["Seoul", 37.57, 126.98],
+    ["Tokyo", 35.68, 139.69], ["Osaka", 34.69, 135.5], ["Manila", 14.6, 120.98], ["Sydney", -33.87, 151.21], ["Melbourne", -37.81, 144.96], ["Perth", -31.95, 115.86],
+    ["Auckland", -36.85, 174.76], ["Honolulu", 21.31, -157.86]];
+  function latency(host) {
+    const opts = (sel) => HUBS.map(([n], i) => '<option value="' + i + '"' + (i === sel ? " selected" : "") + ">" + esc(n) + "</option>").join("");
+    host.innerHTML = '<form class="dc-c-form">' + field("a", "From", '<select name="a">' + opts(0) + "</select>") + field("b", "To", '<select name="b">' + opts(19) + "</select>") + '</form><div class="dc-c-res"></div>';
+    const f = $("form", host), res = $(".dc-c-res", host);
+    function draw() {
+      const A = HUBS[+f.a.value], B = HUBS[+f.b.value], r = Math.PI / 180;
+      const h = Math.sin((B[1] - A[1]) * r / 2) ** 2 + Math.cos(A[1] * r) * Math.cos(B[1] * r) * Math.sin((B[2] - A[2]) * r / 2) ** 2, km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+      const vac = 2 * km / 299792.458 * 1000, fib = 2 * km / 204190 * 1000;   // light in fibre: c / ~1.468, about 204,000 km/s
+      const lo = fib * 1.3 + 2, hi = fib * 1.6 + 8;
+      res.innerHTML = out([[fmt(km, 0) + " km", "straight-line distance (" + fmt(km / 1.609, 0) + " miles)"], [fmt(vac, 1) + " ms", "round trip at the speed of light in a vacuum"],
+        [fmt(fib, 1) + " ms", "the physical limit through glass fibre, on a perfectly straight cable"], [fmt(lo, 0) + "–" + fmt(hi, 0) + " ms", "a typical real round trip (ping)"]]) +
+        '<p class="dc-small">Light in optical fibre travels about 204,000 km/s, about a third slower than in a vacuum, because glass slows it (refractive index ~1.47). Real cables follow coasts, roads and sea beds, so paths run roughly 1.3–1.6 times the straight line, and routers and switches add a few milliseconds. No network can beat the fibre limit: it is why AI training stays inside one campus and why services keep copies near their users.</p>';
+    }
+    f.addEventListener("input", draw); f.addEventListener("submit", (e) => e.preventDefault()); draw();
+  }
+
   function boot() {
+    document.querySelectorAll(".dc-calc-latency").forEach(latency);
     document.querySelectorAll(".dc-calc-colo").forEach(colo); document.querySelectorAll(".dc-calc-gpu").forEach(gpu);
     document.querySelectorAll(".dc-calc-tiers").forEach(tiers); document.querySelectorAll(".dc-calc-prompt").forEach(prompt);
   }

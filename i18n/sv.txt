@@ -478,3 +478,6 @@ Timmar bränsle på plats
 att bära vid full last
 installerat totalt
 tankbilar för påfyllning (cirka 9 000 gallon var)
+$# miljoner
+# dagar
+# timmar

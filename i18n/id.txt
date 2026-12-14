@@ -478,3 +478,6 @@ Jam bahan bakar di lokasi
 yang ditanggung pada beban penuh
 terpasang seluruhnya
 truk tangki untuk mengisi ulang (masing-masing sekitar 9.000 galon)
+$# juta
+# hari
+# jam

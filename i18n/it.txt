@@ -478,3 +478,6 @@ Ore di carburante in loco
 da sostenere a pieno carico
 installati in totale
 autocisterne per il rifornimento (circa 9.000 galloni ciascuna)
+# milioni di $
+# giorni
+# ore

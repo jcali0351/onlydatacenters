@@ -478,3 +478,6 @@ Uren brandstof op locatie
 te dragen bij vollast
 in totaal geïnstalleerd
 tankwagens om bij te vullen (elk ongeveer 9.000 gallon)
+$# miljoen
+# dagen
+# uur

@@ -478,3 +478,6 @@ Horas de combustible en el centro
 a soportar a plena carga
 instalados en total
 camiones cisterna para rellenar (unos 9.000 galones cada uno)
+# millones de $
+# días
+# horas

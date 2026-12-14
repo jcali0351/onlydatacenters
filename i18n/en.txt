@@ -493,3 +493,7 @@ Hours of fuel on site
 to carry at full load
 installed in all
 tanker trucks to refill (about 9,000 gal each)
+// ---- numbers in results
+$# million
+# days
+# hours

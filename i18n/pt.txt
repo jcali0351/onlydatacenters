@@ -478,3 +478,6 @@ Horas de combustível no local
 a suportar em carga máxima
 instalados no total
 caminhões-tanque para reabastecer (cerca de 9.000 galões cada)
+US$ # milhões
+# dias
+# horas

@@ -17,7 +17,7 @@
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmt = (n, d) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: 0 });
-  const money = (v) => "$" + (v >= 1e6 ? fmt(v / 1e6, 2) + " million" : fmt(v, 0));
+  const money = (v) => "$" + (v >= 1e9 ? fmt(v / 1e9, 2) + " billion" : v >= 1e6 ? fmt(v / 1e6, 2) + " million" : fmt(v, 0));
   const energy = (kwh) => kwh >= 1e6 ? fmt(kwh / 1e6, 2) + " GWh" : kwh >= 1e3 ? fmt(kwh / 1e3, 1) + " MWh" : fmt(kwh, kwh < 10 ? 2 : 0) + " kWh";
   const HOME_KWH_YEAR = 10500;   // average U.S. home, EIA (about 10,500 kWh a year)
   const US = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",

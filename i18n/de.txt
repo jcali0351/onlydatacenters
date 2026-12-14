@@ -478,3 +478,6 @@ Stunden Kraftstoff vor Ort
 bei Volllast zu tragen
 insgesamt installiert
 Tanklaster zum Nachfüllen (je etwa 9.000 Gallonen)
+# Mio. $
+# Tage
+# Stunden

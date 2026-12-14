@@ -16,7 +16,14 @@
   const T = (s) => (window.dcT ? window.dcT(s) : s);
   const OSM = "https://api.openstreetmap.org/api/0.6/";
   const KIND = { n: "node", w: "way", r: "relation" };
-  const day = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const day = (iso) => new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  // the section menu sits just under the site's header when that header stays on screen
+  function stickTop() {
+    const hd = document.querySelector("header.top, .tc-header"); if (!hd) return;
+    const pos = getComputedStyle(hd).position, h = /sticky|fixed/.test(pos) ? Math.round(hd.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--fp-top", h + "px");
+  }
+  window.addEventListener("resize", () => stickTop());
 
   // ---------------------------------------------------------------- the sticky section menu
   const SHORT = [[/^Specifications/, "Specifications"], [/^Location/, "Location & map"], [/^Power and energy/, "Power & energy"], [/^Why here/, "Why here"],
@@ -89,6 +96,10 @@
     bar.innerHTML = '<div class="fp-seg" role="group" aria-label="Map style"><button type="button" data-v="map" class="on">Map</button><button type="button" data-v="sat">Satellite</button></div>' +
       '<button type="button" data-a="measure" aria-pressed="false">Measure distance</button><button type="button" data-a="full">Full screen</button><span class="fp-measure" aria-live="polite"></span>';
     wrap.prepend(bar);
+    const note = document.createElement("p"); note.className = "fp-satnote dc-small"; note.hidden = true;
+    note.innerHTML = r.cc === "US" ? "Satellite: USGS aerial imagery (public domain), sharp to about 1 m." :
+      'Satellite: Sentinel-2 at 10 m a pixel (2016), the sharpest free picture we can show outside the U.S. For a closer look, <a href="https://www.google.com/maps/@' + r.lat + "," + r.lon + ',600m/data=!3m1!1e3" target="_blank" rel="noopener">open Google satellite view</a>.';
+    wrap.after(note);
     const out = $(".fp-measure", bar);
     let measuring = false, pts = [], ml = L.layerGroup().addTo(map);
     function drawMeasure() {
@@ -107,6 +118,7 @@
         $$(".fp-seg button", bar).forEach((x) => x.classList.toggle("on", x === b));
         if (b.dataset.v === "sat") { if (street) map.removeLayer(street); sat.addTo(map); sat.bringToBack(); }
         else { map.removeLayer(sat); if (street) { street.addTo(map); street.bringToBack(); } }
+        note.hidden = b.dataset.v !== "sat";
       }
       if (b.dataset.a === "measure") {
         measuring = !measuring; b.setAttribute("aria-pressed", measuring ? "true" : "false"); b.classList.toggle("on", measuring);
@@ -166,7 +178,7 @@
     printBtn(host, r);
     history(host, s);
     // the other blocks add their sections when they are ready: rebuild the menu as they arrive
-    nav(host); let t = 0;
+    stickTop(); nav(host); let t = 0;
     const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => nav(host), 300); });
     mo.observe(host, { childList: true });
     setTimeout(() => mo.disconnect(), 15000);

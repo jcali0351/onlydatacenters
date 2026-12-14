@@ -124,3 +124,11 @@ html body main .dc-timeline li { padding-bottom: 1.4rem; }
    value, stay top-aligned) */
 html body main :is(.dc-table, .dc-co-q, .dc-co-camps, .dc-dl, .dc-ai-table table) :is(td, th) { vertical-align: middle; }
 html body main .dc-table td .dc-tag { vertical-align: middle; }
+/* room between the blocks of the data pages (stat cards, headings, charts, legends, tables), and an evenly spaced bar chart
+   whose labels, bars and values share one centre line */
+html body main .dc-stats { margin: 1.5rem 0 2.75rem; }
+html body main .wrap div[class*="dc-"] > h2:not(:first-child) { margin-top: 3.25rem; margin-bottom: 1.35rem; }
+html body main .dc-bars { gap: .8rem; margin: 1.4rem 0 1.25rem; }
+html body main .dc-bars a { padding: .1rem 0; line-height: 1.3; column-gap: 1.1rem; }
+html body main .dc-bars .b { height: 14px; border-radius: 7px; }
+html body main .dc-legend { margin: 1.25rem 0 0; }

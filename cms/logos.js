@@ -50,7 +50,7 @@
     requestAnimationFrame(() => { busy = false; decorate(document); });
   }
   function boot() {
-    fetch(BASE + "index.json", { cache: "force-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => {
+    fetch(BASE + "index.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => {
       IDX = j; LOW = {}; Object.entries(IDX).forEach(([n, f]) => (LOW[key(n)] = f));
       decorate(document);
       const main = document.querySelector("main") || document.body;

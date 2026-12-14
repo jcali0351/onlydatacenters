@@ -320,9 +320,10 @@
         // ---- the specification table: the same fields for every site; what our sources don't report says so, never a guess
         const NIS = '<span class="fp-nis">Not in our sources</span>';
         const spec = (label, value, note, src) => "<tr><th>" + label + "</th><td>" + (value || NIS) + (value && src && SRCB[src] ? ' <span class="dc-src dc-src-' + src + '" title="' + SRCB[src][1] + '">' + SRCB[src][0] + "</span>" : "") + (note ? "<small>" + note + "</small>" : "") + "</td></tr>";
-        const fid = "ODC-" + String(r.id).toUpperCase();
+        const oid = (s.osm && s.osm[0]) || (/^[nwr]\d+$/.test(r.id) ? r.id : "");
+        const fid = "ODC-" + String(oid || r.id).toUpperCase();
         const opHtml = r.op ? (companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op)) : "";
-        const prec = r.approx ? "Approximate: placed at the town or county, the exact site isn't public" : /^[wr]/.test(r.id) ? "Exact: the mapped building or campus outline" : "Exact point, as mapped";
+        const prec = r.approx ? "Approximate: placed at the town or county, the exact site isn't public" : /^[wr]/.test(oid) ? "Exact: the mapped building or campus outline" : "Exact point, as mapped";
         const specs =
           spec("Facility ID", "<code>" + esc(fid) + "</code>", "Our identifier, from the site's OpenStreetMap element.") +
           spec("Name", esc(r.name), "", "osm") + (s.aka && s.aka.length ? spec("Also known as", esc(s.aka.join(" · ")), "", "osm") : "") +

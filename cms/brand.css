@@ -68,16 +68,16 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let th
 .dc-globe-sec { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #04060c; color: #fff; overflow: hidden; }
 .dc-globe { position: relative; height: min(86vh, 820px); }
 .dc-globe iframe { display: block; width: 100%; height: 100%; border: 0; }
-/* the heading sits in the middle of the globe, centred, on a soft dark halo; only its buttons take clicks, so the globe
-   can still be dragged through the words */
-.dc-globe-head { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(46rem, calc(100% - 2.5rem));
-  padding: 2.2rem 2.4rem; text-align: center; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(4, 6, 12, .72), rgba(4, 6, 12, .45) 60%, rgba(4, 6, 12, 0)); }
+/* the heading sits halfway down the globe, left-aligned with the page's content column, on a dark fade from the left;
+   only its buttons take clicks, so the globe can still be dragged through the words */
+.dc-globe-head { position: absolute; z-index: 2; top: 50%; left: 0; transform: translateY(-50%); width: min(100%, calc(max(1.25rem, (100vw - 1180px) / 2) + 44rem));
+  padding: 2.4rem 3rem 2.4rem max(1.25rem, calc((100vw - 1180px) / 2)); box-sizing: border-box; text-align: left; pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 6, 12, .78), rgba(4, 6, 12, .5) 65%, rgba(4, 6, 12, 0)); }
 .dc-globe-head .dc-globe-links a { pointer-events: auto; }
 .dc-globe-head .dc-kicker { color: #38A3FF; }
 .dc-globe-head h2 { color: #fff; margin: .2rem 0 .5rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .75); }
-.dc-globe-head p { color: #DCE6F0; max-width: 38rem; margin: 0 auto 1.1rem; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
-.dc-globe-head .dc-globe-links { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+.dc-globe-head p { color: #DCE6F0; max-width: 38rem; margin: 0 0 1.1rem; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+.dc-globe-head .dc-globe-links { display: flex; flex-wrap: wrap; gap: .6rem; }
 .dc-globe-head .dc-globe-links a { display: inline-block; padding: .6rem 1.1rem; border-radius: 6px; font-weight: 700; text-decoration: none; background: #0068E8; color: #fff; }
 .dc-globe-head .dc-globe-links a + a { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); }
 .dc-globe-shield { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5.5rem; border: 0; background: transparent; cursor: pointer; }

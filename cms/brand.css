@@ -142,3 +142,9 @@ html body main .ai-chart { margin: 1.75rem 0 1.75rem; }
 html body main .dc-tablewrap { margin: 1.75rem 0 1.25rem; }
 html body main .ai-chart + .dc-tablewrap { margin-top: 1.25rem; }
 html body main .dc-filters { margin-bottom: 1.5rem; }
+/* source tags beside facts on site pages (row() in cms/dc.js) */
+.dc-src { display: inline-block; margin-left: .45rem; padding: .05rem .4rem; border-radius: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; cursor: help; }
+.dc-src-osm { background: #EEF5FF; color: #0050B5; border: 1px solid #C7DCF7; }
+.dc-src-epoch { background: #FFF7ED; color: #9A3412; border: 1px solid #FED7AA; }
+.dc-src-epochr { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+.dc-src-geo { background: #F4F6F8; color: #475569; border: 1px solid #DCE3EA; }

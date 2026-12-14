@@ -184,7 +184,13 @@
   }
 
   // ------------------------------------------------------------------ .dc-record
-  function row(label, value, note) { return value ? "<tr><th>" + label + "</th><td>" + value + (note ? '<small>' + note + "</small>" : "") + "</td></tr>" : ""; }
+  // where each fact comes from, as a small tag beside it: engineers and reporters can see what is mapped, what is estimated
+  const SRCB = { osm: ["OpenStreetMap", "Mapped by OpenStreetMap contributors"], epoch: ["Epoch AI estimate", "Estimated by Epoch AI from satellite images, permits and announcements"],
+    epochr: ["Epoch AI", "Reported by Epoch AI from company announcements, filings and news"], geo: ["Location data", "Worked out from the site's coordinates (Census, OpenStreetMap)"] };
+  function row(label, value, note, src) {
+    const b = src && SRCB[src] ? ' <span class="dc-src dc-src-' + src + '" title="' + SRCB[src][1] + '">' + SRCB[src][0] + "</span>" : "";
+    return value ? "<tr><th>" + label + "</th><td>" + value + b + (note ? '<small>' + note + "</small>" : "") + "</td></tr>" : "";
+  }
   const who = (list) => (list || []).map((o) => esc(o.name) + (o.confidence ? ' <i class="dc-conf ' + esc(o.confidence) + '">' + (CONF[o.confidence] || esc(o.confidence)) + "</i>" : "")).join(", ");
   function chart(tl) {
     const pts = tl.filter((t) => t.power_mw != null);
@@ -230,18 +236,18 @@
         const homes = (v) => v ? "about " + fmt(Math.round(v * 1000 / HOME_KW / 1000) * 1000) + " U.S. homes' average use" : "";
         const facts =
           row("Company", r.op && companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op || (e && e.owner[0] && e.owner[0].name) || "")) +
-          (e ? row("Owner", who(e.owner)) + row("Used by", who(e.users)) + row("Project", esc((e.project || "").replace(/\s*#\w+/g, ""))) : "") +
-          row("Status", esc(r.status)) +
-          row("Nearest town", cx.town ? esc(cx.town.name) + " · " + fmt(cx.town.km, 1) + " km" + (cx.town.pop ? " (pop. " + fmt(cx.town.pop) + ")" : "") : "") +
+          (e ? row("Owner", who(e.owner), "", "epochr") + row("Used by", who(e.users), "", "epochr") + row("Project", esc((e.project || "").replace(/\s*#\w+/g, "")), "", "epochr") : "") +
+          row("Status", esc(r.status), "", e ? "epochr" : "osm") +
+          row("Nearest town", cx.town ? esc(cx.town.name) + " · " + fmt(cx.town.km, 1) + " km" + (cx.town.pop ? " (pop. " + fmt(cx.town.pop) + ")" : "") : "", "", "geo") +
           row("Location", esc(where) + (s.address ? "<br>" + esc(s.address) + (s.city ? ", " + esc(s.city) : "") : ""), r.approx ? "Placed at the town or county: the exact site isn't public." : "") +
-          (e ? row("Power today", mw(e.power_mw), homes(e.power_mw)) + row("Power when finished", mw(e.power_mw_planned), homes(e.power_mw_planned)) +
-            row("AI computing power", e.h100e ? "about " + fmt(Math.round(e.h100e / 1000) * 1000) + " H100-equivalents" + (e.h100e_planned > e.h100e * 1.05 ? ", rising to about " + fmt(Math.round(e.h100e_planned / 1000) * 1000) : "") : "", "One H100-equivalent is the computing power of one NVIDIA H100 chip.") +
-            row("Chips", esc((e.chips_all || []).join(", "))) +
-            row("Capital cost", e.capex_busd ? "about $" + fmt(e.capex_busd, 1) + " billion" + (e.capex_busd_planned > e.capex_busd * 1.05 ? ", about $" + fmt(e.capex_busd_planned, 1) + " billion when finished" : "") : "", "2025 U.S. dollars, Epoch AI estimate, chips included.") +
-            row("Water use", e.water_mgd ? fmt(e.water_mgd, 2) + " million gallons a day" : "") +
-            row("Investors", who(e.investors)) + row("Builders", who(e.builders)) + row("Energy partners", who(e.energy)) : "") +
-          row("Footprint", s.area_m2 ? area(s.area_m2) + " (" + fmt(Math.round(s.area_m2)) + " m²)" : "", s.area_m2 ? "About " + fmt(Math.max(1, Math.round(s.area_m2 / FIELD))) + " football field" + (Math.round(s.area_m2 / FIELD) > 1 ? "s" : "") + ", as mapped in OpenStreetMap." : "") +
-          row("Buildings mapped", s.buildings ? fmt(s.buildings) : "") + row("Floors", esc(s.levels)) + row("Opened", esc(s.opened)) +
+          (e ? row("Power today", mw(e.power_mw), homes(e.power_mw), "epoch") + row("Power when finished", mw(e.power_mw_planned), homes(e.power_mw_planned), "epoch") +
+            row("AI computing power", e.h100e ? "about " + fmt(Math.round(e.h100e / 1000) * 1000) + " H100-equivalents" + (e.h100e_planned > e.h100e * 1.05 ? ", rising to about " + fmt(Math.round(e.h100e_planned / 1000) * 1000) : "") : "", "One H100-equivalent is the computing power of one NVIDIA H100 chip.", "epoch") +
+            row("Chips", esc((e.chips_all || []).join(", ")), "", "epochr") +
+            row("Capital cost", e.capex_busd ? "about $" + fmt(e.capex_busd, 1) + " billion" + (e.capex_busd_planned > e.capex_busd * 1.05 ? ", about $" + fmt(e.capex_busd_planned, 1) + " billion when finished" : "") : "", "2025 U.S. dollars, chips included.", "epoch") +
+            row("Water use", e.water_mgd ? fmt(e.water_mgd, 2) + " million gallons a day" : "", e.water_mgd ? "About " + fmt(e.water_mgd * 1e6 / 660000, 1) + " Olympic swimming pools a day (one pool holds about 660,000 gallons)." : "", "epoch") +
+            row("Investors", who(e.investors), "", "epochr") + row("Builders", who(e.builders), "", "epochr") + row("Energy partners", who(e.energy), "", "epochr") : "") +
+          row("Footprint", s.area_m2 ? area(s.area_m2) + " (" + fmt(Math.round(s.area_m2)) + " m²)" : "", s.area_m2 ? "About " + fmt(Math.max(1, Math.round(s.area_m2 / FIELD))) + " football field" + (Math.round(s.area_m2 / FIELD) > 1 ? "s" : "") + "." : "", "osm") +
+          row("Buildings mapped", s.buildings ? fmt(s.buildings) : "", "", "osm") + row("Floors", esc(s.levels), "", "osm") + row("Opened", esc(s.opened), "", "osm") +
           row("Website", s.website ? '<a href="' + esc(s.website) + '" rel="nofollow noopener" target="_blank">' + esc(s.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : "") +
           row("Also known as", esc((s.aka || []).join(" · ")));
         const tl = e && e.timeline && e.timeline.length ? "<h2>How it was built</h2>" + chart(e.timeline) + '<ol class="dc-timeline">' + e.timeline.map((t) =>

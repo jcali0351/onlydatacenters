@@ -61,10 +61,10 @@
 
   if (P.index) {
     const bl = await blocksOf(P.index); let changed = false;
-    if (!bl.some((b) => /dc-ticker/.test(htmlOf(b)))) {
-      const i = bl.findIndex((b) => /dc-stats/.test(htmlOf(b)));
-      bl.splice(i >= 0 ? i + 1 : 1, 0, nb("html", { html: '<div class="dc-ticker"></div><p class="dc-cc-link"><a href="command.html">Open the Command Center: the whole industry on one screen →</a></p>' }));
-      changed = true;
+    if (!bl.some((b) => /dc-ticker/.test(htmlOf(b)))) {   // the ticker sits in "The latest", above the headlines
+      const nbx = bl.find((b) => /dc-newsbox/.test(htmlOf(b)));
+      if (nbx) { nbx.data.html = nbx.data.html.replace('<div class="dc-newsbox"></div>', '<div class="dc-ticker"></div><div class="dc-newsbox"></div>') +
+        '<p class="dc-cc-link"><a href="command.html">Open the Command Center: the whole industry on one screen →</a></p>'; changed = true; }
     }
     const cols = bl.find((b) => b.type === "columns");
     if (cols && cols.data && Array.isArray(cols.data.areas) && cols.data.areas.length < 4 && !cols.data.areas.some((a) => a.button_link === "command")) {   // the CMS allows 4 cards

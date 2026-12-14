@@ -317,65 +317,170 @@
           (e && e.power_mw_planned ? " Planned power: " + mw(e.power_mw_planned) + "." : "");
         if (meta) meta.setAttribute("content", desc);
         const homes = (v) => v ? "about " + fmt(Math.round(v * 1000 / HOME_KW / 1000) * 1000) + " U.S. homes' average use" : "";
-        const facts =
-          row("Company", r.op && companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op || (e && e.owner[0] && e.owner[0].name) || "")) +
-          (e ? row("Owner", who(e.owner), "", "epochr") + row("Used by", who(e.users), "", "epochr") + row("Project", esc((e.project || "").replace(/\s*#\w+/g, "")), "", "epochr") : "") +
-          row("Status", esc(r.status), "", e ? "epochr" : "osm") +
-          row("Nearest town", cx.town ? esc(cx.town.name) + " · " + fmt(cx.town.km, 1) + " km" + (cx.town.pop ? " (pop. " + fmt(cx.town.pop) + ")" : "") : "", "", "geo") +
-          row("Location", esc(where) + (s.address ? "<br>" + esc(s.address) + (s.city ? ", " + esc(s.city) : "") : ""), r.approx ? "Placed at the town or county: the exact site isn't public." : "") +
-          (e ? row("Power today", mw(e.power_mw), homes(e.power_mw), "epoch") + row("Power when finished", mw(e.power_mw_planned), homes(e.power_mw_planned), "epoch") +
-            row("AI computing power", e.h100e ? "about " + fmt(Math.round(e.h100e / 1000) * 1000) + " H100-equivalents" + (e.h100e_planned > e.h100e * 1.05 ? ", rising to about " + fmt(Math.round(e.h100e_planned / 1000) * 1000) : "") : "", "One H100-equivalent is the computing power of one NVIDIA H100 chip.", "epoch") +
-            row("Chips", esc((e.chips_all || []).join(", ")), "", "epochr") +
-            row("Capital cost", e.capex_busd ? "about $" + fmt(e.capex_busd, 1) + " billion" + (e.capex_busd_planned > e.capex_busd * 1.05 ? ", about $" + fmt(e.capex_busd_planned, 1) + " billion when finished" : "") : "", "2025 U.S. dollars, chips included.", "epoch") +
-            row("Water use", e.water_mgd ? fmt(e.water_mgd, 2) + " million gallons a day" : "", e.water_mgd ? "About " + fmt(e.water_mgd * 1e6 / 660000, 1) + " Olympic swimming pools a day (one pool holds about 660,000 gallons)." : "", "epoch") +
-            row("Investors", who(e.investors), "", "epochr") + row("Builders", who(e.builders), "", "epochr") + row("Energy partners", who(e.energy), "", "epochr") : "") +
-          row("Footprint", s.area_m2 ? area(s.area_m2) + " (" + fmt(Math.round(s.area_m2)) + " m²)" : "", s.area_m2 ? "About " + fmt(Math.max(1, Math.round(s.area_m2 / FIELD))) + " football field" + (Math.round(s.area_m2 / FIELD) > 1 ? "s" : "") + "." : "", "osm") +
-          row("Buildings mapped", s.buildings ? fmt(s.buildings) : "", "", "osm") + row("Floors", esc(s.levels), "", "osm") + row("Opened", esc(s.opened), "", "osm") +
-          row("Website", s.website ? '<a href="' + esc(s.website) + '" rel="nofollow noopener" target="_blank">' + esc(s.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : "") +
-          row("Also known as", esc((s.aka || []).join(" · ")));
-        const tl = e && e.timeline && e.timeline.length ? "<h2>How it was built</h2>" + chart(e.timeline) + '<ol class="dc-timeline">' + e.timeline.map((t) =>
+        // ---- the specification table: the same fields for every site; what our sources don't report says so, never a guess
+        const NIS = '<span class="fp-nis">Not in our sources</span>';
+        const spec = (label, value, note, src) => "<tr><th>" + label + "</th><td>" + (value || NIS) + (value && src && SRCB[src] ? ' <span class="dc-src dc-src-' + src + '" title="' + SRCB[src][1] + '">' + SRCB[src][0] + "</span>" : "") + (note ? "<small>" + note + "</small>" : "") + "</td></tr>";
+        const fid = "ODC-" + String(r.id).toUpperCase();
+        const opHtml = r.op ? (companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op)) : "";
+        const prec = r.approx ? "Approximate: placed at the town or county, the exact site isn't public" : /^[wr]/.test(r.id) ? "Exact: the mapped building or campus outline" : "Exact point, as mapped";
+        const specs =
+          spec("Facility ID", "<code>" + esc(fid) + "</code>", "Our identifier, from the site's OpenStreetMap element.") +
+          spec("Name", esc(r.name), "", "osm") + (s.aka && s.aka.length ? spec("Also known as", esc(s.aka.join(" · ")), "", "osm") : "") +
+          spec("Operator", opHtml || (e && e.owner[0] ? who(e.owner.slice(0, 1)) : ""), "", r.op ? "osm" : "epochr") +
+          spec("Owner", e ? who(e.owner) : "", "", "epochr") + spec("Used by", e ? who(e.users) : "", "", "epochr") +
+          spec("Facility type", r.ai ? "Frontier AI campus" : "", r.ai ? "One of the largest AI data centers, tracked by Epoch AI." : "Colocation, cloud or enterprise: our sources don't classify most sites.", r.ai ? "epochr" : "") +
+          spec("Status", esc(r.status), "As " + (e ? "reported by Epoch AI" : "mapped in OpenStreetMap") + "; not independently verified.", e ? "epochr" : "osm") +
+          spec("Opened", esc(s.opened || ""), "", "osm") +
+          spec("IT power (servers) today", e && e.it_power_mw ? mw(e.it_power_mw) : "", e && e.it_power_mw ? "The power the computers themselves draw." : "", "epoch") +
+          spec("Facility power today", e && e.power_mw ? mw(e.power_mw) : "", e && e.power_mw ? "IT plus cooling and losses: " + homes(e.power_mw) + "." : "", "epoch") +
+          spec("Facility power when finished", e && e.power_mw_planned ? mw(e.power_mw_planned) : "", e && e.power_mw_planned ? homes(e.power_mw_planned) + "." : "", "epoch") +
+          spec("Utility connection capacity", "", "What the grid connection can deliver; rarely published, and not the same as IT or facility power.") +
+          spec("AI computing power", e && e.h100e ? "about " + fmt(Math.round(e.h100e / 1000) * 1000) + " H100-equivalents" + (e.h100e_planned > e.h100e * 1.05 ? ", rising to about " + fmt(Math.round(e.h100e_planned / 1000) * 1000) : "") : "", e && e.h100e ? "One H100-equivalent is the computing power of one NVIDIA H100 chip." : "", "epoch") +
+          (e ? spec("Chips", esc((e.chips_all || []).join(", ")), "", "epochr") : "") +
+          spec("Capital cost", e && e.capex_busd ? "about $" + fmt(e.capex_busd, 1) + " billion" + (e.capex_busd_planned > e.capex_busd * 1.05 ? ", about $" + fmt(e.capex_busd_planned, 1) + " billion when finished" : "") : "", e && e.capex_busd ? "2025 U.S. dollars, chips included." : "", "epoch") +
+          spec("Footprint", s.area_m2 ? area(s.area_m2) + " (" + fmt(Math.round(s.area_m2)) + " m²)" : "", s.area_m2 ? "The mapped outline on the ground. About " + fmt(Math.max(1, Math.round(s.area_m2 / FIELD))) + " football field" + (Math.round(s.area_m2 / FIELD) > 1 ? "s" : "") + "." : "", "osm") +
+          spec("Buildings mapped", s.buildings ? fmt(s.buildings) : "", "", "osm") + spec("Floors", esc(s.levels || ""), "", "osm") +
+          spec("Cooling technology", "") + spec("Power redundancy", "", "N, N+1, 2N: see the uptime tiers calculator.") + spec("Certifications", "", "Uptime Institute tiers, LEED and the like.") +
+          spec("Water use", e && e.water_mgd ? fmt(e.water_mgd, 2) + " million gallons a day" : "", e && e.water_mgd ? "About " + fmt(e.water_mgd * 1e6 / 660000, 1) + " Olympic swimming pools a day." : "", "epoch") +
+          spec("Network connectivity", "", "Carriers and fibre routes into the site.") +
+          spec("Address", s.address ? esc(s.address) + (s.city ? ", " + esc(s.city) : "") + (s.postcode ? " " + esc(s.postcode) : "") : "", "", "osm") +
+          spec("Coordinates", '<span class="fp-ll">' + r.lat.toFixed(5) + ", " + r.lon.toFixed(5) + "</span>", esc(prec) + ".", "osm") +
+          spec("Website", s.website ? '<a href="' + esc(s.website) + '" rel="nofollow noopener" target="_blank">' + esc(s.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : "", "", "osm");
+        // ---- how complete the record is
+        const have = [r.op, s.area_m2, s.address, s.buildings, s.opened, s.website, cx.substation, cx.water].filter(Boolean).length;
+        const level = e ? ["In-depth profile", "Tracked by Epoch AI: power, chips, owners, costs and a dated build history, with sources."] : have >= 5 ? ["Detailed profile", "Operator, size, address and the power, water and people around it."] : have >= 2 ? ["Standard profile", "Location, some facts and the area around it. Know more? Tell us."] : ["Basic profile", "Name and location so far. Know more about this site? Tell us."];
+        // ---- the headline numbers
+        const tile = (v, k, cls) => '<div class="fp-tile' + (cls ? " " + cls : "") + '"><b>' + v + "</b><span>" + k + "</span></div>";
+        const tiles = [
+          e && (e.power_mw || e.power_mw_planned) ? tile(mw(e.power_mw) || "0 MW", "facility power today" + (e.power_mw_planned > (e.power_mw || 0) * 1.05 ? " · " + mw(e.power_mw_planned) + " planned" : "")) : tile("—", "power not in our sources", "dim"),
+          s.area_m2 ? tile(area(s.area_m2).replace(" sq ft", ""), "sq ft on the ground") : tile("—", "footprint not mapped", "dim"),
+          s.buildings ? tile(fmt(s.buildings), s.buildings === 1 ? "building mapped" : "buildings mapped") : e && e.h100e ? tile(fmt(Math.round(e.h100e / 1000)) + "k", "H100-equivalents today") : tile("—", "buildings not mapped", "dim"),
+          cx.substation ? tile(fmt(cx.substation.km, 1) + " km", "to a " + cx.substation.kv + " kV substation") : tile("—", "no substation mapped nearby", "dim"),
+          cx.plants ? tile(fmt(cx.plants.count), "power plants within 50 km") : tile("—", "power plants not mapped", "dim")].join("");
+        const STC = { Operating: "op", "Operating and expanding": "exp", "Under construction": "uc", Planned: "plan", Closed: "cl" };
+        // ---- the build history (Epoch AI) or the record's own history (filled in by facility.js from OpenStreetMap)
+        const tl = e && e.timeline && e.timeline.length ? '<h2 id="timeline">How it was built</h2>' + chart(e.timeline) + '<ol class="dc-timeline">' + e.timeline.map((t) =>
           '<li class="' + (t.projected ? "proj" : "") + '"><time>' + esc(t.date) + (t.projected ? " · projected" : "") + "</time><p>" + md(t.note) + "</p>" +
-          (t.power_mw ? "<small>" + mw(t.power_mw) + (t.h100e ? " · " + fmt(Math.round(t.h100e / 1000) * 1000) + " H100e" : "") + "</small>" : "") + "</li>").join("") + "</ol>" : "";
+          (t.power_mw ? "<small>" + mw(t.power_mw) + (t.h100e ? " · " + fmt(Math.round(t.h100e / 1000) * 1000) + " H100e" : "") + "</small>" : "") + "</li>").join("") + "</ol>" :
+          '<h2 id="timeline">Record history</h2><ol class="dc-timeline fp-history">' + (s.opened ? "<li><time>" + esc(s.opened) + "</time><p>Opened, as mapped in OpenStreetMap.</p></li>" : "") + '</ol><p class="dc-small fp-hist-note">Dates from the site\'s OpenStreetMap history. A dated build history is kept for the AI campuses Epoch AI tracks.</p>';
         const near = D.rows.filter((x) => x.id !== r.id && Math.abs(x.lat - r.lat) < 0.6 && Math.abs(x.lon - r.lon) < 0.8)
           .map((x) => [x, dist(r, x)]).filter((p) => p[1] < 50).sort((a, b) => a[1] - b[1]).slice(0, 12);
+        const sameOp = r.op ? D.rows.filter((x) => x.op === r.op && x.id !== r.id) : [];
         const srcs = [];
         (s.osm || []).slice(0, 8).forEach((o) => srcs.push('<a href="https://www.openstreetmap.org/' + { n: "node", w: "way", r: "relation" }[o[0]] + "/" + o.slice(1) + '" target="_blank" rel="noopener">OpenStreetMap ' + o + "</a>"));
         if (e) srcs.push('<a href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">Epoch AI, AI data centers</a> (CC BY 4.0)');
         (e ? e.sources : []).forEach((x) => srcs.push('<a href="' + esc(x.url) + '" target="_blank" rel="nofollow noopener">' + esc(x.title) + "</a>"));
         if (s.wikidata) srcs.push('<a href="https://www.wikidata.org/wiki/' + esc(s.wikidata) + '" target="_blank" rel="noopener">Wikidata ' + esc(s.wikidata) + "</a>");
+        // ---- evidence: where each kind of fact comes from and how far to trust it
+        const ev = (f, src, how, conf, c) => "<tr><th>" + f + "</th><td>" + src + "</td><td>" + how + '</td><td><i class="fp-conf ' + c + '">' + conf + "</i></td></tr>";
+        const evid = '<div class="dc-tablewrap"><table class="dc-table fp-evid"><thead><tr><th>Facts</th><th>Source</th><th>How it is known</th><th>Confidence</th></tr></thead><tbody>' +
+          ev("Name, operator, address, outline", "OpenStreetMap", "Mapped by volunteers from aerial images, signs and public records", "As mapped", "mid") +
+          ev("Location", "OpenStreetMap" + (r.approx ? " / Epoch AI" : ""), esc(prec), r.approx ? "Approximate" : "High", r.approx ? "low" : "high") +
+          ev("Status", e ? "Epoch AI" : "OpenStreetMap", e ? "Reported from permits, filings and satellite images" : "As mapped; may lag what is on the ground", e ? "Reported" : "As mapped", "mid") +
+          (e ? ev("Owner and users", "Epoch AI", "Company announcements, filings and news", e.owner && e.owner[0] && e.owner[0].confidence ? (CONF[e.owner[0].confidence] || e.owner[0].confidence) : "Reported", e.owner && e.owner[0] && e.owner[0].confidence === "confident" ? "high" : "mid") +
+            ev("Power, chips, cost, water", "Epoch AI", "Estimated from satellite images, cooling equipment, permits and announcements", "Estimate", "mid") : "") +
+          ev("Power plants and substations nearby", "OpenStreetMap", "Mapped features; distances are straight lines, not connections", "As mapped", "mid") +
+          ev("Water risk", "WRI Aqueduct 4.0", "Modelled for the river basin, not this site's own use", "Modelled", "mid") +
+          ev("Grid mix and prices", r.cc === "US" ? "U.S. Energy Information Administration" : "Ember via Our World in Data", "Official statistics for the state or country", "High", "high") +
+          ev("Cooling, redundancy, certifications, utility connection", "—", "Not in our sources", "Unknown", "none") + "</tbody></table></div>" +
+          '<ul class="fp-dates"><li><span>Independently verified by Only Data Centers</span><b>No</b></li><li><span>Catalogue built</span><b>' + esc(D.sum.updated || "—") + '</b></li><li class="fp-osm-edit" hidden><span>Last edited in OpenStreetMap</span><b></b></li><li><span>Location precision</span><b>' + (r.approx ? "Approximate" : "Exact") + "</b></li></ul>";
+        const corr = "contact.html?subject=" + encodeURIComponent("Correction: " + r.name + " (" + fid + ")");
         host.innerHTML =
           '<nav class="dc-crumbs"><a href="directory.html">Directory</a> / <a href="' + placeUrl(r.cc) + '">' + esc(cname(D, r.cc)) + "</a>" +
           (r.st ? ' / <a href="' + placeUrl(r.cc, r.st) + '">' + esc(r.cc === "US" ? US[r.st] || r.st : r.st) + "</a>" : "") +
           (r.county ? ' / <a href="' + placeUrl(r.cc, r.st, r.county) + '">' + esc(r.county) + "</a>" : "") + "</nav>" +
-          '<header class="dc-head"><p class="dc-kicker">' + (r.ai ? '<i class="dc-tag ai">AI campus</i> ' : "Data center · ") + esc(where) + "</p><h1>" + esc(r.name) + "</h1>" +
-          '<p class="dc-lead">' + esc(desc) + "</p></header>" +
-          '<div class="dc-recgrid"><table class="dc-facts">' + facts + '</table><div><div class="dc-minimap"></div>' +
-          (near.length ? '<h3>Nearby</h3><ul class="dc-near">' + near.map(([x, d]) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a><span>" + esc(x.op || "") + " · " + fmt(d, d < 10 ? 1 : 0) + " km</span></li>").join("") + "</ul>" : "") +
-          "</div></div>" + context(r, cx, G, D) + tl +
-          '<h2>Sources</h2><ul class="dc-sources">' + srcs.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
+          '<header class="dc-head fp-hero" id="overview"><p class="fp-badges"><span class="fp-status ' + (STC[r.status] || "op") + '">' + esc(r.status) + '</span><span class="fp-id">Facility profile · ' + esc(fid) + "</span>" +
+          '<span class="fp-level" title="' + esc(level[1]) + '">' + esc(level[0]) + "</span></p>" +
+          '<p class="dc-kicker">' + (r.ai ? '<i class="dc-tag ai">AI campus</i> ' : "Data center · ") + esc(where) + "</p><h1>" + esc(r.name) + "</h1>" +
+          '<p class="dc-lead">' + esc(desc) + "</p>" +
+          '<p class="fp-actions"><a class="fp-btn" href="#location">Map</a><a class="fp-btn" href="https://www.google.com/maps/search/?api=1&query=' + r.lat + "%2C" + r.lon + '" target="_blank" rel="noopener">Open in Google Maps</a>' +
+          '<button type="button" class="fp-btn fp-print">Download report (PDF)</button><a class="fp-btn" href="' + corr + '">Suggest a correction</a></p></header>' +
+          '<div class="fp-tiles">' + tiles + "</div>" +
+          '<h2 id="specs">Specifications</h2><p class="dc-small">The same fields for every site. <span class="fp-nis">Not in our sources</span> means no public source we use reports it; it may be published elsewhere. IT power, facility power and the utility connection are different things and are kept apart.</p>' +
+          '<table class="dc-facts fp-specs">' + specs + "</table>" +
+          '<h2 id="location">Location and map</h2><div class="fp-mapwrap"><div class="dc-minimap fp-map"></div></div>' +
+          '<p class="fp-mapnote dc-small">' + esc(prec) + ". Blue: other data centers · amber: substations · coloured: power plants by source. " +
+          '<a href="https://www.openstreetmap.org/?mlat=' + r.lat + "&mlon=" + r.lon + '#map=16/' + r.lat + "/" + r.lon + '" target="_blank" rel="noopener">OpenStreetMap</a></p>' +
+          infra(cx, near) +
+          (near.length ? '<h3 id="nearby">Other data centers nearby</h3><ul class="dc-near">' + near.map(([x, d]) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a><span>" + esc(x.op || "") + " · " + fmt(d, d < 10 ? 1 : 0) + " km (" + fmt(d / 1.609, d < 16 ? 1 : 0) + " mi)</span></li>").join("") + "</ul>" : "") +
+          '<h2 id="power">Power and energy</h2>' + powerHtml(r, e, G) +
+          context(r, cx, G, D) + tl +
+          '<h2 id="ownership">Ownership and operator</h2>' + ownHtml(r, e, sameOp, D) +
+          '<h2 id="sources">Sources</h2><p class="dc-small">Where every fact on this page comes from, and how far to trust it.</p>' + evid +
+          '<ul class="dc-sources">' + srcs.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
           '<p class="dc-small">Facts come from public sources and carry their confidence where the source gives one. ' +
           (e ? "Power, chips and costs are Epoch AI's estimates from satellite images, permits and announcements. " : "") +
-          'Something wrong or missing? <a href="contact.html">Tell us</a>.</p>';
-        document.dispatchEvent(new CustomEvent("dc:record", { detail: { r, s, host } }));
+          'Something wrong or missing? <a href="' + corr + '">Tell us</a>.</p>';
+        document.dispatchEvent(new CustomEvent("dc:record", { detail: { r, s, host, e, cx } }));
         leaflet().then((L) => {
-          const mm = L.map($(".dc-minimap", host), { scrollWheelZoom: false }).setView([r.lat, r.lon], r.approx ? 9 : 14);
+          const box = $(".dc-minimap", host);
+          const mm = L.map(box, { scrollWheelZoom: false }).setView([r.lat, r.lon], r.approx ? 9 : 15);
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
-          near.forEach(([x]) => L.circleMarker([x.lat, x.lon], { radius: 5, color: "#0068E8", fillColor: "#38A3FF", fillOpacity: 0.85, weight: 1 }).bindTooltip(x.name).addTo(mm));
+          near.forEach(([x]) => L.circleMarker([x.lat, x.lon], { radius: 5, color: "#0068E8", fillColor: "#38A3FF", fillOpacity: 0.85, weight: 1 }).bindTooltip(x.name).on("click", () => (location.href = siteUrl(x.id))).addTo(mm));
           const fit = [[r.lat, r.lon]];
           if (cx.substation && cx.substation.ll && cx.substation.km <= 15) {
             L.circleMarker(cx.substation.ll, { radius: 7, color: "#B45309", fillColor: "#F59E0B", fillOpacity: 0.95, weight: 2 })
-              .bindTooltip("Substation" + (cx.substation.name ? ": " + cx.substation.name : "") + " · " + cx.substation.kv + " kV").addTo(mm);
+              .bindTooltip("Substation" + (cx.substation.name ? ": " + cx.substation.name : "") + " · " + cx.substation.kv + " kV · " + fmt(cx.substation.km, 1) + " km").addTo(mm);
             fit.push(cx.substation.ll);
           }
           ((cx.plants || {}).top || []).filter((x) => x.ll && x.km <= 15).forEach((x) => {
-            L.circleMarker(x.ll, { radius: 7, color: "#1F2937", fillColor: SRCC[x.source] || "#94A3B8", fillOpacity: 0.95, weight: 2 }).bindTooltip(x.name + " · " + x.source + " · " + fmt(x.mw) + " MW").addTo(mm);
+            L.circleMarker(x.ll, { radius: 7, color: "#1F2937", fillColor: SRCC[x.source] || "#94A3B8", fillOpacity: 0.95, weight: 2 }).bindTooltip(x.name + " · " + x.source + " · " + fmt(x.mw) + " MW · " + fmt(x.km, 1) + " km").addTo(mm);
             fit.push(x.ll);
           });
-          if (fit.length > 1 && !r.approx) mm.fitBounds(L.latLngBounds(fit).pad(0.25), { maxZoom: 14 });
+          if (fit.length > 1 && !r.approx) mm.fitBounds(L.latLngBounds(fit).pad(0.25), { maxZoom: 15 });
           L.circleMarker([r.lat, r.lon], { radius: 10, color: r.ai ? "#0D1B2A" : "#0068E8", fillColor: r.ai ? "#0068E8" : "#38A3FF", fillOpacity: 0.9, weight: 2 }).bindTooltip(r.name).addTo(mm);
+          box._dcmap = mm;
+          document.dispatchEvent(new CustomEvent("dc:recordmap", { detail: { r, s, host, map: mm, L } }));
         });
       });
     }).catch(fail(host));
+  }
+  // ------------------------------------------------------------------ a record's infrastructure, power and ownership sections
+  function infra(cx, near) {
+    const sb = cx.substation, pl = cx.plants, t = cx.town;
+    const c = (v, k, sub) => '<div class="fp-inf"><b>' + v + "</b><span>" + k + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
+    const cells = [
+      c(near.length >= 12 ? "12+" : fmt(near.length), "other data centers within 50 km", near.length ? "nearest " + fmt(near[0][1], 1) + " km" : "none mapped nearby"),
+      sb ? c(fmt(sb.within_10km || 1), "substations of 60 kV+ within 10 km", "nearest " + fmt(sb.km, 1) + " km, " + sb.kv + " kV" + (sb.hv_10km ? " · " + fmt(sb.hv_10km) + " at high voltage" : "")) : c("—", "substations", "none mapped nearby"),
+      pl ? c(fmt(pl.count), "power plants within 50 km", "about " + mw(pl.mw) + " in all") : c("—", "power plants", "none mapped within 50 km"),
+      t ? c(fmt(t.km, 1) + " km", "to " + esc(t.name), t.pop ? "population " + fmt(t.pop) : "") : "",
+      c("—", "fibre routes", "no reliable open map of fibre")].join("");
+    return '<h3 id="infrastructure">Nearby infrastructure</h3><div class="fp-infra">' + cells + '</div><p class="dc-small">From OpenStreetMap, as mapped. Being near a substation or power plant does not mean the site is connected to it.</p>';
+  }
+  function powerHtml(r, e, G) {
+    const rows = [];
+    const rw = (k, v, tag) => rows.push("<tr><th>" + k + "</th><td>" + (v || '<span class="fp-nis">Not in our sources</span>') + (v && tag ? ' <span class="dc-src dc-src-' + tag + '">' + SRCB[tag][0] + "</span>" : "") + "</td></tr>");
+    rw("IT power today", e && e.it_power_mw ? mw(e.it_power_mw) : "", "epoch");
+    rw("Facility power today", e && e.power_mw ? mw(e.power_mw) : "", "epoch");
+    rw("Facility power when finished", e && e.power_mw_planned ? mw(e.power_mw_planned) : "", "epoch");
+    rw("Facility power ÷ IT power", e && e.it_power_mw && e.power_mw ? fmt(e.power_mw / e.it_power_mw, 2) + " (implied by those estimates; close to PUE)" : "", "epoch");
+    rw("Published PUE", ""); rw("Utility connection capacity", ""); rw("Backup generation", "");
+    rw("Energy partners and supply deals", e && e.energy && e.energy.length ? who(e.energy) : "", "epochr");
+    rw("Water use", e && e.water_mgd ? fmt(e.water_mgd, 2) + " million gallons a day" : "", "epoch");
+    const [g] = gridFor(G, r.cc, r.st);
+    const price = g && g.price && g.price.industrial ? g.price.industrial : 8;
+    const it = e && (e.it_power_mw || e.power_mw) ? Math.round((e.it_power_mw || e.power_mw / 1.25) * 10) / 10 : 10;
+    return '<table class="dc-facts fp-power">' + rows.join("") + "</table>" +
+      '<div class="fp-calc" data-it="' + it + '" data-price="' + price + '" data-co2="' + ((G.countries && G.countries[r.cc] && G.countries[r.cc].carbon) || "") + '" data-known="' + (e && (e.it_power_mw || e.power_mw) ? 1 : 0) + '"></div>';
+  }
+  function ownHtml(r, e, sameOp, D) {
+    const rows = [];
+    const rw = (k, v, tag) => rows.push("<tr><th>" + k + "</th><td>" + (v || '<span class="fp-nis">Not in our sources</span>') + (v && tag ? ' <span class="dc-src dc-src-' + tag + '">' + SRCB[tag][0] + "</span>" : "") + "</td></tr>");
+    rw("Operator", r.op ? (companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op)) : "", "osm");
+    rw("Owner", e ? who(e.owner) : "", "epochr"); rw("Used by", e ? who(e.users) : "", "epochr");
+    rw("Investors", e && e.investors && e.investors.length ? who(e.investors) : "", "epochr");
+    rw("Builders", e && e.builders && e.builders.length ? who(e.builders) : "", "epochr");
+    rw("Project", e && e.project ? esc(e.project.replace(/\s*#\w+/g, "")) : "", "epochr");
+    rw("Parent company", ""); rw("Property owner", "");
+    let more = "";
+    if (sameOp.length) {
+      const top = sameOp.slice().sort((a, b) => (b.mw || 0) - (a.mw || 0) || (b.area || 0) - (a.area || 0)).slice(0, 10);
+      const ccs = new Set(sameOp.map((x) => x.cc)).size;
+      more = "<h3>Other sites run by " + esc(r.op) + '</h3><p class="dc-small">' + fmt(sameOp.length) + " more on our map, in " + fmt(ccs) + (ccs === 1 ? " country" : " countries") + "." +
+        (companyUrl(r.op) ? ' <a href="' + companyUrl(r.op) + '">All of ' + esc(r.op) + "'s sites →</a>" : ' <a href="directory.html?op=' + encodeURIComponent(r.op) + '">All of them in the directory →</a>') + "</p>" +
+        '<ul class="dc-near fp-sameop">' + top.map((x) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a><span>" + esc(place(D, x)) + (x.mw ? " · " + mw(x.mw) : x.area ? " · " + area(x.area) : "") + "</span></li>").join("") + "</ul>";
+    }
+    return '<table class="dc-facts fp-own">' + rows.join("") + "</table>" + more;
   }
   // ------------------------------------------------------------------ context: why here (build_context.py)
   const MIX = [["coal", "Coal", "#4B5563"], ["gas", "Gas", "#F59E0B"], ["oil", "Oil", "#92400E"], ["nuclear", "Nuclear", "#DC2626"], ["hydro", "Hydro", "#3B82F6"],

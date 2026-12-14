@@ -1,0 +1,81 @@
+/* ===================== ONLY DATA CENTERS: FACILITY PROFILES (script: cms/facility.js; the page from dc.js record()) ===================== */
+.fp-hero { padding-bottom: .25rem; }
+.fp-badges { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: 0 0 .5rem; }
+.fp-status, .fp-id, .fp-level { display: inline-flex; align-items: center; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 999px; }
+.fp-status { color: #fff; background: #16A34A; }
+.fp-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: .4rem; opacity: .9; }
+.fp-status.exp { background: #0068E8; } .fp-status.uc { background: #D97706; } .fp-status.plan { background: #7C3AED; } .fp-status.cl { background: #6B7280; }
+.fp-id { color: #002870; background: #EAF2FF; letter-spacing: .04em; }
+.fp-level { color: #3C4B5A; background: #F2F6F9; border: 1px solid #DCE3EA; cursor: help; }
+.fp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 0; }
+.fp-btn { display: inline-flex; align-items: center; font: inherit; font-size: .88rem; font-weight: 700; padding: .5rem .85rem; border-radius: 8px; border: 1px solid #C5D0DB; background: #fff; color: #0068E8 !important; text-decoration: none; cursor: pointer; }
+.fp-btn:hover { border-color: #0068E8; background: #F0F6FF; }
+.fp-btn:first-child { background: #0068E8; border-color: #0068E8; color: #fff !important; }
+
+.fp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .7rem; margin: 1.25rem 0 .5rem; }
+.fp-tile { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border-radius: 12px; background: linear-gradient(135deg, #0D1B2A, #12324A); border: 1px solid rgba(56, 163, 255, .25); color: #C9D6E2; }
+.fp-tile b { font-size: 1.55rem; line-height: 1.1; color: #7DBBFF; font-variant-numeric: tabular-nums; }
+.fp-tile span { font-size: .8rem; line-height: 1.3; }
+.fp-tile.dim { background: #F2F6F9; border-color: #DCE3EA; color: #6B7B8B; } .fp-tile.dim b { color: #94A3B8; }
+
+/* the sticky section menu: one scrolling row on phones */
+.fp-nav { position: sticky; top: 0; z-index: 30; margin: 1rem calc(-1 * var(--fp-bleed, 0px)) 1.25rem; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-bottom: 1px solid #DCE3EA; }
+.fp-nav-in { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding: .45rem 0; }
+.fp-nav-in::-webkit-scrollbar { display: none; }
+.fp-nav a { flex: none; font-size: .86rem; font-weight: 600; padding: .4rem .75rem; border-radius: 999px; color: #3C4B5A; text-decoration: none; white-space: nowrap; }
+.fp-nav a:hover { background: #F0F6FF; color: #0068E8; }
+.fp-nav a.on { background: #0068E8; color: #fff; }
+.dc-record h2[id], .dc-record h3[id], .fp-hero { scroll-margin-top: 4.5rem; }
+
+.fp-nis { display: inline-block; font-size: .82rem; font-weight: 600; color: #6B7B8B; background: #F2F6F9; border: 1px dashed #C5D0DB; border-radius: 6px; padding: .05rem .45rem; }
+.fp-specs code { font-size: .9rem; background: #EAF2FF; color: #002870; padding: .1rem .35rem; border-radius: 5px; }
+.fp-ll { font-variant-numeric: tabular-nums; }
+.fp-specs, .fp-power, .fp-own { max-width: 56rem; margin-bottom: 1.5rem; }
+
+/* the map */
+.fp-mapwrap { position: relative; margin: .5rem 0 .25rem; background: #fff; }
+.fp-map.dc-minimap { height: clamp(340px, 55vh, 560px); }
+.fp-maptools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.fp-maptools button { font: inherit; font-size: .85rem; font-weight: 600; padding: .4rem .75rem; border-radius: 8px; border: 1px solid #C5D0DB; background: #fff; color: #0D1B2A; cursor: pointer; }
+.fp-maptools button.on { background: #0D1B2A; color: #fff; border-color: #0D1B2A; }
+.fp-seg { display: inline-flex; } .fp-seg button:first-child { border-radius: 8px 0 0 8px; } .fp-seg button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+.fp-measure { font-size: .88rem; font-weight: 700; color: #DC2626; }
+.fp-mapwrap.measuring .fp-map { cursor: crosshair; }
+.fp-mapwrap:fullscreen { padding: 12px; } .fp-mapwrap:fullscreen .fp-map { height: calc(100vh - 70px); }
+.fp-mapwrap.fp-fake-full { position: fixed; inset: 0; z-index: 2000; padding: 12px; } .fp-mapwrap.fp-fake-full .fp-map { height: calc(100vh - 70px); }
+.fp-infra { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; margin: .5rem 0; }
+.fp-inf { display: flex; flex-direction: column; gap: .15rem; padding: .8rem .9rem; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; }
+.fp-inf b { font-size: 1.35rem; color: #002870; font-variant-numeric: tabular-nums; }
+.fp-inf span { font-size: .84rem; color: #3C4B5A; font-weight: 600; } .fp-inf small { font-size: .78rem; color: #6B7B8B; }
+
+/* the energy calculator */
+.fp-calc { margin: .5rem 0 1.75rem; padding: 1.1rem 1.2rem; border-radius: 12px; border: 1px solid #DCE3EA; background: #F8FAFC; max-width: 56rem; }
+.fp-calc h3 { margin: 0 0 .25rem; }
+.fp-cform { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: .75rem 0; }
+.fp-cform label { display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; font-weight: 700; color: #3C4B5A; }
+.fp-cform input { font: inherit; font-size: .98rem; font-weight: 400; padding: .5rem .6rem; border: 1px solid #C5D0DB; border-radius: 8px; background: #fff; }
+.fp-cout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin-bottom: .5rem; }
+.fp-cout div { padding: .8rem .9rem; border-radius: 10px; background: linear-gradient(180deg, #0B2A55, #0D1B2A); color: #C9D6E2; font-size: .82rem; }
+.fp-cout b { display: block; font-size: 1.3rem; color: #7DBBFF; font-variant-numeric: tabular-nums; }
+
+/* sources and verification */
+.fp-evid td, .fp-evid th { vertical-align: top; }
+.fp-conf { display: inline-block; font-style: normal; font-size: .76rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; white-space: nowrap; }
+.fp-conf.high { background: #DCFCE7; color: #166534; } .fp-conf.mid { background: #FEF3C7; color: #92400E; } .fp-conf.low { background: #FEE2E2; color: #991B1B; } .fp-conf.none { background: #F1F5F9; color: #64748B; }
+.fp-dates { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem; }
+.fp-dates li { display: flex; flex-direction: column; padding: .65rem .8rem; border: 1px solid #DCE3EA; border-radius: 10px; }
+.fp-dates li[hidden] { display: none; }
+.fp-dates span { font-size: .78rem; color: #6B7B8B; } .fp-dates b { font-size: .98rem; color: #0D1B2A; }
+.fp-history:empty { display: none; }
+
+/* the report: print or save as PDF */
+@media print {
+  header.top, footer, .tc-footer, .fp-nav, .fp-actions, .fp-maptools, .dc-cmpbtn, .dc-3dlink, .dc-lang, .dc-lang-offer, .dc-i18n-note, .leaflet-control-container, .dc-ticker, .fp-cform { display: none !important; }
+  body { background: #fff !important; }
+  .fp-tile { background: #fff !important; color: #0D1B2A !important; border: 1px solid #C5D0DB !important; } .fp-tile b { color: #002870 !important; }
+  .fp-cout div { background: #fff !important; color: #0D1B2A !important; border: 1px solid #C5D0DB; } .fp-cout b { color: #002870 !important; }
+  .fp-map.dc-minimap { height: 380px !important; break-inside: avoid; }
+  .dc-record h2 { break-after: avoid; } .fp-specs tr, .fp-evid tr, .dc-card, .fp-inf { break-inside: avoid; }
+  a[href^="http"]::after { content: ""; }
+  .dc-record::after { content: "Only Data Centers · onlydatacenters.tenshisystems.com · Sites © OpenStreetMap contributors (ODbL) · AI campus data: Epoch AI (CC BY 4.0)"; display: block; margin-top: 2rem; font-size: 9pt; color: #6B7B8B; }
+}

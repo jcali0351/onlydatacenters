@@ -141,3 +141,4 @@ html body main .wrap > div > h2:not(:first-child) { margin-top: 3.25rem; margin-
 html body main .ai-chart { margin: 1.75rem 0 1.75rem; }
 html body main .dc-tablewrap { margin: 1.75rem 0 1.25rem; }
 html body main .ai-chart + .dc-tablewrap { margin-top: 1.25rem; }
+html body main .dc-filters { margin-bottom: 1.5rem; }

@@ -66,6 +66,8 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
 /* the homepage globe (cms/brand.js puts World Pulse in .dc-globe): full width, edge to edge */
 html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let the full-width section scroll the page sideways */
 .dc-globe-sec { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #04060c; color: #fff; overflow: hidden; }
+/* the CMS pads every content band top and bottom: the band holding the globe has none, so it meets the sections around it */
+.band:has(.dc-globe-sec), .band.dc-globe-band { padding-top: 0; padding-bottom: 0; }
 .dc-globe { position: relative; height: min(86vh, 820px); }
 .dc-globe iframe { display: block; width: 100%; height: 100%; border: 0; }
 /* the heading sits halfway down the globe, left-aligned with the page's content column, on a dark fade from the left;

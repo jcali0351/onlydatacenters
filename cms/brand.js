@@ -44,6 +44,7 @@
   const GLOBE = "https://tenshisystems.com/viz/world-pulse.html?embed&dc";
   function globes() {
     document.querySelectorAll(".dc-globe").forEach((box) => {
+      const band = box.closest(".band"); if (band) band.classList.add("dc-globe-band");   // for browsers without :has()
       if (box.querySelector("iframe")) return;
       const load = () => {
         if (box.querySelector("iframe")) return;

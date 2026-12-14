@@ -9,7 +9,7 @@
   const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;
   const say = (m) => { LOG.push(m); console.log("[ODC-REFRESH]", m); };
   const TPL = "only-data-centers";
-  const FILES = { AIHUB: "ai", PIPE: "pipeline", BRAND: "brand", PHOTO: "photos", SAT: "satellite", CO: "company", LOGO: "logos", DATA: "data", NEAR: "near", CALC: "calc" };
+  const FILES = { AIHUB: "ai", PIPE: "pipeline", BRAND: "brand", PHOTO: "photos", SAT: "satellite", CO: "company", LOGO: "logos", DATA: "data", NEAR: "near", CALC: "calc", CMP: "compare" };
   async function api(method, url, body) {
     for (let i = 0; i < 5; i++) {
       const r = await fetch(url, { method, headers: { "X-Tenshi": "1", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });

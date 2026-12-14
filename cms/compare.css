@@ -1,0 +1,22 @@
+/* ===================== ONLY DATA CENTERS: COMPARE (script: cms/compare.js) ===================== */
+.dc-cmpbtn { margin-top: .9rem; font: inherit; font-weight: 700; font-size: .9rem; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0068E8; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-cmpbtn:hover { background: #EEF5FF; } .dc-cmpbtn.on { background: #0068E8; color: #fff; }
+.dc-cmpbtn:focus-visible, .dc-cmpbar button:focus-visible, .dc-cmpbar a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-cmpbar { position: fixed; z-index: 1200; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  max-width: calc(100% - 24px); padding: .55rem .7rem; border-radius: 12px; background: rgba(13, 27, 42, .96); color: #E6EEF5; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); font-size: .86rem; }
+.dc-cmpbar .t b { color: #7DBBFF; }
+.dc-cmpbar .it { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .25rem .25rem .6rem; border-radius: 999px; background: rgba(255, 255, 255, .1); max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-cmpbar .it button { border: 0; background: transparent; color: #C9D6E2; font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 .3rem; }
+.dc-cmpbar .go { padding: .4rem .85rem; border-radius: 8px; background: #0068E8; color: #fff; font-weight: 700; text-decoration: none; }
+.dc-cmpbar .clr { border: 0; background: transparent; color: #93A4B5; cursor: pointer; font: inherit; text-decoration: underline; }
+.dc-cmp-wrap { overflow-x: auto; margin: 1.5rem 0 1rem; border: 1px solid #DCE3EA; border-radius: 12px; background: #fff; }
+.dc-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.dc-cmp th, .dc-cmp td { padding: .85rem .9rem; border-bottom: 1px solid #E6ECF1; text-align: left; vertical-align: middle; }
+.dc-cmp thead th { background: #0D1B2A; color: #fff; vertical-align: top; min-width: 180px; }
+.dc-cmp thead th a { color: #fff; font-weight: 700; display: block; }
+.dc-cmp thead th button { margin-top: .35rem; border: 0; background: transparent; color: #93A4B5; cursor: pointer; font: inherit; font-size: .78rem; text-decoration: underline; padding: 0; }
+.dc-cmp tbody th { color: #3C4B5A; font-weight: 700; white-space: nowrap; background: #F8FAFC; }
+.dc-cmp .na { color: #A0AEC0; }
+.dc-cmp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.dc-cmp-empty { padding: 1.1rem 1.25rem; border-radius: 10px; background: #EEF5FF; color: #0D1B2A; }
+@media print { .dc-cmpbar, .dc-cmpbtn { display: none !important; } }

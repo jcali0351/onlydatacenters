@@ -1,0 +1,15 @@
+/* ===================== ONLY DATA CENTERS: OPEN DATA AND EMBEDS (script: cms/data.js) ===================== */
+.dc-dl { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; background: #fff; font-size: .92rem; }
+.dc-dl th, .dc-dl td { padding: .6rem .7rem; border-bottom: 1px solid #E6ECF1; text-align: left; vertical-align: top; }
+.dc-dl th { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: #5B6B7B; }
+.dc-dl td a { font-weight: 700; white-space: nowrap; }
+.dc-dl td small { display: block; color: #6B7B8B; }
+@media (max-width: 700px) { .dc-dl { display: block; overflow-x: auto; } }
+.dc-emb-f .dc-emb-ai { display: flex; align-items: center; gap: .4rem; align-self: end; padding-bottom: .5rem; }
+.dc-emb-prev iframe { display: block; width: 100%; height: 500px; border: 1px solid #DCE3EA; border-radius: 8px; background: #F4F7FA; }
+.dc-emb-code { display: block; margin: 1rem 0 .5rem; } .dc-emb-code span { display: block; font-weight: 700; margin-bottom: .3rem; }
+.dc-emb-code textarea { width: 100%; box-sizing: border-box; font: .82rem/1.4 ui-monospace, Consolas, monospace; padding: .6rem; border: 1px solid #C5D0DB; border-radius: 8px; background: #F8FAFC; resize: vertical; }
+.dc-emb-open { margin-left: .8rem; }
+.dc-emb-f label.dc-emb-ai { flex-direction: row; }
+.dc-emb-copy { font: inherit; font-weight: 700; padding: .55rem 1.1rem; border: 0; border-radius: 8px; background: #0068E8; color: #fff; cursor: pointer; }
+.dc-emb-copy:hover { background: #0057C2; } .dc-emb-copy:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }

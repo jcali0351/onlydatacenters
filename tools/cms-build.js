@@ -143,7 +143,7 @@
     about: "Every data center we can find and the AI campuses being built, on one map, with a source for every fact. A free public project from Tenshi Systems.",
     columns: [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["From space", "satellite"], ["Pipeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["Places", "places"], ["Companies", "companies"]]) },
               { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Glossary", "glossary"]]) },
-              { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }],
+              { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }],
     copyright: "© {year} Tenshi Systems · Sites © OpenStreetMap contributors (ODbL) · AI data: Epoch AI (CC BY 4.0) · Water: WRI Aqueduct (CC BY 4.0)" });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("header and footer set");

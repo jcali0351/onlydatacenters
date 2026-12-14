@@ -28,6 +28,10 @@ COMPANIES = {
     "Applied Digital": (1144879, "APLD", ""),
     "Cipher Mining": (1819989, "CIFR", ""),
 }
+# the filers' names as they write them (SEC's capitalised names title-case badly)
+FILER = {"Amazon Web Services": "Amazon.com, Inc.", "Microsoft": "Microsoft Corporation", "Google": "Alphabet Inc.", "Meta": "Meta Platforms, Inc.",
+         "Oracle": "Oracle Corporation", "Apple": "Apple Inc.", "IBM": "International Business Machines Corporation", "CoreWeave": "CoreWeave, Inc.",
+         "Iron Mountain": "Iron Mountain Incorporated", "Applied Digital": "Applied Digital Corporation", "Cipher Mining": "Cipher Digital Inc. (formerly Cipher Mining)"}
 CAPEX = ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets", "PaymentsForCapitalImprovements",
          "PaymentsToAcquireAndDevelopRealEstate", "PaymentsToDevelopRealEstateAssets"]
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"]
@@ -99,7 +103,7 @@ def main():
             print("  not current, left out:", name, t and t[0], years and years[-1]); continue
         last = ca[years[-1]] if years else None
         out[name] = {
-            "entity": d["entityName"].title().replace("Inc.", "Inc.").replace(" Corp", " Corp"), "cik": cik, "ticker": tick, "note": what,
+            "entity": FILER.get(name) or d["entityName"].title(), "cik": cik, "ticker": tick, "note": what,
             "capex_concept": cn, "revenue_concept": rn,
             "years": [{"end": e, "capex": ca[e][0], "revenue": ra.get(e, (None,))[0], "accn": ca[e][1], "form": ca[e][2]} for e in years],
             "quarters": [{"end": e, "capex": v, "revenue": rq.get(e)} for e, v in list(cq.items())[-12:]],

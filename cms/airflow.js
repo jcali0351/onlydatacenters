@@ -51,7 +51,7 @@
     const cv = host.querySelector("canvas"), cx = cv.getContext("2d");
     const S = { tool: "rack", kw: 10, sup: 110, st: 18 };
     let g = layout("aisles");
-    const T = new Float32Array(N), T2 = new Float32Array(N), P = new Float32Array(N), src = new Float32Array(N), U = new Float32Array(N), V = new Float32Array(N);
+    const reg = new Int32Array(N), K = new Float32Array(N), T = new Float32Array(N), T2 = new Float32Array(N), P = new Float32Array(N), src = new Float32Array(N), U = new Float32Array(N), V = new Float32Array(N);
     const reset = () => { T.fill(S.st + 6); P.fill(0); };
     reset();
     const img = cx.createImageData(W, H), off = document.createElement("canvas"); off.width = W; off.height = H; const ox = off.getContext("2d");
@@ -72,8 +72,21 @@
       const total = ok.length * flow * S.sup / 100;
       tiles.forEach((c) => (src[c] += total / tiles.length));
       rets.forEach((c) => (src[c] -= total / rets.length));
-      let sum = 0, n = 0; for (let c = 0; c < N; c++) if (!solid(c)) { sum += src[c]; n++; }
-      const mean = sum / n; for (let c = 0; c < N; c++) if (!solid(c)) src[c] -= mean; else src[c] = 0;
+      // balance each sealed-off region on its own (a closed hot aisle can't push more air out than its vents take).
+      // A region that pulls in more than it is given (racks starved of cold air) draws warm air back through the gaps:
+      // modelled as faster mixing with the warm ceiling layer, in proportion to the shortfall.
+      reg.fill(-1); K.fill(0.004);
+      for (let c0 = 0; c0 < N; c0++) if (reg[c0] < 0 && !solid(c0)) {
+        const cells = [c0], intake = { v: 0 }; reg[c0] = c0; let sum = 0;
+        for (let k = 0; k < cells.length; k++) {
+          const c = cells[k]; sum += src[c];
+          for (const o of [-1, 1, -W, W]) { const q = c + o; if (q >= 0 && q < N && reg[q] < 0 && !solid(q)) { reg[q] = c0; cells.push(q); } }
+        }
+        for (const r of ok) if (reg[r.inl] === c0) intake.v += flow;
+        const mean = sum / cells.length, short = intake.v ? Math.max(0, -sum) / intake.v : 0;
+        for (const c of cells) { src[c] -= mean; K[c] = 0.004 + 0.08 * short; }
+      }
+      for (let c = 0; c < N; c++) if (solid(c)) src[c] = 0;
       S.ceil = tiles.length && rets.length ? S.st + DT_RACK * 100 / Math.max(S.sup, 30) : S.st + 30;
       S.flow = flow; S.racks = ok.length; S.tiles = tiles.length; S.rets = rets.length; S.total = total;
     }
@@ -114,7 +127,7 @@
         T[c] = n ? T2[c] + 0.12 * (s / n - T2[c]) : T2[c];
         // the missing third dimension: air warmer than the ceiling layer rises into it, and the ceiling layer slowly
         // mixes back down. The ceiling sits at the mixed return temperature (supply + rack rise scaled by the airflow).
-        T[c] += (T[c] > S.ceil ? -0.035 : -0.004) * (T[c] - S.ceil);
+        T[c] += (T[c] > S.ceil ? -0.035 : -K[c]) * (T[c] - S.ceil);
       }
       for (let c = 0; c < N; c++) if (g[c] === TILE) T[c] = S.st;
       for (const r of racks) if (r.inl >= 0) { T[r.c] = T[r.inl]; T[r.out] = T[r.inl] + DT_RACK; }

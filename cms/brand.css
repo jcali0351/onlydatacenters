@@ -95,3 +95,7 @@ main > .band:not(.dc-globe-band) { background-image: linear-gradient(180deg, #FF
 /* the homepage's stats band (right under the hero) in the logo's electric blue, with the navy stat cards lifted off it */
 main > .hero + .band:has(.dc-stats), main > .band.dc-stats-band { background-color: #0068E8; background-image: linear-gradient(180deg, #0A74F0 0%, #0068E8 45%, #0057C2 100%); }
 main > .hero + .band:has(.dc-stats) .dc-stats > *, main > .band.dc-stats-band .dc-stats > * { box-shadow: 0 10px 28px rgba(0, 24, 64, .35); }
+/* headings in the logo's electric blue; on the dark hero and the globe they stay white */
+html body main :is(h1, h2, h3, h4) { color: #0068E8 !important; }
+html body main :is(.hero, .at-hero, .dc-globe-head) :is(h1, h2, h3, h4) { color: #fff !important; }
+html body main .dc-satcard h3 a { color: inherit; }

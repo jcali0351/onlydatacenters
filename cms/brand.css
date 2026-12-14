@@ -89,3 +89,6 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let th
   .dc-globe { height: 64vh; }
   .dc-globe-head { position: relative; top: auto; left: auto; transform: none; width: auto; padding: 1.6rem 1.25rem 1rem; border-radius: 0; background: #04060c; }
 }
+/* soft vertical gradients on the light sections: each starts white and fades into its own colour (the page's light grey, or
+   the slightly darker grey of alternate sections), so the rhythm stays; the hero and the dark globe keep their own looks */
+main > .band:not(.dc-globe-band) { background-image: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 100%); }

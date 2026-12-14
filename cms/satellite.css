@@ -22,3 +22,17 @@
 .dc-satcard p { margin: 0 .8rem .8rem; font-size: .82rem; color: #5B6B7B; }
 @media (prefers-reduced-motion: reduce) { .dc-sat .stage img { transition: none; } }
 .dc-satrec { scroll-margin-top: 96px; }
+/* "Then and now": the first picture under the latest, cut at the handle */
+.dc-satcmp { margin: 2rem 0 1.5rem; }
+.dc-satcmp h3 { margin: 0 0 .8rem; }
+.dc-satcmp .stage { position: relative; width: 100%; overflow: hidden; border-radius: 12px; background: #1B2733; touch-action: pan-y; }
+.dc-satcmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dc-satcmp .lab { position: absolute; top: .6rem; padding: .2rem .55rem; border-radius: 6px; background: rgba(13, 27, 42, .78); color: #fff; font-weight: 700; font-size: .85rem; pointer-events: none; }
+.dc-satcmp .lab.l { left: .6rem; } .dc-satcmp .lab.r { right: .6rem; }
+.dc-satcmp .bar { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.dc-satcmp .bar b { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #0068E8; border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.dc-satcmp .bar b::before, .dc-satcmp .bar b::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border: 5px solid transparent; }
+.dc-satcmp .bar b::before { left: 4px; border-right-color: #fff; } .dc-satcmp .bar b::after { right: 4px; border-left-color: #fff; }
+.dc-satcmp input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.dc-satcmp input[type=range]:focus-visible + * , .dc-satcmp .stage:focus-within .bar b { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-satcmp figcaption { margin-top: .5rem; font-size: .8rem; color: #5B6B7B; }

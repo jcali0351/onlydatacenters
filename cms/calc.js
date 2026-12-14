@@ -72,8 +72,8 @@
       // parameter for weights, gradients and optimizer state, plus ~20% for activations; the bare minimum to hold the model
       const bytes = train ? P * 16 * 1.2 : P * f.prec.value * 1.2, n = Math.max(1, Math.ceil(bytes / (G.mem * 1e9)));
       const servers = Math.ceil(n / 8), gpus = servers * 8, kw = servers * (8 * G.w * 1.35) / 1000, racks = Math.ceil(kw / f.rk.value);
-      res.innerHTML = out([[fmt(bytes / 1e9, 0) + " GB", "of GPU memory needed at the least"], [fmt(n), "GPUs to hold it"], [fmt(servers), "8-GPU servers (" + fmt(gpus) + " GPUs)"],
-        [fmt(kw, 0) + " kW", "for those servers (GPUs + ~35% for CPUs, memory, network, fans)"], [fmt(racks), "racks"], [fmt(kw * 8760 / HOME_KWH_YEAR, 0), "U.S. homes use as much in a year"]]) +
+      res.innerHTML = out([[fmt(bytes / 1e9, 0) + " GB", "of GPU memory needed at the least"], [fmt(n), "GPUs to hold it"], [fmt(servers), "8-GPU server" + (servers === 1 ? "" : "s") + " (" + fmt(gpus) + " GPUs)"],
+        [fmt(kw, 0) + " kW", "for those servers (GPUs + ~35% for CPUs, memory, network, fans)"], [fmt(racks), racks === 1 ? "rack" : "racks"], [fmt(kw * 8760 / HOME_KWH_YEAR, 0), "U.S. homes use as much in a year"]]) +
         '<p class="dc-small">' + (train ? "The minimum to hold one copy in training. Real frontier training runs use thousands to hundreds of thousands of GPUs to finish in weeks, not years: the AI campuses on this site are built for that." :
           "The minimum to hold the model once. Serving many users takes many copies, and long conversations need more memory for the KV cache.") +
         " GPU memory and power are the makers' published figures, rounded.</p>";

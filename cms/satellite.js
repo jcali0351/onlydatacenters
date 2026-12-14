@@ -59,6 +59,24 @@
     return fig;
   }
 
+  // "Then and now": the first and the latest picture on top of each other, with a handle to drag between them (a range
+  // input over the picture does the work, so it also answers to the keyboard and to touch)
+  function compare(rec) {
+    const fr = rec.frames, a = fr[0], b = fr[fr.length - 1];
+    const fig = document.createElement("figure");
+    fig.className = "dc-satcmp";
+    fig.innerHTML = '<h3>Then and now</h3><div class="stage" style="aspect-ratio:' + b.w + "/" + b.h + '">' +
+      '<img class="then" alt="' + esc(rec.name) + " from space, " + esc(when(a.date)) + '" src="' + BASE + esc(a.file) + '" loading="lazy" decoding="async">' +
+      '<img class="now" alt="' + esc(rec.name) + " from space, " + esc(when(b.date)) + '" src="' + BASE + esc(b.file) + '" loading="lazy" decoding="async">' +
+      '<span class="lab l">' + esc(when(a.date)) + '</span><span class="lab r">' + esc(when(b.date)) + '</span><i class="bar" aria-hidden="true"><b></b></i>' +
+      '<input type="range" min="0" max="100" value="50" step="0.5" aria-label="Slide between ' + esc(when(a.date)) + " and " + esc(when(b.date)) + '"></div>' +
+      "<figcaption>Drag across the picture: " + esc(when(a.date)) + " on the left, " + esc(when(b.date)) + " on the right.</figcaption>";
+    const range = fig.querySelector("input"), now = fig.querySelector(".now"), bar = fig.querySelector(".bar");
+    const set = () => { const v = range.value; now.style.clipPath = "inset(0 0 0 " + v + "%)"; bar.style.left = v + "%"; };
+    range.addEventListener("input", set); set();
+    return fig;
+  }
+
   // ------------------------------------------------------------------ AI campus records
   document.addEventListener("dc:record", (ev) => {
     const { r, host } = ev.detail;
@@ -70,6 +88,7 @@
       sec.className = "dc-satrec"; sec.id = "from-space";
       sec.innerHTML = "<h2>Seen from space</h2><p>The same patch of ground photographed by the European Sentinel-2 satellites, one clear day each year and then every six months. Press play to watch the campus appear.</p>";
       sec.appendChild(player(rec, { start: "first" }));
+      sec.appendChild(compare(rec));
       const h = [...host.querySelectorAll("h2")].find((x) => /^(How it was built|Sources)$/i.test(x.textContent.trim()));
       if (h) h.before(sec); else host.appendChild(sec);
       if (location.hash === "#from-space") requestAnimationFrame(() => sec.scrollIntoView({ block: "start" }));

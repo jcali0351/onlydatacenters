@@ -58,6 +58,7 @@
     });
   }
   function boot() {
+    const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");   // the blue stats band, for browsers without :has()
     globes();
     submenus();
     const img = document.querySelector(".top .brand img");

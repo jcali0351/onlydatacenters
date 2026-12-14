@@ -10,7 +10,7 @@
   const SUB = {
     "ai-hub": [["AI hub overview", "ai-hub"], ["Inside a data center", "inside"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"],
       ["Who owns the compute", "compute"], ["Calculators", "calculators"], ["Glossary", "glossary"]],
-    ai: [["All AI campuses", "ai"], ["From space", "satellite"]],
+    ai: [["All AI campuses", "ai"], ["From space", "satellite"], ["3D campus builder", "campus-3d"]],
     places: [["All places", "places"], ["What's near me", "near"], ["Companies", "companies"]],
     pipeline: [["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"]],
   };

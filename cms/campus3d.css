@@ -1,0 +1,18 @@
+/* ===================== ONLY DATA CENTERS: THE 3D CAMPUS BUILDER (script: cms/campus3d.js) ===================== */
+.dc-c3-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem 1.1rem; padding: 1.1rem; border: 1px solid #DCE3EA; border-radius: 12px 12px 0 0; background: #fff; }
+.dc-c3-form label { display: flex; flex-direction: column; gap: .35rem; font-size: .8rem; font-weight: 700; color: #3C4B5A; }
+.dc-c3-form label b { color: #0068E8; font-weight: 800; margin-left: .25rem; }
+.dc-c3-form select { font: inherit; font-size: .92rem; font-weight: 400; padding: .5rem .6rem; border: 1px solid #C5D0DB; border-radius: 8px; background: #fff; }
+.dc-c3-form input[type=range] { accent-color: #0068E8; }
+.dc-c3-stage { position: relative; height: min(78vh, 760px); border-radius: 0 0 12px 12px; overflow: hidden; background: #bfd3e6; touch-action: none; cursor: grab; }
+.dc-c3-stage:active { cursor: grabbing; } .dc-c3-stage:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-c3-stage canvas { display: block; width: 100%; height: 100%; }
+.dc-c3-hudbtn { position: absolute; top: .75rem; right: .75rem; font: inherit; font-size: .8rem; font-weight: 700; padding: .4rem .8rem; border-radius: 8px; border: 0; background: rgba(13, 27, 42, .75); color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
+.dc-c3-hud { position: absolute; top: 3.2rem; right: .75rem; width: min(290px, calc(100% - 1.5rem)); padding: .9rem 1rem; border-radius: 10px; background: rgba(13, 27, 42, .82); color: #E6EEF5; font-size: .82rem; backdrop-filter: blur(8px); }
+.dc-c3-hud dl { margin: 0; display: grid; gap: .45rem; } .dc-c3-hud div { display: flex; justify-content: space-between; gap: .75rem; }
+.dc-c3-hud dt { color: #93A4B5; } .dc-c3-hud dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.dc-c3-hud p { margin: .7rem 0 0; color: #93A4B5; font-size: .74rem; }
+.dc-c3-tip { position: absolute; left: .75rem; bottom: .6rem; margin: 0; padding: .3rem .6rem; border-radius: 6px; background: rgba(255, 255, 255, .8); color: #3C4B5A; font-size: .76rem; pointer-events: none; }
+.dc-c3-load { position: absolute; inset: 0; display: grid; place-items: center; color: #3C4B5A; font-weight: 700; }
+.dc-3dlink { display: inline-block; margin: .9rem 0 0 .5rem; padding: .5rem 1rem; border-radius: 8px; background: #002870; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
+.dc-3dlink:hover { background: #0068E8; }

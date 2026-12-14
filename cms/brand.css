@@ -104,3 +104,19 @@ html body main .dc-satcard h3 a { color: inherit; }
    (the heading shrinks to its text so the rule can match it) */
 .band > .wrap > h2 { width: fit-content; max-width: 100%; }
 .band > .wrap > h2::after { width: 100%; height: 1px; margin-top: 14px; border-radius: 0; background: #D3DBE4; }
+/* card rows: room between a section's heading rule and its cards; each card's body fills the card and its button sits on
+   the bottom edge, so the buttons line up whatever the text length */
+.band > .wrap > h2 { margin-bottom: 2.1rem; }
+.tw-cols-cards > .tw-col > .tw-col-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: 1.5rem 1.5rem 1.6rem; }
+.tw-cols-cards > .tw-col > .tw-col-body > h3 { margin: 0 0 .65rem; }
+.tw-cols-cards > .tw-col > .tw-col-body > :last-child { margin-top: auto; padding-top: 1.1rem; }
+/* more breathing room in every table and list */
+html body main :is(.dc-table, .dc-co-q, .dc-co-camps, .dc-dl) td { padding-top: .85rem; padding-bottom: .85rem; }
+html body main :is(.dc-table, .dc-co-q, .dc-co-camps, .dc-dl) th { padding-top: .8rem; padding-bottom: .8rem; }
+html body main .dc-facts :is(th, td) { padding-top: .8rem; padding-bottom: .8rem; }
+html body main .dc-debate-table :is(th, td) { padding-top: 1.05rem; padding-bottom: 1.05rem; }
+html body main :is(.dc-near, .dc-seo-list) li { padding-top: .65rem; padding-bottom: .65rem; }
+html body main .dc-quarters li { padding-top: .5rem; padding-bottom: .5rem; }
+html body main .dc-ni { padding-top: .9rem; padding-bottom: .9rem; }
+html body main .dc-race { gap: .75rem; }
+html body main .dc-timeline li { padding-bottom: 1.4rem; }

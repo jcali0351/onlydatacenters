@@ -1,0 +1,17 @@
+/* ===================== ONLY DATA CENTERS: CITE THIS RECORD (script: cms/cite.js) ===================== */
+.dc-cite { margin: 1.5rem 0; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; }
+.dc-cite summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; color: #002870; }
+.dc-cite summary:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-cite-f { display: grid; grid-template-columns: 90px 1fr auto; gap: .75rem; align-items: center; padding: .7rem 1rem; border-top: 1px solid #E6ECF1; }
+.dc-cite-f span { font-size: .78rem; font-weight: 700; color: #5B6B7B; text-transform: uppercase; letter-spacing: .04em; }
+.dc-cite-f pre { margin: 0; padding: .55rem .7rem; border-radius: 6px; background: #F4F7FA; font: .8rem/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.dc-cite-f button { font: inherit; font-size: .82rem; font-weight: 700; padding: .4rem .8rem; border: 1px solid #0068E8; border-radius: 6px; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-cite-f button:hover { background: #EEF5FF; }
+.dc-cite .dc-small { padding: 0 1rem .8rem; margin: 0; }
+@media (max-width: 600px) { .dc-cite-f { grid-template-columns: 1fr; } }
+/* the cooling verdict in "Right now at the site" (live() in cms/dc.js) */
+.dc-cool { padding: .75rem 1rem; border-radius: 10px; border-left: 4px solid; margin: .5rem 0 1rem; font-size: .92rem; }
+.dc-cool b { display: block; font-size: 1.05rem; margin-bottom: .15rem; }
+.dc-cool-free { background: #ECFDF5; border-color: #10B981; color: #064E3B; }
+.dc-cool-assist { background: #EFF6FF; border-color: #0068E8; color: #0B2A55; }
+.dc-cool-mech { background: #FFF7ED; border-color: #F97316; color: #7C2D12; }

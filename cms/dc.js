@@ -368,10 +368,16 @@
     fetch("https://api.open-meteo.com/v1/forecast?latitude=" + r.lat + "&longitude=" + r.lon + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,is_day&timezone=auto")
       .then((x) => x.json()).then((j) => {
         const c = j.current; if (!c) throw 0;
-        const t = c.temperature_2m, f = Math.round(t * 9 / 5 + 32);
-        const note = t <= 18 ? "Cool enough that outside air alone could cool many data centers (\"free cooling\")." : t <= 27 ? "Mild: within the 18–27 °C range recommended for server intake air, so cooling works moderately." : "Hot: cooling systems are working hard right now.";
-        box.innerHTML = "<h3>Right now at the site</h3><div class=\"dc-prices\"><div><small>Temperature</small><b>" + fmt(t, 0) + " °C</b><span>" + f + " °F</span></div><div><small>Humidity</small><b>" + fmt(c.relative_humidity_2m) +
-          "%</b><span>relative</span></div><div><small>Wind</small><b>" + fmt(c.wind_speed_10m) + "</b><span>km/h</span></div></div><p>" + note + '</p><div class="dc-gb"></div><p class="dc-small">Live weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. The 18–27 °C range is ASHRAE\'s recommendation for data center intake air.</p>';
+        const t = c.temperature_2m, f = Math.round(t * 9 / 5 + 32), rh = c.relative_humidity_2m;
+        // wet-bulb temperature from temperature and humidity (Stull 2011): what evaporative cooling can reach
+        const wb = t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.676331) + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh) - 4.686035;
+        const mode = t <= 18 ? ["free", "Free cooling", "Outside air alone can keep servers within the recommended 18–27 °C intake range: an economizer can do the work, with chillers resting."]
+          : wb <= 21 ? ["assist", "Evaporative assist", "Too warm for outside air alone, but dry enough that evaporating water can cool it (using water); chillers help on the hottest hours."]
+          : ["mech", "Chillers carrying the load", "Hot or humid enough that mechanical chillers are doing most of the cooling right now, which takes more electricity."];
+        box.innerHTML = "<h3>Right now at the site</h3><p class=\"dc-cool dc-cool-" + mode[0] + "\"><b>" + mode[1] + "</b> " + mode[2] + "</p>" +
+          "<div class=\"dc-prices\"><div><small>Temperature</small><b>" + fmt(t, 0) + " °C</b><span>" + f + " °F</span></div><div><small>Humidity</small><b>" + fmt(rh) +
+          "%</b><span>relative</span></div><div><small>Wet bulb</small><b>" + fmt(wb, 0) + " °C</b><span>what evaporation can reach</span></div><div><small>Wind</small><b>" + fmt(c.wind_speed_10m) + "</b><span>km/h</span></div></div>" +
+          '<div class="dc-gb"></div><p class="dc-small">Live weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. A rough guide for an air-cooled hall using ASHRAE\'s recommended 18–27 °C intake range: each site\'s design differs, and liquid-cooled AI halls can use outside air at much higher temperatures.</p>';
         if (r.cc === "GB") fetch("https://api.carbonintensity.org.uk/intensity").then((x) => x.json()).then((k) => { const d = k.data && k.data[0]; if (!d) return;
           $(".dc-gb", box).innerHTML = "<p>Great Britain's grid right now: <b>" + (d.intensity.actual || d.intensity.forecast) + " g CO₂/kWh</b> (" + esc(d.intensity.index) + '), from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">National Energy System Operator</a>.</p>'; }).catch(() => {});
       }).catch(() => { box.innerHTML = "<h3>Right now at the site</h3><p class=\"dc-small\">Live weather isn't available right now.</p>"; });

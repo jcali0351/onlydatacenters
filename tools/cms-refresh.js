@@ -9,7 +9,7 @@
   const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;
   const say = (m) => { LOG.push(m); console.log("[ODC-REFRESH]", m); };
   const TPL = "only-data-centers";
-  const FILES = { AIHUB: "ai", PIPE: "pipeline", BRAND: "brand", PHOTO: "photos", SAT: "satellite", CO: "company", LOGO: "logos", DATA: "data", NEAR: "near", CALC: "calc", CMP: "compare" };
+  const FILES = { AIHUB: "ai", PIPE: "pipeline", BRAND: "brand", PHOTO: "photos", SAT: "satellite", CO: "company", LOGO: "logos", DATA: "data", NEAR: "near", CALC: "calc", CMP: "compare", CITE: "cite" };
   async function api(method, url, body) {
     for (let i = 0; i < 5; i++) {
       const r = await fetch(url, { method, headers: { "X-Tenshi": "1", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
@@ -29,6 +29,9 @@
       const name = m[1];
       parts.push(FILES[name] ? "/* " + name + "-START */\n" + await raw("cms/" + FILES[name] + "." + ext) + "\n/* " + name + "-END */" : m[0]);
     }
+    // blocks this script knows that the template doesn't have yet are added at the end
+    const have = new Set([...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\//g)].map((m) => m[1]));
+    for (const [name, file] of Object.entries(FILES)) if (!have.has(name)) parts.push("/* " + name + "-START */\n" + await raw("cms/" + file + "." + ext) + "\n/* " + name + "-END */");
     await api("PUT", "/api/templates/" + TPL + "/file", { path, text: parts.join("\n") + "\n" });
     say(path + ": base + " + (parts.length - 1) + " blocks");
   }

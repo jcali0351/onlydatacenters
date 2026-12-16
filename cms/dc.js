@@ -74,8 +74,8 @@
   // ------------------------------------------------------------------ filters shared by the map and the directory
   // /* === sprint-2: search === */
   // Forgiving match on the fields a site actually has: name, company, town, county, state, country.
-  // Words under 4 letters must match a whole token. A multi-word state name matches as a phrase,
-  // so "virginia" does not match West Virginia unless the query also says "west".
+  // Words under 4 letters match the start of a token, not the middle: "ash" matches Ashburn, not Washington.
+  // A multi-word state name matches as a phrase, so "virginia" does not match West Virginia unless the query also says "west".
   const US_WORD_OWNERS = {};
   Object.values(US).forEach((name) => {
     const seen = new Set(fold(name).split(/[^a-z0-9]+/).filter((w) => w.length > 1));
@@ -136,11 +136,11 @@
   }
   function wordHit(rec, word) {
     if (rec._set.has(word)) return true;
-    if (word.length < 4) return false;
     const toks = rec._toks;
     for (let i = 0; i < toks.length; i++) {
       const t = toks[i];
       if (t.indexOf(" ") >= 0) continue;
+      if (word.length < 4) { if (t.startsWith(word)) return true; continue; }
       if (t.startsWith(word) || (t.length > word.length && t.includes(word))) return true;
     }
     if (word.length < 5) return false;

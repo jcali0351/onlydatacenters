@@ -131,8 +131,8 @@
   function menu() {
     const host = document.querySelector("header .top-in") || document.querySelector("header");
     const box = document.createElement("div"); box.className = "dc-i18n dc-lang";
-    box.innerHTML = '<button type="button" class="dc-lang-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5S14.8 18.6 12 21.5M12 2.5C9.2 5.4 7.8 8.5 7.8 12s1.4 6.6 4.2 9.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><b>EN</b></button>' +
-      '<div class="dc-lang-list" role="menu" hidden>' + LANGS.map(([c, n]) => '<button type="button" role="menuitemradio" lang="' + c + '" data-l="' + c + '">' + n + "</button>").join("") + "</div>";
+    box.innerHTML = '<button type="button" class="dc-lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="dc-lang-menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5S14.8 18.6 12 21.5M12 2.5C9.2 5.4 7.8 8.5 7.8 12s1.4 6.6 4.2 9.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><b>EN</b></button>' +
+      '<div class="dc-lang-list" id="dc-lang-menu" role="menu" aria-label="Languages" hidden>' + LANGS.map(([c, n]) => '<button type="button" role="menuitemradio" lang="' + c + '" data-l="' + c + '">' + n + "</button>").join("") + "</div>";
     if (host) host.appendChild(box); else { box.classList.add("dc-lang-float"); document.body.appendChild(box); }
     btn = box.querySelector(".dc-lang-btn"); list = box.querySelector(".dc-lang-list");
     const open = (v) => { list.hidden = !v; btn.setAttribute("aria-expanded", v ? "true" : "false"); };

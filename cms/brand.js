@@ -25,7 +25,7 @@
       a.parentNode.insertBefore(dd, a);
       dd.appendChild(a);
       const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "dd-btn"; btn.setAttribute("aria-expanded", "false");
+      btn.type = "button"; btn.className = "dd-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-haspopup", "true");
       btn.setAttribute("aria-label", "More in " + a.textContent.trim()); btn.setAttribute("aria-controls", "dd-" + i);
       btn.innerHTML = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       const menu = document.createElement("div");
@@ -35,9 +35,131 @@
       if (items.some(([, p]) => p === here)) a.setAttribute("aria-current", "page");
       const set = (open) => { dd.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
       btn.addEventListener("click", (e) => { e.stopPropagation(); set(!dd.classList.contains("open")); });
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown") return;
+        e.preventDefault(); set(true);
+        const first = menu.querySelector("a"); if (first) first.focus();
+      });
       document.addEventListener("click", (e) => { if (!dd.contains(e.target)) set(false); });
-      dd.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); btn.focus(); } });
+      dd.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        e.stopPropagation(); set(false); btn.focus();
+      });
     });
+  }
+  // the phone menu. site.js already toggles .open and aria-expanded on the Menu button; this only follows that state.
+  // Keyboard open moves focus into the list. Escape closes it (a submenu consumes Escape first). A click outside closes it.
+  function phoneMenu() {
+    const btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
+    if (!btn || !menu) return;
+    const OPEN = "Open menu", CLOSE = "Close menu";
+    const label = (open) => btn.setAttribute("aria-label", open ? CLOSE : OPEN);
+    const veil = (open) => {
+      document.body.classList.toggle("dc-nav-open", open);
+      document.querySelectorAll("main, footer, .odc-global-subbar").forEach((el) => { try { el.inert = open; } catch (err) {} });
+    };
+    label(menu.classList.contains("open"));
+    // setTimeout so this runs after site.js has toggled .open, whichever listener was registered first
+    btn.addEventListener("click", () => {
+      setTimeout(() => {
+        const open = menu.classList.contains("open");
+        veil(open); label(open);
+        if (!open) return;
+        const first = menu.querySelector("a, button"); if (first) first.focus();
+      }, 0);
+    });
+    menu.addEventListener("click", (e) => {
+      if (!e.target.closest("a")) return;
+      menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); veil(false); label(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (!menu.classList.contains("open") || btn.contains(e.target) || menu.contains(e.target)) return;
+      menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); veil(false); label(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !menu.classList.contains("open")) return;
+      menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); veil(false); label(false); btn.focus();
+    });
+  }
+  // wide tables scroll inside their own box. The directory already uses .dc-tablewrap; anything else gets .dc-hscroll.
+  function scrollTables() {
+    const HINT = "Scroll sideways for more columns";
+    const hostOf = (table) => table.closest(".dc-tablewrap, .dc-hscroll, .dc-cmp-wrap");
+    function mark(el) {
+      if (!el || !el.isConnected) return;
+      const wide = el.scrollWidth > el.clientWidth + 1;
+      el.classList.toggle("is-wide", wide);
+      const next = el.nextElementSibling;
+      if (!wide) {
+        if (next && next.classList.contains("dc-hscroll-hint")) next.remove();
+        return;
+      }
+      if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+      if (!el.getAttribute("role")) el.setAttribute("role", "group");
+      if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", "Scrollable table");
+      if (!el.__odcRO && "ResizeObserver" in window) { el.__odcRO = new ResizeObserver(() => mark(el)); el.__odcRO.observe(el); }
+      if (next && next.classList.contains("dc-hscroll-hint")) return;
+      const p = document.createElement("p"); p.className = "dc-hscroll-hint"; p.textContent = HINT;
+      el.insertAdjacentElement("afterend", p);
+    }
+    let queued = false;
+    function scan() {
+      queued = false;
+      document.querySelectorAll("main table").forEach((table) => {
+        if (hostOf(table)) return;
+        const wrap = document.createElement("div"); wrap.className = "dc-hscroll";
+        table.parentNode.insertBefore(wrap, table); wrap.appendChild(table);
+      });
+      document.querySelectorAll(".dc-tablewrap, .dc-hscroll, .dc-cmp-wrap").forEach(mark);
+    }
+    const kick = () => { if (!queued) { queued = true; requestAnimationFrame(scan); } };
+    kick();
+    if ("MutationObserver" in window) new MutationObserver((ms) => {
+      if (ms.some((m) => !(m.target.closest && m.target.closest(".leaflet-container")))) kick();
+    }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", kick);
+  }
+  // icon-only controls that never got a name: a title, a known map class, or a single symbol.
+  function nameIcons() {
+    const known = { "leaflet-control-zoom-in": "Zoom in", "leaflet-control-zoom-out": "Zoom out" };
+    const pass = (root) => {
+      const scope = root && root.querySelectorAll ? root : document;
+      const els = [...scope.querySelectorAll("button, a")];
+      if (root && root.matches && root.matches("button, a")) els.unshift(root);
+      els.forEach((el) => {
+        if (el.getAttribute("aria-label") || el.getAttribute("aria-labelledby")) return;
+        const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (text.length > 1) return;
+        const title = el.getAttribute("title");
+        if (title) { el.setAttribute("aria-label", title); return; }
+        for (const cls of el.classList) if (known[cls]) { el.setAttribute("aria-label", known[cls]); return; }
+        if (text === "×" || text === "✕") el.setAttribute("aria-label", "Close");
+        else if (text === "+") el.setAttribute("aria-label", "Zoom in");
+        else if (text === "−" || text === "-" || text === "–") el.setAttribute("aria-label", "Zoom out");
+      });
+    };
+    pass(document);
+    if ("MutationObserver" in window) new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1 || (n.closest && n.closest(".leaflet-pane"))) return;
+      pass(n);
+    }))).observe(document.body, { childList: true, subtree: true });
+  }
+  // skip-to-content lands under the sticky header unless the scroll is shortened by the header's height, and the target has to take focus.
+  function skipLink() {
+    const skip = document.querySelector("a.skip"); if (!skip) return;
+    skip.addEventListener("click", (e) => {
+      const t = document.querySelector(skip.getAttribute("href") || ""); if (!t) return;
+      e.preventDefault();
+      if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+      const bar = document.querySelector("header.top");
+      const y = t.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+      t.focus({ preventScroll: true });
+    });
+  }
+  function barHeight() {
+    const h = document.querySelector("header.top"); if (!h) return;
+    document.documentElement.style.setProperty("--odc-bar", h.offsetHeight + "px");
   }
   // 3. The homepage globe: World Pulse in its data centre mode (tenshisystems.com/viz/world-pulse.html?embed&dc), put into
   //    .dc-globe here because the CMS only lets YouTube, Vimeo and map iframes through. It loads when it nears the screen,
@@ -60,8 +182,13 @@
   }
   function boot() {
     const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");   // the blue stats band, for browsers without :has()
+    barHeight(); window.addEventListener("resize", barHeight);
     globes();
     submenus();
+    phoneMenu();
+    skipLink();
+    scrollTables();
+    nameIcons();
     const img = document.querySelector(".top .brand img");
     if (!img) return;
     img.alt = "Only Data Centers";

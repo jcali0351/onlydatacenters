@@ -12,6 +12,22 @@
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function slHtml(id, name, cc) {
+    if (!window.ODCShortlist || !id) return "";
+    const on = !!window.ODCShortlist.has(id);
+    const key = on ? "shortlist.in" : "shortlist.add", en = on ? "In your shortlist" : "Add to shortlist";
+    let label = en;
+    try {
+      if (typeof window.dcT === "function") {
+        const byKey = window.dcT(key);
+        if (byKey && byKey !== key) label = byKey;
+        else { const byEn = window.dcT(en); if (byEn && byEn !== en) label = byEn; }
+      }
+    } catch (e) {}
+    let attrs = ' type="button" class="dc-slbtn' + (on ? " on" : "") + '" data-sl="' + esc(id) + '" data-sl-name="' + esc(name || "") + '"';
+    if (cc != null) attrs += ' data-sl-cc="' + esc(cc) + '"';
+    return "<button" + attrs + ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  }
   const fmt = (n, d) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d == null ? 0 : d });
   const mw = (v) => !v ? "—" : v >= 1000 ? fmt(v / 1000, v >= 10000 ? 1 : 2) + " GW" : fmt(v) + " MW";
   const GH = "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/news/";
@@ -95,8 +111,8 @@
           '<span><i style="--c:#FBBF24"></i>Being built or expanded</span><span class="cc-lg-proj" hidden><i class="sq" style="--c:#4ADE80"></i>Proposed project in the news</span><span class="cc-qcount" hidden></span></div>') +
         panel("cc-news", "Latest news", ["news.html", "All the news"], '<ul class="cc-newslist"><li class="dc-small">Loading the news…</li></ul>') +
         panel("cc-next", "AI power coming online next", ["pipeline.html", "The pipeline"],
-          next.length ? '<ol class="cc-list">' + next.slice(0, 7).map((n) => '<li><time>' + new Date(n.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric" }) + '</time><a href="' +
-            site(rows.find((r) => r.ai && Math.abs(r.lat - n.e.lat) < 0.05 && Math.abs(r.lon - n.e.lon) < 0.05)?.id || "") + '">' + esc(n.e.name) + "</a><b>+" + mw(n.add) + "</b><small>" + esc(n.e.owner && n.e.owner[0] ? n.e.owner[0].name : "") + " · " + esc(n.e.country) + "</small></li>").join("") + "</ol>" +
+          next.length ? '<ol class="cc-list">' + next.slice(0, 7).map((n) => { const row = rows.find((r) => r.ai && Math.abs(r.lat - n.e.lat) < 0.05 && Math.abs(r.lon - n.e.lon) < 0.05); return '<li><time>' + new Date(n.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric" }) + '</time><a href="' +
+            site((row && row.id) || "") + '">' + esc(n.e.name) + "</a>" + slHtml(row && row.id, (row && row.name) || n.e.name, row && row.cc) + "<b>+" + mw(n.add) + "</b><small>" + esc(n.e.owner && n.e.owner[0] ? n.e.owner[0].name : "") + " · " + esc(n.e.country) + "</small></li>"; }).join("") + "</ol>" +
             '<p class="dc-small">Epoch AI\'s projections from announced plans, permits and satellite images: dates slip, and some never happen.</p>' : '<p class="dc-small">No projected step-ups after today.</p>') +
         panel("cc-aic", "Where the AI power is going", ["ai.html", "The AI campuses"],
           bars(aiC.map(([k, o]) => [cn(k), o.plan, placeU(k), fmt(o.n) + (o.n === 1 ? " campus" : " campuses") + " · " + mw(o.now) + " today"]), aiC[0] ? aiC[0][1].plan : 1, mw) +
@@ -188,7 +204,7 @@
           if (!q) { findOut.innerHTML = ""; return; }
           if (!hits.length) { findOut.innerHTML = '<p class="cc-find-empty">No site matches this search.</p>'; return; }
           findOut.innerHTML = "<b>" + fmt(hits.length) + "</b> " + (hits.length === 1 ? "site" : "sites") +
-            '<ul class="cc-find-list">' + hits.slice(0, 6).map(({ r }) => '<li><a href="' + site(r.id) + '">' + esc(r.name) + "<small>" + esc(r.op || "Company unknown") + (where(r) ? " · " + esc(where(r)) : "") + "</small></a></li>").join("") + "</ul>" +
+            '<ul class="cc-find-list">' + hits.slice(0, 6).map(({ r }) => '<li><a href="' + site(r.id) + '">' + esc(r.name) + "<small>" + esc(r.op || "Company unknown") + (where(r) ? " · " + esc(where(r)) : "") + "</small></a>" + slHtml(r.id, r.name, r.cc) + "</li>").join("") + "</ul>" +
             '<a href="directory.html?q=' + encodeURIComponent(q) + '">Open the full list in the directory</a>';
         }
         paintSites = paint;

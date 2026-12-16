@@ -28,13 +28,22 @@
   if (!(await (await fetch("/templates")).text()).includes('/templates/' + TPL + '"')) say("template " + (await api("POST", "/api/templates", { name: "Only Data Centers", from: "atlas" })).id);
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   // keep any labelled feature blocks (/* NAME-START */ ... /* NAME-END */) other sessions added to the template
+  const block = (live, name, body) => {
+    const re = new RegExp("/\\* " + name + "-START \\*/[\\s\\S]*?/\\* " + name + "-END \\*/");
+    const b = "/* " + name + "-START */\n" + body + "\n/* " + name + "-END */";
+    return re.test(live) ? live.replace(re, () => b) : live.trimEnd() + "\n" + b + "\n";
+  };
   const withBlocks = async (path, base) => {
     const live = await (await fetch("/t/" + TPL + "/" + path, { cache: "no-store" })).text();
     const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].map((m) => m[0]);
     return [base].concat(blocks).join("\n") + "\n";
   };
-  await put("style.css", await withBlocks("style.css", atlasCss + "\n" + await (await raw("cms/dc.css")).text()));
-  await put("site.js", await withBlocks("site.js", atlasJs + "\n" + await (await raw("cms/dc.js")).text()));
+  for (const [path, ext] of [["style.css", "css"], ["site.js", "js"]]) {
+    const atlas = path === "style.css" ? atlasCss : atlasJs;
+    let live = await withBlocks(path, atlas + "\n" + await (await raw("cms/dc." + ext)).text());
+    live = block(live, "HOME", await (await raw("cms/home." + ext)).text());
+    await put(path, live);
+  }
   for (const f of ["leaflet.js", "leaflet.css"]) {
     const r = await fetch("https://unpkg.com/leaflet@1.9.4/dist/" + f); if (!r.ok) throw new Error("leaflet " + f + " " + r.status);
     await put("vendor/" + f, "/* Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com */\n" + await r.text());

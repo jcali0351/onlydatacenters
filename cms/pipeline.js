@@ -14,6 +14,22 @@
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function slHtml(id, name, cc) {
+    if (!window.ODCShortlist || !id) return "";
+    const on = !!window.ODCShortlist.has(id);
+    const key = on ? "shortlist.in" : "shortlist.add", en = on ? "In your shortlist" : "Add to shortlist";
+    let label = en;
+    try {
+      if (typeof window.dcT === "function") {
+        const byKey = window.dcT(key);
+        if (byKey && byKey !== key) label = byKey;
+        else { const byEn = window.dcT(en); if (byEn && byEn !== en) label = byEn; }
+      }
+    } catch (e) {}
+    let attrs = ' type="button" class="dc-slbtn' + (on ? " on" : "") + '" data-sl="' + esc(id) + '" data-sl-name="' + esc(name || "") + '"';
+    if (cc != null) attrs += ' data-sl-cc="' + esc(cc) + '"';
+    return "<button" + attrs + ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  }
   const fmt = (n, d) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d == null ? 0 : d });
   const mw = (v) => !v ? "—" : v >= 1000 ? fmt(v / 1000, 2) + " GW" : fmt(v) + " MW";
   const NEWS = "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/news/news.json";
@@ -121,6 +137,13 @@
       const rowOf = (e) => byId[idOf[e.name]] || byId[e.slug] || null;
       const countryHref = (name) => { const cc = ccOfName[name]; return (cc && PAGES.country && PAGES.country[cc]) || ""; };
       const link = (e) => facilityHref(e, rowOf(e), PAGES);
+      const slCampus = (e) => {
+        const row = rowOf(e);
+        const id = (row && row.id) || (e && e.slug && PAGES.site && PAGES.site[e.slug] ? e.slug : "");
+        const href = link(e);
+        if (!id || !href || href === "ai.html") return "";
+        return slHtml(id, e.name, row ? row.cc : undefined);
+      };
       const ownerBit = (e, row) => {
         const owner = (e.owner && e.owner[0] && e.owner[0].name) || "";
         const op = (row && row.op) || "";
@@ -160,7 +183,7 @@
         '<div class="dc-quarters">' + Object.keys(by).sort().map((q) => { const list = by[q].sort((a, b) => b.add - a.add), tot = list.reduce((a, s) => a + s.add, 0);
           return '<div class="q"><h3>' + q + " <small>+" + mw(tot) + "</small></h3><ul>" + list.map((s) => {
             const row = rowOf(s.e), who = ownerBit(s.e, row), where = marketBit(s.e, row);
-            return '<li><a href="' + link(s.e) + '">' + esc(s.e.name) + "</a>" + (who || where ? "<small>" + [who, where].filter(Boolean).join(" · ") + "</small>" : "") + "<span>+" + mw(s.add) + "</span></li>";
+            return '<li><a href="' + link(s.e) + '">' + esc(s.e.name) + "</a>" + slCampus(s.e) + (who || where ? "<small>" + [who, where].filter(Boolean).join(" · ") + "</small>" : "") + "<span>+" + mw(s.add) + "</span></li>";
           }).join("") + "</ul></div>"; }).join("") + "</div>" +
         '<p class="dc-small">Data: <a href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">Epoch AI, AI data centers</a> (CC BY 4.0). Projections are estimates and plans change.</p>';
       const f = $("form", host), g = $(".dc-gantt", host);
@@ -175,7 +198,7 @@
         g.innerHTML = '<div class="gh"><div></div><div class="ax">' + ticks.join("") + '<b class="now" style="left:' + pos(TODAY) + '"><span>today</span></b></div><div></div></div>' +
           list.map(({ e, a, b }) => { const nowEnd = TODAY < a ? a : TODAY > b ? b : TODAY;
             const row = rowOf(e), who = ownerBit(e, row), where = marketBit(e, row);
-            return '<div class="gr"><span class="n"><a href="' + link(e) + '">' + esc(e.name) + "</a><small>" + [who, where].filter(Boolean).join(" · ") + '</small></span><span class="tr">' +
+            return '<div class="gr"><span class="n"><a href="' + link(e) + '">' + esc(e.name) + "</a>" + slCampus(e) + "<small>" + [who, where].filter(Boolean).join(" · ") + '</small></span><span class="tr">' +
               '<i class="built" style="left:' + pos(a) + ";width:calc(" + pos(nowEnd) + " - " + pos(a) + ')"></i><i class="plan" style="left:' + pos(nowEnd) + ";width:calc(" + pos(b) + " - " + pos(nowEnd) + ')"></i>' +
               '<b class="now" style="left:' + pos(TODAY) + '"></b></span><span class="v">' + mw(e.power_mw_planned) + "</span></div>"; }).join("");
       }

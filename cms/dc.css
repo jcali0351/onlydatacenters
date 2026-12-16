@@ -186,7 +186,7 @@ html body .dc-pop { min-width: 0; max-width: min(260px, calc(100vw - 48px)); }
 @media (max-width: 760px) {
   html body :is(input, select, textarea) { font-size: 16px; }
   html body .dc-filters input[type="search"], html body .dc-filters select, html body .dc-more, html body .dc-chips a,
-  html body .fp-nav a, html body .fp-btn, html body .fp-maptools button, html body .dc-cmpbtn, html body .dc-3dlink,
+  html body .fp-nav a, html body .fp-btn, html body .fp-maptools button, html body .dc-cmpbtn, html body .dc-slbtn, html body .dc-3dlink,
   html body .dc-cite-f button, html body .dc-cmpbar .go, html body .dc-cmpbar .clr, html body .dc-cmp thead th button,
   html body .odc-global-subbar__link, html body .odc-lens-toggle__btn, html body .dc-layers label,
   html body footer.bottom a { min-height: 44px; box-sizing: border-box; }

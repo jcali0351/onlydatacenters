@@ -1,7 +1,9 @@
 /* ===================== ONLY DATA CENTERS: COMPARE (script: cms/compare.js) ===================== */
 .dc-cmpbtn { margin-top: .9rem; font: inherit; font-weight: 700; font-size: .9rem; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0068E8; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-slbtn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; min-width: 44px; margin: .15rem .35rem; padding: .4rem .75rem; font: inherit; font-weight: 700; font-size: .82rem; line-height: 1.2; border-radius: 8px; border: 1px solid #0068E8; background: #fff; color: #0068E8; cursor: pointer; vertical-align: middle; }
+.dc-slbtn:hover { background: #EEF5FF; } .dc-slbtn.on { background: #0068E8; color: #fff; } .dc-slbtn.on:hover { background: #0056C4; }
 .dc-cmpbtn:hover { background: #EEF5FF; } .dc-cmpbtn.on { background: #0068E8; color: #fff; }
-.dc-cmpbtn:focus-visible, .dc-cmpbar button:focus-visible, .dc-cmpbar a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-cmpbtn:focus-visible, .dc-slbtn:focus-visible, .dc-cmpbar button:focus-visible, .dc-cmpbar a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
 .dc-cmpbar { position: fixed; z-index: 1200; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
   max-width: calc(100% - 24px); padding: .55rem .7rem; border-radius: 12px; background: rgba(13, 27, 42, .96); color: #E6EEF5; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); font-size: .86rem; }
 .dc-cmpbar .t b { color: #7DBBFF; }
@@ -36,4 +38,4 @@
 .dc-cmp-tools button:hover, .dc-cmp-tools a.btn:hover, .dc-cmp-note button:hover { background: #EEF5FF; }
 .dc-cmpbtn:focus-visible, .dc-cmpbar button:focus-visible, .dc-cmpbar a:focus-visible, .dc-cmp-tools button:focus-visible, .dc-cmp-tools a:focus-visible, .dc-cmp-share input:focus-visible, .dc-cmp-note button:focus-visible, .dc-cmp tbody a:focus-visible, .dc-cmp thead button:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
 .dc-cmpbar .msg { flex-basis: 100%; color: #FDE68A; }
-@media print { .dc-cmpbar, .dc-cmpbtn, .dc-cmp-tools, .dc-cmp-note button, .dc-cmp thead button { display: none !important; } }
+@media print { .dc-cmpbar, .dc-cmpbtn, .dc-slbtn, .dc-cmp-tools, .dc-cmp-note button, .dc-cmp thead button { display: none !important; } }

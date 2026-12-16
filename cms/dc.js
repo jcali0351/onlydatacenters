@@ -18,6 +18,50 @@
   const md = (s) => esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="nofollow noopener">$1</a>')
     .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (m, a, u) => a + '<a href="' + u + '" target="_blank" rel="nofollow noopener">' + u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0] + "</a>");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Add to shortlist. The facility record head gets its button from compare.js on dc:record; do not add another there.
+  function slText(on) {
+    const key = on ? "shortlist.in" : "shortlist.add";
+    const en = on ? "In your shortlist" : "Add to shortlist";
+    try {
+      if (typeof window.dcT === "function") {
+        const byKey = window.dcT(key);
+        if (byKey && byKey !== key) return byKey;
+        const byEn = window.dcT(en);
+        if (byEn && byEn !== en) return byEn;
+      }
+    } catch (e) {}
+    return en;
+  }
+  function slHtml(id, name, cc) {
+    if (!window.ODCShortlist || !id) return "";
+    const on = !!window.ODCShortlist.has(id);
+    let attrs = ' type="button" class="dc-slbtn' + (on ? " on" : "") + '" data-sl="' + esc(id) + '" data-sl-name="' + esc(name || "") + '"';
+    if (cc != null) attrs += ' data-sl-cc="' + esc(cc) + '"';
+    return "<button" + attrs + ' aria-pressed="' + (on ? "true" : "false") + '">' + esc(slText(on)) + "</button>";
+  }
+  function slPaint() {
+    if (!window.ODCShortlist) return;
+    document.querySelectorAll("button[data-sl]").forEach((b) => {
+      const on = !!window.ODCShortlist.has(b.getAttribute("data-sl"));
+      b.textContent = slText(on);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target && e.target.closest && e.target.closest("button[data-sl]");
+    if (!b || !window.ODCShortlist) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const id = b.getAttribute("data-sl");
+    if (window.ODCShortlist.has(id)) window.ODCShortlist.remove(id);
+    else {
+      const item = { id: id, name: b.getAttribute("data-sl-name") || "" };
+      if (b.hasAttribute("data-sl-cc")) item.cc = b.getAttribute("data-sl-cc") || "";
+      window.ODCShortlist.add(item);
+    }
+  }, true);
+  document.addEventListener("dc:shortlist", slPaint);
   const fmt = (n, d) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d == null ? 0 : d });
   const cache = {};
   const getJSON = (p) => cache[p] || (cache[p] = fetch(root() + "dc/" + p).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }));
@@ -486,7 +530,7 @@
         const mk = L.circleMarker([r.lat, r.lon], styleOf(r));
         mk.bindPopup(() => '<div class="dc-pop"><b>' + esc(r.name) + "</b>" + (r.op ? "<span>" + esc(r.op) + "</span>" : "") + "<span>" + esc(place(D, r)) + "</span>" +
           (r.mw ? "<span>" + mw(r.mw) + (r.status === "Operating" ? "" : " planned") + "</span>" : "") + (r.approx ? '<span class="dc-small">Location approximate (town)</span>' : "") +
-          '<a href="' + siteUrl(r.id) + '">Open the record →</a></div>');
+          '<a href="' + siteUrl(r.id) + '">Open the record →</a>' + slHtml(r.id, r.name, r.cc) + "</div>");
         return mk;
       }
       function draw(f, meta) {
@@ -600,7 +644,7 @@
           return '<th scope="col" class="' + (active ? "on" : "") + '" aria-sort="' + (active ? arrow : "none") + '"><button type="button" class="dc-sort" data-k="' + c + '" title="' + esc(TIPS[c]) + '">' +
             t + (active ? '<span class="dc-arrow" aria-hidden="true">' + (sort.dir < 0 ? "▾" : "▴") + "</span>" : "") + "</button></th>";
         }).join("");
-        const rows = list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" +
+        const rows = list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a>" + slHtml(r.id, r.name, r.cc) + "</td><td>" +
           (r.op ? esc(r.op) : "Unknown") + "</td><td>" + (r.town ? "<b>" + esc(r.town) + "</b>, " : "") + esc(place(D, r)) + "</td><td>" +
           (mw(r.mw) || area(r.area) || "Unknown") + "</td><td>" + esc(r.status) + "</td></tr>").join("");
         out.innerHTML = '<p class="dc-resultline" aria-live="polite"><b>' + count + '</b> <span class="dc-sortnote">' + (NOTES[sort.k + ":" + sort.dir] || "") + "</span></p>" +
@@ -841,7 +885,7 @@
           '<p class="fp-mapnote dc-small">' + esc(coordNote) + " Blue: other data centers · amber: substations · coloured: power plants by source. " +
           '<a href="https://www.openstreetmap.org/?mlat=' + r.lat + "&mlon=" + r.lon + '#map=16/' + r.lat + "/" + r.lon + '" target="_blank" rel="noopener">OpenStreetMap</a></p>' +
           infra(cx, near) +
-          (near.length ? '<h3 id="nearby">Other data centers nearby</h3><ul class="dc-near">' + near.map(([x, d]) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a><span>" + esc(x.op || "") + " · " + fmt(d, d < 10 ? 1 : 0) + " km (" + fmt(d / 1.609, d < 16 ? 1 : 0) + " mi)</span></li>").join("") + "</ul>" : "") +
+          (near.length ? '<h3 id="nearby">Other data centers nearby</h3><ul class="dc-near">' + near.map(([x, d]) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a>" + slHtml(x.id, x.name, x.cc) + "<span>" + esc(x.op || "") + " · " + fmt(d, d < 10 ? 1 : 0) + " km (" + fmt(d / 1.609, d < 16 ? 1 : 0) + " mi)</span></li>").join("") + "</ul>" : "") +
           '<h2 id="power">Power and energy</h2>' + powerHtml(r, e, G) +
           context(r, cx, G, D) + tl +
           '<h2 id="ownership">Ownership and operator</h2>' + ownHtml(r, s, e, sameOp, D) +
@@ -1045,8 +1089,8 @@
         const k = sort.k, val = (e) => k === "owner" ? owner(e).toLowerCase() : typeof e[k] === "string" ? e[k].toLowerCase() : e[k] || 0;
         const list = ai.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
         tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
-          list.map((e) => '<tr><td><a href="' + siteUrl(idOf[e.name] || e.slug) + '">' + esc(e.name) + "</a></td><td>" + esc(owner(e)) + "</td><td>" + esc(e.country) + "</td><td>" + esc(e.status) +
-            "</td><td>" + (mw(e.power_mw) || "—") + "</td><td>" + (mw(e.power_mw_planned) || "—") + "</td><td>" + (e.h100e ? fmt(Math.round(e.h100e / 1000)) + "k" : "—") + "</td><td>" + (e.capex_busd_planned ? "$" + fmt(e.capex_busd_planned, 1) + "B" : "—") + "</td></tr>").join("") +
+          list.map((e) => { const sid = idOf[e.name] || e.slug, row = D.byId[sid]; return '<tr><td><a href="' + siteUrl(sid) + '">' + esc(e.name) + "</a>" + slHtml(sid, e.name, row ? row.cc : undefined) + "</td><td>" + esc(owner(e)) + "</td><td>" + esc(e.country) + "</td><td>" + esc(e.status) +
+            "</td><td>" + (mw(e.power_mw) || "—") + "</td><td>" + (mw(e.power_mw_planned) || "—") + "</td><td>" + (e.h100e ? fmt(Math.round(e.h100e / 1000)) + "k" : "—") + "</td><td>" + (e.capex_busd_planned ? "$" + fmt(e.capex_busd_planned, 1) + "B" : "—") + "</td></tr>"; }).join("") +
           "</tbody></table></div>";
       }
       tbl.addEventListener("click", (ev) => { const th = ev.target.closest("th[data-k]"); if (!th) return; const k = th.getAttribute("data-k"); sort = { k, dir: sort.k === k ? -sort.dir : (k === "name" || k === "owner" || k === "country" || k === "status" ? 1 : -1) }; draw(); });
@@ -1062,8 +1106,10 @@
     load().then((D) => {
       const list = D.rows.filter((r) => r.cc === cc && (!st || r.st === st) && (!county || r.county === county));
       const nm = county ? county + ", " + (US[st] || st) : st ? (cc === "US" ? US[st] || st : st) + (cc === "US" ? "" : ", " + cname(D, cc)) : cname(D, cc);
-      document.title = "Data centers in " + nm + " | Only Data Centers";
-      const meta = $('meta[name="description"]'); if (meta) meta.setAttribute("content", list.length + " data center sites in " + nm + " on a map, with their operators, size and the AI campuses being built.");
+      // A built page already has a unique title and description (the two Georgias differ). Fill them only when the server left them empty.
+      const meta = $('meta[name="description"]');
+      if (!document.title || !document.title.trim()) document.title = "Data centers in " + nm + " | Only Data Centers";
+      if (meta && !(meta.getAttribute("content") || "").trim()) meta.setAttribute("content", list.length + " data center sites in " + nm + " on a map, with their operators, size and the AI campuses being built.");
       const ops = {}; list.forEach((r) => { if (r.op) ops[r.op] = (ops[r.op] || 0) + 1; });
       const topOps = Object.entries(ops).sort((a, b) => b[1] - a[1]).slice(0, 10);
       const ai = list.filter((r) => r.ai), aiMw = ai.reduce((a, r) => a + (r.mw || 0), 0);

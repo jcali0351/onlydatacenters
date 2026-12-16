@@ -159,7 +159,7 @@
       ? '<a class="go" href="' + esc(pageHref(items.map((x) => x.id))) + '">' + esc(onShared ? t("shortlist.bar.yours", "Your shortlist") : items.length > 1 ? t("shortlist.bar.compare", "Compare") : t("shortlist.bar.review", "Review")) + "</a>"
       : "";
     el.innerHTML = '<span class="t">' + esc(t("shortlist.bar", "Shortlist")) + " <b>" + items.length + "</b>/" + MAX + "</span>" +
-      items.map((x) => '<span class="it">' + esc(x.name || x.id) + '<button type="button" data-rm="' + esc(x.id) + '" aria-label="' + esc(t("shortlist.remove", "Remove")) + " " + esc(x.name || x.id) + '">×</button></span>').join("") +
+      items.map((x) => { const label = t("shortlist.remove", "Remove") + " " + (x.name || x.id); return '<span class="it"><span class="nm">' + esc(x.name || x.id) + '</span><button type="button" data-rm="' + esc(x.id) + '" aria-label="' + esc(label) + '"><span aria-hidden="true">×</span><span class="sr">' + esc(label) + "</span></button></span>"; }).join("") +
       go + '<button type="button" class="clr">' + esc(t("shortlist.clear", "Clear")) + "</button>" +
       (notice ? '<span class="msg" role="status">' + esc(notice) + "</span>" : "");
     el.onclick = (e) => {

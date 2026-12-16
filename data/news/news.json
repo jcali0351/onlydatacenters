@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-15 14:05 UTC",
+"updated": "2026-12-16 08:41 UTC",
 "items": [
+{
+"url": "https://wwmt.com/news/local/city-kalamazoo-data-center-moratorium-meeting-presentaiton-public-input-questions-energy-storage-west-michigan",
+"title": "Kalamazoo residents question city approach to data center moratorium",
+"source": "wwmt.com",
+"date": "2026-12-16",
+"country": "United States",
+"kind": "Opposition"
+},
+{
+"url": "https://newsbytes.ph/2026/12/16/adb-invests-27-million-in-laguna-plant-for-ai-data-center-cooling-components/",
+"title": "ADB invests $27 million in Laguna plant for AI data center cooling components",
+"source": "newsbytes.ph",
+"date": "2026-12-16",
+"country": "Philippines",
+"kind": "Water"
+},
+{
+"url": "https://www.spokesman.com/stories/2026/dec/15/morgan-stanley-goldman-data-center-debt-fees-top-e/",
+"title": "Morgan Stanley , Goldman data center debt fees top energy deals",
+"source": "spokesman.com",
+"date": "2026-12-16",
+"country": "United States",
+"kind": "Power and energy"
+},
 {
 "url": "https://www.brantfordexpositor.ca/press-releases/newsfile/zefiro-publishes-white-paper-on-how-plugging-legacy-oil-and-gas-wells-can-clear-the-way-for-americas-data-center-buildout/",
 "title": "Zefiro Publishes White Paper on How Plugging Legacy Oil and Gas Wells Can Clear the Way for America Data Center Buildout",
@@ -8,6 +32,14 @@
 "date": "2026-12-15",
 "country": "Canada",
 "kind": "Power and energy"
+},
+{
+"url": "https://nltimes.nl/2026/12/15/noord-holland-wants-limit-influx-data-centers",
+"title": "Noord - Holland wants to limit influx of data centers",
+"source": "nltimes.nl",
+"date": "2026-12-15",
+"country": "Netherlands",
+"kind": "Other news"
 },
 {
 "url": "http://www.dailyrecordnews.com/news/how-much-power-do-wa-data-centers-use-how-much-water-the-state-doesn-t/article_0366f423-988f-4792-814b-d1c3572c09fe.html",

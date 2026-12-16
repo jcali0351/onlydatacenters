@@ -16,7 +16,7 @@
 .fp-tile { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem; border-radius: 12px; background: linear-gradient(135deg, #0D1B2A, #12324A); border: 1px solid rgba(56, 163, 255, .25); color: #C9D6E2; }
 .fp-tile b { font-size: 1.55rem; line-height: 1.1; color: #7DBBFF; font-variant-numeric: tabular-nums; }
 .fp-tile span { font-size: .8rem; line-height: 1.3; }
-.fp-tile.dim { background: #F2F6F9; border-color: #DCE3EA; color: #6B7B8B; } .fp-tile.dim b { color: #94A3B8; }
+.fp-tile.dim { background: #F2F6F9; border-color: #DCE3EA; color: #5B6B7B; } .fp-tile.dim b { color: #475569; }
 
 /* the sticky section menu: one scrolling row on phones */
 .fp-nav { position: sticky; top: var(--fp-top, 0px); z-index: 30; margin: 1rem calc(-1 * var(--fp-bleed, 0px)) 1.25rem; background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px); border-bottom: 1px solid #DCE3EA; }
@@ -27,7 +27,7 @@
 .fp-nav a.on { background: #0068E8; color: #fff; }
 .dc-record h2[id], .dc-record h3[id], .fp-hero { scroll-margin-top: calc(var(--fp-top, 0px) + 4rem); }
 
-.fp-nis { display: inline-block; font-size: .82rem; font-weight: 600; color: #6B7B8B; background: #F2F6F9; border: 1px dashed #C5D0DB; border-radius: 6px; padding: .05rem .45rem; }
+.fp-nis { display: inline-block; font-size: .82rem; font-weight: 600; color: #5B6B7B; background: #F2F6F9; border: 1px dashed #C5D0DB; border-radius: 6px; padding: .05rem .45rem; }
 .fp-specs code { font-size: .9rem; background: #EAF2FF; color: #002870; padding: .1rem .35rem; border-radius: 5px; }
 .fp-ll { font-variant-numeric: tabular-nums; }
 .fp-specs, .fp-power, .fp-own { max-width: 56rem; margin-bottom: 1.5rem; }
@@ -46,7 +46,7 @@
 .fp-infra { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .6rem; margin: .5rem 0; }
 .fp-inf { display: flex; flex-direction: column; gap: .15rem; padding: .8rem .9rem; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; }
 .fp-inf b { font-size: 1.35rem; color: #002870; font-variant-numeric: tabular-nums; }
-.fp-inf span { font-size: .84rem; color: #3C4B5A; font-weight: 600; } .fp-inf small { font-size: .78rem; color: #6B7B8B; }
+.fp-inf span { font-size: .84rem; color: #3C4B5A; font-weight: 600; } .fp-inf small { font-size: .78rem; color: #5B6B7B; }
 
 /* the energy calculator */
 .fp-calc { margin: .5rem 0 1.75rem; padding: 1.1rem 1.2rem; border-radius: 12px; border: 1px solid #DCE3EA; background: #F8FAFC; max-width: 56rem; }
@@ -60,13 +60,14 @@
 
 /* sources: reported, estimated, derived, modelled, unknown. No confidence score: the data has none. */
 .fp-evid td, .fp-evid th { vertical-align: top; }
-.fp-unknown { font-weight: 700; color: #64748B; }
+.fp-unknown { font-weight: 700; color: #5B6B7B; }
 .fp-kind { display: inline-block; margin-left: .35rem; padding: .05rem .4rem; border-radius: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
 .fp-kind-reported { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
 .fp-kind-estimated { background: #FFF7ED; color: #9A3412; border: 1px solid #FED7AA; }
 .fp-kind-derived { background: #F4F6F8; color: #475569; border: 1px solid #DCE3EA; }
 .fp-kind-modelled { background: #EEF5FF; color: #0050B5; border: 1px solid #C7DCF7; }
-.fp-kind-unknown { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; }
+.fp-kind-unknown { background: #F1F5F9; color: #5B6B7B; border: 1px solid #E2E8F0; }
+.fp-conf.none { background: #F1F5F9; color: #5B6B7B; }
 .dc-record .dc-src-mix { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
 .dc-record .dc-conf { background: #EAF2FF; color: #002870; }
 .fp-trust { margin: .25rem 0 1rem; padding: .9rem 1rem; border: 1px solid #DCE3EA; border-left: 4px solid #0068E8; border-radius: 12px; background: #F8FAFC; }
@@ -79,7 +80,7 @@
 .fp-dates { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem; }
 .fp-dates li { display: flex; flex-direction: column; padding: .65rem .8rem; border: 1px solid #DCE3EA; border-radius: 10px; }
 .fp-dates li[hidden] { display: none; }
-.fp-dates span { font-size: .78rem; color: #6B7B8B; } .fp-dates b { font-size: .98rem; color: #0D1B2A; }
+.fp-dates span { font-size: .78rem; color: #5B6B7B; } .fp-dates b { font-size: .98rem; color: #0D1B2A; }
 .fp-history:empty { display: none; }
 
 /* the report: print or save as PDF */
@@ -91,7 +92,7 @@
   .fp-map.dc-minimap { height: 380px !important; break-inside: avoid; }
   .dc-record h2 { break-after: avoid; } .fp-specs tr, .fp-evid tr, .dc-card, .fp-inf { break-inside: avoid; }
   a[href^="http"]::after { content: ""; }
-  .dc-record::after { content: "Only Data Centers · onlydatacenters.tenshisystems.com · Sites © OpenStreetMap contributors (ODbL) · AI campus data: Epoch AI (CC BY 4.0)"; display: block; margin-top: 2rem; font-size: 9pt; color: #6B7B8B; }
+  .dc-record::after { content: "Only Data Centers · onlydatacenters.tenshisystems.com · Sites © OpenStreetMap contributors (ODbL) · AI campus data: Epoch AI (CC BY 4.0)"; display: block; margin-top: 2rem; font-size: 9pt; color: #5B6B7B; }
 }
 /* the evidence table: row labels are ordinary cells, not dark column headings; on phones each row becomes a card */
 html body main .fp-evid tbody th { background: #fff; color: #0D1B2A; white-space: normal; font-size: .9rem; font-weight: 700; letter-spacing: 0; cursor: auto; border-top: 1px solid var(--dc-line, #DCE3EA); }
@@ -103,5 +104,5 @@ html body main .fp-evid tbody tr:nth-child(even) th { background: #FAFCFD; }
   html body main .fp-evid tr:first-child { border-top: 0; }
   html body main .fp-evid tbody th, html body main .fp-evid td { border: 0; padding: .15rem 0 !important; background: none !important; }
   html body main .fp-evid tbody th { font-size: 1rem; margin-bottom: .25rem; }
-  html body main .fp-evid td::before { content: attr(data-l); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #6B7B8B; margin-top: .35rem; }
+  html body main .fp-evid td::before { content: attr(data-l); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #5B6B7B; margin-top: .35rem; }
 }

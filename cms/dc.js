@@ -1,8 +1,8 @@
 /* ===================== ONLY DATA CENTERS (styles: cms/dc.css at the end of style.css) =====================
    Blocks, found by class (the CMS strips data- attributes from custom HTML):
      .dc-stats      headline numbers (summary.json)
-     .dc-map        the world map of every site; filters by search, country, operator, AI campuses, status
-     .dc-dir        the directory: searchable, sortable table of every site
+     .dc-map        the world map of every site; filters by search, country, state or region, company, AI campuses, status
+     .dc-dir        the directory: searchable, sortable table of every site; filters and sort stay in the URL
      .dc-record     one site's page (site.html?id=<id>)
      .dc-ai         the AI campuses: totals, the biggest by planned power, the full sortable table
      .dc-place      a country, U.S. state or county page (place.html?cc=US&st=VA&county=Loudoun County)
@@ -72,32 +72,265 @@
   const mw = (v) => !v ? "" : v >= 1000 ? fmt(v / 1000, 2) + " GW" : fmt(v) + " MW";
 
   // ------------------------------------------------------------------ filters shared by the map and the directory
+  // /* === sprint-2: search === */
+  // Forgiving match on the fields a site actually has: name, company, town, county, state, country.
+  // One edit (or an adjacent swap) is allowed on words of 5+ letters; shorter words must match a token.
+  function fold(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); }
+  function tokensOf(parts) {
+    const toks = new Set();
+    for (const p of parts) {
+      if (!p) continue;
+      for (const ch0 of String(p).split(/\s+/)) {
+        if (!ch0) continue;
+        const hasAmp = ch0.includes("&");
+        const ch = fold(ch0);
+        const bits = ch.split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+        bits.forEach((w) => toks.add(w));
+        const compact = ch.replace(/[^a-z0-9]+/g, "");
+        if (compact.length > 1 && compact !== bits[0]) toks.add(compact);
+        if (hasAmp) { const glued = fold(ch0.replace(/&/g, "and")).replace(/[^a-z0-9]+/g, ""); if (glued.length > 1) toks.add(glued); }
+      }
+    }
+    return [...toks];
+  }
+  function wordsFrom(q) {
+    const out = [];
+    for (const ch0 of String(q || "").trim().split(/\s+/)) {
+      if (!ch0) continue;
+      const ch = fold(ch0);
+      if (ch0.includes("&")) {
+        const compact = ch.replace(/[^a-z0-9]+/g, "");
+        const glued = fold(ch0.replace(/&/g, "and")).replace(/[^a-z0-9]+/g, "");
+        if (compact.length > 1) out.push(compact);
+        if (glued.length > 1 && glued !== compact) out.push(glued);
+      } else ch.split(/[^a-z0-9]+/).forEach((w) => { if (w.length > 1) out.push(w); });
+    }
+    return [...new Set(out)].slice(0, 8);
+  }
+  function near(a, b) {
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1 || !la || a[0] !== b[0]) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (la === lb) { i++; j++; } else if (la > lb) i++; else j++;
+    }
+    if (i < la || j < lb) edits++;
+    return edits <= 1;
+  }
+  function swap1(a, b) {
+    if (a.length !== b.length || a.length < 5) return false;
+    let d = -1;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { d = i; break; }
+    if (d < 0 || d + 1 >= a.length) return false;
+    if (a[d] !== b[d + 1] || a[d + 1] !== b[d]) return false;
+    for (let k = d + 2; k < a.length; k++) if (a[k] !== b[k]) return false;
+    return true;
+  }
+  function wordHit(rec, word) {
+    if (rec._set.has(word)) return true;
+    const toks = rec._toks;
+    if (word.length >= 3) {
+      for (let i = 0; i < toks.length; i++) {
+        const t = toks[i];
+        if (t.startsWith(word)) return true;
+        if (word.length >= 4 && t.length > word.length && t.includes(word)) return true;
+      }
+    }
+    if (word.length >= 5) {
+      for (let i = 0; i < toks.length; i++) {
+        const t = toks[i];
+        if (t.length < 5 || t[0] !== word[0] || Math.abs(t.length - word.length) > 1) continue;
+        if (near(word, t) || swap1(word, t)) return true;
+      }
+    }
+    return false;
+  }
+  let _qk = "\0", _qw = [];
+  function wordsOf(q) { const k = String(q || ""); if (k === _qk) return _qw; _qk = k; _qw = wordsFrom(k); return _qw; }
+  function indexParts(parts) { const _toks = tokensOf(parts); return { _toks, _set: new Set(_toks) }; }
+  function matchRec(rec, q) {
+    const words = wordsOf(q);
+    if (!words.length) return true;
+    if (!rec || !rec._set) return false;
+    for (let i = 0; i < words.length; i++) if (!wordHit(rec, words[i])) return false;
+    return true;
+  }
+  window.ODCFind = { index: indexParts, match: matchRec, words: wordsFrom };
+  function prepare(D) {
+    if (D._find) return;
+    D._find = 1;
+    const states = {}, ops = new Map();
+    let unknown = 0;
+    D.rows.forEach((r) => {
+      const stLabel = r.cc === "US" ? (US[r.st] || r.st) : r.st;
+      const ix = indexParts([r.name, r.op, r.town, r.county, r.st, stLabel, r.cc, cname(D, r.cc)]);
+      r._toks = ix._toks; r._set = ix._set;
+      if (r.op) ops.set(r.op, (ops.get(r.op) || 0) + 1); else unknown++;
+      if (r.st) { const m = states[r.cc] || (states[r.cc] = new Map()); const o = m.get(r.st) || { label: stLabel || r.st, n: 0 }; o.n++; m.set(r.st, o); }
+    });
+    D._ops = [...ops.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { sensitivity: "base" }));
+    D._unknownOps = unknown;
+    D._states = states;
+    const have = new Set(D.rows.map((r) => r.status).filter(Boolean));
+    const order = ["Operating", "Operating and expanding", "Under construction", "Closed"];
+    D._statuses = order.filter((s) => have.has(s)).concat([...have].filter((s) => !order.includes(s)).sort());
+  }
   function filterBar(D, host, opts, onChange) {
-    const ops = D.sum.operators.slice(0, 80).map((o) => o[0]).sort((a, b) => a.localeCompare(b));
+    prepare(D);
+    opts = opts || {};
     const ccs = D.sum.countries.map((c) => c[0]).sort((a, b) => cname(D, a).localeCompare(cname(D, b)));
     const bar = document.createElement("form");
     bar.className = "dc-filters";
+    bar.setAttribute("role", "search");
     bar.innerHTML =
-      '<label class="dc-f-q"><span>Search</span><input type="search" name="q" placeholder="Name, company or place" autocomplete="off"></label>' +
+      '<label class="dc-f-q"><span>Search</span><input type="search" name="q" placeholder="Name, company or place" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>' +
       (opts.fixedCc ? "" : '<label><span>Country</span><select name="cc"><option value="">All countries</option>' + ccs.map((c) => '<option value="' + c + '">' + esc(cname(D, c)) + "</option>").join("") + "</select></label>") +
-      '<label><span>Company</span><select name="op"><option value="">All companies</option>' + ops.map((o) => "<option>" + esc(o) + "</option>").join("") + "</select></label>" +
-      '<label><span>Status</span><select name="status"><option value="">Any status</option><option>Operating</option><option>Operating and expanding</option><option>Under construction</option><option>Planned</option><option>Closed</option></select></label>' +
-      '<label class="dc-f-ai"><input type="checkbox" name="ai"> <span>AI campuses only</span></label>';
-    const p = params();
-    ["q", "cc", "op", "status"].forEach((k) => { if (bar[k] && p.get(k)) bar[k].value = p.get(k); });
-    if (p.get("ai") === "1") bar.ai.checked = true;
-    const read = () => ({ q: bar.q.value.trim().toLowerCase(), cc: opts.fixedCc || (bar.cc ? bar.cc.value : ""), st: opts.fixedSt || "", county: opts.fixedCounty || "",
-      op: opts.fixedOp || bar.op.value, status: bar.status.value, ai: bar.ai.checked });
-    let t;
-    bar.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => onChange(read()), 150); });
-    bar.addEventListener("submit", (e) => { e.preventDefault(); onChange(read()); });
+      '<label hidden><span>State or region</span><select name="st"><option value="">All regions</option></select></label>' +
+      (opts.fixedOp ? "" : '<label><span>Company</span><select name="op"><option value="">All companies</option>' +
+        (D._unknownOps ? '<option value="__unknown__">Company unknown (' + fmt(D._unknownOps) + ")</option>" : "") +
+        D._ops.map(([o, n]) => '<option value="' + esc(o) + '">' + esc(o) + " (" + fmt(n) + ")</option>").join("") + "</select></label>") +
+      '<label><span>Status</span><select name="status"><option value="">Any status</option>' + D._statuses.map((s) => "<option>" + esc(s) + "</option>").join("") + "</select></label>" +
+      '<label class="dc-f-ai"><input type="checkbox" name="ai"> <span>AI campuses only</span></label>' +
+      '<div class="dc-f-chips" aria-label="Active filters"></div>';
+    const chips = bar.querySelector(".dc-f-chips");
+    function stateLabel(cc, st) { const m = D._states[cc], o = m && m.get(st); return o ? o.label : (cc === "US" ? US[st] || st : st); }
+    function fillStates() {
+      const sel = bar.st; if (!sel) return;
+      const wrap = sel.closest("label");
+      if (opts.fixedSt) { wrap.hidden = true; sel.value = ""; return; }
+      const cc = opts.fixedCc || (bar.cc ? bar.cc.value : "");
+      const map = cc && D._states[cc];
+      if (!map || !map.size) { wrap.hidden = true; sel.value = ""; return; }
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">' + (cc === "US" ? "All states" : "All regions") + "</option>" +
+        [...map.entries()].sort((a, b) => a[1].label.localeCompare(b[1].label)).map(([code, o]) => '<option value="' + esc(code) + '">' + esc(o.label) + " (" + fmt(o.n) + ")</option>").join("");
+      sel.value = prev && map.has(prev) ? prev : "";
+      wrap.hidden = false;
+    }
+    function read() {
+      const unknown = !opts.fixedOp && !!bar.op && bar.op.value === "__unknown__";
+      return {
+        q: bar.q ? bar.q.value.trim() : "",
+        cc: opts.fixedCc || (bar.cc ? bar.cc.value : ""),
+        st: opts.fixedSt || (bar.st && !bar.st.closest("label").hidden ? bar.st.value : ""),
+        county: opts.fixedCounty || "",
+        op: opts.fixedOp || (unknown || !bar.op ? "" : bar.op.value),
+        unknown, status: bar.status ? bar.status.value : "", ai: !!(bar.ai && bar.ai.checked)
+      };
+    }
+    function chip(key, label) {
+      return '<span class="dc-f-chip"><span>' + esc(label) + '</span><button type="button" data-x="' + key + '" aria-label="Remove this filter">×</button></span>';
+    }
+    function updateChips() {
+      const f = read(), bits = [];
+      if (f.q) bits.push(chip("q", f.q));
+      if (!opts.fixedCc && f.cc) bits.push(chip("cc", cname(D, f.cc)));
+      if (!opts.fixedSt && f.st) bits.push(chip("st", stateLabel(f.cc, f.st)));
+      if (f.unknown) bits.push(chip("op", "Company unknown"));
+      else if (!opts.fixedOp && f.op) bits.push(chip("op", f.op));
+      if (f.status) bits.push(chip("status", f.status));
+      if (f.ai) bits.push(chip("ai", "AI campuses only"));
+      chips.innerHTML = bits.join("") + (bits.length ? '<button type="button" class="dc-f-clear" data-x="all">Clear all</button>' : "");
+    }
+    function applyUrl() {
+      const p = params();
+      if (bar.q) bar.q.value = p.get("q") || "";
+      if (bar.cc && !opts.fixedCc) bar.cc.value = (p.get("cc") || "").toUpperCase();
+      fillStates();
+      if (bar.st && !opts.fixedSt) {
+        const st = p.get("region") || "";
+        bar.st.value = st && [...bar.st.options].some((o) => o.value === st) ? st : "";
+      }
+      if (bar.op && !opts.fixedOp) {
+        if (p.get("unknown") === "1") bar.op.value = "__unknown__";
+        else {
+          const op = p.get("op") || "";
+          if (op && ![...bar.op.options].some((o) => o.value === op)) { const o = document.createElement("option"); o.value = op; o.textContent = op; bar.op.appendChild(o); }
+          bar.op.value = op;
+        }
+      }
+      if (bar.status) { const s = p.get("status") || ""; bar.status.value = [...bar.status.options].some((o) => o.value === s) ? s : ""; }
+      if (bar.ai) bar.ai.checked = p.get("ai") === "1";
+    }
+    let armed = true, armT = 0;
+    function commit(source) {
+      const f = read();
+      let u;
+      try { u = new URL(location.href); } catch (e) { return; }
+      const set = (k, v) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+      if (!opts.fixedCc) set("cc", f.cc);
+      if (!opts.fixedSt) set("region", f.st);
+      if (!opts.fixedOp) { set("op", f.unknown ? "" : f.op); set("unknown", f.unknown ? "1" : ""); }
+      set("q", f.q); set("status", f.status); set("ai", f.ai ? "1" : "");
+      const extra = opts.urlExtra ? opts.urlExtra() : null;
+      if (extra) Object.keys(extra).forEach((k) => set(k, extra[k]));
+      const next = u.pathname + u.search + u.hash, cur = location.pathname + location.search + location.hash;
+      if (next === cur) return;
+      const push = source !== "q" || armed;
+      if (source === "q") { armed = false; clearTimeout(armT); armT = setTimeout(() => { armed = true; }, 800); } else armed = true;
+      try { history[push ? "pushState" : "replaceState"](null, "", next); } catch (e) {}
+    }
+    function emit(source) { clearTimeout(wait); updateChips(); if (source !== "pop") commit(source); onChange(read(), { source: source }); }
+    function clearAll() {
+      if (bar.q) bar.q.value = "";
+      if (bar.cc && !opts.fixedCc) bar.cc.value = "";
+      fillStates();
+      if (bar.st) bar.st.value = "";
+      if (bar.op && !opts.fixedOp) bar.op.value = "";
+      if (bar.status) bar.status.value = "";
+      if (bar.ai) bar.ai.checked = false;
+      emit("clear");
+    }
+    let wait = 0;
+    bar.addEventListener("input", (e) => {
+      const name = (e.target && e.target.name) || "q";
+      if (name === "cc") fillStates();
+      updateChips();
+      if (name === "q") { clearTimeout(wait); wait = setTimeout(() => emit("q"), 120); } else emit(name);
+    });
+    bar.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(wait); emit("q"); });
+    bar.addEventListener("keydown", (e) => { if (e.key === "Escape" && e.target && e.target.name === "q") { bar.q.value = ""; emit("q"); } });
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-x]"); if (!b) return;
+      e.preventDefault();
+      const k = b.getAttribute("data-x");
+      if (k === "all") { clearAll(); return; }
+      if (k === "q") bar.q.value = "";
+      if (k === "cc" && bar.cc) { bar.cc.value = ""; fillStates(); }
+      if (k === "st" && bar.st) bar.st.value = "";
+      if (k === "op" && bar.op) bar.op.value = "";
+      if (k === "status" && bar.status) bar.status.value = "";
+      if (k === "ai" && bar.ai) bar.ai.checked = false;
+      emit(k);
+    });
+    applyUrl();
+    updateChips();
     host.appendChild(bar);
+    let live = false;
+    window.addEventListener("popstate", () => {
+      if (!live || !bar.isConnected) return;
+      applyUrl(); updateChips(); onChange(read(), { source: "pop" });
+    });
+    setTimeout(() => { live = true; }, 0);
+    read.commit = commit;
+    read.clear = clearAll;
     return read;
   }
   function match(r, f) {
-    return (!f.cc || r.cc === f.cc) && (!f.st || r.st === f.st) && (!f.county || r.county === f.county) && (!f.op || r.op === f.op) &&
-      (!f.status || r.status === f.status) && (!f.ai || r.ai) && (!f.q || f.q.split(/\s+/).every((w) => r.q.includes(w)));
+    if (!f) return true;
+    if (f.cc && r.cc !== f.cc) return false;
+    if (f.st && r.st !== f.st) return false;
+    if (f.county && r.county !== f.county) return false;
+    if (f.unknown) { if (r.op) return false; }
+    else if (f.op && r.op !== f.op) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.ai && !r.ai) return false;
+    if (f.q) { if (!r._set) return false; if (!matchRec(r, f.q)) return false; }
+    return true;
   }
+  // /* === end sprint-2: search === */
 
   // ------------------------------------------------------------------ .dc-stats
   function stats(host) {
@@ -196,39 +429,63 @@
     host.innerHTML = '<div class="dc-loading">Loading the map…</div>';
     Promise.all([load(), leaflet()]).then(([D, L]) => {
       host.innerHTML = "";
-      const read = opts.noFilters ? () => ({ cc: opts.fixedCc || "", st: opts.fixedSt || "", county: opts.fixedCounty || "", op: opts.fixedOp || "" }) : filterBar(D, host, opts, draw);
+      const read = opts.noFilters ? () => ({ q: "", cc: opts.fixedCc || "", st: opts.fixedSt || "", county: opts.fixedCounty || "", op: opts.fixedOp || "", status: "", ai: false, unknown: false }) : filterBar(D, host, opts, (f, meta) => draw(f, meta));
       const box = document.createElement("div"); box.className = "dc-mapbox"; host.appendChild(box);
       const legend = document.createElement("div"); legend.className = "dc-legend";
-      legend.innerHTML = '<span><i class="dc-dot ai"></i>AI campus (size: power)</span><span><i class="dc-dot"></i>Data center</span><span><i class="dc-dot uc"></i>Under construction or planned</span><span class="dc-count"></span>';
+      legend.innerHTML = '<span><i class="dc-dot ai"></i>AI campus (size: power)</span><span><i class="dc-dot"></i>Data center</span><span><i class="dc-dot uc"></i>Under construction or planned</span><span class="dc-count" aria-live="polite"></span>';
       host.appendChild(legend);
+      const empty = document.createElement("p"); empty.className = "dc-empty"; empty.hidden = true;
+      empty.innerHTML = "<b>No sites match these filters.</b> Nothing in the catalogue has that name, company or place.";
+      if (read.clear) empty.insertAdjacentHTML("beforeend", ' <button type="button" class="dc-empty-clear">Clear filters</button>');
+      host.appendChild(empty);
+      if (read.clear) empty.querySelector("button").addEventListener("click", () => read.clear());
       const m = L.map(box, { worldCopyJump: true, preferCanvas: true, scrollWheelZoom: !!opts.wheel }).setView([30, 0], 2);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       box.addEventListener("click", () => m.scrollWheelZoom.enable(), { once: true });
       const layer = L.layerGroup().addTo(m);
-      let first = true, keepView = false;
+      let keepView = false, follow = true, markers = null, waterStyled = null;
+      m.on("dragstart", () => { follow = false; });
+      m.on("zoomstart", (e) => { if (e.originalEvent) follow = false; });
       const LS = opts.noFilters ? { water: null } : layerControl(L, m, host, D, () => { keepView = true; draw(read()); });
-      function draw(f) {
-        layer.clearLayers();
-        const list = D.rows.filter((r) => match(r, f)).sort((a, b) => a.ai - b.ai || a.mw - b.mw);
-        list.forEach((r) => {
-          const uc = r.status === "Under construction" || r.status === "Planned";
-          const rad = r.ai ? Math.max(6, Math.min(22, Math.sqrt(r.mw || 50) * 0.55)) : 4;
-          const ws = LS.water ? LS.water[r.id] : undefined, wc = LS.water ? (ws >= 0 ? WATER[ws][1] : "#CBD5E1") : null;
-          const mk = L.circleMarker([r.lat, r.lon], { radius: rad, weight: r.ai ? 2 : 1, color: wc ? "#1F2937" : r.ai ? "#0D1B2A" : uc ? "#B45309" : "#0068E8",
-            fillColor: wc || (r.ai ? "#0068E8" : uc ? "#F59E0B" : "#38A3FF"), fillOpacity: r.ai ? 0.75 : 0.85 });
-          mk.bindPopup(() => '<div class="dc-pop"><b>' + esc(r.name) + "</b>" + (r.op ? "<span>" + esc(r.op) + "</span>" : "") + "<span>" + esc(place(D, r)) + "</span>" +
-            (r.mw ? "<span>" + mw(r.mw) + (r.status === "Operating" ? "" : " planned") + "</span>" : "") + (r.approx ? '<span class="dc-small">Location approximate (town)</span>' : "") +
-            '<a href="' + siteUrl(r.id) + '">Open the record →</a></div>');
-          mk.addTo(layer);
-        });
-        $(".dc-count", legend).textContent = fmt(list.length) + " shown";
-        if (list.length && !keepView && (first || f.cc || f.op || f.q)) {
-          const b = L.latLngBounds(list.map((r) => [r.lat, r.lon]));
-          if (list.length === 1) m.setView(b.getCenter(), 11); else m.fitBounds(b.pad(0.1), { maxZoom: 11 });
-        }
-        first = false; keepView = false;
+      function styleOf(r) {
+        const uc = r.status === "Under construction" || r.status === "Planned";
+        const rad = r.ai ? Math.max(6, Math.min(22, Math.sqrt(r.mw || 50) * 0.55)) : 4;
+        const ws = LS.water ? LS.water[r.id] : undefined, wc = LS.water ? (ws >= 0 ? WATER[ws][1] : "#CBD5E1") : null;
+        return { radius: rad, weight: r.ai ? 2 : 1, color: wc ? "#1F2937" : r.ai ? "#0D1B2A" : uc ? "#B45309" : "#0068E8",
+          fillColor: wc || (r.ai ? "#0068E8" : uc ? "#F59E0B" : "#38A3FF"), fillOpacity: r.ai ? 0.75 : 0.85 };
       }
-      draw(read());
+      function markerFor(r) {
+        const mk = L.circleMarker([r.lat, r.lon], styleOf(r));
+        mk.bindPopup(() => '<div class="dc-pop"><b>' + esc(r.name) + "</b>" + (r.op ? "<span>" + esc(r.op) + "</span>" : "") + "<span>" + esc(place(D, r)) + "</span>" +
+          (r.mw ? "<span>" + mw(r.mw) + (r.status === "Operating" ? "" : " planned") + "</span>" : "") + (r.approx ? '<span class="dc-small">Location approximate (town)</span>' : "") +
+          '<a href="' + siteUrl(r.id) + '">Open the record →</a></div>');
+        return mk;
+      }
+      function draw(f, meta) {
+        const src = (meta && meta.source) || "";
+        if (!markers) markers = D.rows.map(markerFor);
+        if (waterStyled !== LS.water) { waterStyled = LS.water; D.rows.forEach((r, i) => markers[i].setStyle(styleOf(r))); }
+        const list = [];
+        for (let i = 0; i < D.rows.length; i++) if (match(D.rows[i], f)) list.push(i);
+        layer.clearLayers();
+        for (let n = 0; n < list.length; n++) if (!D.rows[list[n]].ai) markers[list[n]].addTo(layer);
+        for (let n = 0; n < list.length; n++) if (D.rows[list[n]].ai) markers[list[n]].addTo(layer);
+        const scoped = !!(f.q || f.status || f.ai || f.unknown || (f.op && f.op !== (opts.fixedOp || "")) || (f.cc && f.cc !== (opts.fixedCc || "")) || (f.st && f.st !== (opts.fixedSt || "")));
+        $(".dc-count", legend).textContent = scoped ? fmt(list.length) + " of " + fmt(D.rows.length) + " shown" : fmt(list.length) + " shown";
+        empty.hidden = list.length > 0 || !scoped;
+        if (src === "init" || src === "cc" || src === "st" || src === "op" || src === "status" || src === "ai" || src === "clear" || src === "pop") follow = true;
+        const wantFit = !keepView && list.length && (src === "init" || (follow && (src === "cc" || src === "st" || src === "op" || src === "status" || src === "ai" || src === "clear" || src === "pop" || (src === "q" && list.length <= 400))));
+        if (wantFit) {
+          if (list.length === 1) { const r = D.rows[list[0]]; m.setView([r.lat, r.lon], 11); }
+          else {
+            let sLa = 90, nLa = -90, wLo = 180, eLo = -180;
+            for (let n = 0; n < list.length; n++) { const r = D.rows[list[n]]; if (r.lat < sLa) sLa = r.lat; if (r.lat > nLa) nLa = r.lat; if (r.lon < wLo) wLo = r.lon; if (r.lon > eLo) eLo = r.lon; }
+            m.fitBounds(L.latLngBounds([sLa, wLo], [nLa, eLo]).pad(0.1), { maxZoom: 11 });
+          }
+        }
+        keepView = false;
+      }
+      draw(read(), { source: "init" });
       if (!opts.noFilters && !host.closest(".dc-cc")) host.insertAdjacentHTML("beforeend", MAPPED_NOTE);
     }).catch(fail(host));
   }
@@ -239,28 +496,94 @@
     host.innerHTML = '<div class="dc-loading">Loading the directory…</div>';
     load().then((D) => {
       host.innerHTML = "";
-      let sort = { k: opts.sort || "size", dir: -1 }, shown = 100, list = [];
-      const read = filterBar(D, host, opts, () => { shown = 100; draw(); });
+      const COLS = [["name", "Name"], ["op", "Company"], ["place", "Where"], ["size", "Size"], ["status", "Status"]];
+      const TIPS = {
+        name: "Sort by name",
+        op: "Sort by company. Sites with no company stay at the bottom.",
+        place: "Sort by place",
+        size: "Sort by power, then floor area. Sites with neither stay at the bottom.",
+        status: "Sort by status"
+      };
+      const NOTES = {
+        "size:-1": "Largest known power first, then floor area",
+        "size:1": "Smallest known power first, then floor area",
+        "name:1": "Name, A to Z", "name:-1": "Name, Z to A",
+        "op:1": "Company, A to Z", "op:-1": "Company, Z to A",
+        "place:1": "Place, A to Z", "place:-1": "Place, Z to A",
+        "status:1": "Status, A to Z", "status:-1": "Status, Z to A"
+      };
+      function sortFromUrl() {
+        const p = params(), ok = { name: 1, op: 1, place: 1, size: 1, status: 1 };
+        const k = ok[p.get("sort")] ? p.get("sort") : (opts.sort || "size");
+        const sd = p.get("sd");
+        const dir = sd === "a" || sd === "asc" ? 1 : sd === "d" || sd === "desc" ? -1 : (k === "size" ? -1 : 1);
+        return { k, dir };
+      }
+      let sort = sortFromUrl(), shown = 100;
+      function sortQuery() {
+        const base = opts.sort || "size", baseDir = base === "size" ? -1 : 1;
+        if (sort.k === base && sort.dir === baseDir) return { sort: "", sd: "" };
+        return { sort: sort.k, sd: sort.dir < 0 ? "d" : "a" };
+      }
+      const read = filterBar(D, host, Object.assign({}, opts, { urlExtra: sortQuery }), () => { shown = 100; draw(); });
       if (!opts.fixedCc && !opts.fixedOp) host.insertAdjacentHTML("beforeend", MAPPED_NOTE);
       const out = document.createElement("div"); host.appendChild(out);
-      const COLS = [["name", "Name"], ["op", "Company"], ["place", "Where"], ["size", "Size"], ["status", "Status"]];
-      const key = { name: (r) => (r.named ? "0" : "1") + r.name.toLowerCase(), op: (r) => (r.op || "~").toLowerCase(), place: (r) => place(D, r), status: (r) => r.status,
-        size: (r) => (r.mw || 0) * 1e7 + (r.area || 0) };
+      function filtered(f) {
+        return !!(f.q || f.status || f.ai || f.unknown || (f.cc && f.cc !== (opts.fixedCc || "")) || (f.st && f.st !== (opts.fixedSt || "")) || (f.op && f.op !== (opts.fixedOp || "")));
+      }
+      function cmp(a, b, placeKey) {
+        const dir = sort.dir < 0 ? -1 : 1;
+        let c = 0;
+        if (sort.k === "size") {
+          const x = (a.mw || 0) * 1e7 + (a.area || 0), y = (b.mw || 0) * 1e7 + (b.area || 0);
+          if (!x !== !y) return !x ? 1 : -1;
+          c = x === y ? 0 : x < y ? -dir : dir;
+        } else if (sort.k === "op") {
+          if (!a.op !== !b.op) return !a.op ? 1 : -1;
+          c = a.op.localeCompare(b.op, undefined, { sensitivity: "base" }) * dir;
+        } else if (sort.k === "place") c = placeKey.get(a).localeCompare(placeKey.get(b), undefined, { sensitivity: "base" }) * dir;
+        else if (sort.k === "status") c = (a.status || "").localeCompare(b.status || "", undefined, { sensitivity: "base" }) * dir;
+        else c = a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) * dir;
+        return c || a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      }
       function draw() {
-        const f = read();
-        list = D.rows.filter((r) => match(r, f));
-        const k = key[sort.k];
-        list.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * (sort.k === "size" ? sort.dir : -sort.dir); });
-        out.innerHTML = '<p class="dc-small">' + fmt(list.length) + (list.length === 1 ? " site" : " sites") + "</p>" +
-          '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (sort.k === c ? "on" : "") + '">' + t + (sort.k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
-          list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" + esc(r.op || "—") + "</td><td>" + (r.town ? "<b>" + esc(r.town) + "</b>, " : "") + esc(place(D, r)) +
-            "</td><td>" + (mw(r.mw) || area(r.area) || "—") + "</td><td>" + esc(r.status) + "</td></tr>").join("") + "</tbody></table></div>" +
-          (list.length > shown ? '<button type="button" class="dc-more">Show more (' + fmt(list.length - shown) + " left)</button>" : "");
+        sort = sortFromUrl();
+        const f = read(), list = D.rows.filter((r) => match(r, f));
+        const placeKey = sort.k === "place" ? new Map(list.map((r) => [r, place(D, r)])) : null;
+        list.sort((a, b) => cmp(a, b, placeKey));
+        const vis = Math.min(shown, list.length), on = filtered(f);
+        const count = !list.length ? (on ? "0 matching sites" : "0 sites")
+          : vis < list.length ? "Showing " + fmt(vis) + " of " + fmt(list.length) + (on ? " matching sites" : " sites")
+          : list.length === 1 ? (on ? "1 matching site" : "1 site")
+          : fmt(list.length) + (on ? " matching sites" : " sites");
+        const arrow = sort.dir < 0 ? "descending" : "ascending";
+        const head = COLS.map(([c, t]) => {
+          const active = sort.k === c;
+          return '<th scope="col" class="' + (active ? "on" : "") + '" aria-sort="' + (active ? arrow : "none") + '"><button type="button" class="dc-sort" data-k="' + c + '" title="' + esc(TIPS[c]) + '">' +
+            t + (active ? '<span class="dc-arrow" aria-hidden="true">' + (sort.dir < 0 ? "▾" : "▴") + "</span>" : "") + "</button></th>";
+        }).join("");
+        const rows = list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" +
+          (r.op ? esc(r.op) : "Unknown") + "</td><td>" + (r.town ? "<b>" + esc(r.town) + "</b>, " : "") + esc(place(D, r)) + "</td><td>" +
+          (mw(r.mw) || area(r.area) || "Unknown") + "</td><td>" + esc(r.status) + "</td></tr>").join("");
+        out.innerHTML = '<p class="dc-resultline" aria-live="polite"><b>' + count + '</b> <span class="dc-sortnote">' + (NOTES[sort.k + ":" + sort.dir] || "") + "</span></p>" +
+          (list.length ? '<div class="dc-tablewrap"><table class="dc-table dc-dirtable"><thead><tr>' + head + "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
+            (list.length > shown ? '<button type="button" class="dc-more">Show more (' + fmt(list.length - shown) + " left)</button>" : "")
+            : '<div class="dc-empty"><p><b>No sites match these filters.</b></p><p>Nothing in the catalogue has that name, company or place.</p>' +
+              (read.clear ? '<button type="button" class="dc-empty-clear">Clear filters</button>' : "") + "</div>");
       }
       out.addEventListener("click", (e) => {
-        const th = e.target.closest("th[data-k]");
-        if (th) { const k = th.getAttribute("data-k"); sort = { k, dir: sort.k === k ? -sort.dir : -1 }; draw(); }
-        if (e.target.closest(".dc-more")) { shown += 200; draw(); }
+        const btn = e.target.closest("button[data-k]");
+        if (btn) {
+          const k = btn.getAttribute("data-k"), cur = sortFromUrl();
+          sort = { k, dir: cur.k === k ? -cur.dir : (k === "size" ? -1 : 1) };
+          read.commit("sort");
+          draw();
+          const again = out.querySelector('button[data-k="' + k + '"]');
+          if (again) again.focus();
+          return;
+        }
+        if (e.target.closest(".dc-more")) { shown += 200; draw(); const b = out.querySelector(".dc-more"); if (b) b.focus(); return; }
+        if (e.target.closest(".dc-empty-clear") && read.clear) read.clear();
       });
       draw();
     }).catch(fail(host));

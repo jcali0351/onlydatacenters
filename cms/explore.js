@@ -91,7 +91,15 @@
       const dot = (lat, lon, tag, r, html) => L.circleMarker([lat, lon], { radius: r, color: "#fff", weight: 1.5, fillColor: TAGS[tag][1], fillOpacity: 0.92 })
         .bindPopup('<p class="dc-wr-tag" style="--c:' + TAGS[tag][1] + '">' + TAGS[tag][0] + "</p>" + html).addTo(grp);
       const namesOf = (list) => (list || []).map((o) => o && o.name).filter(Boolean);
-      const hit = (parts, q) => { const F = window.ODCFind; if (!q) return true; if (!F) return parts.filter(Boolean).join(" ").toLowerCase().indexOf(String(q).toLowerCase()) >= 0; return F.match(F.index(parts), q); };
+      const hit = (parts, q) => {
+        const F = window.ODCFind;
+        if (!q) return true;
+        if (!F) {
+          const toks = parts.filter(Boolean).join(" ").toLowerCase().split(/[^a-z0-9]+/);
+          return String(q).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1).every((w) => toks.some((t) => (w.length < 4 ? t.startsWith(w) : t.includes(w))));
+        }
+        return F.match(F.index(parts), q);
+      };
       let mode = "train", q = "";
       function writeUrl(source) {
         let u; try { u = new URL(location.href); } catch (e) { return; }

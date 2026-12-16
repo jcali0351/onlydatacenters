@@ -169,7 +169,10 @@
           if (!q) return true;
           if (!rec) return false;
           const F = Finder();
-          if (!F || rec.fallback) return String(rec.fallback || "").indexOf(q.toLowerCase()) >= 0;
+          if (!F || rec.fallback) {
+            const toks = String(rec.fallback || "").split(/[^a-z0-9]+/);
+            return q.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1).every((w) => toks.some((t) => (w.length < 4 ? t.startsWith(w) : t.includes(w))));
+          }
           return F.match(rec, q);
         };
         const indexed = rows.map((r) => ({ r, rec: indexRow(r) }));

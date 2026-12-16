@@ -58,10 +58,24 @@
 .fp-cout div { padding: .8rem .9rem; border-radius: 10px; background: linear-gradient(180deg, #0B2A55, #0D1B2A); color: #C9D6E2; font-size: .82rem; }
 .fp-cout b { display: block; font-size: 1.3rem; color: #7DBBFF; font-variant-numeric: tabular-nums; }
 
-/* sources and verification */
+/* sources: reported, estimated, derived, modelled, unknown. No confidence score: the data has none. */
 .fp-evid td, .fp-evid th { vertical-align: top; }
-.fp-conf { display: inline-block; font-style: normal; font-size: .76rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; white-space: nowrap; }
-.fp-conf.high { background: #DCFCE7; color: #166534; } .fp-conf.mid { background: #FEF3C7; color: #92400E; } .fp-conf.low { background: #FEE2E2; color: #991B1B; } .fp-conf.none { background: #F1F5F9; color: #64748B; }
+.fp-unknown { font-weight: 700; color: #64748B; }
+.fp-kind { display: inline-block; margin-left: .35rem; padding: .05rem .4rem; border-radius: 4px; font-size: .68rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
+.fp-kind-reported { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+.fp-kind-estimated { background: #FFF7ED; color: #9A3412; border: 1px solid #FED7AA; }
+.fp-kind-derived { background: #F4F6F8; color: #475569; border: 1px solid #DCE3EA; }
+.fp-kind-modelled { background: #EEF5FF; color: #0050B5; border: 1px solid #C7DCF7; }
+.fp-kind-unknown { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; }
+.dc-record .dc-src-mix { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
+.dc-record .dc-conf { background: #EAF2FF; color: #002870; }
+.fp-trust { margin: .25rem 0 1rem; padding: .9rem 1rem; border: 1px solid #DCE3EA; border-left: 4px solid #0068E8; border-radius: 12px; background: #F8FAFC; }
+.fp-trust p { margin: 0 0 .7rem; }
+.fp-trust .fp-dates { margin: 0; }
+.fp-legend { line-height: 1.7; }
+.fp-correct { margin: 1.5rem 0; padding: 1rem 1.1rem; border: 1px solid #C7DCF7; border-radius: 12px; background: #F0F6FF; }
+.fp-correct h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.fp-correct code { font-size: .86rem; background: #fff; color: #002870; padding: .05rem .3rem; border-radius: 4px; }
 .fp-dates { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem; }
 .fp-dates li { display: flex; flex-direction: column; padding: .65rem .8rem; border: 1px solid #DCE3EA; border-radius: 10px; }
 .fp-dates li[hidden] { display: none; }

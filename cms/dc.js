@@ -74,7 +74,13 @@
   // ------------------------------------------------------------------ filters shared by the map and the directory
   // /* === sprint-2: search === */
   // Forgiving match on the fields a site actually has: name, company, town, county, state, country.
-  // One edit (or an adjacent swap) is allowed on words of 5+ letters; shorter words must match a token.
+  // Words under 4 letters must match a whole token. A multi-word state name matches as a phrase,
+  // so "virginia" does not match West Virginia unless the query also says "west".
+  const US_WORD_OWNERS = {};
+  Object.values(US).forEach((name) => {
+    const seen = new Set(fold(name).split(/[^a-z0-9]+/).filter((w) => w.length > 1));
+    seen.forEach((w) => { US_WORD_OWNERS[w] = (US_WORD_OWNERS[w] || 0) + 1; });
+  });
   function fold(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); }
   function tokensOf(parts) {
     const toks = new Set();
@@ -130,31 +136,49 @@
   }
   function wordHit(rec, word) {
     if (rec._set.has(word)) return true;
+    if (word.length < 4) return false;
     const toks = rec._toks;
-    if (word.length >= 3) {
-      for (let i = 0; i < toks.length; i++) {
-        const t = toks[i];
-        if (t.startsWith(word)) return true;
-        if (word.length >= 4 && t.length > word.length && t.includes(word)) return true;
-      }
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      if (t.indexOf(" ") >= 0) continue;
+      if (t.startsWith(word) || (t.length > word.length && t.includes(word))) return true;
     }
-    if (word.length >= 5) {
-      for (let i = 0; i < toks.length; i++) {
-        const t = toks[i];
-        if (t.length < 5 || t[0] !== word[0] || Math.abs(t.length - word.length) > 1) continue;
-        if (near(word, t) || swap1(word, t)) return true;
-      }
+    if (word.length < 5) return false;
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      if (t.indexOf(" ") >= 0 || t.length < 5 || t[0] !== word[0] || Math.abs(t.length - word.length) > 1) continue;
+      if (near(word, t) || swap1(word, t)) return true;
     }
     return false;
   }
   let _qk = "\0", _qw = [];
   function wordsOf(q) { const k = String(q || ""); if (k === _qk) return _qw; _qk = k; _qw = wordsFrom(k); return _qw; }
-  function indexParts(parts) { const _toks = tokensOf(parts); return { _toks, _set: new Set(_toks) }; }
+  function addPhrase(toks, label) {
+    const words = fold(label).split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+    if (!words.length) return;
+    if (words.length === 1) { toks.add(words[0]); return; }
+    toks.add(words.join(" "));
+    words.forEach((w) => { if (w.length >= 3 && (US_WORD_OWNERS[w] || 0) <= 1) toks.add(w); });
+  }
+  function indexParts(parts, phrases) {
+    const toks = new Set(tokensOf(parts));
+    (phrases || []).forEach((label) => addPhrase(toks, label));
+    return { _toks: [...toks], _set: toks };
+  }
   function matchRec(rec, q) {
     const words = wordsOf(q);
     if (!words.length) return true;
     if (!rec || !rec._set) return false;
-    for (let i = 0; i < words.length; i++) if (!wordHit(rec, words[i])) return false;
+    let i = 0;
+    while (i < words.length) {
+      let took = 0;
+      for (let len = Math.min(4, words.length - i); len >= 2; len--) {
+        if (rec._set.has(words.slice(i, i + len).join(" "))) { took = len; break; }
+      }
+      if (took) { i += took; continue; }
+      if (!wordHit(rec, words[i])) return false;
+      i++;
+    }
     return true;
   }
   window.ODCFind = { index: indexParts, match: matchRec, words: wordsFrom };
@@ -165,7 +189,7 @@
     let unknown = 0;
     D.rows.forEach((r) => {
       const stLabel = r.cc === "US" ? (US[r.st] || r.st) : r.st;
-      const ix = indexParts([r.name, r.op, r.town, r.county, r.st, stLabel, r.cc, cname(D, r.cc)]);
+      const ix = indexParts([r.name, r.op, r.town, r.county, r.cc === "US" ? r.st : "", r.cc, cname(D, r.cc)], [stLabel]);
       r._toks = ix._toks; r._set = ix._set;
       if (r.op) ops.set(r.op, (ops.get(r.op) || 0) + 1); else unknown++;
       if (r.st) { const m = states[r.cc] || (states[r.cc] = new Map()); const o = m.get(r.st) || { label: stLabel || r.st, n: 0 }; o.n++; m.set(r.st, o); }
@@ -272,7 +296,7 @@
       if (source === "q") { armed = false; clearTimeout(armT); armT = setTimeout(() => { armed = true; }, 800); } else armed = true;
       try { history[push ? "pushState" : "replaceState"](null, "", next); } catch (e) {}
     }
-    function emit(source) { clearTimeout(wait); updateChips(); if (source !== "pop") commit(source); onChange(read(), { source: source }); }
+    function emit(source) { clearTimeout(wait); updateChips(); if (source !== "pop" && opts.beforeCommit) opts.beforeCommit(source); if (source !== "pop") commit(source); onChange(read(), { source: source }); }
     function clearAll() {
       if (bar.q) bar.q.value = "";
       if (bar.cc && !opts.fixedCc) bar.cc.value = "";
@@ -519,13 +543,22 @@
         const dir = sd === "a" || sd === "asc" ? 1 : sd === "d" || sd === "desc" ? -1 : (k === "size" ? -1 : 1);
         return { k, dir };
       }
-      let sort = sortFromUrl(), shown = 100;
+      function shownFromUrl() {
+        const n = parseInt(params().get("n"), 10);
+        if (!n || n <= 100) return 100;
+        return Math.min(n, 5000);
+      }
+      let sort = sortFromUrl(), shown = shownFromUrl();
       function sortQuery() {
         const base = opts.sort || "size", baseDir = base === "size" ? -1 : 1;
-        if (sort.k === base && sort.dir === baseDir) return { sort: "", sd: "" };
-        return { sort: sort.k, sd: sort.dir < 0 ? "d" : "a" };
+        const extra = sort.k === base && sort.dir === baseDir ? { sort: "", sd: "" } : { sort: sort.k, sd: sort.dir < 0 ? "d" : "a" };
+        extra.n = shown > 100 ? String(shown) : "";
+        return extra;
       }
-      const read = filterBar(D, host, Object.assign({}, opts, { urlExtra: sortQuery }), () => { shown = 100; draw(); });
+      const read = filterBar(D, host, Object.assign({}, opts, {
+        urlExtra: sortQuery,
+        beforeCommit(source) { if (source !== "sort" && source !== "more") shown = 100; }
+      }), () => { shown = shownFromUrl(); draw(); });
       if (!opts.fixedCc && !opts.fixedOp) host.insertAdjacentHTML("beforeend", MAPPED_NOTE);
       const out = document.createElement("div"); host.appendChild(out);
       function filtered(f) {
@@ -548,6 +581,7 @@
       }
       function draw() {
         sort = sortFromUrl();
+        shown = shownFromUrl();
         const f = read(), list = D.rows.filter((r) => match(r, f));
         const placeKey = sort.k === "place" ? new Map(list.map((r) => [r, place(D, r)])) : null;
         list.sort((a, b) => cmp(a, b, placeKey));
@@ -582,7 +616,7 @@
           if (again) again.focus();
           return;
         }
-        if (e.target.closest(".dc-more")) { shown += 200; draw(); const b = out.querySelector(".dc-more"); if (b) b.focus(); return; }
+        if (e.target.closest(".dc-more")) { shown = Math.min(5000, shownFromUrl() + 200); read.commit("more"); draw(); const b = out.querySelector(".dc-more"); if (b) b.focus(); return; }
         if (e.target.closest(".dc-empty-clear") && read.clear) read.clear();
       });
       draw();

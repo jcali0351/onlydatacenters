@@ -75,6 +75,7 @@
   function whatruns(host) {
     host.innerHTML = '<div class="dc-wr-pick" role="tablist" aria-label="Pick something you use">' +
       Object.entries(MODES).map(([k, m], i) => '<button type="button" role="tab" data-m="' + k + '" aria-selected="' + (i === 0) + '">' + esc(m.t) + "</button>").join("") + "</div>" +
+      '<form class="dc-wr-find" role="search"><label><span>Search these places</span><input type="search" name="q" placeholder="Name or place" autocomplete="off" spellcheck="false" enterkeyhint="search"></label><button type="button" class="dc-wr-clear" hidden>Clear</button></form>' +
       '<div class="dc-wr-body"><div class="dc-wr-map" aria-label="World map of the places serving this"></div><div class="dc-wr-side"></div></div>' +
       '<p class="dc-wr-legend">' + Object.values(TAGS).map(([t, c]) => '<span><i style="background:' + c + '"></i>' + t + "</span>").join("") + '<span><i class="ln"></i>Cable and fibre corridor (simplified)</span></p>';
     const loadL = () => new Promise((ok) => {
@@ -86,32 +87,62 @@
       const m = L.map($(".dc-wr-map", host), { scrollWheelZoom: false, worldCopyJump: false, minZoom: 1, zoomSnap: 0.5 }).setView([30, -20], 2);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
       const grp = L.featureGroup().addTo(m);
+      const form = host.querySelector(".dc-wr-find"), qInput = form.q, clearBtn = form.querySelector(".dc-wr-clear");
       const dot = (lat, lon, tag, r, html) => L.circleMarker([lat, lon], { radius: r, color: "#fff", weight: 1.5, fillColor: TAGS[tag][1], fillOpacity: 0.92 })
         .bindPopup('<p class="dc-wr-tag" style="--c:' + TAGS[tag][1] + '">' + TAGS[tag][0] + "</p>" + html).addTo(grp);
-      function show(k) {
-        const M = MODES[k]; grp.clearLayers();
-        host.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-selected", b.dataset.m === k));
-        const list = [];
+      const namesOf = (list) => (list || []).map((o) => o && o.name).filter(Boolean);
+      const hit = (parts, q) => { const F = window.ODCFind; if (!q) return true; if (!F) return parts.filter(Boolean).join(" ").toLowerCase().indexOf(String(q).toLowerCase()) >= 0; return F.match(F.index(parts), q); };
+      let mode = "train", q = "";
+      function writeUrl(source) {
+        let u; try { u = new URL(location.href); } catch (e) { return; }
+        if (mode && mode !== "train") u.searchParams.set("m", mode); else u.searchParams.delete("m");
+        if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+        const next = u.pathname + u.search + u.hash, cur = location.pathname + location.search + location.hash;
+        if (next === cur) return;
+        try { history[source === "q" ? "replaceState" : "pushState"](null, "", next); } catch (e) {}
+      }
+      function show(k, query) {
+        mode = MODES[k] ? k : "train"; q = String(query || "").trim();
+        const M = MODES[mode]; grp.clearLayers();
+        host.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-selected", b.dataset.m === mode));
+        qInput.value = q; clearBtn.hidden = !q;
+        const places = [], all = [];
+        const keep = (parts, name, draw) => { all.push(name); if (hit(parts, q)) { draw(); places.push(name); } };
         for (const l of M.layers) {
-          if (l === "ai") AI.filter((a) => a.lat != null).forEach((a) => { const mw = a.power_mw_planned || a.power_mw || 0; dot(a.lat, a.lon, "train", 4 + Math.min(10, Math.sqrt(mw) / 5), "<b>" + esc(a.name) + "</b><br>" + (mw ? Math.round(mw).toLocaleString("en-US") + " MW planned" : "") + '<br><a href="ai.html">AI campuses</a>'); list.push(a.name); });
-          if (l.startsWith("metro:")) { const f = l.slice(6); METROS.filter((x) => x[3].includes(f)).forEach((x) => { dot(x[1], x[2], f === "x" ? "ix" : "infer", 7, "<b>" + esc(x[0]) + "</b>"); list.push(x[0]); }); }
-          if (l === "region") REGIONS.forEach((x) => { dot(x[1], x[2], "region", 8, "<b>" + esc(x[0]) + "</b><br>" + esc(x[3])); list.push(x[0]); });
-          if (l === "trade") TRADING.forEach((x) => { dot(x[1], x[2], "trade", 7, "<b>" + esc(x[0]) + "</b><br>" + esc(x[3])); list.push(x[0]); });
+          if (l === "ai") AI.filter((a) => a.lat != null).forEach((a) => { const mw = a.power_mw_planned || a.power_mw || 0; keep([a.name, a.country, a.address, a.status].concat(namesOf(a.owner), namesOf(a.users)), a.name, () => { dot(a.lat, a.lon, "train", 4 + Math.min(10, Math.sqrt(mw) / 5), "<b>" + esc(a.name) + "</b><br>" + (mw ? Math.round(mw).toLocaleString("en-US") + " MW planned" : "") + '<br><a href="ai.html">AI campuses</a>'); }); });
+          if (l.startsWith("metro:")) { const f = l.slice(6); METROS.filter((x) => x[3].includes(f)).forEach((x) => { keep([x[0]], x[0], () => { dot(x[1], x[2], f === "x" ? "ix" : "infer", 7, "<b>" + esc(x[0]) + "</b>"); }); }); }
+          if (l === "region") REGIONS.forEach((x) => { keep([x[0], x[3]], x[0], () => { dot(x[1], x[2], "region", 8, "<b>" + esc(x[0]) + "</b><br>" + esc(x[3])); }); });
+          if (l === "trade") TRADING.forEach((x) => { keep([x[0], x[3]], x[0], () => { dot(x[1], x[2], "trade", 7, "<b>" + esc(x[0]) + "</b><br>" + esc(x[3])); }); });
         }
-        if (M.cor) CORRIDORS.filter((c) => [...M.cor].some((ch) => c[2].includes(ch))).forEach((c) => {
+        let corridors = 0;
+        if (M.cor) CORRIDORS.filter((c) => [...M.cor].some((ch) => c[2].includes(ch)) && hit([c[0]], q)).forEach((c) => {
+          corridors++;
           // a Pacific crossing is written with longitudes past -180; draw it again shifted a world east so it meets Asia
           const copies = c[1].some((p) => p[1] < -180) ? [c[1], c[1].map(([la, lo]) => [la, lo + 360])] : [c[1]];
           copies.forEach((pts) => L.polyline(pts, { color: M.c, weight: 2.5, opacity: 0.75, dashArray: "6 6" }).bindTooltip(esc(c[0]), { sticky: true }).addTo(grp));
         });
-        if (k === "train") m.setView([37, -95], 4); else if (k === "trade") m.setView([47, -40], 3); else m.setView(k === "game" ? [38, -30] : [25, 10], k === "game" ? 2 : 1.5);
-        const uniq = [...new Set(list)];
+        const uniq = [...new Set(places)], total = [...new Set(all)].length;
+        if (q && uniq.length && !corridors) { const b = grp.getBounds(); if (b.isValid()) m.fitBounds(b.pad(0.3), { maxZoom: 5 }); }
+        else if (mode === "train") m.setView([37, -95], 4); else if (mode === "trade") m.setView([47, -40], 3); else m.setView(mode === "game" ? [38, -30] : [25, 10], mode === "game" ? 2 : 1.5);
+        const noun = mode === "train" ? "frontier AI campuses" : "places";
+        const count = !q ? "<b>" + uniq.length + "</b> " + (mode === "train" ? "frontier AI campuses on the map" : "places on the map") + (M.cor ? ", plus the main corridors between them" : "") + "."
+          : uniq.length ? "<b>" + uniq.length + "</b> of <b>" + total + "</b> " + noun + " match" + (corridors === 1 ? ", plus a corridor that matches" : corridors ? ", plus corridors that match" : "") + "."
+          : "";
+        const empty = !uniq.length && q ? "<p class=\"dc-wr-empty\">" + (mode === "train" ? "No frontier AI campus matches this search." : "No place matches this search.") + "</p>" : "";
+        const hits = q && uniq.length ? "<ul class=\"dc-wr-hits\">" + uniq.slice(0, 8).map((n) => "<li>" + esc(n) + "</li>").join("") + (uniq.length > 8 ? "<li>and " + (uniq.length - 8) + " more</li>" : "") + "</ul>" : "";
         $(".dc-wr-side", host).innerHTML = '<h3 style="color:' + M.c + '">' + esc(M.t) + "</h3>" +
           '<dl class="dc-wr-need">' + M.need.map(([a, b]) => "<div><dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd></div>").join("") + "</dl>" +
-          "<p>" + esc(M.why) + "</p>" +
-          '<p class="dc-wr-count"><b>' + uniq.length + "</b> " + (k === "train" ? "frontier AI campuses on the map" : "places on the map") + (M.cor ? ", plus the main corridors between them" : "") + ".</p>";
+          "<p>" + esc(M.why) + "</p>" + empty + hits +
+          (count ? '<p class="dc-wr-count">' + count + "</p>" : "");
       }
-      host.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => show(b.dataset.m)));
-      show("train");
+      let wait = 0, armed = true;
+      form.addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(() => { show(mode, qInput.value); const push = armed; armed = false; clearTimeout(form._arm); form._arm = setTimeout(() => { armed = true; }, 800); writeUrl(push ? "mode" : "q"); }, 120); });
+      form.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(wait); show(mode, qInput.value); writeUrl("mode"); });
+      clearBtn.addEventListener("click", () => { qInput.value = ""; show(mode, ""); writeUrl("mode"); qInput.focus(); });
+      host.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => { show(b.dataset.m, q); writeUrl("mode"); }));
+      window.addEventListener("popstate", () => { if (!host.isConnected) return; const p = new URLSearchParams(location.search); show(MODES[p.get("m")] ? p.get("m") : "train", p.get("q") || ""); });
+      const start = new URLSearchParams(location.search);
+      show(MODES[start.get("m")] ? start.get("m") : "train", start.get("q") || "");
     });
   }
   function boot() { document.querySelectorAll(".dc-whatruns").forEach((h) => { if (!h.dataset.ready) { h.dataset.ready = 1; whatruns(h); } }); }

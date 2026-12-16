@@ -84,11 +84,12 @@ def matcher():
     pts = json.load(open(os.path.join(SITE, "points.json"), encoding="utf-8"))
     c = {k: i for i, k in enumerate(pts["cols"])}
     summ = json.load(open(os.path.join(SITE, "summary.json"), encoding="utf-8"))
-    sites, towns = {}, {}
+    sites, towns, site_label = {}, {}, {}
     for r in pts["rows"]:
         n = r[c["name"]]
         if "a" in r[c["flags"]]:   # only the AI campuses' names: OSM names are too often a company or a place
             sites[n.lower()] = r[c["id"]]
+            site_label.setdefault(r[c["id"]], n)
         t = r[c["town"]] if "town" in c else ""
         if t and len(t) >= 5 and r[c["cc"]] == "US":
             towns.setdefault(t, set()).add(r[c["state"]])
@@ -107,6 +108,13 @@ def matcher():
           "North Carolina": "NC", "North Dakota": "ND", "Ohio": "OH", "Oklahoma": "OK", "Oregon": "OR", "Pennsylvania": "PA", "Rhode Island": "RI",
           "South Carolina": "SC", "South Dakota": "SD", "Tennessee": "TN", "Texas": "TX", "Utah": "UT", "Vermont": "VT", "Virginia": "VA",
           "Washington": "WA", "West Virginia": "WV", "Wisconsin": "WI", "Wyoming": "WY"}
+    US_NAME = {ab: name for name, ab in US.items()}
+    # Same aliases as tools/build_pages.py. A link is added only when that page is in pages.json.
+    ALIAS_TO = {"Amazon": "Amazon Web Services", "AWS": "Amazon Web Services", "Alphabet": "Google", "Facebook": "Meta"}
+    try:
+        pages = json.load(open(os.path.join(SITE, "pages.json"), encoding="utf-8"))
+    except Exception:
+        pages = {}
     counties = {}
     for k, n in summ["us_counties"]:
         cn, st = k.rsplit(", ", 1)
@@ -136,6 +144,27 @@ def matcher():
                 break
         else:
             out["kind"] = "Other news"
+        links, seen = [], set()
+        def add(typ, name, href):
+            if href and name and (typ, href) not in seen:
+                seen.add((typ, href))
+                links.append({"type": typ, "name": name, "href": href})
+        companies = pages.get("company") or {}
+        for co_name in out.get("companies") or []:
+            target = co_name if co_name in companies else ALIAS_TO.get(co_name)
+            if target in companies:
+                add("company", co_name, companies[target])
+        for ab in out.get("states") or []:
+            add("state", US_NAME.get(ab, ab), (pages.get("state") or {}).get(ab, ""))
+        for lab in out.get("counties") or []:
+            if ", " not in lab:
+                continue
+            cn, ab = lab.rsplit(", ", 1)
+            add("county", cn + ", " + US_NAME.get(ab, ab), (pages.get("county") or {}).get(ab + "|" + cn, ""))
+        for sid in out.get("sites") or []:
+            add("site", site_label.get(sid, ""), (pages.get("site") or {}).get(sid, ""))
+        if links:
+            out["links"] = links
         return out
     return tag
 

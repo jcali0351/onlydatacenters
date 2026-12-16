@@ -5,21 +5,24 @@
   "use strict";
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   document.addEventListener("dc:record", (ev) => {
-    const { r, host } = ev.detail;
+    const { r, host, catalogUpdated } = ev.detail;
     if (host.querySelector(".dc-cite")) return;
     const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0];
     const now = new Date(), day = now.toISOString().slice(0, 10), long = now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    const asof = /^\d{4}-\d{2}-\d{2}$/.test(catalogUpdated || "") ? catalogUpdated : "";
     const title = r.name + (r.ai ? " (AI data center campus)" : " (data center)");
     const key = "odc_" + (r.id || "site").replace(/[^a-z0-9]+/gi, "_").slice(0, 40);
+    const note = (asof ? "Catalogue data as of " + asof + ". " : "") + "Accessed " + day + ". Record id " + (r.id || "");
     const forms = [
-      ["APA", "Only Data Centers. (" + now.getFullYear() + "). " + title + ". Retrieved " + long + ", from " + url],
-      ["BibTeX", "@misc{" + key + ",\n  title = {" + title + "},\n  author = {{Only Data Centers}},\n  year = {" + now.getFullYear() + "},\n  howpublished = {\\url{" + url + "}},\n  note = {Accessed " + day + "}\n}"],
-      ["Markdown", "[" + r.name + " · Only Data Centers](" + url + ")"],
+      ["APA", "Only Data Centers. (" + now.getFullYear() + "). " + title + "." + (asof ? " Catalogue data as of " + asof + "." : "") + " Retrieved " + long + ", from " + url],
+      ["BibTeX", "@misc{" + key + ",\n  title = {" + title + "},\n  author = {{Only Data Centers}},\n  year = {" + now.getFullYear() + "},\n  howpublished = {\\url{" + url + "}},\n  note = {" + note + "}\n}"],
+      ["Markdown", "[" + r.name + " · Only Data Centers](" + url + ")" + (asof ? " (catalogue data as of " + asof + ")" : "")],
       ["Link", url]];
     const box = document.createElement("details");
     box.className = "dc-cite";
     box.innerHTML = "<summary>Cite this record</summary>" + forms.map(([k, v], i) => '<div class="dc-cite-f"><span>' + k + '</span><pre tabindex="0">' + esc(v) + '</pre><button type="button" data-i="' + i + '">Copy</button></div>').join("") +
-      '<p class="dc-small">Please also credit the underlying sources listed above (OpenStreetMap contributors, Epoch AI).</p>';
+      '<p class="dc-small">The retrieval date is the day this citation is copied. ' + (asof ? "The catalogue date is when the data files were built (" + esc(asof) + "). " : "") +
+      "Please also credit the underlying sources listed above (OpenStreetMap contributors, Epoch AI).</p>";
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-i]"); if (!b) return;
       const text = forms[+b.getAttribute("data-i")][1];

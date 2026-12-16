@@ -11,12 +11,27 @@
 .dc-cmpbar .clr { border: 0; background: transparent; color: #93A4B5; cursor: pointer; font: inherit; text-decoration: underline; }
 .dc-cmp-wrap { overflow-x: auto; margin: 1.5rem 0 1rem; border: 1px solid #DCE3EA; border-radius: 12px; background: #fff; }
 .dc-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.dc-cmp th, .dc-cmp td { padding: .85rem .9rem; border-bottom: 1px solid #E6ECF1; text-align: left; vertical-align: middle; }
+.dc-cmp th, .dc-cmp td { padding: .85rem .9rem; border-bottom: 1px solid #E6ECF1; text-align: left; vertical-align: top; }
 .dc-cmp thead th { background: #0D1B2A; color: #fff; vertical-align: top; min-width: 180px; }
 .dc-cmp thead th a { color: #fff; font-weight: 700; display: block; }
 .dc-cmp thead th button { margin-top: .35rem; border: 0; background: transparent; color: #93A4B5; cursor: pointer; font: inherit; font-size: .78rem; text-decoration: underline; padding: 0; }
 .dc-cmp tbody th { color: #3C4B5A; font-weight: 700; white-space: nowrap; background: #F8FAFC; }
-.dc-cmp .na { color: #A0AEC0; }
+.dc-cmp .na, .dc-cmp .unknown { color: #5B6B7B; }
 .dc-cmp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.dc-cmp-empty { padding: 1.1rem 1.25rem; border-radius: 10px; background: #EEF5FF; color: #0D1B2A; }
-@media print { .dc-cmpbar, .dc-cmpbtn { display: none !important; } }
+.dc-cmp small, .dc-cmp .est { display: block; margin-top: .25rem; color: #5B6B7B; font-size: .78rem; font-weight: 500; }
+.dc-cmp thead th small, .dc-cmp thead .est { color: #C9D6E2; }
+.dc-cmp tbody a { color: #0068E8; font-weight: 700; }
+.dc-cmp .srcs { margin: .15rem 0 0; padding-left: 1.1rem; }
+.dc-cmp .srcs li { margin: .2rem 0; }
+.dc-cmp-empty, .dc-cmp-note { padding: 1.1rem 1.25rem; border-radius: 10px; background: #EEF5FF; color: #0D1B2A; }
+.dc-cmp-note { margin: 0 0 .9rem; }
+.dc-cmp-note button { margin-left: .35rem; font: inherit; font-weight: 700; font-size: .88rem; padding: .4rem .8rem; border-radius: 8px; border: 1px solid #0068E8; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-cmp-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 0 1rem; }
+.dc-cmp-share { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; flex: 1 1 280px; }
+.dc-cmp-share label { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; flex: 1 1 220px; font-size: .82rem; font-weight: 700; color: #3C4B5A; }
+.dc-cmp-share input { flex: 1 1 180px; min-width: 0; font: inherit; font-weight: 500; font-size: .85rem; padding: .45rem .6rem; border: 1px solid #C5D0DB; border-radius: 8px; color: #0D1B2A; background: #fff; }
+.dc-cmp-tools button, .dc-cmp-tools a.btn { font: inherit; font-weight: 700; font-size: .88rem; padding: .45rem .85rem; border-radius: 8px; border: 1px solid #0068E8; background: #fff; color: #0068E8; cursor: pointer; text-decoration: none; }
+.dc-cmp-tools button:hover, .dc-cmp-tools a.btn:hover, .dc-cmp-note button:hover { background: #EEF5FF; }
+.dc-cmpbtn:focus-visible, .dc-cmpbar button:focus-visible, .dc-cmpbar a:focus-visible, .dc-cmp-tools button:focus-visible, .dc-cmp-tools a:focus-visible, .dc-cmp-share input:focus-visible, .dc-cmp-note button:focus-visible, .dc-cmp tbody a:focus-visible, .dc-cmp thead button:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.dc-cmpbar .msg { flex-basis: 100%; color: #FDE68A; }
+@media print { .dc-cmpbar, .dc-cmpbtn, .dc-cmp-tools, .dc-cmp-note button, .dc-cmp thead button { display: none !important; } }

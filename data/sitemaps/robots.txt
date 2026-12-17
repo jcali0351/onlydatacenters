@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /place.html
+Disallow: /site.html
 
 Sitemap: https://onlydatacenters.tenshisystems.com/sitemap-index.xml
 Sitemap: https://onlydatacenters.tenshisystems.com/sitemap.xml

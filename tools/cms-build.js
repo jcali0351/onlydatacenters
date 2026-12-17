@@ -77,19 +77,42 @@
     order.push(id);
   }
   const gw = (v) => (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " GW";
+  // === sprint-1: homepage audience paths and one primary CTA ===
+  // i18n home.hero.lead — "A public catalogue of {total} data center sites in {countries} countries, and {ai} AI campuses tracked from public sources."
+  // The one button is "Explore the map". Path copy matches cms/home.js (that script refreshes the figures from dc/summary.json).
+  const noun = (n, one, many) => (n === 1 ? one : many);
+  const mw2 = (v) => !v ? "" : v >= 1000 ? (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " GW" : fmt(v) + " MW";
+  const usN = (S.countries.find((c) => c[0] === "US") || [])[1];
+  const figBits = (parts) => parts.filter(Boolean).length ? '<p class="dc-home-fig">' + parts.filter(Boolean).join(' <span class="dc-home-sep">·</span> ') + "</p>" : "";
+  const homePaths =
+    '<nav class="dc-home" aria-label="Audience paths"><div class="dc-card dc-home-intro"><p class="dc-kicker">Or choose a path</p>' +
+    '<p class="dc-lead">Each path opens the pages for a narrower question. The catalogue is mapped, not verified.</p></div><div class="dc-cards dc-home-grid">' +
+    '<article class="dc-card dc-home-card"><p class="dc-kicker">AI campuses</p><h3>See the campuses</h3>' +
+    '<p class="dc-home-text">The AI campuses Epoch AI tracks, with estimated power today and when they are finished.</p>' +
+    figBits(["<b>" + fmt(S.ai) + "</b> " + noun(S.ai, "AI campus", "AI campuses"), S.ai_power_mw ? "<b>" + mw2(S.ai_power_mw) + "</b> estimated today" : "", S.ai_power_mw_planned ? "<b>" + mw2(S.ai_power_mw_planned) + "</b> estimated when finished" : ""]) +
+    '<ul class="dc-home-links"><li><a href="ai.html">AI campuses</a></li><li><a href="pipeline.html">Pipeline</a></li><li><a href="map.html?ai=1">On the map</a></li></ul></article>' +
+    '<article class="dc-card dc-home-card"><p class="dc-kicker">Site selection</p><h3>Find and compare sites</h3>' +
+    '<p class="dc-home-text">Search the catalogue by name, company or place, and compare records side by side. Only figures a public source reports are shown.</p>' +
+    figBits(["<b>" + fmt(S.total) + "</b> " + noun(S.total, "site in the catalogue", "sites in the catalogue")]) +
+    '<ul class="dc-home-links"><li><a href="map.html">Map</a></li><li><a href="directory.html">Directory</a></li><li><a href="compare.html">Compare</a></li><li><a href="companies.html">Companies</a></li></ul></article>' +
+    '<article class="dc-card dc-home-card"><p class="dc-kicker">Research and reporting</p><h3>Check the sources</h3>' +
+    '<p class="dc-home-text">How the catalogue is built, which companies run the mapped sites, and which AI campuses are under construction or expanding.</p>' +
+    (S.named != null ? '<p class="dc-home-fig"><b>' + fmt(S.named) + "</b> of <b>" + fmt(S.total) + "</b> " + noun(S.named, "site has a name on the map", "sites have a name on the map") + "</p>" : "") +
+    '<ul class="dc-home-links"><li><a href="methodology.html">Methodology</a></li><li><a href="directory.html">Directory</a></li><li><a href="companies.html">Companies</a></li><li><a href="pipeline.html">Pipeline</a></li></ul></article>' +
+    '<article class="dc-card dc-home-card"><p class="dc-kicker">Near you</p><h3>What\'s mapped nearby</h3>' +
+    '<p class="dc-home-text">For a U.S. ZIP code or city, see what is mapped nearby. Anywhere else, use the map or browse by country, state and county.</p>' +
+    (usN != null ? figBits(["<b>" + fmt(usN) + "</b> " + noun(usN, "site mapped in the United States", "sites mapped in the United States")]) : "") +
+    '<ul class="dc-home-links"><li><a href="near.html">What\'s near me</a></li><li><a href="places.html">Places</a></li><li><a href="map.html">Map</a></li></ul></article>' +
+    "</div></nav>";
   await page("index", "Home", [
     nb("hero", { kicker: "Data centers and AI, mapped", heading: "Only Data Centers",
-      text: "Where the internet and artificial intelligence physically live: " + fmt(S.total) + " data center sites in " + S.countries.length + " countries on one map, and the " + S.ai +
-        " giant AI campuses being built right now, with their power, chips and costs.",
+      text: "A public catalogue of " + fmt(S.total) + " data center " + noun(S.total, "site", "sites") + " in " + S.countries.length + " " + noun(S.countries.length, "country", "countries") + ", and " + S.ai + " AI " + noun(S.ai, "campus", "campuses") + " tracked from public sources.",
       button_text: "Explore the map", button_link: "map", call_button: false }),
-    nb("html", { html: '<div class="dc-stats"></div>' }),
+    nb("html", { html: homePaths + '<div class="dc-stats"></div>' }),
     nb("html", { html: '<section class="dc-globe-sec"><div class="dc-globe-head"><p class="dc-kicker">Live 3D globe</p><h2>Every data center on Earth</h2><p>' + fmt(S.total) + " data center sites in " + S.countries.length + ' countries, with the largest AI campuses glowing violet and sized by power. Spin it, zoom in and click any point for its page.</p><p class="dc-globe-links"><a href="map.html">Open the full map</a><a href="ai.html">The AI campuses</a></p></div><div class="dc-globe"></div></section>' }),
-    nb("columns", { heading: "Inside Only Data Centers", style: "cards", areas: [
-      { heading: "The AI campuses", text: "<p>The " + S.ai + " largest AI data centers on Earth: " + gw(S.ai_power_mw) + " running today and " + gw(S.ai_power_mw_planned) + " when they are finished, with their chips, owners, costs and how they were built.</p>", button_text: "See the AI campuses", button_link: "ai" },
-      { heading: "The directory", text: "<p>Search every site by name, company or place, and filter by country, operator and status. Each site has its own record with its size, power, neighbours and sources.</p>", button_text: "Open the directory", button_link: "directory" },
-      { heading: "By place", text: "<p>Data centers by country, by U.S. state and by county, with the biggest operators in each and every site on a map.</p>", button_text: "Browse places", button_link: "places" } ] }),
     nb("html", { html: "<h2>Why data centers matter now</h2><p>Every search, stream, message and AI answer runs in a data center: a building full of computers, power equipment and cooling. AI has started the largest building wave the industry has seen, with single campuses that draw as much power as a city. Only Data Centers shows where they are, who builds them and what they need, from public sources, with every fact linked to where it came from.</p>" }),
-  ], { seo_title: "Only Data Centers: every data center and AI campus on one map", seo_description: fmt(S.total) + " data center sites in " + S.countries.length + " countries and the " + S.ai + " largest AI campuses, with their power, chips, owners and costs, on a map and in a searchable directory." });
+  ], { seo_title: "Only Data Centers: every data center and AI campus on one map", seo_description: fmt(S.total) + " data center " + noun(S.total, "site", "sites") + " in " + S.countries.length + " " + noun(S.countries.length, "country", "countries") + " and " + S.ai + " AI " + noun(S.ai, "campus", "campuses") + " tracked from public sources, on one map." });
+  // === end sprint-1 ===
   await page("map", "Map", [nb("html", { html: "<h1>The data center map</h1><p>Every data center site in the catalogue. Filter by company, country or status, or show only the AI campuses. Click a site for its record.</p><div class=\"dc-map\"></div>" })],
     { seo_title: "World map of data centers and AI campuses | Only Data Centers", seo_description: "An interactive map of " + fmt(S.total) + " data center sites in " + S.countries.length + " countries, with the largest AI campuses sized by power." });
   await page("ai", "AI campuses", [nb("html", { html: "<h1>The AI campuses</h1><p>The largest data centers built for artificial intelligence, tracked by <a href=\"https://epoch.ai/data/ai-data-centers\">Epoch AI</a> from satellite images, building permits and company announcements: how much power each draws today and when finished, how many AI chips it holds, who owns and uses it, and what it costs.</p><div class=\"dc-ai\"></div>" })],

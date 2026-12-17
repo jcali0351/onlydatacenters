@@ -1,6 +1,34 @@
 {
-"updated": "2026-12-16 08:41 UTC",
+"updated": "2026-12-17 00:20 UTC",
 "projects": [
+{
+"id": "vanderburgh-county-in",
+"name": "Data center activity in Vanderburgh County, Indiana",
+"county": "Vanderburgh County",
+"state": "IN",
+"lat": 38.0201,
+"lon": -87.5862,
+"status": "In the news",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-16",
+"last": "2026-12-16",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-indiana.html",
+"headlines": [
+{
+"date": "2026-12-16",
+"title": "Vanderburgh County Data Center Research Committee Meeting",
+"url": "https://wiky.com/2026/12/16/vanderburgh-county-data-center-research-committee-meeting/",
+"source": "wiky.com",
+"kind": "Other news"
+}
+]
+},
 {
 "id": "cochise-county-az",
 "name": "SpaceX data center plans in Cochise County, Arizona",
@@ -1759,7 +1787,7 @@
 ],
 [
 "In the news",
-8
+9
 ],
 [
 "Proposed or planned",

@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16 08:41 UTC",
+"updated": "2026-12-17 00:20 UTC",
 "items": [
 {
 "url": "https://wwmt.com/news/local/city-kalamazoo-data-center-moratorium-meeting-presentaiton-public-input-questions-energy-storage-west-michigan",
@@ -26,6 +26,25 @@
 "kind": "Power and energy"
 },
 {
+"url": "https://wiky.com/2026/12/16/vanderburgh-county-data-center-research-committee-meeting/",
+"title": "Vanderburgh County Data Center Research Committee Meeting",
+"source": "wiky.com",
+"date": "2026-12-16",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.smh.com.au/business/companies/data-centre-giant-airtrunk-lines-up-renewables-to-power-huge-new-ai-hub-20261216-p61mya.html",
+"title": "Data centre giant AirTrunk lines up renewables to power huge new AI hub",
+"source": "smh.com.au",
+"date": "2026-12-16",
+"country": "Australia",
+"companies": [
+"AirTrunk"
+],
+"kind": "Power and energy"
+},
+{
 "url": "https://www.brantfordexpositor.ca/press-releases/newsfile/zefiro-publishes-white-paper-on-how-plugging-legacy-oil-and-gas-wells-can-clear-the-way-for-americas-data-center-buildout/",
 "title": "Zefiro Publishes White Paper on How Plugging Legacy Oil and Gas Wells Can Clear the Way for America Data Center Buildout",
 "source": "brantfordexpositor.ca",
@@ -40,6 +59,14 @@
 "date": "2026-12-15",
 "country": "Netherlands",
 "kind": "Other news"
+},
+{
+"url": "https://www.afr.com/companies/financial-services/sharon-ai-unveils-data-centre-spin-off-barry-ai-taps-investors-for-capital-20261215-p61mf6",
+"title": "Data centre developer Sharon AI unveils Barry AI project for Albury , NSW",
+"source": "afr.com",
+"date": "2026-12-15",
+"country": "Australia",
+"kind": "Investment and plans"
 },
 {
 "url": "http://www.dailyrecordnews.com/news/how-much-power-do-wa-data-centers-use-how-much-water-the-state-doesn-t/article_0366f423-988f-4792-814b-d1c3572c09fe.html",

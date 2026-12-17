@@ -80,7 +80,9 @@ html body main .dc-cc :is(h1, h2) { color: #fff !important; }
 .dc-cc .dc-table th { background: #0A1627; color: #C3D2E3; cursor: pointer; user-select: none; white-space: nowrap; }
 .dc-cc .dc-table th.on { color: #fff; }
 .dc-cc .dc-table td, .dc-cc .dc-table th { border-color: var(--cc-line); }
-.dc-cc .dc-table tbody tr:hover { background: rgba(59, 140, 255, .08); }
+.dc-cc .dc-table tbody td { background: transparent; }
+.dc-cc .dc-table tbody tr:nth-child(even) td { background: rgba(125, 187, 255, .05); }
+.dc-cc .dc-table tbody tr:hover td { background: rgba(59, 140, 255, .12); }
 .cc-pct { display: inline-block; width: 52px; height: 6px; border-radius: 3px; background: rgba(125, 187, 255, .12); margin-right: .45rem; vertical-align: middle; overflow: hidden; }
 .cc-pct i { display: block; height: 100%; background: #4ADE80; }
 .cc-foot { margin: 1rem 0 0; }

@@ -11,7 +11,7 @@
 lastmod is the day the data behind a page last changed: the catalogue's build date for records, places and companies,
 the build day of these sitemaps for the pages that show live data (news, pipeline, Command Center).
 """
-import datetime, json, os
+import collections, datetime, json, os
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,23 +67,68 @@ def main():
     def pics(keys, src):
         return [src["photos"][k]["src"].split("?")[0] for k in keys if k in src["photos"]]
 
+    # A market or company page is listed only when the catalogue still has the sites behind it.
+    # pages.json used to name U.S. states with no sites; those files were never built.
+    pts = json.load(open(os.path.join(SITE, "points.json"), encoding="utf-8"))
+    ci = {k: i for i, k in enumerate(pts["cols"])}
+    live_id, live_cc, live_st, live_cty, op_n = set(), set(), set(), set(), collections.Counter()
+    for r in pts["rows"]:
+        live_id.add(r[ci["id"]])
+        cc, st, cty, op = r[ci["cc"]], r[ci["state"]], r[ci["county"]], r[ci["operator"]]
+        if cc:
+            live_cc.add(cc)
+        if cc == "US" and st:
+            live_st.add(st)
+        if cc == "US" and st and cty:
+            live_cty.add(st + "|" + cty)
+        if op:
+            op_n[op] += 1
+
+    def keep(loc):
+        return bool(loc) and loc not in ("place.html", "site.html")
+
     # the hand-made pages, with the photos placed on them
     page_imgs = {}
     for slug, spots in (ph.get("pages") or {}).items():
         page_imgs[slug] = [ph["photos"][k]["src"].split("?")[0] for s in spots for k in s["photos"] if k in ph["photos"]]
-    main_pages = [{"loc": f, "lastmod": TODAY if live else cat, "changefreq": cf, "priority": pr,
-                   "images": page_imgs.get((f[:-5] if f else "index"), [])} for f, cf, pr, live in PAGES]
+    main_pages, seen_main = [], set()
+    for f, cf, pr, live in PAGES:
+        if f in seen_main or not keep(f) and f != "":
+            continue
+        seen_main.add(f)
+        main_pages.append({"loc": f, "lastmod": TODAY if live else cat, "changefreq": cf, "priority": pr,
+                           "images": page_imgs.get((f[:-5] if f else "index"), [])})
 
     # every data center's page: its hand-picked photos, else the ones found for it on Commons
-    fac = []
+    fac, seen_fac = [], set()
     for sid, f in sorted(pages["site"].items(), key=lambda kv: kv[1]):
+        if sid not in live_id or not keep(f) or f in seen_fac:
+            continue
+        seen_fac.add(f)
         imgs = pics(ph.get("records", {}).get(sid, []), ph) or pics(sp.get("records", {}).get(sid, []), sp)
         fac.append({"loc": f, "lastmod": cat, "changefreq": "monthly", "priority": "0.7" if sid in ai else "0.6", "images": imgs})
 
-    places = [{"loc": f, "lastmod": cat, "changefreq": "weekly", "priority": "0.7"} for f in sorted(pages["country"].values())] + \
-             [{"loc": f, "lastmod": cat, "changefreq": "weekly", "priority": "0.7"} for f in sorted(pages["state"].values())] + \
-             [{"loc": f, "lastmod": cat, "changefreq": "weekly", "priority": "0.6"} for f in sorted(pages["county"].values())]
-    comps = [{"loc": f, "lastmod": cat, "changefreq": "weekly", "priority": "0.6"} for f in sorted(set(pages["company"].values()))]
+    places, seen_pl = [], set()
+
+    def add_place(f, pr):
+        if keep(f) and f not in seen_pl:
+            seen_pl.add(f)
+            places.append({"loc": f, "lastmod": cat, "changefreq": "weekly", "priority": pr})
+
+    for cc, f in sorted(pages["country"].items(), key=lambda kv: kv[1]):
+        if cc in live_cc:
+            add_place(f, "0.7")
+    for st, f in sorted(pages["state"].items(), key=lambda kv: kv[1]):
+        if st in live_st:
+            add_place(f, "0.7")
+    for key, f in sorted(pages["county"].items(), key=lambda kv: kv[1]):
+        if key in live_cty:
+            add_place(f, "0.6")
+    comps, seen_co = [], set()
+    for op, f in sorted(pages["company"].items(), key=lambda kv: kv[1]):
+        if op_n[op] >= 2 and keep(f) and f not in seen_co and f not in seen_main:
+            seen_co.add(f)
+            comps.append({"loc": f, "lastmod": cat, "changefreq": "weekly", "priority": "0.6"})
 
     files = {"sitemap-pages.xml": urlset(main_pages, True), "sitemap-facilities.xml": urlset(fac, True),
              "sitemap-places.xml": urlset(places), "sitemap-companies.xml": urlset(comps)}
@@ -93,7 +138,7 @@ def main():
           "".join("<sitemap><loc>" + BASE + n + "</loc><lastmod>" + (TODAY if n == "sitemap-pages.xml" else cat) + "</lastmod></sitemap>\n" for n in files) + "</sitemapindex>\n"
     open(os.path.join(OUT, "sitemap-index.xml"), "w", encoding="utf-8").write(idx)
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap-index.xml\nSitemap: " + BASE + "sitemap.xml\n")
+        "User-agent: *\nAllow: /\nDisallow: /place.html\nDisallow: /site.html\n\nSitemap: " + BASE + "sitemap-index.xml\nSitemap: " + BASE + "sitemap.xml\n")
     n_img = sum(len(e.get("images", [])) for e in main_pages + fac)
     print(len(main_pages), "pages,", len(fac), "facilities,", len(places), "places,", len(comps), "companies;", n_img, "images;",
           {n: round(len(x.encode()) / 1024) for n, x in files.items()}, "KB")

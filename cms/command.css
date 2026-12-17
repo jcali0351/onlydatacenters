@@ -86,6 +86,18 @@ html body main .dc-cc :is(h1, h2) { color: #fff !important; }
 .cc-pct { display: inline-block; width: 52px; height: 6px; border-radius: 3px; background: rgba(125, 187, 255, .12); margin-right: .45rem; vertical-align: middle; overflow: hidden; }
 .cc-pct i { display: block; height: 100%; background: #4ADE80; }
 .cc-foot { margin: 1rem 0 0; }
+.cc-find { margin: 0 0 .65rem; }
+.cc-find label { display: flex; flex-direction: column; gap: .25rem; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cc-dim); }
+.cc-find input[type=search] { font: inherit; font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--cc-ink); background: #07111F; border: 1px solid var(--cc-line); border-radius: 8px; padding: .55rem .7rem; width: 100%; }
+.cc-find input:focus-visible, .cc-find a:focus-visible { outline: 2px solid var(--cc-blue); outline-offset: 1px; }
+.cc-find-out { margin: .45rem 0 0; font-size: .82rem; color: var(--cc-dim); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.cc-find-out:empty { display: none; }
+.cc-find-list { list-style: none; margin: .35rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; }
+.cc-find-list a { display: flex; flex-direction: column; gap: .05rem; text-decoration: none; color: var(--cc-ink); padding: .3rem .4rem; border-radius: 6px; }
+.cc-find-list a:hover { background: rgba(59, 140, 255, .12); }
+.cc-find-list small { color: var(--cc-dim); font-size: .75rem; }
+.cc-find-empty { margin: .35rem 0 0; color: var(--cc-dim); }
+.cc-qcount { margin-left: auto; font-weight: 700; color: var(--cc-ink); }
 /* the link to the Command Center under the homepage ticker */
 .dc-cc-link { margin: -.25rem 0 0; font-weight: 600; }
 .dc-cc-link a { text-decoration: none; } .dc-cc-link a:hover { text-decoration: underline; }

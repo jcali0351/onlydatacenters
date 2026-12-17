@@ -8,7 +8,7 @@ wrapped in the live site's own header, footer, styles and scripts, plus sitemaps
 
 Run after build_catalog.py, build_context.py and build_ai.py.
 """
-import collections, datetime, html, json, math, os, re, sys, tarfile, unicodedata, urllib.request
+import collections, datetime, html, json, math, os, re, sys, tarfile, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
@@ -116,11 +116,52 @@ def site_list(rows, N, limit=None):
     return '<ul class="dc-seo-list">' + "".join(
         f'<li><a href="{N["site"][r["id"]]}">{E(r["name"])}</a><span>{E(r["operator"] or "")}{" · " + E(r["town"]) if r.get("town") else ""}'
         f'{" · " + mw(r["power_mw"]) if r["power_mw"] else ""}{" · AI campus" if "a" in r["flags"] else ""}</span></li>' for r in lim) + "</ul>"
-def updated(note=""):
-    return f'<p class="dc-small dc-updated">Last updated {TODAY}{". " + note if note else ""}. <a href="methodology.html">How this is built</a> · <a href="contact.html">Suggest a correction</a></p>'
+def updated(note="", correction=None):
+    """Page-build date is TODAY. Pass correction to prefill the contact form for one record."""
+    href = E(correction) if correction else "contact.html"
+    extra = (". " + note) if note else ""
+    return (f'<p class="dc-small dc-updated">Last updated {TODAY}{extra}. '
+            f'<a href="methodology.html">How this is built</a> · '
+            f'<a href="{href}">Suggest a correction</a></p>')
 
 # ------------------------------------------------------------------ site pages
-def site_page(r, s, cx, e, G, N, near, cname):
+# Kind and source labels for one facility record. Only values the record actually carries.
+_KIND = {"reported": "Reported", "estimated": "Estimated", "derived": "Derived", "modelled": "Modelled", "unknown": "Unknown"}
+_SRC = {"osm": ("OpenStreetMap", "dc-src-osm"), "epoch": ("Epoch AI estimate", "dc-src-epoch"),
+        "epochr": ("Epoch AI", "dc-src-epochr"), "geo": ("Location data", "dc-src-geo"),
+        "mix": ("OpenStreetMap or Epoch AI", "dc-src-mix")}
+
+def _kind(k):
+    label = _KIND.get(k or "")
+    return f' <span class="fp-kind fp-kind-{k}">{label}</span>' if label else ""
+
+def _src(key):
+    pair = _SRC.get(key or "")
+    return f' <span class="dc-src {pair[1]}">{pair[0]}</span>' if pair else ""
+
+def _fact(label, value, src="", kind="", note=""):
+    if value:
+        bits = f"{value}{_src(src)}{_kind(kind)}"
+    else:
+        bits = f'<span class="fp-unknown">Unknown</span>{_kind("unknown")}'
+    if note:
+        bits += f"<small>{note}</small>"
+    return f"<tr><th>{label}</th><td>{bits}</td></tr>"
+
+def _party(o):
+    name = E((o or {}).get("name") or "")
+    c = (o or {}).get("confidence") or ""
+    if c in ("confident", "likely", "speculative"):
+        name += f' <i class="dc-conf {c}" title="Epoch AI label on this name">{c}</i>'
+    return name
+
+def _merged(s, e):
+    sources = s.get("sources") or []
+    osm = "osm" in sources or bool(s.get("osm"))
+    epoch = "epoch" in sources or bool(e)
+    return "mix" if osm and epoch else "epochr" if epoch else "osm" if osm else ""
+
+def site_page(r, s, cx, e, G, N, near, cname, built=""):
     stname = US.get(r["state"], r["state"]) if r["cc"] == "US" else r["state"]
     where = ", ".join(x for x in dict.fromkeys([r["county"], stname, cname]) if x)
     kind = "AI data center campus" if e else "data center"
@@ -135,69 +176,120 @@ def site_page(r, s, cx, e, G, N, near, cname):
         if r["county"] and (r["state"], r["county"]) in N["county"]:
             items.append((r["county"], N["county"][(r["state"], r["county"])]))
     items.append((r["name"], N["site"][r["id"]]))
-    rows = []
-    add = lambda k, v: rows.append(f"<tr><th>{k}</th><td>{v}</td></tr>") if v else None
+    merged = _merged(s, e)
+    approx = bool(s.get("approx")) or ("~" in (r.get("flags") or ""))
+    osm_ids = s.get("osm") or []
+    oid = osm_ids[0] if osm_ids else ""
     op = r["operator"]
-    add("Company", f'<a href="{N["company"][op]}">{E(op)}</a>' if op in N["company"] else E(op))
-    if e:
-        add("Owner", E(", ".join(o["name"] for o in e["owner"])))
-        add("Used by", E(", ".join(o["name"] for o in e["users"])))
-    add("Status", E(r["status"]))
+    op_html = f'<a href="{N["company"][op]}">{E(op)}</a>' if op and op in N["company"] else (E(op) if op else "")
+    if approx:
+        coord_src, coord_kind = "geo", "derived"
+        coord_note = "Placed at the town or county. This record is flagged approximate because the exact site is not in the sources."
+        loc_words = "Approximate (town or county)"
+    elif merged == "epochr":
+        coord_src, coord_kind = "geo", "derived"
+        coord_note = "Geocoded from the published address, or taken from Epoch AI GPU-cluster coordinates when that address did not geocode."
+        loc_words = "Geocoded address"
+    else:
+        coord_src, coord_kind = "osm", "reported"
+        coord_note = "A building or campus outline mapped in OpenStreetMap." if oid[:1] in "wr" else "A point mapped in OpenStreetMap."
+        loc_words = "Mapped outline" if oid[:1] in "wr" else "Mapped point"
+    addr_src = "epochr" if merged == "epochr" else "mix" if merged == "mix" else "osm"
+    rows = [
+        _fact("Record id", f'<code>{E(r["id"])}</code>', kind="derived", note="The id used in the page address and in a correction."),
+        _fact("Operator", op_html, merged if op else "", "reported", "The mapped operator, or the Epoch AI owner when the map names none." if merged == "mix" and op else ""),
+        _fact("Owner", ", ".join(_party(o) for o in (e or {}).get("owner") or []), "epochr" if e else "", "reported", "Epoch's label is shown beside a name only when Epoch recorded one." if e else ""),
+        _fact("Used by", ", ".join(_party(o) for o in (e or {}).get("users") or []), "epochr" if e else "", "reported"),
+        _fact("Status", E(r["status"]), "epoch" if e else "osm", "derived" if e else "reported",
+              "Classified here from Epoch AI's power figures." if e else "From OpenStreetMap tags. Operating unless the feature is tagged under construction, disused or abandoned."),
+        _fact("Opened", E(s.get("opened") or ""), "osm", "reported", "The start_date tag on the OpenStreetMap feature, as mapped." if s.get("opened") else ""),
+        _fact("Facility power today", mw(e.get("power_mw")) if e else "", "epoch", "estimated"),
+        _fact("Facility power when finished", mw(e.get("power_mw_planned")) if e else "", "epoch", "estimated"),
+        _fact("IT power today", mw(e.get("it_power_mw")) if e else "", "epoch", "estimated", "Epoch AI's estimate of the power the computers themselves draw." if e and e.get("it_power_mw") else ""),
+        _fact("AI computing power", f'about {fmt(round(e["h100e"], -3))} H100-equivalents' if e and e.get("h100e") else "", "epoch", "estimated", "Epoch AI's estimate, rounded here to the nearest thousand." if e and e.get("h100e") else ""),
+        _fact("Chips", E(", ".join(e.get("chips_all") or [])) if e else "", "epochr" if e else "", "reported"),
+        _fact("Capital cost", (f'about ${fmt(e["capex_busd"], 1)} billion' + (f', about ${fmt(e["capex_busd_planned"], 1)} billion when finished' if (e.get("capex_busd_planned") or 0) > e["capex_busd"] * 1.05 else "")) if e and e.get("capex_busd") else "", "epoch", "estimated", "Epoch AI's estimate, 2025 U.S. dollars, chips included." if e and e.get("capex_busd") else ""),
+        _fact("Footprint", f'{fmt(round(s["area_m2"] * 10.7639, -3))} sq ft ({fmt(s["area_m2"])} m²)' if s.get("area_m2") else "", "osm", "derived", "Area of the mapped outline, converted here to square feet." if s.get("area_m2") else ""),
+        _fact("Buildings mapped", fmt(s["buildings"]) if s.get("buildings") else "", "osm", "derived"),
+        _fact("Address", E(s.get("address") or ""), addr_src if s.get("address") else "", "reported"),
+        _fact("Location", E(where), "geo", "derived", "Worked out from the coordinates: U.S. Census county boundaries, Natural Earth country and state borders."),
+        _fact("Coordinates", f'{r["lat"]:.5f}, {r["lon"]:.5f}', coord_src, coord_kind, coord_note),
+    ]
     if cx.get("town"):
-        add("Nearest town", f'{E(cx["town"]["name"])}, {fmt(cx["town"]["km"], 1)} km')
-    add("Location", E(where) + (("<br>" + E(s.get("address", ""))) if s.get("address") else "") + (" (approximate)" if "~" in r["flags"] else ""))
-    if e:
-        add("Power today", mw(e.get("power_mw")))
-        add("Power when finished", mw(e.get("power_mw_planned")))
-        if e.get("h100e"):
-            add("AI computing power", f'about {fmt(round(e["h100e"], -3))} H100-equivalents')
-        add("Chips", E(", ".join(e.get("chips_all") or [])))
-        if e.get("capex_busd"):
-            add("Capital cost", f'about ${fmt(e["capex_busd"], 1)} billion' + (f', about ${fmt(e["capex_busd_planned"], 1)} billion when finished' if (e.get("capex_busd_planned") or 0) > e["capex_busd"] * 1.05 else ""))
-    if s.get("area_m2"):
-        add("Footprint", f'{fmt(round(s["area_m2"] * 10.7639, -3))} sq ft ({fmt(s["area_m2"])} m²)')
-    add("Buildings mapped", fmt(s["buildings"]) if s.get("buildings") else "")
-    add("Opened", E(s.get("opened", "")))
-    add("Also known as", E(" · ".join(s.get("aka", []))))
+        twn = cx["town"]
+        rows.append(_fact("Nearest town", f'{E(twn["name"])}, {fmt(twn["km"], 1)} km', "osm", "derived", "Straight-line distance calculated here."))
+    if s.get("aka"):
+        rows.append(_fact("Also known as", E(" · ".join(s.get("aka") or [])), "osm", "reported"))
     ctxp = []
     if cx.get("substation"):
         sb = cx["substation"]
-        ctxp.append(f'The nearest transmission substation{" (" + E(sb["name"]) + ")" if sb.get("name") else ""} is {sb["kv"]} kV, {fmt(sb["km"], 1)} km away.')
+        ctxp.append(f'From OpenStreetMap, straight-line distance calculated here: the nearest transmission substation{" (" + E(sb["name"]) + ")" if sb.get("name") else ""} is {sb["kv"]} kV, {fmt(sb["km"], 1)} km away. Near does not mean connected.')
     if cx.get("plants"):
         pl = cx["plants"]
         top = ", ".join(f'{E(x["name"])} ({E(x["source"]).lower()}, {fmt(x["mw"])} MW)' for x in pl["top"][:3])
-        ctxp.append(f'There are {pl["count"]} power plants of 1 MW or more within 50 km, about {mw(pl["mw"])} in all, including {top}.')
+        ctxp.append(f'From OpenStreetMap, within a 50 km straight line calculated here: {pl["count"]} power plants of 1 MW or more, about {mw(pl["mw"])} in all, including {top}.')
     g = (G["us_states"].get(r["state"]) if r["cc"] == "US" else None) or G["countries"].get(r["cc"])
     if g and g.get("mix"):
         mix = sorted(((g["mix"].get(k) or 0, n) for k, n in MIXN), reverse=True)[:3]
-        ctxp.append(f'{E(stname if r["cc"] == "US" else cname)} got {fmt(g["low_carbon"], 0)}% of its electricity from low-carbon sources in {g["year"]}; the largest sources were '
+        gsrc = E(g.get("source") or "grid statistics")
+        ctxp.append(f'{E(stname if r["cc"] == "US" else cname)} got {fmt(g["low_carbon"], 0)}% of its electricity from low-carbon sources in {g["year"]} ({gsrc}, reported); the largest sources were '
                     + ", ".join(f"{n} ({v:.0f}%)" for v, n in mix) + ".")
         if g.get("price", {}).get("residential"):
             p = g["price"]
-            ctxp.append(f'Average electricity prices this year: {p["residential"]:.1f}¢ per kWh for homes and {p["industrial"]:.1f}¢ for industry.')
+            when = p.get("this") or p.get("period") or ""
+            ctxp.append(f'Average electricity prices{", " + E(when) if when else ""}: {p["residential"]:.1f}¢ per kWh for homes and {p["industrial"]:.1f}¢ for industry ({gsrc}, reported).')
     if cx.get("water"):
         w = cx["water"]
-        ctxp.append(f'Water stress in the area is {E(w["stress"]).lower()} today and projected to be {E(w["stress_2050"]).lower()} by 2050 (WRI Aqueduct).')
+        ctxp.append(f'Water stress in the area is {E(w["stress"]).lower()} today and modelled to be {E(w["stress_2050"]).lower()} by 2050 (WRI Aqueduct 4.0, modelled for the river basin, not this site). This record has no separate date for that layer.')
     if cx.get("county") and r["county"]:
         k = cx["county"]
-        ctxp.append(f'{E(r["county"])} has about {fmt(k["pop"] or 0)} residents' + (f' and a median household income of ${fmt(k["income"])}' if k.get("income") else "") + ".")
+        cy = (G.get("census") or {}).get("year") or ""
+        ctxp.append(f'{E(r["county"])} has about {fmt(k["pop"] or 0)} residents' + (f' and a median household income of ${fmt(k["income"])}' if k.get("income") else "")
+                    + f' (U.S. Census Bureau, American Community Survey{", " + E(cy) if cy else ""}, reported for the county).')
+    epoch_notes = [t["date"] for t in (e.get("timeline") or []) if t.get("date") and not t.get("projected")] if e else []
+    epoch_asof = epoch_notes[-1] if epoch_notes else ""
+    fresh = []
+    if built:
+        fresh.append(f'<li><span>Catalogue built</span><b><time datetime="{E(built)}">{E(built)}</time></b></li>')
+    if epoch_asof:
+        fresh.append(f'<li><span>Newest Epoch AI note</span><b><time datetime="{E(epoch_asof)}">{E(epoch_asof)}</time></b></li>')
+    if g and g.get("year"):
+        fresh.append(f'<li><span>Electricity mix year</span><b>{E(g["year"])}</b></li>')
+    fresh.append(f'<li><span>Location</span><b>{E(loc_words)}</b></li>')
+    if e and merged != "epochr":
+        trust = "The place and the mapped outline come from OpenStreetMap. Power, chips and cost are Epoch AI estimates. A name carries Epoch's own label only when Epoch recorded one."
+    elif e:
+        trust = "This campus is from Epoch AI. Power, chips and cost are their estimates. A name carries Epoch's own label only when Epoch recorded one."
+    else:
+        trust = "Facts on this record come from OpenStreetMap, as mapped. Figures calculated here are marked derived."
     tl = ""
     if e and e.get("timeline"):
-        tl = "<h2>How it was built</h2><ol class=\"dc-timeline\">" + "".join(
+        tl = '<h2>How it was built</h2><p class="dc-small">Notes from Epoch AI. A date marked projected is Epoch\'s forward estimate, not a completed event.</p><ol class="dc-timeline">' + "".join(
             f'<li><time>{E(t["date"])}{" · projected" if t["projected"] else ""}</time><p>{E(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t["note"]))}</p></li>' for t in e["timeline"]) + "</ol>"
     near_html = ""
     if near:
-        near_html = "<h2>Nearby data centers</h2>" + '<ul class="dc-seo-list">' + "".join(
+        near_html = '<h2>Nearby data centers</h2><p class="dc-small"><span class="fp-kind fp-kind-derived">Derived</span> Straight-line distances calculated here.</p>' + '<ul class="dc-seo-list">' + "".join(
             f'<li><a href="{N["site"][x["id"]]}">{E(x["name"])}</a><span>{E(x["operator"] or "")} · {fmt(d, 1)} km</span></li>' for x, d in near) + "</ul>"
-    src = [f'<li><a href="https://www.openstreetmap.org/{ {"n": "node", "w": "way", "r": "relation"}[o[0]] }/{o[1:]}" rel="noopener">OpenStreetMap {E(o)}</a></li>' for o in s.get("osm", [])[:6]]
+    src = [f'<li><a href="https://www.openstreetmap.org/{ {"n": "node", "w": "way", "r": "relation"}[o[0]] }/{o[1:]}" rel="noopener">OpenStreetMap {E(o)}</a></li>' for o in osm_ids[:6]]
     if e:
         src.append('<li><a href="https://epoch.ai/data/ai-data-centers" rel="noopener">Epoch AI, AI data centers</a> (CC BY 4.0)</li>')
         src += [f'<li><a href="{E(x["url"])}" rel="nofollow noopener">{E(x["title"])}</a></li>' for x in (e.get("sources") or [])[:8]]
+    if s.get("wikidata"):
+        src.append(f'<li><a href="https://www.wikidata.org/wiki/{E(s["wikidata"])}" rel="noopener">Wikidata {E(s["wikidata"])}</a></li>')
+    subject = f'Correction: {r["name"]} ({r["id"]})'[:300]
+    corr = "contact.html?" + urllib.parse.urlencode({"subject": subject, "name": r["name"], "record": str(r["id"])})
+    correct = ('<section class="fp-correct"><h2>Suggest a correction</h2>'
+               f'<p>Something wrong or missing on <b>{E(r["name"])}</b>? The form opens with this record\'s name and id filled in. A source for the right figure helps.</p>'
+               f'<p><a class="fp-btn" href="{E(corr)}">Suggest a fix for {E(r["name"])}</a></p>'
+               f'<p class="dc-small">Record id <code>{E(r["id"])}</code>.</p></section>')
     body = (crumbs(items[:-1] + [(r["name"], None)]) +
             f'<div class="dc-record" data-id="{E(r["id"])}"><header class="dc-head"><p class="dc-kicker">{"AI campus · " if e else "Data center · "}{E(where)}</p><h1>{E(r["name"])}</h1>'
-            f'<p class="dc-lead">{E(desc)}</p></header><table class="dc-facts">{"".join(rows)}</table>'
+            f'<p class="dc-lead">{E(desc)}</p></header>'
+            f'<section class="fp-trust"><p>{trust} A field these sources do not have says unknown.</p><ul class="fp-dates">{"".join(fresh)}</ul></section>'
+            f'<table class="dc-facts">{"".join(rows)}</table>'
             + ("<h2>Why here: power, water and people</h2>" + "".join(f"<p>{x}</p>" for x in ctxp) if ctxp else "")
-            + tl + near_html + "<h2>Sources</h2><ul class=\"dc-sources\">" + "".join(src) + "</ul></div>" + updated())
+            + tl + near_html + "<h2>Sources</h2><ul class=\"dc-sources\">" + "".join(src) + "</ul>" + correct + "</div>"
+            + updated(f"Catalogue data as of {built}" if built else "", corr))
     ld = [{"@context": "https://schema.org", "@type": "Place", "name": r["name"], "description": desc, "url": BASE + N["site"][r["id"]],
            "geo": {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lon"]},
            "address": {"@type": "PostalAddress", "addressLocality": (cx.get("town") or {}).get("name", ""), "addressRegion": stname or "", "addressCountry": r["cc"]}},
@@ -307,7 +399,9 @@ def main():
         near = [p for p in near if p[1] <= 50][:10]
         s = recs.get(r["id"], {})
         e = ai.get(s.get("ai")) if s.get("ai") else None
-        t, d, b, ld = site_page(r, s, ctx.get(r["id"], {}), e, G, N, near, cn.get(r["cc"], r["cc"]))
+        # === sprint-3: facility trust (catalogue build date on the record page) ===
+        t, d, b, ld = site_page(r, s, ctx.get(r["id"], {}), e, G, N, near, cn.get(r["cc"], r["cc"]), summ.get("updated") or "")
+        # === end sprint-3 ===
         files[N["site"][r["id"]]] = page(sh, N["site"][r["id"]], t, d, b, ld)
     # countries
     by_cc = collections.defaultdict(list)

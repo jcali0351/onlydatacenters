@@ -1,6 +1,1294 @@
 {
-"updated": "2026-12-18 12:57 UTC",
+"updated": "2026-12-18 22:08 UTC",
 "projects": [
+{
+"id": "jefferson-county-ky",
+"name": "Data center activity in Jefferson County, Kentucky",
+"county": "Jefferson County",
+"state": "KY",
+"lat": 38.1895,
+"lon": -85.6576,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-18",
+"n": 10,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-jefferson-county-kentucky.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Protester arrested during Louisville Metro Council debate over data center regulations",
+"url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSDllb0JCZUF4R1RnZi15ZlM4X0hGbE9oNkJhS3pmYkpXY08xWXdDYlpPckhlQ3dTelJyYXZtMjNxVFhqUWlWejEtZDVBT1I0WGd1WHM2ejFrdUVfZnJLNS1TbU1qYjByenVrczJvMkFHYjlFVnZGM1NrZ1pjaTR2LVdmSHNQa1k2aDF0MlRWLUxxX0RnSmwtM0p0VlppR3F5QlBJM3NxWVpMT2RXOHZaV0w0aE13eXFlTmhCcFY3REY?oc=5",
+"source": "wdrbwave.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council approves data center regulations",
+"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZWFUNFFRdHRlZ1FhanBkbGIzSWItSzYxNlhfeW5fNFZqRGVYVWhhUENrM2VwWkN5cFY5T3dEU3VoMnV6OHFEM0pMNW56bEtKWXcxTElVdzZEVFo4bmpvNUFnSnpyZjJXU3lzSzdJOVlpaTI5czg1NkNaX2FwbGRKNV9mX0psNHc0Sml5dm5GeTRUMU1P?oc=5",
+"source": "spectrumnews1.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council approves data center regulations, ends moratorium",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZUZ6STNnUFNCelQ3ZGVfaGs3dGg2WDlic1ZLTmNJM1lTLXQybkFqVHd0a3Q2aUlnTkpTT2p4UTljM1puVjVUUzZudlJUTUo0Y0t1VEF6M2xYS25ldWVJQTF2bDFLQkJ0UTFRR2pyT2pnY0N4YTRodFczand6cnhIV2N6TTk5VUlhemgtTVh4S0tsbUpPVU9HUnVEUFNreE1SUExLbEtaZGtJTkVVakE?oc=5",
+"source": "lpm.org",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council approves new data center regulations",
+"url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQaTcyMktxb3BIaWVJbXZTSW5RM0xNM3hQcVU3UVZjRFYxZ1dBNTN3SEphVjd5ZjdKWnE4Z1EtLWpMVmFrWk1IOXNqS0xSa1JBRHJBdm4zUk5lalVmblcwaXR3YmZBMERQNDV1M1d1UUh3UEl5RTZPWXFTSmJTNzk0LWhxVEpVUWxiZEtMSXl4eGxSLTJEWDd4b3RWamRHV3MxMV93R2sySVVfV0YwR01HcTBXcGxxMHFyR2tyNVc0T0c5WFg0QmNYUVRfbmRpcUdfNVRZTHZBMmszd3M?oc=5",
+"source": "whas11.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council passes data center regulations",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSjVjQ2x6aWFoVGp3UGhtZ2tNVWR0Zy1DZjRNalBPLUd3NzlBV01rWmVkRUNRWVRZQzBTdVBiMlF5UmZLQzQtSDJpREdhejNfM0x1RFNEdnEzdXA3Mm1wZkhuSzVQTzM1RXNtam1rR2RabktzR2loTVgyYi1IZG9PM3EwZzloajUxdXUyLXN4bw?oc=5",
+"source": "wlky.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council passes new data center regulations",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZDdkMG1XWmU2WEtjMG9yVzJRVlVkcVRic0cyWUlOcXBManlhdmt5WnlUREpMOTdoZzVnQWtYWTRpOW5UNndqMnRaRVNlYUYwUm5tSUp5OUktaWd0R0JiVmx4VkJGWk1tQzhZQ0ZmLTFpVUFCMmJQWWNxc196OGU5dThLa2dud2EyNFJ4SzdEQ0hmdVFqcC1faUp5Rl9XbDhZdWtheDZmbw?oc=5",
+"source": "bizjournals.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-18",
+"title": "Protester arrested at Louisville Metro Council meeting over data centers",
+"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOYzdsTmVxTlp1cGNPWWxFTlBZSzU3dExrVzlqR3JRelo3YjdYbTJWOWxjTUc2NkFxYWpwSEV5ZGR3Y2xSX2N6djRXenJSblM5S0tYWGJ6SVlNMWxrV1J5SDBkYl9TcENERDhfRWgxUmh0UndsRnV1Y0hOSktvY1VmdzRod0Y4ckdQN2xBTzZQanJQM2dvbDBOUk9kOGdIQVMxN3RIWFRCRURqdk5hOUpZRVdVQ3ZHZlRlLXRPWmhGUDRWRVl3U1ExS3czTVMxajl1QWdWbTJieGNUTGtsODhRZw?oc=5",
+"source": "whas11.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council passes ordinance regulating data centers",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOc1JMbnpSYUNSbVRYWXJKZ3NCeFA1WkpZRXNfOHdfVkNkX05ZYkRJNVFfUE9VMTVnMFo4aFc5MjFNS0tzWEtIWmE4SlNxUU15d3Rya2FQWkhKZ2NHQ0Z0elNQeEZYWVpvV3oycExPZFQzS2VmOXZGT2prTG5SWUFPQW1qVkJpOXQ1NmdRUUU3dkV0TGlLdGRIUzVDcWdEcjZYelpMR9IBuAFBVV95cUxOUGZTejJPajYyVVE3WlM5ZEJiT1hzZmswTUJPeHAwUmsxVEtjSWhKcWZrSFBhX2hJQ3NnZ0lDdVJGSGZhRkhFMmNLanhwaEhZWDl2N2Fhb0xkSXJXSWEyZUtvdHlhdE0tX0RQUS1vLXB1aVBtMjNjYXMtYTZuZW1BXy1acTNVLUdUNU8zMW9kWm9rR0RIcUdtTjVadU15V0FhNmx4eXpWOXlOVXItOHlUbnduNGk3dGdC?oc=5",
+"source": "wdrbwave.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Metro Council debates new data center regulations after heated meeting",
+"url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPWEJaOWcwNmFkdDhVdlBGZVV3dUMzZlBBNDdFd2wwbFEzSC1YX1BtMDJlRWRjMHV3TnFjVXVBeEZBQ0lQNEw4dDJCcnVySDlnSDQ4Y2hNU2hoaDVia1ltUDZpVWFxNy1Gc3ZVY0h1RmRqUTE5UW8xbkJSdWt2a0lvYmRNRnlRam55UFBhS2NHSkIyb2NwRXM5bFdlUTM0ZGJPZjNZUi1mREhlcko3ZGRXMGhOeTRBTnhLMWE5N1U2blRqLThhZ3Bnc2tFWVFacDZvWm1FdjBZSlA4UXF0YnJtX0MtU0M2a296ZTQ4WEJ5TVI4czhp?oc=5",
+"source": "whas11.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "Local organization believes Louisville Metro Council’s proposed data center ban is flawed",
+"url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQLVJUam1uLUJGcHZha2NST1hFenB3N0FCZ2I1c3NGZzVoMnI2UFBsc1pIcmVTNE1USWJneVY1dzhoajIwOWxQaVlHNWtZTEltSXVkWTViM1V3S1hNQXdsWU5QS0VvNmlMelExaU9GUHBlOFBvZmtEQXN2WWk2eVFuZC1laHlTbWFTTEdDQkhTeFI2ejJDeWlnZVlNMUJuLWdyRDNIcWJlVFk1cTF2UW9uNzFxOTFqRzFEalZtM2pLNV8xbkXSAdcBQVVfeXFMTlBqV3d3cUR3SjV4YjN6RVM0ZGZuUFgwclQwY3N3c1RRZUVuOUJpNExtVVNIQnhudE9tTHpfUVNFa3BQclVvbG9DdUhvMS02NFVsVUxySF95am5rdTA1Nk9FSlg3RFB6LWI5RDdZVUlNSF9HT3dScmtyNDRBdHItUlYtSHhpQURkLUkwZlkwby0wZ2FobnpTNU1hYlZRT2dJT2xCUmlhdEJoNmRiN1ZkZktXczlxODF1UVVIS1c2RFlCRk5fUG03R2hUamxuMk1yWERDemZNQTg?oc=5",
+"source": "wdrbwave.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "hennepin-county-mn",
+"name": "Data center activity in Hennepin County, Minnesota",
+"county": "Hennepin County",
+"state": "MN",
+"lat": 45.0061,
+"lon": -93.4752,
+"status": "Approved",
+"companies": [
+"Cologix"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-11-19",
+"last": "2026-12-18",
+"n": 8,
+"sites": 6,
+"ai_campuses": 0,
+"page": "data-centers-in-hennepin-county-minnesota.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Cologix gains approval for data center outside Minneapolis, Minnesota",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNGphUkZGQ3ozaFJFTmtoQUY1M3Nyb1Zic0dvSXk3MlVVX3A0UGU0VXBqOXFRdzQtMmlnY3V0RkJONVUyRkstOVRoLVRWV1YtQUUwWXJ3ZlBSaHhxY05wMWZzNngyLU1BVDJQVkptOExfSW9nYUVzZ0JhWVg4YnlKNEY3MmNzbGh4RWRsOURJR1VOUGk2bkdqUU5xd1pqTXhPTksyYkl0RXlZYzd6bURpRWRn?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "MINNEAPOLIMEDIA NEWS | Minneapolis City Council Unanimously Approves Revised Data Center Regulations Following Earlier Mayoral Veto",
+"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcEtwbDh1dWw2Z2szcUg5Y3JmTlJaMXlHMHVDUzR1WmY2Vk5xdTlRYlhNZGNrTW9CelJOdmI1WGx0YUFWd0swbjNMb25nUzFmNnUxcklCQi1BNkxNV0daYk1nNnljUFU3TDYxUHdHSU9ZUEoxRjU0WXRXcnRYVnFsdU1wd0Z0cnJwSlNYOE10YUFQUlZ5ckRhMDVuVmozSnNEbHc4U1JJaHZKc2VpUTZ0c1IwOHc2ZW9jUGx2M3hJelc2dzVt?oc=5",
+"source": "minneapolimedia.town.news",
+"kind": "Approved"
+},
+{
+"date": "2026-12-17",
+"title": "Minneapolis council unanimously passes revised data center regulations",
+"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSGdNTXNZRTVERWF0cmFtbUh4THQyWC13OHM4T0RNM2NZR3hXUWQwUC0ybTVJbHhWMWtQaGRGVXNoWXRUbGRCeUxIem16YzNtNTBVbERPbzhGNDR2Nnl4NGIyQ1RXWU53VnZFaURQekdNSWRGRFkyWFlvNlB6RkxoWEozVk9uZm5aOTk5TW91a1MyVGFxRTRkcWpBSXVoZnowcmpTTVpTQlFNYTFKSERCaU14UU4?oc=5",
+"source": "mprnews.org",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "Minneapolis City Council approves new data center regulations",
+"url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPLU5Nck9hSzZMTXl5Z2ZucDVtZTVnaEJJNFZxS2hNbUVyQnF3QWJkeUE5bFVxQlFXWEhNakNIOUxaV3QyM0NaZEY0dnl4ZF9Uc2lrR2xudDBCWVVuMjZfWklXSDFhRWszWEVKNmRZTnNKdlZKaTlndFpGblVJOUI0N1NuNWZnM0hMMlJneUwxekcwNGppTm1BRlM1MUdDbUE3RGdEVGEzNVJYOWtTcGE3bkFKdjR4bzZNek5yNjVGRzRvb3hDRGN2UGJXbHBlc1l1bWxVeHVqSlB5eXdCTnRZ?oc=5",
+"source": "kare11.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-17",
+"title": "Data centers face new regulations in Minneapolis following Council consensus",
+"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOY01YckktMHBjLWpJTjJOTkFkdGZaLV92SUFDbEo0TTVXRmJUanRKY09NTk1IZ1MwbXc2d040bzRmRG93bWxic0dyRUlzWjJfYVJNRFRDdUdpQjdTQUVkTkJ4bzNlclJCNW95RnBCaUVrbEJvbGhkcHJrd1FjQ09Dc05xS1JMQkx5RVFJTjNqSE9vQ0NvOVRoOE5sVU5xZGZnRVV2LW9HNDE0dU5kSWpaM2ExQm5rZ2s?oc=5",
+"source": "minnpost.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "Minneapolis City Council unanimously approves data center ordinance",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdTl2YnoyRnp3VUNTNWQ0RzRQdnd5SS05SDA0c1QtLVduNU56cUtlVzNveTNJWExBRXRldTlUR2dZVEhQbkNKT2Q1RzZib2pDT2FoZTR3dVctWDRPaTVhTTBlajE2eFpMZnNOSU5LT3UwdUo1VVdUSW1LUnRubVNYNW8zWWwwTWhrM0x5dWhfTDZQeTc4TWhEdVVtNkd4bU9RYVR3QTk0bw?oc=5",
+"source": "kstp.com",
+"kind": "Approved"
+},
+{
+"date": "2026-11-20",
+"title": "Minneapolis will try again to pass data center regulations next month",
+"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczdfdVZOekt6NzBrM1lrUzNZcjlKSkhuSVZRSVllWU92SFpvNmJ2UDNHYWxBamRxUWhyYUZNeU9SZkdXUnVVQW1pSl91dDBSTFV4WFlZckRIbzhRMjVJX2ZDZGlHbzRwQkI1cEtFNUN2N05yenhYYUlfaHJsZXpnVnlwSjhlUGtZYlJJUkU1cmNNbWVxcEpHMWFPOVhhX1VYUUtPbG0yblhKOUpjWEJhSl82Q3A0MHlpWE1TR3hB?oc=5",
+"source": "mprnews.org",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-11-19",
+"title": "Minneapolis mayor vetoes council’s data center ordinance, denial of his police chief nominee",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONzVpUDJiaTNVNnZkUmVCbHBKZWVTMkZhcm5BbzBpNThMMmNkZEtJWEdOZGpYQUZGQjNqb1NCNlgteTBldVRNQnBxTk5ldW5DY09OUDZUQlF5bkQxdHhQT2Y0VWlNUkM0TVhPSFR2MzlBMmhoRkpxUXZ4dDBzOFVrWGpwZW12OTZjRlVjUjlfdC1xbEdyb1VPZGk4T0ZVNDZaWk1JUTVwSVhmcS1EUHd0Q3BOdGRUVUk1aE0walJHdElJRjVCeTd5VA?oc=5",
+"source": "mprnews.org",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "loudoun-county-va",
+"name": "Data center activity in Loudoun County, Virginia",
+"county": "Loudoun County",
+"state": "VA",
+"lat": 39.0812,
+"lon": -77.6389,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": 344000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-11-18",
+"last": "2026-12-18",
+"n": 5,
+"sites": 103,
+"ai_campuses": 1,
+"page": "data-centers-in-loudoun-county-virginia.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Loudoun County Data Center Pause Faces First Legal Challenge",
+"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbWJiNFZHSnc2Y0Q5OGhwQVVLaFNieTF3aWlhZUpOWHpJd0Z0SUs5MnptbHZVTW9kamZ3Y3U0M1kwWHlaNElZejhGcHk1dENuVW1nYU5BWUhxalpSY0tZd1dKXzFXRUEwQUEzQVVmbERjQWluOVZtRkZjZWVZbUZjVDItUXJLOEh1czViLWhLUmhBdmgzdThrUzh3aW5JTEFucVVUbWZQdWU3dw?oc=5",
+"source": "bisnow.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-17",
+"title": "Sterling & Wilson Data Centre Appoints Manish Singhania As CFO",
+"url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUnNKX2l3bXR0UHRQT2t5NkJwaUxEMlFNako2TEFyZ2RLWUxqeGtLNEZqaEFPa2FCOHNBZEpuNTBGa0VOMkFMRENOS3hQUEtiaVR6N3NPZGc2YWNKd21TeE44QnBfOXBpUlR5cWNhLU5GLTVxb1RyMWtaVW1VUzF5VUtKS21Ta050VlpsZkxndGJzNllaTXdOYWNpNTRJTm92NW41MkVwekhJT1F0bXdHTlFxMTJXWU5w?oc=5",
+"source": "tradingview.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-02",
+"title": "Landowners sue Loudoun County for $344M over data center , substation denials",
+"url": "https://www.winchesterstar.com/winchester_star/landowners-sue-loudoun-county-for-344m-over-data-center-substation-denials/article_ceeaddab-91e3-5b1f-ba67-6831cdfa1544.html",
+"source": "winchesterstar.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-11-20",
+"title": "Loudoun County pauses new data center applications for a year",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVjZ3QzhhQk1KYTJuQ3VhblpYcFVKRFBrX0JjaGxwaWhCeVpVb3VNc2s3aVFXMFhvQkkwZkRaVEZaMVZ5WFpqSkRwWW91YXM1UV9OQ3Q5aTBxMjN4VV9GUUJtMHFnRWRIQ3lzTmVrc09wcFNlSkE1aHV4cWtMekFsa0NJTzM1UXdpWWtTWVpnUVJRZS1lQXpRcUYyUi1UenFqYy04?oc=5",
+"source": "virginiamercury.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-11-18",
+"title": "Virginia’s Loudoun County officially adopts 12-month moratorium on data center development",
+"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONW8wWjc0TUpxWW44Ty1oWkRhRmFvY2ZPUHhMYW1hQXU0MW5sMTRjakJneXVDT3p6STNVcEljdzk4LTBTRlozeTZuT2hIT1QtWEF5WGk1R1o1OXV6VTRuaXJlNWtPTUNnYlZnQjkxSXR0akRxYkI2QXpJZ003NDRPVHJhZ05qbzcxMjRETkQ3Y3RDanBvS3EyUF9IS2VTODV4TzAxMnZNNEhuZWYyZTI0NDUyNlhoZ2lPQ3JqUW1fSHRiREJ4blY2Zm5rbXFNdw?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "pima-county-az",
+"name": "Data center activity in Pima County, Arizona",
+"county": "Pima County",
+"state": "AZ",
+"lat": 32.128,
+"lon": -111.7837,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-16",
+"last": "2026-12-18",
+"n": 5,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-pima-county-arizona.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Arizona’s Pima County bans evaporative cooling at new data centres after a 4-1 vote",
+"url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZF82eUtyOXppU2RaQkpwbXp6dUpZb2pJR3VJYzVoMUhNSkJZZEJmWVFZbVlNQ0dkMWswVmlBdlZGSTUyNjc0RVpiRGFxMGRBZmlaMTNXc25mVG40cU9ESUppb3JTV1NWcGNVelVKaEw3bXliOE1RQzFhazRuNW5vT01IMHdOWG1NYWctalhWUlhENHNvbGFLeFBsZXZLY3hqbzRxZW9PZk5DbmxmdVlfeXEtdWVVdjNmcVlSWnBoOXhYQnRFcGRnZU8zRWpkTkFHX2k3N3VB?oc=5",
+"source": "smartwatermagazine.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-18",
+"title": "Marana greenlights data center as Pima County tightens zoning",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRWMxVmdTNU1XX19nTW8xazZfSjFabG9mZ3M0TmlBU0VmSjRCSV8tb3Y5aXlkMTB4dGVTd3ZpMnlGRlNmc3dGNnNBSURTd3BMWVgzMnpZOElDTFlmYVVpUHFMT3dQTzdtWC1YQ2toLVYtaVFYWWk2V0RmczlzODRkaFlUWmZSbFMwTi1TV01IYXgwSXhpOUxKQ0lrUzlWMnp3?oc=5",
+"source": "tucson.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-17",
+"title": "Pima County passes special restrictions on data centers just as moratorium is expiring",
+"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQY0hFeENRRi1iM2FBZDR5bTNUMW9FNU81X2xpQ05xMHhXWGhBczNJWENKam1pb0RUYXpfX0stOTRQWTI0YU5jNjhBbVh5U0NyRnk5c3ZlWElkLWd2eG9WU3EzeUR1SHZjVmd4Q3NtYTZPbkdZYW1mYU1kYUI4OFozZjJZWTVEdU1TS1dZOXdxUk1lRE1zS1FxaTIxV1RORlJ5UG9Tby1RUkJ4aHBlZ29zWFBPelJoclNUaWJ5N1RhampqSjZjcHc?oc=5",
+"source": "kjzz.org",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-17",
+"title": "Pima County implements data center regulations",
+"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTWVVTlJaWEcyR1hvVFpCVkdPa0FfNUptNktWcEJ0N1o1a19nM3pKV1RHUjNtQXVCcWdRRzRyQkttZHVBakpqRmk4bHBVR2ZiQTczelpreTlZZnEwS2dobzVrU3Y4SlBRQzBJQU9qSjBuOW5od2tOUFBKSzdDTEE2NnFRbFhacndLLTc0OU9n?oc=5",
+"source": "kold.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-16",
+"title": "Pima County Board of Supervisors explores path to banning data centers",
+"url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNd1lrRkxhOTJRWE04Zkt0S3BnTGxiTS1XbXZWaW41ZXdjQkJCNXFpaUZ2NUdQbnIzaHptUWlEYVFxZ0xZOC1jV1I1X2syWXlXazA3ZlB6TElXT0l4UjFiWm05aGZCWks4OU5BQ1IzWkdBenZLNWpUTlIwcXVub0RCYjFnTHF6bWxtNEMySUg5X1RQZE42WHNFdnQwY1MwNUliSndoUmotaDhiOFVPYVFhZV8tZno1VlRPbjlIZWNVSzdueVM0djdVNFhtekR4Q01sQUpIZzFZNi16MllNeVZQOW1oMnNCRllJ?oc=5",
+"source": "calonews.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "davidson-county-tn",
+"name": "Data center activity in Davidson County, Tennessee",
+"county": "Davidson County",
+"state": "TN",
+"lat": 36.1691,
+"lon": -86.7848,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-01",
+"last": "2026-12-18",
+"n": 5,
+"sites": 5,
+"ai_campuses": 0,
+"page": "data-centers-in-davidson-county-tennessee.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Nashville data center moratorium ends Tuesday: What happened during the pause?",
+"url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSkt1RG1Va0VpaU9ySTFHUlQxa3ZLWG5jakIwbFlXOGtodkZsRVVvMkpyRnJEV20yMG9MQzItdzEwOVB4QnFzOEdaQkFLWldYSl9QeDJPMWh5TVlwZFVySXJhb3hrU0J0THRHazlQYkFXREc5eGZKeGF2aWtqdW84dWdkXzJDWERoelNYZHNDUW5FN0pVTXVvSS1WbWZYRVliZGtnNTl5NGlKcEIxdnZhMmhhNXlTMHN3cWZj?oc=5",
+"source": "fox17.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-04",
+"title": "Nashville Zoo celebrates after zoning board denies application for nearby data center",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcW5aVUxDRzJtY3Z1MFhtM0xKWkxVNmx4SGcxd0JVTDRCVVZNaFU5cWp2em42Tnk1RDk2RnM2bUxjVEFXSkt5dFBEWlFtOUdGOHN1TlFFU1N0RUFKSHZyVEw4aUFuRWNnTXVaNTByS3NHby1GeWZXa2c1Sm4wMmVtaS1zT3YwUU5mVmlpenVkVFZOQdIBlwFBVV95cUxNWmxWeE51Vnd0elFyNDZnT2RWNTRScTRNbVdLTC05dUk3VEJPTjF2Tlh2TXU0SUYyX2tnUWF2c2doTkgydlBiN2kyc0drNWZScEpwZ3NpcmhDWm9wTy1Lb2F2dWNVeVNmbTBjZE1CSUowWGlaMmsyZlVJVkdVOGU1OVZ5VG9ZX09nbmNRM3YtX0lSR1g1Q3VF?oc=5",
+"source": "thehill.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-03",
+"title": "Nashville data center project faces setback after zoning ruling",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9UYTFjd0RXLVZYeU1kc1ZpYUZIM0xTeWRoVjZEZFNMLXhLdUp5N0F6MzVMT1pLQVJKUFUwRmxibGs3bDlyaE5pR3daU21zVTRDZ0N3b3phRmJIdjUtTGZ2OUJsS01GZGM0X3dJMjFJWUFtamhJQ0pBUHROaU4?oc=5",
+"source": "nashvillebanner.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-03",
+"title": "Nashville Zoo gets zoning victory in fight against proposed data center",
+"url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPU2hPb3BWVGxFMEg3VWx1TmFzV09MUi0xekNSWWdMWjFKTmdENTU3dE1SUkNNSTNPQlNXNXFBQ2lYSXFwT243VHpEbEk2ZmxpWFV5YjRfZEpHZzRoY0xLOGpKN1lRZmtJZ3hIbE5IWVF5MFRJazhaa1hmeUQ0TmIxNVZONVY4NFoyREtjQndUaWZyR2ZyclpNVDhCVmlHeE1nZVIzTEFMMUJsQXZ6VkF5dGQwdnZhRmQ0OXB3b09ndW4xbFhmSkRRSnFXbThfb2ZNRjBYU1J4aHhfQQ?oc=5",
+"source": "newschannel5.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-01",
+"title": "Nashville data center pause ends as hearings near on DC Blox plan next to zoo",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQmZ1SER2dTliTjZIeHZvMUo2bGhTWnpLY3VFV0RQNlloeFZMcmVMRVpqMW9uaVpEQkRxTDlfWmtxUWEzN0RWbU5aNmhjcDRXNWNIQ2IzbzRxU2RjWWR6WTkzNlhscWxtM3NRbXF1WnVrVHhpd0lIN3hXelEwYS0xRUJsdGl2ZGhUNEMyUDRwYk1qR2tKYXVjUldLQmx0VjdTS0pB?oc=5",
+"source": "wsmv.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "lea-county-nm",
+"name": "Google data center plans in Lea County, New Mexico",
+"county": "Lea County",
+"state": "NM",
+"lat": 32.7957,
+"lon": -103.4133,
+"status": "Opposition",
+"companies": [
+"Google"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-15",
+"last": "2026-12-18",
+"n": 4,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-new-mexico.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "New Mexico DOJ sues Lea County, Google over $135B data center deal",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcmQ1SnFZQjBPZTk3QkMyU0tsU0hHNGhQSmRTZWZBeUR5ak1LYXJzWjRpdFZOaDRFekx5RUxlYVpLV182RkJuREUzdW5lZndtRUlDSVFIVGhPdWZidnVXTHpLSGxJRWxyelRIS3NRSUIwa2hXb1laVmRGdm9RSlo0Mmd5dFUzWnd0ZVB2MHFXTHVqN1Bzalp5SEExTUNIdw?oc=5",
+"source": "sourcenm.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico DOJ sues Lea County, Google over data center deal",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSlhYUWNuZGstTE5qWUh0UXNaSVdvNkxzT2hIbGNyd2Fpc2ppWDNjbUF3SnIwZnp4ZW45b2NKV05Rc0o2ekVsU1VxbXJtOG9RX3hhQ3o4Q3lMcGpHNTJNMUJGV2RBVGlLay05X2JpZnFwd21paS0yVk0ydXhzU2ppeGhBWDc4UjIzcU85aFFUMnNmLUVLMkQ3Znk0TjlSMTNY?oc=5",
+"source": "abqjournal.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico Department of Justice files lawsuit against Lea County, Google over data center",
+"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTV94S3N0Y0Yzcng0UUV2YzNyU2RQVFJJZ3NaZnJBd0xzRUFHRUdNdVFibmpiWXJPeFV6N05QTmdvVzJhSUtialZEUVpzZVZqV1FfdmlhanNCZy00Nk54ODRsY0J3cmwyVG9pOVNSNkFEMlFWYzJvMWtkcFpfa0U3SGhmSEYxSmdLUEtfYlpmOVpBSVdHa2xiR3drLWw4dHp4dWRIX3d6aGRuWDJyMHkyUC1Ka2ZWZ3NkRTNiWHhZbG9YdEo5M2fSAcsBQVVfeXFMUENWa1NJZFhkY1Zsak5LV3ZkY3d2WEdyMzZVdFhtOGloYktaaVVsR3hNd3dteEJhMzJ5ejhIdlpVVjE2cnlldXAzZUpzWlVTTnBCWllrQXIzbVMwOE4xUloybVlZZ3lKUEtUNVhTQzV4dlJpdGhoSE5BdGVPVU1iWUtCOUlZMmJXVmdRNzRDRmJMVlVyanlydGoxcFdJLUc1SllNVHRjbXhucE9yM3BvUUlTLU5ZcGdLY2VZaVFKaXJRYVg3c2ZHQ1dNbmM?oc=5",
+"source": "krqe.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-15",
+"title": "Project Rancho data center approved for Lea County faces scrutiny",
+"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1iVWh6R3N2cGZ2eXZZNWxCOTVSalhGSjNnYjFWeVpTUnZDN3cxWGtncE1Kc0FsUHhwaGs2bHJXTV9DOTk2MHExMjNRRW5tUURSOF9tbDgtb250OERFb1VxV09hUk5JamJQaFdOQ3cwdGRnemhtS0lmeXRnZzNaOFFGa2c4TFRkVlF2NE4xUHk3a1JWeWJKT1FpU21wSGUtQ2EyQ2EwS0FZQ3M?oc=5",
+"source": "dailylobo.com",
+"kind": "Approved"
+}
+]
+},
+{
+"id": "mccormick-county-sc",
+"name": "Data center activity in McCormick County, South Carolina",
+"county": "McCormick County",
+"state": "SC",
+"lat": 33.8976,
+"lon": -82.3162,
+"status": "Rejected or halted",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-18",
+"n": 4,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-south-carolina.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "At last minute, McCormick County cancels meeting on data center decisions",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONzVzMkZzekdxV1dxVmVISHBXMENSdWtHcHZSemoxbDRDd19Qd0xfUVFDX1p4N3NqaXlfVVJVSjRrZ0NYUVhMQ2djeVZBVUc2a1hLdGdKZkN4VnNmZmhCR2Q2Vk5HNlNrZVV0Z2pnUnM5c1pCV0tRNy02czVaZFNGODZWaGtrcnpKMzI2UUwtVUJOTENsb01ENFNiaDFvNjdrSzZUczVEVGw?oc=5",
+"source": "wrdw.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-18",
+"title": "Retired forester fears data center could disrupt quiet McCormick County home",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSUlGcFZ2MTZIVFhhMHJMZ1RJM25RQTRzUEM2cHFJOS0tV245cmxMeGxWeHNIa0xNRld6V0FhOUF1dnFMTlpRd25mM1BtRFFpZ2haNzBRcVJUbDhkZEt4WENPdzBvcFpUMWN2Tm5JYkJzeUNJSnotajZYeHlJWG9md1FmeFVEYmp2bVJVM2o3SENFR2FyV3lsLXRmajBuX2N4WkowUG5Ha2ZzaVVZUmfSAcIBQVVfeXFMUGdsRUFCbVAzaElxSGxnR2Y4ODhLSG9PLW9mRThLV1dBUy1fMlpoS3pCQjl6dHUxbHpoWHE5eEJtVEtsaEQ1YUxydEN5eGtfenlhOUJiYlVfN3ZkU1VWWVlSSlNkdnFIR3BZZXJvZEp0eERtWjNoSnE0Tlp6U1lZZlNSVkxpRnY5a3QyZEJYTktDX3FHaUQwVVVFMFozcWJQVG1TMGJzcUVNZFBVMGdyc2ZQR0gtMUtfaUFLbjQxZ3BFZGc?oc=5",
+"source": "wrdw.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-17",
+"title": "McCormick County sets midday special meeting for key data center votes",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbEt0bjhVTFozX2EyN2FGWXFjSnpmNDJWNjM1QmhyMlNIZW45ejQ3UUlZanVVeS1HcUZtdjE2TllROUdBMnVja2FCZXVLWG5zVi1JaE9Wc3JlOUxGbm1BakdRUmtSYzBnbGhoSGFkd3c2RXBKcy1rTkl2MWpDRkMyNkhnMTZBWFNFTnRkZUZNYlRBSk5yVlFfdTAwMEFOR0tr0gG0AUFVX3lxTE9FbU5vdFlsR3lybXJ5NS1jbHhVM2VSb1NUbFBwa1F0UHRPWldiSEo3SkE2ejlmT0RzaGhacGg2TXR2Tlo2SktmZGVpYzZjLU9GZDF1djFCczd4TWJQMUQyaHVnQ3RNZmhXQ2hVRWJsU0IyQ19WTjZ3bEt2RzRVc0lUOVJBNGgtT0xHUlVDOTRJNldvcHVwbjFFeHVHMnd1V0x5OWNpTkpydXhGWENsUVlJMnRTbQ?oc=5",
+"source": "wrdw.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "McCormick County cancels special meeting for key data center votes",
+"url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSmtfOGhvV25uT1pQZlFFbGVTRmhyLVFGaUtDODlyR2h0WnMyanl6SUFxeFpzMEoxUjZQRlBESFhvY080c2hTMHJXVXM5M2hOMFZ1RXdJME03Nk1wQkFZbmUtT2JZQ1J2Y2VfUG5RbHJyU0g5T0tUckIzWndlWFJVeDVhb2N0SnU3U2NaaTN1MXRxcHhiS2tyeVgxUdIBrwFBVV95cUxPQmlEZ1gtV01sVi1wdzBacjVzNFdBTC1qbi1vVmlabUhvUHFQRkYtZVFnVEJBbDJvZ25fYlZCbk5RRVFLMEs4QTFIcWtqZ3VCVThtb1prU2lGdDFYNHVJUkI3dGtiZWVJMGs0UkFNN0w4ME01bW05YV9uQmptRzhVY1hVSlZxMVV1ZkNOQ0prdXRLZVYxZ21nbE5LczNFdFRrd3NpYUFlWnVrX0RzNmRn?oc=5",
+"source": "wrdw.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "umatilla-county-or",
+"name": "Amazon data center plans in Umatilla County, Oregon",
+"county": "Umatilla County",
+"state": "OR",
+"lat": 45.5912,
+"lon": -118.7339,
+"status": "Vote or hearing",
+"companies": [
+"Amazon"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-11",
+"last": "2026-12-18",
+"n": 4,
+"sites": 9,
+"ai_campuses": 0,
+"page": "data-centers-in-umatilla-county-oregon.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Amazon, local officials show support for data center development ahead of Hermiston project",
+"url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQTDFyZnZNQWNIWlJjRGJPcVJLSWlUcEZTWHpWWjhISFZETVV4SlUyZ0pTT2pkaTAwUUJncFFvSDh4VG5wcGpiSVUyaEVQa3hJRXFudmVpWDZ4a0xZSDgtOVh4RG1KcnRVdlkwem81anRiMDJYczluRzJuRm5lVmktWVU3ak90WHRhT2QtcVJWVHhDWnZBNDYyRXlpVnVHTC0yY0xadlZUTUE1SU9PLU52Q3FXdVNxYnJ1X1RPZ1NuT09qSlZoZWxLdkxUYXJXYVNzanM2LUFneVU2T3pPb0NZMG5TWGozWUlvZ0Vya1ZHV09TbG0wajExQzB0blExLTJLRUJBb0ZuaUh5TzlU?oc=5",
+"source": "applevalleynewsnow.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-15",
+"title": "Hermiston council OKs new data center agreement with Amazon",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOM0FIT0JiRDExVDZMMnltUkd5dXEyYjNkdV9VREhCTEpFbUx4OUpTaGJRb3NBNlByT0ZiWW9jSnN6b2lLbkpFTWhfbDJaNHhFM253MVpYNTc4Unc1bERuNlJ2Ti15ZndnWUdWRHktMTVIcnFUWW9iOHkzZzktV05sNzVMSnFFeEhlZlFkQWdHRjc4VXNIMjJHUEtHZ3BYdw?oc=5",
+"source": "eastoregonian.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-12",
+"title": "Hermiston council to vote on new Amazon data center agreement",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbjREZElJaVJNRGE0VThqNUFWUUcwbmx3bDBQcjd5SmFRNkVzOEl1S1Q4NjhKSTNZb3hIVjNCY0xLTDhnU2FSS0VaZG8yTkMxeXBzMGNmRkxqdGkzdkZRanFNQlpNR3c1YUpMUmQwQWhlQlBuT0Etb2xoMDZJU0JUMW54OHNwVnFMczlEcDBZTi1ZNVZqRmNoRWRQU216MXJw?oc=5",
+"source": "eastoregonian.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-11",
+"title": "Hermiston City Council to consider new data center, enterprise zone agreement",
+"url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQd0RzYzAtQ0J5dlR4M1RmX3M5bUhReF9zSkYwdjdwT1V2eXlESGZrQmJoQXpyd3dwemVPTUpQeThBWjh6aVFFOVhBN0hYVW9KZkJ6d2o2NGJYOGR2Wm5fZ2dtcU8wR2FQN00xbkkwZ0U3Y1dqVThIMXB4TlZVVFJlZHRlXzZ1bHJNMy1ibExpcDZaLW5Wd0xSaEpWQ0pSNVRWdnhMcDZZRnZIRWJMbkRnYVFEai1HalU1Yzdrb2pzVHYzX3F0ZzFmSjF2Tlo2TFJ5X3htSnFjY0RNQ3NjMTZKRVBRUVUzMUN3dnZoY3JIU1I?oc=5",
+"source": "nbcrightnow.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "solano-county-ca",
+"name": "Data center activity in Solano County, California",
+"county": "Solano County",
+"state": "CA",
+"lat": 38.2672,
+"lon": -121.9396,
+"status": "Approved",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-03",
+"last": "2026-12-18",
+"n": 4,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-solano-county-california.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Solano County Approves Temporary Ban On Data Center Development",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdlNlWXIybDNnRlE5MTdTYy1BYkR3LVRtcXVyUFRUem9LWnFVa0xhSjRudFh3ck1Uelk5N0hibXBWUEZzMEpLMWxhTU5hX29VSWN1bnBMc2lsWjZxVjd5NVRJWFlWRVJjLVUtTHEtTnlVV1dab3ZiODNPS0NjbFg2ckxKUUVPUFVYbk9xVkJaZXQzblRlYlNWUjlETFNUUdIBswFBVV95cUxQU1lvQkZYT3VkVTlsb2VwMVZZSUNhVEFQOWNmcFdrTU40SDNGMlpjUjhSQUJyUjVPT1k3TEV4RlJ3UDROS3UySkFXdWJFX2oxcVBGZ3BQWDFrZ3FrMlMyekIwTVNTdGxCVzNxdGYxM1VpbGIxOENEUVY2RW16NTlURlB3ZXJvS2VPRUUtOGZMR2FnTm82elpKYkZ2Rm5Dd3hpeXRfVjJncEhZd29TUktTdTY4QQ?oc=5",
+"source": "patch.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Fairfield, Solano County Freeze Data Center Projects Amid Power and Water Fears",
+"url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNDFXMkt2LVFHS0I4cXVYNExpVEgxN1VYMWFQaDJrbFFZMS1PdlNMdm1mcWduNUV0b0N6TlRMbEtMNVRjQTNPVU5VRTRaeXpSTnh1V3NCRzUwRUFhWGRHdE1DeG52OVdPbGlDcHBjMVZjNWNBWEJtMUlUR01RU09kMHVYaS1JTDdmbmVfNHhDbzFZX3cyclEzRFIzZjh1X1JPS2dfeFkzU3BHMVJP?oc=5",
+"source": "hoodline.com",
+"kind": "Power and energy"
+},
+{
+"date": "2026-12-16",
+"title": "Supervisors temporarily block data center proposals for Solano County’s open space",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYkJLckU0LXlTSUFGMXdNUHh6Y0dIUXFCT3pVWmpWemlDM0w0eUJvTDYzQ3diaDE1dS1jVmhva0FJUHVhNkR0d3dwbjVFXzFwN3lub012bHNFNWNjWDZsb2FvWXYzR05QakswbWlzVkdYRi12bzhBeWhXMFJ5OExXM2twMA?oc=5",
+"source": "localnewsmatters.org",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-03",
+"title": "Fairfield extends its data center moratorium but signals openness to future development",
+"url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTW80LVl2VkFiRHZaSjBhLV8ydXIxQzZjdzNQUFJ2cm9TOTJOQmVvRU1oeVNGeUg2WFYzMHRVT0dKTEVJNEdXUnVyUjdpMy1nS3JRM3FDVk1XWFVvclNId2pRcEs4OG5sR2lNcldPQnZOWFlsSTNuOFZzVzhUbW5aam9ROUo1VkhJSTc2UVRmcS1adTd4eGNFdFpwMXFteDh5N200NTIwekF4MENUNW10bHJGQi1RQ0xVMDBoVF91SGY4LVNBa0s0?oc=5",
+"source": "localnewsmatters.org",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "cass-county-mi",
+"name": "Data center activity in Cass County, Michigan",
+"county": "Cass County",
+"state": "MI",
+"lat": 41.9172,
+"lon": -86.0001,
+"status": "Approved",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-04",
+"last": "2026-12-18",
+"n": 4,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-cass-county-michigan.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Hyperscale Data's Alliance Cloud Services Receives City Approval to Complete Its Dowagiac, Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOaDFTU1AzaEVYY2ZtM1ltSEc3VDNYSkxuMzNlM3NfaXhBT3ZYUlhMMXNHMm5ieXp0c3JuQlI4M1FGX3pib053SkRNOE1aQXI5SmVqYmxsc21zX2lTMmkzcmphaDJxRFdTTFQxU0ZjanNGc1lIdF9ZYzBpRUlLTUYxTDR3ZTRvY3JxQzI4bXpHTUFiWldQLWhLN2Q4Unc3Wi1TX3VSWnVZZ0xEbXNTQm1pbTQ0MHJ6bEt5R1o1dGlnVHlBNmN3TTZ4Y3gzdTFpaVZ4YXJEOGYxcnkxSXhXV25oLVNvRnBYSmpUR24xTGhFcGdpN01mZWo0OUdtUnlENFF6Q2NKMA?oc=5",
+"source": "tradingview.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Hyperscale Data's Unit Gets City Approval To Complete Dowagiac, Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNY3p5ZlN3bzNPb2FHUlZJNjJxUllFYTF1dTV6dzVzUFFVQU1QNXRLZUk0ODBuWWlkVkJUdFNfMGVhOFlOV0gwR0ZCTzc4NTRVYThXcG8tUTN0LVp5S3p4MjduNWpaXzJXMHRzMTV2Z1lKay1PQ2IwdWZpQVF0NGtPR3A1OFEtVlJhbUkwZU9zUF9UaVB0RUd3MmNkWmJ4RFI2SXJncHVyM2U2cUVuUWhBS3JBUUlEUUR3SUk3TE9PRXlFR0FwSVducjF3NmdlUl90Z2lUTmQ5RWpySVF3aGhWZDRqM1Zra1RYVGpGeg?oc=5",
+"source": "tradingview.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Dowagiac approves data center site plan application with sound, water conditions",
+"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOazJrVU5JQldXSV9hcld6aXRrRVFmYTBxY2tWeUR6R0FQVll0ay00SWQ5X25OeUNHdFZ1alctcHJfQjlqSHBqanR3MVhXbEdVQUJGNWZISy1IOHFoR0RaV1dGODRuanFxaUlicml2Rng1UkpSR1p3NW9SeTNpUk9LVlhjam1TbE5vdmV6SThPVy1hQUZ2RzBLNURseFpfS0JBQnVXZW9kX3VmclUxbC1sTnpkcHZtOUd2QWc?oc=5",
+"source": "wndu.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-04",
+"title": "Dowagiac data center plans face EPA review , Michigan group says",
+"url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
+"source": "wndu.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "dallas-county-tx",
+"name": "Tesla data center plans in Dallas County, Texas",
+"county": "Dallas County",
+"state": "TX",
+"lat": 32.767,
+"lon": -96.7784,
+"status": "In the news",
+"companies": [
+"Tesla"
+],
+"invest_usd": 800000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-01",
+"last": "2026-12-18",
+"n": 3,
+"sites": 20,
+"ai_campuses": 0,
+"page": "data-centers-in-dallas-county-texas.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Tesla linked to data center conversion of Dallas Market Hall",
+"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd0J0VEZHSmRtSE52YkNpek5UTXhLNVZjZ1MzTW1POVRZZUttQ0xDM2tfenQ5em9WMUw3WmREMVdfZnV2ZzFhU1pvSkgwck9mSjh2aGdFbU02RnlQeDU0UlJlUUROcXJwUXE2Z25ZcmJoSlBSeXVRQ1JMbFZlVzJZTlAxWmxLQVhoQkVMTmx5Y1Rqem9wRDJXMEc1d3F5S2Vid0xYWFctTXB0LUVKYTRVbDZKRE9HQzh4VGJMMEFFdXBlQkZNd21yOFUzbnVzTkxJMXZVZGEwT2k?oc=5",
+"source": "wfaa.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-18",
+"title": "Dallas Market Hall’s future hangs in the balance as $800M data center advances",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUTJqMFZXVlJYbVJ5TnlXZFNtRExaWHNXOUdQZFNteWVfWVNzbnQ5X1pTYVljbHk5dWNsUm11dXlpU01wVTZDazEzOFhhSXQ2cVQyZ1JVQlg2U3NIMjJBUTlQaE1vUXJLcC1NY0hRaUpQdTNIZlNSMExfSUl5YlhpRWtyQmRPbFU2R2hMMnljNWtNSG9UeW10TGQ4YkdNazkzZ3c?oc=5",
+"source": "therealdeal.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-01",
+"title": "Samsung, Dallas developer explore floating AI data center on Texas river",
+"url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV3MyYXJ4d3Z5dEZ1X0dkSlpZakVfcmlROWNOUDI5MDNHY1RWdDR5OWttMnEwN2dxZWUzZEJwM2hReFRHc04tQXpqZGRjMHJNVzREQ0o4SndGMmJBQW9xUUtMUFdwYmM3MmNNWVc3enhDVTJjRndUZGs5OXlQX2hybU8yWnBPZVdOQnoyeklJUFdKb0RFd0hIZzJPaVFxQ3lqVHFRcEJYYWNlZXcxSnk4?oc=5",
+"source": "audacy.com",
+"kind": "Other news"
+}
+]
+},
+{
+"id": "eaton-county-mi",
+"name": "Data center activity in Eaton County, Michigan",
+"county": "Eaton County",
+"state": "MI",
+"lat": 42.5895,
+"lon": -84.8465,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-18",
+"n": 3,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-eaton-county-michigan.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "A ‘Sickening’ Community Divide: Lansing Data Center Ban Rescinded",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcWdlRmo0eW9ndlZKVDdtSnYwd2x4MWJNeEIwTHRybUs3eTV5T3JWVmt3MEZsb1kxeHNQNnEzSkYwMDI1TDUweFdBRE1RcUN4NUU2bUZGdWFPejR3dnBpOFVXOFNtWTRGNVBtQ3V6bC1HSHkwa2t1Rm41TV9VdFc0TUx6ZFZqV2JGU0RJRldIZTVScFk5dXd1aC0ydldvcGVMNTZHcEJMb0o?oc=5",
+"source": "cornellsun.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-17",
+"title": "Town of Lansing rescinds data center ban",
+"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZVQ1WXE2bENpb0ZMaGpCbXBZLTYtb1RFZFN2aWhOM1UzcURvRmZOZ29kMmpzdndjdVBSUnAwdWc4aDl6VXRnVnppeE1YcF9tN3JteG5TZ0M3RFBSZDlOUDNiT0dlN0g2ODlBT1prN19KMTB0Y2llbzJza29EOE0zSW5DOHJaQ2RaeTI2NEdMYWlPU0E3QkE2bzdReXFrcmNWM2pFLTBtVGxNMDROZ2x6ZGxLWlRnZkU?oc=5",
+"source": "weny.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-17",
+"title": "Lansing’s data center ban was rescinded. Now town officials are reconsidering a moratorium.",
+"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONHFNS2tFdDl6NzRYM1h0SmNFbFA0cXF4YUR4TUhydGJIcWcwaDJlcVktSGNMa1dubUJoVW41RXJYcTNUSkpDeVZNSGRGX3MtdVFOY2hpbTF2Ri15dEZiczdITFMzRkQ3UDRxeGRLUS0zbi1pWm5jV3kyTWdGRnhaVXRSM2FmMXM5amVPU2tpS1hEcXpzYlZubFNyX3Y3bkEtU210UTVvWTY1Zm9VM0kyRV9rU3VCdGJLX0Qwd2hR?oc=5",
+"source": "ithacavoice.org",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "roanoke-county-va",
+"name": "Google data center plans in Roanoke County, Virginia",
+"county": "Roanoke County",
+"state": "VA",
+"lat": 37.3308,
+"lon": -80.1912,
+"status": "Approved",
+"companies": [
+"Google"
+],
+"invest_usd": 10000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 2,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-virginia.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Google data center agreement in Roanoke County approved once again by authority along with property value protection program",
+"url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPSllpS0VqUWhSbXBUcWF3RVk4RFRxQjU0MkRwemZyUENEN0NHUmtweE13SVY1X3RaRDdyd0JDR1BTTDEteVJpWGRoY01HaV9pamprYTFLaHg4ck5GMnFMSjNZdE5ISm9janNuTllaekZESnJoWVI1SFZEMHRuSnB1RExSYUxuYmpvSGZnSGVBQ2p5YjE5eVNLWnRnTEpzOUlqOEZ2RnNUbUZkUENZS3FFU0VwcnVqdk1jWkNWbHlsN19nOWJhTTNDT19zUWFWSi1aTV9Mek9MSk5OY2hzM0hiaFN6RDF6MUtkSFBqQ3pnS0RxWWM?oc=5",
+"source": "cardinalnews.org",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "VIDEO: Google spent $10 million to build a data center in Roanoke County",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPR0U5UWNGcVQ4T0lVQVRpeE9mSWZINlVRMURDdjA2ajIxV2lBVE01N2dyYi1OMllGWnZJMVRaUktmdzFPem9nTEl5TmVTdG9CVUxNeXdKa3o2Q0lZNWdFdGdkWVREY3hkQUZyV2tjQThvZE93cjNMQ3FES2llbnpHV2p1aFRFc2c?oc=5",
+"source": "roanoke.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "laramie-county-wy",
+"name": "Google data center plans in Laramie County, Wyoming",
+"county": "Laramie County",
+"state": "WY",
+"lat": 41.2928,
+"lon": -104.6604,
+"status": "Proposed or planned",
+"companies": [
+"Google"
+],
+"invest_usd": null,
+"mw": null,
+"acres": 700.0,
+"first": "2026-12-08",
+"last": "2026-12-18",
+"n": 2,
+"sites": 10,
+"ai_campuses": 1,
+"page": "data-centers-in-laramie-county-wyoming.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Wyoming leases 1,700 acres of land near Cheyenne to data center developers Google, Tallgrass",
+"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjE2VXlPcTJfR2t0LWFLdllidnlJY0JSZDRqWVRMYTVCaE9OM1pZdTNCWHRMMmw1d0dzT0NmOVhXenRzaGtmaG1YYkJnUXV6UU9PRldQZGtMdi01dFRjUXNfbXJtVFZRS19rR216dGVFT2pHdm9TdjR5ZXNXQzQxVTR2SjlrVWlpdi1mNEdsYWlPYy1GMmF0MkVFdE9aQW9pc1N5TWwwQzlaek8yUURDTw?oc=5",
+"source": "wyofile.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-08",
+"title": "Cheyenne Council Members Say Use Data Center Money To Save Historic Airport Terminal",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
+"source": "cowboystatedaily.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "sacramento-county-ca",
+"name": "Data center activity in Sacramento County, California",
+"county": "Sacramento County",
+"state": "CA",
+"lat": 38.4501,
+"lon": -121.3443,
+"status": "Opposition",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-10",
+"last": "2026-12-18",
+"n": 2,
+"sites": 4,
+"ai_campuses": 0,
+"page": "data-centers-in-sacramento-county-california.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Data center plan has rural residents southeast of Sacramento on edge",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB3SUlNSW5BOFVCZGdjUkJuN1VoOUh2RHpkd0VudkluSlZ4Y3dKVDhuNGlkeF9NeUxRd3JJRzBwajdZaWtmTDNPamJzcG5HNXNKYVZVNFd2MTVKNEZheU1ESGVkNFptYW1jQVHSAWpBVV95cUxQc3R0VXpaMjVMN2dGdE1INGszcVljUDA1QURBWllnRWtWbUFBZnE3LTBSREFKQ3gxR1lUNHZJY3RNdHNWMkFseGFBS0xUdzRmZG8yb1NVNzJSalJXMEY3SlY4TkdQeVdHbEJR?oc=5",
+"source": "sacbee.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-10",
+"title": "Facing offers to build giant data centers, city south of Sacramento pumps the brakes",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jUDc0YlFod1dsU3F1U1UtQXc0ZWMxeGlkUEpFeXk0YVNaUUd1bzZaMk1RVWtkTmxBMWt3dlRmQW9mVFM2b2FQR0NWLUNPNTE5QWp3UExjb0RTNjV1QnNWekdGS3VjZXNXN1HSAWpBVV95cUxPX2xGbFNpS2RKcHI3cEhuWDA4anktM041MUw1dlhrVzkwbThvaDRSallNWDl0Y3BqNVlOdENxZGJzS0x5R1RpWExyMmE5ZldNZHVfXzNNQk1XX0EzMUg2Q3Q1WDJvMFhTcnlB?oc=5",
+"source": "sacbee.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "chesterfield-county-va",
+"name": "Data center activity in Chesterfield County, Virginia",
+"county": "Chesterfield County",
+"state": "VA",
+"lat": 37.3784,
+"lon": -77.5858,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-11",
+"last": "2026-12-18",
+"n": 2,
+"sites": 4,
+"ai_campuses": 1,
+"page": "data-centers-in-chesterfield-county-virginia.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Hopewell adopts zoning regulations for data center development",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcWl4YTFWMjBYeS1UWVV0S1lQSGE2UENBRVlmM1RJZU5YUHhNT09RRHYzVGk3Y3FjNndsd0w4S2U4NVBLdzFyalNOc2NjWWEwU2NiSkV2X1l2RTk5S05kRWNCREVzeXMwcXpINUtNOExDN2JtSWtyUnh2R0FsTHVxZjJPeU5VMW1jNzRWeDk1a3BKU0ZsUW1sY1pJZkluOWQ0WDB4dWtJZ9IBrAFBVV95cUxQX2JLTkY0QV9LbTdwSHdCTHhJYmNCOTdkWDJhNVZzaWkyZGY5dkZKX3dicEkwT0NfQTgyT1dWMGZEYWIxQTBwNXdPRkwwbGNVZjhXcDNRZG13MnF6anhCejlxQXluMEl0SnZJZVhMYkJ2Q2VsTFBWSUpUcVNDRjdraTljai1pbnRHVjdmNlZoZTZiNHZ3YnlXX0NmNXYxNE5VWlkwTmwwVDlxRlBp?oc=5",
+"source": "wric.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-11",
+"title": "Hopewell Council to vote on data center rules before 5 members leave",
+"url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTnVOX01PRXNnUjB5U1Z4bEU2ZktwWEo4c1o4R0E3bUZDY0pUVVowYTRjWUd0eFdFUUlLUWxZZ3F0bDhWOWhlWTFOaUVaajdDUmRTZ1hkRXY5aXpmT002OGQzSG81WDNvZzlwbjVQNUFmOU5jTkZmQnZKN0lHVS1waFI1M2o4cmR6YjQzeUM3UDh1UmhHS3owbXZlaEZYZ3YtV3AxdWN3V3d0dG5FYmVXWjhkdlVPZkNYMHpVU1p2YnJEaXlvQUpycVZFekpack1FM3lSMjd3MExwbmhSdzlTWGdJNnd1dw?oc=5",
+"source": "progress-index.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "fulton-county-ga",
+"name": "Data center activity in Fulton County, Georgia",
+"county": "Fulton County",
+"state": "GA",
+"lat": 33.79,
+"lon": -84.4682,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 2,
+"sites": 18,
+"ai_campuses": 1,
+"page": "data-centers-in-fulton-county-georgia.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Why an Atlanta Data Centre Contract Marks a Turning Point for Carrier Connect Data Solutions (TSXV:CCDS)",
+"url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQnNCSjVxQkY0b1hLRGZ5N2w3R1JSN1FNOWFZN2ppYWppV1dQUnUxdVRTb185V0gtTFRmZDgycHlMVVNnYURBUWViNFhWanBucnh4SW9BQmplcDVhMjNpSzZUWnRNbEo5TW03SXItalRZeDk3dGFUZGd4a1h1S09qNWpLM2JSYlBBSlJJNU1aTml6eHFRQktlczRnSzRXV1ByYVp5YVA2cHR3bnFnNFlZSlpaeFRYZWYwXzFhZ2JSU3pXczVMSTZMTmZWQnFMb28yRXc?oc=5",
+"source": "kalkine.ca",
+"kind": "Other news"
+},
+{
+"date": "2026-12-18",
+"title": "Union City considers data center ban via moratorium",
+"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQeE5TODdtbEdsLW1GTW5YNkd0QWE5Yk5RT1QyWXZyQXFEWUxfdTBoRlh4MTJTMEFVVDZqSkxfbTgtMnREVVRaNHBHZGl6RVBhUlJqS1YxSm00ejFqUlpMbHAwRFJ4bEE2eVNPOGFkM1ZtSXl3VG52UmxLUG9RWHQ5LVBMbVBsZ1hZb1FLanFpLXl1emNWck0yWTV3czlhSi12YUF2T1pxbzBFTExYem9ibdIBxAFBVV95cUxOeFFRVENvTkZQY0VNYzN6VWpIRGVZcnNoV25oMGdGMzlxMjQxdDBReERZVkxMMmNtNThhY2FjR2FaQmFra3VZMHpoSldCcTZvMGFzR1EzbFhmd3NObmk5TnFjSFByakR6clg4aVhmS1pDZXYtSUVxSHFPOFE4SnBkTmhEMmtHeXNJa3NWY3IzU211TnNSOXhjTzBOVE9FSmQwLXlFMzE4VmIxQzMwTnJza0pnZ3d5dzEwdHE2TTljTFpSR0Fy?oc=5",
+"source": "whio.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "essex-county-nj",
+"name": "Data center activity in Essex County, New Jersey",
+"county": "Essex County",
+"state": "NJ",
+"lat": 40.7874,
+"lon": -74.2463,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-18",
+"n": 2,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-essex-county-new-jersey.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Newark hits pause on new data centers as local bans spread across the state",
+"url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOU0xlbWgwdGJxWWRyR1NlNFkyREtzZk9FNHNxR2hncHVBaEV3eU0wS21sMl9MQWl6UnFWY1R5SXNJQnFwRUF1dkp0SzVub3dUaGtzU1Y1T1VwbTB3aE1BODNCZHp2SkVzSk1RRG5UZVc3WGgxTkVCY3NHNDVIeXZNcDlQWXVRZGp0d1lVWmZ4NGE1UnljREQxUnBlX0ctMnNWeV9taXFmVUQtdENDSUNXZkZ3OUJJZjl2czBVZ3VFZmE?oc=5",
+"source": "nj.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-17",
+"title": "Newark imposes one-year moratorium on new data centers",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVXZERXZKcWJURE10eE1QSFVXLXMwYmRsQS14RDBEamZpYjlRNkJTMnpFQUlKUG9QT2VCeVRsSmNtbjBJeVdQRk1FUVgxXy1iTVRuOUhUVERXamczbk1sSHZWMHhWcTNzNlpPMjE1N1RxNGxlWEk1YVN5dEtZU2owdDB2WWdkdVBLSy1qcFpRQ0NxQQ?oc=5",
+"source": "newjerseyglobe.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "carson-city-nv",
+"name": "Data center activity in Carson City, Nevada",
+"county": "Carson City",
+"state": "NV",
+"lat": 39.1531,
+"lon": -119.7474,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-nevada.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "eBay plans Carson City data center; construction to start early 2027",
+"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWm1TX25YcGtPRUJ5OWpnYjZSV240dVY4VWlxalF0MkZ4MGpqZjBHTm9lSnRrSGpvRW5zLWdOMkVfOFR0cVhfRDNIRUoxNWROTzZubHlXeXlQOUhZZm1rUzBudExaMUx0c3pqbU92RmVNS0x4dzlUSG1aTl9UNFB0TlhqaUIwc1RGRHRVM1NiMHhwanN5NDNzMl9fcl9ILV8yZ1FYOWJUNjllMktFSlVuOVF4Qmk?oc=5",
+"source": "nevadaappeal.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "kewaunee-county-wi",
+"name": "Data center activity in Kewaunee County, Wisconsin",
+"county": "Kewaunee County",
+"state": "WI",
+"lat": 44.6057,
+"lon": -87.448,
+"status": "Rejected or halted",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-wisconsin.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Cloverleaf denies involvement in proposed Kewaunee County data center",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVXVOSEFwdGU1SWplQUZoVlp6aXdiUjlsbWtHTXVweElELXpIdGF2SkdYSnpVYU5Vc0wzZk5UZjdPbGhycFRzRVpHRDFEcTdUVktwbUpHWGJKV0VKSENZQ05uaXRpdF9UTnNhcWlPNVh0WkJVUHJRRE9BcHB1eEowbUloTDB4S1MxaDNRQzh6Z2xFMlRNZ2lJTm01ZWduUVdWSnc0?oc=5",
+"source": "nbc26.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "dallas-county-ia",
+"name": "Apple data center plans in Dallas County, Iowa",
+"county": "Dallas County",
+"state": "IA",
+"lat": 41.6853,
+"lon": -94.0407,
+"status": "Proposed or planned",
+"companies": [
+"Apple"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 3,
+"ai_campuses": 0,
+"page": "data-centers-in-dallas-county-iowa.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Apple files to build second data center in Waukee, Iowa",
+"url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQR1hqbTh0OGtIaHhnMHlYamZUNjhsbTB3dVhWVXJzN0VKSnM3OXVseUN4Nm0telExT2ZVRXA4aU1wRm9lY1d4cUtFc2w2Z2RPc3A2cXNOQU1JaEJqTnlQdVA5amxZTFhVcjk5WmlfVExsX3NnbDdWbUNVVnptNURBTzdtU3dwSVVTV3hYajRKcWdvRnBMb2FBT0RkaXFYcnM?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "mecklenburg-county-nc",
+"name": "Data center activity in Mecklenburg County, North Carolina",
+"county": "Mecklenburg County",
+"state": "NC",
+"lat": 35.2469,
+"lon": -80.8338,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 5,
+"ai_campuses": 0,
+"page": "data-centers-in-mecklenburg-county-north-carolina.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Charlotte commissioners voice concern over data center plan",
+"url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNek9LM2t2MUVqbjE0djVfaUt0RWVPX1dCV1FMZGNhS3lKaVNnQzU4cDFRMlQ3YU5EblBBa1ljYmRmOURTb1FjeDR0RGdQT0c5TFY5Ulh0dV9MajA4N00wdllOc09wbnBhUTVxRjhjVVV2QzEyXzI2bW1kMDBrYk9POWlwRHdFOEVqTlV4NEJBS3Q1RWFTRmZWQWI2bmlFOGlTQS11SXhTdENMcnYycEszd09EZ1JCaUc1ZFJSakVtakRMLV91X2llTFB1YXhsNGZMUGhzMEsyS1duR0loM2lJMjhlRQ?oc=5",
+"source": "gulfshorebusiness.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "beltrami-county-mn",
+"name": "Data center activity in Beltrami County, Minnesota",
+"county": "Beltrami County",
+"state": "MN",
+"lat": 47.8795,
+"lon": -95.005,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-minnesota.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Beltrami County weighs data center impacts, despite no current proposal",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcVlsWXA0SDBOX0lYTjl5TUlhTzB4Y3YtN3FvYXJHa3Z6VHVMUmZkVmltUE55Tng3ZWN3dHRsRFc4Y3RaQldneTgwY09kbzBwSnJjZlgyamY0VTZGcFdoWGg3djFpMUVDc1lKU1hiTVluT01BdnFOUDR4R2Zqd25xbTE5UV9KRTF6U3JCVGl6RXkzaHdxcEtLcXFyRUFRaU8tYjMxeThNWXlNYWVhT25MTWJ3?oc=5",
+"source": "bemidjipioneer.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "aroostook-county-me",
+"name": "Data center activity in Aroostook County, Maine",
+"county": "Aroostook County",
+"state": "ME",
+"lat": 46.7092,
+"lon": -68.6124,
+"status": "In the news",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-aroostook-county-maine.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Limestone & Overwatch Capital to deploy GPUs at Plano data center",
+"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORkZTX2h3ZEtpcEJuTlN6M0VBVDlONW9RN1BrQWpLLXVvQ2NibnBDN3EtVTB6bXNHSzRBbUJSa2tKdElSRU5ZZEtCNURYbjdYUVVDQVdYN2RkSTgyZk1hU2RvTUV2b3QyaVhVU2tXRGdBWENvTlJiLWU4OUlHdVQxeDFyOE8zc01OMXhNbGMtZzRSeUxza2JHZklIdV8wa0p5X2tBUHBaenpUa0k?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Other news"
+}
+]
+},
+{
+"id": "gallia-county-oh",
+"name": "Data center activity in Gallia County, Ohio",
+"county": "Gallia County",
+"state": "OH",
+"lat": 38.817,
+"lon": -82.3017,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-ohio.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Gallia County auditor urges DeWine to veto data center legislation",
+"url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTUhrR3VEbXpaRmlTcTFWV0RoZHBKem5VWFZLZTA0N05ueUhsQnVhcExJX3A0SFduZTRLWnhtQWlSTF9tRjJ5S1l0MG0zdG9tSGg1NVNLTzZzQlJWRE13RjJGTDBrYXl0TDBXUEx3dk9PRzJuWmdydlF0aUFndXVBMGROeFF3VTl4ZjNMeGRXTVp3QTdoU3lLenVXQlpRZmpPSkljOEhXYkw1a195UFpfOGdDdzIyZi00Z0xIZEN5ajdEQ2hZRzc1bmNqU1Z6TGllOEVwQU9aeFppdjFXMW05N3RiLVlRUQ?oc=5",
+"source": "wvnews.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "lycoming-county-pa",
+"name": "Data center activity in Lycoming County, Pennsylvania",
+"county": "Lycoming County",
+"state": "PA",
+"lat": 41.3439,
+"lon": -77.0553,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-pennsylvania.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Lycoming County amends zoning ordinance to address data centers",
+"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSzRiS2RNZ2t5MllDVDZSYS1ELUVja3FqS3NGekhiNTdpWnZDUkkzdFd4d1pJY3hWajRlVDJhM29lejNYTzVZT3FzNDUwdmdBZ2pLM3BUaXVHYmhKWFY0MDFET3k0QURwZldyMHRhQTcweDAwVzd6VVdXVzc0ZFBaNGtWSVl3TTlHUFNWd3JSWTlMODdWRzVqZFk0OG55dWxiUXU1UElZYy0zVFpWaUtuYjRVZw?oc=5",
+"source": "sungazette.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "montrose-county-co",
+"name": "Data center activity in Montrose County, Colorado",
+"county": "Montrose County",
+"state": "CO",
+"lat": 38.4075,
+"lon": -108.2663,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-colorado.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Montrose County extends data center moratorium 6 months to craft new regulations",
+"url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdlZfNUdRaUlsYWR5UnBZRGZvUGtyZnNmaUFFRzF5VE5DdzE1VUl0YTd5MkdnNXRURlhpcTZNdXZnaWtEc3F0Y0JuMXh6dzRLb2pyOXh6dkdmTXBBdERCb0ZvTENzM3VOSVV3ZWNZZlJfSlZRWk8yQ2JScHUtUUhxQ2lXZ0t3YUdtUlpyTVoyREVCZHQ0Y3BkN3d4bkgwX09FYzYyNGVrVFZjTFIwTktidzh0VHFUTnNfTFJONXgtZjk?oc=5",
+"source": "kkco11news.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "amador-county-ca",
+"name": "Data center activity in Amador County, California",
+"county": "Amador County",
+"state": "CA",
+"lat": 38.4435,
+"lon": -120.6539,
+"status": "In the news",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-california.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "See proposed data center site at Amador County biomass power plant (Video)",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RbHZqMzN1dEp4am10YUlWVFJZOFNPT1Rydk03Q2VBMklKaGxSWXhucjVMQllhcEk1MDdSd0ZNOGYzSXJBeGVHZVNCZ1hxcDM1UFIzcUF3R0FSM2dXWk9MNnFpa3dCbjFiMEE?oc=5",
+"source": "sacbee.com",
+"kind": "Power and energy"
+}
+]
+},
+{
+"id": "denver-county-co",
+"name": "Data center activity in Denver County, Colorado",
+"county": "Denver County",
+"state": "CO",
+"lat": 39.7619,
+"lon": -104.8811,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 3,
+"ai_campuses": 0,
+"page": "data-centers-in-denver-county-colorado.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Denver suburb with data center ban adds new restrictions",
+"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0Rac0hWYXg0cEZfU1kyc0ZZeWpVazJ4U2NTejdGRmJNcjZOUlR3Zko3bUljZHRhUVlEdlNwZnpwb3pnN3A2MGFOaVF0WnJjVDRNeHBIbFJrTDlkMGJTbjVHYXhKUVNwVGlhN0h1RWw4c2luci1NWXlFLXpaVlJlcDU5UXVTVTIzaGhod0Vxdm5qVzRRNmVNdkdR0gGaAUFVX3lxTFBvRFpzSFZheDRwRl9TWTJzRll5alVrMnhTY1N6N0ZGYk1yNk5SVHdmSjdtSWNkdGFRWUR2U3BmenBvemc3cDYwYU5pUXRacmNUNE14cEhsUmtMOWQwYlNuNUdheEpRU3BUaWE3SHVFbDhzaW5yLU1ZeUUtelpWUmVwNTlRdVNVMjNoaGh3RXF2bmpXNFE2ZU12R1E?oc=5",
+"source": "thecentersquare.com",
+"kind": "Other news"
+}
+]
+},
+{
+"id": "washington-county-or",
+"name": "Data center activity in Washington County, Oregon",
+"county": "Washington County",
+"state": "OR",
+"lat": 45.5535,
+"lon": -123.0976,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-18",
+"n": 1,
+"sites": 22,
+"ai_campuses": 1,
+"page": "data-centers-in-washington-county-oregon.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Hillsboro pauses new AI data centers. What's next over the next 120 days?",
+"url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQVXR0Zk5Nc1Zpdm80RW4zLW9USDJmbVFybnpWMERsTWpScnZqWDRsaGxBSngwWWJ5X2JoRXljaWNWcHQ4MVpfdzVTelVxMnlSZDN2OC01NGNIVWVqOWFfemkzbmJmUF9QT3gxR015cFhkSWdsM1FOOXFkUm5veGJ0WjZ6bEg1YUg2a1JyS2o3WU12d1hzMkJrejRlRVMtN3E2OWdfVWcyOXZLcEdtQVBfTXpNUDE1QVU1WEhubXpOUW9pdkk5MjhTYXEyemtBREFzWHFRUWNrbUdXV1dMT3ZaRVA5TlZtTmZaeDZncGhWNXBZMnRDODQ5dnJhbkhkMm93QUpWdndMcEFtRnJHdkFSWkdPNV9YU2JleExlX3VkTzFxMUZQT1hTYldOMEdqNUR6VnY1SEZJWDBMU0Fu?oc=5",
+"source": "katu.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "santa-clara-county-ca",
+"name": "Data center activity in Santa Clara County, California",
+"county": "Santa Clara County",
+"state": "CA",
+"lat": 37.2216,
+"lon": -121.6895,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-11-17",
+"last": "2026-12-17",
+"n": 6,
+"sites": 46,
+"ai_campuses": 0,
+"page": "data-centers-in-santa-clara-county-california.html",
+"headlines": [
+{
+"date": "2026-12-17",
+"title": "Santa Clara to Consider Data Center Moratorium",
+"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBLNHRsbHgteVQxVlhrVUlGZ3VHQmxzdzF4amswb0ZCQkxpNUM3WVhpY250M0pfRmw4VENZOTBILU5XYURtNVNLUEw4WHlPNkxyQVg1Z0JTeE1OUnlnTld6RTBLLTR0U0FOTWtmal8wTnVOcUpHWFBRWVZOVdIBgAFBVV95cUxPWFY0LVFGVkc2Q0xZZ244c05MdllwamtqNnppRE1rRy11dU5YazMycnkzbjBtZy1fZTFLQl81TTBTX00xemxxR09BVlFfOWlUSUwyR3V4SXlGeW9fX0pRT2otT0tPeXZfU1dPUjRfM3BhaUEzNjlWOWZjQU0tTU1DWg?oc=5",
+"source": "svvoice.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-15",
+"title": "Disputes remain over San Jose’s data center standards",
+"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZEJ6OTlyTW41ZmRQMDZTaVVUQUFDaFkyWjBDMjhsRnlnb09JV0hBMTlBWkFMdzZiLWdfM3h6bUJOVDY0MDduNTRvTWh2UjNVNjEwNWZabXphRE5MVVh5NHB6bF9XNVJFbkNJeW5Hc01uUXl6SVEyb3VNTDUwcExHclEzaXY4Umt5SDhZ?oc=5",
+"source": "sanjosespotlight.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-11",
+"title": "New Data Centers to Resume Construction in San Jose, Others Face Tougher Review",
+"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaWRTN0hJVjFGTmZDSm9sLU5PWVN0WlhCUC1NdWZYeVJsOXRUSVczbUUwLWp3ZU5fNDQweTVWTUlDX3NhbHJ5aWlvNUlncTJJOGRYaHJwVDhpbXlNTnZMbklhRXJSZDBSLXlpQUxRdHhybk12RC1pc21KMTBlNUxNRi1ua3loOFpGQ1otaWJyaEtjdEF5S0NqbGJfZ281SFprb3lpZGhNMWxET2hUWkNaU3k4eVVRMXdwcWc?oc=5",
+"source": "sanjoseinside.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-09",
+"title": "San Jose City Council approves new data center development standards",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeWZhN2N2TENPbWNtcW9KZUNubDFGRjN5bE0zRXg2UE1MWERlQTFFOG14QUxuTW5LRUNKV0IyWDB6WUwxVU1qc1p2TmFMY2tFd1VmUlhIVHJpQTRncmpaVFNtT3E3dk5PNFhETjM5cVVEVHBqSDJKOEl1aUR3a0dVVTF6b3lLRFNGSFg3Sk9nUQ?oc=5",
+"source": "cbsnews.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-09",
+"title": "San Jose adopts development standards for data centers",
+"url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQLUJIT3liMkdNRnpoaU14Uko0M2oyaEp2ZncxWjhFWGNwd080X2NYek1MT2RoeFYzb0VpYy14dFVrSVNxRHd2d2ptWVktc2tURkFTaUdmcUZYdjhDclJxTmtKc2s0elNIUlZfMkR4Q2NBUWY5elVzcl9KR1JUanIwb2RnTmVHS0FyWDktOQ?oc=5",
+"source": "sanjosespotlight.com",
+"kind": "Other news"
+},
+{
+"date": "2026-11-17",
+"title": "San Jose enacts temporary data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbHN1OEVSRGlNclNGdU5tRmxDTV82WjkwbWtPNUFMazNXeHpCZmVWMHgxTXY0U0dxaU9YZlNLRjdJc055ODFLbTNrSWE3bHE5NFBqMF8yR0lMalR0VWVwdFBBSmZyTkExdGRaZzVlaVBiT1pJbnd4QmtnNjhseFFCelJKank?oc=5",
+"source": "sanjosespotlight.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
 {
 "id": "greenville-county-sc",
 "name": "Data center activity in Greenville County, South Carolina",
@@ -51,51 +1339,51 @@
 ]
 },
 {
-"id": "loudoun-county-va",
-"name": "Data center activity in Loudoun County, Virginia",
-"county": "Loudoun County",
-"state": "VA",
-"lat": 39.0812,
-"lon": -77.6389,
-"status": "Opposition",
+"id": "trumbull-county-oh",
+"name": "Data center activity in Trumbull County, Ohio",
+"county": "Trumbull County",
+"state": "OH",
+"lat": 41.3064,
+"lon": -80.7704,
+"status": "Writing the rules",
 "companies": [],
-"invest_usd": 344000000.0,
+"invest_usd": 440000000000.0,
 "mw": null,
 "acres": null,
-"first": "2026-11-18",
+"first": "2026-12-11",
 "last": "2026-12-17",
 "n": 4,
-"sites": 103,
+"sites": 1,
 "ai_campuses": 1,
-"page": "data-centers-in-loudoun-county-virginia.html",
+"page": "data-centers-in-trumbull-county-ohio.html",
 "headlines": [
 {
 "date": "2026-12-17",
-"title": "Sterling & Wilson Data Centre Appoints Manish Singhania As CFO",
-"url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUnNKX2l3bXR0UHRQT2t5NkJwaUxEMlFNako2TEFyZ2RLWUxqeGtLNEZqaEFPa2FCOHNBZEpuNTBGa0VOMkFMRENOS3hQUEtiaVR6N3NPZGc2YWNKd21TeE44QnBfOXBpUlR5cWNhLU5GLTVxb1RyMWtaVW1VUzF5VUtKS21Ta050VlpsZkxndGJzNllaTXdOYWNpNTRJTm92NW41MkVwekhJT1F0bXdHTlFxMTJXWU5w?oc=5",
-"source": "tradingview.com",
+"title": "Elizabeth Warren's new bill would tax AI data center energy use to raise $440 billion over a decade",
+"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZzBXTkxxOEpNamRqXzZnM2pLOEJVeXBDWHZEYXZ6d0lkRHk0VnlrT1dRUWdyZUJock9sdGpfSXhNemZEU0FpSDhpNGY5alpUU2drZmx6STZfR0tqQWdOMlZzdW5qVHdRQUhLOFFxeklsVm1MOVZSemxvaHRXVnY3T0pydFJxa1RwMkhTRmFGNE9jdWhTdFQtSWRn?oc=5",
+"source": "finance.yahoo.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-16",
+"title": "Warren’s AI Data Center Tax: 10 to 20 Cents per kWh",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPY1EzVURnYUxMaERmdnY5aG5BeHBfN0VWd3I3MFVKaHZtUnhvdURGWHNYZXVtcWc2cERkUWRKbTVFN0ZUeGgxOHh4aTRKUUZ5TW1RRjNpd19WOWpOQTdwME0zYXFLbTdUZk0zZWN3MTIwSHRhdWhBd0xVc2IxVGlueXA5dV9xQQ?oc=5",
+"source": "shattered.io",
 "kind": "Other news"
 },
 {
-"date": "2026-12-02",
-"title": "Landowners sue Loudoun County for $344M over data center , substation denials",
-"url": "https://www.winchesterstar.com/winchester_star/landowners-sue-loudoun-county-for-344m-over-data-center-substation-denials/article_ceeaddab-91e3-5b1f-ba67-6831cdfa1544.html",
-"source": "winchesterstar.com",
-"kind": "Opposition"
+"date": "2026-12-16",
+"title": "Warren, Blunt Rochester, Schneider File AI Data Center kWh Tax",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcEhUV1VVQjdJOTEwOXZSRGFkcVNaMTRSOEJyazdydzFCUG9fS2dSRERNdkFhejR3SXVNOXBzTDl1Q056Zm15MVVBUUhrRFdVZ05GRWNSRkthdjlSTll3V0g3NVhwM0d3MWoySGN5OGJpamJSUnR0RU9KZ3JFSThxRmlTaVdodWlMSHk2Y19kbE8?oc=5",
+"source": "aiweekly.co",
+"kind": "Other news"
 },
 {
-"date": "2026-11-20",
-"title": "Loudoun County pauses new data center applications for a year",
-"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVjZ3QzhhQk1KYTJuQ3VhblpYcFVKRFBrX0JjaGxwaWhCeVpVb3VNc2s3aVFXMFhvQkkwZkRaVEZaMVZ5WFpqSkRwWW91YXM1UV9OQ3Q5aTBxMjN4VV9GUUJtMHFnRWRIQ3lzTmVrc09wcFNlSkE1aHV4cWtMekFsa0NJTzM1UXdpWWtTWVpnUVJRZS1lQXpRcUYyUi1UenFqYy04?oc=5",
-"source": "virginiamercury.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-11-18",
-"title": "Virginia’s Loudoun County officially adopts 12-month moratorium on data center development",
-"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONW8wWjc0TUpxWW44Ty1oWkRhRmFvY2ZPUHhMYW1hQXU0MW5sMTRjakJneXVDT3p6STNVcEljdzk4LTBTRlozeTZuT2hIT1QtWEF5WGk1R1o1OXV6VTRuaXJlNWtPTUNnYlZnQjkxSXR0akRxYkI2QXpJZ003NDRPVHJhZ05qbzcxMjRETkQ3Y3RDanBvS3EyUF9IS2VTODV4TzAxMnZNNEhuZWYyZTI0NDUyNlhoZ2lPQ3JqUW1fSHRiREJ4blY2Zm5rbXFNdw?oc=5",
-"source": "datacenterdynamics.com",
-"kind": "Rules and moratoriums"
+"date": "2026-12-11",
+"title": "Warren Council Moves Toward Rules for Data Centers and Battery Storage",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRHA0bjd4X2NDLTZ1M0l3RUw5Zko3QmZUY0ZYWVFKTjE2TUowNHFNdGlTb1kzaE5PUlUteV8xRjJHZHZMMHo3MWh4YmNXd2sxYkV3N25nVmFBdTlZclBDSExOR0Rhc3hzVVhlbXk0QXhCTi0zRDhRcmtTRms4ajZOaU9TRXZaMVZLZl9nTjEwcEF1cnp1TGhyX1EtS0F5cDZIeEE?oc=5",
+"source": "upriseri.com",
+"kind": "Votes and hearings"
 }
 ]
 },
@@ -182,6 +1470,48 @@
 "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9iVzRwVlpuSVJFRVlUR2h0cmE3RGtVc25Lc0p3STlGWWJKa0lrNmlUaFJiM2pEa3VGbnZtZjUyaEZfVlF2bm1iU1JQdGlDb2pNeEFZSnZsOE90bkpJeVdnTzY4QTYtUGpEVkZMVQ?oc=5",
 "source": "lynnwoodtimes.com",
 "kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "st-louis-county-mn",
+"name": "Data center activity in St. Louis County, Minnesota",
+"county": "St. Louis County",
+"state": "MN",
+"lat": 47.5786,
+"lon": -92.5146,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-08",
+"last": "2026-12-17",
+"n": 3,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-st-louis-county-minnesota.html",
+"headlines": [
+{
+"date": "2026-12-17",
+"title": "Duluth City Council to consider data center moratorium early next year",
+"url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQ09WQmlqYTBfWlVvODg5Y0Y0UHgxYU9NSEFyMlBwT3d3NmFsWFNnTXhXY2ZxM01QZUNzNEVYMGxFMWRTczRuTFMyM3ZJb1o2WC1Ud0ZnOVVaME5DeDdGT0Vjek9zN29iVEZ4cDltN0pQdzNJTDE0aE1KcldJbWJZdXBRMnhwanJlT3UzZ1FLRnlEN24zekd1eTBmTnVyUkcyTE14X3ppdWxDaUJpamRmeVpkazJQUQ?oc=5",
+"source": "duluthnewstribune.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-08",
+"title": "Duluth City Council passes resolution on data center guardrails, discusses moratorium amid public pushback",
+"url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSWdlblhBTjNTNHV1WXE2SE95cF9XS2JTWWp1QVJBX09maHNBZ0VHa0ZuY241dGx2Z2YxdjJ3eVliVUNQSGRKSWh6bFBnOXhqNmFKSndYMFNFU19uOEVzUVFHVnc2R2VPalBadHI1T3EwdVFPYmpZNHR2WmZRYjdmZnJwckNwaFV1ZEVtNUNwY19QdnhhY04yalZJX2JTdkV3dXNjRkJxd3o2SGdUbnhfQ1pjNUw3Sk1YQmF6VmViVG4xaXkzYkVCemMtc0d2bnZDVFVCSS1kOFVMY3FkZ19N0gHzAUFVX3lxTE9ZV0tfUUR4M05UZVZ0RWNnZ2V0YTQ4ZDZGZWpCYTZNRnp5WFI3QlBkY05JSmVtTGlQVDZFRjhCVVRzU0RUOG5tQVlXR29ycDVTX3J3dzBaOENBczRZb3ZCNE5vQlpKTHpUaXNfWWhqb3FsX1lFbDBEU0RFQURwcUxLM1BjRUNhc3pYb2wtQXRZRG5Pc1NJTEh5MUZucU1waTFELUVwVVJ4MjlXZkFuQVBBWWg2UlM4bDNoOFg4RTI0WHVlWkFsc0VzWmYxVXk0X2pEOHRSdjA1ZGl4OUpjQndLRTNiV2NJMlN5OWcwTXpLaThFaw?oc=5",
+"source": "northernnewsnow.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-08",
+"title": "Duluth City Council considers hyperscale data center moratorium after public outcry",
+"url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLU9BVVU3UkNjUGw0NU5KajFkUTlOYlRWX0Q4enNHY3VZRmJSQUhfZnc4SDhZVFRQN3pSSTlaREpoRmFKYVM5WGFCd2djNnhtTXRmQXA0aHZpV2xxWnpuZWNDOXRPRU5LVFVtMDdqZDhacnJkbk9iTXJBYTBEeFdEQkNFSm1DLTJkTmR6YjRveTZ3TkhUM1p5ZW5uMkZfQktiZld2OE5LakhzbElwek83ajdTa19DMWM0?oc=5",
+"source": "wdio.com",
+"kind": "Opposition"
 }
 ]
 },
@@ -324,6 +1654,76 @@
 "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMENJYXBVLWFsQTIyeHgydHdsdGFJVnktY19odGZfNUk5U0xiajh2cGxqNlRsODRlaUkyaUtfbUVEQmJsUGVrZjBVRXRkbUphTlpSbjFJRkVWX0dOMGN4TElGU3U5YU1TeUdYX2dMcGxzcm9mczFqZ25TRFRoaktMNjItNzNjd3hsVnN1cFMyazhubHZhLW16MjNEUdIBoAFBVV95cUxPbmQ2anRhOEpYVmI5QkNPLXcxMXV0UC1nQnBTWjNSM0s1VnRoSzQ5dTUxN2tMRS1MZ3hfelJUcnJYZVlrYUg0STd3azRSX0ZOVktZTjlMMXdVQ0VjemRlUHBUaGhzcEZuZEl6YXdIc3VYeTlDT1JVdF9Pa243eGVBUFZ6WFJOaFctMUt0NjJGZDcyVVRzSXFYTlhBSFdHT2Rf?oc=5",
 "source": "fox4news.com",
 "kind": "Approved"
+}
+]
+},
+{
+"id": "washington-county-ut",
+"name": "Data center activity in Washington County, Utah",
+"county": "Washington County",
+"state": "UT",
+"lat": 37.2625,
+"lon": -113.4878,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-17",
+"n": 2,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-washington-county-utah.html",
+"headlines": [
+{
+"date": "2026-12-17",
+"title": "St. George will vote on six-month delay on data center applications",
+"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON3BxdldMRG83Z0xlR1lmcC03elVhRVVEOGhkZURNWVpHNEpuNWp3Ty1pdDV1ajlPOXJHX2U5ZHlIemVqM1BoV2hzT0lvRXRsZk9sY0NjLVBNeUl4TEdOWHBJd3p3VVN6NGF1NGpPTFo1MjNJb3dBOGh0S0YtTTBDeTlmaENYdEJNY1MwRllPb0hVSy1BbGZYaFFn?oc=5",
+"source": "kutv.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "St. George Weighs Six-Month Pause on Data Center Applications Tomorrow",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNnVlX1RuTUV1OVZxUHBxU1drd0dmRE4zNjBxMGVISmgxYWoxTlVxVHhtMWxlTDlQTy1taWlCUXMwdjNzOFZyS3VHZWc2YWYybGY2MzY3Ny1JbVp1b0EwWHphaFM4TGVxb1RJUk1rQUpKTWs3SzhBRUtRRXdpV2FkbVVvWVJsX1F3UDF1NlN1aDI2dURYcmJJZHlKYmFDcnha?oc=5",
+"source": "hoodline.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "hood-county-tx",
+"name": "Data center activity in Hood County, Texas",
+"county": "Hood County",
+"state": "TX",
+"lat": 32.4301,
+"lon": -97.8317,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-16",
+"last": "2026-12-17",
+"n": 2,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-hood-county-texas.html",
+"headlines": [
+{
+"date": "2026-12-17",
+"title": "AG rules Hood County can't issue data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5BTzhocTFKczlrSHlWUnRPSWZJcF9GYkRBbjRFVUpCR3lMbl9Td3gzb21ZVl9sRkl5emhmOHBOd05uQkMxZTUxdGNEOFo3Tl9Hc1FnWl92djUyZmRuUWJ4U9IBZkFVX3lxTFB2bm1qUnJCWUpSbncwQlFJT09mSUlxNlJybm5BQ2VwT0RfSnV5dzNIWTVtczNyQ2x4UnFwXzdOSDhqcVd1SmpvekowRnhqWlZWQzB0YngzM2h6YmMwaFgxOUEtMDZBUQ?oc=5",
+"source": "fox4news.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-16",
+"title": "AG Opinion: Hood County Cannot Impose Data Center Moratorium",
+"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWQ4LUN6TnlyTVNSb0F2aUE0RGpta2xmd1BJeFdSQ2cyNVJBRE5aMUg0ZW9pa3EycTlkdzVlbzVFVEpHN1l3SGpxdGhfMkZfNWZFcFgzX2RBZlRVeEx0cHFLVFRlbnlyYUJVZUFHRE5ieFhLOUlKOWprWnBLTUhGRzRUYmg1eDdBb3lLXzVNcGZOMzFjdWd6Vg?oc=5",
+"source": "texasscorecard.com",
+"kind": "Rules and moratoriums"
 }
 ]
 },
@@ -554,62 +1954,6 @@
 ]
 },
 {
-"id": "washington-county-ut",
-"name": "Data center activity in Washington County, Utah",
-"county": "Washington County",
-"state": "UT",
-"lat": 37.2625,
-"lon": -113.4878,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-17",
-"last": "2026-12-17",
-"n": 1,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-washington-county-utah.html",
-"headlines": [
-{
-"date": "2026-12-17",
-"title": "St. George will vote on six-month delay on data center applications",
-"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON3BxdldMRG83Z0xlR1lmcC03elVhRVVEOGhkZURNWVpHNEpuNWp3Ty1pdDV1ajlPOXJHX2U5ZHlIemVqM1BoV2hzT0lvRXRsZk9sY0NjLVBNeUl4TEdOWHBJd3p3VVN6NGF1NGpPTFo1MjNJb3dBOGh0S0YtTTBDeTlmaENYdEJNY1MwRllPb0hVSy1BbGZYaFFn?oc=5",
-"source": "kutv.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "jefferson-county-ky",
-"name": "Data center activity in Jefferson County, Kentucky",
-"county": "Jefferson County",
-"state": "KY",
-"lat": 38.1895,
-"lon": -85.6576,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-17",
-"last": "2026-12-17",
-"n": 1,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-jefferson-county-kentucky.html",
-"headlines": [
-{
-"date": "2026-12-17",
-"title": "Local organization believes Louisville Metro Council’s proposed data center ban is flawed",
-"url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQLVJUam1uLUJGcHZha2NST1hFenB3N0FCZ2I1c3NGZzVoMnI2UFBsc1pIcmVTNE1USWJneVY1dzhoajIwOWxQaVlHNWtZTEltSXVkWTViM1V3S1hNQXdsWU5QS0VvNmlMelExaU9GUHBlOFBvZmtEQXN2WWk2eVFuZC1laHlTbWFTTEdDQkhTeFI2ejJDeWlnZVlNMUJuLWdyRDNIcWJlVFk1cTF2UW9uNzFxOTFqRzFEalZtM2pLNV8xbkXSAdcBQVVfeXFMTlBqV3d3cUR3SjV4YjN6RVM0ZGZuUFgwclQwY3N3c1RRZUVuOUJpNExtVVNIQnhudE9tTHpfUVNFa3BQclVvbG9DdUhvMS02NFVsVUxySF95am5rdTA1Nk9FSlg3RFB6LWI5RDdZVUlNSF9HT3dScmtyNDRBdHItUlYtSHhpQURkLUkwZlkwby0wZ2FobnpTNU1hYlZRT2dJT2xCUmlhdEJoNmRiN1ZkZktXczlxODF1UVVIS1c2RFlCRk5fUG03R2hUamxuMk1yWERDemZNQTg?oc=5",
-"source": "wdrbwave.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "baltimore-county-md",
 "name": "Data center activity in Baltimore County, Maryland",
 "county": "Baltimore County",
@@ -638,13 +1982,41 @@
 ]
 },
 {
-"id": "eaton-county-mi",
-"name": "Data center activity in Eaton County, Michigan",
-"county": "Eaton County",
-"state": "MI",
-"lat": 42.5895,
-"lon": -84.8465,
-"status": "In the news",
+"id": "wythe-county-va",
+"name": "Data center activity in Wythe County, Virginia",
+"county": "Wythe County",
+"state": "VA",
+"lat": 36.8999,
+"lon": -81.083,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-17",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-virginia.html",
+"headlines": [
+{
+"date": "2026-12-17",
+"title": "Wythe County supervisors nix zoning effort that some saw as a way to rein in data centers",
+"url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcXZNa0VnOG1fUHlaUDBJeEs4V0pNb3A0N01laUQ5VWhnbzNqNW5tdDROcXlqa1ZsbGZlNG1lUHp6VG01WGE4Z1hmQjJfSENoMjZnc09aOHFxRHlmUldVSkFWZ3RnTk5fVU16VjhjS1h6dmJSNUVEdnd1eTVFSm12R05lOUVLMWpNMkdfbHFDNlcxdEs3U041dDlxLS1fTjZjaUxUX3dSUkVNSWNYckhhMVprN1ZYdHJHclhsV1hGUE1zc0RVS1pKem9CaW5qV0VLSUdnYg?oc=5",
+"source": "cardinalnews.org",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "western-connecticut-planning-region-ct",
+"name": "Data center activity in Western Connecticut Planning Region, Connecticut",
+"county": "Western Connecticut Planning Region",
+"state": "CT",
+"lat": 41.2791,
+"lon": -73.4466,
+"status": "Proposed or planned",
 "companies": [],
 "invest_usd": null,
 "mw": null,
@@ -654,14 +2026,14 @@
 "n": 1,
 "sites": 2,
 "ai_campuses": 0,
-"page": "data-centers-in-eaton-county-michigan.html",
+"page": "data-centers-in-western-connecticut-planning-region-connecticut.html",
 "headlines": [
 {
 "date": "2026-12-17",
-"title": "Town of Lansing rescinds data center ban",
-"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZVQ1WXE2bENpb0ZMaGpCbXBZLTYtb1RFZFN2aWhOM1UzcURvRmZOZ29kMmpzdndjdVBSUnAwdWc4aDl6VXRnVnppeE1YcF9tN3JteG5TZ0M3RFBSZDlOUDNiT0dlN0g2ODlBT1prN19KMTB0Y2llbzJza29EOE0zSW5DOHJaQ2RaeTI2NEdMYWlPU0E3QkE2bzdReXFrcmNWM2pFLTBtVGxNMDROZ2x6ZGxLWlRnZkU?oc=5",
-"source": "weny.com",
-"kind": "Other news"
+"title": "Copper manufacturer expands Stamford HQ amid AI data center boom",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRl8zRFFpTk1TczFmNTd0XzI2dVZWUV80dFJUeDQ3QXBfWlZvN2ZhSTVCTEFUbnI0Zk5mREIxZkpaM2REYUtYaXdTUklvaWFVN3JIcVF3MFFKRGtmbG9XUzA4NGFsYUFYeDZ4OU9qWHUtUzUtdXhmbWxMM0FvNDFpS3RDN0dSclBlVmpvWXN3N1pHb2lNUjJXeXVyT0VjeHp3MVBxVw?oc=5",
+"source": "hartfordbusiness.com",
+"kind": "Investment and plans"
 }
 ]
 },
@@ -704,48 +2076,6 @@
 "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQzZQbVZZZEpsblg1NGM1TVpNbS13RVNfdENYTXJ6VXd3dVczLXdqN0d3S3puaFpKM2JKQnQ5SGRESGZZazAxaGotQTZvaEVBX0VOTEVBS1lEaE01dXVZUXAzby1NRXc2RXZUSlN0eFRZZ1FwLTQtS0k4RnBNZjQ0RlB3TzJYTzhUNjc5elZBWndzWEJUVzUtc1NOckZYclFjLTZsMjlpQVJQazQ?oc=5",
 "source": "ipmnewsroom.org",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "trumbull-county-oh",
-"name": "Data center activity in Trumbull County, Ohio",
-"county": "Trumbull County",
-"state": "OH",
-"lat": 41.3064,
-"lon": -80.7704,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-16",
-"n": 3,
-"sites": 1,
-"ai_campuses": 1,
-"page": "data-centers-in-trumbull-county-ohio.html",
-"headlines": [
-{
-"date": "2026-12-16",
-"title": "Warren’s AI Data Center Tax: 10 to 20 Cents per kWh",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPY1EzVURnYUxMaERmdnY5aG5BeHBfN0VWd3I3MFVKaHZtUnhvdURGWHNYZXVtcWc2cERkUWRKbTVFN0ZUeGgxOHh4aTRKUUZ5TW1RRjNpd19WOWpOQTdwME0zYXFLbTdUZk0zZWN3MTIwSHRhdWhBd0xVc2IxVGlueXA5dV9xQQ?oc=5",
-"source": "shattered.io",
-"kind": "Other news"
-},
-{
-"date": "2026-12-16",
-"title": "Warren, Blunt Rochester, Schneider File AI Data Center kWh Tax",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcEhUV1VVQjdJOTEwOXZSRGFkcVNaMTRSOEJyazdydzFCUG9fS2dSRERNdkFhejR3SXVNOXBzTDl1Q056Zm15MVVBUUhrRFdVZ05GRWNSRkthdjlSTll3V0g3NVhwM0d3MWoySGN5OGJpamJSUnR0RU9KZ3JFSThxRmlTaVdodWlMSHk2Y19kbE8?oc=5",
-"source": "aiweekly.co",
-"kind": "Other news"
-},
-{
-"date": "2026-12-11",
-"title": "Warren Council Moves Toward Rules for Data Centers and Battery Storage",
-"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRHA0bjd4X2NDLTZ1M0l3RUw5Zko3QmZUY0ZYWVFKTjE2TUowNHFNdGlTb1kzaE5PUlUteV8xRjJHZHZMMHo3MWh4YmNXd2sxYkV3N25nVmFBdTlZclBDSExOR0Rhc3hzVVhlbXk0QXhCTi0zRDhRcmtTRms4ajZOaU9TRXZaMVZLZl9nTjEwcEF1cnp1TGhyX1EtS0F5cDZIeEE?oc=5",
-"source": "upriseri.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -825,41 +2155,6 @@
 "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObHI2Rzd0UnY1dUpOOVRHMDZNdjNWcHBSUzdCQ0xoRHF4RktzOHpra1gwNGV0SVFnU3VqSU02bnZHTFliS0hpWVJOcjF1dTVjZGVmSlZ1NkpDcWJBNFdYZmNRN1lCdXdEWHVQZ3B6UFFSZERJeXhSYUxzeFQ4NGZvcGZhTU1iajdRTzZWcmVXTFB5M1l1aXQ5LTZSaF9WdFpmc0JIZndSU20tS3lwMmdMSnBQZGsyeWExZURqdGJuZkR1RkZr?oc=5",
 "source": "abc15.com",
 "kind": "Other news"
-}
-]
-},
-{
-"id": "solano-county-ca",
-"name": "Data center activity in Solano County, California",
-"county": "Solano County",
-"state": "CA",
-"lat": 38.2672,
-"lon": -121.9396,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-03",
-"last": "2026-12-16",
-"n": 2,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-solano-county-california.html",
-"headlines": [
-{
-"date": "2026-12-16",
-"title": "Supervisors temporarily block data center proposals for Solano County’s open space",
-"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYkJLckU0LXlTSUFGMXdNUHh6Y0dIUXFCT3pVWmpWemlDM0w0eUJvTDYzQ3diaDE1dS1jVmhva0FJUHVhNkR0d3dwbjVFXzFwN3lub012bHNFNWNjWDZsb2FvWXYzR05QakswbWlzVkdYRi12bzhBeWhXMFJ5OExXM2twMA?oc=5",
-"source": "localnewsmatters.org",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-12-03",
-"title": "Fairfield extends its data center moratorium but signals openness to future development",
-"url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTW80LVl2VkFiRHZaSjBhLV8ydXIxQzZjdzNQUFJ2cm9TOTJOQmVvRU1oeVNGeUg2WFYzMHRVT0dKTEVJNEdXUnVyUjdpMy1nS3JRM3FDVk1XWFVvclNId2pRcEs4OG5sR2lNcldPQnZOWFlsSTNuOFZzVzhUbW5aam9ROUo1VkhJSTc2UVRmcS1adTd4eGNFdFpwMXFteDh5N200NTIwekF4MENUNW10bHJGQi1RQ0xVMDBoVF91SGY4LVNBa0s0?oc=5",
-"source": "localnewsmatters.org",
-"kind": "Rules and moratoriums"
 }
 ]
 },
@@ -990,34 +2285,6 @@
 ]
 },
 {
-"id": "pima-county-az",
-"name": "Data center activity in Pima County, Arizona",
-"county": "Pima County",
-"state": "AZ",
-"lat": 32.128,
-"lon": -111.7837,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-16",
-"last": "2026-12-16",
-"n": 1,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-pima-county-arizona.html",
-"headlines": [
-{
-"date": "2026-12-16",
-"title": "Pima County Board of Supervisors explores path to banning data centers",
-"url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNd1lrRkxhOTJRWE04Zkt0S3BnTGxiTS1XbXZWaW41ZXdjQkJCNXFpaUZ2NUdQbnIzaHptUWlEYVFxZ0xZOC1jV1I1X2syWXlXazA3ZlB6TElXT0l4UjFiWm05aGZCWks4OU5BQ1IzWkdBenZLNWpUTlIwcXVub0RCYjFnTHF6bWxtNEMySUg5X1RQZE42WHNFdnQwY1MwNUliSndoUmotaDhiOFVPYVFhZV8tZno1VlRPbjlIZWNVSzdueVM0djdVNFhtekR4Q01sQUpIZzFZNi16MllNeVZQOW1oMnNCRllJ?oc=5",
-"source": "calonews.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "manitowoc-county-wi",
 "name": "Data center activity in Manitowoc County, Wisconsin",
 "county": "Manitowoc County",
@@ -1070,34 +2337,6 @@
 "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRDlibVV1OFhzNGVyaXlHNF9jTFZ3WUduOU1ibUprZHVOSjBZN1BaRnRQTmpRYTJfNkR1Q040eDVsSEF6Uzd2cDRpWnVrLTRVbUFwbm91RTJxcUZrR3RONnJhZVR1MU13Z1ROSWdxQzNQUFEwTFI4STlWbUdsenJNZ1NjRmpiSy1hbllXT0JITDBhWUhxb0E?oc=5",
 "source": "thebaynet.com",
 "kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "hood-county-tx",
-"name": "Data center activity in Hood County, Texas",
-"county": "Hood County",
-"state": "TX",
-"lat": 32.4301,
-"lon": -97.8317,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-16",
-"last": "2026-12-16",
-"n": 1,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-hood-county-texas.html",
-"headlines": [
-{
-"date": "2026-12-16",
-"title": "AG Opinion: Hood County Cannot Impose Data Center Moratorium",
-"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWQ4LUN6TnlyTVNSb0F2aUE0RGpta2xmd1BJeFdSQ2cyNVJBRE5aMUg0ZW9pa3EycTlkdzVlbzVFVEpHN1l3SGpxdGhfMkZfNWZFcFgzX2RBZlRVeEx0cHFLVFRlbnlyYUJVZUFHRE5ieFhLOUlKOWprWnBLTUhGRzRUYmg1eDdBb3lLXzVNcGZOMzFjdWd6Vg?oc=5",
-"source": "texasscorecard.com",
-"kind": "Rules and moratoriums"
 }
 ]
 },
@@ -1216,62 +2455,6 @@
 ]
 },
 {
-"id": "santa-clara-county-ca",
-"name": "Data center activity in Santa Clara County, California",
-"county": "Santa Clara County",
-"state": "CA",
-"lat": 37.2216,
-"lon": -121.6895,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-11-17",
-"last": "2026-12-15",
-"n": 5,
-"sites": 46,
-"ai_campuses": 0,
-"page": "data-centers-in-santa-clara-county-california.html",
-"headlines": [
-{
-"date": "2026-12-15",
-"title": "Disputes remain over San Jose’s data center standards",
-"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZEJ6OTlyTW41ZmRQMDZTaVVUQUFDaFkyWjBDMjhsRnlnb09JV0hBMTlBWkFMdzZiLWdfM3h6bUJOVDY0MDduNTRvTWh2UjNVNjEwNWZabXphRE5MVVh5NHB6bF9XNVJFbkNJeW5Hc01uUXl6SVEyb3VNTDUwcExHclEzaXY4Umt5SDhZ?oc=5",
-"source": "sanjosespotlight.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-11",
-"title": "New Data Centers to Resume Construction in San Jose, Others Face Tougher Review",
-"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaWRTN0hJVjFGTmZDSm9sLU5PWVN0WlhCUC1NdWZYeVJsOXRUSVczbUUwLWp3ZU5fNDQweTVWTUlDX3NhbHJ5aWlvNUlncTJJOGRYaHJwVDhpbXlNTnZMbklhRXJSZDBSLXlpQUxRdHhybk12RC1pc21KMTBlNUxNRi1ua3loOFpGQ1otaWJyaEtjdEF5S0NqbGJfZ281SFprb3lpZGhNMWxET2hUWkNaU3k4eVVRMXdwcWc?oc=5",
-"source": "sanjoseinside.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-09",
-"title": "San Jose City Council approves new data center development standards",
-"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeWZhN2N2TENPbWNtcW9KZUNubDFGRjN5bE0zRXg2UE1MWERlQTFFOG14QUxuTW5LRUNKV0IyWDB6WUwxVU1qc1p2TmFMY2tFd1VmUlhIVHJpQTRncmpaVFNtT3E3dk5PNFhETjM5cVVEVHBqSDJKOEl1aUR3a0dVVTF6b3lLRFNGSFg3Sk9nUQ?oc=5",
-"source": "cbsnews.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-09",
-"title": "San Jose adopts development standards for data centers",
-"url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQLUJIT3liMkdNRnpoaU14Uko0M2oyaEp2ZncxWjhFWGNwd080X2NYek1MT2RoeFYzb0VpYy14dFVrSVNxRHd2d2ptWVktc2tURkFTaUdmcUZYdjhDclJxTmtKc2s0elNIUlZfMkR4Q2NBUWY5elVzcl9KR1JUanIwb2RnTmVHS0FyWDktOQ?oc=5",
-"source": "sanjosespotlight.com",
-"kind": "Other news"
-},
-{
-"date": "2026-11-17",
-"title": "San Jose enacts temporary data center moratorium",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbHN1OEVSRGlNclNGdU5tRmxDTV82WjkwbWtPNUFMazNXeHpCZmVWMHgxTXY0U0dxaU9YZlNLRjdJc055ODFLbTNrSWE3bHE5NFBqMF8yR0lMalR0VWVwdFBBSmZyTkExdGRaZzVlaVBiT1pJbnd4QmtnNjhseFFCelJKank?oc=5",
-"source": "sanjosespotlight.com",
-"kind": "Rules and moratoriums"
-}
-]
-},
-{
 "id": "fayette-county-ga",
 "name": "Data center activity in Fayette County, Georgia",
 "county": "Fayette County",
@@ -1317,50 +2500,6 @@
 "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNlp5MUFfTjNCamo3UDB6NGgwamVfd3hoWEQtdjdqRFd6NEEwS0Q0dUxCaE5ob1E4eUVJcnZqQmVNdmRzUWpaTkY0ODZOR1pmRjV6Y0pqSlBjNi05Njl4UWxSWHVvZEdLODhkQ3hnYWRDVzBkUUV1Q1V6R1FCY0tiRjhzOTFQTVBCWTlZWVhqQ29FWGZwZjlPNF9Xb3hYMHB1OFFCcThwVWI4U1owNUhOd3h3RTRLSTk5ekRDZVA4OFlxUkFxMm04NXZ4b9IB0AFBVV95cUxQZHBybUpFVFNBeXhrVDZzXzRfcndtSi1HdXk1aFpHWVBhaDIyc1kwQURqaFR3eWZrUGJHeXE3amM0cjZSd2lBcEllQWQ3Mlo0U19ySUM5VmtnQU5zaXhTbWRvb0c0eURuc09GVjVCanVaN0txRlBlcDU0QTdzSlpLTkRkRlFFd3VNT3FZdXcyUGFRVzBMTXA4UkgyOFBMckZidzRld2VIN1J3UXFTck1Kc3VnTmtaMnlMb1l3eWZPNC14QUd0YWdZa3lKaG9KQlJ1?oc=5",
 "source": "cbs17.com",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "umatilla-county-or",
-"name": "Amazon data center plans in Umatilla County, Oregon",
-"county": "Umatilla County",
-"state": "OR",
-"lat": 45.5912,
-"lon": -118.7339,
-"status": "Vote or hearing",
-"companies": [
-"Amazon"
-],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-15",
-"n": 3,
-"sites": 9,
-"ai_campuses": 0,
-"page": "data-centers-in-umatilla-county-oregon.html",
-"headlines": [
-{
-"date": "2026-12-15",
-"title": "Hermiston council OKs new data center agreement with Amazon",
-"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOM0FIT0JiRDExVDZMMnltUkd5dXEyYjNkdV9VREhCTEpFbUx4OUpTaGJRb3NBNlByT0ZiWW9jSnN6b2lLbkpFTWhfbDJaNHhFM253MVpYNTc4Unc1bERuNlJ2Ti15ZndnWUdWRHktMTVIcnFUWW9iOHkzZzktV05sNzVMSnFFeEhlZlFkQWdHRjc4VXNIMjJHUEtHZ3BYdw?oc=5",
-"source": "eastoregonian.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-12",
-"title": "Hermiston council to vote on new Amazon data center agreement",
-"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbjREZElJaVJNRGE0VThqNUFWUUcwbmx3bDBQcjd5SmFRNkVzOEl1S1Q4NjhKSTNZb3hIVjNCY0xLTDhnU2FSS0VaZG8yTkMxeXBzMGNmRkxqdGkzdkZRanFNQlpNR3c1YUpMUmQwQWhlQlBuT0Etb2xoMDZJU0JUMW54OHNwVnFMczlEcDBZTi1ZNVZqRmNoRWRQU216MXJw?oc=5",
-"source": "eastoregonian.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-11",
-"title": "Hermiston City Council to consider new data center, enterprise zone agreement",
-"url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQd0RzYzAtQ0J5dlR4M1RmX3M5bUhReF9zSkYwdjdwT1V2eXlESGZrQmJoQXpyd3dwemVPTUpQeThBWjh6aVFFOVhBN0hYVW9KZkJ6d2o2NGJYOGR2Wm5fZ2dtcU8wR2FQN00xbkkwZ0U3Y1dqVThIMXB4TlZVVFJlZHRlXzZ1bHJNMy1ibExpcDZaLW5Wd0xSaEpWQ0pSNVRWdnhMcDZZRnZIRWJMbkRnYVFEai1HalU1Yzdrb2pzVHYzX3F0ZzFmSjF2Tlo2TFJ5X3htSnFjY0RNQ3NjMTZKRVBRUVUzMUN3dnZoY3JIU1I?oc=5",
-"source": "nbcrightnow.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -1428,34 +2567,6 @@
 ]
 },
 {
-"id": "lea-county-nm",
-"name": "Data center activity in Lea County, New Mexico",
-"county": "Lea County",
-"state": "NM",
-"lat": 32.7957,
-"lon": -103.4133,
-"status": "Approved",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-15",
-"last": "2026-12-15",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-new-mexico.html",
-"headlines": [
-{
-"date": "2026-12-15",
-"title": "Project Rancho data center approved for Lea County faces scrutiny",
-"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1iVWh6R3N2cGZ2eXZZNWxCOTVSalhGSjNnYjFWeVpTUnZDN3cxWGtncE1Kc0FsUHhwaGs2bHJXTV9DOTk2MHExMjNRRW5tUURSOF9tbDgtb250OERFb1VxV09hUk5JamJQaFdOQ3cwdGRnemhtS0lmeXRnZzNaOFFGa2c4TFRkVlF2NE4xUHk3a1JWeWJKT1FpU21wSGUtQ2EyQ2EwS0FZQ3M?oc=5",
-"source": "dailylobo.com",
-"kind": "Approved"
-}
-]
-},
-{
 "id": "jefferson-county-co",
 "name": "Data center activity in Jefferson County, Colorado",
 "county": "Jefferson County",
@@ -1508,34 +2619,6 @@
 "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMXhyYU43Z253MlVkSUtPaG5OUlZDZmdpY3FzRnR4MFZSQ0Jvc0ZybG1NajN0cjI3NkY5QjZNR09Ub2hVbG5uQmxCazVVS1lac3lOOUJhZGVoVWFZV3dUZy1kcTZOZ0NIUnJ1eGktTkJ6VjNQN2s1TWZuR2lmYnJhck1VTmkyV18yQmVERV9KZU5Zbk41cGZxaHVjdHZNT3IwRG00OFpCNVRFS2hxQ2c?oc=5",
 "source": "myjournalcourier.com",
 "kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "washington-county-or",
-"name": "Data center activity in Washington County, Oregon",
-"county": "Washington County",
-"state": "OR",
-"lat": 45.5535,
-"lon": -123.0976,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-15",
-"last": "2026-12-15",
-"n": 1,
-"sites": 22,
-"ai_campuses": 1,
-"page": "data-centers-in-washington-county-oregon.html",
-"headlines": [
-{
-"date": "2026-12-15",
-"title": "Hillsboro pauses new AI data centers. What's next over the next 120 days?",
-"url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQRkpXelFTTDRmcThZZmNONnlGZDVuaVpDaklXaks4NVpmbWFPMEowTmdDZkp5YlV1OUVHTXk1RXl1cFFzLUY5SFlkaVg3czliR0ZHREg3Z3JValYyNEZrSjQ4MXJLLTZqZC1EZG5ZdTVnLUx4Z1VuUXdIM2FiT2lnWGI5QVozSVdVWkNOQnBZVVlIN284c3lmeEZlUlE4WmJoLTc0X2tPNW80dko0T29GV09FdzA3eHgzMXNLOTNTOWV4eWluakYzTmhBaTEwLWdyMWdWLVhIN1g2ZTAyb3cyMURtLVM0WDlORDRFT0tmYTJjTmtYYThCaEhXVlUtY1VJaTRELVZWc1lOdGdjM1Z4TWJHU3pmMkd4SHVlNjk1dzh5alcxQi0xTUVIcFhvZzBacG9RR0hNNFhRX1l0?oc=5",
-"source": "katu.com",
-"kind": "Paused or cancelled"
 }
 ]
 },
@@ -1999,34 +3082,6 @@
 ]
 },
 {
-"id": "chesterfield-county-va",
-"name": "Data center activity in Chesterfield County, Virginia",
-"county": "Chesterfield County",
-"state": "VA",
-"lat": 37.3784,
-"lon": -77.5858,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-11",
-"n": 1,
-"sites": 4,
-"ai_campuses": 1,
-"page": "data-centers-in-chesterfield-county-virginia.html",
-"headlines": [
-{
-"date": "2026-12-11",
-"title": "Hopewell Council to vote on data center rules before 5 members leave",
-"url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTnVOX01PRXNnUjB5U1Z4bEU2ZktwWEo4c1o4R0E3bUZDY0pUVVowYTRjWUd0eFdFUUlLUWxZZ3F0bDhWOWhlWTFOaUVaajdDUmRTZ1hkRXY5aXpmT002OGQzSG81WDNvZzlwbjVQNUFmOU5jTkZmQnZKN0lHVS1waFI1M2o4cmR6YjQzeUM3UDh1UmhHS3owbXZlaEZYZ3YtV3AxdWN3V3d0dG5FYmVXWjhkdlVPZkNYMHpVU1p2YnJEaXlvQUpycVZFekpack1FM3lSMjd3MExwbmhSdzlTWGdJNnd1dw?oc=5",
-"source": "progress-index.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "cache-county-ut",
 "name": "Data center activity in Cache County, Utah",
 "county": "Cache County",
@@ -2114,34 +3169,6 @@
 "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNV1VfcThiQ0RFbElSUWhKY3lyOC1XcUoxU3p5dnRJbmp2Wm9NcktrVHRzazNjSkFLZ3MtSnFuOFYyZEFvT3NzRmlvaVdHZnBldjg0QmpiSTNGT3hiQ3FVRWlreVlKYlVYSU13V1ZjTnZhMFB4M1p2UGEwNWczU1FwUHN5NnU2VlhFSkwyUVhnUElxdnZPOEEtdG5CMU05VDE1TWVVMWk0RQ?oc=5",
 "source": "ksl.com",
 "kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "sacramento-county-ca",
-"name": "Data center activity in Sacramento County, California",
-"county": "Sacramento County",
-"state": "CA",
-"lat": 38.4501,
-"lon": -121.3443,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-10",
-"last": "2026-12-10",
-"n": 1,
-"sites": 4,
-"ai_campuses": 0,
-"page": "data-centers-in-sacramento-county-california.html",
-"headlines": [
-{
-"date": "2026-12-10",
-"title": "Facing offers to build giant data centers, city south of Sacramento pumps the brakes",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jUDc0YlFod1dsU3F1U1UtQXc0ZWMxeGlkUEpFeXk0YVNaUUd1bzZaMk1RVWtkTmxBMWt3dlRmQW9mVFM2b2FQR0NWLUNPNTE5QWp3UExjb0RTNjV1QnNWekdGS3VjZXNXN1HSAWpBVV95cUxPX2xGbFNpS2RKcHI3cEhuWDA4anktM041MUw1dlhrVzkwbThvaDRSallNWDl0Y3BqNVlOdENxZGJzS0x5R1RpWExyMmE5ZldNZHVfXzNNQk1XX0EzMUg2Q3Q1WDJvMFhTcnlB?oc=5",
-"source": "sacbee.com",
-"kind": "Investment and plans"
 }
 ]
 },
@@ -2260,69 +3287,6 @@
 ]
 },
 {
-"id": "st-louis-county-mn",
-"name": "Data center activity in St. Louis County, Minnesota",
-"county": "St. Louis County",
-"state": "MN",
-"lat": 47.5786,
-"lon": -92.5146,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-08",
-"last": "2026-12-08",
-"n": 2,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-st-louis-county-minnesota.html",
-"headlines": [
-{
-"date": "2026-12-08",
-"title": "Duluth City Council passes resolution on data center guardrails, discusses moratorium amid public pushback",
-"url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSWdlblhBTjNTNHV1WXE2SE95cF9XS2JTWWp1QVJBX09maHNBZ0VHa0ZuY241dGx2Z2YxdjJ3eVliVUNQSGRKSWh6bFBnOXhqNmFKSndYMFNFU19uOEVzUVFHVnc2R2VPalBadHI1T3EwdVFPYmpZNHR2WmZRYjdmZnJwckNwaFV1ZEVtNUNwY19QdnhhY04yalZJX2JTdkV3dXNjRkJxd3o2SGdUbnhfQ1pjNUw3Sk1YQmF6VmViVG4xaXkzYkVCemMtc0d2bnZDVFVCSS1kOFVMY3FkZ19N0gHzAUFVX3lxTE9ZV0tfUUR4M05UZVZ0RWNnZ2V0YTQ4ZDZGZWpCYTZNRnp5WFI3QlBkY05JSmVtTGlQVDZFRjhCVVRzU0RUOG5tQVlXR29ycDVTX3J3dzBaOENBczRZb3ZCNE5vQlpKTHpUaXNfWWhqb3FsX1lFbDBEU0RFQURwcUxLM1BjRUNhc3pYb2wtQXRZRG5Pc1NJTEh5MUZucU1waTFELUVwVVJ4MjlXZkFuQVBBWWg2UlM4bDNoOFg4RTI0WHVlWkFsc0VzWmYxVXk0X2pEOHRSdjA1ZGl4OUpjQndLRTNiV2NJMlN5OWcwTXpLaThFaw?oc=5",
-"source": "northernnewsnow.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-08",
-"title": "Duluth City Council considers hyperscale data center moratorium after public outcry",
-"url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLU9BVVU3UkNjUGw0NU5KajFkUTlOYlRWX0Q4enNHY3VZRmJSQUhfZnc4SDhZVFRQN3pSSTlaREpoRmFKYVM5WGFCd2djNnhtTXRmQXA0aHZpV2xxWnpuZWNDOXRPRU5LVFVtMDdqZDhacnJkbk9iTXJBYTBEeFdEQkNFSm1DLTJkTmR6YjRveTZ3TkhUM1p5ZW5uMkZfQktiZld2OE5LakhzbElwek83ajdTa19DMWM0?oc=5",
-"source": "wdio.com",
-"kind": "Opposition"
-}
-]
-},
-{
-"id": "laramie-county-wy",
-"name": "Data center activity in Laramie County, Wyoming",
-"county": "Laramie County",
-"state": "WY",
-"lat": 41.2928,
-"lon": -104.6604,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-08",
-"last": "2026-12-08",
-"n": 1,
-"sites": 10,
-"ai_campuses": 1,
-"page": "data-centers-in-laramie-county-wyoming.html",
-"headlines": [
-{
-"date": "2026-12-08",
-"title": "Cheyenne Council Members Say Use Data Center Money To Save Historic Airport Terminal",
-"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
-"source": "cowboystatedaily.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "elkhart-county-in",
 "name": "Data center activity in Elkhart County, Indiana",
 "county": "Elkhart County",
@@ -2347,55 +3311,6 @@
 "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZzNpZ3FjWUZLODBoVDM4ZVBENFlGcmZEaHBDMFR3WkNYbTBBS3hkV2dkZ0VQRHlrejgwdFdSdF9EVjVOR1NTNkpTblZHY0JMVG9SbkRiQ2hLZ0JRb0N3WjFaSTFkaV9Ha2JjbENQZzdsNFJ0TnpBV1VxS21Qblk0MGJkOG5pbGdHSkstV2tsM09zQWstTDlZVmgxVTk?oc=5",
 "source": "wndu.com",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "davidson-county-tn",
-"name": "Data center activity in Davidson County, Tennessee",
-"county": "Davidson County",
-"state": "TN",
-"lat": 36.1691,
-"lon": -86.7848,
-"status": "Rejected or halted",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-01",
-"last": "2026-12-04",
-"n": 4,
-"sites": 5,
-"ai_campuses": 0,
-"page": "data-centers-in-davidson-county-tennessee.html",
-"headlines": [
-{
-"date": "2026-12-04",
-"title": "Nashville Zoo celebrates after zoning board denies application for nearby data center",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcW5aVUxDRzJtY3Z1MFhtM0xKWkxVNmx4SGcxd0JVTDRCVVZNaFU5cWp2em42Tnk1RDk2RnM2bUxjVEFXSkt5dFBEWlFtOUdGOHN1TlFFU1N0RUFKSHZyVEw4aUFuRWNnTXVaNTByS3NHby1GeWZXa2c1Sm4wMmVtaS1zT3YwUU5mVmlpenVkVFZOQdIBlwFBVV95cUxNWmxWeE51Vnd0elFyNDZnT2RWNTRScTRNbVdLTC05dUk3VEJPTjF2Tlh2TXU0SUYyX2tnUWF2c2doTkgydlBiN2kyc0drNWZScEpwZ3NpcmhDWm9wTy1Lb2F2dWNVeVNmbTBjZE1CSUowWGlaMmsyZlVJVkdVOGU1OVZ5VG9ZX09nbmNRM3YtX0lSR1g1Q3VF?oc=5",
-"source": "thehill.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-12-03",
-"title": "Nashville data center project faces setback after zoning ruling",
-"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9UYTFjd0RXLVZYeU1kc1ZpYUZIM0xTeWRoVjZEZFNMLXhLdUp5N0F6MzVMT1pLQVJKUFUwRmxibGs3bDlyaE5pR3daU21zVTRDZ0N3b3phRmJIdjUtTGZ2OUJsS01GZGM0X3dJMjFJWUFtamhJQ0pBUHROaU4?oc=5",
-"source": "nashvillebanner.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-03",
-"title": "Nashville Zoo gets zoning victory in fight against proposed data center",
-"url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPU2hPb3BWVGxFMEg3VWx1TmFzV09MUi0xekNSWWdMWjFKTmdENTU3dE1SUkNNSTNPQlNXNXFBQ2lYSXFwT243VHpEbEk2ZmxpWFV5YjRfZEpHZzRoY0xLOGpKN1lRZmtJZ3hIbE5IWVF5MFRJazhaa1hmeUQ0TmIxNVZONVY4NFoyREtjQndUaWZyR2ZyclpNVDhCVmlHeE1nZVIzTEFMMUJsQXZ6VkF5dGQwdnZhRmQ0OXB3b09ndW4xbFhmSkRRSnFXbThfb2ZNRjBYU1J4aHhfQQ?oc=5",
-"source": "newschannel5.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-01",
-"title": "Nashville data center pause ends as hearings near on DC Blox plan next to zoo",
-"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQmZ1SER2dTliTjZIeHZvMUo2bGhTWnpLY3VFV0RQNlloeFZMcmVMRVpqMW9uaVpEQkRxTDlfWmtxUWEzN0RWbU5aNmhjcDRXNWNIQ2IzbzRxU2RjWWR6WTkzNlhscWxtM3NRbXF1WnVrVHhpd0lIN3hXelEwYS0xRUJsdGl2ZGhUNEMyUDRwYk1qR2tKYXVjUldLQmx0VjdTS0pB?oc=5",
-"source": "wsmv.com",
-"kind": "Paused or cancelled"
 }
 ]
 },
@@ -2431,34 +3346,6 @@
 "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQUFQ5dEhFVTA5RjlLWDMtRGxySlg0bV9GZ3VxQnhDZWZfTW5mWmRVSFFLbi1yRGFMMURmMS1zd3hla3YwRF9jaWlzendoUUUxV3JZcUQyUndBYm1FSnFfUUdEXy10ZlVMTDJfN2dKVHlmaGVPSTBiVGsyWEh0Ni1uczFoNHF1R0NQcEo4SWJuS0drY2p3X1V4NHBBTzNUU3pkYjhXZHN1QXhaQVVUdkFLd3pVdlE5akU5MUZUbEM2dkhjaHhOM3BqcHJIY2NkVkdmei1vbHVCZ0gtSW1xSV84ZnJFVW4?oc=5",
 "source": "wusa9.com",
 "kind": "Other news"
-}
-]
-},
-{
-"id": "cass-county-mi",
-"name": "Data center activity in Cass County, Michigan",
-"county": "Cass County",
-"state": "MI",
-"lat": 41.9172,
-"lon": -86.0001,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-04",
-"last": "2026-12-04",
-"n": 1,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-cass-county-michigan.html",
-"headlines": [
-{
-"date": "2026-12-04",
-"title": "Dowagiac data center plans face EPA review , Michigan group says",
-"url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
-"source": "wndu.com",
-"kind": "Investment and plans"
 }
 ]
 },
@@ -2610,34 +3497,6 @@
 ]
 },
 {
-"id": "dallas-county-tx",
-"name": "Data center activity in Dallas County, Texas",
-"county": "Dallas County",
-"state": "TX",
-"lat": 32.767,
-"lon": -96.7784,
-"status": "In the news",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-01",
-"last": "2026-12-01",
-"n": 1,
-"sites": 20,
-"ai_campuses": 0,
-"page": "data-centers-in-dallas-county-texas.html",
-"headlines": [
-{
-"date": "2026-12-01",
-"title": "Samsung, Dallas developer explore floating AI data center on Texas river",
-"url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV3MyYXJ4d3Z5dEZ1X0dkSlpZakVfcmlROWNOUDI5MDNHY1RWdDR5OWttMnEwN2dxZWUzZEJwM2hReFRHc04tQXpqZGRjMHJNVzREQ0o4SndGMmJBQW9xUUtMUFdwYmM3MmNNWVc3enhDVTJjRndUZGs5OXlQX2hybU8yWnBPZVdOQnoyeklJUFdKb0RFd0hIZzJPaVFxQ3lqVHFRcEJYYWNlZXcxSnk4?oc=5",
-"source": "audacy.com",
-"kind": "Other news"
-}
-]
-},
-{
 "id": "madison-county-ms",
 "name": "Data center activity in Madison County, Mississippi",
 "county": "Madison County",
@@ -2722,41 +3581,6 @@
 ]
 },
 {
-"id": "hennepin-county-mn",
-"name": "Data center activity in Hennepin County, Minnesota",
-"county": "Hennepin County",
-"state": "MN",
-"lat": 45.0061,
-"lon": -93.4752,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-11-19",
-"last": "2026-11-20",
-"n": 2,
-"sites": 6,
-"ai_campuses": 0,
-"page": "data-centers-in-hennepin-county-minnesota.html",
-"headlines": [
-{
-"date": "2026-11-20",
-"title": "Minneapolis will try again to pass data center regulations next month",
-"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczdfdVZOekt6NzBrM1lrUzNZcjlKSkhuSVZRSVllWU92SFpvNmJ2UDNHYWxBamRxUWhyYUZNeU9SZkdXUnVVQW1pSl91dDBSTFV4WFlZckRIbzhRMjVJX2ZDZGlHbzRwQkI1cEtFNUN2N05yenhYYUlfaHJsZXpnVnlwSjhlUGtZYlJJUkU1cmNNbWVxcEpHMWFPOVhhX1VYUUtPbG0yblhKOUpjWEJhSl82Q3A0MHlpWE1TR3hB?oc=5",
-"source": "mprnews.org",
-"kind": "Rules and moratoriums"
-},
-{
-"date": "2026-11-19",
-"title": "Minneapolis mayor vetoes council’s data center ordinance, denial of his police chief nominee",
-"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONzVpUDJiaTNVNnZkUmVCbHBKZWVTMkZhcm5BbzBpNThMMmNkZEtJWEdOZGpYQUZGQjNqb1NCNlgteTBldVRNQnBxTk5ldW5DY09OUDZUQlF5bkQxdHhQT2Y0VWlNUkM0TVhPSFR2MzlBMmhoRkpxUXZ4dDBzOFVrWGpwZW12OTZjRlVjUjlfdC1xbEdyb1VPZGk4T0ZVNDZaWk1JUTVwSVhmcS1EUHd0Q3BOdGRUVUk1aE0walJHdElJRjVCeTd5VA?oc=5",
-"source": "mprnews.org",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "roane-county-tn",
 "name": "Data center activity in Roane County, Tennessee",
 "county": "Roane County",
@@ -2822,36 +3646,36 @@
 ],
 "statuses": [
 [
-"Writing the rules",
-20
+"Moratorium or pause",
+23
 ],
 [
-"Moratorium or pause",
-17
+"Writing the rules",
+22
 ],
 [
 "In the news",
-14
+15
 ],
 [
 "Proposed or planned",
+12
+],
+[
+"Approved",
 10
 ],
 [
 "Vote or hearing",
-9
-],
-[
-"Approved",
-7
+10
 ],
 [
 "Opposition",
-6
+7
 ],
 [
 "Rejected or halted",
-2
+3
 ]
 ]
 }

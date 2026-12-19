@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19 12:24 UTC",
+"updated": "2026-12-19 21:28 UTC",
 "projects": [
 {
 "id": "jefferson-county-ky",
@@ -296,6 +296,132 @@
 "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQjFTMHBycHlMUVAzcWxHUjdQNURBaXJvcEpRNG9MYnc4YW5DNzdUc3pCdGFYUW52WVBlQ05fcWUtdkh5NTg2MHhNQWNtWU5zOXg1eDdFZWs3TDU3LWZEN01xZnVkMWtoeVVNVzBlLS1Ta3kxUDJOWjdIX2J2bXlSMzdBeWNHSldKYmU4d1d2MFMtZFAtckpZ?oc=5",
 "source": "wyff4.com",
 "kind": "Other news"
+}
+]
+},
+{
+"id": "washington-county-ut",
+"name": "Data center activity in Washington County, Utah",
+"county": "Washington County",
+"state": "UT",
+"lat": 37.2625,
+"lon": -113.4878,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-19",
+"n": 3,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-washington-county-utah.html",
+"headlines": [
+{
+"date": "2026-12-19",
+"title": "St. George pauses new data centers, solar plants for 6 months to draft rules",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5mVGxfdmNZakRNWkMxVWFiREdwcmVzZEZTbWp4VW5WTmx5S2NHQm1zN05Pby1FZU5kRHBrRjdmYV9LdzFkQkNLckNRanBYMnpDSmFuVGNoYUZHcXVONTBqTFlIajl4RGFfT2U2UGI1UVlSU0NBRHdfQmIwbmk3Zw?oc=5",
+"source": "sltrib.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-17",
+"title": "St. George will vote on six-month delay on data center applications",
+"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON3BxdldMRG83Z0xlR1lmcC03elVhRVVEOGhkZURNWVpHNEpuNWp3Ty1pdDV1ajlPOXJHX2U5ZHlIemVqM1BoV2hzT0lvRXRsZk9sY0NjLVBNeUl4TEdOWHBJd3p3VVN6NGF1NGpPTFo1MjNJb3dBOGh0S0YtTTBDeTlmaENYdEJNY1MwRllPb0hVSy1BbGZYaFFn?oc=5",
+"source": "kutv.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "St. George Weighs Six-Month Pause on Data Center Applications Tomorrow",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNnVlX1RuTUV1OVZxUHBxU1drd0dmRE4zNjBxMGVISmgxYWoxTlVxVHhtMWxlTDlQTy1taWlCUXMwdjNzOFZyS3VHZWc2YWYybGY2MzY3Ny1JbVp1b0EwWHphaFM4TGVxb1RJUk1rQUpKTWs3SzhBRUtRRXdpV2FkbVVvWVJsX1F3UDF1NlN1aDI2dURYcmJJZHlKYmFDcnha?oc=5",
+"source": "hoodline.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "chesterfield-county-va",
+"name": "Data center activity in Chesterfield County, Virginia",
+"county": "Chesterfield County",
+"state": "VA",
+"lat": 37.3784,
+"lon": -77.5858,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-11",
+"last": "2026-12-19",
+"n": 3,
+"sites": 4,
+"ai_campuses": 1,
+"page": "data-centers-in-chesterfield-county-virginia.html",
+"headlines": [
+{
+"date": "2026-12-19",
+"title": "Hopewell VA Adopts New Data Center Zoning Rules",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNGV6eHRSdWVfRWNBS0xYaW9lekNETVl6eWJ5VXB3X0t5LTkzVG1iSFdMOVZhWmozcTFxcTdNVFJoVEtRSzFwSm9qX1VfT093ck9sYzZMbUZIeEt3ZV9zSEdTU2ZfLTlFejVHWkhSeWxnTXlLdGIwUUhFTjhnSXVXbUpiU3lIY01JM1NTSjMzWncxOGxWVVpsT0Y2d3BuUHpuQ2d4ai10YUc?oc=5",
+"source": "hoodline.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-18",
+"title": "Hopewell adopts zoning regulations for data center development",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcWl4YTFWMjBYeS1UWVV0S1lQSGE2UENBRVlmM1RJZU5YUHhNT09RRHYzVGk3Y3FjNndsd0w4S2U4NVBLdzFyalNOc2NjWWEwU2NiSkV2X1l2RTk5S05kRWNCREVzeXMwcXpINUtNOExDN2JtSWtyUnh2R0FsTHVxZjJPeU5VMW1jNzRWeDk1a3BKU0ZsUW1sY1pJZkluOWQ0WDB4dWtJZ9IBrAFBVV95cUxQX2JLTkY0QV9LbTdwSHdCTHhJYmNCOTdkWDJhNVZzaWkyZGY5dkZKX3dicEkwT0NfQTgyT1dWMGZEYWIxQTBwNXdPRkwwbGNVZjhXcDNRZG13MnF6anhCejlxQXluMEl0SnZJZVhMYkJ2Q2VsTFBWSUpUcVNDRjdraTljai1pbnRHVjdmNlZoZTZiNHZ3YnlXX0NmNXYxNE5VWlkwTmwwVDlxRlBp?oc=5",
+"source": "wric.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-11",
+"title": "Hopewell Council to vote on data center rules before 5 members leave",
+"url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTnVOX01PRXNnUjB5U1Z4bEU2ZktwWEo4c1o4R0E3bUZDY0pUVVowYTRjWUd0eFdFUUlLUWxZZ3F0bDhWOWhlWTFOaUVaajdDUmRTZ1hkRXY5aXpmT002OGQzSG81WDNvZzlwbjVQNUFmOU5jTkZmQnZKN0lHVS1waFI1M2o4cmR6YjQzeUM3UDh1UmhHS3owbXZlaEZYZ3YtV3AxdWN3V3d0dG5FYmVXWjhkdlVPZkNYMHpVU1p2YnJEaXlvQUpycVZFekpack1FM3lSMjd3MExwbmhSdzlTWGdJNnd1dw?oc=5",
+"source": "progress-index.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "essex-county-nj",
+"name": "Data center activity in Essex County, New Jersey",
+"county": "Essex County",
+"state": "NJ",
+"lat": 40.7874,
+"lon": -74.2463,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-19",
+"n": 3,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-essex-county-new-jersey.html",
+"headlines": [
+{
+"date": "2026-12-19",
+"title": "Newark Enacts Yearlong Moratorium On Data Centers",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWFRxZVBINy1yZUwzWFY1SGF3VHRWU1RwRnhyWG9lZHBMYllNM2l1SUhpd001djBEVC13bWxRY3BkRlZieDJ6T3ptOHpUVWNMbmNXSXFOX3JnRXdxWGw1MDU0MjV3QUh0M2Z3TXdGOEJ0SDJZSWZGbGY0a21wRVc5dW1hVjZsMHlQYkRYUTJHOTlRUWdpbFMza25hczh0OHQwaWhIdXFvcEZibXZLbTMxTjRB?oc=5",
+"source": "newjersey.news12.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-18",
+"title": "Newark hits pause on new data centers as local bans spread across the state",
+"url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOU0xlbWgwdGJxWWRyR1NlNFkyREtzZk9FNHNxR2hncHVBaEV3eU0wS21sMl9MQWl6UnFWY1R5SXNJQnFwRUF1dkp0SzVub3dUaGtzU1Y1T1VwbTB3aE1BODNCZHp2SkVzSk1RRG5UZVc3WGgxTkVCY3NHNDVIeXZNcDlQWXVRZGp0d1lVWmZ4NGE1UnljREQxUnBlX0ctMnNWeV9taXFmVUQtdENDSUNXZkZ3OUJJZjl2czBVZ3VFZmE?oc=5",
+"source": "nj.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-17",
+"title": "Newark imposes one-year moratorium on new data centers",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVXZERXZKcWJURE10eE1QSFVXLXMwYmRsQS14RDBEamZpYjlRNkJTMnpFQUlKUG9QT2VCeVRsSmNtbjBJeVdQRk1FUVgxXy1iTVRuOUhUVERXamczbk1sSHZWMHhWcTNzNlpPMjE1N1RxNGxlWEk1YVN5dEtZU2owdDB2WWdkdVBLSy1qcFpRQ0NxQQ?oc=5",
+"source": "newjerseyglobe.com",
+"kind": "Rules and moratoriums"
 }
 ]
 },
@@ -1164,76 +1290,6 @@
 ]
 },
 {
-"id": "chesterfield-county-va",
-"name": "Data center activity in Chesterfield County, Virginia",
-"county": "Chesterfield County",
-"state": "VA",
-"lat": 37.3784,
-"lon": -77.5858,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-18",
-"n": 2,
-"sites": 4,
-"ai_campuses": 1,
-"page": "data-centers-in-chesterfield-county-virginia.html",
-"headlines": [
-{
-"date": "2026-12-18",
-"title": "Hopewell adopts zoning regulations for data center development",
-"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcWl4YTFWMjBYeS1UWVV0S1lQSGE2UENBRVlmM1RJZU5YUHhNT09RRHYzVGk3Y3FjNndsd0w4S2U4NVBLdzFyalNOc2NjWWEwU2NiSkV2X1l2RTk5S05kRWNCREVzeXMwcXpINUtNOExDN2JtSWtyUnh2R0FsTHVxZjJPeU5VMW1jNzRWeDk1a3BKU0ZsUW1sY1pJZkluOWQ0WDB4dWtJZ9IBrAFBVV95cUxQX2JLTkY0QV9LbTdwSHdCTHhJYmNCOTdkWDJhNVZzaWkyZGY5dkZKX3dicEkwT0NfQTgyT1dWMGZEYWIxQTBwNXdPRkwwbGNVZjhXcDNRZG13MnF6anhCejlxQXluMEl0SnZJZVhMYkJ2Q2VsTFBWSUpUcVNDRjdraTljai1pbnRHVjdmNlZoZTZiNHZ3YnlXX0NmNXYxNE5VWlkwTmwwVDlxRlBp?oc=5",
-"source": "wric.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-11",
-"title": "Hopewell Council to vote on data center rules before 5 members leave",
-"url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTnVOX01PRXNnUjB5U1Z4bEU2ZktwWEo4c1o4R0E3bUZDY0pUVVowYTRjWUd0eFdFUUlLUWxZZ3F0bDhWOWhlWTFOaUVaajdDUmRTZ1hkRXY5aXpmT002OGQzSG81WDNvZzlwbjVQNUFmOU5jTkZmQnZKN0lHVS1waFI1M2o4cmR6YjQzeUM3UDh1UmhHS3owbXZlaEZYZ3YtV3AxdWN3V3d0dG5FYmVXWjhkdlVPZkNYMHpVU1p2YnJEaXlvQUpycVZFekpack1FM3lSMjd3MExwbmhSdzlTWGdJNnd1dw?oc=5",
-"source": "progress-index.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "essex-county-nj",
-"name": "Data center activity in Essex County, New Jersey",
-"county": "Essex County",
-"state": "NJ",
-"lat": 40.7874,
-"lon": -74.2463,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-17",
-"last": "2026-12-18",
-"n": 2,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-essex-county-new-jersey.html",
-"headlines": [
-{
-"date": "2026-12-18",
-"title": "Newark hits pause on new data centers as local bans spread across the state",
-"url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOU0xlbWgwdGJxWWRyR1NlNFkyREtzZk9FNHNxR2hncHVBaEV3eU0wS21sMl9MQWl6UnFWY1R5SXNJQnFwRUF1dkp0SzVub3dUaGtzU1Y1T1VwbTB3aE1BODNCZHp2SkVzSk1RRG5UZVc3WGgxTkVCY3NHNDVIeXZNcDlQWXVRZGp0d1lVWmZ4NGE1UnljREQxUnBlX0ctMnNWeV9taXFmVUQtdENDSUNXZkZ3OUJJZjl2czBVZ3VFZmE?oc=5",
-"source": "nj.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-12-17",
-"title": "Newark imposes one-year moratorium on new data centers",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVXZERXZKcWJURE10eE1QSFVXLXMwYmRsQS14RDBEamZpYjlRNkJTMnpFQUlKUG9QT2VCeVRsSmNtbjBJeVdQRk1FUVgxXy1iTVRuOUhUVERXamczbk1sSHZWMHhWcTNzNlpPMjE1N1RxNGxlWEk1YVN5dEtZU2owdDB2WWdkdVBLSy1qcFpRQ0NxQQ?oc=5",
-"source": "newjerseyglobe.com",
-"kind": "Rules and moratoriums"
-}
-]
-},
-{
 "id": "duval-county-fl",
 "name": "Data center activity in Duval County, Florida",
 "county": "Duval County",
@@ -1992,41 +2048,6 @@
 "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMENJYXBVLWFsQTIyeHgydHdsdGFJVnktY19odGZfNUk5U0xiajh2cGxqNlRsODRlaUkyaUtfbUVEQmJsUGVrZjBVRXRkbUphTlpSbjFJRkVWX0dOMGN4TElGU3U5YU1TeUdYX2dMcGxzcm9mczFqZ25TRFRoaktMNjItNzNjd3hsVnN1cFMyazhubHZhLW16MjNEUdIBoAFBVV95cUxPbmQ2anRhOEpYVmI5QkNPLXcxMXV0UC1nQnBTWjNSM0s1VnRoSzQ5dTUxN2tMRS1MZ3hfelJUcnJYZVlrYUg0STd3azRSX0ZOVktZTjlMMXdVQ0VjemRlUHBUaGhzcEZuZEl6YXdIc3VYeTlDT1JVdF9Pa243eGVBUFZ6WFJOaFctMUt0NjJGZDcyVVRzSXFYTlhBSFdHT2Rf?oc=5",
 "source": "fox4news.com",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "washington-county-ut",
-"name": "Data center activity in Washington County, Utah",
-"county": "Washington County",
-"state": "UT",
-"lat": 37.2625,
-"lon": -113.4878,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-17",
-"last": "2026-12-17",
-"n": 2,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-washington-county-utah.html",
-"headlines": [
-{
-"date": "2026-12-17",
-"title": "St. George will vote on six-month delay on data center applications",
-"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON3BxdldMRG83Z0xlR1lmcC03elVhRVVEOGhkZURNWVpHNEpuNWp3Ty1pdDV1ajlPOXJHX2U5ZHlIemVqM1BoV2hzT0lvRXRsZk9sY0NjLVBNeUl4TEdOWHBJd3p3VVN6NGF1NGpPTFo1MjNJb3dBOGh0S0YtTTBDeTlmaENYdEJNY1MwRllPb0hVSy1BbGZYaFFn?oc=5",
-"source": "kutv.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-17",
-"title": "St. George Weighs Six-Month Pause on Data Center Applications Tomorrow",
-"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNnVlX1RuTUV1OVZxUHBxU1drd0dmRE4zNjBxMGVISmgxYWoxTlVxVHhtMWxlTDlQTy1taWlCUXMwdjNzOFZyS3VHZWc2YWYybGY2MzY3Ny1JbVp1b0EwWHphaFM4TGVxb1RJUk1rQUpKTWs3SzhBRUtRRXdpV2FkbVVvWVJsX1F3UDF1NlN1aDI2dURYcmJJZHlKYmFDcnha?oc=5",
-"source": "hoodline.com",
-"kind": "Paused or cancelled"
 }
 ]
 },
@@ -3866,7 +3887,7 @@
 "statuses": [
 [
 "Moratorium or pause",
-25
+26
 ],
 [
 "Writing the rules",
@@ -3886,7 +3907,7 @@
 ],
 [
 "Vote or hearing",
-9
+8
 ],
 [
 "Opposition",

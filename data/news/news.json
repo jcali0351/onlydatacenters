@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20 12:31 UTC",
+"updated": "2026-12-20 21:46 UTC",
 "items": [
 {
 "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUHhGOTdxbk5vRTU0UnBNWVpuMVlnS3ZrR0szeUVPUjlQeU1nUXFneWZlbzIwMmMwMl9rNGQ4YjlaalNKMmgwRlFHZDFucmFtYkR1WEJfblo2QnhVbmNPdktpbF83c3R6azNBUUtKTnJTZDB5Ny1XVDlIX3BISmdtcnJkWTVKU0wtZVc4X1pTZVNrUnNFdU55QU5odHVtT0pQeGF6V1c2SFJZM0lSMTM1ejRwVXBfOURmaEZLNFBQbw?oc=5",
@@ -466,6 +466,37 @@
 "date": "2026-12-20",
 "country": "",
 "kind": "Other news"
+},
+{
+"url": "https://www.wsbradio.com/news/world/water-crisis-amazon/KQ765KNBBQ36JL44ICQK6YD6GI/",
+"title": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
+"source": "wsbradio.com",
+"date": "2026-12-20",
+"country": "United States",
+"companies": [
+"Amazon"
+],
+"kind": "Water"
+},
+{
+"url": "https://www.tomshardware.com/tech-industry/data-centers/grist-report-warns-130-ai-data-center-gas-plants-in-us-could-rival-canadas-entire-2024-emissions-56-added-in-eight-months-highlighting-calls-for-geothermal-and-small-modular-reactors",
+"title": "Grist report warns 130 AI data center gas plants in US could rival Canada entire 2024 emissions 56 added in eight months , highlighting calls for geothermal and small modular reactors",
+"source": "tomshardware.com",
+"date": "2026-12-20",
+"country": "United States",
+"kind": "Environment"
+},
+{
+"url": "https://www.afr.com/technology/nextdc-prepares-for-boardroom-stoush-with-goodman-digital-realty-20261220-p61nta",
+"title": "NextDC ( NXT ASX ) blocks rival data centre developers Goodman ( GMG ASX ) and Digital Realty ( DLR NYSE ) from board seats",
+"source": "afr.com",
+"date": "2026-12-20",
+"country": "Australia",
+"companies": [
+"Digital Realty",
+"NextDC"
+],
+"kind": "Paused or cancelled"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPUkVLQzc0ZGdqVkE5VzlzVWtlQVIxd2hVT1dkanBUcFV4ZXhTanRjMUpGWmV5ODgxelRHdlhRRmVFMTZsY3NCazNNTm1nS1dnSDRDbWdBY01KLUx3ZXFIS0hvMDBtcERxQTBkYzJzREZMMDd0Y2d3enBtT1hESTlqWTc3Y3JFcllHaW9Rd1lXcjIySHI0MHlwQldWcE1BZzg0YWFiSTUzOFVaVE1QRl9GZE9TV1BkdGRad19nSFUwOFhqbU9mTHFIMC1xVGYyZWkwZ1lVbWhNWl9qRUxEOU5yaldsLUlFLXpsQkw4YXJoTHBnOFpCSG9WVlRpWmRiMmQ4MEM2dExpNzFGeHdsOVhiQllNdXlnZU50X2o1MkJUQjV2VjJh?oc=5",
@@ -2271,6 +2302,49 @@
 "country": "",
 "towns": [
 "Denver, CO"
+],
+"kind": "Other news"
+},
+{
+"url": "https://wercfm.iheart.com/content/2026-12-18-data-centers-face-power-cuts-to-prevent-blackouts/",
+"title": "Data Centers Face Power Cuts To Prevent Blackouts | News Radio 105 . 5 WERC",
+"source": "wercfm.iheart.com",
+"date": "2026-12-19",
+"country": "United States",
+"kind": "Power and energy"
+},
+{
+"url": "https://koacolorado.iheart.com/content/2026-12-18-data-centers-face-power-cuts-to-prevent-blackouts/",
+"title": "Data Centers Face Power Cuts To Prevent Blackouts | KOA 850 AM & 94 . 1 FM",
+"source": "koacolorado.iheart.com",
+"date": "2026-12-19",
+"country": "United States",
+"kind": "Power and energy"
+},
+{
+"url": "https://700wlw.iheart.com/content/2026-12-18-data-centers-face-power-cuts-to-prevent-blackouts/",
+"title": "Data Centers Face Power Cuts To Prevent Blackouts",
+"source": "700wlw.iheart.com",
+"date": "2026-12-19",
+"country": "United States",
+"kind": "Power and energy"
+},
+{
+"url": "https://sanangelolive.com/news/business/2026-12-18/county-sited-10-billion-data-center-passes-major-ercot-hurdle",
+"title": "County - Sited $10 Billion Data Center Passes Major ERCOT Hurdle",
+"source": "sanangelolive.com",
+"date": "2026-12-19",
+"country": "United States",
+"kind": "Investment and plans"
+},
+{
+"url": "https://www.ghanamma.com/2026/12/19/eib-lends-tim-e500m-for-italy-5g-and-data-centres-2/",
+"title": "EIB lends TIM €500m for Italy 5G and data centres – Ghanamma . com",
+"source": "ghanamma.com",
+"date": "2026-12-19",
+"country": "Ghana",
+"companies": [
+"TIM"
 ],
 "kind": "Other news"
 },
@@ -4403,14 +4477,6 @@
 "kind": "Other news"
 },
 {
-"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd09QRUV1cjJHbWc4OVBlU05wMUlXd1lQS1pyQjNiTnZ0d3l2RFJoUWVsaHUxdXg0NG9ZOVVsZlItVWtsR0UzR0RwcXpDTjR2N2NuVkVtY193UEtRZ3JiZmVMcVl3eGZMYnBGVmJYNE5BRThnaHo2OENZdHpYSEp6SVE5RTVkRE1YZUhUU3BXRmR2M3RLQTNlVC00d0tJSWVnY2x3?oc=5",
-"title": "Data Centers Face Power Cuts To Prevent Blackouts",
-"source": "wbznewsradio.iheart.com",
-"date": "2026-12-18",
-"country": "",
-"kind": "Power and energy"
-},
-{
 "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUDl5N2dDaXBGRThsSUFzcUlNZ2VMM3lXSDY3MUZvUWhnN1hqbWhQWDdiZkxRMHMzNDVKWFBXMi1UdGJuQ2tmNDlNRWFYNGJ3Wi1vVUNtSWxPZ1ZSeHc0QXVkcUtsLUVXQ2RXRjJkMERvVHJ6c3lHTWEyeHF2YVZJaDBFLW5POXpHMkRlcG1tYi1SR1BObjR6YlBuNA?oc=5",
 "title": "Built as One: The 2027 Data Center Blueprint",
 "source": "datacenterknowledge.com",
@@ -5516,14 +5582,6 @@
 "VA"
 ],
 "kind": "Other news"
-},
-{
-"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMWdKU0tnYUFtME1rTVJ4VTJYc2xoM0VNWThVRDc3ZkhzVGxZQ0ZobFRQYmRDV0ZMcUtVWHBTLTc3NGlJWmpVWExXRjJSZ0dURmNrbUZXNnF4b2U2OVN0ZnRFVHBIQ05OUkp1b25RMWhVakJiTmh4cUdCU3huRGstYWgxMXNNdE5HbWtuSjEzRElXVHRDLTVVeklFWGxfTkQzMDFIREJDdzBlVG1JUFpVSFNR?oc=5",
-"title": "County-Sited $10 Billion Data Center Passes Major ERCOT Hurdle",
-"source": "sanangelolive.com",
-"date": "2026-12-18",
-"country": "",
-"kind": "Investment and plans"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLWM3VDFnUXhqR2dVVzZtdHJ2RE9kMTZ6ak84aG1qbmRNdWVhRGtUOWRVaXlZb1pmcG0zNEZWWXNmN1lINUNaNFktVDZudW5aY2FoQ0xMTXFRdWlyTDFRckZEYmZ6Nno4UEZ4S0ZxdUtHdGZTNHZfSC1IN042cnFpU2tnNDh6WlBIUjg0TnVSNEd2eEY1VWRsTmJPR3kyemo1VW9CY1dhaHhKQ1hUaXNyUHEtNkxCVDFoTHV4bE9mbmJpLXM?oc=5",

@@ -1,6 +1,64 @@
 {
-"updated": "2026-12-19 21:28 UTC",
+"updated": "2026-12-20 12:31 UTC",
 "projects": [
+{
+"id": "jefferson-county-al",
+"name": "QTS data center plans in Jefferson County, Alabama",
+"county": "Jefferson County",
+"state": "AL",
+"lat": 33.5534,
+"lon": -86.8965,
+"status": "Approved",
+"companies": [
+"QTS"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-20",
+"last": "2026-12-20",
+"n": 1,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-jefferson-county-alabama.html",
+"headlines": [
+{
+"date": "2026-12-20",
+"title": "QTS says Bessemer data center project will move forward after permit approval",
+"url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOalNwYUVQbkZhNHRPSklQb1dBNjJBWEw2Y21jak0tZ0RZdUYwQ181b0Q2VTRENVJNNjY0SFBveHVKTWlMcTQ0WkZ4c3FFLUJGOENpME50RFRhUGhqUmljUDcwTS1mTUIxUnFuMGozajhtSnBNakpWRHdoc2FaSEhzR3E3TE95eFRULV85Y2ZucG5nR19qdDZ4bVpjMVpxdXNqX2xQZEljeFZWeUI1?oc=5",
+"source": "abc3340.com",
+"kind": "Approved"
+}
+]
+},
+{
+"id": "sully-county-sd",
+"name": "Data center activity in Sully County, South Dakota",
+"county": "Sully County",
+"state": "SD",
+"lat": 44.7223,
+"lon": -100.1314,
+"status": "In the news",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-20",
+"last": "2026-12-20",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-south-dakota.html",
+"headlines": [
+{
+"date": "2026-12-20",
+"title": "How SD’s biggest data center impacts Sully County",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZ1RwaTVWUkE0ZzBoc0hMUVZKX3R0UFkxaEpnRThVR1FRRnlhQU50NVNPSFloNWM4TUhONFExX1loc015dE93WV81aHVKaFhCUzNzRUY5UHJKc1pPMHlvdl9lb1lNaHJPemRfMl9JSWtoa3V1b3lManpRdkhoXzJrdkJ30gGHAUFVX3lxTE1ia3BBZFlNcWFpYmVrd3JiUzA2OXJDbTgtMk5XYmFsWUQ1YjhUUlVyUUpubWE3QTVWM3BwTkN1Y2ZselVLOVBNTUdncDh1Z05ORGc1LWtqVUVWWXEzMjlaeERRem91UXBwWFFnWTZfM2piSm14TVdhTE9rTVg5WFRzWmJNWUxHVQ?oc=5",
+"source": "kcau9.com",
+"kind": "Other news"
+}
+]
+},
 {
 "id": "jefferson-county-ky",
 "name": "Data center activity in Jefferson County, Kentucky",
@@ -15,7 +73,7 @@
 "acres": null,
 "first": "2026-12-17",
 "last": "2026-12-19",
-"n": 12,
+"n": 13,
 "sites": 2,
 "ai_campuses": 0,
 "page": "data-centers-in-jefferson-county-kentucky.html",
@@ -96,6 +154,13 @@
 "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZmI1MDFzZk1uVUtab3p3bGo3TVUxd29tS1dVS2EzdGZHX3ZXS2VYb18zb2ZmVVg1aDByamh3YXQ4QVJkMmVoWWZVS3hPdUhPXzFWVVR6OTM0dndQVWlTQ1V4ZTFkejBrY0Q1SUZyOTNEVTIxMmtTTjFCejcyaFB4cDB6VUs0MnhoOExmOV9weXNpS0FfOWU4TmlMdHBqNS15VEFZS2ZvVWZWQUJIcG9EWkFGdmJQVXRERXow?oc=5",
 "source": "spectrumnews1.com",
 "kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-18",
+"title": "Louisville Council Passes Data Center Rules, Protester Arrested at Meeting",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc1FtaDRsdTRybDVZNWVObVgyY3lseEFUTUViX3ZnM0pfREUxaVl6aWV0bjBFRFlsNjczVHEtdzQ1cHQ4aFZrYUcwVmNkU0tiU2VXc1hsQVVZUmZqeDhpVlZidm5kNmgxSlBPS0V4bXJ5S3pKWGhMeVRDYzdHeDZxZFozU2ZHXzBsbmlvU2pCaU43WVBVYzl3bWN3em9XT3JzVEhkSTN3?oc=5",
+"source": "hoodline.com",
+"kind": "Opposition"
 },
 {
 "date": "2026-12-17",
@@ -212,6 +277,55 @@
 "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOenVIaS1FaUhTTU1scTNkTGh5UVZwYzkxZVRjNE1lcnFiNnREZEdXdm1HUUNoNDluVEV1dzRrT3pxTUJqLWk4aHYyd1huTHBPT252aHdsZzg0SzJMSHZjdDBObVVVd2tWVXFHQ3VKTlBEU0ViVGlxTmlhS3NFMWxLWjBQOFN2ZXVYNTZSZzBZajI2VFNiSWhYU3haNGJldnFVVXBUYVY0WQ?oc=5",
 "source": "resiclubanalytics.com",
 "kind": "Other news"
+}
+]
+},
+{
+"id": "san-diego-county-ca",
+"name": "Data center activity in San Diego County, California",
+"county": "San Diego County",
+"state": "CA",
+"lat": 33.0236,
+"lon": -116.7761,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-09",
+"last": "2026-12-19",
+"n": 4,
+"sites": 5,
+"ai_campuses": 0,
+"page": "data-centers-in-san-diego-county-california.html",
+"headlines": [
+{
+"date": "2026-12-19",
+"title": "Rising electricity costs and water supply concerns keep San Diego’s data center development on hold",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSnNTVlJqOXBuVnhyc0ExMk1BdENPNkpUaEZ1UmlqMTBUaFAxQlVNOW8xZ3padHlpMWhlOTV5WDczVEtGSWRBcEstX0RNYl9fVmRNZHd0X0NET1hYd2x6aVhRanRYa3I5QzVQbHFlcHNrWDJkdkpPVjd0a201OTZ6czMwUlBhcUFVNjNfU3IxWUhtUQ?oc=5",
+"source": "yahoo.com",
+"kind": "Power and energy"
+},
+{
+"date": "2026-12-12",
+"title": "San Diego extends data center moratorium through October 2027 over utility and housing concerns",
+"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWkdoWUlkTjc5eTlEbjVxRXlHWlJ1NnBVdVBfZmVVNmJJRlY2N2I4ajNwNnBkRlR6WDhla3dCWUpib3NWbXhVLWcwUm5rRUhzY01wQW5DWkVHOExZemtwTC05b2gycmVGdDFLVEZDOTlpLTZHdFk4QTBuVHVUNWwwbU9TSVBLUDVFeXZ3?oc=5",
+"source": "yahoo.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-09",
+"title": "San Diego City Council extends data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNN3FEVi1GUng5Wk1TUkY3ZzdTbS1hdjJEYzJwRHFWbnpUbGRJaUttd1E2TkdEc201b3JOY3UzeXZ2SERCd0RMMzNGLXFZUEMwdXRpcEpwWllIdzA4MHRONlZ4X1RaWFE1RXNIWlQ3cE5JV3YycUFZUGlfSVdQOHRSaXpkVEw1RDhHREpfY2RwSF83S1JyUm1qUjhjOUxTaklpcmMweQ?oc=5",
+"source": "kpbs.org",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-09",
+"title": "Data center moratorium extended by San Diego City Council after outcry over use of NAVWAR site",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPamlIa2Zkd0UtaDFkcmRpYzlkaUdpX1JUM2xubFB2VkxXbWpucjhSTUtnT2tKXy1DaTQyUHdoVHhfeWZEcVB0Q3B4aWc5SHBveGdkdFB1Z1RQU0R3UE12QjRqQkJ5a1ZMQjNfaUpTSm5OLTctbmp3cGZvNjlkWXJEdS05UHp4clF0eUxzZG1RWF80NlFQX2FLWkxmMGJDdw?oc=5",
+"source": "timesofsandiego.com",
+"kind": "Opposition"
 }
 ]
 },
@@ -439,7 +553,7 @@
 "acres": null,
 "first": "2026-12-19",
 "last": "2026-12-19",
-"n": 1,
+"n": 2,
 "sites": 3,
 "ai_campuses": 0,
 "page": "data-centers-in-denver-county-colorado.html",
@@ -449,6 +563,13 @@
 "title": "Denver suburb with data center ban adds new restrictions",
 "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbGNXZjhTM2xTLTVseWlUZ0VTMWdrZE8xUGplNkNkc19jS0hWYXUtSzNCOXlCangyeDFEUFhmcHhuUTRaOWdGcGlVb2RTYVM5U2ZDbWhuWVluUU5wWWFzRGR3UzNNWVlvY0VWYUE3M1AtX3FGWC0wQUd5c2tja1VTY0I0SVBkTVVobW5zdGpKbHA4dw?oc=5",
 "source": "kiowacountypress.net",
+"kind": "Other news"
+},
+{
+"date": "2026-12-19",
+"title": "Denver suburb with data center ban adds new restrict",
+"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbmt4OTlsblFkbEFQM2doaVMwbnZqTzR4bzc2bW82ZHdMN2F6aEpfanBUTkJ2RV9Pc21lUWJFdFFoUGNMcTFVVEJiZm5wQnZCQXZEd1h6TkNrLTh3QnhSQjJNTmt4VF9xR3JPWDB3SzhIcmw1T25OeUN2dTlGaWVrTlpmTm52c2N5Ry1XQ2FGc1BNaHVwcTRRNWxPSXh2ZnRRM1VyZEhuS0x1QTkwOHRYaTRncVJaNXcyaXJVdklR?oc=5",
+"source": "newsbreak.com",
 "kind": "Other news"
 }
 ]
@@ -594,6 +715,62 @@
 ]
 },
 {
+"id": "snyder-county-pa",
+"name": "Data center activity in Snyder County, Pennsylvania",
+"county": "Snyder County",
+"state": "PA",
+"lat": 40.7554,
+"lon": -77.073,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-19",
+"last": "2026-12-19",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-pennsylvania.html",
+"headlines": [
+{
+"date": "2026-12-19",
+"title": "Snyder County weighs new subdivision rules for solar facilities and data centers",
+"url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPYndzVFhMQ3RNOTEyZ1oyanRhNGplWV9LOWRHZDRsSWJPLV92eXFlTW1wR1FnUHJRSl9fV25XdThncFU3WDIzSlhtdnk3UzR1NmpGd2xXc0FZWU93UmJQc3A3MVN3cG9LS3hrV3NYS3BMSnN3S3VXLUhQUm5jVUhMaHBJRlUzOGhFQ0Zma3UtZEdWa3JCMEpDamd5enhQMUUzOHAwQVdpdG5QRHJaWkFhMGRFN2tPa0hJZHZZbGNCd2J2VHZkVG1ZbnJxX2xoc3pfRDQ4c2REYmg2RExWcGZUMnpvZzlDWTIwMzMtd0tCcF9UVGNHcVl6Zkd6VmE0T29iZ3c?oc=5",
+"source": "northcentralpa.com",
+"kind": "Power and energy"
+}
+]
+},
+{
+"id": "callaway-county-mo",
+"name": "Data center activity in Callaway County, Missouri",
+"county": "Callaway County",
+"state": "MO",
+"lat": 38.8355,
+"lon": -91.9234,
+"status": "Approved",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-19",
+"last": "2026-12-19",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-missouri.html",
+"headlines": [
+{
+"date": "2026-12-19",
+"title": "Callaway County Commissioners unanimously approve tax incentives for proposed data center",
+"url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORi1qdDlkUGJJNllQVlExWF9wT1BqVE4xRnVMdjgxU1k0NDZOYXdjZDRxRnBWNWw3S2Vwcm5pQmFaSkk0XzJvZk9zcndDT09yUFk0SXhNUTJWRUR1cExoUTJQWXJHWGZEWFYyZy1Ed2Mxb04zNmRhTFJ2RkcySW1HeDVLYWZmVV9ObjN6Y19ZaFVZT1YyR1AzZldhVy1oVkt0amdBalJFaG5TWFB3Q2pJQnN3Z1IzbGpyMk16TDlJUmJnYWMwQVRLWHJrekYzcHVF?oc=5",
+"source": "krcgtv.com",
+"kind": "Approved"
+}
+]
+},
+{
 "id": "hennepin-county-mn",
 "name": "Data center activity in Hennepin County, Minnesota",
 "county": "Hennepin County",
@@ -669,6 +846,64 @@
 "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONzVpUDJiaTNVNnZkUmVCbHBKZWVTMkZhcm5BbzBpNThMMmNkZEtJWEdOZGpYQUZGQjNqb1NCNlgteTBldVRNQnBxTk5ldW5DY09OUDZUQlF5bkQxdHhQT2Y0VWlNUkM0TVhPSFR2MzlBMmhoRkpxUXZ4dDBzOFVrWGpwZW12OTZjRlVjUjlfdC1xbEdyb1VPZGk4T0ZVNDZaWk1JUTVwSVhmcS1EUHd0Q3BOdGRUVUk1aE0walJHdElJRjVCeTd5VA?oc=5",
 "source": "mprnews.org",
 "kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "lea-county-nm",
+"name": "Google data center plans in Lea County, New Mexico",
+"county": "Lea County",
+"state": "NM",
+"lat": 32.7957,
+"lon": -103.4133,
+"status": "Opposition",
+"companies": [
+"Google"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-15",
+"last": "2026-12-18",
+"n": 5,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-new-mexico.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "New Mexico DOJ sues Lea County, Google over $135B data center deal",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcmQ1SnFZQjBPZTk3QkMyU0tsU0hHNGhQSmRTZWZBeUR5ak1LYXJzWjRpdFZOaDRFekx5RUxlYVpLV182RkJuREUzdW5lZndtRUlDSVFIVGhPdWZidnVXTHpLSGxJRWxyelRIS3NRSUIwa2hXb1laVmRGdm9RSlo0Mmd5dFUzWnd0ZVB2MHFXTHVqN1Bzalp5SEExTUNIdw?oc=5",
+"source": "sourcenm.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico DOJ sues Lea County, Google over data center deal",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSlhYUWNuZGstTE5qWUh0UXNaSVdvNkxzT2hIbGNyd2Fpc2ppWDNjbUF3SnIwZnp4ZW45b2NKV05Rc0o2ekVsU1VxbXJtOG9RX3hhQ3o4Q3lMcGpHNTJNMUJGV2RBVGlLay05X2JpZnFwd21paS0yVk0ydXhzU2ppeGhBWDc4UjIzcU85aFFUMnNmLUVLMkQ3Znk0TjlSMTNY?oc=5",
+"source": "abqjournal.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico Department of Justice files lawsuit against Lea County, Google over data center",
+"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTV94S3N0Y0Yzcng0UUV2YzNyU2RQVFJJZ3NaZnJBd0xzRUFHRUdNdVFibmpiWXJPeFV6N05QTmdvVzJhSUtialZEUVpzZVZqV1FfdmlhanNCZy00Nk54ODRsY0J3cmwyVG9pOVNSNkFEMlFWYzJvMWtkcFpfa0U3SGhmSEYxSmdLUEtfYlpmOVpBSVdHa2xiR3drLWw4dHp4dWRIX3d6aGRuWDJyMHkyUC1Ka2ZWZ3NkRTNiWHhZbG9YdEo5M2fSAcsBQVVfeXFMUENWa1NJZFhkY1Zsak5LV3ZkY3d2WEdyMzZVdFhtOGloYktaaVVsR3hNd3dteEJhMzJ5ejhIdlpVVjE2cnlldXAzZUpzWlVTTnBCWllrQXIzbVMwOE4xUloybVlZZ3lKUEtUNVhTQzV4dlJpdGhoSE5BdGVPVU1iWUtCOUlZMmJXVmdRNzRDRmJMVlVyanlydGoxcFdJLUc1SllNVHRjbXhucE9yM3BvUUlTLU5ZcGdLY2VZaVFKaXJRYVg3c2ZHQ1dNbmM?oc=5",
+"source": "krqe.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico sues Lea County and Google over $130B data center bond deal",
+"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSWdZY0dxbGdlb09ZdEFjUjkxM3FtYWphN3V5MTduQWRjQWo4Rndhd2pqdklnVmdfUDA3TWIyaGl0OFBIblF0YXV0a1dyVXJreXJXampyRFVyRWhYV2ppYWFIVkFUdTJ0QVZOTDI1TzdYZWppaUowYjliZDJ6UWN3OFVraktwczdua3VKWHZRczBxamRO?oc=5",
+"source": "mlq.ai",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-15",
+"title": "Project Rancho data center approved for Lea County faces scrutiny",
+"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1iVWh6R3N2cGZ2eXZZNWxCOTVSalhGSjNnYjFWeVpTUnZDN3cxWGtncE1Kc0FsUHhwaGs2bHJXTV9DOTk2MHExMjNRRW5tUURSOF9tbDgtb250OERFb1VxV09hUk5JamJQaFdOQ3cwdGRnemhtS0lmeXRnZzNaOFFGa2c4TFRkVlF2NE4xUHk3a1JWeWJKT1FpU21wSGUtQ2EyQ2EwS0FZQ3M?oc=5",
+"source": "dailylobo.com",
+"kind": "Approved"
 }
 ]
 },
@@ -897,53 +1132,109 @@
 ]
 },
 {
-"id": "lea-county-nm",
-"name": "Google data center plans in Lea County, New Mexico",
-"county": "Lea County",
-"state": "NM",
-"lat": 32.7957,
-"lon": -103.4133,
-"status": "Opposition",
+"id": "cass-county-mi",
+"name": "Data center activity in Cass County, Michigan",
+"county": "Cass County",
+"state": "MI",
+"lat": 41.9172,
+"lon": -86.0001,
+"status": "Approved",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-04",
+"last": "2026-12-18",
+"n": 5,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-cass-county-michigan.html",
+"headlines": [
+{
+"date": "2026-12-18",
+"title": "Hyperscale Data's Alliance Cloud Services Receives City Approval to Complete Its Dowagiac, Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOaDFTU1AzaEVYY2ZtM1ltSEc3VDNYSkxuMzNlM3NfaXhBT3ZYUlhMMXNHMm5ieXp0c3JuQlI4M1FGX3pib053SkRNOE1aQXI5SmVqYmxsc21zX2lTMmkzcmphaDJxRFdTTFQxU0ZjanNGc1lIdF9ZYzBpRUlLTUYxTDR3ZTRvY3JxQzI4bXpHTUFiWldQLWhLN2Q4Unc3Wi1TX3VSWnVZZ0xEbXNTQm1pbTQ0MHJ6bEt5R1o1dGlnVHlBNmN3TTZ4Y3gzdTFpaVZ4YXJEOGYxcnkxSXhXV25oLVNvRnBYSmpUR24xTGhFcGdpN01mZWo0OUdtUnlENFF6Q2NKMA?oc=5",
+"source": "tradingview.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Hyperscale Data's Unit Gets City Approval To Complete Dowagiac, Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNY3p5ZlN3bzNPb2FHUlZJNjJxUllFYTF1dTV6dzVzUFFVQU1QNXRLZUk0ODBuWWlkVkJUdFNfMGVhOFlOV0gwR0ZCTzc4NTRVYThXcG8tUTN0LVp5S3p4MjduNWpaXzJXMHRzMTV2Z1lKay1PQ2IwdWZpQVF0NGtPR3A1OFEtVlJhbUkwZU9zUF9UaVB0RUd3MmNkWmJ4RFI2SXJncHVyM2U2cUVuUWhBS3JBUUlEUUR3SUk3TE9PRXlFR0FwSVducjF3NmdlUl90Z2lUTmQ5RWpySVF3aGhWZDRqM1Zra1RYVGpGeg?oc=5",
+"source": "tradingview.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Dowagiac approves data center site plan application with sound, water conditions",
+"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOazJrVU5JQldXSV9hcld6aXRrRVFmYTBxY2tWeUR6R0FQVll0ay00SWQ5X25OeUNHdFZ1alctcHJfQjlqSHBqanR3MVhXbEdVQUJGNWZISy1IOHFoR0RaV1dGODRuanFxaUlicml2Rng1UkpSR1p3NW9SeTNpUk9LVlhjam1TbE5vdmV6SThPVy1hQUZ2RzBLNURseFpfS0JBQnVXZW9kX3VmclUxbC1sTnpkcHZtOUd2QWc?oc=5",
+"source": "wndu.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Dowagiac approves data center site plan application with sound, water condit",
+"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdkFHVG8wTWp4azF2RHNpUkpEY2YtMFlmTE1BMGh4QVVKcENlTzN0UUdVSDRsa1B6dE1BcndQdWdBMGpDWXp5cGlGRE8xbndkaW1WdE5Ld290ZGxRVjc5UGZ5eUo3M3VVQ1JPNTZBLVRiY3dqdURWSWRueDNqUHNHSFpKWkI5eUJCdGR4aEVOUUJBMk9JM2x6ZE1PNUs1VEJKSFZpSDFEQnpQV01sc01JZmdncXlydXZHcURIVjg2eVZBUzFzRlJiY1VwQTk?oc=5",
+"source": "newsbreak.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-04",
+"title": "Dowagiac data center plans face EPA review , Michigan group says",
+"url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
+"source": "wndu.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "laramie-county-wy",
+"name": "Google data center plans in Laramie County, Wyoming",
+"county": "Laramie County",
+"state": "WY",
+"lat": 41.2928,
+"lon": -104.6604,
+"status": "Proposed or planned",
 "companies": [
 "Google"
 ],
 "invest_usd": null,
 "mw": null,
-"acres": null,
-"first": "2026-12-15",
+"acres": 700.0,
+"first": "2026-12-08",
 "last": "2026-12-18",
 "n": 4,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-new-mexico.html",
+"sites": 10,
+"ai_campuses": 1,
+"page": "data-centers-in-laramie-county-wyoming.html",
 "headlines": [
 {
 "date": "2026-12-18",
-"title": "New Mexico DOJ sues Lea County, Google over $135B data center deal",
-"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcmQ1SnFZQjBPZTk3QkMyU0tsU0hHNGhQSmRTZWZBeUR5ak1LYXJzWjRpdFZOaDRFekx5RUxlYVpLV182RkJuREUzdW5lZndtRUlDSVFIVGhPdWZidnVXTHpLSGxJRWxyelRIS3NRSUIwa2hXb1laVmRGdm9RSlo0Mmd5dFUzWnd0ZVB2MHFXTHVqN1Bzalp5SEExTUNIdw?oc=5",
-"source": "sourcenm.com",
-"kind": "Opposition"
+"title": "Wyoming leases 1,700 acres of land near Cheyenne to data center developers Google, Tallgrass",
+"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjE2VXlPcTJfR2t0LWFLdllidnlJY0JSZDRqWVRMYTVCaE9OM1pZdTNCWHRMMmw1d0dzT0NmOVhXenRzaGtmaG1YYkJnUXV6UU9PRldQZGtMdi01dFRjUXNfbXJtVFZRS19rR216dGVFT2pHdm9TdjR5ZXNXQzQxVTR2SjlrVWlpdi1mNEdsYWlPYy1GMmF0MkVFdE9aQW9pc1N5TWwwQzlaek8yUURDTw?oc=5",
+"source": "wyofile.com",
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-18",
-"title": "New Mexico DOJ sues Lea County, Google over data center deal",
-"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSlhYUWNuZGstTE5qWUh0UXNaSVdvNkxzT2hIbGNyd2Fpc2ppWDNjbUF3SnIwZnp4ZW45b2NKV05Rc0o2ekVsU1VxbXJtOG9RX3hhQ3o4Q3lMcGpHNTJNMUJGV2RBVGlLay05X2JpZnFwd21paS0yVk0ydXhzU2ppeGhBWDc4UjIzcU85aFFUMnNmLUVLMkQ3Znk0TjlSMTNY?oc=5",
-"source": "abqjournal.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-18",
-"title": "New Mexico Department of Justice files lawsuit against Lea County, Google over data center",
-"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTV94S3N0Y0Yzcng0UUV2YzNyU2RQVFJJZ3NaZnJBd0xzRUFHRUdNdVFibmpiWXJPeFV6N05QTmdvVzJhSUtialZEUVpzZVZqV1FfdmlhanNCZy00Nk54ODRsY0J3cmwyVG9pOVNSNkFEMlFWYzJvMWtkcFpfa0U3SGhmSEYxSmdLUEtfYlpmOVpBSVdHa2xiR3drLWw4dHp4dWRIX3d6aGRuWDJyMHkyUC1Ka2ZWZ3NkRTNiWHhZbG9YdEo5M2fSAcsBQVVfeXFMUENWa1NJZFhkY1Zsak5LV3ZkY3d2WEdyMzZVdFhtOGloYktaaVVsR3hNd3dteEJhMzJ5ejhIdlpVVjE2cnlldXAzZUpzWlVTTnBCWllrQXIzbVMwOE4xUloybVlZZ3lKUEtUNVhTQzV4dlJpdGhoSE5BdGVPVU1iWUtCOUlZMmJXVmdRNzRDRmJMVlVyanlydGoxcFdJLUc1SllNVHRjbXhucE9yM3BvUUlTLU5ZcGdLY2VZaVFKaXJRYVg3c2ZHQ1dNbmM?oc=5",
-"source": "krqe.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-15",
-"title": "Project Rancho data center approved for Lea County faces scrutiny",
-"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1iVWh6R3N2cGZ2eXZZNWxCOTVSalhGSjNnYjFWeVpTUnZDN3cxWGtncE1Kc0FsUHhwaGs2bHJXTV9DOTk2MHExMjNRRW5tUURSOF9tbDgtb250OERFb1VxV09hUk5JamJQaFdOQ3cwdGRnemhtS0lmeXRnZzNaOFFGa2c4TFRkVlF2NE4xUHk3a1JWeWJKT1FpU21wSGUtQ2EyQ2EwS0FZQ3M?oc=5",
-"source": "dailylobo.com",
+"title": "Wyoming approves first data center complex on state land near Cheyenne",
+"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLTc5di1iNWFfcHhsVmxRM21DNTB3Um9aSlpQVVZxSy1YNTNrQXpkSDlhRnl3T3ZCOXdSYUVjNFgtYzMyWVRuLU44YllRUVpmQVVYalowdkJpSF9Wc0M2Ujk5S0VjS0dQOTNGRmdvWjBtZ2RuMHlHcWdZbXh3RXZSeWFuc094VU85OFZDV1Q1UXkwd2k4Z2Y4VWVQaXlaVjNmN0o4MFRMUFNYTWViTGZuNHdqZDFoak1BeE9uQWlFakxyb3JZSW9tOFlWcUZRdnc3UXNuZU1aNTY?oc=5",
+"source": "wyomingpublicmedia.org",
 "kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Google Triples Offer, State Land Board OKs 70-Year Lease For Cheyenne Data Center",
+"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORkxPdVFaTXRQWWQtY2dXX3hvNzlHVjFSRDZtNC0yVmFzbFV3ZWlkOVhGaTZ4TXZDWWg1S2R3RTh6eElXc3h3NW5TQnZ0V2xZYi00bVo2NEl3OGpmVjlEVnRscXBrTDJiWWprYlhQNC1QNG4zVXpzbGRycVVrN1hnRi1mdzBwcWE4V1o1LTdBMWg5cUtfanppZGJqdzNSbGszekYtbWhGZFdLNnJlOUd4RHlMZHFUUm5EWDFpTw?oc=5",
+"source": "cowboystatedaily.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-08",
+"title": "Cheyenne Council Members Say Use Data Center Money To Save Historic Airport Terminal",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
+"source": "cowboystatedaily.com",
+"kind": "Votes and hearings"
 }
 ]
 },
@@ -993,99 +1284,6 @@
 "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTW80LVl2VkFiRHZaSjBhLV8ydXIxQzZjdzNQUFJ2cm9TOTJOQmVvRU1oeVNGeUg2WFYzMHRVT0dKTEVJNEdXUnVyUjdpMy1nS3JRM3FDVk1XWFVvclNId2pRcEs4OG5sR2lNcldPQnZOWFlsSTNuOFZzVzhUbW5aam9ROUo1VkhJSTc2UVRmcS1adTd4eGNFdFpwMXFteDh5N200NTIwekF4MENUNW10bHJGQi1RQ0xVMDBoVF91SGY4LVNBa0s0?oc=5",
 "source": "localnewsmatters.org",
 "kind": "Rules and moratoriums"
-}
-]
-},
-{
-"id": "cass-county-mi",
-"name": "Data center activity in Cass County, Michigan",
-"county": "Cass County",
-"state": "MI",
-"lat": 41.9172,
-"lon": -86.0001,
-"status": "Approved",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-04",
-"last": "2026-12-18",
-"n": 4,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-cass-county-michigan.html",
-"headlines": [
-{
-"date": "2026-12-18",
-"title": "Hyperscale Data's Alliance Cloud Services Receives City Approval to Complete Its Dowagiac, Michigan AI Data Center",
-"url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOaDFTU1AzaEVYY2ZtM1ltSEc3VDNYSkxuMzNlM3NfaXhBT3ZYUlhMMXNHMm5ieXp0c3JuQlI4M1FGX3pib053SkRNOE1aQXI5SmVqYmxsc21zX2lTMmkzcmphaDJxRFdTTFQxU0ZjanNGc1lIdF9ZYzBpRUlLTUYxTDR3ZTRvY3JxQzI4bXpHTUFiWldQLWhLN2Q4Unc3Wi1TX3VSWnVZZ0xEbXNTQm1pbTQ0MHJ6bEt5R1o1dGlnVHlBNmN3TTZ4Y3gzdTFpaVZ4YXJEOGYxcnkxSXhXV25oLVNvRnBYSmpUR24xTGhFcGdpN01mZWo0OUdtUnlENFF6Q2NKMA?oc=5",
-"source": "tradingview.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "Hyperscale Data's Unit Gets City Approval To Complete Dowagiac, Michigan AI Data Center",
-"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNY3p5ZlN3bzNPb2FHUlZJNjJxUllFYTF1dTV6dzVzUFFVQU1QNXRLZUk0ODBuWWlkVkJUdFNfMGVhOFlOV0gwR0ZCTzc4NTRVYThXcG8tUTN0LVp5S3p4MjduNWpaXzJXMHRzMTV2Z1lKay1PQ2IwdWZpQVF0NGtPR3A1OFEtVlJhbUkwZU9zUF9UaVB0RUd3MmNkWmJ4RFI2SXJncHVyM2U2cUVuUWhBS3JBUUlEUUR3SUk3TE9PRXlFR0FwSVducjF3NmdlUl90Z2lUTmQ5RWpySVF3aGhWZDRqM1Zra1RYVGpGeg?oc=5",
-"source": "tradingview.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "Dowagiac approves data center site plan application with sound, water conditions",
-"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOazJrVU5JQldXSV9hcld6aXRrRVFmYTBxY2tWeUR6R0FQVll0ay00SWQ5X25OeUNHdFZ1alctcHJfQjlqSHBqanR3MVhXbEdVQUJGNWZISy1IOHFoR0RaV1dGODRuanFxaUlicml2Rng1UkpSR1p3NW9SeTNpUk9LVlhjam1TbE5vdmV6SThPVy1hQUZ2RzBLNURseFpfS0JBQnVXZW9kX3VmclUxbC1sTnpkcHZtOUd2QWc?oc=5",
-"source": "wndu.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-04",
-"title": "Dowagiac data center plans face EPA review , Michigan group says",
-"url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
-"source": "wndu.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
-"id": "laramie-county-wy",
-"name": "Google data center plans in Laramie County, Wyoming",
-"county": "Laramie County",
-"state": "WY",
-"lat": 41.2928,
-"lon": -104.6604,
-"status": "Proposed or planned",
-"companies": [
-"Google"
-],
-"invest_usd": null,
-"mw": null,
-"acres": 700.0,
-"first": "2026-12-08",
-"last": "2026-12-18",
-"n": 3,
-"sites": 10,
-"ai_campuses": 1,
-"page": "data-centers-in-laramie-county-wyoming.html",
-"headlines": [
-{
-"date": "2026-12-18",
-"title": "Wyoming leases 1,700 acres of land near Cheyenne to data center developers Google, Tallgrass",
-"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjE2VXlPcTJfR2t0LWFLdllidnlJY0JSZDRqWVRMYTVCaE9OM1pZdTNCWHRMMmw1d0dzT0NmOVhXenRzaGtmaG1YYkJnUXV6UU9PRldQZGtMdi01dFRjUXNfbXJtVFZRS19rR216dGVFT2pHdm9TdjR5ZXNXQzQxVTR2SjlrVWlpdi1mNEdsYWlPYy1GMmF0MkVFdE9aQW9pc1N5TWwwQzlaek8yUURDTw?oc=5",
-"source": "wyofile.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-18",
-"title": "Wyoming approves first data center complex on state land near Cheyenne",
-"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLTc5di1iNWFfcHhsVmxRM21DNTB3Um9aSlpQVVZxSy1YNTNrQXpkSDlhRnl3T3ZCOXdSYUVjNFgtYzMyWVRuLU44YllRUVpmQVVYalowdkJpSF9Wc0M2Ujk5S0VjS0dQOTNGRmdvWjBtZ2RuMHlHcWdZbXh3RXZSeWFuc094VU85OFZDV1Q1UXkwd2k4Z2Y4VWVQaXlaVjNmN0o4MFRMUFNYTWViTGZuNHdqZDFoak1BeE9uQWlFakxyb3JZSW9tOFlWcUZRdnc3UXNuZU1aNTY?oc=5",
-"source": "wyomingpublicmedia.org",
-"kind": "Approved"
-},
-{
-"date": "2026-12-08",
-"title": "Cheyenne Council Members Say Use Data Center Money To Save Historic Airport Terminal",
-"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
-"source": "cowboystatedaily.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -3075,48 +3273,6 @@
 ]
 },
 {
-"id": "san-diego-county-ca",
-"name": "Data center activity in San Diego County, California",
-"county": "San Diego County",
-"state": "CA",
-"lat": 33.0236,
-"lon": -116.7761,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-09",
-"last": "2026-12-12",
-"n": 3,
-"sites": 5,
-"ai_campuses": 0,
-"page": "data-centers-in-san-diego-county-california.html",
-"headlines": [
-{
-"date": "2026-12-12",
-"title": "San Diego extends data center moratorium through October 2027 over utility and housing concerns",
-"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWkdoWUlkTjc5eTlEbjVxRXlHWlJ1NnBVdVBfZmVVNmJJRlY2N2I4ajNwNnBkRlR6WDhla3dCWUpib3NWbXhVLWcwUm5rRUhzY01wQW5DWkVHOExZemtwTC05b2gycmVGdDFLVEZDOTlpLTZHdFk4QTBuVHVUNWwwbU9TSVBLUDVFeXZ3?oc=5",
-"source": "yahoo.com",
-"kind": "Rules and moratoriums"
-},
-{
-"date": "2026-12-09",
-"title": "San Diego City Council extends data center moratorium",
-"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNN3FEVi1GUng5Wk1TUkY3ZzdTbS1hdjJEYzJwRHFWbnpUbGRJaUttd1E2TkdEc201b3JOY3UzeXZ2SERCd0RMMzNGLXFZUEMwdXRpcEpwWllIdzA4MHRONlZ4X1RaWFE1RXNIWlQ3cE5JV3YycUFZUGlfSVdQOHRSaXpkVEw1RDhHREpfY2RwSF83S1JyUm1qUjhjOUxTaklpcmMweQ?oc=5",
-"source": "kpbs.org",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-09",
-"title": "Data center moratorium extended by San Diego City Council after outcry over use of NAVWAR site",
-"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPamlIa2Zkd0UtaDFkcmRpYzlkaUdpX1JUM2xubFB2VkxXbWpucjhSTUtnT2tKXy1DaTQyUHdoVHhfeWZEcVB0Q3B4aWc5SHBveGdkdFB1Z1RQU0R3UE12QjRqQkJ5a1ZMQjNfaUpTSm5OLTctbmp3cGZvNjlkWXJEdS05UHp4clF0eUxzZG1RWF80NlFQX2FLWkxmMGJDdw?oc=5",
-"source": "timesofsandiego.com",
-"kind": "Opposition"
-}
-]
-},
-{
 "id": "dyer-county-tn",
 "name": "Data center activity in Dyer County, Tennessee",
 "county": "Dyer County",
@@ -3891,11 +4047,11 @@
 ],
 [
 "Writing the rules",
-24
+25
 ],
 [
 "In the news",
-15
+16
 ],
 [
 "Proposed or planned",
@@ -3903,7 +4059,7 @@
 ],
 [
 "Approved",
-10
+12
 ],
 [
 "Vote or hearing",

@@ -21,6 +21,12 @@
   const KC = { "Paused or cancelled": "#F87171", "Rules and moratoriums": "#2DD4BF", Approved: "#4ADE80", "Votes and hearings": "#38BDF8", Opposition: "#FB923C",
     Environment: "#A3E635", "Power and energy": "#FBBF24", Water: "#60A5FA", "Investment and plans": "#3B8CFF", "Openings and jobs": "#34D399" };
   const PROJ_C = { Approved: "#4ADE80", "Proposed or planned": "#3B8CFF", "Rejected or halted": "#F87171", "Moratorium or pause": "#F87171", Opposition: "#FB923C", "Vote or hearing": "#38BDF8", "Writing the rules": "#2DD4BF", "In the news": "#94A3B8" };
+  const US = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
+    FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine",
+    MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada",
+    NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
+    PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia",
+    WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico" };
   const ago = (d) => { const n = Math.round((Date.parse(TODAY) - Date.parse(d.slice(0, 10))) / 864e5); return n <= 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; };
   function leaflet() {
     return new Promise((ok) => {
@@ -39,7 +45,7 @@
     const live = Promise.all([J(GH + "news.json").catch(() => null), J(GH + "projects.json").catch(() => null)]);
     core.then(([P, S, A, G, PG]) => {
       const c = {}; P.cols.forEach((k, i) => (c[k] = i));
-      const rows = P.rows.map((r) => ({ id: r[c.id], lat: r[c.lat], lon: r[c.lon], name: r[c.name], op: r[c.operator], cc: r[c.cc], status: r[c.status], ai: r[c.flags].includes("a"), mw: r[c.power_mw] }));
+      const rows = P.rows.map((r) => ({ id: r[c.id], lat: r[c.lat], lon: r[c.lon], name: r[c.name], op: r[c.operator], cc: r[c.cc], st: r[c.state] || "", county: r[c.county] || "", town: c.town != null ? (r[c.town] || "") : "", status: r[c.status], ai: (r[c.flags] || "").includes("a"), mw: r[c.power_mw] }));
       const cn = (k) => S.country_names[k] || k;
       const site = (id) => (PG && PG.site[id]) || "site.html?id=" + encodeURIComponent(id);
       const placeU = (k) => (PG && PG.country[k]) || "place.html?cc=" + k;
@@ -84,8 +90,9 @@
         '<div class="dc-ticker cc-ticker"></div>' +
         '<div class="cc-grid">' +
         panel("cc-map", "The world map", ["map.html", "Full map with filters"],
+          '<form class="cc-find" role="search"><label><span>Search sites</span><input type="search" name="q" placeholder="Name, company or place" autocomplete="off" spellcheck="false" enterkeyhint="search"></label><div class="cc-find-out" aria-live="polite"></div></form>' +
           '<div class="cc-mapbox"></div><div class="cc-legend"><span><i style="--c:#3B8CFF"></i>Data center</span><span><i class="ai" style="--c:#7DD3FC"></i>AI campus (size: planned power)</span>' +
-          '<span><i style="--c:#FBBF24"></i>Being built or expanded</span><span class="cc-lg-proj" hidden><i class="sq" style="--c:#4ADE80"></i>Proposed project in the news</span></div>') +
+          '<span><i style="--c:#FBBF24"></i>Being built or expanded</span><span class="cc-lg-proj" hidden><i class="sq" style="--c:#4ADE80"></i>Proposed project in the news</span><span class="cc-qcount" hidden></span></div>') +
         panel("cc-news", "Latest news", ["news.html", "All the news"], '<ul class="cc-newslist"><li class="dc-small">Loading the news…</li></ul>') +
         panel("cc-next", "AI power coming online next", ["pipeline.html", "The pipeline"],
           next.length ? '<ol class="cc-list">' + next.slice(0, 7).map((n) => '<li><time>' + new Date(n.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric" }) + '</time><a href="' +
@@ -117,22 +124,78 @@
       $(".cc-ctab thead", host).addEventListener("click", (e) => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; sort = { k, dir: sort.k === k ? -sort.dir : k === "name" ? 1 : -1 }; drawTable(); });
       drawTable();
 
-      // the map
+      // the map, with the same site search the directory uses
+      const findForm = $(".cc-find", host), findOut = $(".cc-find-out", host), qCount = $(".cc-qcount", host);
+      let siteQuery = new URLSearchParams(location.search).get("q") || "";
+      if (findForm && siteQuery) findForm.q.value = siteQuery;
+      let paintSites = () => {};
+      function writeSiteUrl(push) {
+        let u; try { u = new URL(location.href); } catch (e) { return; }
+        if (siteQuery) u.searchParams.set("q", siteQuery); else u.searchParams.delete("q");
+        const next = u.pathname + u.search + u.hash, cur = location.pathname + location.search + location.hash;
+        if (next === cur) return;
+        try { history[push ? "pushState" : "replaceState"](null, "", next); } catch (e) {}
+      }
       leaflet().then((L) => {
         const box = $(".cc-mapbox", host);
         const m = L.map(box, { worldCopyJump: true, preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.5 }).setView([28, 10], 1.5);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, className: "cc-tiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
         box.addEventListener("click", () => m.scrollWheelZoom.enable(), { once: true });
-        rows.filter((r) => !r.ai && r.lat != null).forEach((r) => { const b = r.status !== "Operating" && r.status !== "Closed";
-          L.circleMarker([r.lat, r.lon], { radius: b ? 3.5 : 2.5, weight: 0, fillColor: b ? "#FBBF24" : "#3B8CFF", fillOpacity: 0.85 })
-            .bindTooltip(esc(r.name) + (r.op ? " · " + esc(r.op) : "")).on("click", () => (location.href = site(r.id))).addTo(m); });
-        A.filter((e) => e.lat != null && e.lon != null).forEach((e) => {
-          const r = rows.find((x) => x.ai && Math.abs(x.lat - e.lat) < 0.05 && Math.abs(x.lon - e.lon) < 0.05);
-          const rad = Math.max(5, Math.min(20, Math.sqrt(e.power_mw_planned || 50) * 0.45));
-          L.circleMarker([e.lat, e.lon], { radius: rad * 1.9, weight: 0, fillColor: "#7DD3FC", fillOpacity: 0.12, interactive: false, className: "cc-glow" }).addTo(m);
-          L.circleMarker([e.lat, e.lon], { radius: rad, weight: 1.5, color: "#E0F2FE", fillColor: "#38BDF8", fillOpacity: 0.55 })
-            .bindTooltip("<b>" + esc(e.name) + "</b><br>" + mw(e.power_mw) + " today · " + mw(e.power_mw_planned) + " planned").on("click", () => { if (r) location.href = site(r.id); }).addTo(m);
+        const siteLayer = L.layerGroup().addTo(m);
+        const Finder = () => window.ODCFind;
+        const indexRow = (r) => {
+          const label = r.cc === "US" ? (US[r.st] || r.st) : r.st;
+          const parts = [r.name, r.op, r.town, r.county, r.cc === "US" ? r.st : "", r.cc, cn(r.cc)];
+          const F = Finder();
+          return F ? F.index(parts, [label]) : { fallback: parts.filter(Boolean).join(" ").toLowerCase() };
+        };
+        const matches = (rec, q) => {
+          if (!q) return true;
+          if (!rec) return false;
+          const F = Finder();
+          if (!F || rec.fallback) {
+            const toks = String(rec.fallback || "").split(/[^a-z0-9]+/);
+            return q.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1).every((w) => toks.some((t) => (w.length < 4 ? t.startsWith(w) : t.includes(w))));
+          }
+          return F.match(rec, q);
+        };
+        const indexed = rows.map((r) => ({ r, rec: indexRow(r) }));
+        const plain = [];
+        indexed.forEach(({ r, rec }) => {
+          if (r.ai || r.lat == null) return;
+          const b = r.status !== "Operating" && r.status !== "Closed";
+          plain.push({ rec, mk: L.circleMarker([r.lat, r.lon], { radius: b ? 3.5 : 2.5, weight: 0, fillColor: b ? "#FBBF24" : "#3B8CFF", fillOpacity: 0.85 })
+            .bindTooltip(esc(r.name) + (r.op ? " · " + esc(r.op) : "")).on("click", () => (location.href = site(r.id))) });
         });
+        const ais = [];
+        A.filter((e) => e.lat != null && e.lon != null).forEach((e) => {
+          const row = indexed.find((x) => x.r.ai && Math.abs(x.r.lat - e.lat) < 0.05 && Math.abs(x.r.lon - e.lon) < 0.05);
+          const F = Finder();
+          const owners = (e.owner || []).map((o) => o.name).concat((e.users || []).map((o) => o.name));
+          const campus = F ? F.index([e.name, e.country, e.address, e.status].concat(owners)) : { fallback: [e.name, e.country].filter(Boolean).join(" ").toLowerCase() };
+          const rad = Math.max(5, Math.min(20, Math.sqrt(e.power_mw_planned || 50) * 0.45));
+          ais.push({ row, campus, glow: L.circleMarker([e.lat, e.lon], { radius: rad * 1.9, weight: 0, fillColor: "#7DD3FC", fillOpacity: 0.12, interactive: false, className: "cc-glow" }),
+            mk: L.circleMarker([e.lat, e.lon], { radius: rad, weight: 1.5, color: "#E0F2FE", fillColor: "#38BDF8", fillOpacity: 0.55 })
+              .bindTooltip("<b>" + esc(e.name) + "</b><br>" + mw(e.power_mw) + " today · " + mw(e.power_mw_planned) + " planned").on("click", () => { if (row) location.href = site(row.r.id); }) });
+        });
+        const where = (r) => [r.town, r.cc === "US" ? (US[r.st] || r.st) : r.st, cn(r.cc)].filter(Boolean).join(", ");
+        function paint() {
+          const q = siteQuery.trim();
+          siteLayer.clearLayers();
+          const hits = indexed.filter(({ r, rec }) => matches(rec, q) || (r.ai && ais.some((a) => a.row && a.row.r === r && matches(a.campus, q))));
+          const on = new Set(hits);
+          plain.forEach(({ rec, mk }) => { if (!q || matches(rec, q)) mk.addTo(siteLayer); });
+          ais.forEach((a) => { if (!q || (a.row && on.has(a.row)) || matches(a.campus, q)) { a.glow.addTo(siteLayer); a.mk.addTo(siteLayer); } });
+          if (qCount) { qCount.hidden = !q; qCount.textContent = q ? fmt(hits.length) + " of " + fmt(rows.length) + " shown" : ""; }
+          if (!findOut) return;
+          if (!q) { findOut.innerHTML = ""; return; }
+          if (!hits.length) { findOut.innerHTML = '<p class="cc-find-empty">No site matches this search.</p>'; return; }
+          findOut.innerHTML = "<b>" + fmt(hits.length) + "</b> " + (hits.length === 1 ? "site" : "sites") +
+            '<ul class="cc-find-list">' + hits.slice(0, 6).map(({ r }) => '<li><a href="' + site(r.id) + '">' + esc(r.name) + "<small>" + esc(r.op || "Company unknown") + (where(r) ? " · " + esc(where(r)) : "") + "</small></a></li>").join("") + "</ul>" +
+            '<a href="directory.html?q=' + encodeURIComponent(q) + '">Open the full list in the directory</a>';
+        }
+        paintSites = paint;
+        paint();
         live.then(([, PJ]) => {
           if (!PJ || !PJ.projects) return;
           $(".cc-lg-proj", host).hidden = false;
@@ -141,6 +204,14 @@
             .on("click", () => (location.href = p.page || "projects.html")).addTo(m));
         });
       });
+      if (findForm) {
+        let wait = 0, armed = true, armT = 0;
+        const go = (push) => { siteQuery = findForm.q.value.trim(); paintSites(); writeSiteUrl(push); };
+        findForm.addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(() => { const push = armed; armed = false; clearTimeout(armT); armT = setTimeout(() => { armed = true; }, 800); go(push); }, 120); });
+        findForm.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(wait); go(true); });
+        findForm.q.addEventListener("keydown", (e) => { if (e.key === "Escape") { findForm.q.value = ""; clearTimeout(wait); go(true); } });
+        window.addEventListener("popstate", () => { if (!host.isConnected) return; siteQuery = new URLSearchParams(location.search).get("q") || ""; findForm.q.value = siteQuery; paintSites(); });
+      }
 
       // the news
       live.then(([N]) => {

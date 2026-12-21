@@ -1,8 +1,11 @@
 /* Only Data Centers: compare -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-compare.js")).text())
-   Adds cms/compare.js and cms/compare.css to the template as the CMP block (the + Compare button on site pages, the bar of
-   picked sites, the comparison table), the compare page, and writes the menu and footer (as the other installers do). */
+   Adds cms/compare.js and cms/compare.css to the template as the CMP block (the Add to shortlist button on site pages,
+   the shortlist bar, the comparison table), the compare page, and writes the menu and footer (as the other installers do).
+   The table shows operator, location, power where a figure is reported, status and sources. It does not show price,
+   availability or capacity the catalogue does not contain. compare.js also rewrites the page lead, so this page text
+   stays in step with that. */
 (async () => {
   const O = Object.assign({ deploy: true, refresh: false }, window.ODC || {});
   const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;
@@ -50,8 +53,8 @@
     if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
   }
   await page("compare", "Compare data centers",
-    '<p class="dc-kicker">Compare</p><h1>Compare data centers side by side</h1><p class="dc-lead">Pick up to four sites with the <b>+ Compare</b> button on their pages, then line them up here: operator, status, power, AI computing power, cost, water, footprint and the local grid.</p><div class="dc-compare"></div>',
-    "Compare data centers side by side", "Compare up to four data centers and AI campuses: power, AI computing power, cost, water, footprint, operator and the local power grid.");
+    '<p class="dc-kicker">Compare</p><h1>Compare data centers side by side</h1><p class="dc-lead">Add up to four facilities to a shortlist kept in this browser, then line them up here. The table shows the operator, the location, power where a figure is reported, the status and the sources. Anything this catalogue does not report is marked unknown.</p><div class="dc-compare"></div>',
+    "Compare data centers side by side", "Shortlist up to four data centers and compare operator, location, reported power, status and sources. Missing figures are marked unknown.");
   say("page: compare");
 
   // 3. menu and footer (keep in step with cms-build.js, cms-ai.js and cms-pipeline.js)

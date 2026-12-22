@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22 00:46 UTC",
+"updated": "2026-12-22 14:19 UTC",
 "projects": [
 {
 "id": "spartanburg-county-sc",
@@ -75,6 +75,78 @@
 "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQjFTMHBycHlMUVAzcWxHUjdQNURBaXJvcEpRNG9MYnc4YW5DNzdUc3pCdGFYUW52WVBlQ05fcWUtdkh5NTg2MHhNQWNtWU5zOXg1eDdFZWs3TDU3LWZEN01xZnVkMWtoeVVNVzBlLS1Ta3kxUDJOWjdIX2J2bXlSMzdBeWNHSldKYmU4d1d2MFMtZFAtckpZ?oc=5",
 "source": "wyff4.com",
 "kind": "Other news"
+}
+]
+},
+{
+"id": "laramie-county-wy",
+"name": "Data center activity in Laramie County, Wyoming",
+"county": "Laramie County",
+"state": "WY",
+"lat": 41.2928,
+"lon": -104.6604,
+"status": "Vote or hearing",
+"companies": [
+"Google"
+],
+"invest_usd": null,
+"mw": null,
+"acres": 700.0,
+"first": "2026-12-08",
+"last": "2026-12-22",
+"n": 7,
+"sites": 10,
+"ai_campuses": 1,
+"page": "data-centers-in-laramie-county-wyoming.html",
+"headlines": [
+{
+"date": "2026-12-22",
+"title": "Cheyenne council committee advances resolution creating data center advisory committee",
+"url": "http://www.wyomingnews.com/news/local_news/cheyenne-council-committee-advances-resolution-creating-data-center-advisory-committee/article_c39955c7-8786-4295-a814-0643a2ab7487.html",
+"source": "wyomingnews.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-21",
+"title": "Proposed data center advisory group earns Cheyenne committee support",
+"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQLWFIVnFzLUh3ZTdRc2V1Yk1KbFBSdERJYmx4MXdoczVkUW1UTkU5b3p0WmEzUS1oMHBrYkdPcWlEZmd0YkVUZFJQVU9RcUQtYWZsbml3akJ5dFdzdE1HRElvVHBJU00xVlVYZUpmcWYzWVZ2WlNrM0pXRzRXV1pDaWllMXZiZUNCeEo4WnJXZ2VTRDA5R200QXdCajZZSXA4akdudlVuX1ZPNHpWRDRRWW9jSDFoWVE?oc=5",
+"source": "capcity.news",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-21",
+"title": "Resolution to form Cheyenne data center advisory group gets first committee read Monday",
+"url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSXNkYldfQ0x1cDhwbUw5QVpmaW9KWDV5NU1LanE4N1Q5ZjBEYnhldTJfRWwwNWxxazdtOEJ5YW5VTGdrTldDdlRWd01aMy1hdDJtYWJfUWFNWEY1YTJoSHZHX1FiMzZIMF9EQTY5UEwzNEd3bmdGRXk2RnhEbXFMa0c2dTNPQThVSlJYb1JTZ2FwUE5BcUtnZ0RnQW9tQTNuN2gwVWQ5MG1hVnNxZEJZYWhpTVlXNUV1YVBnSGlGYzVSVHlORkpMeHVhczE1dk9F?oc=5",
+"source": "capcity.news",
+"kind": "Other news"
+},
+{
+"date": "2026-12-18",
+"title": "Wyoming leases 1,700 acres of land near Cheyenne to data center developers Google, Tallgrass",
+"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjE2VXlPcTJfR2t0LWFLdllidnlJY0JSZDRqWVRMYTVCaE9OM1pZdTNCWHRMMmw1d0dzT0NmOVhXenRzaGtmaG1YYkJnUXV6UU9PRldQZGtMdi01dFRjUXNfbXJtVFZRS19rR216dGVFT2pHdm9TdjR5ZXNXQzQxVTR2SjlrVWlpdi1mNEdsYWlPYy1GMmF0MkVFdE9aQW9pc1N5TWwwQzlaek8yUURDTw?oc=5",
+"source": "wyofile.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-18",
+"title": "Wyoming approves first data center complex on state land near Cheyenne",
+"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLTc5di1iNWFfcHhsVmxRM21DNTB3Um9aSlpQVVZxSy1YNTNrQXpkSDlhRnl3T3ZCOXdSYUVjNFgtYzMyWVRuLU44YllRUVpmQVVYalowdkJpSF9Wc0M2Ujk5S0VjS0dQOTNGRmdvWjBtZ2RuMHlHcWdZbXh3RXZSeWFuc094VU85OFZDV1Q1UXkwd2k4Z2Y4VWVQaXlaVjNmN0o4MFRMUFNYTWViTGZuNHdqZDFoak1BeE9uQWlFakxyb3JZSW9tOFlWcUZRdnc3UXNuZU1aNTY?oc=5",
+"source": "wyomingpublicmedia.org",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Google Triples Offer, State Land Board OKs 70-Year Lease For Cheyenne Data Center",
+"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORkxPdVFaTXRQWWQtY2dXX3hvNzlHVjFSRDZtNC0yVmFzbFV3ZWlkOVhGaTZ4TXZDWWg1S2R3RTh6eElXc3h3NW5TQnZ0V2xZYi00bVo2NEl3OGpmVjlEVnRscXBrTDJiWWprYlhQNC1QNG4zVXpzbGRycVVrN1hnRi1mdzBwcWE4V1o1LTdBMWg5cUtfanppZGJqdzNSbGszekYtbWhGZFdLNnJlOUd4RHlMZHFUUm5EWDFpTw?oc=5",
+"source": "cowboystatedaily.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-08",
+"title": "Cheyenne Council Members Say Use Data Center Money To Save Historic Airport Terminal",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
+"source": "cowboystatedaily.com",
+"kind": "Votes and hearings"
 }
 ]
 },
@@ -253,6 +325,34 @@
 ]
 },
 {
+"id": "forrest-county-ms",
+"name": "Data center activity in Forrest County, Mississippi",
+"county": "Forrest County",
+"state": "MS",
+"lat": 31.1886,
+"lon": -89.2594,
+"status": "Opposition",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-22",
+"last": "2026-12-22",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-mississippi.html",
+"headlines": [
+{
+"date": "2026-12-22",
+"title": "Residents voice opposition to potential data center at Forrest County supervisor meeting",
+"url": "https://www.wdam.com/2026/12/22/residents-voice-opposition-potential-data-center-forrest-county-supervisors-meeting/",
+"source": "wdam.com",
+"kind": "Opposition"
+}
+]
+},
+{
 "id": "jefferson-county-ky",
 "name": "Data center activity in Jefferson County, Kentucky",
 "county": "Jefferson County",
@@ -367,78 +467,6 @@
 "title": "Local organization believes Louisville Metro Council’s proposed data center ban is flawed",
 "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQLVJUam1uLUJGcHZha2NST1hFenB3N0FCZ2I1c3NGZzVoMnI2UFBsc1pIcmVTNE1USWJneVY1dzhoajIwOWxQaVlHNWtZTEltSXVkWTViM1V3S1hNQXdsWU5QS0VvNmlMelExaU9GUHBlOFBvZmtEQXN2WWk2eVFuZC1laHlTbWFTTEdDQkhTeFI2ejJDeWlnZVlNMUJuLWdyRDNIcWJlVFk1cTF2UW9uNzFxOTFqRzFEalZtM2pLNV8xbkXSAdcBQVVfeXFMTlBqV3d3cUR3SjV4YjN6RVM0ZGZuUFgwclQwY3N3c1RRZUVuOUJpNExtVVNIQnhudE9tTHpfUVNFa3BQclVvbG9DdUhvMS02NFVsVUxySF95am5rdTA1Nk9FSlg3RFB6LWI5RDdZVUlNSF9HT3dScmtyNDRBdHItUlYtSHhpQURkLUkwZlkwby0wZ2FobnpTNU1hYlZRT2dJT2xCUmlhdEJoNmRiN1ZkZktXczlxODF1UVVIS1c2RFlCRk5fUG03R2hUamxuMk1yWERDemZNQTg?oc=5",
 "source": "wdrbwave.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "laramie-county-wy",
-"name": "Data center activity in Laramie County, Wyoming",
-"county": "Laramie County",
-"state": "WY",
-"lat": 41.2928,
-"lon": -104.6604,
-"status": "Proposed or planned",
-"companies": [
-"Google"
-],
-"invest_usd": null,
-"mw": null,
-"acres": 700.0,
-"first": "2026-12-08",
-"last": "2026-12-21",
-"n": 7,
-"sites": 10,
-"ai_campuses": 1,
-"page": "data-centers-in-laramie-county-wyoming.html",
-"headlines": [
-{
-"date": "2026-12-21",
-"title": "Proposed data center advisory group earns Cheyenne committee support",
-"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQLWFIVnFzLUh3ZTdRc2V1Yk1KbFBSdERJYmx4MXdoczVkUW1UTkU5b3p0WmEzUS1oMHBrYkdPcWlEZmd0YkVUZFJQVU9RcUQtYWZsbml3akJ5dFdzdE1HRElvVHBJU00xVlVYZUpmcWYzWVZ2WlNrM0pXRzRXV1pDaWllMXZiZUNCeEo4WnJXZ2VTRDA5R200QXdCajZZSXA4akdudlVuX1ZPNHpWRDRRWW9jSDFoWVE?oc=5",
-"source": "capcity.news",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-21",
-"title": "Resolution to form Cheyenne data center advisory group gets first committee read Monday",
-"url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSXNkYldfQ0x1cDhwbUw5QVpmaW9KWDV5NU1LanE4N1Q5ZjBEYnhldTJfRWwwNWxxazdtOEJ5YW5VTGdrTldDdlRWd01aMy1hdDJtYWJfUWFNWEY1YTJoSHZHX1FiMzZIMF9EQTY5UEwzNEd3bmdGRXk2RnhEbXFMa0c2dTNPQThVSlJYb1JTZ2FwUE5BcUtnZ0RnQW9tQTNuN2gwVWQ5MG1hVnNxZEJZYWhpTVlXNUV1YVBnSGlGYzVSVHlORkpMeHVhczE1dk9F?oc=5",
-"source": "capcity.news",
-"kind": "Other news"
-},
-{
-"date": "2026-12-21",
-"title": "Cheyenne council committee advances resolution creating data center advisory commi",
-"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOd180TzFxSHRtcExKa25JTWdyck1RUlVqbmVSNktoUExxZlJUb2ktNGozUmRZNlZGUkt2UGpiVkdwclZTenlqUGY2R1NBN0pfX3hwNjByNG5CeXJyYU83aFhNczgzNkdKcF9UTVE2YmJ5aWpBajFTaTFUMzlFWkxNNUZHWHVOVTNfUXlfSGRYblV2U3lrcGc0TGRBa3RDd29CLXZTRXBkcm9CVFcwekp3THN5RVRvdmVFT0JYSGxWaHZXMkU4WU9LV1R1U1JaNUNEM1NPRWFtcXlHc09mV2lyWQ?oc=5",
-"source": "newsbreak.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-18",
-"title": "Wyoming leases 1,700 acres of land near Cheyenne to data center developers Google, Tallgrass",
-"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjE2VXlPcTJfR2t0LWFLdllidnlJY0JSZDRqWVRMYTVCaE9OM1pZdTNCWHRMMmw1d0dzT0NmOVhXenRzaGtmaG1YYkJnUXV6UU9PRldQZGtMdi01dFRjUXNfbXJtVFZRS19rR216dGVFT2pHdm9TdjR5ZXNXQzQxVTR2SjlrVWlpdi1mNEdsYWlPYy1GMmF0MkVFdE9aQW9pc1N5TWwwQzlaek8yUURDTw?oc=5",
-"source": "wyofile.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-18",
-"title": "Wyoming approves first data center complex on state land near Cheyenne",
-"url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLTc5di1iNWFfcHhsVmxRM21DNTB3Um9aSlpQVVZxSy1YNTNrQXpkSDlhRnl3T3ZCOXdSYUVjNFgtYzMyWVRuLU44YllRUVpmQVVYalowdkJpSF9Wc0M2Ujk5S0VjS0dQOTNGRmdvWjBtZ2RuMHlHcWdZbXh3RXZSeWFuc094VU85OFZDV1Q1UXkwd2k4Z2Y4VWVQaXlaVjNmN0o4MFRMUFNYTWViTGZuNHdqZDFoak1BeE9uQWlFakxyb3JZSW9tOFlWcUZRdnc3UXNuZU1aNTY?oc=5",
-"source": "wyomingpublicmedia.org",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "Google Triples Offer, State Land Board OKs 70-Year Lease For Cheyenne Data Center",
-"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORkxPdVFaTXRQWWQtY2dXX3hvNzlHVjFSRDZtNC0yVmFzbFV3ZWlkOVhGaTZ4TXZDWWg1S2R3RTh6eElXc3h3NW5TQnZ0V2xZYi00bVo2NEl3OGpmVjlEVnRscXBrTDJiWWprYlhQNC1QNG4zVXpzbGRycVVrN1hnRi1mdzBwcWE4V1o1LTdBMWg5cUtfanppZGJqdzNSbGszekYtbWhGZFdLNnJlOUd4RHlMZHFUUm5EWDFpTw?oc=5",
-"source": "cowboystatedaily.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-08",
-"title": "Cheyenne Council Members Say Use Data Center Money To Save Historic Airport Terminal",
-"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
-"source": "cowboystatedaily.com",
 "kind": "Votes and hearings"
 }
 ]
@@ -1645,6 +1673,34 @@
 "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcWF5VFVmTnc0dUJ5eTFpaENSUGxCTDlwY2NmTkdVTlZxWW1Yb2Q4cFEtc2J0aUlicXlMUklkOTVDQl9IdXNpZVZJWXhxVERiUjdSVmRlN2pJYk5sM3BrMjFWV0NXSXNjM3hFLXd1RDR4ZTA0OVlLU0YyN0tuYjR1dElhTjQ5bWt4cXg4Z2JaNjhqUDZRemFYc1Q1SjlGUlhYV1NBYjln?oc=5",
 "source": "expressnews.com",
 "kind": "Investment and plans"
+}
+]
+},
+{
+"id": "philadelphia-county-pa",
+"name": "Data center activity in Philadelphia County, Pennsylvania",
+"county": "Philadelphia County",
+"state": "PA",
+"lat": 40.0094,
+"lon": -75.1333,
+"status": "In the news",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-21",
+"last": "2026-12-21",
+"n": 1,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-philadelphia-county-pennsylvania.html",
+"headlines": [
+{
+"date": "2026-12-21",
+"title": "Philadelphia - area data centers : Key takeaways for 2027",
+"url": "https://whyy.org/articles/data-center-philadelphia-area-2026-explainer/",
+"source": "whyy.org",
+"kind": "Other news"
 }
 ]
 },
@@ -4652,11 +4708,11 @@
 ],
 [
 "Proposed or planned",
-20
+19
 ],
 [
 "In the news",
-16
+17
 ],
 [
 "Approved",
@@ -4664,11 +4720,11 @@
 ],
 [
 "Vote or hearing",
-11
+12
 ],
 [
 "Opposition",
-10
+11
 ],
 [
 "Rejected or halted",

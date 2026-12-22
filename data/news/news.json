@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22 00:46 UTC",
+"updated": "2026-12-22 14:19 UTC",
 "items": [
 {
 "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWG90T1lZY0xwOS1LZXhVdzhLS00xdVpfSjFONkFPRmdwWnZvUG9GdlhoZ1JLU2l5UWpVcUk5N0txLUZKaFlPd0NTX1paQ1pLcF9Vdmtpc1FUZl9qUXp1ZGJ6YU1MTFFIVjgtblR4ODZNTjdDR1oteHRZdTRWS2tQM3ducUU1RXNCd3dYcl8tMnR2ZUxOdnhRUF9WQXpkSWQ1aUd6bEFaR1BGV01jcGdOZ3RLcEZhR1MxVmRhM0JNQ0cyUkNMMHEzdXNB?oc=5",
@@ -166,6 +166,87 @@
 "date": "2026-12-22",
 "country": "",
 "kind": "Openings and jobs"
+},
+{
+"url": "http://www.philippinetimes.com/news/279517714/senate-democrats-aim-to-tax-ai-data-centers-as-energy-bills-rise",
+"title": "Senate Democrats aim to tax AI data centers as energy bills rise",
+"source": "philippinetimes.com",
+"date": "2026-12-22",
+"country": "Philippines",
+"kind": "Rules and moratoriums"
+},
+{
+"url": "https://www.wdam.com/2026/12/22/61b-data-center-investment-could-benefit-jones-county-communities-officials-say/",
+"title": "$6 . 1B data center investment could benefit Jones County communities , officials say",
+"source": "wdam.com",
+"date": "2026-12-22",
+"country": "United States",
+"kind": "Investment and plans"
+},
+{
+"url": "https://www.wdam.com/2026/12/22/residents-voice-opposition-potential-data-center-forrest-county-supervisors-meeting/",
+"title": "Residents voice opposition to potential data center at Forrest County supervisor meeting",
+"source": "wdam.com",
+"date": "2026-12-22",
+"country": "United States",
+"kind": "Opposition"
+},
+{
+"url": "https://wcyb.com/news/local/carter-county-commission-sends-data-center-regulations-back-for-changes",
+"title": "Carter County Commission sends data center regulations back for changes",
+"source": "wcyb.com",
+"date": "2026-12-22",
+"country": "United States",
+"kind": "Votes and hearings"
+},
+{
+"url": "https://www.santafenewmexican.com/news/business/san-juan-county-citizens-group-pushes-for-data-center-moratorium/article_74fd719b-0e45-4d02-979a-bec17a8d7e86.html",
+"title": "San Juan County citizens group pushes for data center moratorium",
+"source": "santafenewmexican.com",
+"date": "2026-12-22",
+"country": "United States",
+"kind": "Rules and moratoriums"
+},
+{
+"url": "http://www.wyomingnews.com/news/local_news/cheyenne-council-committee-advances-resolution-creating-data-center-advisory-committee/article_c39955c7-8786-4295-a814-0643a2ab7487.html",
+"title": "Cheyenne council committee advances resolution creating data center advisory committee",
+"source": "wyomingnews.com",
+"date": "2026-12-22",
+"country": "United States",
+"towns": [
+"Cheyenne, WY"
+],
+"kind": "Votes and hearings"
+},
+{
+"url": "http://www.wyomingnews.com/news/local_news/as-data-centers-pop-up-across-wyoming-dems-want-to-get-rid-of-a-sales/article_afb807ca-9809-436e-ac2f-989e8c465e0f.html",
+"title": "As data centers pop up across Wyoming , Dems want to get rid of a sales tax break for them",
+"source": "wyomingnews.com",
+"date": "2026-12-22",
+"country": "United States",
+"states": [
+"WY"
+],
+"kind": "Other news"
+},
+{
+"url": "https://www.newsandstar.co.uk/news/26836713.plans-ai-data-centre-greengill-farm-near-penrith/",
+"title": "Plans for AI data centre at Greengill Farm near Penrith",
+"source": "newsandstar.co.uk",
+"date": "2026-12-22",
+"country": "United Kingdom",
+"kind": "Investment and plans"
+},
+{
+"url": "https://www.dealstreetasia.com/stories/investors-sue-nextdc-504691",
+"title": "Investors sue Australian data centre developer NextDC over 42 % share price crash",
+"source": "dealstreetasia.com",
+"date": "2026-12-22",
+"country": "India",
+"companies": [
+"NextDC"
+],
+"kind": "Opposition"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObnlyeV9xQ2NQZDhpOUhhXzRtT1lzZlJ3WTNFbDNTT3NvTUxGcllSVWZPYUhFMG11aDc3N0J1MFpjbFdPMUpZTHFOaVpkTWU3a3BTelloRG83YXdrdnZvd0s3RVFiaElyNEZlNHpJUjFkU2ZGOGNOaFcwc0RRSzh5eWdzc3h6NW1FUjVCSUo1YjV5bTFTbzVZRlFkUmhQbVQyYUtySGVTU1Jzc0kxOUJ2WnV5VGx1TVJqLTBiNnNHT1RMZDd1M3pLYg?oc=5",
@@ -1159,17 +1240,6 @@
 "Google"
 ],
 "kind": "Other news"
-},
-{
-"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxON3JlaHVJczRJQldqczN2VkhHRXU5MXBnUEExTlNLdEF1dlpzaWtwS1hQdF9qNFIxTlZaZkJySXBfem9tUzhCOXdVRDJFeThzOG1TQnlmVXRxdU9hTU1YRkctQjltWkZ2anZiTFRqNGlKN2psMkxfOFVVeloxZkFoT2ZJM1ZYWHhHYjlmVnczdHJJZ0JaVS1SNXM1UFBmbXAyR3NEd2VXYTlxVlpsWkV3dHkxMEFFcGowNHVBM2w5dGh5dEh2c3MwUmIwTGo?oc=5",
-"title": "Investors sue Australian data centre developer NextDC over 42% share price crash",
-"source": "reuters.com",
-"date": "2026-12-21",
-"country": "",
-"companies": [
-"NextDC"
-],
-"kind": "Opposition"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNVXVxNUxCZ0pjTmpxZ2VRVV9GTEZsVWNPUUtXWVcxNU5GR19SWi1OZnVvZzdtRkZIRGNoNTMtdzM2V3JHdjFScnFPbl81d2lGdUJ4aDNEZGdnZ0lUZWRIamRETDc5azlJV0VhMmVScFY2V2c0d0Q4VWdOX0tKem1FNmdGdldKc2VxOFJaWmRoV3JUU3lrOGljVUd5SUlURXRTLU93TEk3U1VoTWRaUTIzekVBdVhMd0pzWGlKVXQtN1d1bG5XMFpQR2RyVl9xcGI0T1Q4M1JzOVROQW9iTkhVdnJlLUlNVkhqVGNoeXVWUVlXVk9aeng5TjRYZzItUEpMandIaGtkZTlqLWNmZHpNSU16RUJCTkJqZkNrWVdVNm5jS2xaZHFtNjZzMnpVZVlKUFE?oc=5",
@@ -3292,17 +3362,6 @@
 "kind": "Votes and hearings"
 },
 {
-"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOd180TzFxSHRtcExKa25JTWdyck1RUlVqbmVSNktoUExxZlJUb2ktNGozUmRZNlZGUkt2UGpiVkdwclZTenlqUGY2R1NBN0pfX3hwNjByNG5CeXJyYU83aFhNczgzNkdKcF9UTVE2YmJ5aWpBajFTaTFUMzlFWkxNNUZHWHVOVTNfUXlfSGRYblV2U3lrcGc0TGRBa3RDd29CLXZTRXBkcm9CVFcwekp3THN5RVRvdmVFT0JYSGxWaHZXMkU4WU9LV1R1U1JaNUNEM1NPRWFtcXlHc09mV2lyWQ?oc=5",
-"title": "Cheyenne council committee advances resolution creating data center advisory commi",
-"source": "newsbreak.com",
-"date": "2026-12-21",
-"country": "",
-"towns": [
-"Cheyenne, WY"
-],
-"kind": "Votes and hearings"
-},
-{
 "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPanlJbXhsU1d4emh6bXFlTlpnSXBSaUQ5Wnp6c2pGaVpIMmNOaTVDZHk3enNsZ2sydFZ3RU9ZVFRsZ3l0d0JqaWdGeVNpQnFxaGJjVHdMckxGMWxqOUFjblIyYUJWZUZGYml5Nk9OOTVKdzR4TUh6eHNILU9BSVhMYWJOTDBES3RoYkJ5N1R3ejJBSTVpYWc?oc=5",
 "title": "Hawley Data Center Moratorium – One-Year AI Freeze Bill",
 "source": "meteoraweb.com",
@@ -3781,6 +3840,39 @@
 "AWS"
 ],
 "kind": "Other news"
+},
+{
+"url": "https://kicks99.com/2026/12/21/google-to-use-georgia-timber-in-data-center-offices-including-wood-salvaged-after-hurricane-helene/",
+"title": "Google to Use Georgia Timber in Data Center Offices , Including Wood Salvaged After Hurricane Helene",
+"source": "kicks99.com",
+"date": "2026-12-21",
+"country": "United States",
+"companies": [
+"Google"
+],
+"states": [
+"GA"
+],
+"kind": "Other news"
+},
+{
+"url": "https://whyy.org/articles/data-center-philadelphia-area-2026-explainer/",
+"title": "Philadelphia - area data centers : Key takeaways for 2027",
+"source": "whyy.org",
+"date": "2026-12-21",
+"country": "United States",
+"towns": [
+"Philadelphia, PA"
+],
+"kind": "Other news"
+},
+{
+"url": "https://www.digitimes.com/news/a20261221VL206/qualcomm-data-center-business-staff-acquisition.html",
+"title": "Qualcomm expects global job cuts to affect 5 % of ex - Alphawave staff in data center unit",
+"source": "digitimes.com",
+"date": "2026-12-21",
+"country": "China",
+"kind": "Openings and jobs"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUHhGOTdxbk5vRTU0UnBNWVpuMVlnS3ZrR0szeUVPUjlQeU1nUXFneWZlbzIwMmMwMl9rNGQ4YjlaalNKMmgwRlFHZDFucmFtYkR1WEJfblo2QnhVbmNPdktpbF83c3R6azNBUUtKTnJTZDB5Ny1XVDlIX3BISmdtcnJkWTVKU0wtZVc4X1pTZVNrUnNFdU55QU5odHVtT0pQeGF6V1c2SFJZM0lSMTM1ejRwVXBfOURmaEZLNFBQbw?oc=5",

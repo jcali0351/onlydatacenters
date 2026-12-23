@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23 13:59 UTC",
+"updated": "2026-12-23 23:09 UTC",
 "projects": [
 {
 "id": "carson-city-nv",
@@ -1296,6 +1296,55 @@
 ]
 },
 {
+"id": "box-elder-county-ut",
+"name": "Data center activity in Box Elder County, Utah",
+"county": "Box Elder County",
+"state": "UT",
+"lat": 41.6226,
+"lon": -113.0603,
+"status": "Opposition",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-22",
+"last": "2026-12-22",
+"n": 4,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-utah.html",
+"headlines": [
+{
+"date": "2026-12-22",
+"title": "Update: Judge will decide fate of referendum over Kevin O’Leary’s Box Elder County data center",
+"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hNF9nakFGZjZjQ2lKMHpyYko4UW1PY0FQWWIxSjhQT09oODF6UWZMeHhYanRrUU5SeDUzQXIybDJDTExLU3hTRkF3RlQ2akRHaGVaZ1RpbXZZRTNjNGNSVHo3ajFrMWpZbkU0X1Y1TmlaQy1LbGRZ?oc=5",
+"source": "sltrib.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Fate of referendum over Kevin O’Leary’s Box Elder County data center in court today",
+"url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYVE3YlFrN3lQUG54SmIyOGxJUnRxU1ByV1UtR1FTYVdzUWJ1akRDLU8yc2lGbFpDSi13NEVvZ0VMVUNRU0NUUnRvZDhMYVRCbnRpeEMwQ1lpZEZrQ1FYaXJRRTliRy1aMzNYYndtQnoxNkhwakI1b21xVXVLeEpWTmg2Z2MxOGRsNXBPM3JBRXRKbzh0MnJaaFJaSGwwNEE5a01xWU15OHlxLTF1ODJWaGN2NG5QeExXSGVzR2ZNTzRIV2NaRlYyTzZUNjhhQl9iQ2xXNkxn?oc=5",
+"source": "fox13now.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Controversial Box Elder County data center project lawsuit focus of court hearing",
+"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS09sWkZuck53MVA0aktLXzBWMnQyMndGWElFMHpoMF9xeGx2TmlnTkItRUtmNTRRaVVpeG5VWm5heTRLWjBEWE0xdk5tNmp6ZnFOcjdVZm1PVnRCRnFrX2taLUpGYWdxeTI1YTgtWUlhVWNnZVRXMHdsbkU2cjN5ZEhpaWxMcEFTTXRoMzZLTVZUcGxVdEh0UC1scGFfbEdQY3M1OFlISVE4OHpoQksyNzNtUFYtQkhoa2c?oc=5",
+"source": "ksl.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-22",
+"title": "Lawsuit spurred by controversial Box Elder County data center proposal focus of court hearing",
+"url": "https://cedarnews.net/newstasks/1322737/lawsuit-spurred-controversial-box-elder-data-center/",
+"source": "cedarnews.net",
+"kind": "Opposition"
+}
+]
+},
+{
 "id": "labette-county-ks",
 "name": "Data center activity in Labette County, Kansas",
 "county": "Labette County",
@@ -1334,48 +1383,6 @@
 "url": "https://www.koamnewsnow.com/news/kansas-news/labette-county-data-center-proposal-could-generate-30-million-in-annual-taxes/article_61cf7cb3-fb89-461b-a0c4-71f28b89baec.html",
 "source": "koamnewsnow.com",
 "kind": "Investment and plans"
-}
-]
-},
-{
-"id": "box-elder-county-ut",
-"name": "Data center activity in Box Elder County, Utah",
-"county": "Box Elder County",
-"state": "UT",
-"lat": 41.6226,
-"lon": -113.0603,
-"status": "Opposition",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-22",
-"last": "2026-12-22",
-"n": 3,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-utah.html",
-"headlines": [
-{
-"date": "2026-12-22",
-"title": "Update: Judge will decide fate of referendum over Kevin O’Leary’s Box Elder County data center",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hNF9nakFGZjZjQ2lKMHpyYko4UW1PY0FQWWIxSjhQT09oODF6UWZMeHhYanRrUU5SeDUzQXIybDJDTExLU3hTRkF3RlQ2akRHaGVaZ1RpbXZZRTNjNGNSVHo3ajFrMWpZbkU0X1Y1TmlaQy1LbGRZ?oc=5",
-"source": "sltrib.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-22",
-"title": "Fate of referendum over Kevin O’Leary’s Box Elder County data center in court today",
-"url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYVE3YlFrN3lQUG54SmIyOGxJUnRxU1ByV1UtR1FTYVdzUWJ1akRDLU8yc2lGbFpDSi13NEVvZ0VMVUNRU0NUUnRvZDhMYVRCbnRpeEMwQ1lpZEZrQ1FYaXJRRTliRy1aMzNYYndtQnoxNkhwakI1b21xVXVLeEpWTmg2Z2MxOGRsNXBPM3JBRXRKbzh0MnJaaFJaSGwwNEE5a01xWU15OHlxLTF1ODJWaGN2NG5QeExXSGVzR2ZNTzRIV2NaRlYyTzZUNjhhQl9iQ2xXNkxn?oc=5",
-"source": "fox13now.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-22",
-"title": "Controversial Box Elder County data center project lawsuit focus of court hearing",
-"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS09sWkZuck53MVA0aktLXzBWMnQyMndGWElFMHpoMF9xeGx2TmlnTkItRUtmNTRRaVVpeG5VWm5heTRLWjBEWE0xdk5tNmp6ZnFOcjdVZm1PVnRCRnFrX2taLUpGYWdxeTI1YTgtWUlhVWNnZVRXMHdsbkU2cjN5ZEhpaWxMcEFTTXRoMzZLTVZUcGxVdEh0UC1scGFfbEdQY3M1OFlISVE4OHpoQksyNzNtUFYtQkhoa2c?oc=5",
-"source": "ksl.com",
-"kind": "Opposition"
 }
 ]
 },

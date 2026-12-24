@@ -1,6 +1,335 @@
 {
-"updated": "2026-12-23 23:09 UTC",
+"updated": "2026-12-24 14:02 UTC",
 "projects": [
+{
+"id": "cochise-county-az",
+"name": "SpaceX data center plans in Cochise County, Arizona",
+"county": "Cochise County",
+"state": "AZ",
+"lat": 31.8401,
+"lon": -109.7752,
+"status": "Approved",
+"companies": [
+"SpaceX"
+],
+"invest_usd": 50000000000.0,
+"mw": null,
+"acres": 600.0,
+"first": "2026-11-20",
+"last": "2026-12-23",
+"n": 15,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-cochise-county-arizona.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "SpaceX data center in Cochise County faces appeals over noise, dust and size",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORTVpVEtDQjlmSzdwejh1ejIxTE1SQVBxRnJNaU1Nei10dmZPTV9OODlHcWgzQk1mTDcySzljWDFTZXNYYVItVXBsMFlqY0lXcWF0MUN1TUtKUTF6VGYtZm44dkJQVFRoNktSOVhhZ3NKUTktTFYwa1Y3Tk5rYlMyUlBBZ2dpTmNJcWc?oc=5",
+"source": "ktar.com",
+"kind": "Environment"
+},
+{
+"date": "2026-12-13",
+"title": "Mayes says Elon Musk’s secretive involvement is cause to reject massive Cochise County data center",
+"url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVG94d08tWDg4SzVhZDh4eGxMdk42TEtJeE1yazlGWXRYZEpOZ0tkSnVUZVZXb1N6M0N1QmsxSGV1WDNsVkpDVldEb3U3cFowVGRUeGdoZzQ1TXZZeUJfQnRYZEU0dnpfeEEzWHNHUlFqb1FzWlA1QUp3d3dGUmdTX2RSV1JsZTdjT3dscllNdURoQnc4T1pTTmhxZjN5VllaMURyR2l2b3Aza0Vfc1NmbkQycWQ0ZjdRaUZOZ29naE9zajVsZjhzWWJoV2tncGdRdW0zVg?oc=5",
+"source": "kjzz.org",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-12",
+"title": "Cochise County planners approve SpaceX data center despite protests",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeGwzY3VxRkh6Rk5nTkdzOW05YUtBeGlyRFNjUUpXSGRsakp6NFI1WVRkS05tc21vS0htd0c4VlB1cVRKdmFwVjF2c0pQdllmMUtnNEZpYk8ycHM1Q0tWdFJfZ3VkOEZTNkdXSVlTNzBHaVJBQV9ueGdxMzZkWlVhSnhITEpEYmxEVXhyOEJGZmI5cUM2eVRFR3N2bUdud2hN?oc=5",
+"source": "tucson.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-11",
+"title": "‘This is the place’: SpaceX data center moves forward in Cochise County",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbTBQZmtFMmZsYWRsT000LUVqbUhRYk1uR2xCWEhYYzhEQS1iMDRRd2REQlNabGlydk9hU1FoNHA2Q0REOEp3MGhMYk13MFRnOGl3Zy1oOWxLeUkySEZ0QnltWjV4ZHdtbTR1dUQxVkkycDF6RS0zZjZIajNiUWN3V3czVUdYMkhKMHBZQjhjaHk4dHlISWNXQ0tjb1lGbjRjZ2pjRFZXYS0xczF6aVhXMjh3?oc=5",
+"source": "azpm.org",
+"kind": "Other news"
+},
+{
+"date": "2026-12-11",
+"title": "Cochise County Approves Zoning Permit on $50 Billion Colossus 3 Data Center near Willcox by SpaceX",
+"url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVlFWOE82QlNBY0R4SHBoLUVVeGlTdFNPYVo4N1ZRdUdIWTRzZlVpTHdueUlacFRGRndiLWk4WjdYOTFULVlSUzdTNGhlVXFfMW9OU2hUbDF2ZGpVMUV5bWsxdThybUhTeHEwMVg4UktVcGFLc3RfV0R5TjRTMm1PdDNMV1BmLWUybGNNak1ZckZJVTF4YVpfVVBTVEJldkIyV3NJVkViZml5MmlZcWFVSjh4UExpTE5Db3E0YURoQjBlaXFsRVIw?oc=5",
+"source": "constructionreviewonline.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-10",
+"title": "Cochise County approves SpaceX data center near Willcox after tense 8-hour meeting",
+"url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWXEyMGZ5THJSR2xkWnA1YXlmWGQzcTJkMWN2Z1dDOV9fUktJN2ZLUlZPeC1fQ0QzalNTQ0licFl4Z0Zlck9kcDBKTjhFUHp3Q3lPNHY2X2R1ckJWZzJMNG1YOWpGV2RwY2I2Z2NRbGN1NDZFQVlaOVZ6M0pqOWI2QUY4bGZNTFVueHRtRXA5UGt6N3hObjRNY0xaMTg4TW9zUUxaTWFrMVVHUGVXTnJObTg2SGFUZw?oc=5",
+"source": "abc15.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-10",
+"title": "Cochise County approves $50B SpaceX data center in southeastern Arizona",
+"url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONVhETEM3d1lVaENyUjVybXdfWTYzcU1hUnlKTHNIcjdVRF85VlBhSnMwenBLN1ZQeVNvZkFUSThkbzBlclR3ZFVWRzg5LVRIeWdWcmJJYThWcnJtVjdTb0ZLQ0NCb1NmeWlJWVlidXhMVy1MeVYwTzNIM2lTYWdxMDVxRmFVNlFfajFfYmNxWmU0UVRoSUpKeXJZRE9EdExiMHZ5ZTVDM1FXaVpmUUFoTmpRS3JtSHdzY1BHS0wzRlZXa2xNZzFIZWhXVlBFZ09BUzFFbVdvSTluQm1kanhPLUE2SUZfRkV0?oc=5",
+"source": "12news.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-10",
+"title": "SpaceX data center campus wins key vote in Cochise County",
+"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQU2VDS2l0SFlMMk9BWTZNZUVwZjdFT1pTYl9MZU50Yi1WWmJSaWNsdG9ITzd0aTVubkN2YzQxZ2pudGpBbTQyMGo4WGFaVlNkOTg5UkFlbjJ4ODV3SkFNOEphWFRYaHRGUFdvZFY5TXpUenpDNmVrQUNNRE80Ml9GQ1otQ2dNMGdOdUNqYkdQR09MeVhoa2RIWDNJeDBaejRHaUZPZk15djNFTFNWU2lRcEVXcWRPeXNsUW9nNmNNRENUcmE5RmNHMjl6ZXFtUXFodG1NOU1HNFoxcllJY2ZSbw?oc=5",
+"source": "kvoa.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-09",
+"title": "SpaceX data center vote: What the $50 billion proposal could mean for Cochise County",
+"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPOXBQOEcwZGlNY0hRLXRXaXBBOU1ZTkhxdmQ2MFJ2VVk5aHZWZDEwR2RRT1pkaEN1ZHY4cG5DalhtMDJrMEV0Vlc5aVN4SDRVcGJ3OGZjZWVhU01ObnJTZmFKLUZleVlVUl96ZjFpZGtmQjZhZGlOSG9SWkJ3eFpxTVQ0T3dKWHVNS09VdkpMQkh2R0tyal9EcjFNbThRaHU4SjZnVjk2NHp1SGpVcVp0eXBnT1Y5LWp5UUc3LUJsNmYxeDhGRnJ1UWR5TFdIQzRZWlZDS3VQWWQ2WWtCSWdmZVF5VmRfQjRKOUtSNQ?oc=5",
+"source": "12news.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-09",
+"title": "SpaceX's data center proposal passes key vote in Cochise County",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzZfQVdoblhnMUZaS21NcVA3aTZIazcxekZtenJ3X1pJNW82RHlGNEFuUEdGZVFNS0IyMkd1SGFYM1ZpMWJ1OHZsSlVoOWszU1I0ZzlwTzBGeFB4VTBqYmNIVTJHQUVaRlFxTm1ZM252d0swTWRCT3hydjRjUFFDckpvRGliVUlyT0NuZVhUY19OUQ?oc=5",
+"source": "abc15.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-05",
+"title": "SpaceX asks Cochise County to rezone another 600 acres for data center project",
+"url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZ0YxVkc1N3RDdTFueGhGWDlIM1JuaE9vZkRkRWgxOEtUY3NOc2lzdldlM0dXbGJTeFNJbXlmNkxzMDdoRmhUYVlIck9uZjBxVGVSOU1mN3RXNHFVUVgxc2JEUGNhc2hFXzFlR3hUMEd1OF9DYWZSbnl1VDA2TzNSSUlrUGpfMHdYTHJUY2lpVGdFSHdybkhTcVA3ZlBCckhsbkRRX1kwM1A4SGlv0gHAAUFVX3lxTE9YZEJhNXgxdHp0SU15U0VrRG9jOTdSVllnZjB2czFvOXlCaEhBMk5sOGhEQThBUVNZY2ozbVNkdEI4bHVQOHl3OUZLb0dhZG53THVPUHJwY3VjMzk1UW42Q1U2NjZwMWZXOUtJNlhFVmtpLUUzZU1CeHdGdThmRVU4ZnowaEdfSDJVdGRNV2N0WFlYMUp4dlA2d0Y3dDNRcHFXRF9Ia2lTQ2hyQVVoQmpvMzI0cWJqVVI3VmNRTTRQXw?oc=5",
+"source": "azfamily.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-04",
+"title": "Watch live : AG Kris Mayes hosts SpaceX data center town hall in Cochise County",
+"url": "https://www.azpm.org/datacenters/2026-12-03/watch-live-ag-kris-mayes-hosts-spacex-data-center-town-hall-in-cochise-county",
+"source": "azpm.org",
+"kind": "Other news"
+},
+{
+"date": "2026-12-02",
+"title": "Cochise County supervisors respond to attorney general concerns on SpaceX data center",
+"url": "https://www.kold.com/2026/12/02/cochise-county-supervisors-respond-attorney-generals-concerns-spacex-data-center/",
+"source": "kold.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-11-27",
+"title": "Planned mega data center in Cochise County revealed as SpaceX's Colossus 3",
+"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaV9IbHRydmhQMEZmcVFQWXU4OFEteWVuT2pUV01WVUw3dE04ckVSblRvem1lbFhRZ01WYVZOWFNpYzVBUHNFNjBiV3JMbUFlcWZOemFuVEwteUNmMXRTVzlCMjFWZkxIejJPcHM3d2tLaE9Ba09hdHZaZU9FbS1URU51aWV0cXVhbjhxcVRBTVYzTXRTMWs4ZFJTUFlkVXdtSEd5aHNRNW8wWUJMUmN1VEk2WG8?oc=5",
+"source": "kjzz.org",
+"kind": "Other news"
+},
+{
+"date": "2026-11-20",
+"title": "Cochise County chair reveals what SpaceX promised for $50 billion data center",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRjRTOFYwZlNDQ0lNQzgyeFA0dTFHRGtYcGNfRE1uVnRxYUlLRDRqWUdfbTNjMS1hbWVTSC1Ldm1YTGFMNmttMjdhNE1XOHJTY2tCclU0UkNsV1pzTUFmcFNCNTZ5T0J6Sm9qUm5EdzBIZFZsd3NSdGFOeDFwS1ItanBSVFRCdlZ5MTJRal9wU1gxUGZ6Vy1fbmJHaUQ1UGVGdnlMWTFHSk0zci1NWXfSAcIBQVVfeXFMTUhOTE1FVjBfb0hVWVF4YUlPbTRsUmg2RVJxSnFiUDA0ZWp3WVo0WDlHQXh2bkpkM3JKejVNb1J3dHJzWVlnaElwTG9pOXk1UEFZUnI3MThnVmJRR2pPX0ZLYnZDZ281SzVqZ3o1VEZhd0dxX0VkU3B1MGhPR1RNNWw2MTVSeWs1VDQ4aEVWeGlLNVdTWDJEdGhUX3RXbVhuYVJiaTZNci1zRWY4WWRJbTd5UFpuUzFNeVRsYXl1Zy1makE?oc=5",
+"source": "azfamily.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "loudoun-county-va",
+"name": "Data center activity in Loudoun County, Virginia",
+"county": "Loudoun County",
+"state": "VA",
+"lat": 39.0812,
+"lon": -77.6389,
+"status": "Opposition",
+"companies": [
+"Vantage",
+"Vantage Data Centers"
+],
+"invest_usd": 344000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-11-18",
+"last": "2026-12-23",
+"n": 12,
+"sites": 103,
+"ai_campuses": 1,
+"page": "data-centers-in-loudoun-county-virginia.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Loudoun County Faces Fourth Lawsuit From Data Center Developers: Report",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcFQ3Y01nSVZ1SGxlTUdGbkNndjRGN0VzWE9sbUZ4elZMNXlfaVhhSHBiYWtiUVB3WUNDckFDRUtlRFdfdEJHcmxVOXI5bjBJUGRyZURZajBlOUc4Q1huc2kzY1BKUjJmQ1lDRThlVV9LVzlQRXlSM3Y5aE1BeVExSjUyZjZhTzF1clhob0V2LThJMUpzanJfZ0V6eDhWb2E2RUV4aEdvS3gyd1Z0aHlZWDlR0gG6AUFVX3lxTE9mLVZOSlJpQmNRLWYxcG9JdFFXb0VxWmZYSnFmM09wQWlHeDdmVkNJRVFtN2REZ2pDMkV1SHBhUlFZcVFYSTU5a3VlMlBjLUNTUmZZd0RIcS1hQlZVZDQxWFhNbWNoN0RNQXFnUmV4T05qaE1McFpwc3M2aGpDZG5odk9rUGNDTzhYdW8xYWNWSmNfY2REbE9HLUc5WFo4ZF9FdWx3VTN5SXVhWU9rdm9FdS1KenlMNFlzUQ?oc=5",
+"source": "patch.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-23",
+"title": "Loudoun County Residents File Class-Action Lawsuit Against Data Center Developer",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNZWZ6bHBtMDU4amVmanlBV3NLZzdVQTAwekRSOHk2RUd6VzQtMUk0VmFnQ3dady1fSWR6MUZfVnRIemhyU2hFT3dGeUFfalFwWmR5U1d0bG9JSHpCekRsZElmMXJoV284M29PaWZLdlVHOWtDMkJlcWloc0syQ1pSRW85TVJuN0J4X1prRGZUVmRqWkhzWkhHczg5RnQ4TWJ6OVU3Q3VFQmNxN241dHFHRGV6a3ROTzBsS2dFQksyS2MtckJxVXJ1Ng?oc=5",
+"source": "northernvirginiamag.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-23",
+"title": "Sterling residents sue data center developer over gas turbine plant they allege was built in secret",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNREFod2JTNlZSblZOQzYzTUJmdmpOVlBpM0JENEtRS0JtWEQtdnRZLUNnMl9rdlpkYWZGbnUyRkEwSkVWQ2g4cWhiUW5sNTF5OTlSZmE1S2w0M2Jyb1VPR1loM2ZXV0F5aThPODVyb2hFbmdUUHFVal9nbXlnSkpyUzJ6RE1rVF9JNXMzTFMzalMwVmUxVTVlcDNQNEUzdw?oc=5",
+"source": "bizjournals.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-22",
+"title": "Vantage Touts Noise Mitigation Improvements at Sterling Data Center",
+"url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNV2M4YVFXLUdRWUNFWmJ1Wl9sMkhVbTN0QWxyQ2N6M3lHRXVnSUZ5MlVHb3VhRXNJRmZITzZvV0VHT2ZPS05WOGo0M2swa3lwaVNmWk5ucjY2bU0zelJXZHJVa3VkRy1vQ21mZTZhT054SXNaWDZ6NU91Z2hhNGZZRnlzeUMyOGtOSEtMVUFORWtVX3UzYzdEbWowOS1CWTZONEdlc245ZndHV29WUVd1UklyaUJ2bjROYU5ZZk9fMTA4VG1CUmtzRzZzMGlLSkQzcFA1SEl2NUhVOFVNNHRiQi1hVQ?oc=5",
+"source": "loudounnow.com",
+"kind": "Environment"
+},
+{
+"date": "2026-12-22",
+"title": "Sterling neighbors sue Vantage, claim data center hid plans for gas power plant",
+"url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQZmlxUThCRE9mMGNDTXlqOUU1Xzk0SUJvT25BZ3NUb29jckk1ZlV0N2U3d0l5MWNIUTBzOU5QWWNYb09NWWJPc0xlZXMybVZueTFBRi1EWTBiVUpGby1mdFJBYTVNYU1CdmU4ZUdYZFdRRWd4cVBjN3FlaXhNZ19naUtOcjNqbi1RZlhTZzZsaFdJcHRWa2J3WFFRcjZVSk42VTliRjJMdVNRQjNtRGswaUZkSlp1QUZLVlJRTEx1bVl4QUF6anU5OWNlQUcwTVdLT2RYbzJ0RjFtalBVclRlMjJVd0dwX09BeWZ6dHlKcnZxeGFwX3pz?oc=5",
+"source": "wusa9.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-22",
+"title": "Sterling Residents File Class Action Suit Against Vantage Data Centers",
+"url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNcWhOcW5BY1lEQU41OC1tSnd2UWV0eC1waHNqNTFSQU5URXVuRUp1MXAwUmJoTlJGWHNIZjBIbmJyemxicWtDQVhSaHQ1NzZ0eGdYcUJRTGdObzlTTG5NeUNSYTZKcEFpZHlCVm81aFRFMmJzYng0aVY4elJZODBCYnhvVXlhUXZCMmExdG5ycDY2MVl1T0tRcGtrX0JMUE1ld2ktemdrdDRhanNmT3NSQ29wbXl4d21YMUdqWHNxTGY2NS1yZU5vSkZQTl9FWmFXajhvWVVGWktOV09DSDhOSUlaRGx5Ujg?oc=5",
+"source": "loudounnow.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-21",
+"title": "Lawsuit filed against Loudoun County over 12-month data center, substation pause",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdjNtMUlhdE8waXFYS1FyNzI0Mno1N3FXY25sMTE3N2JBVjlJNnhlT0ZxSDdFb25rSEl4NmVYLWd0bDlTQUtNYVMyNm9UNDY4djJGSWlQb01UVnZZMG5jWGpZMFJqdkhPMDR6Sm9rbXB0RGZkZ2RILWM5czNEUHRkbGduaVFjYVhYT0o5dVNqNExJczVSMHk0aEJuU0xsTlhUU1J0bGtiZHRCRW1kelE?oc=5",
+"source": "bizjournals.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-18",
+"title": "Loudoun County Data Center Pause Faces First Legal Challenge",
+"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbWJiNFZHSnc2Y0Q5OGhwQVVLaFNieTF3aWlhZUpOWHpJd0Z0SUs5MnptbHZVTW9kamZ3Y3U0M1kwWHlaNElZejhGcHk1dENuVW1nYU5BWUhxalpSY0tZd1dKXzFXRUEwQUEzQVVmbERjQWluOVZtRkZjZWVZbUZjVDItUXJLOEh1czViLWhLUmhBdmgzdThrUzh3aW5JTEFucVVUbWZQdWU3dw?oc=5",
+"source": "bisnow.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-17",
+"title": "Sterling & Wilson Data Centre Appoints Manish Singhania As CFO",
+"url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUnNKX2l3bXR0UHRQT2t5NkJwaUxEMlFNako2TEFyZ2RLWUxqeGtLNEZqaEFPa2FCOHNBZEpuNTBGa0VOMkFMRENOS3hQUEtiaVR6N3NPZGc2YWNKd21TeE44QnBfOXBpUlR5cWNhLU5GLTVxb1RyMWtaVW1VUzF5VUtKS21Ta050VlpsZkxndGJzNllaTXdOYWNpNTRJTm92NW41MkVwekhJT1F0bXdHTlFxMTJXWU5w?oc=5",
+"source": "tradingview.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-02",
+"title": "Landowners sue Loudoun County for $344M over data center , substation denials",
+"url": "https://www.winchesterstar.com/winchester_star/landowners-sue-loudoun-county-for-344m-over-data-center-substation-denials/article_ceeaddab-91e3-5b1f-ba67-6831cdfa1544.html",
+"source": "winchesterstar.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-11-20",
+"title": "Loudoun County pauses new data center applications for a year",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVjZ3QzhhQk1KYTJuQ3VhblpYcFVKRFBrX0JjaGxwaWhCeVpVb3VNc2s3aVFXMFhvQkkwZkRaVEZaMVZ5WFpqSkRwWW91YXM1UV9OQ3Q5aTBxMjN4VV9GUUJtMHFnRWRIQ3lzTmVrc09wcFNlSkE1aHV4cWtMekFsa0NJTzM1UXdpWWtTWVpnUVJRZS1lQXpRcUYyUi1UenFqYy04?oc=5",
+"source": "virginiamercury.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-11-18",
+"title": "Virginia’s Loudoun County officially adopts 12-month moratorium on data center development",
+"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONW8wWjc0TUpxWW44Ty1oWkRhRmFvY2ZPUHhMYW1hQXU0MW5sMTRjakJneXVDT3p6STNVcEljdzk4LTBTRlozeTZuT2hIT1QtWEF5WGk1R1o1OXV6VTRuaXJlNWtPTUNnYlZnQjkxSXR0akRxYkI2QXpJZ003NDRPVHJhZ05qbzcxMjRETkQ3Y3RDanBvS3EyUF9IS2VTODV4TzAxMnZNNEhuZWYyZTI0NDUyNlhoZ2lPQ3JqUW1fSHRiREJ4blY2Zm5rbXFNdw?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "hennepin-county-mn",
+"name": "Data center activity in Hennepin County, Minnesota",
+"county": "Hennepin County",
+"state": "MN",
+"lat": 45.0061,
+"lon": -93.4752,
+"status": "Vote or hearing",
+"companies": [
+"Cologix"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-11-19",
+"last": "2026-12-23",
+"n": 10,
+"sites": 6,
+"ai_campuses": 0,
+"page": "data-centers-in-hennepin-county-minnesota.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Data center water recycling project receives $325K in funding - Minneapolis / St. Paul Business Journal",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGtMOGEzczJEdXIxRi1halpveEt4VG1McHFXUnN6T0IySDNTZXFURVdmcnN1TnpBVmg0Z0phQ0hJWmhpM3VRcWN0NEI0d0hqdDctSV9LUWh4NkNxeGpaZ09PZERSQjQ5V1VRMFBMZ0xtcmE0eEFEQmE2TTJUZldqVTNVWTFDSF9tN2w0U1JLaVBmYzg?oc=5",
+"source": "bizjournals.com",
+"kind": "Water"
+},
+{
+"date": "2026-12-20",
+"title": "Minneapolis City Council votes to limit where data centers can open and how big they can be",
+"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPaVhjLVB5MzE4aE45NHJzODlWQThCQ2pOUmNUYW5rNWs2VnhpMDkxY0t3Vmd3XzExa1k1cEh2eXJNV0E3RHc4bkpqMExOVUtvMV9ua2l3M3hIVkk4MUNuMXRkMEdpNS1jOU9YOEZ6cFNTUWlBU25idDJqSWRaR2RNWEZfWWxCcEZ6dmJ4dlpKSGZyS2k0UUU0Tm8taG03MWRvSHFiajREejhOMUNZNGlNeWxhd0J0bUFPc0dNMVJDREFNdUluME9XVDBpWlFXQQ?oc=5",
+"source": "bringmethenews.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-18",
+"title": "Cologix gains approval for data center outside Minneapolis, Minnesota",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNGphUkZGQ3ozaFJFTmtoQUY1M3Nyb1Zic0dvSXk3MlVVX3A0UGU0VXBqOXFRdzQtMmlnY3V0RkJONVUyRkstOVRoLVRWV1YtQUUwWXJ3ZlBSaHhxY05wMWZzNngyLU1BVDJQVkptOExfSW9nYUVzZ0JhWVg4YnlKNEY3MmNzbGh4RWRsOURJR1VOUGk2bkdqUU5xd1pqTXhPTksyYkl0RXlZYzd6bURpRWRn?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "MINNEAPOLIMEDIA NEWS | Minneapolis City Council Unanimously Approves Revised Data Center Regulations Following Earlier Mayoral Veto",
+"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcEtwbDh1dWw2Z2szcUg5Y3JmTlJaMXlHMHVDUzR1WmY2Vk5xdTlRYlhNZGNrTW9CelJOdmI1WGx0YUFWd0swbjNMb25nUzFmNnUxcklCQi1BNkxNV0daYk1nNnljUFU3TDYxUHdHSU9ZUEoxRjU0WXRXcnRYVnFsdU1wd0Z0cnJwSlNYOE10YUFQUlZ5ckRhMDVuVmozSnNEbHc4U1JJaHZKc2VpUTZ0c1IwOHc2ZW9jUGx2M3hJelc2dzVt?oc=5",
+"source": "minneapolimedia.town.news",
+"kind": "Approved"
+},
+{
+"date": "2026-12-17",
+"title": "Minneapolis council unanimously passes revised data center regulations",
+"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSGdNTXNZRTVERWF0cmFtbUh4THQyWC13OHM4T0RNM2NZR3hXUWQwUC0ybTVJbHhWMWtQaGRGVXNoWXRUbGRCeUxIem16YzNtNTBVbERPbzhGNDR2Nnl4NGIyQ1RXWU53VnZFaURQekdNSWRGRFkyWFlvNlB6RkxoWEozVk9uZm5aOTk5TW91a1MyVGFxRTRkcWpBSXVoZnowcmpTTVpTQlFNYTFKSERCaU14UU4?oc=5",
+"source": "mprnews.org",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "Minneapolis City Council approves new data center regulations",
+"url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPLU5Nck9hSzZMTXl5Z2ZucDVtZTVnaEJJNFZxS2hNbUVyQnF3QWJkeUE5bFVxQlFXWEhNakNIOUxaV3QyM0NaZEY0dnl4ZF9Uc2lrR2xudDBCWVVuMjZfWklXSDFhRWszWEVKNmRZTnNKdlZKaTlndFpGblVJOUI0N1NuNWZnM0hMMlJneUwxekcwNGppTm1BRlM1MUdDbUE3RGdEVGEzNVJYOWtTcGE3bkFKdjR4bzZNek5yNjVGRzRvb3hDRGN2UGJXbHBlc1l1bWxVeHVqSlB5eXdCTnRZ?oc=5",
+"source": "kare11.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-17",
+"title": "Data centers face new regulations in Minneapolis following Council consensus",
+"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOY01YckktMHBjLWpJTjJOTkFkdGZaLV92SUFDbEo0TTVXRmJUanRKY09NTk1IZ1MwbXc2d040bzRmRG93bWxic0dyRUlzWjJfYVJNRFRDdUdpQjdTQUVkTkJ4bzNlclJCNW95RnBCaUVrbEJvbGhkcHJrd1FjQ09Dc05xS1JMQkx5RVFJTjNqSE9vQ0NvOVRoOE5sVU5xZGZnRVV2LW9HNDE0dU5kSWpaM2ExQm5rZ2s?oc=5",
+"source": "minnpost.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-17",
+"title": "Minneapolis City Council unanimously approves data center ordinance",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdTl2YnoyRnp3VUNTNWQ0RzRQdnd5SS05SDA0c1QtLVduNU56cUtlVzNveTNJWExBRXRldTlUR2dZVEhQbkNKT2Q1RzZib2pDT2FoZTR3dVctWDRPaTVhTTBlajE2eFpMZnNOSU5LT3UwdUo1VVdUSW1LUnRubVNYNW8zWWwwTWhrM0x5dWhfTDZQeTc4TWhEdVVtNkd4bU9RYVR3QTk0bw?oc=5",
+"source": "kstp.com",
+"kind": "Approved"
+},
+{
+"date": "2026-11-20",
+"title": "Minneapolis will try again to pass data center regulations next month",
+"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczdfdVZOekt6NzBrM1lrUzNZcjlKSkhuSVZRSVllWU92SFpvNmJ2UDNHYWxBamRxUWhyYUZNeU9SZkdXUnVVQW1pSl91dDBSTFV4WFlZckRIbzhRMjVJX2ZDZGlHbzRwQkI1cEtFNUN2N05yenhYYUlfaHJsZXpnVnlwSjhlUGtZYlJJUkU1cmNNbWVxcEpHMWFPOVhhX1VYUUtPbG0yblhKOUpjWEJhSl82Q3A0MHlpWE1TR3hB?oc=5",
+"source": "mprnews.org",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-11-19",
+"title": "Minneapolis mayor vetoes council’s data center ordinance, denial of his police chief nominee",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONzVpUDJiaTNVNnZkUmVCbHBKZWVTMkZhcm5BbzBpNThMMmNkZEtJWEdOZGpYQUZGQjNqb1NCNlgteTBldVRNQnBxTk5ldW5DY09OUDZUQlF5bkQxdHhQT2Y0VWlNUkM0TVhPSFR2MzlBMmhoRkpxUXZ4dDBzOFVrWGpwZW12OTZjRlVjUjlfdC1xbEdyb1VPZGk4T0ZVNDZaWk1JUTVwSVhmcS1EUHd0Q3BOdGRUVUk1aE0walJHdElJRjVCeTd5VA?oc=5",
+"source": "mprnews.org",
+"kind": "Votes and hearings"
+}
+]
+},
 {
 "id": "carson-city-nv",
 "name": "Data center activity in Carson City, Nevada",
@@ -219,6 +548,55 @@
 ]
 },
 {
+"id": "chelan-county-wa",
+"name": "Data center activity in Chelan County, Washington",
+"county": "Chelan County",
+"state": "WA",
+"lat": 47.861,
+"lon": -120.619,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-12",
+"last": "2026-12-23",
+"n": 4,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-washington.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Chelan County Commissioners to host data center public hearing",
+"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPM1JRX0kxTnhPeWRRdkQ5a3FHS3VtdFF2RXg5Y19PWkpCQ1FBczVFTzY2VzMwTEd1YU1iRTBJUEsxUWlOY3UtVHZ0SVBlbnJ3MUZjeUlRaUJLZjU3Y3VYaDNvX05mQWJNS0FRSWVWUVhkMUx6dGsxTEswOW5wYjh4NjJKaUllbEtDNS1sRm9nT2N4MXd4UmlFOGN6N1lvenlPLXpqRjhKelVtQVktWENfYzcxWU9waHJ4RlQwMW1VaE5STVpSckc4QXhqS1ZhZUtpY3F5RHFCdUpMNUhlY1hKOQ?oc=5",
+"source": "ncwlife.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-23",
+"title": "Chelan County Data Center Rules: Public Comment Opens Jan 4, Hearing Jan 19 At 1pm",
+"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxeXpQcURiZ2hrajNuQ2ZRVUJhNnNoNC1WdGw0Q0ZZNVduNWhTaHVnV3dtQTlWbnM0S3BoZURZTk5sYlhfZHVORFo3WGZqTU50Zmt2UGtB?oc=5",
+"source": "kpq.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-16",
+"title": "Chelan County eyes interim zoning controls for data centers instead of moratorium",
+"url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOMFB1MWZsUDlNeWQ5X3YzYVo1RG5kRmtSYjhXQUJIT2t6M1h0NUVIMlE5ZnpxU3FjbUtrNUlVak9kTG5VbE56VFpsTFJEM2UzbFhaUGNrSEhfY2Z3dTY1b2l5aV9JZlJoMGE3dkkwT1FCSjVWTUUxZEVIbi1LZkpvMFlnUHd6MHRTVzIwd1FNNnJJaU8xMU9YSWtWRFZ0OXFyaXFqWVVsQkhJbEFxa215bk9SXzMzWXVfM0FzTGQtem1BaGl6dWhDcWhCZklGVmU4YzF0bXNkcVI1T29yYVRMYnV5S2tEaHR1emZFbkVDT1VEQTMtb2s0Y2lXeEdRRURfNDY4X1Bldw?oc=5",
+"source": "yoursourceone.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-12",
+"title": "Chelan County commissioners to discuss data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNmI4RWczMklmR2o1b1BRU1dkS0d3c01odTFYVXBYWFRwWG5FOTEzQWV3NUdZUnlQSXVGcV9Hb2k0VXp0X0xGWnEtMktBQ3FlazgzUWdLMHlDV0E2aHBGZHhVSXNaenR1dG12TXpSRzFVeC1xanBBb3NpanQ1SDNKelR2b3EydF8xY2RxVVVZU2w1M3lseGtUcElxU3ZTYnpaRTVJUzhVdkxCTnpRempsZHNVZkNuUjh4bkphRWlBSkN5OWhsdENoVW5pa1ZkeFJFU1YwTDhDUVd1RUtyc2c?oc=5",
+"source": "ncwlife.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
 "id": "roanoke-county-va",
 "name": "Google data center plans in Roanoke County, Virginia",
 "county": "Roanoke County",
@@ -259,48 +637,6 @@
 "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPR0U5UWNGcVQ4T0lVQVRpeE9mSWZINlVRMURDdjA2ajIxV2lBVE01N2dyYi1OMllGWnZJMVRaUktmdzFPem9nTEl5TmVTdG9CVUxNeXdKa3o2Q0lZNWdFdGdkWVREY3hkQUZyV2tjQThvZE93cjNMQ3FES2llbnpHV2p1aFRFc2c?oc=5",
 "source": "roanoke.com",
 "kind": "Investment and plans"
-}
-]
-},
-{
-"id": "chelan-county-wa",
-"name": "Data center activity in Chelan County, Washington",
-"county": "Chelan County",
-"state": "WA",
-"lat": 47.861,
-"lon": -120.619,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-12",
-"last": "2026-12-23",
-"n": 3,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-washington.html",
-"headlines": [
-{
-"date": "2026-12-23",
-"title": "Chelan County Commissioners to host data center public hearing",
-"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPM1JRX0kxTnhPeWRRdkQ5a3FHS3VtdFF2RXg5Y19PWkpCQ1FBczVFTzY2VzMwTEd1YU1iRTBJUEsxUWlOY3UtVHZ0SVBlbnJ3MUZjeUlRaUJLZjU3Y3VYaDNvX05mQWJNS0FRSWVWUVhkMUx6dGsxTEswOW5wYjh4NjJKaUllbEtDNS1sRm9nT2N4MXd4UmlFOGN6N1lvenlPLXpqRjhKelVtQVktWENfYzcxWU9waHJ4RlQwMW1VaE5STVpSckc4QXhqS1ZhZUtpY3F5RHFCdUpMNUhlY1hKOQ?oc=5",
-"source": "ncwlife.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-16",
-"title": "Chelan County eyes interim zoning controls for data centers instead of moratorium",
-"url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOMFB1MWZsUDlNeWQ5X3YzYVo1RG5kRmtSYjhXQUJIT2t6M1h0NUVIMlE5ZnpxU3FjbUtrNUlVak9kTG5VbE56VFpsTFJEM2UzbFhaUGNrSEhfY2Z3dTY1b2l5aV9JZlJoMGE3dkkwT1FCSjVWTUUxZEVIbi1LZkpvMFlnUHd6MHRTVzIwd1FNNnJJaU8xMU9YSWtWRFZ0OXFyaXFqWVVsQkhJbEFxa215bk9SXzMzWXVfM0FzTGQtem1BaGl6dWhDcWhCZklGVmU4YzF0bXNkcVI1T29yYVRMYnV5S2tEaHR1emZFbkVDT1VEQTMtb2s0Y2lXeEdRRURfNDY4X1Bldw?oc=5",
-"source": "yoursourceone.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-12",
-"title": "Chelan County commissioners to discuss data center moratorium",
-"url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNmI4RWczMklmR2o1b1BRU1dkS0d3c01odTFYVXBYWFRwWG5FOTEzQWV3NUdZUnlQSXVGcV9Hb2k0VXp0X0xGWnEtMktBQ3FlazgzUWdLMHlDV0E2aHBGZHhVSXNaenR1dG12TXpSRzFVeC1xanBBb3NpanQ1SDNKelR2b3EydF8xY2RxVVVZU2w1M3lseGtUcElxU3ZTYnpaRTVJUzhVdkxCTnpRempsZHNVZkNuUjh4bkphRWlBSkN5OWhsdENoVW5pa1ZkeFJFU1YwTDhDUVd1RUtyc2c?oc=5",
-"source": "ncwlife.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -371,6 +707,150 @@
 "url": "https://www.winchesterstar.com/winchester_star/winchester-gateway-wants-data-center-decision-voided-seeks-89m-in-damages/article_fece7b75-b826-5a1a-8884-6d6f17cf59c9.html",
 "source": "winchesterstar.com",
 "kind": "Other news"
+}
+]
+},
+{
+"id": "dallas-county-ia",
+"name": "Apple data center plans in Dallas County, Iowa",
+"county": "Dallas County",
+"state": "IA",
+"lat": 41.6853,
+"lon": -94.0407,
+"status": "Proposed or planned",
+"companies": [
+"Apple"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-23",
+"n": 2,
+"sites": 3,
+"ai_campuses": 0,
+"page": "data-centers-in-dallas-county-iowa.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Apple's data center expansion could bring 50 permanent jobs to Waukee",
+"url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNaDB4U0JFQWtrYkFlQzQ0RnE0Q2NDVEExT0J6V2ZjLXptWDBjZnUwZHVGR0VQTUtNN2tWeU41V0MwWTZZTjNIdjViTGZCRWJHRFNOUExHbU5ndHAzMktlTGJhZk9ENDRKNnlqbzEzNDI3eXI2dGM2SS0tY1hOak1qeFhMdGQxbW9QQ2NGejYzU1lDclRMMEdycnlrRGVHTlFRbTlWSjRDZ0Y4eEI2SDlCRV9PTEtINm8xbkRDM2xkbFJSLXpZZDdhcm5R?oc=5",
+"source": "desmoinesregister.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-18",
+"title": "Apple files to build second data center in Waukee, Iowa",
+"url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQR1hqbTh0OGtIaHhnMHlYamZUNjhsbTB3dVhWVXJzN0VKSnM3OXVseUN4Nm0telExT2ZVRXA4aU1wRm9lY1d4cUtFc2w2Z2RPc3A2cXNOQU1JaEJqTnlQdVA5amxZTFhVcjk5WmlfVExsX3NnbDdWbUNVVnptNURBTzdtU3dwSVVTV3hYajRKcWdvRnBMb2FBT0RkaXFYcnM?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "essex-county-ma",
+"name": "Data center activity in Essex County, Massachusetts",
+"county": "Essex County",
+"state": "MA",
+"lat": 42.6427,
+"lon": -70.8649,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-21",
+"last": "2026-12-23",
+"n": 2,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-essex-county-massachusetts.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Lawrence Data Center Ban Stalls, Must Be Reintroduced In 2027",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNMnFuRVpEd3daNTJ3TkVXVmpUV2ZxRDV6Qmo1b2phTVZ0LVBHX2RPT0QyMm5KTmRlb3RydUNLM0NEckM5a1Jrakw5SEJ4cF9wR0ZNcVljbzhaS2RyVFBXMnBxQlhiNy0xaGtiSzF2Y0F6OU1vRHAzTzUyOEI5MzlNMDBla3ItS0QyOUllV2pNUXpVbDFnSUF5ZXdnT1JoODlTNkHSAbcBQVVfeXFMTkM3Z0R1M1NPNHFLT2dsX0xrOTR2dkNPS0lRVEVtakFmZWtSdzVDeHZvUEVSdlVVYmVNSXBLWjBMdU1sUmFFME1mTGsxQTAwcHNrbGNEbkcxRDlQekV6dFJ2R3Y1YkppZER3ZXRqSTlnc1A5bEJnaUlRMzNFUWhuckM0NWo4b1FKWDRnYjNWVjhGZEhWbjBWTTR1cFZiVjdJUnBjWnc0TkNjQWxGeUFoWGhVREw0c1Fr?oc=5",
+"source": "patch.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-21",
+"title": "Lawrence Planning Board To Review Proposed Data Center Ban",
+"url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcWNPWWJzQ1poVEtVUG1GcWtHOU9iU1RBQm4xVEUyR1l0R3lCSGwwbnowckZCV3dNWUx4SDJnUHo5TEdTNzVUczRFQ3NhNU9vRklSLWlTdFNhdWwwWmdtMno3YW9XcTJnZUhRSmxRZjQ2WFFJa205ZmE0MjcwUFVJMGVTTnNTcGZLMFd5X1p2bmRBbzdya19VV3RQYmRPX0nSAbQBQVVfeXFMTUpRMThUQ3kzQjBLRE93c1JwcFozYjdzRjlhUmlHbUJtVGpMZ2k2WWRtZC1mYTQxbEFfQ1dHTno4Y1VvQVJicU4xVndWcmhzaVotQ2w1ZUFrOUpXa1NlbVZvanlzN2xlU0EwNmpkYzRzUHdmUmd6YWdQdkZBSTByUDRZYk16TFVDT241UmdPZHJMSE9kVkJaNXY3d05Sd0RyYkRORmlZbVZpbkVDcXZkVmJKdWV6?oc=5",
+"source": "patch.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "washington-county-or",
+"name": "Data center activity in Washington County, Oregon",
+"county": "Washington County",
+"state": "OR",
+"lat": 45.5535,
+"lon": -123.0976,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-23",
+"n": 2,
+"sites": 22,
+"ai_campuses": 1,
+"page": "data-centers-in-washington-county-oregon.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Data center proposed across from Hillsboro's Liberty High School advances amid moratorium",
+"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZDRpdGQ0QkJNbjVkbGFPeXI0eXNVNlJSWDUzY25aemI5NVFXdDhmTnZrTjNfZDdYWFJYQmVXa2tBNEUyQV9MVGpMX0I5MFhvcjhGQlltaFFPNklnaWU0ajBKSFhTMGR1X3dQUGE0UC1laGNnNWlqWlp3Qm9aVlU2V1g0bHRad243MDB1d29aSEJTRk0ydmVVX0Y0MWhjNlZhRUdKandsWlp3V05nYllwcE9jdnQ5RThaVUI2aEZsOFN5dXlHU0JaeEp6WjBTdw?oc=5",
+"source": "forestgrovenewstimes.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-18",
+"title": "Hillsboro pauses new AI data centers. What's next over the next 120 days?",
+"url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQVXR0Zk5Nc1Zpdm80RW4zLW9USDJmbVFybnpWMERsTWpScnZqWDRsaGxBSngwWWJ5X2JoRXljaWNWcHQ4MVpfdzVTelVxMnlSZDN2OC01NGNIVWVqOWFfemkzbmJmUF9QT3gxR015cFhkSWdsM1FOOXFkUm5veGJ0WjZ6bEg1YUg2a1JyS2o3WU12d1hzMkJrejRlRVMtN3E2OWdfVWcyOXZLcEdtQVBfTXpNUDE1QVU1WEhubXpOUW9pdkk5MjhTYXEyemtBREFzWHFRUWNrbUdXV1dMT3ZaRVA5TlZtTmZaeDZncGhWNXBZMnRDODQ5dnJhbkhkMm93QUpWdndMcEFtRnJHdkFSWkdPNV9YU2JleExlX3VkTzFxMUZQT1hTYldOMEdqNUR6VnY1SEZJWDBMU0Fu?oc=5",
+"source": "katu.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "madison-county-al",
+"name": "Meta data center plans in Madison County, Alabama",
+"county": "Madison County",
+"state": "AL",
+"lat": 34.7642,
+"lon": -86.5511,
+"status": "Opposition",
+"companies": [
+"Meta"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-11",
+"last": "2026-12-23",
+"n": 2,
+"sites": 8,
+"ai_campuses": 1,
+"page": "data-centers-in-madison-county-alabama.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Huntsville’s Data Center Five Years Later: What Did Residents Actually Gain?",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXZ2RiZzhCd2VWamRWck95MVFfRGtMYk44TkY5R3ZHVWZpSk1OLVZMMFdxME01S1Y2bEZUNzAxLXlyWEg3bjZsVkw4RzgzUEhld2dUT28wc0hoQUhSUFVsZDNJaFB6MGgwUW9WOXR0QmZWQTRTZlJtVnZJNXBSdw?oc=5",
+"source": "weisradio.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-11",
+"title": "Local residents press city council and Meta for answers on Huntsville data center, call for transparency on future projects",
+"url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQWDlxMzUyQXJxOHRVR294NFZIQk1kQ2NIUmlZX2JtOXUwMkYtbzBtS1I3VXMxZlotcVloeEF3ZFVSMFVPLXFvZ2xIcUV5N3BDdUZCcWdQVzVsdmMydjlIZ3FJeW1WU3JPakhXemoxUGYxTE40NnliOHZlM2ZPZ0ZscEVLSmdIV2Y1RFR5S3JpMUI4d1Z5QmpjSkZEUWFRUnp2LTBMOVRwVnNCamwzdjNYZzFNVFJZYVBndzBCUHVYd3VYdWgwc0R0RG94Z1k2TVNzanpYbGNRaXpBZjFkQ1dYbmRaYjFpQVlXQXl0a0pJd0Y5NWptVnoydjVKUmxzanJ3LXVTQjdHTHY?oc=5",
+"source": "huntsvillebusinessjournal.com",
+"kind": "Opposition"
 }
 ]
 },
@@ -455,6 +935,34 @@
 "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONGtYSWJjR0hwODJQdjM5bXVoQlpBc2NpNE5HZmw2dTZOajlIcFZxTHhIT3NqRkQ3MFRoTlVWajVHRTN3dTlINzBhdVRxdC1fbmd0Ni1ZamhDQWdjWWRkZE55OGNfdWJNN05XZ3JwOEo3bTRsUm1vQmdoTnZQVEVUWjdLeE1PekdybWExNWx0dzhTbTd3SXZ3M2J3bw?oc=5",
 "source": "theenergymag.com",
 "kind": "Power and energy"
+}
+]
+},
+{
+"id": "columbus-county-nc",
+"name": "Data center activity in Columbus County, North Carolina",
+"county": "Columbus County",
+"state": "NC",
+"lat": 34.2616,
+"lon": -78.6393,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-23",
+"last": "2026-12-23",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-north-carolina.html",
+"headlines": [
+{
+"date": "2026-12-23",
+"title": "Data center pause, sewer expansion on Columbus County Commissioners’ special meeting agenda",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNYkpDczI1S1V6NmJ2d1c3SXUxS2lSQ1hEVGo0TGpMczUtX2xidklqOFROQS02VVVoV2FOanRrWF9nNnlSeVB1eGRGZ0JQal9VN3JCaXhWRDNyOEp4T2s0VndZb0NpSGRRR3lNMWotbHc0R3R2UVd2U09EYzBBTklWdUppamJZbmZIX0w5VjBpWUI0QlRRb3RfdU9lRHhENloweWJxU3ZCdFDSAbwBQVVfeXFMTWRxazJHX1ZxbFVTekFFMkQyMUo2eF9mZEVwcDAxUmlyY0w5QndsYWw5dlFsTk1jRW1nTWlCNmp2SnpfTGtWbTU4UDRjMWVlRXFBSWoxd2hhTG1mWGtmQk12aDJQc3RzQjZTVWxGTE5OeVdCNm9LUVpuSklvZzR0dVdwdllsZlN1c2VVVzlMNmxRN3l5RHhJenJCZnBvcjdEQXJjelQzTVFSaVdTWEZUS0RfRC05SWhaVHZkdkw?oc=5",
+"source": "wect.com",
+"kind": "Paused or cancelled"
 }
 ]
 },
@@ -755,93 +1263,6 @@
 "title": "San Jose enacts temporary data center moratorium",
 "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbHN1OEVSRGlNclNGdU5tRmxDTV82WjkwbWtPNUFMazNXeHpCZmVWMHgxTXY0U0dxaU9YZlNLRjdJc055ODFLbTNrSWE3bHE5NFBqMF8yR0lMalR0VWVwdFBBSmZyTkExdGRaZzVlaVBiT1pJbnd4QmtnNjhseFFCelJKank?oc=5",
 "source": "sanjosespotlight.com",
-"kind": "Rules and moratoriums"
-}
-]
-},
-{
-"id": "loudoun-county-va",
-"name": "Data center activity in Loudoun County, Virginia",
-"county": "Loudoun County",
-"state": "VA",
-"lat": 39.0812,
-"lon": -77.6389,
-"status": "Opposition",
-"companies": [
-"Vantage",
-"Vantage Data Centers"
-],
-"invest_usd": 344000000.0,
-"mw": null,
-"acres": null,
-"first": "2026-11-18",
-"last": "2026-12-22",
-"n": 9,
-"sites": 103,
-"ai_campuses": 1,
-"page": "data-centers-in-loudoun-county-virginia.html",
-"headlines": [
-{
-"date": "2026-12-22",
-"title": "Vantage Touts Noise Mitigation Improvements at Sterling Data Center",
-"url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNV2M4YVFXLUdRWUNFWmJ1Wl9sMkhVbTN0QWxyQ2N6M3lHRXVnSUZ5MlVHb3VhRXNJRmZITzZvV0VHT2ZPS05WOGo0M2swa3lwaVNmWk5ucjY2bU0zelJXZHJVa3VkRy1vQ21mZTZhT054SXNaWDZ6NU91Z2hhNGZZRnlzeUMyOGtOSEtMVUFORWtVX3UzYzdEbWowOS1CWTZONEdlc245ZndHV29WUVd1UklyaUJ2bjROYU5ZZk9fMTA4VG1CUmtzRzZzMGlLSkQzcFA1SEl2NUhVOFVNNHRiQi1hVQ?oc=5",
-"source": "loudounnow.com",
-"kind": "Environment"
-},
-{
-"date": "2026-12-22",
-"title": "Sterling neighbors sue Vantage, claim data center hid plans for gas power plant",
-"url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQZmlxUThCRE9mMGNDTXlqOUU1Xzk0SUJvT25BZ3NUb29jckk1ZlV0N2U3d0l5MWNIUTBzOU5QWWNYb09NWWJPc0xlZXMybVZueTFBRi1EWTBiVUpGby1mdFJBYTVNYU1CdmU4ZUdYZFdRRWd4cVBjN3FlaXhNZ19naUtOcjNqbi1RZlhTZzZsaFdJcHRWa2J3WFFRcjZVSk42VTliRjJMdVNRQjNtRGswaUZkSlp1QUZLVlJRTEx1bVl4QUF6anU5OWNlQUcwTVdLT2RYbzJ0RjFtalBVclRlMjJVd0dwX09BeWZ6dHlKcnZxeGFwX3pz?oc=5",
-"source": "wusa9.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-22",
-"title": "Sterling Residents File Class Action Suit Against Vantage Data Centers",
-"url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNcWhOcW5BY1lEQU41OC1tSnd2UWV0eC1waHNqNTFSQU5URXVuRUp1MXAwUmJoTlJGWHNIZjBIbmJyemxicWtDQVhSaHQ1NzZ0eGdYcUJRTGdObzlTTG5NeUNSYTZKcEFpZHlCVm81aFRFMmJzYng0aVY4elJZODBCYnhvVXlhUXZCMmExdG5ycDY2MVl1T0tRcGtrX0JMUE1ld2ktemdrdDRhanNmT3NSQ29wbXl4d21YMUdqWHNxTGY2NS1yZU5vSkZQTl9FWmFXajhvWVVGWktOV09DSDhOSUlaRGx5Ujg?oc=5",
-"source": "loudounnow.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-21",
-"title": "Lawsuit filed against Loudoun County over 12-month data center, substation pause",
-"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdjNtMUlhdE8waXFYS1FyNzI0Mno1N3FXY25sMTE3N2JBVjlJNnhlT0ZxSDdFb25rSEl4NmVYLWd0bDlTQUtNYVMyNm9UNDY4djJGSWlQb01UVnZZMG5jWGpZMFJqdkhPMDR6Sm9rbXB0RGZkZ2RILWM5czNEUHRkbGduaVFjYVhYT0o5dVNqNExJczVSMHk0aEJuU0xsTlhUU1J0bGtiZHRCRW1kelE?oc=5",
-"source": "bizjournals.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-12-18",
-"title": "Loudoun County Data Center Pause Faces First Legal Challenge",
-"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbWJiNFZHSnc2Y0Q5OGhwQVVLaFNieTF3aWlhZUpOWHpJd0Z0SUs5MnptbHZVTW9kamZ3Y3U0M1kwWHlaNElZejhGcHk1dENuVW1nYU5BWUhxalpSY0tZd1dKXzFXRUEwQUEzQVVmbERjQWluOVZtRkZjZWVZbUZjVDItUXJLOEh1czViLWhLUmhBdmgzdThrUzh3aW5JTEFucVVUbWZQdWU3dw?oc=5",
-"source": "bisnow.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-12-17",
-"title": "Sterling & Wilson Data Centre Appoints Manish Singhania As CFO",
-"url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUnNKX2l3bXR0UHRQT2t5NkJwaUxEMlFNako2TEFyZ2RLWUxqeGtLNEZqaEFPa2FCOHNBZEpuNTBGa0VOMkFMRENOS3hQUEtiaVR6N3NPZGc2YWNKd21TeE44QnBfOXBpUlR5cWNhLU5GLTVxb1RyMWtaVW1VUzF5VUtKS21Ta050VlpsZkxndGJzNllaTXdOYWNpNTRJTm92NW41MkVwekhJT1F0bXdHTlFxMTJXWU5w?oc=5",
-"source": "tradingview.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-02",
-"title": "Landowners sue Loudoun County for $344M over data center , substation denials",
-"url": "https://www.winchesterstar.com/winchester_star/landowners-sue-loudoun-county-for-344m-over-data-center-substation-denials/article_ceeaddab-91e3-5b1f-ba67-6831cdfa1544.html",
-"source": "winchesterstar.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-11-20",
-"title": "Loudoun County pauses new data center applications for a year",
-"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVjZ3QzhhQk1KYTJuQ3VhblpYcFVKRFBrX0JjaGxwaWhCeVpVb3VNc2s3aVFXMFhvQkkwZkRaVEZaMVZ5WFpqSkRwWW91YXM1UV9OQ3Q5aTBxMjN4VV9GUUJtMHFnRWRIQ3lzTmVrc09wcFNlSkE1aHV4cWtMekFsa0NJTzM1UXdpWWtTWVpnUVJRZS1lQXpRcUYyUi1UenFqYy04?oc=5",
-"source": "virginiamercury.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-11-18",
-"title": "Virginia’s Loudoun County officially adopts 12-month moratorium on data center development",
-"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONW8wWjc0TUpxWW44Ty1oWkRhRmFvY2ZPUHhMYW1hQXU0MW5sMTRjakJneXVDT3p6STNVcEljdzk4LTBTRlozeTZuT2hIT1QtWEF5WGk1R1o1OXV6VTRuaXJlNWtPTUNnYlZnQjkxSXR0akRxYkI2QXpJZ003NDRPVHJhZ05qbzcxMjRETkQ3Y3RDanBvS3EyUF9IS2VTODV4TzAxMnZNNEhuZWYyZTI0NDUyNlhoZ2lPQ3JqUW1fSHRiREJ4blY2Zm5rbXFNdw?oc=5",
-"source": "datacenterdynamics.com",
 "kind": "Rules and moratoriums"
 }
 ]
@@ -2382,34 +2803,6 @@
 ]
 },
 {
-"id": "essex-county-ma",
-"name": "Data center activity in Essex County, Massachusetts",
-"county": "Essex County",
-"state": "MA",
-"lat": 42.6427,
-"lon": -70.8649,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-21",
-"last": "2026-12-21",
-"n": 1,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-essex-county-massachusetts.html",
-"headlines": [
-{
-"date": "2026-12-21",
-"title": "Lawrence Planning Board To Review Proposed Data Center Ban",
-"url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcWNPWWJzQ1poVEtVUG1GcWtHOU9iU1RBQm4xVEUyR1l0R3lCSGwwbnowckZCV3dNWUx4SDJnUHo5TEdTNzVUczRFQ3NhNU9vRklSLWlTdFNhdWwwWmdtMno3YW9XcTJnZUhRSmxRZjQ2WFFJa205ZmE0MjcwUFVJMGVTTnNTcGZLMFd5X1p2bmRBbzdya19VV3RQYmRPX0nSAbQBQVVfeXFMTUpRMThUQ3kzQjBLRE93c1JwcFozYjdzRjlhUmlHbUJtVGpMZ2k2WWRtZC1mYTQxbEFfQ1dHTno4Y1VvQVJicU4xVndWcmhzaVotQ2w1ZUFrOUpXa1NlbVZvanlzN2xlU0EwNmpkYzRzUHdmUmd6YWdQdkZBSTByUDRZYk16TFVDT241UmdPZHJMSE9kVkJaNXY3d05Sd0RyYkRORmlZbVZpbkVDcXZkVmJKdWV6?oc=5",
-"source": "patch.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "hawaii-county-hi",
 "name": "Data center activity in Hawaii County, Hawaii",
 "county": "Hawaii County",
@@ -2602,92 +2995,6 @@
 "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcXd6b0NHUGJLZFNqUFBKRXRsM0tNbTRSeGJMNHdObUROXzBJVkxZWkdnWmNiR3hSUnFBVzF3RGFFa0NuRGg3clZyblJSRG9TQm5ub1RsakVvbjZzREV6UHg4RTJoVkt5NU10ekpkUE0zM0tpUzFlVFNFUFc4aXJzVW96akUyYUJOQzFjSGs3bUhTbUJibVBQcTRmOFM4WF9xZEFVNHBIekVtc3pZby0zckRKU2ZkdWs?oc=5",
 "source": "wjla.com",
 "kind": "Opposition"
-}
-]
-},
-{
-"id": "hennepin-county-mn",
-"name": "Data center activity in Hennepin County, Minnesota",
-"county": "Hennepin County",
-"state": "MN",
-"lat": 45.0061,
-"lon": -93.4752,
-"status": "Vote or hearing",
-"companies": [
-"Cologix"
-],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-11-19",
-"last": "2026-12-20",
-"n": 9,
-"sites": 6,
-"ai_campuses": 0,
-"page": "data-centers-in-hennepin-county-minnesota.html",
-"headlines": [
-{
-"date": "2026-12-20",
-"title": "Minneapolis City Council votes to limit where data centers can open and how big they can be",
-"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPaVhjLVB5MzE4aE45NHJzODlWQThCQ2pOUmNUYW5rNWs2VnhpMDkxY0t3Vmd3XzExa1k1cEh2eXJNV0E3RHc4bkpqMExOVUtvMV9ua2l3M3hIVkk4MUNuMXRkMEdpNS1jOU9YOEZ6cFNTUWlBU25idDJqSWRaR2RNWEZfWWxCcEZ6dmJ4dlpKSGZyS2k0UUU0Tm8taG03MWRvSHFiajREejhOMUNZNGlNeWxhd0J0bUFPc0dNMVJDREFNdUluME9XVDBpWlFXQQ?oc=5",
-"source": "bringmethenews.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-18",
-"title": "Cologix gains approval for data center outside Minneapolis, Minnesota",
-"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNGphUkZGQ3ozaFJFTmtoQUY1M3Nyb1Zic0dvSXk3MlVVX3A0UGU0VXBqOXFRdzQtMmlnY3V0RkJONVUyRkstOVRoLVRWV1YtQUUwWXJ3ZlBSaHhxY05wMWZzNngyLU1BVDJQVkptOExfSW9nYUVzZ0JhWVg4YnlKNEY3MmNzbGh4RWRsOURJR1VOUGk2bkdqUU5xd1pqTXhPTksyYkl0RXlZYzd6bURpRWRn?oc=5",
-"source": "datacenterdynamics.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "MINNEAPOLIMEDIA NEWS | Minneapolis City Council Unanimously Approves Revised Data Center Regulations Following Earlier Mayoral Veto",
-"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcEtwbDh1dWw2Z2szcUg5Y3JmTlJaMXlHMHVDUzR1WmY2Vk5xdTlRYlhNZGNrTW9CelJOdmI1WGx0YUFWd0swbjNMb25nUzFmNnUxcklCQi1BNkxNV0daYk1nNnljUFU3TDYxUHdHSU9ZUEoxRjU0WXRXcnRYVnFsdU1wd0Z0cnJwSlNYOE10YUFQUlZ5ckRhMDVuVmozSnNEbHc4U1JJaHZKc2VpUTZ0c1IwOHc2ZW9jUGx2M3hJelc2dzVt?oc=5",
-"source": "minneapolimedia.town.news",
-"kind": "Approved"
-},
-{
-"date": "2026-12-17",
-"title": "Minneapolis council unanimously passes revised data center regulations",
-"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSGdNTXNZRTVERWF0cmFtbUh4THQyWC13OHM4T0RNM2NZR3hXUWQwUC0ybTVJbHhWMWtQaGRGVXNoWXRUbGRCeUxIem16YzNtNTBVbERPbzhGNDR2Nnl4NGIyQ1RXWU53VnZFaURQekdNSWRGRFkyWFlvNlB6RkxoWEozVk9uZm5aOTk5TW91a1MyVGFxRTRkcWpBSXVoZnowcmpTTVpTQlFNYTFKSERCaU14UU4?oc=5",
-"source": "mprnews.org",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-17",
-"title": "Minneapolis City Council approves new data center regulations",
-"url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPLU5Nck9hSzZMTXl5Z2ZucDVtZTVnaEJJNFZxS2hNbUVyQnF3QWJkeUE5bFVxQlFXWEhNakNIOUxaV3QyM0NaZEY0dnl4ZF9Uc2lrR2xudDBCWVVuMjZfWklXSDFhRWszWEVKNmRZTnNKdlZKaTlndFpGblVJOUI0N1NuNWZnM0hMMlJneUwxekcwNGppTm1BRlM1MUdDbUE3RGdEVGEzNVJYOWtTcGE3bkFKdjR4bzZNek5yNjVGRzRvb3hDRGN2UGJXbHBlc1l1bWxVeHVqSlB5eXdCTnRZ?oc=5",
-"source": "kare11.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-17",
-"title": "Data centers face new regulations in Minneapolis following Council consensus",
-"url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOY01YckktMHBjLWpJTjJOTkFkdGZaLV92SUFDbEo0TTVXRmJUanRKY09NTk1IZ1MwbXc2d040bzRmRG93bWxic0dyRUlzWjJfYVJNRFRDdUdpQjdTQUVkTkJ4bzNlclJCNW95RnBCaUVrbEJvbGhkcHJrd1FjQ09Dc05xS1JMQkx5RVFJTjNqSE9vQ0NvOVRoOE5sVU5xZGZnRVV2LW9HNDE0dU5kSWpaM2ExQm5rZ2s?oc=5",
-"source": "minnpost.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-17",
-"title": "Minneapolis City Council unanimously approves data center ordinance",
-"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdTl2YnoyRnp3VUNTNWQ0RzRQdnd5SS05SDA0c1QtLVduNU56cUtlVzNveTNJWExBRXRldTlUR2dZVEhQbkNKT2Q1RzZib2pDT2FoZTR3dVctWDRPaTVhTTBlajE2eFpMZnNOSU5LT3UwdUo1VVdUSW1LUnRubVNYNW8zWWwwTWhrM0x5dWhfTDZQeTc4TWhEdVVtNkd4bU9RYVR3QTk0bw?oc=5",
-"source": "kstp.com",
-"kind": "Approved"
-},
-{
-"date": "2026-11-20",
-"title": "Minneapolis will try again to pass data center regulations next month",
-"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczdfdVZOekt6NzBrM1lrUzNZcjlKSkhuSVZRSVllWU92SFpvNmJ2UDNHYWxBamRxUWhyYUZNeU9SZkdXUnVVQW1pSl91dDBSTFV4WFlZckRIbzhRMjVJX2ZDZGlHbzRwQkI1cEtFNUN2N05yenhYYUlfaHJsZXpnVnlwSjhlUGtZYlJJUkU1cmNNbWVxcEpHMWFPOVhhX1VYUUtPbG0yblhKOUpjWEJhSl82Q3A0MHlpWE1TR3hB?oc=5",
-"source": "mprnews.org",
-"kind": "Rules and moratoriums"
-},
-{
-"date": "2026-11-19",
-"title": "Minneapolis mayor vetoes council’s data center ordinance, denial of his police chief nominee",
-"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONzVpUDJiaTNVNnZkUmVCbHBKZWVTMkZhcm5BbzBpNThMMmNkZEtJWEdOZGpYQUZGQjNqb1NCNlgteTBldVRNQnBxTk5ldW5DY09OUDZUQlF5bkQxdHhQT2Y0VWlNUkM0TVhPSFR2MzlBMmhoRkpxUXZ4dDBzOFVrWGpwZW12OTZjRlVjUjlfdC1xbEdyb1VPZGk4T0ZVNDZaWk1JUTVwSVhmcS1EUHd0Q3BOdGRUVUk1aE0walJHdElJRjVCeTd5VA?oc=5",
-"source": "mprnews.org",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -3354,36 +3661,6 @@
 ]
 },
 {
-"id": "dallas-county-ia",
-"name": "Apple data center plans in Dallas County, Iowa",
-"county": "Dallas County",
-"state": "IA",
-"lat": 41.6853,
-"lon": -94.0407,
-"status": "Proposed or planned",
-"companies": [
-"Apple"
-],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-18",
-"last": "2026-12-18",
-"n": 1,
-"sites": 3,
-"ai_campuses": 0,
-"page": "data-centers-in-dallas-county-iowa.html",
-"headlines": [
-{
-"date": "2026-12-18",
-"title": "Apple files to build second data center in Waukee, Iowa",
-"url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQR1hqbTh0OGtIaHhnMHlYamZUNjhsbTB3dVhWVXJzN0VKSnM3OXVseUN4Nm0telExT2ZVRXA4aU1wRm9lY1d4cUtFc2w2Z2RPc3A2cXNOQU1JaEJqTnlQdVA5amxZTFhVcjk5WmlfVExsX3NnbDdWbUNVVnptNURBTzdtU3dwSVVTV3hYajRKcWdvRnBMb2FBT0RkaXFYcnM?oc=5",
-"source": "datacenterdynamics.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
 "id": "mecklenburg-county-nc",
 "name": "Data center activity in Mecklenburg County, North Carolina",
 "county": "Mecklenburg County",
@@ -3576,34 +3853,6 @@
 "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RbHZqMzN1dEp4am10YUlWVFJZOFNPT1Rydk03Q2VBMklKaGxSWXhucjVMQllhcEk1MDdSd0ZNOGYzSXJBeGVHZVNCZ1hxcDM1UFIzcUF3R0FSM2dXWk9MNnFpa3dCbjFiMEE?oc=5",
 "source": "sacbee.com",
 "kind": "Power and energy"
-}
-]
-},
-{
-"id": "washington-county-or",
-"name": "Data center activity in Washington County, Oregon",
-"county": "Washington County",
-"state": "OR",
-"lat": 45.5535,
-"lon": -123.0976,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-18",
-"last": "2026-12-18",
-"n": 1,
-"sites": 22,
-"ai_campuses": 1,
-"page": "data-centers-in-washington-county-oregon.html",
-"headlines": [
-{
-"date": "2026-12-18",
-"title": "Hillsboro pauses new AI data centers. What's next over the next 120 days?",
-"url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQVXR0Zk5Nc1Zpdm80RW4zLW9USDJmbVFybnpWMERsTWpScnZqWDRsaGxBSngwWWJ5X2JoRXljaWNWcHQ4MVpfdzVTelVxMnlSZDN2OC01NGNIVWVqOWFfemkzbmJmUF9QT3gxR015cFhkSWdsM1FOOXFkUm5veGJ0WjZ6bEg1YUg2a1JyS2o3WU12d1hzMkJrejRlRVMtN3E2OWdfVWcyOXZLcEdtQVBfTXpNUDE1QVU1WEhubXpOUW9pdkk5MjhTYXEyemtBREFzWHFRUWNrbUdXV1dMT3ZaRVA5TlZtTmZaeDZncGhWNXBZMnRDODQ5dnJhbkhkMm93QUpWdndMcEFtRnJHdkFSWkdPNV9YU2JleExlX3VkTzFxMUZQT1hTYldOMEdqNUR6VnY1SEZJWDBMU0Fu?oc=5",
-"source": "katu.com",
-"kind": "Paused or cancelled"
 }
 ]
 },
@@ -4484,127 +4733,6 @@
 ]
 },
 {
-"id": "cochise-county-az",
-"name": "SpaceX data center plans in Cochise County, Arizona",
-"county": "Cochise County",
-"state": "AZ",
-"lat": 31.8401,
-"lon": -109.7752,
-"status": "Approved",
-"companies": [
-"SpaceX"
-],
-"invest_usd": 50000000000.0,
-"mw": null,
-"acres": 600.0,
-"first": "2026-11-20",
-"last": "2026-12-13",
-"n": 14,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-cochise-county-arizona.html",
-"headlines": [
-{
-"date": "2026-12-13",
-"title": "Mayes says Elon Musk’s secretive involvement is cause to reject massive Cochise County data center",
-"url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVG94d08tWDg4SzVhZDh4eGxMdk42TEtJeE1yazlGWXRYZEpOZ0tkSnVUZVZXb1N6M0N1QmsxSGV1WDNsVkpDVldEb3U3cFowVGRUeGdoZzQ1TXZZeUJfQnRYZEU0dnpfeEEzWHNHUlFqb1FzWlA1QUp3d3dGUmdTX2RSV1JsZTdjT3dscllNdURoQnc4T1pTTmhxZjN5VllaMURyR2l2b3Aza0Vfc1NmbkQycWQ0ZjdRaUZOZ29naE9zajVsZjhzWWJoV2tncGdRdW0zVg?oc=5",
-"source": "kjzz.org",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-12-12",
-"title": "Cochise County planners approve SpaceX data center despite protests",
-"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeGwzY3VxRkh6Rk5nTkdzOW05YUtBeGlyRFNjUUpXSGRsakp6NFI1WVRkS05tc21vS0htd0c4VlB1cVRKdmFwVjF2c0pQdllmMUtnNEZpYk8ycHM1Q0tWdFJfZ3VkOEZTNkdXSVlTNzBHaVJBQV9ueGdxMzZkWlVhSnhITEpEYmxEVXhyOEJGZmI5cUM2eVRFR3N2bUdud2hN?oc=5",
-"source": "tucson.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-11",
-"title": "‘This is the place’: SpaceX data center moves forward in Cochise County",
-"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbTBQZmtFMmZsYWRsT000LUVqbUhRYk1uR2xCWEhYYzhEQS1iMDRRd2REQlNabGlydk9hU1FoNHA2Q0REOEp3MGhMYk13MFRnOGl3Zy1oOWxLeUkySEZ0QnltWjV4ZHdtbTR1dUQxVkkycDF6RS0zZjZIajNiUWN3V3czVUdYMkhKMHBZQjhjaHk4dHlISWNXQ0tjb1lGbjRjZ2pjRFZXYS0xczF6aVhXMjh3?oc=5",
-"source": "azpm.org",
-"kind": "Other news"
-},
-{
-"date": "2026-12-11",
-"title": "Cochise County Approves Zoning Permit on $50 Billion Colossus 3 Data Center near Willcox by SpaceX",
-"url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVlFWOE82QlNBY0R4SHBoLUVVeGlTdFNPYVo4N1ZRdUdIWTRzZlVpTHdueUlacFRGRndiLWk4WjdYOTFULVlSUzdTNGhlVXFfMW9OU2hUbDF2ZGpVMUV5bWsxdThybUhTeHEwMVg4UktVcGFLc3RfV0R5TjRTMm1PdDNMV1BmLWUybGNNak1ZckZJVTF4YVpfVVBTVEJldkIyV3NJVkViZml5MmlZcWFVSjh4UExpTE5Db3E0YURoQjBlaXFsRVIw?oc=5",
-"source": "constructionreviewonline.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-10",
-"title": "Cochise County approves SpaceX data center near Willcox after tense 8-hour meeting",
-"url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWXEyMGZ5THJSR2xkWnA1YXlmWGQzcTJkMWN2Z1dDOV9fUktJN2ZLUlZPeC1fQ0QzalNTQ0licFl4Z0Zlck9kcDBKTjhFUHp3Q3lPNHY2X2R1ckJWZzJMNG1YOWpGV2RwY2I2Z2NRbGN1NDZFQVlaOVZ6M0pqOWI2QUY4bGZNTFVueHRtRXA5UGt6N3hObjRNY0xaMTg4TW9zUUxaTWFrMVVHUGVXTnJObTg2SGFUZw?oc=5",
-"source": "abc15.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-10",
-"title": "Cochise County approves $50B SpaceX data center in southeastern Arizona",
-"url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONVhETEM3d1lVaENyUjVybXdfWTYzcU1hUnlKTHNIcjdVRF85VlBhSnMwenBLN1ZQeVNvZkFUSThkbzBlclR3ZFVWRzg5LVRIeWdWcmJJYThWcnJtVjdTb0ZLQ0NCb1NmeWlJWVlidXhMVy1MeVYwTzNIM2lTYWdxMDVxRmFVNlFfajFfYmNxWmU0UVRoSUpKeXJZRE9EdExiMHZ5ZTVDM1FXaVpmUUFoTmpRS3JtSHdzY1BHS0wzRlZXa2xNZzFIZWhXVlBFZ09BUzFFbVdvSTluQm1kanhPLUE2SUZfRkV0?oc=5",
-"source": "12news.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-10",
-"title": "SpaceX data center campus wins key vote in Cochise County",
-"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQU2VDS2l0SFlMMk9BWTZNZUVwZjdFT1pTYl9MZU50Yi1WWmJSaWNsdG9ITzd0aTVubkN2YzQxZ2pudGpBbTQyMGo4WGFaVlNkOTg5UkFlbjJ4ODV3SkFNOEphWFRYaHRGUFdvZFY5TXpUenpDNmVrQUNNRE80Ml9GQ1otQ2dNMGdOdUNqYkdQR09MeVhoa2RIWDNJeDBaejRHaUZPZk15djNFTFNWU2lRcEVXcWRPeXNsUW9nNmNNRENUcmE5RmNHMjl6ZXFtUXFodG1NOU1HNFoxcllJY2ZSbw?oc=5",
-"source": "kvoa.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-09",
-"title": "SpaceX data center vote: What the $50 billion proposal could mean for Cochise County",
-"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPOXBQOEcwZGlNY0hRLXRXaXBBOU1ZTkhxdmQ2MFJ2VVk5aHZWZDEwR2RRT1pkaEN1ZHY4cG5DalhtMDJrMEV0Vlc5aVN4SDRVcGJ3OGZjZWVhU01ObnJTZmFKLUZleVlVUl96ZjFpZGtmQjZhZGlOSG9SWkJ3eFpxTVQ0T3dKWHVNS09VdkpMQkh2R0tyal9EcjFNbThRaHU4SjZnVjk2NHp1SGpVcVp0eXBnT1Y5LWp5UUc3LUJsNmYxeDhGRnJ1UWR5TFdIQzRZWlZDS3VQWWQ2WWtCSWdmZVF5VmRfQjRKOUtSNQ?oc=5",
-"source": "12news.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-09",
-"title": "SpaceX's data center proposal passes key vote in Cochise County",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzZfQVdoblhnMUZaS21NcVA3aTZIazcxekZtenJ3X1pJNW82RHlGNEFuUEdGZVFNS0IyMkd1SGFYM1ZpMWJ1OHZsSlVoOWszU1I0ZzlwTzBGeFB4VTBqYmNIVTJHQUVaRlFxTm1ZM252d0swTWRCT3hydjRjUFFDckpvRGliVUlyT0NuZVhUY19OUQ?oc=5",
-"source": "abc15.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-05",
-"title": "SpaceX asks Cochise County to rezone another 600 acres for data center project",
-"url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZ0YxVkc1N3RDdTFueGhGWDlIM1JuaE9vZkRkRWgxOEtUY3NOc2lzdldlM0dXbGJTeFNJbXlmNkxzMDdoRmhUYVlIck9uZjBxVGVSOU1mN3RXNHFVUVgxc2JEUGNhc2hFXzFlR3hUMEd1OF9DYWZSbnl1VDA2TzNSSUlrUGpfMHdYTHJUY2lpVGdFSHdybkhTcVA3ZlBCckhsbkRRX1kwM1A4SGlv0gHAAUFVX3lxTE9YZEJhNXgxdHp0SU15U0VrRG9jOTdSVllnZjB2czFvOXlCaEhBMk5sOGhEQThBUVNZY2ozbVNkdEI4bHVQOHl3OUZLb0dhZG53THVPUHJwY3VjMzk1UW42Q1U2NjZwMWZXOUtJNlhFVmtpLUUzZU1CeHdGdThmRVU4ZnowaEdfSDJVdGRNV2N0WFlYMUp4dlA2d0Y3dDNRcHFXRF9Ia2lTQ2hyQVVoQmpvMzI0cWJqVVI3VmNRTTRQXw?oc=5",
-"source": "azfamily.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-04",
-"title": "Watch live : AG Kris Mayes hosts SpaceX data center town hall in Cochise County",
-"url": "https://www.azpm.org/datacenters/2026-12-03/watch-live-ag-kris-mayes-hosts-spacex-data-center-town-hall-in-cochise-county",
-"source": "azpm.org",
-"kind": "Other news"
-},
-{
-"date": "2026-12-02",
-"title": "Cochise County supervisors respond to attorney general concerns on SpaceX data center",
-"url": "https://www.kold.com/2026/12/02/cochise-county-supervisors-respond-attorney-generals-concerns-spacex-data-center/",
-"source": "kold.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-11-27",
-"title": "Planned mega data center in Cochise County revealed as SpaceX's Colossus 3",
-"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaV9IbHRydmhQMEZmcVFQWXU4OFEteWVuT2pUV01WVUw3dE04ckVSblRvem1lbFhRZ01WYVZOWFNpYzVBUHNFNjBiV3JMbUFlcWZOemFuVEwteUNmMXRTVzlCMjFWZkxIejJPcHM3d2tLaE9Ba09hdHZaZU9FbS1URU51aWV0cXVhbjhxcVRBTVYzTXRTMWs4ZFJTUFlkVXdtSEd5aHNRNW8wWUJMUmN1VEk2WG8?oc=5",
-"source": "kjzz.org",
-"kind": "Other news"
-},
-{
-"date": "2026-11-20",
-"title": "Cochise County chair reveals what SpaceX promised for $50 billion data center",
-"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRjRTOFYwZlNDQ0lNQzgyeFA0dTFHRGtYcGNfRE1uVnRxYUlLRDRqWUdfbTNjMS1hbWVTSC1Ldm1YTGFMNmttMjdhNE1XOHJTY2tCclU0UkNsV1pzTUFmcFNCNTZ5T0J6Sm9qUm5EdzBIZFZsd3NSdGFOeDFwS1ItanBSVFRCdlZ5MTJRal9wU1gxUGZ6Vy1fbmJHaUQ1UGVGdnlMWTFHSk0zci1NWXfSAcIBQVVfeXFMTUhOTE1FVjBfb0hVWVF4YUlPbTRsUmg2RVJxSnFiUDA0ZWp3WVo0WDlHQXh2bkpkM3JKejVNb1J3dHJzWVlnaElwTG9pOXk1UEFZUnI3MThnVmJRR2pPX0ZLYnZDZ281SzVqZ3o1VEZhd0dxX0VkU3B1MGhPR1RNNWw2MTVSeWs1VDQ4aEVWeGlLNVdTWDJEdGhUX3RXbVhuYVJiaTZNci1zRWY4WWRJbTd5UFpuUzFNeVRsYXl1Zy1makE?oc=5",
-"source": "azfamily.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
 "id": "carroll-county-ky",
 "name": "Data center activity in Carroll County, Kentucky",
 "county": "Carroll County",
@@ -4832,36 +4960,6 @@
 "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdkJjSjlDcklSdFluMnpFMjBaTFlQaUpRYjRILVdiT2JBMEoyamQwUXdlZGtoaVIwLU9wY3kyRThERlNySWF5YlVENEtna1k0LTJXRXp6bHlQQ0lWZklPX2lxN011V0lXMUV0bkszdS1heE5rWlFiNzlVVGhSWDJrbU1ZNUNQNXp6VEZnZDJadEI3RzJKVUtIOQ?oc=5",
 "source": "opb.org",
 "kind": "Other news"
-}
-]
-},
-{
-"id": "madison-county-al",
-"name": "Meta data center plans in Madison County, Alabama",
-"county": "Madison County",
-"state": "AL",
-"lat": 34.7642,
-"lon": -86.5511,
-"status": "Opposition",
-"companies": [
-"Meta"
-],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-11",
-"n": 1,
-"sites": 8,
-"ai_campuses": 1,
-"page": "data-centers-in-madison-county-alabama.html",
-"headlines": [
-{
-"date": "2026-12-11",
-"title": "Local residents press city council and Meta for answers on Huntsville data center, call for transparency on future projects",
-"url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQWDlxMzUyQXJxOHRVR294NFZIQk1kQ2NIUmlZX2JtOXUwMkYtbzBtS1I3VXMxZlotcVloeEF3ZFVSMFVPLXFvZ2xIcUV5N3BDdUZCcWdQVzVsdmMydjlIZ3FJeW1WU3JPakhXemoxUGYxTE40NnliOHZlM2ZPZ0ZscEVLSmdIV2Y1RFR5S3JpMUI4d1Z5QmpjSkZEUWFRUnp2LTBMOVRwVnNCamwzdjNYZzFNVFJZYVBndzBCUHVYd3VYdWgwc0R0RG94Z1k2TVNzanpYbGNRaXpBZjFkQ1dYbmRaYjFpQVlXQXl0a0pJd0Y5NWptVnoydjVKUmxzanJ3LXVTQjdHTHY?oc=5",
-"source": "huntsvillebusinessjournal.com",
-"kind": "Opposition"
 }
 ]
 },
@@ -5319,7 +5417,7 @@
 "statuses": [
 [
 "Moratorium or pause",
-26
+27
 ],
 [
 "Writing the rules",

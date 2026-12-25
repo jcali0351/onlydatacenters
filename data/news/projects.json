@@ -1,6 +1,174 @@
 {
-"updated": "2026-12-25 14:02 UTC",
+"updated": "2026-12-25 23:03 UTC",
 "projects": [
+{
+"id": "carson-city-nv",
+"name": "Data center activity in Carson City, Nevada",
+"county": "Carson City",
+"state": "NV",
+"lat": 39.1531,
+"lon": -119.7474,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": 24.9,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-25",
+"n": 6,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-nevada.html",
+"headlines": [
+{
+"date": "2026-12-25",
+"title": "Carson City launches Data Center FAQ page",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNEpaRTF0cmFDcVpOdjZYbTZYa2R2TlFHSi0ycGkwYkYyTXhJZWFVYndXa3o3RmhSNjZRa1lQWjZhaU1BYXBWSzFWaEtxSHlFdmRxQ2dtdmNyUWNvaHd6aDNvMTZqMHVhOUZFUl9rcVpMSHFLYkxNRzNqUDhjdmpFZzZ3cnQ?oc=5",
+"source": "carsonnow.org",
+"kind": "Openings and jobs"
+},
+{
+"date": "2026-12-23",
+"title": "eBay plans 24.9MW data center in Carson City, Nevada",
+"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZ2ROT3hRbHBzd2dOcnJiQTR4Tng4dVJKdGJyWlN1VEVhODNhTmdHeDJTbWg2Z2doOGNlank3NERJX29vYmg3YnRfZmY2ZjJGX190Tm5zZFhTNF9BYmtTWVdmZkFZRnBWa29ZTmZOTG5HQUxHRUNqMERIdGZTOGRnVnE5MW9udVlSYjNuNTRUMkp2QkUyb3VLbGhR?oc=5",
+"source": "datacenterdynamics.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-22",
+"title": "eBay Plans 24.9-Megawatt Carson City Data Center With Waterless Cooling",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZFBDWEZRd1BTbGNhTWh4U2szZ2dnVGhmVG9kbjJRLUJubmhKb1l0TnZHVEJyd3RQS2Vtam84cE4xcWJIdklhcHdJRXFmTnd6TUNtWHIwdkRQZnQ5bm1zMmdVYXlUeEd3NGdjRDdyQXVhRG4zUl9VZHJkX1M3THRSTGJLY2lSU2VBSVBZNnBNWldzclVKbWV3QjA5bHJ2WlpXYjVqTFB3?oc=5",
+"source": "broadbandbreakfast.com",
+"kind": "Power and energy"
+},
+{
+"date": "2026-12-21",
+"title": "eBay announces plans for waterless data center in Carson City",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdlhCcG84eUVHQjd4b2tORHFDbzZVT0luZ1hHWDYwUmFxekNnMXBUMHFzTjIzUFJ5NC11YnBRbkN5ZGN5ZTZ3OXZaUWNTLW5LaTd2UjhOanhVMXRtQmtDOEVhY0djS1RHWk1DUTZ5bnpYTE9WdHJGQ3lLU0E5Q3R5Qm5DdzZ4U3lWSDJtVmRhckVaQ1U?oc=5",
+"source": "kolotv.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-20",
+"title": "eBay announces Carson City 'waterless cooling' data center plans along US-50 East corridor",
+"url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMEdha09ia1hhNVNucHFFOEtPcEtWTkpQSUFmbF9ZUW43SmlmUzl4dnlacDEyb1lQOEN5VFJidHBZMm1ZQnNJd3N4VlNBYW80UHMtTHhFT0Z2SnZ4dEEwNEJSaFRTWlJ2czBUcnlBYW1CY2VERGNRcERjYncwT1hFWENnWXZhVmtTLUhONnFhM1dDOE5Na1laaWlpOUE5bUFEVWpBX0RjVDFVb0h2d1VlTktiR3MwVk5SLTl5TnpnaHhkSVk?oc=5",
+"source": "carsonnow.org",
+"kind": "Water"
+},
+{
+"date": "2026-12-18",
+"title": "eBay plans Carson City data center; construction to start early 2027",
+"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWm1TX25YcGtPRUJ5OWpnYjZSV240dVY4VWlxalF0MkZ4MGpqZjBHTm9lSnRrSGpvRW5zLWdOMkVfOFR0cVhfRDNIRUoxNWROTzZubHlXeXlQOUhZZm1rUzBudExaMUx0c3pqbU92RmVNS0x4dzlUSG1aTl9UNFB0TlhqaUIwc1RGRHRVM1NiMHhwanN5NDNzMl9fcl9ILV8yZ1FYOWJUNjllMktFSlVuOVF4Qmk?oc=5",
+"source": "nevadaappeal.com",
+"kind": "Investment and plans"
+}
+]
+},
+{
+"id": "clark-county-nv",
+"name": "Data center activity in Clark County, Nevada",
+"county": "Clark County",
+"state": "NV",
+"lat": 36.2141,
+"lon": -115.0144,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": 89000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-03",
+"last": "2026-12-25",
+"n": 3,
+"sites": 18,
+"ai_campuses": 0,
+"page": "data-centers-in-clark-county-nevada.html",
+"headlines": [
+{
+"date": "2026-12-25",
+"title": "Modernizing Data Center Infrastructure: A Practical Roadmap for Enterprise Hardware Refresh Projects",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPV1c1ekZQLWtfV25VTjZCeHNsWWExaWNDMmhieUR6OEFwdmt5aFl6ZU5aQWlMNzI2UXRVSGFUOE10UUdhT1E1VHdVWWxlRzJ0TWpNcGVnMkNETV9jRzZFRWR5V0I0cThINHM4ZTB2MkY0U1ZDLXRjUnUzbHlPZU9TeDdnWUt4T1ZGVkdnTGVYSzVDYmh5SFd2LWhhNVdVellw?oc=5",
+"source": "cinapse.co",
+"kind": "Other news"
+},
+{
+"date": "2026-12-23",
+"title": "Henderson Fiscal Court approves wind, solar rules and data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMTZpTTBkQ2tEck1vWF92bFkzekJUWHVzbEpxLV85QXBRdHFpa3ZiWndUOS1ZMXJxYUV5NnJoUGUweEFLOVpQRVJ2cUFlbnZyejQ2TXJvcVVEMjR3enFnZzl5WTlDSEoxVkNNajdsQk4xdk83eTF5OXRENnAxakZRcm9RU1QzOVVGTHpTX1pKUF9lZE9aVkVSZTY3NTBha2Vpc1hDTHdkaEZMUQ?oc=5",
+"source": "14news.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-03",
+"title": "Winchester Gateway wants data center decision voided , seeks $89M in damages",
+"url": "https://www.winchesterstar.com/winchester_star/winchester-gateway-wants-data-center-decision-voided-seeks-89m-in-damages/article_fece7b75-b826-5a1a-8884-6d6f17cf59c9.html",
+"source": "winchesterstar.com",
+"kind": "Other news"
+}
+]
+},
+{
+"id": "petersburg-borough-ak",
+"name": "Data center activity in Petersburg Borough, Alaska",
+"county": "Petersburg Borough",
+"state": "AK",
+"lat": 57.1125,
+"lon": -133.0086,
+"status": "Moratorium or pause",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-19",
+"last": "2026-12-25",
+"n": 2,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-alaska.html",
+"headlines": [
+{
+"date": "2026-12-25",
+"title": "Petersburg Borough Assembly adopts data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVWhXU3k0RXNCSzR1OUNaUC0taExtbEZ5VEhpRzBjb05tTDkzZ0lLRDZVMkxzcS1LdEJldHRkVHV6OUZZRGVSSjZnVGJRUl9PaElObXQ3WDBvbE5NZHZpODZrdl9wRmNQbktCQUt3eTVSWXFiX0p1dlJEWHRYQlMxa3BLSHlka3hsdEpTbUx0bFg0cENFRnFqakY5clJtVkdNblNzZVFR?oc=5",
+"source": "alaskapublic.org",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-19",
+"title": "Petersburg Borough Assembly adopts temporary data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYzZmMTFRSnRsR3V2NEZEN1l1eC1iUU1mbzZCbC0xZUVsTlQwZGlyaFZJZ0xoWmoyMFdjbU9MbWFud1pwcXFpX3BqYjdubE1TRnRDdld2VXhmNWFjSExUanZvWEt1UXZQSHV4aWVHQlViTVhKbHFiLWRfaWEyYzlFVVBtZldLOFI3Z3Y5R29rQmpPcVcxOWFtalJIV09mZkVrZ1E?oc=5",
+"source": "kfsk.org",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "floyd-county-ga",
+"name": "Data center activity in Floyd County, Georgia",
+"county": "Floyd County",
+"state": "GA",
+"lat": 34.2637,
+"lon": -85.2137,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": 1900000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-25",
+"last": "2026-12-25",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-georgia.html",
+"headlines": [
+{
+"date": "2026-12-25",
+"title": "Floyd County in NW Georgia could get $1.9 billion data center",
+"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRDIxNjMyMEFueUJyZjZRUkQxazBSQjhvWDI1MFJvMG0wUkU5OEhrX3JVTDF3Q0lveFJzZU01bXV3RTVyUUNqTzRnVkxtWGZPcEVnSmFjeW1NVnNYZXNhTVplbUNVTEh5ZEp5Z0pRSlUtY2diZTE3VGNxTVVSN3hYZzJkWFQ1dFIwNU5yM29fM2JGVko1ejBqalRlblhSSGZuRVRacHJ5NlZReGd1LWpVZERuaEtmSGFKYmhHd1gxR0dkeGlBVlNyUWRYeWtOTmZzdFlmOG1aQW9vZ2hHYWtyXw?oc=5",
+"source": "northwestgeorgianews.com",
+"kind": "Investment and plans"
+}
+]
+},
 {
 "id": "spartanburg-county-sc",
 "name": "Data center activity in Spartanburg County, South Carolina",
@@ -375,6 +543,76 @@
 ]
 },
 {
+"id": "washington-county-or",
+"name": "Data center activity in Washington County, Oregon",
+"county": "Washington County",
+"state": "OR",
+"lat": 45.5535,
+"lon": -123.0976,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-18",
+"last": "2026-12-24",
+"n": 2,
+"sites": 22,
+"ai_campuses": 1,
+"page": "data-centers-in-washington-county-oregon.html",
+"headlines": [
+{
+"date": "2026-12-24",
+"title": "Data center proposed across from Hillsboro’s Liberty High School advances amid morato",
+"url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOZVMwc3VTV205TkFnUmFaa3hxQldLN1BmRnR6bG9VdDk4ZWJuQk02YTIySkhIazM3VFcwVWVwUEloQlg5cmRva1JnYmRkZWoycnRpaGxTZkpueGlvWUdIZHA3TVlHWEtpWU1Vb3NZTmJVazkxVzBiaEdrZ01UVDY5TzFRX2ZyRVpEcW8tY044d1hzbUkxakFlUXBuUDI3UzJkRFctQWNwQTkzbFdyWVlGMkxBVEJnTUNUemxyRVFQQzJhQ3ZoZHNrY0hMUDltUm1obGk5aXNGTVQ2QkhFREpHT3cxdG1Ea1NNRGFMVlcwaw?oc=5",
+"source": "newsbreak.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-18",
+"title": "Hillsboro pauses new AI data centers. What's next over the next 120 days?",
+"url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQVXR0Zk5Nc1Zpdm80RW4zLW9USDJmbVFybnpWMERsTWpScnZqWDRsaGxBSngwWWJ5X2JoRXljaWNWcHQ4MVpfdzVTelVxMnlSZDN2OC01NGNIVWVqOWFfemkzbmJmUF9QT3gxR015cFhkSWdsM1FOOXFkUm5veGJ0WjZ6bEg1YUg2a1JyS2o3WU12d1hzMkJrejRlRVMtN3E2OWdfVWcyOXZLcEdtQVBfTXpNUDE1QVU1WEhubXpOUW9pdkk5MjhTYXEyemtBREFzWHFRUWNrbUdXV1dMT3ZaRVA5TlZtTmZaeDZncGhWNXBZMnRDODQ5dnJhbkhkMm93QUpWdndMcEFtRnJHdkFSWkdPNV9YU2JleExlX3VkTzFxMUZQT1hTYldOMEdqNUR6VnY1SEZJWDBMU0Fu?oc=5",
+"source": "katu.com",
+"kind": "Paused or cancelled"
+}
+]
+},
+{
+"id": "larimer-county-co",
+"name": "Data center activity in Larimer County, Colorado",
+"county": "Larimer County",
+"state": "CO",
+"lat": 40.6581,
+"lon": -105.4868,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-22",
+"last": "2026-12-24",
+"n": 2,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-colorado.html",
+"headlines": [
+{
+"date": "2026-12-24",
+"title": "Larimer County Data Center Rules Head to January Hearing",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORFBlUmFOa2RLLWZocktaTTY2SXZIYnNwWjhrX2xCbzd0UV9oZHRRNjNJb3o2NUFNNjRaenU3OEpiQnVqTDdzcmJMRnY2ZDN1N005cTR0N1dwWXNYZWtiU05jcEpJQjFRM0RNQXJ6WGY0RE8yX1pQNmYtcUZKVnNrSUVycDY3c3Y5Zmg0U1FWU0thZw?oc=5",
+"source": "longmontleader.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Larimer County Planning Commission proposes lower cap for data centers",
+"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeC11S2JrOGh6bHl4enNqRmNtaXNQOUZQelY5Qi1aRGJjZEV6MkNFWVpaWWRrUFFqUXNvTEZmNlBwS3RFRXdRN09pWVh0NVlpaGIwbFJhUmdWRjIxQTViYm5TV3VZNzJoUzFVLVJBYnVhOWVJM3BObEdnUWQ3dUtHMXV3aXM1NlRkNV9ZVl8tT1VZVUZ5cko4RzJfY1o4UnNxRjAwNm1JaEliSTJIMzJiVC1veHYwd194UUZOSXpR?oc=5",
+"source": "coloradoan.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
 "id": "racine-county-wi",
 "name": "Microsoft data center plans in Racine County, Wisconsin",
 "county": "Racine County",
@@ -429,6 +667,62 @@
 "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTkFqZWJkZVNsVjlMRDJjQUNGclVndTZjU0hpdTMtQzA4RjF0WWVFX0djbnVmSVBPcm85X3NNbHZIbHlzSWhXMl9zd1VHYnhQWGZqejJpcDF1Vl9tVXdacVRaQjRNY2d2YzNOMnlNaGdHOUs0cWwzR3QyTG1OcE9QTnRiM0FuX0tjSTkwUWxMUFdxRnQ1X2U4NFpKWXZqLWptRDVEcGFkVnZCY01MdDkw?oc=5",
 "source": "thelocal.fr",
 "kind": "Other news"
+}
+]
+},
+{
+"id": "le-sueur-county-mn",
+"name": "Data center activity in Le Sueur County, Minnesota",
+"county": "Le Sueur County",
+"state": "MN",
+"lat": 44.3734,
+"lon": -93.7301,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-24",
+"last": "2026-12-24",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-minnesota.html",
+"headlines": [
+{
+"date": "2026-12-24",
+"title": "Le Sueur County enacts data center regulations alongside zoning ordinance overhaul",
+"url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPZ2xjZWc2U0oteEhWbV9TMXo3bFhaMk9jZ19IcnhZc0JKaUpqY1U4SlhkZXh6ZjVlX2VPb2xKN0VBRUxrWG1uRWJ2QVdwcktjdU5ydkQ2VXlkYWpKWlRid19NT1pwdkYza1VaUVNLT014eXdEQU9fT29EcjdfM3Q1a0hEOW4tYWVQVFlBaXNHajl1RlZkdGREVW9jRDJ3MVVJaEp6U3QxUGk5eUVNQlFNLWxlYWhFaHdGZUhid1F0MlpPbmh1c0JCZ0dwUE8xdm5aV1VEQzlGZTEyVmtSSmt2TmxrWVJiNGRkUnliTkJFZlNxMjhnTTVvWVpaYkhvY3FaeEpubTh2azBLSXlGd0xB?oc=5",
+"source": "southernminn.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "yadkin-county-nc",
+"name": "Data center activity in Yadkin County, North Carolina",
+"county": "Yadkin County",
+"state": "NC",
+"lat": 36.1588,
+"lon": -80.6652,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-24",
+"last": "2026-12-24",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-north-carolina.html",
+"headlines": [
+{
+"date": "2026-12-24",
+"title": "AI company expands footprint with data centers in Madison, Yadkin County",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVGh6dDB0YjFwQkZtdXoxU0NwV0steWNJd1BxYm1BMUV5S3JuV3ZUZXlkU0FFT3pnT3c2ZnEyUTg2eXQxb1pRWFBENlR2YTZFRFNoaG8xcWhtWFhKZXo1bVZOYWV3T2lKSDY5NTctWXRXRHg5R3BvaXQtMVc5NWpKc1h4UQ?oc=5",
+"source": "aol.com",
+"kind": "Investment and plans"
 }
 ]
 },
@@ -846,62 +1140,6 @@
 ]
 },
 {
-"id": "carson-city-nv",
-"name": "Data center activity in Carson City, Nevada",
-"county": "Carson City",
-"state": "NV",
-"lat": 39.1531,
-"lon": -119.7474,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": 24.9,
-"acres": null,
-"first": "2026-12-18",
-"last": "2026-12-23",
-"n": 5,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-nevada.html",
-"headlines": [
-{
-"date": "2026-12-23",
-"title": "eBay plans 24.9MW data center in Carson City, Nevada",
-"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZ2ROT3hRbHBzd2dOcnJiQTR4Tng4dVJKdGJyWlN1VEVhODNhTmdHeDJTbWg2Z2doOGNlank3NERJX29vYmg3YnRfZmY2ZjJGX190Tm5zZFhTNF9BYmtTWVdmZkFZRnBWa29ZTmZOTG5HQUxHRUNqMERIdGZTOGRnVnE5MW9udVlSYjNuNTRUMkp2QkUyb3VLbGhR?oc=5",
-"source": "datacenterdynamics.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-22",
-"title": "eBay Plans 24.9-Megawatt Carson City Data Center With Waterless Cooling",
-"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZFBDWEZRd1BTbGNhTWh4U2szZ2dnVGhmVG9kbjJRLUJubmhKb1l0TnZHVEJyd3RQS2Vtam84cE4xcWJIdklhcHdJRXFmTnd6TUNtWHIwdkRQZnQ5bm1zMmdVYXlUeEd3NGdjRDdyQXVhRG4zUl9VZHJkX1M3THRSTGJLY2lSU2VBSVBZNnBNWldzclVKbWV3QjA5bHJ2WlpXYjVqTFB3?oc=5",
-"source": "broadbandbreakfast.com",
-"kind": "Power and energy"
-},
-{
-"date": "2026-12-21",
-"title": "eBay announces plans for waterless data center in Carson City",
-"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdlhCcG84eUVHQjd4b2tORHFDbzZVT0luZ1hHWDYwUmFxekNnMXBUMHFzTjIzUFJ5NC11YnBRbkN5ZGN5ZTZ3OXZaUWNTLW5LaTd2UjhOanhVMXRtQmtDOEVhY0djS1RHWk1DUTZ5bnpYTE9WdHJGQ3lLU0E5Q3R5Qm5DdzZ4U3lWSDJtVmRhckVaQ1U?oc=5",
-"source": "kolotv.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-20",
-"title": "eBay announces Carson City 'waterless cooling' data center plans along US-50 East corridor",
-"url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMEdha09ia1hhNVNucHFFOEtPcEtWTkpQSUFmbF9ZUW43SmlmUzl4dnlacDEyb1lQOEN5VFJidHBZMm1ZQnNJd3N4VlNBYW80UHMtTHhFT0Z2SnZ4dEEwNEJSaFRTWlJ2czBUcnlBYW1CY2VERGNRcERjYncwT1hFWENnWXZhVmtTLUhONnFhM1dDOE5Na1laaWlpOUE5bUFEVWpBX0RjVDFVb0h2d1VlTktiR3MwVk5SLTl5TnpnaHhkSVk?oc=5",
-"source": "carsonnow.org",
-"kind": "Water"
-},
-{
-"date": "2026-12-18",
-"title": "eBay plans Carson City data center; construction to start early 2027",
-"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWm1TX25YcGtPRUJ5OWpnYjZSV240dVY4VWlxalF0MkZ4MGpqZjBHTm9lSnRrSGpvRW5zLWdOMkVfOFR0cVhfRDNIRUoxNWROTzZubHlXeXlQOUhZZm1rUzBudExaMUx0c3pqbU92RmVNS0x4dzlUSG1aTl9UNFB0TlhqaUIwc1RGRHRVM1NiMHhwanN5NDNzMl9fcl9ILV8yZ1FYOWJUNjllMktFSlVuOVF4Qmk?oc=5",
-"source": "nevadaappeal.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
 "id": "st-charles-county-mo",
 "name": "Data center activity in St. Charles County, Missouri",
 "county": "St. Charles County",
@@ -1233,41 +1471,6 @@
 ]
 },
 {
-"id": "clark-county-nv",
-"name": "Data center activity in Clark County, Nevada",
-"county": "Clark County",
-"state": "NV",
-"lat": 36.2141,
-"lon": -115.0144,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": 89000000.0,
-"mw": null,
-"acres": null,
-"first": "2026-12-03",
-"last": "2026-12-23",
-"n": 2,
-"sites": 18,
-"ai_campuses": 0,
-"page": "data-centers-in-clark-county-nevada.html",
-"headlines": [
-{
-"date": "2026-12-23",
-"title": "Henderson Fiscal Court approves wind, solar rules and data center moratorium",
-"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMTZpTTBkQ2tEck1vWF92bFkzekJUWHVzbEpxLV85QXBRdHFpa3ZiWndUOS1ZMXJxYUV5NnJoUGUweEFLOVpQRVJ2cUFlbnZyejQ2TXJvcVVEMjR3enFnZzl5WTlDSEoxVkNNajdsQk4xdk83eTF5OXRENnAxakZRcm9RU1QzOVVGTHpTX1pKUF9lZE9aVkVSZTY3NTBha2Vpc1hDTHdkaEZMUQ?oc=5",
-"source": "14news.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-03",
-"title": "Winchester Gateway wants data center decision voided , seeks $89M in damages",
-"url": "https://www.winchesterstar.com/winchester_star/winchester-gateway-wants-data-center-decision-voided-seeks-89m-in-damages/article_fece7b75-b826-5a1a-8884-6d6f17cf59c9.html",
-"source": "winchesterstar.com",
-"kind": "Other news"
-}
-]
-},
-{
 "id": "dallas-county-ia",
 "name": "Apple data center plans in Dallas County, Iowa",
 "county": "Dallas County",
@@ -1336,41 +1539,6 @@
 "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcWNPWWJzQ1poVEtVUG1GcWtHOU9iU1RBQm4xVEUyR1l0R3lCSGwwbnowckZCV3dNWUx4SDJnUHo5TEdTNzVUczRFQ3NhNU9vRklSLWlTdFNhdWwwWmdtMno3YW9XcTJnZUhRSmxRZjQ2WFFJa205ZmE0MjcwUFVJMGVTTnNTcGZLMFd5X1p2bmRBbzdya19VV3RQYmRPX0nSAbQBQVVfeXFMTUpRMThUQ3kzQjBLRE93c1JwcFozYjdzRjlhUmlHbUJtVGpMZ2k2WWRtZC1mYTQxbEFfQ1dHTno4Y1VvQVJicU4xVndWcmhzaVotQ2w1ZUFrOUpXa1NlbVZvanlzN2xlU0EwNmpkYzRzUHdmUmd6YWdQdkZBSTByUDRZYk16TFVDT241UmdPZHJMSE9kVkJaNXY3d05Sd0RyYkRORmlZbVZpbkVDcXZkVmJKdWV6?oc=5",
 "source": "patch.com",
 "kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "washington-county-or",
-"name": "Data center activity in Washington County, Oregon",
-"county": "Washington County",
-"state": "OR",
-"lat": 45.5535,
-"lon": -123.0976,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-18",
-"last": "2026-12-23",
-"n": 2,
-"sites": 22,
-"ai_campuses": 1,
-"page": "data-centers-in-washington-county-oregon.html",
-"headlines": [
-{
-"date": "2026-12-23",
-"title": "Data center proposed across from Hillsboro's Liberty High School advances amid moratorium",
-"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZDRpdGQ0QkJNbjVkbGFPeXI0eXNVNlJSWDUzY25aemI5NVFXdDhmTnZrTjNfZDdYWFJYQmVXa2tBNEUyQV9MVGpMX0I5MFhvcjhGQlltaFFPNklnaWU0ajBKSFhTMGR1X3dQUGE0UC1laGNnNWlqWlp3Qm9aVlU2V1g0bHRad243MDB1d29aSEJTRk0ydmVVX0Y0MWhjNlZhRUdKandsWlp3V05nYllwcE9jdnQ5RThaVUI2aEZsOFN5dXlHU0JaeEp6WjBTdw?oc=5",
-"source": "forestgrovenewstimes.com",
-"kind": "Rules and moratoriums"
-},
-{
-"date": "2026-12-18",
-"title": "Hillsboro pauses new AI data centers. What's next over the next 120 days?",
-"url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQVXR0Zk5Nc1Zpdm80RW4zLW9USDJmbVFybnpWMERsTWpScnZqWDRsaGxBSngwWWJ5X2JoRXljaWNWcHQ4MVpfdzVTelVxMnlSZDN2OC01NGNIVWVqOWFfemkzbmJmUF9QT3gxR015cFhkSWdsM1FOOXFkUm5veGJ0WjZ6bEg1YUg2a1JyS2o3WU12d1hzMkJrejRlRVMtN3E2OWdfVWcyOXZLcEdtQVBfTXpNUDE1QVU1WEhubXpOUW9pdkk5MjhTYXEyemtBREFzWHFRUWNrbUdXV1dMT3ZaRVA5TlZtTmZaeDZncGhWNXBZMnRDODQ5dnJhbkhkMm93QUpWdndMcEFtRnJHdkFSWkdPNV9YU2JleExlX3VkTzFxMUZQT1hTYldOMEdqNUR6VnY1SEZJWDBMU0Fu?oc=5",
-"source": "katu.com",
-"kind": "Paused or cancelled"
 }
 ]
 },
@@ -2368,34 +2536,6 @@
 "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRXFCcGo3TjE5dXQxa1B6WGZmZnNDUE1NYVR0ZjVFbDQ0SHNpOXcwWnFyTVV6aFNwaDM2bUFRZ2EyRnRoV0JPcGlaWGFLbWVNbVBnZkVlMEdYbjdKckFQZVE4RElPNHg5dEYzOTkxNHlrY0hQOFFQME50MWpVRHY5aDVYU243R0VnckVNQmwwZFlJRU5NNEdtU0c4cWxuSldvUlJmY25LNklDcmVhSXJDaXd6ZkJ0VUN5cG1YMEUwSURSSDg?oc=5",
 "source": "communityimpact.com",
 "kind": "Other news"
-}
-]
-},
-{
-"id": "larimer-county-co",
-"name": "Data center activity in Larimer County, Colorado",
-"county": "Larimer County",
-"state": "CO",
-"lat": 40.6581,
-"lon": -105.4868,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-22",
-"last": "2026-12-22",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-colorado.html",
-"headlines": [
-{
-"date": "2026-12-22",
-"title": "Larimer County Planning Commission proposes lower cap for data centers",
-"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeC11S2JrOGh6bHl4enNqRmNtaXNQOUZQelY5Qi1aRGJjZEV6MkNFWVpaWWRrUFFqUXNvTEZmNlBwS3RFRXdRN09pWVh0NVlpaGIwbFJhUmdWRjIxQTViYm5TV3VZNzJoUzFVLVJBYnVhOWVJM3BObEdnUWQ3dUtHMXV3aXM1NlRkNV9ZVl8tT1VZVUZ5cko4RzJfY1o4UnNxRjAwNm1JaEliSTJIMzJiVC1veHYwd194UUZOSXpR?oc=5",
-"source": "coloradoan.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -3482,34 +3622,6 @@
 "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbmt4OTlsblFkbEFQM2doaVMwbnZqTzR4bzc2bW82ZHdMN2F6aEpfanBUTkJ2RV9Pc21lUWJFdFFoUGNMcTFVVEJiZm5wQnZCQXZEd1h6TkNrLTh3QnhSQjJNTmt4VF9xR3JPWDB3SzhIcmw1T25OeUN2dTlGaWVrTlpmTm52c2N5Ry1XQ2FGc1BNaHVwcTRRNWxPSXh2ZnRRM1VyZEhuS0x1QTkwOHRYaTRncVJaNXcyaXJVdklR?oc=5",
 "source": "newsbreak.com",
 "kind": "Other news"
-}
-]
-},
-{
-"id": "petersburg-borough-ak",
-"name": "Data center activity in Petersburg Borough, Alaska",
-"county": "Petersburg Borough",
-"state": "AK",
-"lat": 57.1125,
-"lon": -133.0086,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-19",
-"last": "2026-12-19",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-alaska.html",
-"headlines": [
-{
-"date": "2026-12-19",
-"title": "Petersburg Borough Assembly adopts temporary data center moratorium",
-"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYzZmMTFRSnRsR3V2NEZEN1l1eC1iUU1mbzZCbC0xZUVsTlQwZGlyaFZJZ0xoWmoyMFdjbU9MbWFud1pwcXFpX3BqYjdubE1TRnRDdld2VXhmNWFjSExUanZvWEt1UXZQSHV4aWVHQlViTVhKbHFiLWRfaWEyYzlFVVBtZldLOFI3Z3Y5R29rQmpPcVcxOWFtalJIV09mZkVrZ1E?oc=5",
-"source": "kfsk.org",
-"kind": "Rules and moratoriums"
 }
 ]
 },
@@ -5559,23 +5671,19 @@
 "statuses": [
 [
 "Writing the rules",
-26
+28
 ],
 [
 "Moratorium or pause",
-26
+25
 ],
 [
 "Proposed or planned",
-21
+24
 ],
 [
 "In the news",
 21
-],
-[
-"Vote or hearing",
-15
 ],
 [
 "Opposition",
@@ -5583,6 +5691,10 @@
 ],
 [
 "Approved",
+14
+],
+[
+"Vote or hearing",
 14
 ],
 [

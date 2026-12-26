@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26 13:21 UTC",
+"updated": "2026-12-26 22:01 UTC",
 "projects": [
 {
 "id": "grand-forks-county-nd",
@@ -247,6 +247,62 @@
 ]
 },
 {
+"id": "chelan-county-wa",
+"name": "Data center activity in Chelan County, Washington",
+"county": "Chelan County",
+"state": "WA",
+"lat": 47.861,
+"lon": -120.619,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-12",
+"last": "2026-12-25",
+"n": 5,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-washington.html",
+"headlines": [
+{
+"date": "2026-12-25",
+"title": "Chelan County Data Center Rules: Public Comment Opens Jan 4, Hearing Jan 19 At",
+"url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNOGRzY3lndC1YcnZXdzRSaktGcFdvRWVHVUhaMDFZWUJ4X3FPWDFHTW1Zd05DQ1JaRWwwNUdTU3VTc1lwNUsyb0ltbFY3TGlsbUR4OXFVQlczQ0V3eUhXanIxRGZwR0dLc1Q3QVFsTXJQR0hkVnd4ZVh6WlNrRzhHTU1YZjF3VEFwck5uN29xZmRycFZpTUZ5NndLeHNxSjNlb3dTeFZaWUpacF8wa3BpOWJFVE52eklHMUNaZ19jTGJkMU1IYTQxTE1vakxjWDBFVF91dm96dzllUQ?oc=5",
+"source": "newsbreak.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-23",
+"title": "Chelan County Commissioners to host data center public hearing",
+"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPM1JRX0kxTnhPeWRRdkQ5a3FHS3VtdFF2RXg5Y19PWkpCQ1FBczVFTzY2VzMwTEd1YU1iRTBJUEsxUWlOY3UtVHZ0SVBlbnJ3MUZjeUlRaUJLZjU3Y3VYaDNvX05mQWJNS0FRSWVWUVhkMUx6dGsxTEswOW5wYjh4NjJKaUllbEtDNS1sRm9nT2N4MXd4UmlFOGN6N1lvenlPLXpqRjhKelVtQVktWENfYzcxWU9waHJ4RlQwMW1VaE5STVpSckc4QXhqS1ZhZUtpY3F5RHFCdUpMNUhlY1hKOQ?oc=5",
+"source": "ncwlife.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-23",
+"title": "Chelan County Data Center Rules: Public Comment Opens Jan 4, Hearing Jan 19 At 1pm",
+"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxeXpQcURiZ2hrajNuQ2ZRVUJhNnNoNC1WdGw0Q0ZZNVduNWhTaHVnV3dtQTlWbnM0S3BoZURZTk5sYlhfZHVORFo3WGZqTU50Zmt2UGtB?oc=5",
+"source": "kpq.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-16",
+"title": "Chelan County eyes interim zoning controls for data centers instead of moratorium",
+"url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOMFB1MWZsUDlNeWQ5X3YzYVo1RG5kRmtSYjhXQUJIT2t6M1h0NUVIMlE5ZnpxU3FjbUtrNUlVak9kTG5VbE56VFpsTFJEM2UzbFhaUGNrSEhfY2Z3dTY1b2l5aV9JZlJoMGE3dkkwT1FCSjVWTUUxZEVIbi1LZkpvMFlnUHd6MHRTVzIwd1FNNnJJaU8xMU9YSWtWRFZ0OXFyaXFqWVVsQkhJbEFxa215bk9SXzMzWXVfM0FzTGQtem1BaGl6dWhDcWhCZklGVmU4YzF0bXNkcVI1T29yYVRMYnV5S2tEaHR1emZFbkVDT1VEQTMtb2s0Y2lXeEdRRURfNDY4X1Bldw?oc=5",
+"source": "yoursourceone.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-12",
+"title": "Chelan County commissioners to discuss data center moratorium",
+"url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNmI4RWczMklmR2o1b1BRU1dkS0d3c01odTFYVXBYWFRwWG5FOTEzQWV3NUdZUnlQSXVGcV9Hb2k0VXp0X0xGWnEtMktBQ3FlazgzUWdLMHlDV0E2aHBGZHhVSXNaenR1dG12TXpSRzFVeC1xanBBb3NpanQ1SDNKelR2b3EydF8xY2RxVVVZU2w1M3lseGtUcElxU3ZTYnpaRTVJUzhVdkxCTnpRempsZHNVZkNuUjh4bkphRWlBSkN5OWhsdENoVW5pa1ZkeFJFU1YwTDhDUVd1RUtyc2c?oc=5",
+"source": "ncwlife.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
 "id": "clark-county-nv",
 "name": "Data center activity in Clark County, Nevada",
 "county": "Clark County",
@@ -326,6 +382,48 @@
 "title": "Lawrence Planning Board To Review Proposed Data Center Ban",
 "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcWNPWWJzQ1poVEtVUG1GcWtHOU9iU1RBQm4xVEUyR1l0R3lCSGwwbnowckZCV3dNWUx4SDJnUHo5TEdTNzVUczRFQ3NhNU9vRklSLWlTdFNhdWwwWmdtMno3YW9XcTJnZUhRSmxRZjQ2WFFJa205ZmE0MjcwUFVJMGVTTnNTcGZLMFd5X1p2bmRBbzdya19VV3RQYmRPX0nSAbQBQVVfeXFMTUpRMThUQ3kzQjBLRE93c1JwcFozYjdzRjlhUmlHbUJtVGpMZ2k2WWRtZC1mYTQxbEFfQ1dHTno4Y1VvQVJicU4xVndWcmhzaVotQ2w1ZUFrOUpXa1NlbVZvanlzN2xlU0EwNmpkYzRzUHdmUmd6YWdQdkZBSTByUDRZYk16TFVDT241UmdPZHJMSE9kVkJaNXY3d05Sd0RyYkRORmlZbVZpbkVDcXZkVmJKdWV6?oc=5",
 "source": "patch.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "duval-county-fl",
+"name": "Data center activity in Duval County, Florida",
+"county": "Duval County",
+"state": "FL",
+"lat": 30.3352,
+"lon": -81.6481,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-15",
+"last": "2026-12-25",
+"n": 3,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-duval-county-florida.html",
+"headlines": [
+{
+"date": "2026-12-25",
+"title": "Huge data centers face tough road ahead in Jacksonville",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeFZkRUwwRl9LMFZyVmhzTGlvU2FwM2llYjM5YkRKOTZMdmNhYUQtZ3JkNjF3bDNFbWNLUVJ2azhhNWxUc1dhMkNqT1BGMWhYbkoydkdEYXF3UVFYMDhaYlpZb3E3VFdSU0tGb1hxRndzeF9JSks0V09MZnZCMnQ1UW1VRXl3Y1lFa1M2SFJZOUlZOEJaM3J2Y054d0RKN3RpclNTVFVJWQ?oc=5",
+"source": "wusf.org",
+"kind": "Other news"
+},
+{
+"date": "2026-12-18",
+"title": "South Jacksonville considers strict zoning rules for any data centers",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaU56dWVDdE44eWxuekQ1ZjZnU1FQd0xPUkc0bjFPbXRqazVxaUJFV0V5RFVZaGZJWjhGTkhxaTh0X19lRFpzN3c5cmlzaTBsWTV4ZUZNZGhFVG5nbFBrSFZtSUMtWXNoRzBaSGJLNklUQzNneUJ3MDNvSkE0QUtvRWt4R0R4TTI5bkxEZXRPTC1LV3JEZUkzeWlwd0tacXZ6b3c?oc=5",
+"source": "myjournalcourier.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-15",
+"title": "Jacksonville council backs utility rate hike, takes first vote on data centers",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMXhyYU43Z253MlVkSUtPaG5OUlZDZmdpY3FzRnR4MFZSQ0Jvc0ZybG1NajN0cjI3NkY5QjZNR09Ub2hVbG5uQmxCazVVS1lac3lOOUJhZGVoVWFZV3dUZy1kcTZOZ0NIUnJ1eGktTkJ6VjNQN2s1TWZuR2lmYnJhck1VTmkyV18yQmVERV9KZU5Zbk41cGZxaHVjdHZNT3IwRG00OFpCNVRFS2hxQ2c?oc=5",
+"source": "myjournalcourier.com",
 "kind": "Votes and hearings"
 }
 ]
@@ -814,48 +912,6 @@
 "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNUHQ4VnN0V2QzbFBnVFZHNlJKSGNydEV2U0FiY2FrdkVmTm1aYmQ2VmNGMm9rQmp1SVZpZmZPRG9WOTdIOVpqUXZTSGE2VF9uX3dmb0V4aXVTNjhrTER0eF9TQ3NqdnpETjV6Q1BiTTI0ZlpNR3BJUy1HNnlqZllXbDNuU3NQYkQ3ZU1YUHRDYmxMbHFyeWkwZFNLbVJZT3U4UVNpLTJHOWNnM0NVTm9DNDZMdnZxbUJrOVpialgzOUU3YUdnQTR4Ri01dFZHalFrVGV6ck5pOVVsamF1UDlOQTV3?oc=5",
 "source": "tradingview.com",
 "kind": "Water"
-}
-]
-},
-{
-"id": "duval-county-fl",
-"name": "Data center activity in Duval County, Florida",
-"county": "Duval County",
-"state": "FL",
-"lat": 30.3352,
-"lon": -81.6481,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-15",
-"last": "2026-12-24",
-"n": 3,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-duval-county-florida.html",
-"headlines": [
-{
-"date": "2026-12-24",
-"title": "Huge data centers face tough road ahead in Jacksonville",
-"url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9KMmNMa204U0RtVmNqMDJRN1Z3dkxXdmFqalRDa2t6ZVBRQ2FfZW1YYjkxSzF0T1F3eTJiaENnd1JNdm1mQXBRWFNDX3JCWWhpUnpiRFpNWU8ydG9EcVFPRVpieWFQTkNaeDlhbzlaMjZlSVF1?oc=5",
-"source": "jaxtoday.org",
-"kind": "Other news"
-},
-{
-"date": "2026-12-18",
-"title": "South Jacksonville considers strict zoning rules for any data centers",
-"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNaU56dWVDdE44eWxuekQ1ZjZnU1FQd0xPUkc0bjFPbXRqazVxaUJFV0V5RFVZaGZJWjhGTkhxaTh0X19lRFpzN3c5cmlzaTBsWTV4ZUZNZGhFVG5nbFBrSFZtSUMtWXNoRzBaSGJLNklUQzNneUJ3MDNvSkE0QUtvRWt4R0R4TTI5bkxEZXRPTC1LV3JEZUkzeWlwd0tacXZ6b3c?oc=5",
-"source": "myjournalcourier.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-15",
-"title": "Jacksonville council backs utility rate hike, takes first vote on data centers",
-"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMXhyYU43Z253MlVkSUtPaG5OUlZDZmdpY3FzRnR4MFZSQ0Jvc0ZybG1NajN0cjI3NkY5QjZNR09Ub2hVbG5uQmxCazVVS1lac3lOOUJhZGVoVWFZV3dUZy1kcTZOZ0NIUnJ1eGktTkJ6VjNQN2s1TWZuR2lmYnJhck1VTmkyV18yQmVERV9KZU5Zbk41cGZxaHVjdHZNT3IwRG00OFpCNVRFS2hxQ2c?oc=5",
-"source": "myjournalcourier.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -1437,55 +1493,6 @@
 "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQzZQbVZZZEpsblg1NGM1TVpNbS13RVNfdENYTXJ6VXd3dVczLXdqN0d3S3puaFpKM2JKQnQ5SGRESGZZazAxaGotQTZvaEVBX0VOTEVBS1lEaE01dXVZUXAzby1NRXc2RXZUSlN0eFRZZ1FwLTQtS0k4RnBNZjQ0RlB3TzJYTzhUNjc5elZBWndzWEJUVzUtc1NOckZYclFjLTZsMjlpQVJQazQ?oc=5",
 "source": "ipmnewsroom.org",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "chelan-county-wa",
-"name": "Data center activity in Chelan County, Washington",
-"county": "Chelan County",
-"state": "WA",
-"lat": 47.861,
-"lon": -120.619,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-12",
-"last": "2026-12-23",
-"n": 4,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-washington.html",
-"headlines": [
-{
-"date": "2026-12-23",
-"title": "Chelan County Commissioners to host data center public hearing",
-"url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPM1JRX0kxTnhPeWRRdkQ5a3FHS3VtdFF2RXg5Y19PWkpCQ1FBczVFTzY2VzMwTEd1YU1iRTBJUEsxUWlOY3UtVHZ0SVBlbnJ3MUZjeUlRaUJLZjU3Y3VYaDNvX05mQWJNS0FRSWVWUVhkMUx6dGsxTEswOW5wYjh4NjJKaUllbEtDNS1sRm9nT2N4MXd4UmlFOGN6N1lvenlPLXpqRjhKelVtQVktWENfYzcxWU9waHJ4RlQwMW1VaE5STVpSckc4QXhqS1ZhZUtpY3F5RHFCdUpMNUhlY1hKOQ?oc=5",
-"source": "ncwlife.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-23",
-"title": "Chelan County Data Center Rules: Public Comment Opens Jan 4, Hearing Jan 19 At 1pm",
-"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxeXpQcURiZ2hrajNuQ2ZRVUJhNnNoNC1WdGw0Q0ZZNVduNWhTaHVnV3dtQTlWbnM0S3BoZURZTk5sYlhfZHVORFo3WGZqTU50Zmt2UGtB?oc=5",
-"source": "kpq.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-16",
-"title": "Chelan County eyes interim zoning controls for data centers instead of moratorium",
-"url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOMFB1MWZsUDlNeWQ5X3YzYVo1RG5kRmtSYjhXQUJIT2t6M1h0NUVIMlE5ZnpxU3FjbUtrNUlVak9kTG5VbE56VFpsTFJEM2UzbFhaUGNrSEhfY2Z3dTY1b2l5aV9JZlJoMGE3dkkwT1FCSjVWTUUxZEVIbi1LZkpvMFlnUHd6MHRTVzIwd1FNNnJJaU8xMU9YSWtWRFZ0OXFyaXFqWVVsQkhJbEFxa215bk9SXzMzWXVfM0FzTGQtem1BaGl6dWhDcWhCZklGVmU4YzF0bXNkcVI1T29yYVRMYnV5S2tEaHR1emZFbkVDT1VEQTMtb2s0Y2lXeEdRRURfNDY4X1Bldw?oc=5",
-"source": "yoursourceone.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-12",
-"title": "Chelan County commissioners to discuss data center moratorium",
-"url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNmI4RWczMklmR2o1b1BRU1dkS0d3c01odTFYVXBYWFRwWG5FOTEzQWV3NUdZUnlQSXVGcV9Hb2k0VXp0X0xGWnEtMktBQ3FlazgzUWdLMHlDV0E2aHBGZHhVSXNaenR1dG12TXpSRzFVeC1xanBBb3NpanQ1SDNKelR2b3EydF8xY2RxVVVZU2w1M3lseGtUcElxU3ZTYnpaRTVJUzhVdkxCTnpRempsZHNVZkNuUjh4bkphRWlBSkN5OWhsdENoVW5pa1ZkeFJFU1YwTDhDUVd1RUtyc2c?oc=5",
-"source": "ncwlife.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -5727,7 +5734,7 @@
 "statuses": [
 [
 "Writing the rules",
-29
+30
 ],
 [
 "Moratorium or pause",
@@ -5751,7 +5758,7 @@
 ],
 [
 "Vote or hearing",
-13
+12
 ],
 [
 "Rejected or halted",

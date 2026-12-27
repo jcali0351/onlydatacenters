@@ -1,6 +1,48 @@
 {
-"updated": "2026-12-27 13:32 UTC",
+"updated": "2026-12-27 22:27 UTC",
 "projects": [
+{
+"id": "warren-county-oh",
+"name": "Data center activity in Warren County, Ohio",
+"county": "Warren County",
+"state": "OH",
+"lat": 39.4257,
+"lon": -84.1699,
+"status": "Opposition",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-09",
+"last": "2026-12-27",
+"n": 3,
+"sites": 2,
+"ai_campuses": 0,
+"page": "data-centers-in-warren-county-ohio.html",
+"headlines": [
+{
+"date": "2026-12-27",
+"title": "PODCAST: Israel strikes Lebanon, Serbian elections, US data centers",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaXJJNDhnQ2VXd1dERTMzQXNEaGttS0d1aWh0aTkxQzB5UV9ia2gtb2phUDZZVEg0TmctUzg2Q0JFX0h5YmZhdkQwVDF0U0RmQkpiTWctcU1aRi01bzZWX0tiNW1sa2FKLTYyc2lfVmYzLU5FOVo2aHBvdmR1UG56dkZ1RUhaajBWNW1leE1WT3pLN3pCV0ZyeFNOcFVEVmlhVUxr?oc=5",
+"source": "reuters.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-22",
+"title": "Caroline Krumm: Loveland must take data center opposition and our air quality seriously (guest opinion)",
+"url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQclJJc0NKS2ItWEFFRUpNeTlyMi1aTWtTNFNiR3hmaUZ3aFF4SEhCQkFHU0ZEZGF2eHdLWEp2ZENOa2lzM2t6ZWN1UTdxYXJHMm5XZV9mYTFpOTE4R19FS0lEck9DV3lWbmRrNDFWU0JEUjdjemw0MUs2Rl9HSVRSZkl5OTVOWUJOQzQ4bHB6b2prOHd5SGNZWi1SS3ltaFBKN05hMXJ1YjEwSXRZU2JrS09ycTFaaWhVb0JBOHJuNE9TdEt5a1BsTG1iLVJPbXE5aVh0OXZMQ3hPY1U?oc=5",
+"source": "reporterherald.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-09",
+"title": "Loveland City Council seeks stronger safeguards in proposed data center regulations",
+"url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdm5YV19vaHRJSC1qRUxLV2EtRG9BUmVSUVM1RURSM0xMWXNqcDlmUUhPSzBFVkRLcDZ1NU5yOUtfVnRhWWpkNDk2OGdWcmpzaF81dS1BRGYwa00wTWk4cW56bGtwRmMyX1lOakFZVU1TMFRuMkRvdkVhVHE2aEZGeGhhWlgycHVwRk1Ua0lRb3pjTmhUZlI3YU1xNEU?oc=5",
+"source": "reporterherald.com",
+"kind": "Votes and hearings"
+}
+]
+},
 {
 "id": "grand-forks-county-nd",
 "name": "Data center activity in Grand Forks County, North Dakota",
@@ -2529,41 +2571,6 @@
 "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSXk1dms2b1pYSDRxWXJsb2ItQ0tCX0RSZ3A5Z1piV2sxVW1Ma3J0MzZNWjlNUDhwZXBwLS0tclBnNnNzMTg0S2s1UkkxSmYtTldZYk1oelhQZURrX0JscEFZUzZqbUlOQmx4dHpuUFZmQWNjQTZkRjRDd2pjX3FkMS1Wejh0YndlSExXbkg4TE5rX0FHZERiUA?oc=5",
 "source": "denvergazette.com",
 "kind": "Water"
-}
-]
-},
-{
-"id": "warren-county-oh",
-"name": "Data center activity in Warren County, Ohio",
-"county": "Warren County",
-"state": "OH",
-"lat": 39.4257,
-"lon": -84.1699,
-"status": "Opposition",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-09",
-"last": "2026-12-22",
-"n": 2,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-warren-county-ohio.html",
-"headlines": [
-{
-"date": "2026-12-22",
-"title": "Caroline Krumm: Loveland must take data center opposition and our air quality seriously (guest opinion)",
-"url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQclJJc0NKS2ItWEFFRUpNeTlyMi1aTWtTNFNiR3hmaUZ3aFF4SEhCQkFHU0ZEZGF2eHdLWEp2ZENOa2lzM2t6ZWN1UTdxYXJHMm5XZV9mYTFpOTE4R19FS0lEck9DV3lWbmRrNDFWU0JEUjdjemw0MUs2Rl9HSVRSZkl5OTVOWUJOQzQ4bHB6b2prOHd5SGNZWi1SS3ltaFBKN05hMXJ1YjEwSXRZU2JrS09ycTFaaWhVb0JBOHJuNE9TdEt5a1BsTG1iLVJPbXE5aVh0OXZMQ3hPY1U?oc=5",
-"source": "reporterherald.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-09",
-"title": "Loveland City Council seeks stronger safeguards in proposed data center regulations",
-"url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdm5YV19vaHRJSC1qRUxLV2EtRG9BUmVSUVM1RURSM0xMWXNqcDlmUUhPSzBFVkRLcDZ1NU5yOUtfVnRhWWpkNDk2OGdWcmpzaF81dS1BRGYwa00wTWk4cW56bGtwRmMyX1lOakFZVU1TMFRuMkRvdkVhVHE2aEZGeGhhWlgycHVwRk1Ua0lRb3pjTmhUZlI3YU1xNEU?oc=5",
-"source": "reporterherald.com",
-"kind": "Votes and hearings"
 }
 ]
 },

@@ -1,6 +1,206 @@
 {
-"updated": "2026-12-27 22:27 UTC",
+"updated": "2026-12-28 16:56 UTC",
 "items": [
+{
+"url": "https://www.tomshardware.com/tech-industry/data-centers/us-data-center-permits-jumped-83-percent-to-2-080-in-2026-tracker-says-nearly-half-were-in-virginia-where-the-busiest-county-has-paused-votes-on-new-projects",
+"title": "US data center permits jumped 83 % to 2 , 080 in 2026 , tracker says nearly half were in Virginia , where the busiest county has paused votes on new projects",
+"source": "tomshardware.com",
+"date": "2026-12-28",
+"country": "United States",
+"states": [
+"VA"
+],
+"kind": "Paused or cancelled"
+},
+{
+"url": "https://recorder.com/2026/12/28/grid-operators-umass-researchers-eye-ways-to-cope-with-data-centers-power-demands/",
+"title": "Grid operators , UMass researchers eye ways to cope with data center power demands",
+"source": "recorder.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Power and energy"
+},
+{
+"url": "https://www.latimes.com/world-nation/story/2026-12-28/water-crisis-in-amazon-tests-brazils-reliance-on-hydropower-as-data-centers-expand",
+"title": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
+"source": "latimes.com",
+"date": "2026-12-28",
+"country": "United States",
+"companies": [
+"Amazon"
+],
+"kind": "Water"
+},
+{
+"url": "https://www.wvtf.org/news/2026-12-28/virginia-weighing-new-rules-for-data-center-generators",
+"title": "Virginia weighing new rules for data center generators",
+"source": "wvtf.org",
+"date": "2026-12-28",
+"country": "United States",
+"states": [
+"VA"
+],
+"kind": "Other news"
+},
+{
+"url": "https://smallbiztrends.com/amazons-data-centers-drive-59-million-in-energy-savings-for-indiana-residents/",
+"title": "Amazon Data Centers Drive $59 Million in Energy Savings for Indiana Residents",
+"source": "smallbiztrends.com",
+"date": "2026-12-28",
+"country": "United States",
+"companies": [
+"Amazon"
+],
+"states": [
+"IN"
+],
+"kind": "Opposition"
+},
+{
+"url": "https://y94.com/2026/12/28/harmony-township-board-holds-meeting-on-proposed-geronimo-power-data-center-monday/",
+"title": "Harmony Township Board holds meeting on proposed Geronimo Power data center Monday",
+"source": "y94.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Power and energy"
+},
+{
+"url": "https://tylerpaper.com/2026/12/28/texas-lawmakers-take-aim-at-data-center-boom-testing-states-business-friendly-ways/",
+"title": "Texas lawmakers take aim at data center boom , testing state business - friendly ways",
+"source": "tylerpaper.com",
+"date": "2026-12-28",
+"country": "United States",
+"states": [
+"TX"
+],
+"kind": "Rules and moratoriums"
+},
+{
+"url": "https://www.hometownsource.com/monticello_times/the-weight-of-a-yes-vote-inside-monticello-s-divisive-data-center-decision/article_291c9de9-8944-481c-b67b-bf2a84f8ce5d.html",
+"title": "The weight of a ye vote : Inside Monticello divisive data center decision | Monticello Times",
+"source": "hometownsource.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Votes and hearings"
+},
+{
+"url": "https://www.agweek.com/crops/other-crops/ndsu-research-is-showing-how-data-center-heat-could-extend-growing-seasons",
+"title": "NDSU research is showing how data center heat could extend growing seasons",
+"source": "agweek.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://richmondbizsense.com/2026/12/28/data-center-drama-took-center-stage-in-2026-even-ellwood-thompsons-got-dragged-into-the-fray/",
+"title": "Data center drama took center stage in 2026 . Even Ellwood Thompson got dragged into the fray",
+"source": "richmondbizsense.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.hurriyetdailynews.com/tech-firms-turn-to-high-seas-to-set-up-data-centers-231094",
+"title": "Tech firms turn to high seas to set up data centers",
+"source": "hurriyetdailynews.com",
+"date": "2026-12-28",
+"country": "Turkey",
+"kind": "Other news"
+},
+{
+"url": "https://www.hudsonstarobserver.com/news/land-authority-data-center-talks-highlight-last-river-falls-city-council-meeting-of-the-year/article_c3d83df6-d9e5-5703-833a-1596a4155332.html",
+"title": "River Falls City Council : Land authority , data center talks | Local News",
+"source": "hudsonstarobserver.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Votes and hearings"
+},
+{
+"url": "https://www.insurancejournal.com/news/east/2026/12/28/897088.htm",
+"title": "As Jay Data Center Project Restarts , Maine Advisory Council Recommends 50 New Regulations",
+"source": "insurancejournal.com",
+"date": "2026-12-28",
+"country": "United States",
+"states": [
+"ME"
+],
+"kind": "Votes and hearings"
+},
+{
+"url": "https://www.ksl.com:443/article/are-foreign-adversaries-flaming-the-fire-of-data-center-hate-gov-cox-weighs-in/51652986",
+"title": "Are foreign adversaries flaming the fire of data center hate ? Gov . Cox weighs in",
+"source": "ksl.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.finanznachrichten.de/nachrichten-2026-12/70473621-adhoc-centiel-sa-centiel-removes-european-ai-data-center-order-from-order-backlog-2027-guidance-unchanged-023.htm",
+"title": "Adhoc : Centiel SA : Centiel removes European AI data center order from order backlog ; 2027 guidance unchanged",
+"source": "finanznachrichten.de",
+"date": "2026-12-28",
+"country": "Germany",
+"kind": "Other news"
+},
+{
+"url": "https://telecom.economictimes.indiatimes.com/news/internet/masayoshi-sons-500-billion-data-centre-bet-tested-by-unit-ipo-pause/137094659",
+"title": "SoftBank Pauses SB Energy IPO as $500 Billion Ohio AI Data Center Bet Faces Financing Risks , ETTelecom",
+"source": "telecom.economictimes.indiatimes.com",
+"date": "2026-12-28",
+"country": "India",
+"states": [
+"OH"
+],
+"kind": "Paused or cancelled"
+},
+{
+"url": "https://www.1049therebel.com/2026/12/27/plans-for-proposed-data-center-filed-with-the-state/",
+"title": "Plans for proposed data center filed with the state",
+"source": "1049therebel.com",
+"date": "2026-12-28",
+"country": "United States",
+"kind": "Investment and plans"
+},
+{
+"url": "https://www.inquirer.com/business/data-centers-electric-transmission-lines-eminent-domain-cases-landowners-fight-public-20261227.html",
+"title": "Fights over building power lines to data centers could test the question of who benefits from AI",
+"source": "inquirer.com",
+"date": "2026-12-28",
+"country": "",
+"kind": "Opposition"
+},
+{
+"url": "https://betakit.com/the-year-of-the-data-centre-techlash/",
+"title": "The year of the data centre techlash",
+"source": "betakit.com",
+"date": "2026-12-28",
+"country": "Canada",
+"kind": "Other news"
+},
+{
+"url": "https://www.dailymirror.lk/business/OrionStellar-partners-with-S-Koreas-EZE-Corp-to-establish-TIA-rated-AI-Data-Centre/215-358125",
+"title": "OrionStellar partners with S . Korea EZE Corp . to establish TIA - rated AI Data Centre - Business",
+"source": "dailymirror.lk",
+"date": "2026-12-28",
+"country": "Sri Lanka",
+"kind": "Other news"
+},
+{
+"url": "https://www.heraldscotland.com/news/26832444.hannah-mary-goodlad-career-doubts-data-centres-criticism/",
+"title": "Hannah Mary Goodlad on career doubts , data centres and criticism",
+"source": "heraldscotland.com",
+"date": "2026-12-28",
+"country": "United Kingdom",
+"kind": "Other news"
+},
+{
+"url": "https://www.ft.lk/business/OrionStellar-partners-South-Korea-s-EZE-for-Sri-Lanka-s-first-TIA-rated-3-carrier-neutral-AI-Data-Centre/34-802059",
+"title": "OrionStellar partners South Korea EZE for Sri Lanka first TIA rated - 3 carrier - neutral AI Data Centre",
+"source": "ft.lk",
+"date": "2026-12-28",
+"country": "Sri Lanka",
+"kind": "Other news"
+},
 {
 "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWkdoMnpaUHNpa0lNckVQOC1QQjRMdnBrNjcyWlNBUlk3Nkl5U3lKeVhoZVhwSTFnV3VFSXNfQTlXWHlybWlIazVkOGc4Ml9pWnRmSVptVVhYV3FKZ2lnU21qWFkyZExKS3hDUks5NVNSUkphWTJfM0ZrUzdBY3htVjgtbGl5X1l3Q0s5bU1hYlM2S0czZWd1ODVqV2ZjbmE2MTZr?oc=5",
 "title": "5 things to know ahead of Botetourt’s next data center vote",
@@ -222,14 +422,6 @@
 "date": "2026-12-27",
 "country": "",
 "kind": "Other news"
-},
-{
-"url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQU0wtUmZCQ2U1VVp0Z0ZZRjlBeHBSTXMtdEkxRlZyYlQ4dHoxYWxoSkY5YTRzb21WTXREcVgwLXA3NzZOOUg3VmR2LXBtVmlnTHBGOTNaVlpVQk96NklYeGpWYzk5WGVCTE81TXZEYlJuZGRCYko5elVFSXRtT05yQkdVZnhRX01sUFVVZTdUU1JNb3pXN0kzc3R3MDhPYy1WYnBLcDJ6OU9rVDdqV1Q1Z04tWHFMN2JnTEw0aEIxVmxhOS00bVBzZWp6NUtsUQ?oc=5",
-"title": "Fights over building power lines to data centers could test the question of who benefits from AI",
-"source": "inquirer.com",
-"date": "2026-12-27",
-"country": "",
-"kind": "Opposition"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSFRXeWdJUnhqZ3hTYm1LOVBtRktERE9KTGJkdlY2NG84UUJvRkFzUzRjN05tRzUwTXJISnZ0WEY1Nm9lMGZFbTV5OGlCbFRFS3ljbm5lYlZRZVVCRVh3dmNFUGpZdFdaSmhHdVdVcERyc0g0MzV4WE5aTDZFTkdqUDloaU1rWlY0WERzR3Itdlg2cWROMVFwVS15QXNqTGpSaWQ2Rg?oc=5",
@@ -1026,6 +1218,84 @@
 "date": "2026-12-27",
 "country": "",
 "kind": "Water"
+},
+{
+"url": "https://www.theverge.com/policy/1059593/data-centers-defined-2026-but-they-defined-one-county-for-much-longer",
+"title": "Data centers defined 2026 , but they defined one county for much longer .",
+"source": "theverge.com",
+"date": "2026-12-27",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.achrnews.com/articles/167166-could-data-centers-could-make-hvacrs-labor-shortage-even-worse",
+"title": "Could Data Centers Could Make HVACR Labor Shortage Even Worse ?",
+"source": "achrnews.com",
+"date": "2026-12-27",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.aol.com/articles/amd-data-center-opportunity-could-150437000.html",
+"title": "AMD Data Center Opportunity Could Be Bigger Than Its CPU Business",
+"source": "aol.com",
+"date": "2026-12-27",
+"country": "United States",
+"companies": [
+"AMD"
+],
+"kind": "Other news"
+},
+{
+"url": "https://thecherrycreeknews.com/tag/data-centers/",
+"title": "Data centers",
+"source": "thecherrycreeknews.com",
+"date": "2026-12-27",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.euronews.com/2026/12/27/kazakhstans-1-gw-data-center-valley-project-moves-forward-amid-energy-and-environmental-co",
+"title": "Kazakhstan 1 GW Data Center Valley project moves forward amid energy and environmental concerns",
+"source": "euronews.com",
+"date": "2026-12-27",
+"country": "United States",
+"kind": "Environment"
+},
+{
+"url": "http://www.albuquerqueexpress.com/news/279522352/dynamite-blockchain-completes-ai-data-center-acquisition",
+"title": "Dynamite Blockchain Completes AI Data Center Acquisition",
+"source": "albuquerqueexpress.com",
+"date": "2026-12-27",
+"country": "United States",
+"kind": "Paused or cancelled"
+},
+{
+"url": "https://www.zerohedge.com/markets/who-gets-rich-when-nobody-can-build-td-cowens-data-center-revolt-trade",
+"title": "Who Gets Rich When Nobody Can Build ? TD Cowen Data Center Revolt Trade",
+"source": "zerohedge.com",
+"date": "2026-12-27",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.readingchronicle.co.uk/news/26810587.reading-data-centre-growth-raises-power-water-concerns/",
+"title": "Reading data centre growth raises power and water concerns",
+"source": "readingchronicle.co.uk",
+"date": "2026-12-27",
+"country": "United Kingdom",
+"kind": "Power and energy"
+},
+{
+"url": "https://www.ibtimes.co.uk/elon-musks-50b-spacex-data-centre-faces-four-appeals-after-proposing-expansion-1351-acres-1841102",
+"title": "Elon Musk $50B SpaceX Data Centre Faces Four Appeals After Proposing Expansion to 1 , 351 Acres",
+"source": "ibtimes.co.uk",
+"date": "2026-12-27",
+"country": "United Kingdom",
+"companies": [
+"SpaceX"
+],
+"kind": "Investment and plans"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdXA1ZGRJOU9SWDZIbDJwY1c5N0pSWXVzWkJzdHZTV0F4LTh1a1RIeEFKYnozcTJMRkVDbWVrQnNkN3Q5ZGpwelZla3piYVFLSDFwcWREZzRMWkFBQlV5clluN3RMMWtUZHJKd0hFYnZ2dlNwVUVmSWVQNHptcGE0ZWtDVHluMEpCU1VZdWo3ODdId25lc1VZ?oc=5",
@@ -2372,6 +2642,14 @@
 "date": "2026-12-26",
 "country": "",
 "kind": "Paused or cancelled"
+},
+{
+"url": "https://www.wellandtribune.ca/politics/a-wave-of-local-moratoriums-is-testing-ontario-s-ai-data-centre-push/article_dd65eedb-86f0-5e11-8b32-4542f0f8b029.html",
+"title": "A wave of local moratoriums is testing Ontario AI data centre push",
+"source": "wellandtribune.ca",
+"date": "2026-12-26",
+"country": "Canada",
+"kind": "Rules and moratoriums"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVWhXU3k0RXNCSzR1OUNaUC0taExtbEZ5VEhpRzBjb05tTDkzZ0lLRDZVMkxzcS1LdEJldHRkVHV6OUZZRGVSSjZnVGJRUl9PaElObXQ3WDBvbE5NZHZpODZrdl9wRmNQbktCQUt3eTVSWXFiX0p1dlJEWHRYQlMxa3BLSHlka3hsdEpTbUx0bFg0cENFRnFqakY5clJtVkdNblNzZVFR?oc=5",
@@ -5609,14 +5887,6 @@
 "date": "2026-12-24",
 "country": "",
 "kind": "Other news"
-},
-{
-"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNME9iSldfZ3Vnc3FZZmdYSVBqSHI1V1d0TjhkVkJRVEx1Ry1oLXRHd2lON0lnUGFwa3JaXzRFVEVEa3ZMZHM4aU42TTJzMHVodXM3NWhRYVQxYkZmMXlzN1dwOWN4dkFTMUcwRFhqbk9hb2g3a0U1bm9ubjlhdEN3U3M2cjNJRkpkNEU1OFBxcFJLU2dCaDVIVmRmc2JIQlgwcE9z?oc=5",
-"title": "Dynamite Blockchain Completes AI Data Center Acquisition",
-"source": "finance.yahoo.com",
-"date": "2026-12-24",
-"country": "",
-"kind": "Paused or cancelled"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOOXgtZmtCOEVWREN2T25ybkhKZVA4ZzlrWF9Mc0NHRDFDUnJHTXdaX2JLdGNZV2VqXy14UlhGRGoydVRnamRiQm9Za2U3bmVQQTVhUEFQVERlWTF3SDZiMzBYd2RpeWdXaEVxRzJpNmI2RFFlU0cxcFlPVW9yTl9DZEZHWU9HWUpZYWZ1UmxCQWxWNWNKb0JhbA?oc=5",
@@ -16269,17 +16539,6 @@
 "date": "2026-12-20",
 "country": "",
 "kind": "Other news"
-},
-{
-"url": "https://www.wsbradio.com/news/world/water-crisis-amazon/KQ765KNBBQ36JL44ICQK6YD6GI/",
-"title": "A water crisis in the Amazon tests Brazil reliance on hydropower as data centers expand",
-"source": "wsbradio.com",
-"date": "2026-12-20",
-"country": "United States",
-"companies": [
-"Amazon"
-],
-"kind": "Water"
 },
 {
 "url": "https://www.tomshardware.com/tech-industry/data-centers/grist-report-warns-130-ai-data-center-gas-plants-in-us-could-rival-canadas-entire-2024-emissions-56-added-in-eight-months-highlighting-calls-for-geothermal-and-small-modular-reactors",

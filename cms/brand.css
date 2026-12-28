@@ -17,6 +17,12 @@
 html:root { --font-head: "Inter", system-ui, "Segoe UI", Arial, sans-serif; --font-body: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif; }
 body, button, input, select, textarea { font-family: var(--font-body); }
 .style-bold .top, .top.tc-header { background: #fff; border-bottom: 1px solid #E3E9EF; box-shadow: 0 2px 14px rgba(13, 27, 42, .07); backdrop-filter: none; }
+/* the theme parks the skip link at left:-999px, which is a sideways overflow, and it scrolls away with the page.
+   Keep it fixed, off-screen until focused, navy with white type so the focus state clears WCAG AA. */
+a.skip { position: fixed; left: max(12px, env(safe-area-inset-left)); top: 12px; z-index: 10000; display: inline-flex; align-items: center; min-height: 44px;
+  padding: 10px 14px; background: #0D1B2A; color: #fff; font-weight: 700; text-decoration: none; border-radius: 8px; transform: translateY(calc(-100% - 24px)); }
+a.skip:focus, a.skip:focus-visible { transform: none; left: max(12px, env(safe-area-inset-left)); top: 12px; z-index: 10000; background: #0D1B2A; color: #fff; }
+main#main:focus, main#main:focus-visible { outline: none !important; box-shadow: none !important; }
 .style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }
 .style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #0068E8; border-bottom-color: #0068E8; background: none; }
 .top .brand { display: flex; align-items: center; flex: none; }
@@ -28,17 +34,31 @@ main button[type="submit"], main .btn:not(.dc-more) { background: #0068E8; borde
 main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0057C2; border-color: #0057C2; color: #fff; }
 @media (max-width: 1380px) {
   .top-in { position: relative; }
-  .menu-btn { display: block; margin-left: auto; }
-  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; }
-  .style-bold .menu, .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); border-bottom: 1px solid #E3E9EF; }
-  .menu.open { display: flex; }
-  /* the header stays on screen, so the open menu scrolls inside itself when it is taller than what is left of the screen */
-  .menu { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  .top .menu a { padding: 12px; border-bottom: 0; text-align: center; }
-  .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
+  .top .brand { min-width: 0; flex: 0 1 auto; }
+  .menu-btn, .top .dc-lang { flex: none; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; min-width: 44px; min-height: 44px; padding: 10px 14px; }
+  /* full viewport width, hung from the header (not the centred column), so the panel is not a narrow strip and it scrolls on its own */
+  header.top .menu, .tc-header .menu { display: none; position: absolute; left: 0; right: auto; top: 100%; width: 100vw; margin-left: calc(50% - 50vw); box-sizing: border-box;
+    flex-direction: column; align-items: stretch; padding: 8px 0 max(16px, env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); border-bottom: 1px solid #E3E9EF; }
+  header.top .menu.open, .tc-header .menu.open { display: flex; align-items: stretch; }
+  header.top .menu, .tc-header .menu { max-height: calc(100vh - var(--odc-bar, 72px)); max-height: calc(100dvh - var(--odc-bar, 72px)); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  header.top .menu a, .tc-header .menu a { display: flex; align-items: center; justify-content: flex-start; width: 100%; box-sizing: border-box; min-height: 44px;
+    padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); border-bottom: 0; text-align: start; white-space: normal; }
+  header.top .menu a[aria-current="page"], .tc-header .menu a[aria-current="page"] { background: #EEF5FF; color: #0050B5; }
+  header.top .menu a:hover, .tc-header .menu a:hover { background: #F4F7FA; }
+  .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { justify-content: center; width: auto; margin: 8px 16px 0; text-align: center; min-height: 44px; }
+  /* dim the page under the open menu; the header (z-index 20) stays above this veil */
+  body.dc-nav-open::before { content: ""; position: fixed; inset: 0; z-index: 19; background: rgba(13, 27, 42, .45); }
 }
 @media (max-width: 760px) {
+  .top .brand { min-height: 44px; }
   .top .brand img { height: 38px; }
+}
+/* at 320px the logo, Menu and language button are wider than the padded header, so the language button is clipped */
+@media (max-width: 400px) {
+  header.top .wrap.top-in { width: calc(100% - 16px); gap: 6px; }
+  .top .dc-lang { margin-left: 0; }
+  html[dir="rtl"] .top .dc-lang { margin-right: 0; }
 }
 /* the homepage hero picture: a light shade so the campus shows, the text kept readable */
 .hero.hero-background { background-image: linear-gradient(180deg, rgba(8, 15, 25, .62) 0%, rgba(8, 15, 25, .30) 42%, rgba(8, 15, 25, .30) 62%, rgba(8, 15, 25, .78) 100%), var(--hero-img);
@@ -59,11 +79,13 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .top .dd:hover .dd-menu, .top .dd:focus-within .dd-menu, .top .dd.open .dd-menu { display: block; }
 }
 @media (max-width: 1380px) {
-  .top .dd { flex-wrap: wrap; justify-content: center; }
-  .top .dd-btn { margin-left: 0; }
-  .top .dd-menu { position: static; display: none; width: 100%; min-width: 0; margin: 2px 0 6px; box-shadow: none; border: 0; background: #F4F7FA; }
-  .top .dd.open .dd-menu { display: block; }
-  .top .dd-menu a { text-align: center; }
+  /* one row: the section link, then a 44px disclosure. The submenu is the row underneath, left aligned, and labels may wrap. */
+  header.top .dd, .tc-header .dd { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; justify-content: stretch; width: 100%; }
+  header.top .dd > a, .tc-header .dd > a { grid-column: 1; width: 100%; }
+  header.top .dd-btn, .tc-header .dd-btn { grid-column: 2; width: 44px; height: 44px; margin: 0; }
+  header.top .dd-menu, .tc-header .dd-menu { grid-column: 1 / -1; position: static; display: none; width: 100%; min-width: 0; margin: 0 0 6px; box-shadow: none; border: 0; background: #F4F7FA; }
+  header.top .dd.open .dd-menu, .tc-header .dd.open .dd-menu { display: block; }
+  header.top .dd-menu a, .tc-header .dd-menu a { text-align: start; white-space: normal; min-height: 44px; padding: 10px 16px 10px 28px !important; }
 }
 /* the homepage globe (cms/brand.js puts World Pulse in .dc-globe): full width, edge to edge */
 html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let the full-width section scroll the page sideways */
@@ -82,14 +104,21 @@ html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let th
 .dc-globe-head h2 { color: #fff; margin: .2rem 0 .5rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .75); }
 .dc-globe-head p { color: #DCE6F0; max-width: 38rem; margin: 0 0 1.1rem; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
 .dc-globe-head .dc-globe-links { display: flex; flex-wrap: wrap; gap: .6rem; }
-.dc-globe-head .dc-globe-links a { display: inline-block; padding: .6rem 1.1rem; border-radius: 6px; font-weight: 700; text-decoration: none; background: #0068E8; color: #fff; }
+.dc-globe-head .dc-globe-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .6rem 1.1rem; border-radius: 6px; font-weight: 700; text-decoration: none; background: #0068E8; color: #fff; box-sizing: border-box; }
 .dc-globe-head .dc-globe-links a + a { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); }
 .dc-globe-shield { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5.5rem; border: 0; background: transparent; cursor: pointer; }
 .dc-globe-shield span { padding: .55rem 1.1rem; border-radius: 999px; background: rgba(4, 6, 12, .72); color: #fff; font-weight: 700; font-size: .9rem; border: 1px solid rgba(56, 163, 255, .55); box-shadow: 0 0 22px rgba(56, 163, 255, .35); }
 .dc-globe-shield:hover span { background: #0068E8; }
 @media (max-width: 760px) {
   .dc-globe { height: 64vh; }
-  .dc-globe-head { position: relative; top: auto; left: auto; transform: none; width: auto; padding: 1.6rem 1.25rem 1rem; border-radius: 0; background: #04060c; }
+  .dc-globe-head { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 100%; padding: 1.6rem 1.25rem 1rem; border-radius: 0; background: #04060c; box-sizing: border-box; }
+  .dc-globe-head .dc-globe-links { flex-direction: column; align-items: stretch; }
+  .dc-globe-head .dc-globe-links a { text-align: center; }
+  .dc-globe-shield { padding-bottom: 1.25rem; }
+  .dc-globe-shield span { min-height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top .dd-btn svg, .dc-globe-shield span { transition: none; }
 }
 /* soft vertical gradients on the light sections: each starts white and fades into its own colour (the page's light grey, or
    the slightly darker grey of alternate sections), so the rhythm stays; the hero and the dark globe keep their own looks */

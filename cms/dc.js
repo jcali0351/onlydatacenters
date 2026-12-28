@@ -103,10 +103,15 @@
   function stats(host) {
     load().then((D) => {
       const s = D.sum;
-      host.innerHTML = [[s.total, "data center sites on the map", "map.html"], [s.countries.length, "countries", "places.html"],
-        [s.ai, "frontier AI campuses tracked", "ai.html"], [mw(s.ai_power_mw), "of power at AI campuses today", "ai.html"],
-        [mw(s.ai_power_mw_planned), "when the AI campuses are finished", "ai.html"]]
+      /* === sprint-1: homepage stats ===
+         Power figures are Epoch AI estimates. Skip a figure the summary does not have rather than showing a blank. */
+      const items = [[s.total, "data center sites on the map", "map.html"], [s.countries.length, "countries", "places.html"],
+        [s.ai, "frontier AI campuses tracked", "ai.html"]];
+      if (s.ai_power_mw) items.push([mw(s.ai_power_mw), "estimated power at AI campuses today", "ai.html"]);
+      if (s.ai_power_mw_planned) items.push([mw(s.ai_power_mw_planned), "estimated power when the AI campuses are finished", "ai.html"]);
+      host.innerHTML = items.filter((x) => x[0] != null && x[0] !== "")
         .map(([n, w, u]) => '<a href="' + u + '"><b>' + (typeof n === "number" ? fmt(n) : n) + "</b><span>" + w + "</span></a>").join("");
+      /* === end sprint-1 === */
       if (s.updated) {
         const d = new Date(s.updated + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
         const p = document.createElement("p"); p.className = "dc-asof";

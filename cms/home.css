@@ -1,0 +1,37 @@
+/* ===================== ONLY DATA CENTERS: HOMEPAGE PATHS (script: cms/home.js) =====================
+   Audience paths under the hero. White cards on the blue stats band, or on the hero photo when the script
+   moves them up. Colors are the existing navy, electric blue and cyan. */
+.dc-home { margin: 0 0 1.35rem; }
+.dc-home-intro { margin: 0; }
+.dc-home-intro .dc-lead { max-width: 40rem; margin: .35rem 0 0; font-size: 1.05rem; }
+.dc-home .dc-home-grid { margin: .9rem 0 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.dc-home-card { display: flex; flex-direction: column; min-width: 0; padding: 1rem 1rem 1.05rem; }
+.dc-home-card .dc-kicker { margin: 0; color: #0068E8; }
+.dc-home-card h3 { margin: .2rem 0 .45rem; font-size: 1.12rem; line-height: 1.25; }
+.dc-home-text { margin: 0; color: #2C3A48; font-size: .95rem; line-height: 1.45; }
+.dc-home-fig { margin: .6rem 0 0; font-size: .84rem; line-height: 1.4; color: #3C4B5A; }
+.dc-home-fig b { color: #0068E8; font-variant-numeric: tabular-nums; font-weight: 700; }
+.dc-home-sep { color: #8AA0B4; }
+.dc-home-links { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin: auto 0 0; padding: .85rem 0 0; }
+.dc-home-links a { color: #0068E8; font-weight: 700; text-decoration: none; }
+.dc-home-links a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.dc-home-links a:focus-visible { outline: 2px solid #0068E8; outline-offset: 3px; border-radius: 2px; }
+.dc-home .dc-card { box-shadow: 0 10px 28px rgba(0, 24, 64, .22); }
+
+/* pulled into the hero, under the single map button, on tall screens */
+.hero .dc-home.is-in-hero { margin: 1.6rem 0 0; text-align: left; }
+.hero .dc-home.is-in-hero .dc-home-intro { background: transparent; border: 0; box-shadow: none; padding: 0 0 .15rem; text-align: center; }
+.hero .dc-home.is-in-hero .dc-home-intro .dc-kicker { color: #7CC4FF; }
+.hero .dc-home.is-in-hero .dc-home-intro .dc-lead { color: #F4F7FA; text-shadow: 0 1px 10px rgba(0, 0, 0, .65); margin-inline: auto; }
+html body main .hero .dc-home h3 { color: #002870 !important; }
+.hero .dc-home-card { text-align: left; }
+
+@media (max-width: 980px) {
+  .dc-home .dc-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .dc-home .dc-home-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-home-card { transition: none; }
+}

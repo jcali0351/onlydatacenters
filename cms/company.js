@@ -11,17 +11,20 @@
     const host = document.querySelector(".dc-company[data-op]");
     if (!host) return;
     const names = [host.getAttribute("data-op")].concat((host.getAttribute("data-alias") || "").split("|").filter(Boolean));
-    fetch(NEWS, { cache: "no-cache" }).then((r) => r.ok ? r.json() : { items: [] }).then((j) => {
+    const pagesP = window.ODCLinks && window.ODCLinks.pagesOf ? window.ODCLinks.pagesOf() : Promise.resolve({});
+    Promise.all([fetch(NEWS, { cache: "no-cache" }).then((r) => r.ok ? r.json() : { items: [] }), pagesP]).then(([j, pages]) => {
       const list = (j.items || []).filter((i) => (i.companies || []).some((c) => names.includes(c))).slice(0, 8);
       if (!list.length) return;
+      const line = (i) => window.ODCLinks && window.ODCLinks.metaLine ? window.ODCLinks.metaLine(i, pages || {}) : esc(i.source) + " · " + esc(ago(i.date)) + ((i.states || []).length ? " · " + esc(i.states.join(", ")) : "");
       const sec = document.createElement("section");
       sec.className = "dc-co-news";
       sec.innerHTML = "<h2>In the news</h2><ul class=\"dc-newslist\">" + list.map((i) =>
-        '<li class="dc-ni"><a href="' + esc(i.url) + '" target="_blank" rel="nofollow noopener">' + esc(i.title) + "</a><small>" + esc(i.source) + " · " + esc(ago(i.date)) +
-        ((i.states || []).length ? " · " + esc(i.states.join(", ")) : "") + "</small></li>").join("") + '</ul><p><a href="news.html?co=' + encodeURIComponent(names[0]) + '">More news →</a></p>';
+        '<li class="dc-ni"><a href="' + esc(i.url) + '" target="_blank" rel="nofollow noopener">' + esc(i.title) + "</a><small>" + line(i) + "</small></li>").join("") +
+        '</ul><p><a href="news.html?co=' + encodeURIComponent(names[0]) + '">More news →</a></p>';
       const map = [...host.querySelectorAll("h2")].find((h) => /^Map$/i.test(h.textContent.trim()));
       if (map) map.before(sec); else host.appendChild(sec);
     }).catch(() => {});
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  // After the rest of site.js, so pipeline.js has registered ODCLinks.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else setTimeout(boot, 0);
 })();

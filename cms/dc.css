@@ -128,3 +128,86 @@
 .dc-layers-key { flex-basis: 100%; font-size: .8rem; line-height: 1.8; color: #3C4B5A; }
 .dc-layers-key > span, .dc-layers-key span { margin-right: .7rem; white-space: nowrap; }
 .dc-layers-key .dc-small { white-space: normal; }
+
+/* === sprint-2: directory search, filter and sort === */
+.dc-filters label[hidden] { display: none; }
+.dc-filters .dc-f-q input { width: 100%; min-width: 0; }
+.dc-filters input:focus-visible, .dc-filters select:focus-visible, .dc-f-chip button:focus-visible, .dc-f-clear:focus-visible, .dc-empty-clear:focus-visible { outline: 2px solid var(--dc-teal); outline-offset: 1px; }
+.dc-f-chips { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.dc-f-chips:empty { display: none; }
+.dc-f-chip { display: inline-flex; align-items: center; gap: .15rem; padding: .15rem .2rem .15rem .65rem; border-radius: 999px; background: #fff; border: 1px solid var(--dc-line); font-size: .82rem; font-weight: 600; color: var(--dc-ink); }
+.dc-f-chip button, .dc-f-clear, .dc-empty-clear { font: inherit; font-weight: 700; cursor: pointer; }
+.dc-f-chip button { border: 0; background: transparent; color: #5B6B7B; border-radius: 999px; padding: 0 .4rem; line-height: 1.4; }
+.dc-f-chip button:hover, .dc-f-clear:hover, .dc-empty-clear:hover { color: var(--dc-teal); }
+.dc-f-clear { border: 0; background: transparent; color: var(--dc-teal); font-size: .82rem; padding: .2rem .35rem; }
+.dc-resultline { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; margin: 0 0 .5rem; font-size: .9rem; color: #3C4B5A; }
+.dc-resultline b { color: var(--dc-ink); font-variant-numeric: tabular-nums; }
+.dc-sortnote { color: #5B6B7B; font-size: .82rem; }
+.dc-dirtable th { padding: 0; }
+.dc-dirtable th button.dc-sort { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .7rem; font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: inherit; background: transparent; border: 0; cursor: pointer; text-align: left; }
+.dc-dirtable th button.dc-sort:focus-visible { outline: 2px solid var(--dc-cyan); outline-offset: -2px; }
+.dc-arrow { font-size: .85em; }
+.dc-empty { margin: .5rem 0 1rem; padding: 1.1rem 1.15rem; border: 1px dashed var(--dc-line); border-radius: 10px; background: var(--dc-soft); color: #3C4B5A; }
+.dc-empty[hidden] { display: none; }
+.dc-empty b { color: var(--dc-ink); }
+.dc-empty p { margin: 0 0 .35rem; }
+.dc-empty-clear { margin-top: .45rem; padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--dc-teal); background: #fff; color: var(--dc-teal); }
+.dc-empty-clear:hover { background: var(--dc-teal); color: #fff; }
+/* === end sprint-2 === */
+
+/* === sprint-4: global responsive/a11y ===
+   Header, skip link and the phone menu live in cms/brand.css. This block is the site-wide net:
+   nothing here edits another module. Selectors are heavier than the module rules they correct,
+   so they still win when those files are appended after dc.css. */
+html body :focus-visible { outline: 3px solid #0068E8 !important; outline-offset: 2px !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body .dc-tk-run, html body .dc-tk-lab::before, html body .cc-glow, html body .cc-live, html body .cc-bars .b i,
+  html body .top .dd-btn svg, html body .dc-i18n-busy main { animation: none !important; transition: none !important; }
+}
+
+/* wide tables scroll in their own box (brand.js adds .dc-hscroll and .is-wide) */
+html body .dc-hscroll, html body .dc-tablewrap, html body .dc-cmp-wrap { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+html body .dc-hscroll.is-wide, html body .dc-tablewrap.is-wide, html body .dc-cmp-wrap.is-wide { box-shadow: inset -12px 0 10px -10px rgba(13, 27, 42, .28); }
+html body .dc-hscroll-hint { margin: .35rem 0 0; font-size: .8rem; line-height: 1.4; color: #3C4B5A; text-align: end; }
+html body main pre, html body main .dc-cite pre { max-width: 100%; overflow-x: auto; }
+
+/* #6B7B8B on white is 4.35:1. #5B6B7B is 5.48:1 and already the secondary-text colour. #94A3B8 on #F2F6F9 is 2.36:1.
+   #A0AEC0 on white is 2.26:1. #64748B on #F1F5F9 is 4.34:1; #475569 on that fill is 6.92:1. */
+html body :is(.dc-facts small, .dc-near span, .dc-chart figcaption, .dc-timeline small, .dc-photos figcaption small,
+  .dc-gantt .n small, .dc-ni small, .dc-pj header small, .dc-pj dt, .dc-dl td small, .dc-c-f small,
+  .fp-tile.dim, .fp-nis, .fp-inf small, .fp-dates span) { color: #5B6B7B; }
+html body .fp-tile.dim b { color: #3C4B5A; }
+html body .fp-conf.none { color: #475569; }
+html body .dc-cmp .na { color: #5B6B7B; }
+html body main .dc-record .fp-evid td::before { color: #5B6B7B; }
+
+html body .leaflet-container .leaflet-bar a, html body .leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 20px; }
+html body .dc-pop { min-width: 0; max-width: min(260px, calc(100vw - 48px)); }
+@media (max-width: 760px) {
+  html body :is(input, select, textarea) { font-size: 16px; }
+  html body .dc-filters input[type="search"], html body .dc-filters select, html body .dc-more, html body .dc-chips a,
+  html body .fp-nav a, html body .fp-btn, html body .fp-maptools button, html body .dc-cmpbtn, html body .dc-slbtn, html body .dc-3dlink,
+  html body .dc-cite-f button, html body .dc-cmpbar .go, html body .dc-cmpbar .clr, html body .dc-cmp thead th button,
+  html body .odc-global-subbar__link, html body .odc-lens-toggle__btn, html body .dc-layers label,
+  html body footer.bottom a { min-height: 44px; box-sizing: border-box; }
+  html body .dc-chips a, html body .fp-nav a, html body .fp-btn, html body .odc-global-subbar__link, html body footer.bottom a { display: inline-flex; align-items: center; }
+  html body .dc-filters .dc-f-ai { min-height: 44px; align-items: center; }
+  html body .dc-filters input[type="checkbox"] { width: 22px; height: 22px; min-height: 22px; }
+  html body .dc-cmpbar .it button { min-width: 44px; min-height: 44px; }
+  html body .dc-table th { padding-top: .75rem; padding-bottom: .75rem; }
+}
+@media (max-width: 480px) {
+  html body .dc-filters { align-items: stretch; }
+  html body .dc-filters label, html body .dc-filters .dc-f-ai { flex: 1 1 100%; }
+  html body .dc-filters input[type="search"], html body .dc-filters select { min-width: 0; width: 100%; }
+  html body .dc-layers-key span { white-space: normal; }
+  html body .dc-cards, html body .dc-fg-grid, html body .dc-hr-grid, html body .dc-rk-grid, html body .dc-rm-grid,
+  html body .dc-satgrid, html body .dc-jobs, html body .ai-hubgrid, html body .quotes { grid-template-columns: minmax(0, 1fr); }
+  /* the lens bar is a nowrap row wider than a 320px screen, and its flex item will not shrink */
+  html body .odc-global-subbar, html body .odc-global-subbar__in { max-width: 100%; box-sizing: border-box; }
+  html body .odc-global-subbar__in { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  html body .odc-global-subbar__in > * { min-width: 0; max-width: 100%; }
+  html body .odc-lens-toggle { display: flex; flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+  html body .odc-lens-toggle__btn { white-space: normal; text-align: center; flex: 1 1 9rem; }
+}
+/* === end sprint-4 === */

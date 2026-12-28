@@ -27,7 +27,7 @@
 
   // ---------------------------------------------------------------- the sticky section menu
   const SHORT = [[/^Specifications/, "Specifications"], [/^Location/, "Location & map"], [/^Power and energy/, "Power & energy"], [/^Why here/, "Why here"],
-    [/^Seen from space/, "From space"], [/^(How it was built|Record history)/, "Timeline"], [/^Ownership/, "Ownership"], [/^In the news/, "News"], [/^Sources/, "Sources"]];
+    [/^Seen from space/, "From space"], [/^(How it was built|Record history)/, "Timeline"], [/^Ownership/, "Ownership"], [/^In the news/, "News"], [/^Sources/, "Sources"], [/^Suggest a correction/, "Correction"]];
   function nav(host) {
     let bar = $(".fp-nav", host);
     const hs = $$(":scope > h2, :scope > section > h2", host).filter((h) => !h.closest(".dc-cc"));
@@ -58,6 +58,7 @@
       if (!vers.length) return;
       const ts = vers.map((v) => v.timestamp).sort(), first = ts[0], last = ts[ts.length - 1];
       const ed = $(".fp-osm-edit", host); if (ed) { ed.hidden = false; $("b", ed).textContent = day(last); }
+      const fr = $(".fp-osm-first", host); if (fr) { fr.hidden = false; $("b", fr).textContent = day(first); }
       const hist = $(".fp-history", host);
       if (hist) {
         const li = (d, t) => "<li><time>" + esc(d) + "</time><p>" + t + "</p></li>";
@@ -138,10 +139,11 @@
 
   // ---------------------------------------------------------------- the energy calculator
   function calc(box) {
-    const known = box.dataset.known === "1", co2 = parseFloat(box.dataset.co2);
-    box.innerHTML = '<h3>' + T("Estimate the energy bill") + '</h3><p class="dc-small">' +
-      (known ? "Starts from Epoch AI's estimate of this site's IT power. Change any number; the results are estimates, not measurements."
-        : "This site's power isn't in our sources, so these start from an example. Put in your own figures; the results are estimates, not measurements.") + "</p>" +
+    const mode = box.dataset.known, co2 = parseFloat(box.dataset.co2);
+    const lead = mode === "it" || mode === "1" ? "Starts from Epoch AI's estimate of this site's IT power. Change any number. Every result below is an estimate, not a measurement."
+      : mode === "fac" ? "Starts from Epoch AI's estimate of facility power, which includes cooling, not the servers alone. Change any number. Every result below is an estimate, not a measurement."
+      : "This site's power is not in these sources, so these start from an example. Put in your own figures. Every result below is an estimate, not a measurement.";
+    box.innerHTML = '<h3>' + T("Estimate the energy bill") + '</h3><p class="dc-small">' + lead + "</p>" +
       '<form class="fp-cform"><label><span>IT load (MW)</span><input type="number" name="it" min="0.1" max="10000" step="0.1" value="' + box.dataset.it + '"></label>' +
       '<label><span>Average use (%)</span><input type="number" name="u" min="5" max="100" step="1" value="80"></label>' +
       '<label><span>PUE</span><input type="number" name="pue" min="1.02" max="3" step="0.01" value="1.3"></label>' +
@@ -170,6 +172,27 @@
       setTimeout(() => { window.print(); setTimeout(() => { document.title = t; document.body.classList.remove("fp-printing"); $$("details", host).forEach((d) => (d.open = !!d.dataset.wasOpen)); }, 500); }, 200);
     });
   }
+
+  // The contact form does not read the query string itself. A correction link from a record
+  // carries subject, name and record, and this fills the empty subject and message.
+  function prefillContact() {
+    const q = new URLSearchParams(location.search);
+    const subject = q.get("subject"), record = q.get("record"), name = q.get("name");
+    if (!subject && !record && !name) return;
+    const form = document.querySelector("form.tw-form"); if (!form) return;
+    const sub = form.querySelector('[name="f_subject"]');
+    const msg = form.querySelector('[name="f_message"]');
+    if (sub && subject && !sub.value) sub.value = subject.slice(0, 300);
+    if (msg && !msg.value) {
+      const lines = ["Suggest a correction"];
+      if (name) lines.push("Record: " + name);
+      if (record) lines.push("Id: " + record);
+      lines.push("", "What should change:", "");
+      msg.value = lines.join("\n");
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", prefillContact);
+  else prefillContact();
 
   document.addEventListener("dc:record", (ev) => {
     const { r, s, host } = ev.detail;

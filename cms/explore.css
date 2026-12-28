@@ -1,6 +1,15 @@
 /* ===================== ONLY DATA CENTERS: WHAT RUNS HERE? (script: cms/explore.js) ===================== */
 .dc-whatruns { margin: 1.5rem 0 2.5rem; }
-.dc-wr-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.dc-wr-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.dc-wr-find { display: flex; flex-wrap: wrap; gap: .5rem; align-items: flex-end; margin: 0 0 1rem; }
+.dc-wr-find label { flex: 1 1 220px; display: flex; flex-direction: column; gap: .2rem; font-size: .78rem; font-weight: 700; color: #3C4B5A; }
+.dc-wr-find input[type=search] { font: inherit; font-size: .95rem; font-weight: 500; padding: .55rem .7rem; border: 1px solid #D3DBE4; border-radius: 8px; width: 100%; }
+.dc-wr-find input:focus-visible, .dc-wr-find button:focus-visible { outline: 2px solid #0068E8; outline-offset: 1px; }
+.dc-wr-clear { font: inherit; font-weight: 700; padding: .55rem .7rem; border: 0; background: transparent; color: #0068E8; cursor: pointer; }
+.dc-wr-clear[hidden] { display: none; }
+.dc-wr-hits { list-style: none; margin: .2rem 0 .8rem; padding: 0; font-size: .88rem; }
+.dc-wr-hits li { padding: .15rem 0; }
+.dc-wr-empty { margin: 0 0 .8rem; color: #5B6B7B; }
 .dc-wr-pick button { padding: .6rem 1rem; border: 1px solid #D3DBE4; border-radius: 8px; background: #fff; color: #0D1B2A; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; }
 .dc-wr-pick button:hover { border-color: #0068E8; }
 .dc-wr-pick button[aria-selected="true"] { background: #0068E8; border-color: #0068E8; color: #fff; }

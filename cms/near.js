@@ -9,6 +9,20 @@
   const $ = (s, r) => (r || document).querySelector(s);
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function slHtml(id, name) {
+    if (!window.ODCShortlist || !id) return "";
+    const on = !!window.ODCShortlist.has(id);
+    const key = on ? "shortlist.in" : "shortlist.add", en = on ? "In your shortlist" : "Add to shortlist";
+    let label = en;
+    try {
+      if (typeof window.dcT === "function") {
+        const byKey = window.dcT(key);
+        if (byKey && byKey !== key) label = byKey;
+        else { const byEn = window.dcT(en); if (byEn && byEn !== en) label = byEn; }
+      }
+    } catch (e) {}
+    return '<button type="button" class="dc-slbtn' + (on ? " on" : "") + '" data-sl="' + esc(id) + '" data-sl-name="' + esc(name || "") + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  }
   const fmt = (n, d) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d == null ? 0 : d });
   const mw = (v) => !v ? "" : v >= 1000 ? fmt(v / 1000, 2) + " GW" : fmt(v) + " MW";
   const GEO = "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/site/geo/";
@@ -86,7 +100,7 @@
         '<div class="dc-nm-map" aria-label="Map of the data centers found"></div>' +
         (ops.length ? "<h3>Who runs them</h3><p class=\"dc-chips\">" + ops.map(([o, n]) => "<span>" + esc(o) + " <b>" + n + "</b></span>").join("") + "</p>" : "") +
         (sites.length ? '<h3>Every site, nearest first</h3><table class="dc-table dc-nm-table"><thead><tr><th>Site</th><th>Operator</th><th>Where</th><th>Status</th><th>Power</th><th>Distance</th></tr></thead><tbody>' +
-          sites.slice(0, 150).map((s) => "<tr><td>" + (s.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + esc(url(s.id)) + '">' + esc(s.name) + "</a></td><td>" + esc(s.op || "—") +
+          sites.slice(0, 150).map((s) => "<tr><td>" + (s.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + esc(url(s.id)) + '">' + esc(s.name) + "</a>" + slHtml(s.id, s.name) + "</td><td>" + esc(s.op || "—") +
             "</td><td>" + esc([s.town, s.county].filter(Boolean).join(", ")) + (s.approx ? " <small>(approximate)</small>" : "") + "</td><td>" + esc(s.status) + "</td><td>" + (mw(s.mw) || "—") +
             "</td><td>" + fmt(s.d, 1) + " mi</td></tr>").join("") + "</tbody></table>" + (sites.length > 150 ? '<p class="dc-small">The nearest 150 of ' + fmt(sites.length) + " are listed.</p>" : "")
           : '<p class="dc-nm-none">No data center in the catalogue is within ' + r + " miles. Try a wider radius.</p>") +
@@ -109,7 +123,7 @@
         Lf.circle([place.lat, place.lon], { radius: r * 1609.34, color: "#0068E8", weight: 1.5, fillOpacity: 0.04 }).addTo(m);
         Lf.circleMarker([place.lat, place.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#0D1B2A", fillOpacity: 1 }).addTo(m).bindTooltip(esc(place.label));
         sites.forEach((s) => Lf.circleMarker([s.lat, s.lon], { radius: s.ai ? 7 : 5, color: s.ai ? "#0D1B2A" : "#fff", weight: 1.5, fillColor: s.ai ? "#0068E8" : /construction|expanding/i.test(s.status) ? "#F59E0B" : "#38A3FF", fillOpacity: 0.95 })
-          .addTo(m).bindPopup('<a href="' + esc(url(s.id)) + '">' + esc(s.name) + "</a><br>" + esc(s.op) + (s.mw ? " · " + mw(s.mw) : "") + "<br>" + fmt(s.d, 1) + " mi"));
+          .addTo(m).bindPopup('<a href="' + esc(url(s.id)) + '">' + esc(s.name) + "</a> " + slHtml(s.id, s.name) + "<br>" + esc(s.op) + (s.mw ? " · " + mw(s.mw) : "") + "<br>" + fmt(s.d, 1) + " mi"));
         props.forEach(([p]) => Lf.circleMarker([p.lat, p.lon], { radius: 6, color: "#B45309", weight: 2, fillColor: "#FDE68A", fillOpacity: 0.9 }).addTo(m).bindPopup(esc(p.name) + "<br>" + esc(p.status)));
       });
     }

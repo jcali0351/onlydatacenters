@@ -1,18 +1,517 @@
 /* ===================== ONLY DATA CENTERS: THE 3D CAMPUS BUILDER (script: cms/campus3d.js) ===================== */
-.dc-c3-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem 1.1rem; padding: 1.1rem; border: 1px solid #DCE3EA; border-radius: 12px 12px 0 0; background: #fff; }
-.dc-c3-form label { display: flex; flex-direction: column; gap: .35rem; font-size: .8rem; font-weight: 700; color: #3C4B5A; }
-.dc-c3-form label b { color: #0068E8; font-weight: 800; margin-left: .25rem; }
-.dc-c3-form select { font: inherit; font-size: .92rem; font-weight: 400; padding: .5rem .6rem; border: 1px solid #C5D0DB; border-radius: 8px; background: #fff; }
-.dc-c3-form input[type=range] { accent-color: #0068E8; }
-.dc-c3-stage { position: relative; height: min(78vh, 760px); border-radius: 0 0 12px 12px; overflow: hidden; background: #bfd3e6; touch-action: none; cursor: grab; }
-.dc-c3-stage:active { cursor: grabbing; } .dc-c3-stage:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
-.dc-c3-stage canvas { display: block; width: 100%; height: 100%; }
-.dc-c3-hudbtn { position: absolute; top: .75rem; right: .75rem; font: inherit; font-size: .8rem; font-weight: 700; padding: .4rem .8rem; border-radius: 8px; border: 0; background: rgba(13, 27, 42, .75); color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
-.dc-c3-hud { position: absolute; top: 3.2rem; right: .75rem; width: min(290px, calc(100% - 1.5rem)); padding: .9rem 1rem; border-radius: 10px; background: rgba(13, 27, 42, .82); color: #E6EEF5; font-size: .82rem; backdrop-filter: blur(8px); }
-.dc-c3-hud dl { margin: 0; display: grid; gap: .45rem; } .dc-c3-hud div { display: flex; justify-content: space-between; gap: .75rem; }
-.dc-c3-hud dt { color: #93A4B5; } .dc-c3-hud dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.dc-c3-hud p { margin: .7rem 0 0; color: #93A4B5; font-size: .74rem; }
-.dc-c3-tip { position: absolute; left: .75rem; bottom: .6rem; margin: 0; padding: .3rem .6rem; border-radius: 6px; background: rgba(255, 255, 255, .8); color: #3C4B5A; font-size: .76rem; pointer-events: none; }
-.dc-c3-load { position: absolute; inset: 0; display: grid; place-items: center; color: #3C4B5A; font-weight: 700; }
-.dc-3dlink { display: inline-block; margin: .9rem 0 0 .5rem; padding: .5rem 1rem; border-radius: 8px; background: #002870; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
-.dc-3dlink:hover { background: #0068E8; }
+.dc-c3-ui {
+  border: 1px solid #DCE3EA;
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+}
+
+.dc-c3-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: .85rem 1rem;
+  padding: 1rem 1.1rem;
+}
+
+.dc-c3-form label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #3C4B5A;
+}
+
+.dc-c3-form label b {
+  color: #0068E8;
+  font-weight: 800;
+  margin-left: .25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-c3-form select {
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 500;
+  padding: .45rem .6rem;
+  border: 1px solid #C5D0DB;
+  border-radius: 8px;
+  background: #fff;
+  color: #0D1B2A;
+}
+
+.dc-c3-form input[type=range] {
+  accent-color: #0068E8;
+  cursor: pointer;
+}
+
+.dc-c3-stage {
+  position: relative;
+  height: min(82vh, 780px);
+  min-height: 520px;
+  border: 1px solid #DCE3EA;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  background: #0d1624;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.dc-c3-stage.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  border: 0;
+}
+
+.dc-c3-stage:active {
+  cursor: grabbing;
+}
+
+.dc-c3-stage:focus-visible {
+  outline: 3px solid #93C5FD;
+  outline-offset: 2px;
+}
+
+.dc-c3-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top-left environment & overlay controls */
+.dc-c3-envbar {
+  position: absolute;
+  top: .7rem;
+  left: .7rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.dc-c3-seg {
+  display: inline-flex;
+  background: rgba(11, 18, 28, .82);
+  border: 1px solid rgba(148, 175, 210, .24);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  backdrop-filter: blur(10px);
+}
+
+.dc-c3-seg button {
+  border: 0;
+  background: transparent;
+  color: #AFC0D4;
+  font: inherit;
+  font-size: .74rem;
+  font-weight: 600;
+  padding: .3rem .58rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+
+.dc-c3-seg button:hover {
+  color: #fff;
+}
+
+.dc-c3-seg button.is-active {
+  background: #0068E8;
+  color: #fff;
+}
+
+/* Top-right Stats + Fullscreen */
+.dc-c3-topbtns {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  z-index: 5;
+  display: flex;
+  gap: .4rem;
+}
+
+.dc-c3-hudbtn,
+.dc-c3-fsbtn {
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 700;
+  padding: .38rem .75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 175, 210, .24);
+  background: rgba(11, 18, 28, .82);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.dc-c3-hudbtn:hover,
+.dc-c3-fsbtn:hover {
+  border-color: #38BDF8;
+}
+
+.dc-c3-hud {
+  position: absolute;
+  top: 2.9rem;
+  right: .7rem;
+  z-index: 5;
+  width: min(270px, calc(100% - 1.4rem));
+  padding: .75rem .9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 175, 210, .22);
+  background: rgba(10, 17, 27, .88);
+  color: #E6EEF5;
+  font-size: .76rem;
+  backdrop-filter: blur(12px);
+}
+
+.dc-c3-hud dl {
+  margin: 0;
+  display: grid;
+  gap: .35rem;
+}
+
+.dc-c3-hud div {
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
+}
+
+.dc-c3-hud dt {
+  color: #93A4B5;
+}
+
+.dc-c3-hud dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-c3-hud .dc-c3-hr {
+  height: 1px;
+  background: rgba(148, 175, 210, .2);
+  margin: .35rem 0;
+}
+
+.dc-c3-hud .is-ok { color: #22C55E; }
+.dc-c3-hud .is-warn { color: #F59E0B; }
+.dc-c3-hud .is-danger { color: #EF4444; }
+
+.dc-c3-hud p {
+  margin: .55rem 0 0;
+  color: #8CA0B5;
+  font-size: .7rem;
+  line-height: 1.3;
+}
+
+/* Left White-Space Hall Builder Dock */
+.dc-c3-dock {
+  position: absolute;
+  top: 3rem;
+  left: .7rem;
+  bottom: .7rem;
+  z-index: 6;
+  width: 266px;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: .65rem .72rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 175, 210, .24);
+  background: rgba(9, 15, 24, .92);
+  color: #EEF4FB;
+  backdrop-filter: blur(14px);
+  overflow-y: auto;
+}
+
+.dc-c3-dock[hidden] {
+  display: none;
+}
+
+.dc-c3-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid rgba(148, 175, 210, .18);
+}
+
+.dc-c3-dock-kicker {
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #38BDF8;
+}
+
+.dc-c3-dock-title {
+  font-size: .82rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.dc-c3-exit {
+  border: 1px solid rgba(148, 175, 210, .28);
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  border-radius: 6px;
+  padding: .26rem .55rem;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dc-c3-exit:hover {
+  border-color: #38BDF8;
+  background: rgba(56, 189, 248, .18);
+}
+
+.dc-c3-sec-label {
+  font-size: .64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #93A7BE;
+  margin-top: .15rem;
+}
+
+.dc-c3-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.dc-c3-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 175, 210, .18);
+  background: rgba(22, 33, 48, .78);
+  color: #EEF4FB;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: all .12s ease;
+}
+
+.dc-c3-tool:hover {
+  border-color: rgba(56, 189, 248, .55);
+  background: rgba(30, 44, 63, .92);
+}
+
+.dc-c3-tool.is-active {
+  border-color: #38BDF8;
+  background: rgba(14, 165, 233, .25);
+}
+
+.dc-c3-tool.is-danger.is-active {
+  border-color: #EF4444;
+  background: rgba(239, 68, 68, .22);
+}
+
+.dc-c3-sw {
+  width: 7px;
+  height: 20px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.sw-rail { background: linear-gradient(#94A3B8, #475569); }
+.sw-rack { background: linear-gradient(#334155, #0F172A); }
+.sw-liq { background: linear-gradient(#0284C7, #EF4444); }
+.sw-cdu { background: linear-gradient(#38BDF8, #0369A1); }
+.sw-net { background: linear-gradient(#22C55E, #15803D); }
+.sw-cpu { background: linear-gradient(#64748B, #38BDF8); }
+.sw-stor { background: linear-gradient(#CBD5E1, #475569); }
+.sw-gpu { background: linear-gradient(#38BDF8, #F97316); }
+.sw-bus { background: linear-gradient(#F59E0B, #B45309); }
+.sw-tray { background: linear-gradient(#E2E8F0, #64748B); }
+.sw-cont { background: linear-gradient(#BAE6FD, #0284C7); }
+.sw-erase { background: linear-gradient(#EF4444, #991B1B); }
+
+.dc-c3-tool strong {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.dc-c3-tool small {
+  display: block;
+  font-size: .62rem;
+  color: #93A7BE;
+  line-height: 1.15;
+}
+
+.dc-c3-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.dc-c3-actions button {
+  border-radius: 6px;
+  padding: 5px 4px;
+  font: inherit;
+  font-size: .66rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(148, 175, 210, .22);
+  background: rgba(255, 255, 255, .07);
+  color: #EEF4FB;
+  white-space: nowrap;
+}
+
+.dc-c3-actions button:hover {
+  background: rgba(255, 255, 255, .15);
+}
+
+.dc-c3-actions button.is-primary {
+  background: #0068E8;
+  border-color: #38BDF8;
+  color: #fff;
+}
+
+.dc-c3-inspector {
+  margin-top: auto;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(14, 165, 233, .14);
+  border: 1px solid rgba(56, 189, 248, .34);
+  font-size: .7rem;
+}
+
+.dc-c3-inspector[hidden] {
+  display: none;
+}
+
+.dc-c3-insp-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.dc-c3-insp-sub {
+  margin-top: 2px;
+  font-size: .66rem;
+  color: #AFC0D4;
+}
+
+/* Bottom Camera Dock & Non-Overlapping Tip */
+.dc-c3-cambars {
+  position: absolute;
+  bottom: .7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  max-width: calc(100% - 1.4rem);
+}
+
+.dc-c3-tip {
+  margin: 0;
+  padding: .24rem .7rem;
+  border-radius: 999px;
+  background: rgba(10, 17, 27, .74);
+  border: 1px solid rgba(148, 175, 210, .18);
+  color: #D2DFEE;
+  font-size: .71rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dc-c3-camdock {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 175, 210, .24);
+  background: rgba(11, 18, 28, .86);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.dc-c3-camdock button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #B4C5D8;
+  padding: .34rem .65rem;
+  border-radius: 7px;
+  font: inherit;
+  font-size: .74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dc-c3-camdock button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+}
+
+.dc-c3-camdock button.is-active {
+  background: rgba(0, 104, 232, .35);
+  border-color: rgba(56, 189, 248, .55);
+  color: #fff;
+}
+
+.dc-c3-camdock button.is-cta {
+  color: #38BDF8;
+  border-color: rgba(56, 189, 248, .3);
+  background: rgba(14, 165, 233, .12);
+}
+
+.dc-c3-camdock button.is-cta.is-active {
+  background: #0068E8;
+  color: #fff;
+}
+
+.dc-c3-camdock button[hidden] {
+  display: none;
+}
+
+.dc-c3-load {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #E6EEF5;
+  font-weight: 700;
+}
+
+.dc-3dlink {
+  display: inline-block;
+  margin: .9rem 0 0 .5rem;
+  padding: .5rem 1rem;
+  border-radius: 8px;
+  background: #002870;
+  color: #fff;
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.dc-3dlink:hover {
+  background: #0068E8;
+}
+
+@media (max-width: 900px) {
+  .dc-c3-tip { display: none; }
+  .dc-c3-dock { width: 236px; }
+}

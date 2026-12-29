@@ -499,3 +499,15 @@ $# million
 # hours
 Credits
 Credits and licences
+// ---- hero deck (ODC Matrix)
+An open intelligence platform and #D engineering studio mapping where the internet, cloud, and AI physically run: # data centers across # countries and # frontier AI megacampuses (# GW operating, # GW planned), each linked to nearby substations, power plants, grid rates, water stress, satellite imagery, SEC capex filings, and daily county zoning news. Track the global buildout in the live Command Center and GW pipeline, run power and cooling calculators, or step inside our #D Campus Studio to generate a megawatt facility, rack liquid-cooled AI servers and power rails in the hall, and work live shifts in Play Engineer.
+Built for
+Engineers, developers & utilities
+sizing power, cooling, and grid capacity
+Investors, analysts & journalists
+verifying AI compute, capex, and build timelines
+Policymakers & neighbors
+checking what operates or is proposed nearby
+Students & builders
+learning how data centers work from substation to rack
+Free, open, and cited to public sources.

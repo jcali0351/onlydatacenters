@@ -174,7 +174,7 @@
   document.addEventListener("dc:record", (ev) => {
     const { r, s, host } = ev.detail;
     if (!$(".fp-hero", host)) return;
-    host.setAttribute("data-site-host", location.host || "onlydatacenters.tenshisystems.com");
+    host.setAttribute("data-site-host", location.host || "odcmatrix.com");
     $$(".fp-calc", host).forEach(calc);
     printBtn(host, r);
     history(host, s);

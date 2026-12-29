@@ -75,16 +75,31 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .top .brand img { height: 24px; } .top .top-in { gap: 7px; }
 }
 /* the homepage hero picture: a light shade so the campus shows, the text kept readable */
-.hero.hero-background { background-image: linear-gradient(180deg, rgba(8, 15, 25, .62) 0%, rgba(8, 15, 25, .30) 42%, rgba(8, 15, 25, .30) 62%, rgba(8, 15, 25, .78) 100%), var(--hero-img);
-  background-size: cover; background-position: center 55%; min-height: min(80vh, 760px); display: flex; align-items: center; }
+.hero.hero-background { background-image: linear-gradient(180deg, rgba(6, 13, 24, .68) 0%, rgba(6, 13, 24, .46) 42%, rgba(6, 13, 24, .52) 64%, rgba(6, 13, 24, .84) 100%), var(--hero-img);
+  background-size: cover; background-position: center 55%; min-height: min(80vh, 760px); padding: clamp(44px, 6vw, 80px) 0; display: flex; align-items: center; }
 .hero.hero-background::after { display: none; }
 .hero.hero-background h1, .hero.hero-background p { text-shadow: 0 2px 14px rgba(0, 0, 0, .65); }
+html body main .hero .lead { max-width: min(52rem, 100%); margin: .65rem auto 1.35rem; white-space: pre-line; display: flex; flex-direction: column; gap: .9rem;
+  font-size: clamp(1rem, 1.3vw, 1.13rem); line-height: 1.56; color: #F1F6FC; opacity: 1; }
+.dc-hero-what { display: block; text-wrap: pretty; text-shadow: 0 2px 16px rgba(0, 5, 17, .8); }
+.dc-hero-who { display: block; padding: .78rem 1.05rem; border-radius: 12px; background: rgba(4, 12, 28, .68); border: 1px solid rgba(125, 188, 255, .28);
+  box-shadow: 0 10px 28px rgba(0, 5, 17, .42), inset 0 1px 0 rgba(255, 255, 255, .08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: clamp(.86rem, 1.02vw, .95rem); line-height: 1.52; color: #CFE0F5; text-shadow: none; white-space: normal; text-wrap: pretty; }
+.dc-who-k { display: inline-block; margin-right: .35rem; padding: .12rem .5rem; border-radius: 999px; background: rgba(30, 140, 255, .24); border: 1px solid rgba(92, 184, 255, .48);
+  color: #8FCFFF; font-size: .74rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
+.dc-hero-who .dc-who-seg b { color: #fff; font-weight: 700; }
+.dc-who-dot { margin: 0 .42rem; color: #5CB8FF; font-style: normal; font-weight: 700; }
+.dc-who-free { display: inline-block; margin-left: .35rem; font-style: normal; font-weight: 600; color: #8FCFFF; }
 html body .btn { justify-content: center; text-align: center; }
 html body main .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
 html body main .hero .actions .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-width: 210px; }
 html body main .hero .actions .btn.dc-hero-secondary { background: rgba(13, 27, 42, .68); border: 2px solid rgba(255, 255, 255, .52); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 html body main .hero .actions .btn.dc-hero-secondary:hover { background: #0068E8; border-color: #38A3FF; color: #fff; }
-@media (max-width: 760px) { .hero.hero-background { min-height: 72vh; background-position: 60% 50%; } }
+@media (max-width: 760px) {
+  .hero.hero-background { min-height: 0; padding: 36px 0 44px; background-position: 60% 50%; }
+  html body main .hero .lead { font-size: .97rem; line-height: 1.5; gap: .75rem; margin-bottom: 1.1rem; }
+  .dc-hero-who { padding: .68rem .85rem; font-size: .85rem; line-height: 1.48; text-align: left; }
+}
 /* submenus (built by cms/brand.js): hover or click on wide screens, tap to expand in the phone menu */
 .top .dd { position: relative; display: flex; align-items: center; }
 .top .dd-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: -6px; padding: 0; border: 0; border-radius: 6px; background: none; color: #E6EEF8; cursor: pointer; }

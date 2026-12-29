@@ -14,7 +14,7 @@ import csv, datetime, glob, io, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "downloads")
-BASE = os.environ.get("ODC_BASE", "https://onlydatacenters.tenshisystems.com/").rstrip("/") + "/"
+BASE = os.environ.get("ODC_BASE", "https://odcmatrix.com/").rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
 
 def write_csv(name, header, rows):
@@ -79,7 +79,7 @@ data-centers.csv, data-centers.geojson
   Every data center site in our catalogue ({len(rows):,} sites). Built from OpenStreetMap, merged with the frontier AI campuses
   from Epoch AI. Licence: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
   If you share a database made from it, share it under the ODbL too.
-  Credit: "ODC Matrix (onlydatacenters.tenshisystems.com); © OpenStreetMap contributors; Epoch AI".
+  Credit: "ODC Matrix (odcmatrix.com); © OpenStreetMap contributors; Epoch AI".
   location_approximate = yes: placed at the town or county, the exact site isn't public.
 
 ai-campuses.csv

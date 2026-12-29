@@ -483,3 +483,14 @@ $# juta
 # jam
 Kredit
 Kredit dan lisensi
+Platform intelijen terbuka dan studio rekayasa #D yang memetakan lokasi fisik berjalannya internet, cloud, dan AI: # pusat data di # negara dan # megakampus AI terdepan (# GW beroperasi, # GW direncanakan), masing-masing terhubung ke gardu induk terdekat, pembangkit listrik, tarif jaringan, tekanan air, citra satelit, laporan capex SEC, dan berita zonasi daerah harian. Pantau pembangunan global di Pusat Komando langsung dan alur GW, jalankan kalkulator daya dan pendinginan, atau masuk ke Studio Kampus #D untuk menghasilkan fasilitas megawatt, memasang server AI berpendingin cairan serta rel daya di aula, dan menjalankan shift langsung di Play Engineer.
+Dirancang untuk
+Insinyur, pengembang & utilitas
+menghitung daya, pendinginan, dan kapasitas jaringan
+Investor, analis & jurnalis
+memverifikasi komputasi AI, capex, dan jadwal bangun
+Pembuat kebijakan & warga sekitar
+memeriksa fasilitas yang beroperasi atau diusulkan di dekatnya
+Pelajar & pembangun
+mempelajari cara kerja pusat data dari gardu induk ke rak
+Gratis, terbuka, dan merujuk pada sumber publik.

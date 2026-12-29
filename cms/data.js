@@ -7,7 +7,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const SITE = (typeof location !== "undefined" && /^https?:/.test(location.origin) ? location.origin : "https://onlydatacenters.tenshisystems.com") + "/";
+  const SITE = (typeof location !== "undefined" && /^https?:/.test(location.origin) ? location.origin : "https://odcmatrix.com") + "/";
   function embedder(host) {
     host.innerHTML = '<div class="dc-loading">Loading…</div>';
     Promise.all([fetch(root() + "dc/points.json").then((r) => r.json()), fetch(root() + "dc/summary.json").then((r) => r.json())]).then(([pts, summ]) => {

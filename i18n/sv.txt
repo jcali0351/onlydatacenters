@@ -483,3 +483,14 @@ $# miljoner
 # timmar
 Medverkande och källor
 Källor och licenser
+En öppen analysplattform och #D-ingenjörsstudio som kartlägger var internet, molnet och AI fysiskt körs: # datacenter i # länder och # ledande AI-megacampus (# GW i drift, # GW planerade), vart och ett kopplat till närliggande ställverk, kraftverk, elnätspriser, vattenstress, satellitbilder, SEC-investeringsrapporter och dagliga lokala planbesked. Följ den globala utbyggnaden i vårt live-Command Center och GW-pipeline, kör effekt- och kylkalkylatorer eller kliv in i #D Campus Studio för att generera en megawatt-anläggning, montera vätskekylda AI-servrar och strömskenor i hallen och arbeta riktiga pass i Play Engineer.
+Byggt för
+Ingenjörer, utvecklare & elbolag
+som dimensionerar effekt, kyla och nätkapacitet
+Investerare, analytiker & journalister
+som granskar AI-kapacitet, capex och tidsplaner
+Beslutsfattare & grannar
+som kollar vad som körs eller planeras i närheten
+Studenter & byggare
+som lär sig hur datacenter fungerar från ställverk till rack
+Gratis, öppet och källbelagt med offentliga data.

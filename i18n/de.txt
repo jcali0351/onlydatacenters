@@ -483,3 +483,14 @@ Tanklaster zum Nachfüllen (je etwa 9.000 Gallonen)
 # Stunden
 Credits
 Credits und Lizenzen
+Eine offene Analyseplattform und ein #D-Ingenieurstudio, die zeigen, wo Internet, Cloud und KI physisch laufen: # Rechenzentren in # Ländern und # führende KI-Megacampus (# GW in Betrieb, # GW geplant), jeweils verknüpft mit nahen Umspannwerken, Kraftwerken, Strompreisen, Wasserstress, Satellitenbildern, SEC-Capex-Meldungen und täglichen Genehmigungsnachrichten. Verfolgen Sie den weltweiten Ausbau im Live-Command-Center und in der GW-Pipeline, nutzen Sie Strom- und Kühlrechner oder gehen Sie in unser #D Campus Studio, um eine Megawatt-Anlage zu erzeugen, flüssigkeitsgekühlte KI-Server und Stromschienen einzubauen und echte Schichten in Play Engineer zu übernehmen.
+Gebaut für
+Ingenieure, Entwickler & Energieversorger
+zur Dimensionierung von Strom, Kühlung und Netzkapazität
+Investoren, Analysten & Journalisten
+zur Prüfung von KI-Rechenleistung, Capex und Zeitplänen
+Politik & Nachbarschaft
+zum Prüfen bestehender und geplanter Standorte in der Nähe
+Studierende & Macher
+zum Lernen vom Umspannwerk bis ins Server-Rack
+Kostenlos, offen und mit öffentlichen Quellen belegt.

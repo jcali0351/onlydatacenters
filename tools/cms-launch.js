@@ -56,7 +56,9 @@
   window.ODC_SITE = sid;
   say("using siteId " + sid);
 
-  // 1. Upload cleaned catalog files and origin-agnostic embed-map.html
+  // 1. Upload cleaned catalog files, origin-agnostic embed-map.html, brand SVGs, 14 i18n dicts, and odcmatrix.com sitemaps/robots.txt
+  const I18N_LANGS = ["es", "zh", "hi", "ar", "pt", "fr", "ru", "ja", "de", "ko", "id", "it", "nl", "sv"];
+  const SITEMAPS = ["sitemap-index.xml", "sitemap-pages.xml", "sitemap-facilities.xml", "sitemap-places.xml", "sitemap-companies.xml", "robots.txt"];
   const uploads = [
     ["data/site/points.json", "dc/points.json"],
     ["data/site/summary.json", "dc/summary.json"],
@@ -64,6 +66,11 @@
     ["data/site/sites/US.json", "dc/sites/US.json"],
     ["cms/embed-map.html", "embed/map.html"],
     ["cms/engineer-portrait.css", "engineer-portrait.css"],
+    ["img/brand/logo.svg", "brand/logo.svg"],
+    ["img/brand/word.svg", "brand/word.svg"],
+    ["img/brand/favicon.svg", "favicon.svg"],
+    ...I18N_LANGS.map((c) => ["data/site/i18n/" + c + ".json", "dc/i18n/" + c + ".json"]),
+    ...SITEMAPS.map((f) => ["data/sitemaps/" + f, f]),
   ];
   for (const [src, dst] of uploads) {
     await put(dst, await raw(src));
@@ -116,6 +123,35 @@
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
     await api("PATCH", "/api/pages/" + id, { title, blocks, in_menu: false, seo_title: seoTitle, seo_description: seoDesc });
     say("patched page: " + slug);
+  }
+  const gw = (v) => (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " GW";
+  const heroWhat = "An open intelligence platform and 3D engineering studio mapping where the internet, cloud, and AI physically run: " + fmt(S.total) + " data centers across " + S.countries.length + " countries and " + S.ai + " frontier AI megacampuses (" + gw(S.ai_power_mw) + " operating, " + gw(S.ai_power_mw_planned) + " planned), each linked to nearby substations, power plants, grid rates, water stress, satellite imagery, SEC capex filings, and daily county zoning news. Track the global buildout in the live Command Center and GW pipeline, run power and cooling calculators, or step inside our 3D Campus Studio to generate a megawatt facility, rack liquid-cooled AI servers and power rails in the hall, and work live shifts in Play Engineer.";
+  const heroWho = "Built for: Engineers, developers & utilities sizing power, cooling, and grid capacity · Investors, analysts & journalists verifying AI compute, capex, and build timelines · Policymakers & neighbors checking what operates or is proposed nearby · Students & builders learning how data centers work from substation to rack — free, open, and cited to public sources.";
+  if (P.index) {
+    const bDoc = new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + P.index, { cache: "no-store" })).text(), "text/html");
+    const bdEl = bDoc.querySelector("#builder-data");
+    if (!bdEl) throw new Error("homepage #builder-data not found");
+    const bd = JSON.parse(bdEl.textContent);
+    const bp = bd.page || bd;
+    const blocks = bd.blocks || bp.blocks || [];
+    const hero = blocks.find((b) => b && (b.type === "hero" || (b.data && "kicker" in b.data && "text" in b.data)));
+    if (!hero) throw new Error("homepage hero block not found");
+    hero.data.kicker = "Only Data Centers";
+    hero.data.heading = "ODC Matrix";
+    hero.data.text = heroWhat + "\n\n" + heroWho;
+    hero.data.button_text = "Find a Data Center";
+    hero.data.button_link = "directory";
+    for (const b of blocks) {
+      if (b && b.type === "html" && b.data && typeof b.data.html === "string") {
+        b.data.html = b.data.html.replaceAll("3,637 data center sites", fmt(S.total) + " data center sites");
+      }
+    }
+    await api("PATCH", "/api/pages/" + P.index, {
+      blocks,
+      seo_title: "ODC Matrix: global data center & AI infrastructure intelligence + 3D studio",
+      seo_description: "Open intelligence atlas and 3D engineering studio for " + fmt(S.total) + " data centers in " + S.countries.length + " countries and " + S.ai + " AI megacampuses—built for engineers, investors, journalists, policymakers, neighbors, and students.",
+    });
+    say("patched page: index hero & SEO");
   }
   await upsertPage("about", "About", [nb("html", { html:
     "<h1>About ODC Matrix</h1>" +

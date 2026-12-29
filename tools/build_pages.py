@@ -13,7 +13,7 @@ import collections, datetime, html, json, math, os, re, sys, tarfile, unicodedat
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "pages")
-BASE = os.environ.get("ODC_BASE", "https://onlydatacenters.tenshisystems.com/").rstrip("/") + "/"
+BASE = os.environ.get("ODC_BASE", "https://odcmatrix.com/").rstrip("/") + "/"
 UA = f"OnlyDataCentersBuilder/1.0 ({BASE.rstrip('/')})"
 TODAY = datetime.date.today().isoformat()
 US = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",

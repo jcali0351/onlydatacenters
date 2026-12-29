@@ -483,3 +483,14 @@ US$ # milhões
 # horas
 Créditos
 Créditos e licenças
+Uma plataforma aberta de inteligência e estúdio de engenharia #D que mapeia onde a internet, a nuvem e a IA operam fisicamente: # data centers em # países e # megacampi de IA de ponta (# GW em operação, # GW planejados), cada um ligado a subestações próximas, usinas, tarifas de rede, estresse hídrico, imagens de satélite, registros de capex da SEC e notícias diárias de zoneamento. Acompanhe a expansão global no Centro de Comando ao vivo e no pipeline de GW, use as calculadoras de energia e resfriamento ou entre no Estúdio de Campus #D para gerar uma instalação de megawatts, instalar servidores de IA refrigerados a líquido e trilhos de energia no salão e cumprir turnos reais em Play Engineer.
+Feito para
+Engenheiros, desenvolvedores e concessionárias
+dimensionando energia, resfriamento e capacidade da rede
+Investidores, analistas e jornalistas
+verificando computação de IA, capex e cronogramas
+Legisladores e vizinhos
+conferindo o que opera ou está proposto por perto
+Estudantes e construtores
+aprendendo como data centers funcionam da subestação ao rack
+Gratuito, aberto e citado a partir de fontes públicas.

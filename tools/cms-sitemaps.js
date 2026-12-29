@@ -2,7 +2,7 @@
    Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-sitemaps.js")).text())
-   Submit https://onlydatacenters.tenshisystems.com/sitemap-index.xml in Google Search Console. */
+   Submit https://odcmatrix.com/sitemap-index.xml in Google Search Console. */
 (async () => {
   const O = Object.assign({ deploy: true }, window.ODC || {});
   const LOG = (window.ODC_LOG = []); window.ODC_DONE = false;

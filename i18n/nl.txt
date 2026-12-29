@@ -483,3 +483,14 @@ $# miljoen
 # uur
 Credits
 Credits en licenties
+Een open dataplatform en #D-ingenieursstudio die in kaart brengt waar internet, cloud en AI fysiek draaien: # datacenters in # landen en # toonaangevende AI-megacampussen (# GW actief, # GW gepland), elk gekoppeld aan nabijgelegen onderstations, centrales, nettarieven, waterstress, satellietbeelden, SEC-investeringsverslagen en dagelijks gemeentelijk nieuws over bestemmingsplannen. Volg de wereldwijde bouw in het live Command Center en de GW-pijplijn, gebruik energie- en koelcalculators, of stap onze #D Campus Studio binnen om een megawattlocatie te genereren, vloeistofgekoelde AI-servers en stroomrails in de hal te plaatsen en diensten te draaien in Play Engineer.
+Gemaakt voor
+Ingenieurs, ontwikkelaars & netbeheerders
+die stroom, koeling en netcapaciteit doorrekenen
+Beleggers, analisten & journalisten
+die AI-rekenkracht, capex en bouwplanningen controleren
+Beleidsmakers & omwonenden
+die bekijken wat in de buurt draait of gepland staat
+Studenten & bouwers
+die leren hoe datacenters werken van onderstation tot rack
+Gratis, open en onderbouwd met openbare bronnen.

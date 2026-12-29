@@ -483,3 +483,14 @@ camiones cisterna para rellenar (unos 9.000 galones cada uno)
 # horas
 Créditos
 Créditos y licencias
+Una plataforma abierta de inteligencia y estudio de ingeniería #D que cartografía dónde funcionan físicamente internet, la nube y la IA: # centros de datos en # países y # megacampus de IA de frontera (# GW operativos, # GW planificados), cada uno vinculado a subestaciones cercanas, centrales eléctricas, tarifas de red, estrés hídrico, imágenes por satélite, informes capex de la SEC y noticias diarias de zonificación por condado. Sigue la expansión global en el Centro de Control en vivo y el calendario en GW, usa las calculadoras de energía y refrigeración o entra en nuestro Estudio de Campus #D para generar una instalación de megavatios, montar servidores de IA con refrigeración líquida y carriles eléctricos en la sala, y completar turnos reales en Jugar como ingeniero.
+Pensado para
+Ingenieros, promotores y eléctricas
+que dimensionan energía, refrigeración y capacidad de red
+Inversores, analistas y periodistas
+que verifican cómputo de IA, capex y plazos de obra
+Responsables públicos y vecinos
+que comprueban qué opera o se propone cerca
+Estudiantes y creadores
+que aprenden cómo funciona un centro de datos desde la subestación al rack
+Gratis, abierto y citado con fuentes públicas.

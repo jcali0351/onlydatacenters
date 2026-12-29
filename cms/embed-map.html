@@ -33,7 +33,7 @@
 <script>
 (function () {
   "use strict";
-  var SITE = (/^https?:/.test(location.origin) ? location.origin : "https://onlydatacenters.tenshisystems.com") + "/";
+  var SITE = (/^https?:/.test(location.origin) ? location.origin : "https://odcmatrix.com") + "/";
   document.getElementById("home").href = SITE;
   var P = new URLSearchParams(location.search);
   var cc = P.get("cc") || "", st = P.get("st") || "", county = P.get("county") || "", op = P.get("op") || "", ai = P.get("ai") === "1";

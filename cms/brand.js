@@ -295,6 +295,29 @@
       else load();
     });
   }
+  const HERO_WHAT_DEFAULT =
+    "An open intelligence platform and 3D engineering studio mapping where the internet, cloud, and AI physically run: 3,634 data centers across 119 countries and 101 frontier AI megacampuses (21 GW operating, 53.9 GW planned), each linked to nearby substations, power plants, grid rates, water stress, satellite imagery, SEC capex filings, and daily county zoning news. Track the global buildout in the live Command Center and GW pipeline, run power and cooling calculators, or step inside our 3D Campus Studio to generate a megawatt facility, rack liquid-cooled AI servers and power rails in the hall, and work live shifts in Play Engineer.";
+  const HERO_WHO_SEGMENTS = [
+    ["Engineers, developers & utilities", "sizing power, cooling, and grid capacity"],
+    ["Investors, analysts & journalists", "verifying AI compute, capex, and build timelines"],
+    ["Policymakers & neighbors", "checking what operates or is proposed nearby"],
+    ["Students & builders", "learning how data centers work from substation to rack"],
+  ];
+  function heroCopy() {
+    if (page(location.pathname) !== "index") return;
+    const lead = document.querySelector("main > .hero .lead");
+    if (!lead || lead.querySelector(".dc-hero-what") || lead.isContentEditable) return;
+    const raw = (lead.textContent || "").trim();
+    const isLegacy = raw.startsWith("Where the internet and artificial intelligence physically live:");
+    const isNew = raw.startsWith("An open intelligence platform and 3D engineering studio");
+    if (!isLegacy && !isNew) return;
+    const whatText = isNew ? raw.split(/\n\s*\n|Built for:/)[0].trim() : HERO_WHAT_DEFAULT;
+    lead.innerHTML =
+      '<span class="dc-hero-what">' + esc(whatText) + "</span>" +
+      '<span class="dc-hero-who"><b class="dc-who-k">Built for</b> ' +
+      HERO_WHO_SEGMENTS.map(([who, desc]) => '<span class="dc-who-seg"><b>' + esc(who) + "</b> <span>" + esc(desc) + "</span></span>").join('<i class="dc-who-dot" aria-hidden="true">·</i>') +
+      ' <em class="dc-who-free">Free, open, and cited to public sources.</em></span>';
+  }
   function heroActions() {
     if (page(location.pathname) !== "index") return;
     const actions = document.querySelector("main > .hero .actions");
@@ -340,6 +363,7 @@
     const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");
     normalizeHeader();
     normalizeFooter();
+    heroCopy();
     heroActions();
     heroWord();
     credit();

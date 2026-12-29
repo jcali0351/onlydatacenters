@@ -483,3 +483,14 @@ camions-citernes pour refaire le plein (environ 9 000 gallons chacun)
 # heures
 Crédits
 Crédits et licences
+Une plateforme ouverte de renseignement et un studio d’ingénierie #D cartographiant les lieux physiques où tournent Internet, le cloud et l’IA : # centres de données dans # pays et # mégacampus d’IA de pointe (# GW en service, # GW prévus), chacun relié aux sous-stations proches, centrales électriques, tarifs de réseau, stress hydrique, images satellite, dépôts capex auprès de la SEC et actualités locales d’urbanisme. Suivez le déploiement mondial dans le Centre de commande en direct et le pipeline en GW, utilisez les calculateurs d’énergie et de refroidissement ou entrez dans notre Studio de campus #D pour générer une installation de mégawatts, installer des serveurs IA à refroidissement liquide et des rails d’alimentation, et effectuer des quarts dans Play Engineer.
+Conçu pour
+Ingénieurs, développeurs et opérateurs réseau
+qui dimensionnent l’énergie, le refroidissement et le réseau
+Investisseurs, analystes et journalistes
+qui vérifient le calcul IA, le capex et les calendriers
+Décideurs publics et riverains
+qui vérifient ce qui fonctionne ou est prévu à proximité
+Étudiants et bâtisseurs
+qui apprennent le fonctionnement d’un centre, du poste au rack
+Gratuit, ouvert et appuyé sur des sources publiques.

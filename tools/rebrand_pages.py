@@ -13,6 +13,7 @@ MAP = '<a href="map.html">Map</a>'
 def fix(name, s):
     s = s.replace(OLD, NEW)
     if name.endswith(".html") and "tc-header" in s:
+        s = re.sub(r'(<p class="wrap made">)© \d{4} Tenshi Systems', r'\1© 2027 · Design by <a href="https://tenshisystems.com/">Tenshi Systems</a>', s)
         s = IMG.sub(LOGO, s, count=1)
         head = s.split("</header>")[0]
         if MAP in head and 'href="command.html"' not in head:

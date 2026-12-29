@@ -86,16 +86,24 @@
     const h1 = page(location.pathname) === "index" && document.querySelector("main > .hero h1");
     if (!h1 || h1.textContent.trim() !== "ODC Matrix") return;
     const pic = new Image(); let done = false;
-    pic.alt = "ODC Matrix"; pic.width = 1280; pic.height = 174;
+    pic.alt = "ODC Matrix"; pic.width = 1280; pic.height = 177;
     const show = (ok) => { if (done) return; done = true; if (ok) { const s = document.createElement("span"); s.className = "odcm-word"; s.append(pic); h1.replaceChildren(s); } h1.style.opacity = ""; h1.classList.add("odcm-in"); };
     h1.style.opacity = "0"; setTimeout(() => show(false), 1500);
     pic.onload = () => show(true); pic.onerror = () => show(false);
     pic.src = root() + "brand/word.svg";
   }
+  // 5. The footer's design credit links to Tenshi Systems (the CMS's copyright line is plain text).
+  function credit() {
+    const p = document.querySelector("footer .made"), t = p && !p.querySelector("a") && [...p.childNodes].find((n) => n.nodeType === 3 && n.data.includes("Design by Tenshi Systems"));
+    if (!t) return;
+    const name = t.splitText(t.data.indexOf("Tenshi Systems")); name.splitText("Tenshi Systems".length);
+    const a = document.createElement("a"); a.href = "https://tenshisystems.com/"; name.replaceWith(a); a.append(name);
+  }
   function boot() {
     const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");   // the blue stats band, for browsers without :has()
     heroActions();
     heroWord();
+    credit();
     globes();
     submenus();
     const img = document.querySelector(".top .brand img");

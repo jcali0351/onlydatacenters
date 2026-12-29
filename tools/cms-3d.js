@@ -31,6 +31,8 @@
     const b = "/* " + name + "-START */\n" + body + "\n/* " + name + "-END */";
     return re.test(live) ? live.replace(re, () => b) : live.trimEnd() + "\n" + b + "\n";
   };
+  // Load the character art only when a player starts engineer mode.
+  await put("engineer-portrait.css", await (await raw("cms/engineer-portrait.css")).text());
   for (const path of ["site.js", "style.css"]) {
     let live = await (await fetch("/t/" + TPL + "/" + path, { cache: "no-store" })).text();
     const ext = path === "site.js" ? "js" : "css";

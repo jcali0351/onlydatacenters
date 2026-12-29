@@ -58,8 +58,32 @@
       else load();
     });
   }
+  function heroActions() {
+    if (page(location.pathname) !== "index") return;
+    const actions = document.querySelector("main > .hero .actions");
+    if (!actions) return;
+    const primary = actions.querySelector("a.btn");
+    if (primary) {
+      primary.href = "directory.html";
+      primary.textContent = "Find a Data Center";
+    } else {
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.href = "directory.html";
+      a.textContent = "Find a Data Center";
+      actions.appendChild(a);
+    }
+    if (!actions.querySelector(".dc-hero-secondary")) {
+      const build = document.createElement("a");
+      build.className = "btn dc-hero-secondary";
+      build.href = "campus-3d.html";
+      build.textContent = "Build a Data Center";
+      actions.appendChild(build);
+    }
+  }
   function boot() {
     const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");   // the blue stats band, for browsers without :has()
+    heroActions();
     globes();
     submenus();
     const img = document.querySelector(".top .brand img");

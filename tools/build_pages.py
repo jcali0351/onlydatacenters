@@ -13,8 +13,8 @@ import collections, datetime, html, json, math, os, re, sys, tarfile, unicodedat
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "pages")
-BASE = "https://onlydatacenters.tenshisystems.com/"
-UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com)"
+BASE = os.environ.get("ODC_BASE", "https://onlydatacenters.tenshisystems.com/").rstrip("/") + "/"
+UA = f"OnlyDataCentersBuilder/1.0 ({BASE.rstrip('/')})"
 TODAY = datetime.date.today().isoformat()
 US = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
       "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa",
@@ -114,8 +114,7 @@ def site_list(rows, N, limit=None):
     rows = sorted(rows, key=lambda r: (-(r["power_mw"] or 0), -(r["area_m2"] or 0), r["name"]))
     lim = rows[:limit] if limit else rows
     return '<ul class="dc-seo-list">' + "".join(
-        f'<li><a href="{N["site"][r["id"]]}">{E(r["name"])}</a><span>{E(r["operator"] or "")}{" · " + E(r["town"]) if r.get("town") else ""}'
-        f'{" · " + mw(r["power_mw"]) if r["power_mw"] else ""}{" · AI campus" if "a" in r["flags"] else ""}</span></li>' for r in lim) + "</ul>"
+        f'<li><a href="{N["site"][r["id"]]}">{E(r["name"])}</a><span>' + " · ".join(x for x in [E(r["operator"] or ""), E(r["town"]) if r.get("town") else "", mw(r["power_mw"]) if r["power_mw"] else "", "AI campus" if "a" in r["flags"] else ""] if x) + "</span></li>" for r in lim) + "</ul>"
 def updated(note=""):
     return f'<p class="dc-small dc-updated">Last updated {TODAY}{". " + note if note else ""}. <a href="methodology.html">How this is built</a> · <a href="contact.html">Suggest a correction</a></p>'
 
@@ -193,8 +192,8 @@ def site_page(r, s, cx, e, G, N, near, cname):
     if e:
         src.append('<li><a href="https://epoch.ai/data/ai-data-centers" rel="noopener">Epoch AI, AI data centers</a> (CC BY 4.0)</li>')
         src += [f'<li><a href="{E(x["url"])}" rel="nofollow noopener">{E(x["title"])}</a></li>' for x in (e.get("sources") or [])[:8]]
-    body = (crumbs(items[:-1] + [(r["name"], None)]) +
-            f'<div class="dc-record" data-id="{E(r["id"])}"><header class="dc-head"><p class="dc-kicker">{"AI campus · " if e else "Data center · "}{E(where)}</p><h1>{E(r["name"])}</h1>'
+    body = (f'<div class="dc-record" data-id="{E(r["id"])}">' + crumbs(items[:-1] + [(r["name"], None)]) +
+            f'<header class="dc-head"><p class="dc-kicker">{"AI campus · " if e else "Data center · "}{E(where)}</p><h1>{E(r["name"])}</h1>'
             f'<p class="dc-lead">{E(desc)}</p></header><table class="dc-facts">{"".join(rows)}</table>'
             + ("<h2>Why here: power, water and people</h2>" + "".join(f"<p>{x}</p>" for x in ctxp) if ctxp else "")
             + tl + near_html + "<h2>Sources</h2><ul class=\"dc-sources\">" + "".join(src) + "</ul></div>" + updated())
@@ -209,7 +208,7 @@ def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None,
     ai = [r for r in rows if "a" in r["flags"]]
     ops = collections.Counter(r["operator"] for r in rows if r["operator"]).most_common(12)
     desc = f'{len(rows):,} data center sites in {title_place}' + (f', including {len(ai)} AI campuses' if ai else "") + ", on a map with their operators, power and the local grid."
-    body = crumbs(items[:-1] + [(items[-1][0], None)]) + f'<div class="dc-place" {data_attrs}><header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>{E(title_place)}</h1>' \
+    body = f'<div class="dc-place" {data_attrs}>' + crumbs(items[:-1] + [(items[-1][0], None)]) + f'<header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>{E(title_place)}</h1>' \
         f'<p class="dc-lead">{E(intro)}</p></header>'
     if ops:
         body += "<h2>Biggest operators</h2><p class=\"dc-chips\">" + "".join(

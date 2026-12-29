@@ -14,7 +14,7 @@ import csv, datetime, glob, io, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "downloads")
-BASE = "https://onlydatacenters.tenshisystems.com/"
+BASE = os.environ.get("ODC_BASE", "https://onlydatacenters.tenshisystems.com/").rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
 
 def write_csv(name, header, rows):

@@ -628,8 +628,8 @@
             <div class="dc-c3-stage" tabindex="0" aria-label="3D campus. Arrow keys orbit, plus and minus zoom. Use the Hall tab for keyboard editing.">
               <canvas aria-label="Interactive perspective view of your campus"></canvas>
               <div class="views">
-                <select aria-label="Time of day" class="light"><option value="golden">Golden hour</option><option value="noon">Daylight</option><option value="night">Night</option></select>
-                <div class="seg"><button data-ov="pbr" class="is-active">Realistic</button><button data-ov="thermal">Airflow</button><button data-ov="power">Power</button></div>
+                <select aria-label="Time of day" title="Switch campus lighting preset (golden hour, daylight, or night)" class="light"><option value="golden">Golden hour</option><option value="noon">Daylight</option><option value="night">Night</option></select>
+                <div class="seg"><button data-ov="pbr" class="is-active" title="Physically based architectural materials and textures">Realistic</button><button data-ov="thermal" title="Hot/cold aisle airflow and cooling thermal overlay">Airflow</button><button data-ov="power" title="Animated substation-to-rack electrical flow overlay">Power</button></div>
               </div>
               <div class="pins"></div>
               <div class="zoom"><button data-do="quality" aria-label="Cinematic lighting" aria-pressed="false">High</button>
@@ -4398,7 +4398,16 @@
     if(location.hash==="#engineer")beginShift();
   }
 
-  function boot() { document.querySelectorAll(".dc-campus3d").forEach(builder); }
+  function boot() {
+    if (/campus-3d/.test(location.pathname)) {
+      const main = document.querySelector("main");
+      if (main && !main.querySelector(".dc-crumbs")) {
+        const anchor = main.querySelector(".dc-kicker") || main.querySelector("h1");
+        if (anchor) anchor.insertAdjacentHTML("beforebegin", '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="ai.html">AI Campuses</a> / 3D Campus Builder</nav>');
+      }
+    }
+    document.querySelectorAll(".dc-campus3d").forEach(builder);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
   document.addEventListener("dc:record", (ev) => {

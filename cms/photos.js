@@ -36,8 +36,10 @@
     const fig = figure(spot.photos, D);
     if (!fig) return;
     if (spot.after === "top") {
+      const tool = main.querySelector(".dc-map, .dc-dir, .dc-ai, .dc-news, .dc-pipeline, .dc-projects, .dc-places, .dc-near-box, .dc-campus3d, .dc-cc");
       const lead = main.querySelector(".dc-lead") || main.querySelector("h1 + p") || main.querySelector("h1");
-      if (lead) lead.after(fig);
+      if (tool) tool.after(fig);
+      else if (lead) lead.after(fig);
       return;
     }
     const h = $$("h2, h3", main).find((x) => norm(x.textContent) === norm(spot.after));

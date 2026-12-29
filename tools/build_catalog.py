@@ -55,6 +55,11 @@ def norm_op(v):
         return ""
     return OPERATOR_ALIASES.get(v.lower(), v)
 
+EXCLUDE_NAME_RE = re.compile(
+    r"\b(chick-fil-a|hiring center|process server|nail salon|barber\s*shop|hair salon|auto repair|car wash|laundromat|pizza|restaurant|cafe|coffee shop|dentist|dental|chiropractic|veterinar\w*|pet grooming|daycare|preschool)\b",
+    re.I,
+)
+
 def slugify(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:70] or "site"
@@ -259,7 +264,7 @@ def main():
         names[s["slug"]] = n + 1
         if n:
             s["slug"] += "-" + str(n + 1)
-    sites = [s for s in sites if s["lat"] is not None]
+    sites = [s for s in sites if s["lat"] is not None and (s.get("ai") or not EXCLUDE_NAME_RE.search(s.get("name") or ""))]
     sites.sort(key=lambda s: (-(s.get("power_mw_planned") or 0), -(s["area_m2"] or 0)))
 
     os.makedirs(os.path.join(SITE, "sites"), exist_ok=True)

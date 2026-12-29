@@ -1,7 +1,7 @@
 /* ===================== ODC MATRIX: THE BRAND (the logo on a dark header; script: cms/brand.js) =====================
    The logo is brushed steel and blue gems, made for near-black (#000511), so the header is dark with light links.
    Buttons use the logo's blue (#0068E8); the header button and the hero's main button wear its steel frame. The menu (Home ... Contact) folds into the Menu button
-   below 1380 px (1100 before the Command Center link and the language button), where it would otherwise wrap (Atlas only folds it below 760 px). */
+   below 1180 px, where it would otherwise wrap (Atlas only folds it below 760 px). */
 /* Inter for headings, Source Sans 3 for body copy (both self-hosted in fonts/, SIL Open Font License); html:root beats the theme's own :root fonts */
 @font-face { font-family: "Inter"; src: url("fonts/inter/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("fonts/inter/inter-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -36,7 +36,7 @@ body, button, input, select, textarea { font-family: var(--font-body); }
 /* the steel frame with a light running round it, and the blue gem face, from the logo */
 @property --odcm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes odcm-orbit { to { --odcm-a: 360deg; } }
-.top .menu a { white-space: nowrap; padding-left: 11px; padding-right: 11px; }
+.top .menu a { white-space: nowrap; padding-left: 9px; padding-right: 9px; font-size: .95rem; }
 .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { color: #fff; border-radius: 8px; padding: 9px 16px; margin-left: 12px; align-self: center; }
 .style-bold .top .menu a.btn.tc-cta:hover, .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { color: #fff; }
 html body .top .menu a.btn.tc-cta, html body main .hero .actions .btn:not(.dc-hero-secondary) { border: 2px solid transparent; animation: odcm-orbit 5s linear infinite; transition: box-shadow .2s, filter .2s;
@@ -54,7 +54,7 @@ footer .made a { color: #8FCFFF; text-underline-offset: 3px; } footer .made a:ho
 .top .dc-lang-btn:hover { border-color: #5CB8FF; color: #5CB8FF; }
 main button[type="submit"], main .btn:not(.dc-more) { background: #0068E8; border-color: #0068E8; color: #fff; }
 main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0057C2; border-color: #0057C2; color: #fff; }
-@media (max-width: 1380px) {
+@media (max-width: 1180px) {
   .top-in { position: relative; }
   .menu-btn { display: block; margin-left: auto; }
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; }
@@ -94,16 +94,52 @@ html body main .hero .actions .btn.dc-hero-secondary:hover { background: #0068E8
 .top .dd-menu { display: none; position: absolute; top: calc(100% - 14px); left: 0; z-index: 40; min-width: 230px; padding: 6px; background: #061330; border: 1px solid #1B3F76; border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 5, 17, .55); }
 .top .dd-menu a { display: block; padding: 9px 12px !important; border: 0 !important; border-radius: 6px; font-size: .92rem; white-space: nowrap; color: #E6EEF8; }
 .top .menu .dd-menu a:hover, .top .menu .dd-menu a[aria-current="page"] { background: rgba(30, 140, 255, .2); color: #8FCFFF; }
-@media (min-width: 1381px) {
+@media (min-width: 1181px) {
   .top .dd:hover .dd-menu, .top .dd:focus-within .dd-menu, .top .dd.open .dd-menu { display: block; }
 }
-@media (max-width: 1380px) {
+@media (max-width: 1180px) {
   .top .dd { flex-wrap: wrap; justify-content: center; }
   .top .dd-btn { margin-left: 0; }
   .top .dd-menu { position: static; display: none; width: 100%; min-width: 0; margin: 2px 0 6px; box-shadow: none; border: 0; background: #071737; }
   .top .dd.open .dd-menu { display: block; }
   .top .dd-menu a { text-align: center; }
 }
+/* global header quick-search button & popover */
+.dc-qsearch { position: relative; display: inline-flex; align-items: center; flex: none; margin-left: .45rem; }
+.dc-qsearch-btn { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-size: .85rem; font-weight: 700; padding: .42rem .58rem; border-radius: 8px;
+  border: 1px solid rgba(0, 40, 112, .2); background: #fff; color: #002870; cursor: pointer; line-height: 1; }
+.dc-qsearch-btn:hover, .dc-qsearch-btn:focus-visible { border-color: #0068E8; color: #0068E8; outline: none; }
+.dc-qsearch-kbd { font-size: .72rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+.dc-qsearch-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 1010; width: min(360px, calc(100vw - 24px)); padding: .6rem; background: #fff; border: 1px solid #DCE3EA; border-radius: 12px; box-shadow: 0 16px 40px rgba(13, 27, 42, .18); }
+.dc-qsearch-pop[hidden] { display: none; }
+.dc-qsearch-in { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem; padding: .55rem .7rem; border: 1px solid #CBD5E1; border-radius: 8px; color: #0D1B2A; background: #F8FAFC; }
+.dc-qsearch-in:focus { outline: none; border-color: #0068E8; background: #fff; box-shadow: 0 0 0 3px rgba(0, 104, 232, .14); }
+.dc-qsearch-res { margin-top: .45rem; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.dc-qsearch-hint { margin: .45rem .35rem; font-size: .85rem; color: #64748B; }
+.dc-qsearch-item { display: flex; flex-direction: column; gap: 2px; padding: .48rem .58rem; border-radius: 7px; text-decoration: none; color: #0D1B2A; }
+.dc-qsearch-item:hover, .dc-qsearch-item:focus-visible { background: #EEF5FF; color: #002870; outline: none; }
+.dc-qsearch-item b { font-size: .9rem; line-height: 1.25; }
+.dc-qsearch-item small { font-size: .78rem; color: #64748B; }
+.dc-qsearch-all { display: block; margin-top: .35rem; padding: .5rem .58rem; border-top: 1px solid #E2E8F0; font-size: .85rem; font-weight: 700; color: #0068E8; text-decoration: none; border-radius: 0 0 6px 6px; }
+.dc-qsearch-all:hover { background: #F0F6FF; }
+@media (max-width: 1180px) {
+  .dc-qsearch { margin-left: auto; }
+  .dc-qsearch + .menu-btn { margin-left: .45rem; }
+  .dc-qsearch-kbd { display: none; }
+  .dc-qsearch-pop { position: fixed; top: 76px; left: 12px; right: 12px; width: auto; }
+}
+/* the search button on the dark bar; its panel stays light, like the language list */
+.top .dc-qsearch-btn { background: rgba(255, 255, 255, .06); border-color: rgba(147, 180, 224, .4); color: #E6EEF8; }
+.top .dc-qsearch-btn:is(:hover, :focus-visible) { border-color: #5CB8FF; color: #5CB8FF; }
+.top .dc-qsearch-kbd { background: rgba(255, 255, 255, .1); border-color: rgba(147, 180, 224, .35); color: #C9D8EA; }
+@media (max-width: 480px) { .top .dc-qsearch, .top .dc-qsearch + .menu-btn { margin-left: 0; } .top .brand { margin-right: auto; } }
+/* quick-topic pills on Contact & corrections page */
+.dc-contact-topics { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
+.dc-contact-topics button { font: inherit; font-size: .85rem; font-weight: 600; padding: .42rem .75rem; border-radius: 999px; border: 1px solid #CBD5E1; background: #fff; color: #0D1B2A; cursor: pointer; }
+.dc-contact-topics button:hover { border-color: #0068E8; color: #0068E8; }
+.dc-contact-topics button.on { background: #0068E8; border-color: #0068E8; color: #fff; }
+.dc-reset-btn { margin-left: .5rem; font: inherit; font-size: .85rem; font-weight: 600; padding: .35rem .7rem; border-radius: 6px; border: 1px solid #CBD5E1; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-reset-btn:hover { background: #EEF5FF; border-color: #0068E8; }
 /* the homepage globe (cms/brand.js puts World Pulse in .dc-globe): full width, edge to edge */
 html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let the full-width section scroll the page sideways */
 .dc-globe-sec { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #04060c; color: #fff; overflow: hidden; }

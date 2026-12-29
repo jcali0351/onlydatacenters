@@ -28,12 +28,13 @@
 </head>
 <body>
 <div id="map"><div class="msg">Loading the map…</div></div>
-<div class="bar"><b id="t">Data centers</b><span id="n"></span><a id="home" href="https://onlydatacenters.tenshisystems.com/" target="_blank" rel="noopener"><img src="../brand/logo.svg" alt="ODC Matrix"></a></div>
+<div class="bar"><b id="t">Data centers</b><span id="n"></span><a id="home" href="/" target="_blank" rel="noopener"><img src="../brand/logo.svg" alt="ODC Matrix"></a></div>
 <script src="../vendor/leaflet.js"></script>
 <script>
 (function () {
   "use strict";
-  var SITE = "https://onlydatacenters.tenshisystems.com/";
+  var SITE = (/^https?:/.test(location.origin) ? location.origin : "https://onlydatacenters.tenshisystems.com") + "/";
+  document.getElementById("home").href = SITE;
   var P = new URLSearchParams(location.search);
   var cc = P.get("cc") || "", st = P.get("st") || "", county = P.get("county") || "", op = P.get("op") || "", ai = P.get("ai") === "1";
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };

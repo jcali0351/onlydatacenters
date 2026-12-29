@@ -22,14 +22,14 @@ QUERIES = [
 KINDS = [  # first match wins; plain-language labels shown on the site
     ("Paused or cancelled", r"\b(cancel\w*|scrap\w*|withdr[ae]w\w*|halt\w*|paus\w*|shelv\w*|abandon\w*|pull\w* out|suspend\w*|scuttle\w*|stall\w*|reject\w*|den(y|ies|ied)|block\w*|kill(s|ed)?)\b"),
     ("Approved", r"\b(approv\w*|green.?light\w*|clear(s|ed) the way|wins? (approval|vote)|signs? off|okays?|ok's)\b"),
-    ("Opposition", r"\b(oppos\w*|protest\w*|lawsuit\w*|sues?|sued|residents|neighbors|pushback|push back|fight\w*|backlash|petition\w*|outcry|dividing|divides)\b"),
+    ("Opposition", r"\b(oppos\w*|protest\w*|lawsuit\w*|sues?|sued|pushback|push back|backlash|petition\w*|outcry|dividing|divides|angry residents|(residents|neighbors)\s+(oppose\w*|fight\w*|protest\w*|push\w*|sue\w*|rally|speak out|blast\w*|reject\w*|warn\w*|fear\w*)|fight(s|ing)?\s+against)\b"),
     ("Votes and hearings", r"\b(vote\w*|hearing\w*|council\w*|commission\w*|supervisors|zoning|rezon\w*|planning board|public comment|referendum|town meeting)\b"),
     ("Rules and moratoriums", r"\b(moratorium\w*|ordinance\w*|regulat\w*|legislat\w*|lawmakers|bill|bills|tariffs?|rate case|permit\w*|policy|policies)\b"),
     ("Environment", r"\b(pollut\w*|emission\w*|climate|carbon|noise|air quality|environment\w*|wildlife|farmland)\b"),
-    ("Power and energy", r"\b(power|energy|electric\w*|grid|megawatt\w*|gigawatt\w*|nuclear|reactor\w*|gas|turbine\w*|solar|wind|utility|utilities|substation\w*|batter\w*)\b"),
+    ("Power and energy", r"\b(power|energy|electric\w*|grid|megawatt\w*|gigawatt\w*|nuclear|reactor\w*|gas|turbine\w*|solar|wind|utility|utilities|substation\w*|batter\w*|ppa|renewable\w*|clean energy|natural gas|coal|geothermal|transmission|interconnection|kwh|mwh|watt\w*|energy savings)\b"),
     ("Water", r"\b(water|drought|aquifer|cooling)\b"),
-    ("Investment and plans", r"\b(invest\w*|billion|million|plans?|propos\w*|announc\w*|unveil\w*|to build|expan\w*|campus|acquir\w*|acquisition|buys?|purchase\w*|lease\w*|deal|funding|raises?)\b"),
-    ("Openings and jobs", r"\b(open\w*|jobs?|hiring|break(s)? ground|groundbreaking|ribbon|launch\w*|online|construction begins)\b"),
+    ("Investment and plans", r"\b(invest\w*|billion|million|plans?|propos\w*|announc\w*|unveil\w*|to build|expan\w*|campus|acquir\w*|acquisition|buys?|purchase\w*|lease\w*|deal|funding|raises?|build\w*|develop\w*|construct\w*|project\w*|site|facility|hyperscale\w*|colocation|cloud|ai\s+infrastructure|spend\w*|capex|demand|growth|market)\b"),
+    ("Openings and jobs", r"\b(open\w*|jobs?|hiring|break(s)? ground|groundbreaking|ribbon|launch\w*|online|construction begins|workforce|employ\w*|career\w*|technic\w*|operat\w*)\b"),
 ]
 RELEVANT = re.compile(r"\b(data ?cent(er|re)s?|datacent(er|re)s?|hyperscale\w*|server farm|ai campus|compute campus)\b", re.I)
 
@@ -139,8 +139,34 @@ def matcher():
         return out
     return tag
 
+CONTRACTIONS = {
+    "cant": "can't", "dont": "don't", "wont": "won't", "isnt": "isn't", "arent": "aren't",
+    "doesnt": "doesn't", "didnt": "didn't", "wouldnt": "wouldn't", "couldnt": "couldn't",
+    "shouldnt": "shouldn't", "heres": "here's", "whats": "what's", "thats": "that's",
+}
+
+def _restore_contraction(m):
+    w = m.group(0)
+    rep = CONTRACTIONS[w.lower()]
+    if w.isupper():
+        return rep.upper()
+    if w[0].isupper():
+        return rep[0].upper() + rep[1:]
+    return rep
+
+CONTRACTION_RE = re.compile(r"\b(" + "|".join(CONTRACTIONS) + r")\b", re.I)
+
 def clean(title):
-    t = re.sub(r"\s+", " ", title).strip()
+    t = re.sub(r"[\x00-\x1f\x7f]+", " ", str(title or ""))
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\$\s+(\d)", r"$\1", t)
+    t = re.sub(r"(\d)\s*\.\s*(\d)", r"\1.\2", t)
+    t = re.sub(r"(\d)\s*,\s*(\d{3})\b", r"\1,\2", t)
+    t = re.sub(r"(\b\d+|\b[a-z]{2,})\s+-\s+([a-z]{2,}\b)", lambda m: m.group(1) + "-" + m.group(2) if m.group(2)[0].islower() else m.group(0), t)
+    t = re.sub(r"\s+([,.;:?!%])", r"\1", t)
+    t = re.sub(r"([(\[])\s+", r"\1", t)
+    t = re.sub(r"\s+([)\]])", r"\1", t)
+    t = CONTRACTION_RE.sub(_restore_contraction, t)
     return t
 
 def main():

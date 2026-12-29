@@ -78,7 +78,7 @@
   }
   const gw = (v) => (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " GW";
   await page("index", "Home", [
-    nb("hero", { kicker: "Data centers and AI, mapped", heading: "ODC Matrix",
+    nb("hero", { kicker: "Only Data Centers", heading: "ODC Matrix",
       text: "Where the internet and artificial intelligence physically live: " + fmt(S.total) + " data center sites in " + S.countries.length + " countries on one map, and the " + S.ai +
         " giant AI campuses being built right now, with their power, chips and costs.",
       button_text: "Find a Data Center", button_link: "directory", call_button: false }),
@@ -102,15 +102,19 @@
     { seo_title: "Data centers by place | ODC Matrix", seo_description: "The data centers in a country, state or county, on a map with their operators." });
   await page("site", "Site record", [nb("html", { html: '<div class="dc-record"><p>Open a site from the <a href="map.html">map</a> or the <a href="directory.html">directory</a> to see its record.</p></div>' })],
     { seo_title: "Data center record | ODC Matrix", seo_description: "A data center's record: operator, location, size, power, AI chips and sources." });
-  await page("about", "About", [nb("text", { heading: "About ODC Matrix", body:
-    "<p>ODC Matrix is a free public guide to the buildings where the internet and artificial intelligence physically live. It puts every data center we can find on one map, follows the giant AI campuses being built, and explains what they are and what they need, in plain language and with a source for every fact.</p>" +
-    "<h3>What is in it</h3><ul><li><strong>" + fmt(S.total) + " data center sites</strong> in " + S.countries.length + " countries, from OpenStreetMap, where volunteers map data centers from aerial images, signs and public records. Buildings of one campus are joined into one site.</li>" +
-    "<li><strong>" + S.ai + " frontier AI campuses</strong> from Epoch AI's AI data centers database: power today and when finished, AI chips, owners and users with Epoch's confidence, capital cost and a dated history of construction.</li></ul>" +
-    "<h3>How to read a record</h3><p>Power is the facility's electrical capacity. An H100-equivalent is the computing power of one NVIDIA H100 chip, a common yardstick for AI computing. Confidence labels (confirmed, likely, speculative) are Epoch AI's. A footprint is the area mapped in OpenStreetMap. Where a campus has no public address it is placed at its town and marked approximate.</p>" +
-    "<h3>Our approach</h3><p>We report what is known and link to where it comes from. Data centers carry a great deal of the world's work and much of what comes next; they also need a great deal of power, water and land. We aim to show both clearly and fairly.</p>" +
-    "<h3>Not affiliated</h3><p>ODC Matrix is a free public project from Tenshi Systems. It isn't connected with any data center operator, AI company, Epoch AI or OpenStreetMap.</p>" })]);
-  await page("sources", "Sources", [nb("text", { heading: "Sources and licences", body:
-    "<ul><li><strong>Data center sites:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License (ODbL)</a>. Our catalogue of sites is a derived database under the same licence.</li>" +
+  await page("about", "About", [nb("html", { html:
+    "<h1>About ODC Matrix</h1>" +
+    "<p class=\"dc-lead\">ODC Matrix is a free public guide to the buildings where the internet and artificial intelligence physically live. It puts every data center we can find on one map, follows the giant AI campuses being built, and explains what they are and what they need, in plain language and with a source for every fact.</p>" +
+    "<h2>What is in it</h2><ul><li><strong>" + fmt(S.total) + " data center sites</strong> in " + S.countries.length + " countries, from OpenStreetMap, where volunteers map data centers from aerial images, signs and public records. Buildings of one campus are joined into one site. Explore them on the <a href=\"map.html\">world map</a> or in the <a href=\"directory.html\">directory</a>.</li>" +
+    "<li><strong>" + S.ai + " frontier AI campuses</strong> from Epoch AI's AI data centers database: power today and when finished, AI chips, owners and users with Epoch's confidence, capital cost and a dated history of construction. See <a href=\"ai.html\">all AI campuses</a> or try the <a href=\"campus-3d.html\">3D campus builder</a>.</li></ul>" +
+    "<h2>How to read a record</h2><p>Power is the facility's electrical capacity. An H100-equivalent is the computing power of one NVIDIA H100 chip, a common yardstick for AI computing. Confidence labels (confirmed, likely, speculative) are Epoch AI's. A footprint is the area mapped in OpenStreetMap. Where a campus has no public address it is placed at its town and marked approximate. Read our <a href=\"methodology.html\">methodology</a> and <a href=\"sources.html\">sources and licences</a>.</p>" +
+    "<h2>Our approach</h2><p>We report what is known and link to where it comes from. Data centers carry a great deal of the world's work and much of what comes next; they also need a great deal of power, water and land. We aim to show both clearly and fairly. Download raw datasets from <a href=\"data.html\">open data</a> or <a href=\"contact.html\">send a correction</a>.</p>" +
+    "<h2>Not affiliated</h2><p>ODC Matrix is a free public project from Tenshi Systems. It isn't connected with any data center operator, AI company, Epoch AI or OpenStreetMap.</p>" })],
+    { seo_title: "About ODC Matrix: mission, scope and methodology", seo_description: "Learn how ODC Matrix maps " + fmt(S.total) + " data center sites across " + S.countries.length + " countries and " + S.ai + " frontier AI campuses using open public data." });
+  await page("sources", "Credits", [nb("html", { html:
+    "<h1>Credits and licences</h1>" +
+    "<p class=\"dc-lead\">Every number, map pin, and grid estimate on ODC Matrix traces back to an open public dataset. See our <a href=\"methodology.html\">methodology</a> or grab CSV/GeoJSON files on the <a href=\"data.html\">open data</a> page.</p>" +
+    "<ul><li><strong>Design:</strong> <a href=\"https://tenshisystems.com/\">Tenshi Systems</a>.</li><li><strong>Data center sites:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License (ODbL)</a>. Our catalogue of sites is a derived database under the same licence.</li>" +
     "<li><strong>AI campuses:</strong> <a href=\"https://epoch.ai/data/ai-data-centers\">Epoch AI, ‘AI data centers’</a>, published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.</li>" +
     "<li><strong>Places:</strong> countries and regions from <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a> (public domain); U.S. counties from the U.S. Census Bureau (public domain).</li>" +
     "<li><strong>Power near each site:</strong> transmission substations and power plants as mapped in <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL); nearest towns from OpenStreetMap.</li>" +
@@ -122,10 +126,23 @@
     "<li><strong>Geocoding:</strong> <a href=\"https://nominatim.org/\">Nominatim</a>, OpenStreetMap data.</li>" +
     "<li><strong>Photographs:</strong> freely licensed photos from <a href=\"https://commons.wikimedia.org/\">Wikimedia Commons</a>, each credited under the picture with its author, licence and a link to its page. The homepage picture is our own.</li>" +
     "<li><strong>Maps:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, drawn with <a href=\"https://leafletjs.com/\">Leaflet</a>.</li>" +
-    "<li><strong>Household comparison:</strong> an average U.S. home uses about 10,800 kWh of electricity a year (U.S. Energy Information Administration), an average draw of about 1.23 kW.</li></ul>" })]);
-  await page("contact", "Contact", [nb("text", { heading: "Contact", body: "<p>A correction, a missing data center, a better source, or a question. If you know a site we've got wrong, include its link.</p>" }), nb("contact_form", { preset: "contact", heading: "Send a message" })]);
-  await page("privacy", "Privacy", [nb("text", { heading: "Privacy", body: "<p>ODC Matrix has no accounts and no advertising and doesn't track you across sites. Messages sent through the contact form reach the project inbox; your email address is used only to reply. The maps load their tiles from OpenStreetMap, which sees your IP address as any website does.</p>" })]);
-  await page("terms", "Terms", [nb("text", { heading: "Terms", body: "<p>ODC Matrix is provided as is, for information. Figures for power, chips and costs are estimates from public sources and can be wrong; check the linked sources before relying on them. The catalogue of sites is available under the ODbL and the AI campus data under CC BY 4.0, with the credits on the Sources page.</p>" })]);
+    "<li><strong>Household comparison:</strong> an average U.S. home uses about 10,800 kWh of electricity a year (U.S. Energy Information Administration), an average draw of about 1.23 kW.</li><li><strong>News:</strong> headlines found through <a href=\"https://www.gdeltproject.org/\">the GDELT Project</a>, each linking to its publisher.</li><li><strong>Fonts and software:</strong> <a href=\"https://rsms.me/inter/\">Inter</a> and <a href=\"https://github.com/adobe-fonts/source-sans\">Source Sans 3</a> (SIL Open Font License); 3D scenes drawn with <a href=\"https://threejs.org/\">three.js</a> (MIT License).</li></ul>" +
+    "<p>Spotted a missing or outdated source? <a href=\"contact.html\">Let us know</a>.</p>" })],
+    { seo_title: "Credits and licences | ODC Matrix", seo_description: "Full attributions and open licences behind ODC Matrix: OpenStreetMap (ODbL), Epoch AI (CC BY 4.0), EIA, Ember, WRI Aqueduct, and U.S. Census." });
+  await page("contact", "Contact", [
+    nb("html", { html: "<h1>Contact and corrections</h1><p class=\"dc-lead\">Send a correction, report a missing data center, share a primary source, or ask a question about the dataset. If you are updating a specific site, include the link to its page in the <a href=\"directory.html\">directory</a>.</p><p class=\"dc-small\">Looking for licensing details or bulk downloads first? Check <a href=\"sources.html\">sources and licences</a>, <a href=\"methodology.html\">methodology</a>, and <a href=\"data.html\">open data</a>.</p>" }),
+    nb("contact_form", { preset: "contact", heading: "Send a message" })],
+    { seo_title: "Contact and corrections | ODC Matrix", seo_description: "Report a missing data center, submit a record correction, or reach the ODC Matrix team." });
+  await page("privacy", "Privacy", [nb("html", { html:
+    "<h1>Privacy</h1>" +
+    "<p class=\"dc-lead\">ODC Matrix has no accounts, no advertising, and does not track you across websites.</p>" +
+    "<p>Messages sent through the <a href=\"contact.html\">contact form</a> reach the project inbox; your email address is used only to reply. Interactive maps load tiles from OpenStreetMap, which sees your IP address as any website does. For details on how our site and open datasets are licensed, see <a href=\"terms.html\">terms</a> and <a href=\"sources.html\">sources</a>.</p>" })],
+    { seo_title: "Privacy policy | ODC Matrix", seo_description: "ODC Matrix privacy statement: no user accounts, no advertising, and no cross-site tracking." });
+  await page("terms", "Terms", [nb("html", { html:
+    "<h1>Terms</h1>" +
+    "<p class=\"dc-lead\">ODC Matrix is provided as is, for public information and research.</p>" +
+    "<p>Figures for power, chips and costs are estimates from public sources and can change or be incomplete; check the linked sources before relying on them for engineering, legal, or financial decisions. The catalogue of sites is available under the ODbL and AI campus data under CC BY 4.0, with full credits on the <a href=\"sources.html\">Credits page</a>. Download files on <a href=\"data.html\">open data</a> or read our <a href=\"privacy.html\">privacy policy</a>.</p>" })],
+    { seo_title: "Terms of use | ODC Matrix", seo_description: "Terms of use and open-data attribution rules for ODC Matrix." });
   for (const s of ["services", "work"]) if (P[s] && fresh.has(s)) { await api("DELETE", "/api/pages/" + P[s]); delete P[s]; }
   const ids = order.concat(Object.values(P).filter((i) => !order.includes(i)));
   await api("POST", "/api/sites/" + sid + "/pages/order", { ids }).catch((e) => say("order: " + e.message));
@@ -137,15 +154,16 @@
     seo: { title: "ODC Matrix: data centers and AI, mapped", description: "Every data center we can find and the largest AI campuses on one map, with power, chips, owners and costs." } }).catch((e) => say("profile: " + e.message));
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
-  ch.header = Object.assign(ch.header || {}, { enabled: true, show_name: !(ch.header || {}).logo_media, show_phone: false, menu: "custom", cta_text: "Find a data center", cta_link: "directory",
-    links: L([["Home", "index"], ["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"], ["Contact", "contact"]]) });
+  ch.header = Object.assign(ch.header || {}, { enabled: true, show_name: !(ch.header || {}).logo_media, show_phone: false, menu: "custom", cta_text: "Find a Data Center", cta_link: "directory",
+    links: L([["Home", "index"], ["Map", "map"], ["AI Campuses", "ai"], ["News", "news"], ["Places", "places"], ["AI Hub", "ai-hub"], ["About", "about"], ["Contact", "contact"]]) });
   ch.footer = Object.assign(ch.footer || {}, { enabled: true, show_contact: false,
     about: "Every data center we can find and the AI campuses being built, on one map, with a source for every fact. A free public project from Tenshi Systems.",
-    columns: [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["From space", "satellite"], ["Pipeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["Places", "places"], ["What's near me", "near"], ["Companies", "companies"]]) },
-              { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["Inside a data center", "inside"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Calculators", "calculators"], ["Glossary", "glossary"]]) },
-              { heading: "Learn", links: L([["How the cloud works", "learn-cloud"], ["Field guide", "field-guide"], ["What runs here?", "what-runs-here"], ["Noise and heat", "neighbors"], ["Careers", "careers"]]) },
-    { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }],
-    copyright: "© {year} Tenshi Systems · Sites © OpenStreetMap contributors (ODbL) · AI data: Epoch AI (CC BY 4.0) · Water: WRI Aqueduct (CC BY 4.0)" });
+    columns: [
+      { heading: "Explore", links: L([["World map", "map"], ["Command Center", "command"], ["Directory", "directory"], ["Places", "places"], ["What's near me", "near"], ["Companies", "companies"], ["From space", "satellite"], ["What runs here?", "what-runs-here"], ["Remarkable sites", "remarkable"]]) },
+      { heading: "AI & Pipeline", links: L([["AI campuses", "ai"], ["3D Campus Builder", "campus-3d"], ["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Calculators", "calculators"]]) },
+      { heading: "Learn", links: L([["AI hub", "ai-hub"], ["Inside a data center", "inside"], ["How the cloud works", "learn-cloud"], ["Field guide", "field-guide"], ["The debate", "debate"], ["Noise and heat", "neighbors"], ["History", "history"], ["Careers", "careers"], ["Glossary", "glossary"]]) },
+      { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }],
+    copyright: "© 2027 · Design by Tenshi Systems" });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("header and footer set");
 

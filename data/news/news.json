@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29 02:02 UTC",
+"updated": "2026-12-29 15:13 UTC",
 "items": [
 {
 "url": "https://www.wcax.com/2026/12/28/massena-group-says-planned-data-center-is-not-happening-now/",
@@ -24,6 +24,250 @@
 "date": "2026-12-29",
 "country": "United States",
 "kind": "Other news"
+},
+{
+"url": "https://wkzo.com/2026/12/29/1002580/",
+"title": "Data center , battery energy storage system regulations coming in Kalamazoo in 2027",
+"source": "wkzo.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Rules and moratoriums"
+},
+{
+"url": "https://wset.com/news/local/botetourt-supervisors-approve-revised-google-data-center-agreement-despite-public-pushback-botetourt-center-at-greenfield-in-the-amsterdam-district-virginia-december-2026",
+"title": "Botetourt supervisors approve revised Google data center agreement despite public pushback",
+"source": "wset.com",
+"date": "2026-12-29",
+"country": "United States",
+"companies": [
+"Google"
+],
+"kind": "Approved"
+},
+{
+"url": "https://fortune.com/2026/12/29/data-center-buildout-engineer-shortage-circular-financing/",
+"title": "Forget circular financing . The real threat to the data center buildout is our lack of engineers",
+"source": "fortune.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.sltrib.com/news/environment/2026/12/29/utah-inland-port-authority/",
+"title": "Utah Inland Port Authority approves $6 . 1 billion tax incentive for Google data center",
+"source": "sltrib.com",
+"date": "2026-12-29",
+"country": "United States",
+"companies": [
+"Google"
+],
+"states": [
+"UT"
+],
+"kind": "Approved"
+},
+{
+"url": "https://wsau.com/2026/12/29/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centers/",
+"title": "AI raced ahead in 2026 despite doomsday warnings and opposition to data centers",
+"source": "wsau.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Opposition"
+},
+{
+"url": "https://crisismagazine.com/opinion/are-data-centers-evil",
+"title": "Are Data Centers Evil ?",
+"source": "crisismagazine.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "http://www.australiannews.net/news/279531803/where-china-is-finding-room-for-its-data-centers",
+"title": "Where China is finding room for its data centers",
+"source": "australiannews.net",
+"date": "2026-12-29",
+"country": "Australia",
+"kind": "Other news"
+},
+{
+"url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/29/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/",
+"title": "AI news : Tech raced ahead in 2026 despite data centre heat",
+"source": "bnnbloomberg.ca",
+"date": "2026-12-29",
+"country": "Canada",
+"kind": "Other news"
+},
+{
+"url": "http://www.southernminn.com/faribault_daily_news/news/north-of-faribault-cannon-falls-navigates-its-own-data-center-project/article_16ef9ed0-2761-4a8a-afab-2fe49b86c7a0.html",
+"title": "North of Faribault , Cannon Falls navigates its own data center project",
+"source": "southernminn.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "http://www.newswatchman.com/news/softbank-ipo-delay-could-affect-ohio-ai-data-center/article_af1e2219-8c6f-45e9-90f8-06dd9032b36c.html",
+"title": "SB Energy IPO delay could affect $500B Ohio AI data center",
+"source": "newswatchman.com",
+"date": "2026-12-29",
+"country": "United States",
+"states": [
+"OH"
+],
+"kind": "Power and energy"
+},
+{
+"url": "https://www.berkshireeagle.com/opinion-letters/letter-photo-with-ai-data-center-story-may-prove-misleading-to-readers/5708959",
+"title": "Letter : Photo with AI data center story may prove misleading to readers",
+"source": "berkshireeagle.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://chattooga1180.com/northwest-georgia-senator-plans-legislation-to-end-data-center-tax-breaks-and-protect-residential-electric-customers/",
+"title": "Northwest Georgia Senator Plans Legislation To End Data Center Tax Breaks And Protect Residential Electric Customers",
+"source": "chattooga1180.com",
+"date": "2026-12-29",
+"country": "United States",
+"states": [
+"GA"
+],
+"kind": "Rules and moratoriums"
+},
+{
+"url": "https://www.whmi.com/news/article/michigan-egle-data-center-permits-local-government-water-use",
+"title": "WHMI 93 . 5 Local News : State Officials Clarify Environmental Rules as Local Data Center Debates Continue",
+"source": "whmi.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Environment"
+},
+{
+"url": "https://www.stgeorgeutah.com/news/utah-leaders-approve-6-1b-73-year-tax-incentive-deal-with-google-to-build-up/article_2a529bc7-2ef3-459e-8a4f-6fc7ba1092bd.html",
+"title": "Utah leaders approve $6 . 1B , 73 - year tax incentive deal with Google to build up to 14 data centers",
+"source": "stgeorgeutah.com",
+"date": "2026-12-29",
+"country": "United States",
+"companies": [
+"Google"
+],
+"states": [
+"UT"
+],
+"kind": "Approved"
+},
+{
+"url": "http://www.gazettextra.com/news/2026-year-in-review-data-centers-long-awaited-community-spaces-and-a-fourth-ward-shooting/article_c6794af0-e2ae-4330-9a51-efacbec2dcd6.html",
+"title": "2026 Year in Review : Data Centers , long - awaited community spaces and a fourth ward shooting",
+"source": "gazettextra.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.wbrc.com/2026/12/29/no-vote-data-center-chilton-county-neighbors-still-raise-concerns-meeting/",
+"title": "No vote on data center in Chilton County , neighbors still raise concerns at meeting",
+"source": "wbrc.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Opposition"
+},
+{
+"url": "https://www.news-expressky.com/news/opinion/what-eastern-kentucky-solar-farms-can-teach-communities-facing-data-center-proposals/article_dbeed814-51b7-4399-9363-0988f89d1167.html",
+"title": "What Eastern Kentucky solar farms can teach communities facing data center proposals",
+"source": "news-expressky.com",
+"date": "2026-12-29",
+"country": "United States",
+"states": [
+"KY"
+],
+"kind": "Power and energy"
+},
+{
+"url": "https://www2.ljworld.com/news/city-government/2026/dec/28/city-of-lawrence-now-has-a-place-to-share-comments-and-questions-about-data-center-rules/",
+"title": "City of Lawrence now has a place to share comments and questions about data center rules | News , Sports , Jobs - Lawrence Journal - World : news , information , headlines and events in Lawrence , Kansas",
+"source": "ljworld.com",
+"date": "2026-12-29",
+"country": "United States",
+"states": [
+"KS"
+],
+"towns": [
+"Lawrence, MA"
+],
+"kind": "Openings and jobs"
+},
+{
+"url": "https://www.digitimes.com/news/a20261229PD213/gpu-china-mobile-beijing-data-center-training.html",
+"title": "China Mobile Beijing Moore Threads - powered AI data center reaches full load in its first month of operation",
+"source": "digitimes.com",
+"date": "2026-12-29",
+"country": "China",
+"kind": "Other news"
+},
+{
+"url": "https://www.nvdaily.com/nvdaily/developer-seeks-permit-for-data-center-campus-on-oranda-road/article_f638d3af-d3a9-55f1-96b1-6c6513fbb3c4.html",
+"title": "Developer seeks permit for data center campus on Oranda Road",
+"source": "nvdaily.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Rules and moratoriums"
+},
+{
+"url": "https://www.bleedingheartland.com/2026/12/28/data-centers-cant-contend-with-farmland-pride/",
+"title": "Data centers cant contend with farmland pride",
+"source": "bleedingheartland.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Environment"
+},
+{
+"url": "https://www.abc15.com/news/region-southeast-valley/mesa/amazon-data-center-in-southeast-mesa-was-approved-before-citys-tougher-rules",
+"title": "Amazon data center in southeast Mesa was approved before city tougher rules",
+"source": "abc15.com",
+"date": "2026-12-29",
+"country": "United States",
+"companies": [
+"Amazon"
+],
+"kind": "Approved"
+},
+{
+"url": "https://cnycentral.com/news/local/a-victory-or-compromise-a-closer-look-at-nys-data-center-law-hochul-legislatioin-moratorium-new-york-wrgb",
+"title": "A victory or compromise ? A closer look at NY data center law",
+"source": "cnycentral.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.daily-tribune.com/news/2026-the-year-in-data-centers/article_db65da4b-fe35-5d05-9c14-8063590df003.html",
+"title": "2026 : The year in data centers",
+"source": "daily-tribune.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Other news"
+},
+{
+"url": "https://www.nationofchange.org/2026/12/15/new-jersey-is-a-litmus-test-for-the-ai-data-center-fight/",
+"title": "New Jersey is a litmus test for the AI data center fight",
+"source": "nationofchange.org",
+"date": "2026-12-29",
+"country": "United States",
+"states": [
+"NJ"
+],
+"kind": "Opposition"
+},
+{
+"url": "https://www.timesleader.com/news/1772974/plains-twp-data-center-hearings-begin-residents-jenkins-township-neighbor-granted-party-status",
+"title": "Plains Twp . data center hearings begin ; residents , Jenkins Township neighbor granted party status",
+"source": "timesleader.com",
+"date": "2026-12-29",
+"country": "United States",
+"kind": "Opposition"
 },
 {
 "url": "https://www.tomshardware.com/tech-industry/data-centers/us-data-center-permits-jumped-83-percent-to-2-080-in-2026-tracker-says-nearly-half-were-in-virginia-where-the-busiest-county-has-paused-votes-on-new-projects",
@@ -32699,17 +32943,6 @@
 "date": "2026-12-10",
 "country": "",
 "kind": "Power and energy"
-},
-{
-"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNb0dwWE1xYWtnTG9nbHRUbmkxV1M3NDQxUkE4SGJ0Z1V3WkEtMUtyVjZEeUJwNE5FN3RteU9DeUU4S3B2VHhRLWFiZUlfaVYwVkR6S3FMRDV3YkdPUVRySERkLUNzOHpucDBpNWpoMnBBVFZuSmVOWi1JdVI4TEhCSVJaNFF2bWRyMGdTMDBIbw?oc=5",
-"title": "New Jersey is a litmus test for the AI data center fight",
-"source": "prismreports.org",
-"date": "2026-12-10",
-"country": "",
-"states": [
-"NJ"
-],
-"kind": "Opposition"
 },
 {
 "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNS2UwTE9FUXlyOVhjNDZiVTBYcE8td1VIeTB2a0JLUkl0Z0pNa2plTFh2TTVOTGRFQlBIMTY0MXRRUHh2Qi1iaElsaEpnZmk1NG43a05XdmZGOWdYQjdJZTA0X2pLZnFVRzdjb2tCRGRIdC02R242M2g4TUhpV2dpOU9Ycmk1MWJfWnZjdVFhb0U1MHVwOV9EQTRMa1JoZnBfLTF5eF9kalI2OG9yU3NLenlJLV9ROUFVRzQ1SUln?oc=5",

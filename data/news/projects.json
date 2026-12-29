@@ -1,6 +1,62 @@
 {
-"updated": "2026-12-29 02:02 UTC",
+"updated": "2026-12-29 15:13 UTC",
 "projects": [
+{
+"id": "chilton-county-al",
+"name": "Data center activity in Chilton County, Alabama",
+"county": "Chilton County",
+"state": "AL",
+"lat": 32.8541,
+"lon": -86.7266,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-22",
+"last": "2026-12-29",
+"n": 5,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-alabama.html",
+"headlines": [
+{
+"date": "2026-12-29",
+"title": "No vote on data center in Chilton County , neighbors still raise concerns at meeting",
+"url": "https://www.wbrc.com/2026/12/29/no-vote-data-center-chilton-county-neighbors-still-raise-concerns-meeting/",
+"source": "wbrc.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-28",
+"title": "Chilton County Commissioners to consider tax break on land that could become data center site",
+"url": "https://www.wbrc.com/2026/12/28/chilton-county-commissioners-consider-tax-break-land-that-could-become-data-center-site/",
+"source": "wbrc.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Chilton County to consider data center tax abatement during Christmas week",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYkdzX2txMF9ldjNWWmRmNWl5RU8wR3dZVmwwMndoX0tiOFdDT2hXS1hyaURvMzNpdkhuNy1wVHZOT0JvRUFQVU8yY2oxa3c4YmpDeTdPUjFpNjlMMDAyMkhrWDlqbjBtaXhpTFNXRHZ4WjF1SWVjLVZ4VWpCUWFaUktfaS12YnREekZ1a0d1NXZhMVg4ajU4M1A1NWstNWhSVnBwSFY1aDc?oc=5",
+"source": "abc3340.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-22",
+"title": "Chilton County Commission to vote on data center project | Alabama…",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMjg3akVCbmRPUVFTX1pRSVh0YU9xMnFqZzBNbXVHbmNyNTl3XzRzMzVCMEZnd1JOQkFtMUcwZ2wtcGZ0NWFYeFRMTi1sZmtiMkhDd2EwM3VaNlM5TzlFeUQ0YzY1TS1janF6QjNHa2l4UUl0SzRPaXJHMUVhZnFJbW9Ickl6MUpWUEJYbjEzc3Q?oc=5",
+"source": "1819news.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Developer eyes Chilton County for data center, seeks tax breaks",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2VMNWVTTnQ0S1R4N3lXcG9kWmpjMTJ5RnhxSUdXalJMMGhCRTZRMG9OXzg4aXEtS1RVckJmSG82LUFDemtwTW85YnN2LXduQkpDWkpSakg5WWNSVnpQcVNuaWs5Q3N5b2lsVDR2NkpldHl1V25zYXltSVIzM1hhUTRzYVpLYjhFeXlxX3JzanhFWmkxN25aUlVZMTRRaUV4RUwyVE9n?oc=5",
+"source": "al.com",
+"kind": "Other news"
+}
+]
+},
 {
 "id": "grand-forks-county-nd",
 "name": "Data center activity in Grand Forks County, North Dakota",
@@ -32,55 +88,6 @@
 "title": "Grand Forks County hopes for more guidelines from state about data centers",
 "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYkVqMXByLTVmcGRYTTFfM0gwcmFSd21yNHFYSWVBT2dTM0Zuc1Q5S2ktdnhVdW5YQUNfUjR3SDJyakhtdi1KZlhDUTN6MVN2SEE4ZE14bWJFVTl5Z1BoMjBZVTZ2eExMTWVYR19QZGRGM1VCc2xJQ1hfZ25lNGZJanhpdjRsbm4waHpHcXFoTktlMC1vZGtfaWd2UmJfT2lIR2oyMEhEMUhReEI4SDVTTlA2SGZ0ZnF0Y1E?oc=5",
 "source": "grandforksherald.com",
-"kind": "Other news"
-}
-]
-},
-{
-"id": "chilton-county-al",
-"name": "Data center activity in Chilton County, Alabama",
-"county": "Chilton County",
-"state": "AL",
-"lat": 32.8541,
-"lon": -86.7266,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-22",
-"last": "2026-12-28",
-"n": 4,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-alabama.html",
-"headlines": [
-{
-"date": "2026-12-28",
-"title": "Chilton County Commissioners to consider tax break on land that could become data center site",
-"url": "https://www.wbrc.com/2026/12/28/chilton-county-commissioners-consider-tax-break-land-that-could-become-data-center-site/",
-"source": "wbrc.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-22",
-"title": "Chilton County to consider data center tax abatement during Christmas week",
-"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYkdzX2txMF9ldjNWWmRmNWl5RU8wR3dZVmwwMndoX0tiOFdDT2hXS1hyaURvMzNpdkhuNy1wVHZOT0JvRUFQVU8yY2oxa3c4YmpDeTdPUjFpNjlMMDAyMkhrWDlqbjBtaXhpTFNXRHZ4WjF1SWVjLVZ4VWpCUWFaUktfaS12YnREekZ1a0d1NXZhMVg4ajU4M1A1NWstNWhSVnBwSFY1aDc?oc=5",
-"source": "abc3340.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-22",
-"title": "Chilton County Commission to vote on data center project | Alabama…",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMjg3akVCbmRPUVFTX1pRSVh0YU9xMnFqZzBNbXVHbmNyNTl3XzRzMzVCMEZnd1JOQkFtMUcwZ2wtcGZ0NWFYeFRMTi1sZmtiMkhDd2EwM3VaNlM5TzlFeUQ0YzY1TS1janF6QjNHa2l4UUl0SzRPaXJHMUVhZnFJbW9Ickl6MUpWUEJYbjEzc3Q?oc=5",
-"source": "1819news.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-22",
-"title": "Developer eyes Chilton County for data center, seeks tax breaks",
-"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2VMNWVTTnQ0S1R4N3lXcG9kWmpjMTJ5RnhxSUdXalJMMGhCRTZRMG9OXzg4aXEtS1RVckJmSG82LUFDemtwTW85YnN2LXduQkpDWkpSakg5WWNSVnpQcVNuaWs5Q3N5b2lsVDR2NkpldHl1V25zYXltSVIzM1hhUTRzYVpLYjhFeXlxX3JzanhFWmkxN25aUlVZMTRRaUV4RUwyVE9n?oc=5",
-"source": "al.com",
 "kind": "Other news"
 }
 ]

@@ -1,0 +1,32 @@
+# ODC Matrix Midnight
+
+This is a review build for the static ODC Matrix export. It contains the navy theme, custom vector logo and icons, and a silent 24-second data center tour with three selectable chapters. The site serves a single landscape or portrait MP4 per visit. Visitors with reduced motion or data saving enabled start on a still and can press Play.
+
+## Build a local copy
+
+From `cms/midnight` with Python 3.10 or later, run the following command. Supply an original, trusted site export. The source ZIP stays untouched.
+
+```sh
+python apply_theme.py /path/to/export.zip ODC-Matrix-Midnight.zip --qa sample
+```
+
+The ZIP contains the full site. The sample directory contains representative pages and their assets for inspection. The builder logic and all catalogue data come from the input archive. To review new builder functionality together with the theme, use an export that already includes those builder changes. The theme keeps the existing release process separate and never publishes. Use a fresh source export each time. Review the result before any release, particularly after changes to the homepage template, brand module or translations.
+
+## Test and reproduce the film
+
+The optional local checks use Node.js, Microsoft Edge and playwright-core. Install playwright-core in a development environment accessible to Node. The test loads the sample via file URLs and blocks outbound HTTP requests.
+
+```sh
+node tour-test.cjs
+```
+
+The included media is ready to use. To re-render on Windows, use a WebGL 2 capable GPU, Edge and FFmpeg on PATH. The renderer uses the repository's existing Three.js module. Rendering overwrites the four generated media files below.
+
+```sh
+node shoot.cjs film wide
+node shoot.cjs film tall
+ffmpeg -y -ss 1.2 -i hall-wide.mp4 -frames:v 1 -q:v 3 hall-wide.jpg
+ffmpeg -y -ss 1.2 -i hall-tall.mp4 -frames:v 1 -q:v 3 hall-tall.jpg
+```
+
+The site uses the rendered video and poster only. It never runs the studio renderer on a visitor's device.

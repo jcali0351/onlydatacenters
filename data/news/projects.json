@@ -1,6 +1,118 @@
 {
-"updated": "2026-12-28 16:56 UTC",
+"updated": "2026-12-29 02:02 UTC",
 "projects": [
+{
+"id": "grand-forks-county-nd",
+"name": "Data center activity in Grand Forks County, North Dakota",
+"county": "Grand Forks County",
+"state": "ND",
+"lat": 47.926,
+"lon": -97.4509,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-26",
+"last": "2026-12-29",
+"n": 2,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-north-dakota.html",
+"headlines": [
+{
+"date": "2026-12-29",
+"title": "Grand Forks County Seeks Data Center Guidance from Legislature",
+"url": "https://knoxradio.com/2026/12/28/1421880/",
+"source": "knoxradio.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-26",
+"title": "Grand Forks County hopes for more guidelines from state about data centers",
+"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYkVqMXByLTVmcGRYTTFfM0gwcmFSd21yNHFYSWVBT2dTM0Zuc1Q5S2ktdnhVdW5YQUNfUjR3SDJyakhtdi1KZlhDUTN6MVN2SEE4ZE14bWJFVTl5Z1BoMjBZVTZ2eExMTWVYR19QZGRGM1VCc2xJQ1hfZ25lNGZJanhpdjRsbm4waHpHcXFoTktlMC1vZGtfaWd2UmJfT2lIR2oyMEhEMUhReEI4SDVTTlA2SGZ0ZnF0Y1E?oc=5",
+"source": "grandforksherald.com",
+"kind": "Other news"
+}
+]
+},
+{
+"id": "chilton-county-al",
+"name": "Data center activity in Chilton County, Alabama",
+"county": "Chilton County",
+"state": "AL",
+"lat": 32.8541,
+"lon": -86.7266,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-22",
+"last": "2026-12-28",
+"n": 4,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-alabama.html",
+"headlines": [
+{
+"date": "2026-12-28",
+"title": "Chilton County Commissioners to consider tax break on land that could become data center site",
+"url": "https://www.wbrc.com/2026/12/28/chilton-county-commissioners-consider-tax-break-land-that-could-become-data-center-site/",
+"source": "wbrc.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Chilton County to consider data center tax abatement during Christmas week",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYkdzX2txMF9ldjNWWmRmNWl5RU8wR3dZVmwwMndoX0tiOFdDT2hXS1hyaURvMzNpdkhuNy1wVHZOT0JvRUFQVU8yY2oxa3c4YmpDeTdPUjFpNjlMMDAyMkhrWDlqbjBtaXhpTFNXRHZ4WjF1SWVjLVZ4VWpCUWFaUktfaS12YnREekZ1a0d1NXZhMVg4ajU4M1A1NWstNWhSVnBwSFY1aDc?oc=5",
+"source": "abc3340.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-22",
+"title": "Chilton County Commission to vote on data center project | Alabama…",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMjg3akVCbmRPUVFTX1pRSVh0YU9xMnFqZzBNbXVHbmNyNTl3XzRzMzVCMEZnd1JOQkFtMUcwZ2wtcGZ0NWFYeFRMTi1sZmtiMkhDd2EwM3VaNlM5TzlFeUQ0YzY1TS1janF6QjNHa2l4UUl0SzRPaXJHMUVhZnFJbW9Ickl6MUpWUEJYbjEzc3Q?oc=5",
+"source": "1819news.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-22",
+"title": "Developer eyes Chilton County for data center, seeks tax breaks",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2VMNWVTTnQ0S1R4N3lXcG9kWmpjMTJ5RnhxSUdXalJMMGhCRTZRMG9OXzg4aXEtS1RVckJmSG82LUFDemtwTW85YnN2LXduQkpDWkpSakg5WWNSVnpQcVNuaWs5Q3N5b2lsVDR2NkpldHl1V25zYXltSVIzM1hhUTRzYVpLYjhFeXlxX3JzanhFWmkxN25aUlVZMTRRaUV4RUwyVE9n?oc=5",
+"source": "al.com",
+"kind": "Other news"
+}
+]
+},
+{
+"id": "woodward-county-ok",
+"name": "Data center activity in Woodward County, Oklahoma",
+"county": "Woodward County",
+"state": "OK",
+"lat": 36.4256,
+"lon": -99.2737,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-28",
+"last": "2026-12-28",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-oklahoma.html",
+"headlines": [
+{
+"date": "2026-12-28",
+"title": "Data Center firm purchases land in Woodward County",
+"url": "https://www.woodwardnews.net/news/data-center-firm-purchases-land-in-woodward-county/article_b8bbd7c1-9779-4a24-8d84-8f7f22dd71c6.html",
+"source": "woodwardnews.net",
+"kind": "Investment and plans"
+}
+]
+},
 {
 "id": "warren-county-oh",
 "name": "Data center activity in Warren County, Ohio",
@@ -40,34 +152,6 @@
 "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdm5YV19vaHRJSC1qRUxLV2EtRG9BUmVSUVM1RURSM0xMWXNqcDlmUUhPSzBFVkRLcDZ1NU5yOUtfVnRhWWpkNDk2OGdWcmpzaF81dS1BRGYwa00wTWk4cW56bGtwRmMyX1lOakFZVU1TMFRuMkRvdkVhVHE2aEZGeGhhWlgycHVwRk1Ua0lRb3pjTmhUZlI3YU1xNEU?oc=5",
 "source": "reporterherald.com",
 "kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "grand-forks-county-nd",
-"name": "Data center activity in Grand Forks County, North Dakota",
-"county": "Grand Forks County",
-"state": "ND",
-"lat": 47.926,
-"lon": -97.4509,
-"status": "In the news",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-26",
-"last": "2026-12-26",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-north-dakota.html",
-"headlines": [
-{
-"date": "2026-12-26",
-"title": "Grand Forks County hopes for more guidelines from state about data centers",
-"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYkVqMXByLTVmcGRYTTFfM0gwcmFSd21yNHFYSWVBT2dTM0Zuc1Q5S2ktdnhVdW5YQUNfUjR3SDJyakhtdi1KZlhDUTN6MVN2SEE4ZE14bWJFVTl5Z1BoMjBZVTZ2eExMTWVYR19QZGRGM1VCc2xJQ1hfZ25lNGZJanhpdjRsbm4waHpHcXFoTktlMC1vZGtfaWd2UmJfT2lIR2oyMEhEMUhReEI4SDVTTlA2SGZ0ZnF0Y1E?oc=5",
-"source": "grandforksherald.com",
-"kind": "Other news"
 }
 ]
 },
@@ -2457,48 +2541,6 @@
 "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS2tydUNrcjFqdjVtQUJNVmdDYjctb2x0WTd1dGRmcFowQU1WYllJdTJiYkUtemtZS0RKVElSNjlseDh0ajV3LU53a3g3MDF1dDh5bTNQc1NGU2RFdFdtTGxpZkpiaGNJUmxyNlVsbnVBcWJROHZyZjJRNkNGdjBtWWlnNjJ2QkdpQjVSRkJYNUZNNHlUeU5MWFdteXbSAaIBQVVfeXFMUDh4a2NBVkdaNDItY2YxQUtRamNpdWxRRkxzTWlQSU1sWVAwNmVBT1JrUlRyVFh2ZklzMTljMGY0a3VYcE94QnZLR2prNkItZFZ4RXdPbjZZbzB1cVRzeU00VnBNSlNjR05sbl9uenhtTC1GY2lyUnR6UkdKVHJfQkphSFJrbzFNbGhpTWVhcktreFg1TjlReG1GaElIbzNSZTB3?oc=5",
 "source": "keloland.com",
 "kind": "Votes and hearings"
-}
-]
-},
-{
-"id": "chilton-county-al",
-"name": "Data center activity in Chilton County, Alabama",
-"county": "Chilton County",
-"state": "AL",
-"lat": 32.8541,
-"lon": -86.7266,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-22",
-"last": "2026-12-22",
-"n": 3,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-alabama.html",
-"headlines": [
-{
-"date": "2026-12-22",
-"title": "Chilton County to consider data center tax abatement during Christmas week",
-"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYkdzX2txMF9ldjNWWmRmNWl5RU8wR3dZVmwwMndoX0tiOFdDT2hXS1hyaURvMzNpdkhuNy1wVHZOT0JvRUFQVU8yY2oxa3c4YmpDeTdPUjFpNjlMMDAyMkhrWDlqbjBtaXhpTFNXRHZ4WjF1SWVjLVZ4VWpCUWFaUktfaS12YnREekZ1a0d1NXZhMVg4ajU4M1A1NWstNWhSVnBwSFY1aDc?oc=5",
-"source": "abc3340.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-22",
-"title": "Chilton County Commission to vote on data center project | Alabama…",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMjg3akVCbmRPUVFTX1pRSVh0YU9xMnFqZzBNbXVHbmNyNTl3XzRzMzVCMEZnd1JOQkFtMUcwZ2wtcGZ0NWFYeFRMTi1sZmtiMkhDd2EwM3VaNlM5TzlFeUQ0YzY1TS1janF6QjNHa2l4UUl0SzRPaXJHMUVhZnFJbW9Ickl6MUpWUEJYbjEzc3Q?oc=5",
-"source": "1819news.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-22",
-"title": "Developer eyes Chilton County for data center, seeks tax breaks",
-"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2VMNWVTTnQ0S1R4N3lXcG9kWmpjMTJ5RnhxSUdXalJMMGhCRTZRMG9OXzg4aXEtS1RVckJmSG82LUFDemtwTW85YnN2LXduQkpDWkpSakg5WWNSVnpQcVNuaWs5Q3N5b2lsVDR2NkpldHl1V25zYXltSVIzM1hhUTRzYVpLYjhFeXlxX3JzanhFWmkxN25aUlVZMTRRaUV4RUwyVE9n?oc=5",
-"source": "al.com",
-"kind": "Other news"
 }
 ]
 },
@@ -5741,19 +5783,19 @@
 "statuses": [
 [
 "Writing the rules",
-30
+31
+],
+[
+"Proposed or planned",
+25
 ],
 [
 "Moratorium or pause",
 25
 ],
 [
-"Proposed or planned",
-24
-],
-[
 "In the news",
-22
+21
 ],
 [
 "Opposition",

@@ -5,8 +5,8 @@ const path = require("node:path");
 const vm = require("node:vm");
 const source = fs.readFileSync(path.resolve(__dirname, "../cms/campus3d.js"), "utf8");
 const model = source.slice(source.indexOf("  const PRESETS"), source.indexOf("  async function builder"));
-const { newCareer, careerStats, train, readCareer, recordWork, readShift, careerBudget } =
-  vm.runInNewContext(model + "\n({newCareer,careerStats,train,readCareer,recordWork,readShift,careerBudget})");
+const { newCareer, careerStats, train, readCareer, recordWork, readShift, careerBudget, PATCHES, signOff, checkLink } =
+  vm.runInNewContext(model + "\n({newCareer,careerStats,train,readCareer,recordWork,readShift,careerBudget,PATCHES,signOff,checkLink})");
 const bay = (index, ...ids) => ids.map(id => [index, id]);
 const compute = bay(0, "rack42", "busway", "srv1u", "srv2u");
 const storage = bay(1, "rack42", "busway", "srv1u", "srv4u", "srv4u", "srv2u");
@@ -83,3 +83,31 @@ assert.equal(careerStats(builder).points, 10);
 assert.equal(careerStats(builder).progress, 1);
 assert.equal(careerStats(builder).next, null);
 console.log("PASS: all 10 ranks, 6 badges, skill points, save recovery, limits and duplicate XP protection");
+
+// Legacy careers resume without a cabling award. Each board has exactly
+// one valid port per device, and retries can never grant a second reward.
+const oldPlayer = JSON.parse(JSON.stringify(restored));
+delete oldPlayer.links;
+const tech = readCareer(JSON.stringify(oldPlayer));
+const startXP = careerStats(tech).xp;
+assert.equal(tech.links.length, 0);
+assert.equal(signOff(newCareer(), 0, [0,1,2]), 0);
+assert.match(checkLink(1, 0, 3), /rate mismatch/);
+assert.match(checkLink(2, 0, 1), /network/i);
+for (const [k, tasks] of PATCHES.entries()) {
+  const correct = tasks.map((_, i) => i);
+  for (const i of correct) {
+    assert.equal(correct.filter(j => !checkLink(k, i, j)).length, 1);
+    assert.equal(checkLink(k, i, i), "");
+  }
+  assert.equal(signOff(tech, k, correct.slice(1)), 0);
+  assert.equal(signOff(tech, k, correct.map(() => 0)), 0);
+  assert.equal(signOff(tech, k, correct), 75);
+  assert.equal(signOff(tech, k, correct), 0);
+}
+const reloaded = readCareer(JSON.stringify(tech));
+assert.equal(careerStats(reloaded).xp, startXP + 225);
+assert.equal(signOff(reloaded, 0, [0,1,2]), 0);
+assert.equal(readCareer('{"links":[0,1,2]}').links.length, 0);
+assert.equal(readCareer('{"medals":[1],"links":[1,1,9]}').links.length, 1);
+console.log("PASS: patch board unlocks, speed and network matching, replay and legacy careers");

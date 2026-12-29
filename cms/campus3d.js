@@ -545,7 +545,7 @@
     ["Systems integrator","link","Pass a workshop test with three active racks.",160]
   ];
   function newCareer(){
-    return {name:"Alex Reyes",marks:{},medals:[],bonus:0,carry:0,skills:[0,0,0,0],peak:0};
+    return {name:"Alex Reyes",marks:{},medals:[],links:[],bonus:0,carry:0,skills:[0,0,0,0],peak:0};
   }
   function careerStats(p){
     let base=0,installs=0;
@@ -553,6 +553,7 @@
       base+=XP_RATE[key.slice(1)]*n;installs+=n;
     }
     for(const m of p.medals)base+=HONORS[m][3];
+    base+=p.links.length*75;
     const xp=base+p.bonus;
     let level=1;
     while(level<LEVELS.length && xp>=LEVELS[level][0])level++;
@@ -573,6 +574,7 @@
       if(Number.isInteger(n)&&n>0&&n<=max)p.marks[key]=n;
     }
     if(Array.isArray(data.medals))p.medals=HONORS.map((_,i)=>i).filter(i=>data.medals.includes(i));
+    if(Array.isArray(data.links))p.links=[0,1,2].filter(k=>p.medals.includes(k)&&data.links.includes(k));
     if(Number.isInteger(data.bonus)&&data.bonus>0)p.bonus=Math.min(data.bonus,Math.round(careerStats(p).xp*.30));
     if(Number.isInteger(data.carry)&&data.carry>=0&&data.carry<10)p.carry=data.carry;
     if(Number.isFinite(data.peak)&&data.peak>=0&&data.peak<=powerLimit)p.peak=data.peak;
@@ -613,6 +615,28 @@
     return {gain:after.xp-before.xp,promoted:after.level>before.level,levels:after.level-before.level,awards,...after};
   }
 
+  // The lab uses preconfigured ports. Each link needs the specified network
+  // and line rate, so the pairing is unambiguous without assuming negotiation.
+  const PATCHES=[
+    [["Management",1,"Controller"],["Compute",25,"Server"],["Storage",10,"Backup"]],
+    [["Storage",25,"Array 1"],["Management",1,"Controller"],["Compute",25,"Server"],["Storage",100,"Array 2"]],
+    [["Fabric A",100,"GPU 1"],["Fabric B",100,"GPU 2"],["Management",1,"Controller"],["Fabric A",25,"Gateway"],["Storage",100,"Checkpoint"]]
+  ];
+  function checkLink(level,device,port){
+    const row=PATCHES[level];
+    if(!row?.[device]||!row[port])return "Select a port on each side.";
+    const [network,speed]=row[device],[to,rate]=row[port];
+    if(network!==to)return "Wrong network. "+row[device][2]+" needs the "+network+" network.";
+    if(speed!==rate)return "Line rate mismatch. Use the "+speed+" Gb/s port on "+network+".";
+    return "";
+  }
+  function signOff(p,level,links){
+    const row=PATCHES[level];
+    if(!row||!p.medals.includes(level)||p.links.includes(level)||!Array.isArray(links)||links.length!==row.length)return 0;
+    if(!row.every((_,i)=>Number.isInteger(links[i])&&!checkLink(level,i,links[i])))return 0;
+    p.links.push(level);
+    return 75;
+  }
   async function builder(host) {
     const brand = '<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M16 2 30 9 16 16 2 9Z M2 15l14 7 14-7 M2 21l14 7 14-7"/></svg>';
     host.innerHTML = `
@@ -763,7 +787,7 @@
         invView:{value:new THREE.Matrix4()},fieldMin:{value:new THREE.Vector3()},fieldSpan:{value:new THREE.Vector3()},probes:{value:null},
         colorMap:{value:film?.texture}, depthMap:{value:film?.depthTexture},
         texel:{value:new THREE.Vector2()}, gain:{value:1},night:{value:0},inside:{value:0},
-        dusk:{value:0},sunUV:{value:new THREE.Vector2()},sunWeight:{value:0}
+        fieldWork:{value:0},dusk:{value:0},sunUV:{value:new THREE.Vector2()},sunWeight:{value:0}
       },
       vertexShader:`
         varying vec2 st;
@@ -776,7 +800,7 @@
         uniform mat4 invView;
         uniform sampler2D colorMap,depthMap;
         uniform vec2 texel,sunUV;
-        uniform float gain,night,dusk,inside,sunWeight;
+        uniform float gain,night,dusk,inside,sunWeight,fieldWork;
         float zAt(vec2 p){
           float v=texture2D(depthMap,p).x;
           return .15/(1.-v*(1.-.15/3200.));
@@ -812,7 +836,7 @@
             float dz2=(z-zAt(st-diff))/max(z,.01);
             float valley=max(dz1+dz2-.0005*r,0.);
             occ+=smoothstep(0.,.006*r,valley)*(1.-smoothstep(.03,.17,max(abs(dz1),abs(dz2))));
-            vec3 s=sampleScene(st+diff*r*.48);
+            vec3 s=sampleScene(st+diff*(fieldWork>.5?.55:r*.48));
             bloom+=clamp(s-vec3(.82),0.,3.);
             dir=mat2(-.737,.676,-.676,-.737)*dir;
           }
@@ -824,6 +848,14 @@
           float horizon=smoothstep(200.,1200.,z);
           vec2 uv=st-.5;
           c*=gain*(1.-.57*dot(uv,uv));
+          if(fieldWork>.5){
+            // Soft pools of fluorescent light fall off towards the service corridors.
+            float spill=smoothstep(3.,15.,z);
+            c*=1.-.51*spill;
+            c+=bloom*vec3(.018,.024,.026);
+            c=mix(c,vec3(.019,.043,.064),.57*spill);
+            c*=vec3(1.,1.02,1.035);
+          }
           vec3 rgb=curve(c);
           float y=lum(rgb);
           rgb=mix(vec3(y),rgb,1.06-.15*horizon);
@@ -858,7 +890,8 @@
       u.night.value=state.tod==="night"?1:0;
       u.dusk.value=state.tod==="golden"?1:0;
       u.inside.value=state.activeHall>=0?1:0;
-      u.gain.value=state.activeHall>=0?.94:state.tod==="night"?1.2:.87;
+      u.fieldWork.value=shift?1:0;
+      u.gain.value=shift?.77:state.activeHall>=0?.94:state.tod==="night"?1.2:.87;
       const src=new THREE.Vector3(-Math.cos(2.29),Math.tan(.171),Math.sin(2.29)).multiplyScalar(1600).add(camera.position).project(camera);
       u.sunUV.value.set(src.x*.5+.5,src.y*.5+.5);
       u.sunWeight.value=src.z<1 && state.tod==="golden" && state.activeHall<0?1:0;
@@ -1407,6 +1440,7 @@
       ws.airflowPts.length = 0; ws.powerPts.length = 0;
 
       ws.rails.forEach((_, k) => {
+        if(shift?.fixed?.has(k))return;
         const [c, r] = k.split(",").map(Number);
         const g = new THREE.Group();
         const fR = box(1.02, 0.08, 0.09, mats.rackRail, false, true); fR.position.set(0, 0.04, 0.46);
@@ -1419,6 +1453,7 @@
       });
 
       ws.cdus.forEach((_, k) => {
+        if(shift?.fixed?.has(k))return;
         const [c, r] = k.split(",").map(Number);
         const g = new THREE.Group();
         const body = box(0.95, 2.15, 1.18, mats.roofMembrane); body.position.y = 1.1;
@@ -1426,12 +1461,14 @@
         const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 10), mats.chilledPipe); bp.position.set(-0.22, 2.4, -0.2);
         const rp = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 10), mats.warmPipe); rp.position.set(0.22, 2.4, -0.2);
         g.add(body, scr, bp, rp);
+        if(shift&&r===2)coolingHardware(g,shift.workshop?shift.verified:shift.passed===3);
         g.position.set(colToX(c), FLOOR_Y, rowToZ(r));
         g.rotation.y = facingDir(r) === 1 ? 0 : Math.PI;
         intDyn.add(g);
       });
 
       ws.racks.forEach((rd, k) => {
+        if(shift?.fixed?.has(k))return;
         const ro = buildRackObj(rd, k === ws.selectedRackKey);
         ro.position.set(colToX(rd.col), FLOOR_Y + 0.08, rowToZ(rd.row));
         ro.rotation.y = facingDir(rd.row) === 1 ? 0 : Math.PI;
@@ -1455,6 +1492,7 @@
       });
 
       ws.busways.forEach((_, k) => {
+        if(shift?.fixed?.has(k))return;
         const [c, r] = k.split(",").map(Number);
         const g = new THREE.Group();
         const hs = box(COL_STEP, 0.16, 0.22, mats.buswayHousing, false, false);
@@ -1477,6 +1515,7 @@
       });
 
       ws.trays.forEach((_, k) => {
+        if(shift?.fixed?.has(k))return;
         const [c, r] = k.split(",").map(Number);
         const g = new THREE.Group();
         const s1 = box(COL_STEP, 0.09, 0.03, mats.galvanizedSteel, false, false); s1.position.z = -0.24;
@@ -1493,6 +1532,7 @@
       });
 
       ws.containments.forEach((_, k) => {
+        if(shift?.fixed)return;
         const [c, podIdx] = k.split(",").map(Number);
         const g = new THREE.Group();
         const span = 1.65, rh = 2.48;
@@ -2700,12 +2740,13 @@
         </button>
         <div class="eg-values"><div><small>Credits left</small><b class="eg-budget"></b></div><div><small>IT power</small><b class="eg-power"></b></div></div>
         <button data-eng="perspective" title="Change camera (V)">First person</button>
-        <button data-eng="menu" aria-label="Game menu" title="Game menu">☰</button>
-        <button data-eng="exit" aria-label="Exit engineer mode" title="Save and exit">×</button>
+        <button data-eng="menu" aria-label="Game menu" title="Game menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button>
+        <button data-eng="exit" aria-label="Exit engineer mode" title="Save and exit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
+      <div class="eg-lane" role="group" aria-label="Jump to installation bay"></div>
       <section class="eg-orders">
         <button data-eng="fold" aria-expanded="true"><span class="eg-count"></span><b class="eg-job"></b></button>
-        <div class="eg-details"><p></p><div class="eg-steps"></div><button data-eng="test">Run checks</button></div>
+        <div class="eg-details"><p></p><div class="eg-countbar" aria-hidden="true"></div><div class="eg-steps"></div><button data-eng="test">Run checks</button></div>
       </section>
       <div class="eg-controls"><button data-eng="undo" title="Undo (Z)">↶ Undo</button><button data-eng="remove" title="Return last item from selected bay (R)">Return part</button></div>
       <div class="eg-diagnose" hidden></div>
@@ -2714,9 +2755,10 @@
       <div class="eg-bottom">
         <div class="eg-toast" role="status" hidden></div>
         <div class="eg-focus"><button data-eng="left" aria-label="Previous bay">‹</button><button data-eng="center" title="Face this bay (Q)"></button><button data-eng="right" aria-label="Next bay">›</button></div>
+        <button data-eng="inspect" title="Examine the selected part (I)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7l9-5 9 5-9 5zM3 7v10l9 5 9-5V7m-9 5v10"/></svg>Inspect</button>
         <button data-eng="install"></button>
         <div class="eg-belt" aria-label="Equipment">${KIT.map(([id,label,cost],i)=>'<button data-kit="'+id+'" aria-pressed="false"><i>'+(i+1)+'</i>'+partArt(id)+'<b>'+label+'</b><small>'+cost+' cr</small></button>').join("")}</div>
-        <div class="eg-hint">WASD move · Drag to look · Click a bay to aim · 1–8 select · E install · C profile · V camera</div>
+        <div class="eg-hint">WASD move · Drag to look · Click a bay to aim · 1–8 select · E install · I inspect · C profile · V camera</div>
       </div>
       <div class="eg-shade" hidden><div class="eg-panel" role="region" aria-label="Engineer menu"></div></div>`;
     cinema.append(rig);
@@ -2724,12 +2766,462 @@
     const shiftKey="odc.engineer.v1";
     let shift=null,fx=null,audioOn=true,toastTimer;
     // Brief synthesized tool sounds only. No audio files or background track.
+    // Bench models illustrate the equipment in the game. Ratings always come
+    // from the hall model; the board layouts are representative cutaways.
+    const HANDBOOK={
+      rack42:["Air-cooled rack","42U","Cabinet","Leaves room for 42 units of equipment. A 1U switch and a 2U server leave 39U for expansion.",
+        ["Mounting rails","Pairs of uprights carry the server rails. Each rack unit is 44.45 mm tall."],
+        ["Power strip","A vertical power distribution unit takes a feed from above and distributes it to the installed devices."],
+        ["Perforated door","Air enters through this mesh. Blank panels help keep hot exhaust from returning through empty slots."]],
+      rack48liq:["Liquid-cooled rack","48U","Cabinet","The two GPU trays on the AI order occupy 16U. The liquid rack gives them a path to the coolant unit.",
+        ["Rack frame","The frame holds up to 48U in this simulation. Liquid plumbing takes up space beside the mounting rails."],
+        ["Coolant manifolds","The blue pipe distributes cooled liquid to the trays. The red pipe collects warmer liquid for the return trip."],
+        ["Air intake","Cold plates remove heat from specific chips. Air still cools the other components inside a hybrid rack."]],
+      busway:["Overhead power feed","1 feed","Power","Connects the rack to the overhead power supply. An empty rack draws no IT power in this game.",
+        ["Busbars","Insulated metal conductors carry electrical power along the row."],
+        ["Enclosure","A protective housing surrounds the conductors and supports the overhead run."],
+        ["Tap-off box","The branch unit supplies a rack power strip. The game treats the feed as one connection per rack."]],
+      srv1u:["Top-of-rack switch","1U","Network","Connects the servers in a rack to the wider network. The switch itself consumes part of your IT power budget.",
+        ["Switching chip","This chip reads incoming network traffic and forwards it to the appropriate output ports."],
+        ["Cooling assembly","Fans move air through the narrow chassis to carry heat away from the electronics."],
+        ["Ports and uplinks","Local ports connect to the servers. Uplinks carry traffic out of the rack to the rest of the network."]],
+      srv2u:["Compute node","2U","Compute","Runs applications on general-purpose processors. Add the switch and this node to see the first rack reach 2 kW.",
+        ["Processors and memory","Processor sockets sit between rows of memory. The processors run instructions while memory holds active data."],
+        ["Heat sinks","Metal fins spread the heat from the processors over a larger area. The fans move that heat into the exhaust aisle."],
+        ["Drive carriers","Removable drives hold local files. Dedicated storage arrays can provide much more capacity to the rack."]],
+      srv4u:["NVMe array","4U","Storage","The storage order pairs two arrays with a compute node. The arrays alone add 4.4 kW to the installed load.",
+        ["Controller board","Storage controllers coordinate access to the drives and move data between the array and the network."],
+        ["Fan bank","These modules draw air across the drives. Densely packed storage still needs an open path for airflow."],
+        ["Drive sleds","Each sled holds an individual solid-state drive. NVMe is the protocol used to communicate with the storage."]],
+      srv8u:["GPU tray","8U","Accelerators","Each tray draws 12.5 kW in this model. A pair takes 25 kW of the 40 kW hall budget. Plan for both electrical capacity and a coolant loop.",
+        ["Accelerators","Many processor cores work in parallel on operations such as matrix multiplication for AI workloads."],
+        ["Cold plates","Liquid passes through channels above the hot chips. The plates transfer heat from the chips into the fluid."],
+        ["Supply and return","Paired couplers connect the tray to the rack manifolds. The game checks for a coolant unit before startup."]],
+      cdu:["Coolant unit","1 bay","Cooling","The coolant distribution unit, or CDU, occupies its own bay. One unit supports the liquid racks in the training hall.",
+        ["Heat exchanger","Heat moves across thin metal plates from the rack loop to the facility loop, keeping the two fluids separate."],
+        ["Circulation pumps","Pumps move the coolant through the rack circuit. The blue and red lines represent supply and return."],
+        ["Control panel","A real controller monitors conditions such as flow and temperature. This game checks connectivity."]]
+    };
+    function benchHardware(id){
+      const body=new THREE.Group(),sections=[],axes=[],anchors=[],stocks=new Map();
+      const unit=()=>{const g=new THREE.Group();sections.push(g);body.add(g);return g;};
+      const core=unit(),lid=unit(),face=unit(),groups=new Map();
+      const batch=g=>{if(!groups.has(g))groups.set(g,detailBatch(g));return groups.get(g);};
+      const ink=0x132132,carbon=0x222d38,steel=0x8095a3,al=0xced9da,pcb=0x126659,cu=0xd78242,
+        blue=0x008fdc,red=0xe34924,black=0x050f16,brass=0xffab2b,ice=0x37efff,on=0x68ffc1;
+      const mat=color=>{
+        const metal=[cu,steel,al,brass].includes(color);
+        if(!stocks.has(color))stocks.set(color,[ice,on].includes(color)?
+          new THREE.MeshBasicMaterial({color,toneMapped:false}):
+          new THREE.MeshStandardMaterial({color,metalness:metal?.67:.19,roughness:metal?.31:.53}));
+        return stocks.get(color);
+      };
+      const rect=(g,c,x,y,z,w,h,d,r=0)=>batch(g).add(mat(c),x,y,z,w,h,d,r);
+      function tube(g,c,x,y,z,r,h,along="y"){
+        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat(c));
+        m.position.set(x,y,z);if(along==="x")m.rotation.z=Math.PI/2;if(along==="z")m.rotation.x=Math.PI/2;g.add(m);
+      }
+      function hose(g,c,points,r){
+        const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,28,r,10),mat(c)));
+      }
+      function pin(a,b,c,u,v){
+        anchors.push(...[a,b,c].map(p=>new THREE.Vector3(...p)));
+        axes.push(new THREE.Vector3(),new THREE.Vector3(...u),new THREE.Vector3(...v));
+      }
+      const sides=[-1,1],rack=id.startsWith("rack"),liquid=id==="rack48liq",cool=id==="cdu";
+      if(rack||cool){
+        const h=cool?1.7:liquid?2.54:2.22;
+        for(const sign of sides){
+          rect(core,carbon,0,sign*(h/2-.046),0,.89,.092,1.07);
+          rect(core,steel,0,sign*(h/2-.043),.543,.84,.018,.014);
+          for(const x of [-.39,.39]){
+            rect(core,ink,x,0,.47*sign,.082,h-.145,.077);
+            rect(core,steel,x,0,sign*.515,.047,h-.17,.018);
+            for(let k=0;k<(cool?27:liquid?48:42);k++)rect(core,black,x,-h/2+.136+k*.048,sign*.526,.023,.025,.012);
+          }
+          for(const z of [-.42,.42])tube(core,steel,.36*sign,-h/2-.022,z,.055,.06);
+        }
+        rect(core,ink,0,0,-.48,.754,h-.18,.04);
+        rect(core,carbon,-.432,0,0,.02,h-.15,.85);
+        if(cool){
+          for(let j=0;j<25;j++)rect(core,j%3?steel:al,-.155,-.015,.36-j*.026,.344,1.22,.017);
+          for(const d of sides){
+            rect(core,al,-.155,d*.55,.4,.37,.074,.048);
+            tube(lid,d>0?red:blue,.17,0,d*.19,.048,1.95);
+            tube(lid,steel,.17,.864,d*.19,.071,.15);
+            tube(lid,ink,.17,d*.29,d*.19,.147,.331);
+            for(let i=0;i<10;i++)tube(lid,steel,.17,d*.29+i*.024-.125,d*.19,.154,.009);
+            hose(lid,d>0?red:blue,[[.17,d*.51,d*.19],[.165,d*.58,.4],[-.01,d*.58,.49],[-.1,d*.5,.38]],.035);
+          }
+          rect(face,al,0,0,.546,.873,h-.15,.061);
+          rect(face,black,0,.31,.585,.625,.35,.038);
+          rect(face,ink,0,.31,.609,.545,.252,.015);
+          for(let j=0;j<16;j++)rect(face,ice,-.232+j*.031,.32+Math.sin(j*.91)*.053,.62,.028,.012,.012);
+          for(let j=0;j<14;j++)rect(face,carbon,0,-.67+j*.041,.581,.732,.021,.015);
+          pin([-.18,.05,.42],[.22,.32,.28],[0,.34,.62],[.7,0,0],[0,0,.93]);
+        }else{
+          for(let j=0;j<24;j++)rect(core,steel,-.282+j*.024,h*.5+.002,0,.011,.009,.66);
+          for(const d of sides){
+            rect(face,carbon,d*.36,0,.557,.062,h-.19,.051);
+            rect(face,steel,0,d*(h/2-.114),.561,.786,.054,.051);
+          }
+          const mesh=new THREE.Mesh(new THREE.BoxGeometry(.667,h-.26,.018),mats.ventDoor);
+          mesh.position.z=.554;face.add(mesh);
+          rect(face,al,.319,.02,.597,.021,.29,.029);
+          rect(face,ice,.185,h/2-.116,.589,.185,.016,.008);
+          if(liquid){
+            for(const d of sides){
+              const color=d===1?blue:red;
+              tube(lid,color,d*.279,0,.304,.042,h+.087);
+              for(let j=0;j<12;j++){
+                const y=-h/2+.232+j*.184;
+                tube(lid,steel,d*.279,y,.362,.032,.106,"z");
+                rect(lid,color,d*.274,y,.422,.047,.054,.021);
+              }
+            }
+          }else{
+            rect(lid,carbon,.26,0,.21,.143,h-.26,.19);
+            for(let k=0;k<18;k++){
+              rect(lid,k%6?steel:brass,.26,-.89+k*.102,.322,.094,.062,.026);
+              rect(lid,black,.26,-.89+k*.102,.34,.058,.037,.018);
+            }
+            hose(lid,black,[[.26,.92,.21],[.26,1.2,.21],[.13,1.31,.05],[.07,1.27,-.16]],.023);
+          }
+          pin([.38,.35,.548],[.286,.03,.412],[0,-.31,.571],[.74,0,0],[0,0,.88]);
+        }
+      }else if(id==="busway"){
+        rect(core,carbon,0,-.16,0,2.4,.08,.59);
+        for(let i=0;i<4;i++){
+          rect(core,cu,0,.015,-.216+i*.144,2.56,.216,.065);
+          for(const x of [-.985,-.4,.4,.985])rect(core,ink,x,.015,-.216+i*.144,.082,.25,.1);
+        }
+        rect(lid,brass,0,.214,0,2.4,.082,.59);
+        for(const d of sides){
+          rect(lid,brass,0,.052,d*.29,2.4,.31,.03);
+          rect(lid,carbon,0,.089,d*.31,2.368,.015,.012);
+          for(const x of [-.979,.979]){
+            rect(lid,steel,x,.19,0,.092,.232,.64);
+            tube(lid,al,x,.417,d*.23,.023,.407);
+          }
+        }
+        rect(face,steel,.25,-.412,0,.733,.448,.49);
+        rect(face,carbon,.25,-.426,.255,.395,.281,.039);
+        rect(face,brass,.25,-.432,.295,.191,.067,.082);
+        for(let i=0;i<6;i++)rect(face,black,.534,-.525+i*.041,.249,.062,.014,.01);
+        hose(face,ink,[[.23,-.62,0],[.26,-.856,0],[.64,-.944,.19],[.98,-.878,.21]],.041);
+        pin([-.62,.1,.21],[.34,.195,.29],[.18,-.43,.32],[0,.66,0],[0,-.36,.31]);
+      }else{
+        const gpu=id==="srv8u",storage=id==="srv4u",sw=id==="srv1u",node=id==="srv2u";
+        const h=sw?.19:node?.287:storage?.49:.801;
+        rect(core,steel,0,-h/2,0,2.08,.063,1.9);
+        for(const d of sides){
+          rect(core,steel,d*1.025,0,0,.046,h,1.91);
+          rect(core,al,d*1.056,.008,-.02,.033,.046,1.76);
+          for(let j=0;j<30;j++)rect(core,carbon,d*1.052,-.048,-.823+j*.052,.013,.031,.025);
+        }
+        rect(core,ink,0,-.02,-.917,2.02,h*.84,.062);
+        const y=-h/2+.051;
+        rect(core,pcb,0,y,0,1.99,.037,1.746);
+        for(let k=0;k<14;k++){
+          rect(core,cu,-.81+k*.124,y+.02,-.28,.006,.008,.947);
+          rect(core,black,-.9+k*.134,y+.043,-.787,.101,.053,.086);
+          rect(core,brass,-.9+k*.134,y+.041,-.72,.031,.031,.041);
+        }
+        const sockets=sw?[[0,-.161]]:gpu?[-.72,-.24,.24,.72].flatMap(x=>[[x,-.39],[x,.173]]):[[-.452,-.211],[.452,-.211]];
+        for(const [x,z] of sockets){
+          rect(core,carbon,x,y+.046,z,.417,.055,.425);
+          rect(core,al,x,y+.08,z,.342,.018,.342);
+          rect(core,sw?blue:ink,x,y+.096,z,.272,.016,.274);
+          rect(core,steel,x,y+.101,z,.174,.02,.174);
+          for(const dx of sides)for(const dz of sides){
+            rect(core,brass,x+.17*dx,y+.097,z+.176*dz,.018,.019,.018);
+            for(let j=-5;j<=5;j++){
+              rect(core,cu,x+.192*dx,y+.081,z+.026*j,.019,.016,.009);
+              rect(core,cu,x+.026*j,y+.081,z+.191*dz,.009,.016,.019);
+            }
+          }
+          if(gpu||node){
+            const t=y+.119;
+            rect(lid,cu,x,t,z,.408,.04,.415);
+            for(const dx of sides)for(const dz of sides){
+              tube(lid,steel,x+.169*dx,t+.111,z+.166*dz,.017,.089);
+              rect(lid,black,x+.169*dx,t+.157,z+.166*dz,.021,.003,.004);
+            }
+            for(let k=0;k<15;k++)rect(lid,gpu?cu:al,x-.185+.026*k,t+.052,z,.013,.091,.402);
+            if(gpu){
+              rect(lid,steel,x,t+.122,z,.418,.047,.401);
+              for(const d of sides)tube(lid,brass,x+d*.119,t+.159,z,.036,.065);
+            }
+          }
+        }
+        if(!gpu)for(const d of sides){
+          for(let j=0;j<5;j++){
+            const x=d*(.732+j*.056);
+            rect(core,black,x,y+.069,-.25,.033,.098,.72);
+            rect(core,j%2?pcb:blue,x,y+.122,-.25,.029,.01,.707);
+            for(const a of sides)rect(core,al,x,y+.108,-.25+a*.352,.03,.035,.036);
+          }
+        }
+        if(!gpu){
+          const t=sw?.086:storage?.126:.107;
+          for(let n=0;n<7;n++){
+            const x=-.824+.275*n,b=(node?core:lid);
+            rect(b,ink,x,y+t,.51,.259,2*t,.238);
+            tube(b,steel,x,y+t,.638,.92*t,.013,"z");
+            tube(b,black,x,y+t,.645,.76*t,.019,"z");
+            for(let j=0;j<4;j++)rect(b,steel,x,y+t,.661,.012,.128,.011,Math.PI*j/4);
+          }
+        }else for(const d of sides){
+          const color=d>0?blue:red;
+          tube(lid,color,0,.136,.568+d*.088,.042,1.78,"x");
+          for(const x of [-.72,-.24,.24,.72]){
+            const xx=x+d*.119;
+            hose(lid,d===1?blue:carbon,[[xx,.136,.568+d*.088],[xx,.221,.39],[xx,-.054,.173],[xx,.12,-.091],[xx,-.065,-.39]],.023);
+          }
+          tube(face,color,d*.82,.105,1.061,.067,.267,"z");
+          tube(face,al,d*.82,.105,1.147,.083,.037,"z");
+        }
+        rect(face,carbon,0,0,.961,2.109,h+.02,.128);
+        for(const d of sides){
+          rect(face,al,d*1.033,.002,1.048,.087,h,.074);
+          rect(face,ink,d*1.033,.002,1.09,.04,h*.72,.018);
+          rect(face,brass,d*1.033,0,1.121,.058,.033,.025);
+        }
+        const rows=sw?2:node?2:storage?4:5,cols=sw?20:storage?9:gpu?6:7;
+        for(let j=0;j<rows;j++)for(let k=0;k<cols;k++){
+          const dx=(gpu?1.32:1.89)/cols,dy=(h-.024)/rows,x=(k-(cols-1)/2)*dx,t=(j-(rows-1)/2)*dy;
+          rect(face,sw?steel:ink,x,t,1.037,dx*.94,dy*.89,.041);
+          rect(face,black,x,t,1.061,dx*.78,dy*.63,.018);
+          if(!sw)for(let f=0;f<4;f++)rect(face,steel,x+dx*(f*.145-.22),t,1.072,dx*.053,dy*.484,.007);
+          rect(face,sw?on:storage?brass:ice,x-dx*.381,t,1.076,.014,dy*.55,.021);
+        }
+        for(const d of sides)for(let j=0;j<4;j++){
+          tube(core,al,1.064*d,.002,-.735+j*.45,.02,.021,"x");
+          rect(core,black,1.077*d,.002,-.735+j*.45,.003,.005,.022);
+        }
+        pin([sw?0:-.51,y+.12,-.24],[.481,gpu?.126:node?.12:y+.158,gpu?.568:node?-.211:.52],[gpu?.82:0,.06,1.12],[0,gpu?.74:.62,-.09],[0,0,.605]);
+      }
+      for(const b of groups.values())b.finish();
+      body.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+      return {body,sections,anchors,axes};
+    }
+    // One small WebGL surface produces both the inventory miniatures and the
+    // interactive exploded view. Dispose the geometry when the player exits.
+    let bench=null,benchView=null,thumbFrame=0;
+    function getBench(){
+      if(bench)return bench;
+      const r=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
+      r.setClearColor(0x000000,0);r.outputColorSpace=THREE.SRGBColorSpace;
+      r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.89;
+      const stage=new THREE.Scene(),lens=new THREE.OrthographicCamera(-2,2,2,-2,.1,60);
+      stage.add(new THREE.HemisphereLight(0xe8f5ff,0x71849e,.72));
+      for(const [color,power,x,y,z] of [[0xf5fcff,3.1,3,6,3],[0x53caff,5.4,1,1,-5],[0xffd59f,2.1,-5,1,1]]){
+        const l=new THREE.DirectionalLight(color,power);l.position.set(x,y,z);stage.add(l);
+      }
+      // A tabletop lighting rig is independent of the hall. Broad sources
+      // reflected in the metal give the heat sinks and rails visible edges.
+      const [studioMap,paint]=makeCanvas(512,256);
+      const wash=paint.createLinearGradient(0,0,0,256);
+      for(const [i,c] of [[0,"#cad8e6"],[.31,"#577189"],[.5,"#081b29"],[.6,"#16232e"],[1,"#29333f"]])wash.addColorStop(i,c);
+      paint.fillStyle=wash;paint.fillRect(0,0,512,256);
+      for(const [x,y,w,h,c] of [[39,43,84,48,"#ffead4"],[142,20,146,51,"#ffffff"],[395,46,37,77,"#bdf1ff"],[470,51,12,105,"#efffff"],[329,78,9,85,"#c8e6ef"]]){
+        paint.fillStyle=c;paint.fillRect(x,y,w,h);
+      }
+      const env=new THREE.CanvasTexture(studioMap);
+      env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.SRGBColorSpace;
+      stage.environment=env;
+      const keyLight=stage.children[1];
+      keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);
+      Object.assign(keyLight.shadow.camera,{left:-2.75,right:2.75,bottom:-2.75,top:2.75,near:1,far:15});
+      keyLight.shadow.camera.updateProjectionMatrix();
+      keyLight.shadow.bias=-.00045;keyLight.shadow.normalBias=.0022;keyLight.shadow.radius=2;
+      r.shadowMap.type=THREE.PCFSoftShadowMap;
+      r.shadowMap.enabled=true;r.shadowMap.autoUpdate=false;
+      bench={r,stage,lens,env,keyLight};return bench;
+    }
+    function fitPart(model,spin,tilt,open,width,height,thumb){
+      const {r,stage,lens}=getBench();
+      const {body,sections,axes}=model;
+      if(!body.parent)stage.add(body);
+      if(r.domElement.width!==width||r.domElement.height!==height)r.setSize(width,height,false);
+      sections.forEach((part,index)=>part.position.copy(axes[index]).multiplyScalar(open));
+      body.rotation.y=spin;
+      lens.position.set(0,9*Math.sin(tilt),9*Math.cos(tilt));lens.lookAt(0,0,0);lens.updateMatrixWorld();
+      body.updateMatrixWorld(true);
+      // Fit all eight corners of each group in camera space to keep long
+      // cabinets, deep servers and opened lids inside the same frame.
+      const bounds=new THREE.Box3(),v=new THREE.Vector3();
+      if(!model.corners){
+        model.corners=sections.map(group=>{
+          const box=new THREE.Box3();
+          group.children.forEach(mesh=>{
+            if(mesh.isInstancedMesh){
+              mesh.computeBoundingBox();box.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrix));
+            }else{
+              mesh.geometry.computeBoundingBox();box.union(mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrix));
+            }
+          });
+          return Array.from({length:8},(_,j)=>new THREE.Vector3((j&1?box.min:box.max).x,(j&2?box.min:box.max).y,(j&4?box.min:box.max).z));
+        });
+      }
+      sections.forEach((g,i)=>model.corners[i].forEach(p=>bounds.expandByPoint(v.copy(p).applyMatrix4(g.matrixWorld).applyMatrix4(lens.matrixWorldInverse))));
+      const mid=bounds.getCenter(v),w=bounds.max.x-bounds.min.x,h=bounds.max.y-bounds.min.y;
+      const span=Math.max(w,h*width/height)*(thumb?1.047:1.19)*.5;
+      lens.left=mid.x-span;lens.right=mid.x+span;
+      lens.top=mid.y+span*height/width;lens.bottom=mid.y-span*height/width;
+      lens.updateProjectionMatrix();r.shadowMap.needsUpdate=true;r.render(stage,lens);
+    }
+    function renderKit(){
+      if(!shift||benchView)return;
+      const cell=eg("[data-kit]:not(.modeled)");
+      if(!cell)return;
+      const id=cell.dataset.kit;
+      try{
+        const model=benchHardware(id),tall=id.startsWith("rack")||id==="cdu";
+        fitPart(model,-.57,tall?.19:id==="busway"?.45:.49,0,224,140,true);
+        const [bitmap,ctx]=makeCanvas(224,140);
+        bitmap.setAttribute("aria-hidden","true");ctx.drawImage(bench.r.domElement,0,0);
+        cell.querySelector("svg").replaceWith(bitmap);cell.classList.add("modeled");
+        bench.stage.remove(model.body);release(model.body);
+        thumbFrame=requestAnimationFrame(renderKit);
+      }catch{
+        // Leave the original diagrams available if another GL surface cannot be allocated.
+        if(bench)bench.stage.clear();
+      }
+    }
+    function disposeBench(){
+      if(thumbFrame)cancelAnimationFrame(thumbFrame);
+      stopInspect();cancelAnimationFrame(thumbFrame);
+      if(bench){bench.env.dispose();bench.keyLight.shadow.dispose();bench.r.dispose();bench.r.forceContextLoss();bench=null;}
+    }
+    function stopInspect(){
+      if(!benchView)return;
+      cancelAnimationFrame(benchView.frame);
+      benchView.resize.disconnect();bench.stage.remove(benchView.model.body);
+      release(benchView.model.body);
+      benchView=null;dirty=true;
+      if(shift)thumbFrame=requestAnimationFrame(renderKit);
+    }
+    function inspectPart(id){
+      const page=HANDBOOK[id],n=KIT.findIndex(([k])=>k===id),spec=SERVER_SPECS[id];
+      if(!page)return;
+      const bay=shift.stats.bays[shift.bay],issue=placementIssue(shift.stats,shift.bay,id,careerBudget(career));
+      const dims=spec?spec.uHeight+"U · "+spec.kw+" kW":page[1];
+      const cost=PARTS[id].cost;
+      const outcome=issue||(spec?fmt(shift.stats.kw+spec.kw,1)+" / 40 kW in the hall · "+(bay.max-bay.used-spec.uHeight)+"U left in this rack.":fmt(careerBudget(career)-shift.stats.spent-cost)+" credits left after installation.");
+      dialogCard(`<div class="lab">
+        <div class="lab-bar">
+          <small>Equipment lab</small><span>0${n+1} / 08</span>
+          <button data-part="${KIT[(n+7)%8][0]}" aria-label="Previous component">‹</button>
+          <button data-part="${KIT[(n+1)%8][0]}" aria-label="Next component">›</button>
+          <button data-eng="resume" aria-label="Close lab">×</button>
+        </div>
+        <div class="lab-main">
+          <div class="lab-plate">
+            <div class="lab-model" role="group" aria-label="3D model of ${page[0]}. Drag to turn it, or use the rotation buttons."></div>
+            <div class="lab-tools">
+              <button data-spin="-1" aria-label="Turn left">↶</button>
+              <button data-spin="1" aria-label="Turn right">↷</button>
+              <label>Separate parts<input aria-label="Separate parts" type="range" min="0" max="100" value="100"></label>
+            </div>
+          </div>
+          <div class="lab-info">
+            <small>${page[2]}<i></i><span style="text-transform:none">${dims}</span></small><h2>${page[0]}</h2><p>${page[3]}</p>
+            <div class="lab-parts">${page.slice(4).map(([name,note],j)=>'<button data-section="'+j+'" aria-pressed="'+(j===0)+'"><i>0'+(j+1)+'</i><span><b>'+name+'</b><em>'+note+'</em></span></button>').join("")}</div>
+            <div class="lab-check"><small>${bayName(shift.bay)} · ${issue?"Check fit":"Fits here"}</small><span>${outcome}</span></div>
+            <button data-equip="${id}">Select ${id==="srv8u"?"GPU tray":PARTS[id].label.toLowerCase()} <span>${cost} cr</span></button>
+          </div>
+        </div>
+      </div>`);
+      const host=eg(".lab-model"),range=eg(".lab-tools input");
+      let surface;
+      try{surface=getBench().r.domElement;}catch{
+        host.innerHTML=partArt(id);eg(".lab-tools").hidden=true;
+        eg(".lab-parts").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","true"));
+        return;
+      }
+      const tall=id.startsWith("rack")||id==="cdu";
+      const m=benchHardware(id),tilt=tall?.26:.537;
+      const v=benchView={id,model:m,spin:-.62,tilt,open:STILL?1:.22,goal:1,frame:0,part:0};
+      host.append(surface);
+      const pins=m.anchors.map((p,i)=>{
+        const pin=document.createElement("button");
+        pin.dataset.section=i;pin.textContent=i+1;pin.setAttribute("aria-label",(i+1)+" · "+page[i+4][0]);
+        pin.setAttribute("aria-pressed",String(i===0));host.append(pin);return pin;
+      });
+      function draw(){
+        if(benchView!==v)return;
+        const size=host.getBoundingClientRect(),d=Math.max(1,Math.min(2,devicePixelRatio||1,1400/size.width));
+        if(size.width<1||size.height<1)return;
+        fitPart(m,v.spin,v.tilt,v.open,Math.round(size.width*d),Math.round(size.height*d),false);
+        const pts=[];
+        m.anchors.forEach((p,i)=>{
+          const pos=p.clone().applyMatrix4(m.sections[i].matrixWorld).project(bench.lens);
+          let x=(pos.x+1)*size.width*.5,y=(1-pos.y)*size.height*.5;
+          x=Math.min(size.width-18,Math.max(18,x));y=Math.min(size.height-18,Math.max(18,y));
+          for(const q of pts)if(Math.hypot(q.x-x,q.y-y)<36)y=q.y+36<size.height-14?q.y+36:q.y-36;
+          pts.push({x,y});pins[i].style.left=x+"px";pins[i].style.top=y+"px";
+        });
+      }
+      let stamp=performance.now();
+      function ease(now){
+        const delta=Math.max(0,now-stamp);stamp=now;
+        const t=STILL?1:1-Math.exp(-Math.min(50,delta)/139);
+        v.open+=(v.goal-v.open)*t;
+        if(Math.abs(v.goal-v.open)<.004)v.open=v.goal;
+        draw();if(v.goal!==v.open)v.frame=requestAnimationFrame(ease);
+      }
+      function move(value){
+        v.goal=value;cancelAnimationFrame(v.frame);stamp=performance.now();
+        v.frame=requestAnimationFrame(ease);
+      }
+      let drag=null;
+      surface.onpointerdown=e=>{
+        drag={x:e.clientX,y:e.clientY,a:v.spin,b:v.tilt};
+        surface.setPointerCapture(e.pointerId);
+      };
+      surface.onpointermove=e=>{
+        if(!drag)return;
+        v.spin=drag.a+(e.clientX-drag.x)*.012;
+        v.tilt=THREE.MathUtils.clamp(drag.b+(e.clientY-drag.y)*.008,-1.24,1.41);draw();
+      };
+      surface.onlostpointercapture=()=>drag=null;
+      range.oninput=()=>move(+range.value/100);
+      eg(".lab").addEventListener("click",event=>{
+        const btn=event.target.closest("button");if(!btn)return;
+        if(btn.dataset.spin){v.spin+=+btn.dataset.spin*Math.PI/6;draw();}
+        if(btn.dataset.section!==undefined){
+          v.part=+btn.dataset.section;
+          rig.querySelectorAll("[data-section]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.section===v.part)));
+          if(v.goal<.65){range.value=100;move(1);}
+        }
+      });
+      v.resize=new ResizeObserver(draw);v.resize.observe(host);
+      draw();move(1);
+    }
     function tick(kind){
       if(!audioOn||!window.AudioContext)return;
       try {
         fx??=new AudioContext();if(fx.state==="suspended")fx.resume().catch(()=>{});
+        if(kind==="install"){
+          const t=fx.currentTime,span=.39,buffer=fx.createBuffer(1,Math.ceil(fx.sampleRate*.47),fx.sampleRate);
+          const data=buffer.getChannelData(0);
+          let low=0;
+          for(let i=0;i<data.length;i++){
+            const time=i/fx.sampleRate,u=Math.min(1,time/span);
+            const white=Math.random()*2-1;
+            low+=.16*(white-low);
+            const click=delay=>time<delay?0:Math.exp(-102*(time-delay));
+            data[i]=.118*low*Math.sin(Math.PI*u)+white*(click(.018)*.074+click(.334)*.132+click(.367)*.088);
+          }
+          const tool=fx.createBufferSource(),filter=fx.createBiquadFilter();
+          filter.type="lowpass";filter.frequency.value=3700;
+          tool.buffer=buffer;tool.connect(filter);filter.connect(fx.destination);tool.start(t);
+          return;
+        }
         const osc=fx.createOscillator(),gain=fx.createGain(),t=fx.currentTime;
-        const [a,b,len]=kind==="error"?[147,72,.16]:kind==="install"?[455,77,.14]:kind==="online"?[310,980,.28]:[720,490,.048];
+        const [a,b,len]=kind==="error"?[147,72,.16]:kind==="online"?[310,980,.28]:[720,490,.048];
         osc.type=kind==="error"?"triangle":"sine";osc.frequency.setValueAtTime(a,t);osc.frequency.exponentialRampToValueAtTime(b,t+len);
         gain.gain.setValueAtTime(.067,t);gain.gain.exponentialRampToValueAtTime(.0001,t+len);
         osc.connect(gain);gain.connect(fx.destination);osc.start(t);osc.stop(t+len);
@@ -2748,13 +3240,151 @@
       const mesh=box(w,h,d,mat,false,false);
       mesh.position.set(x,y,z);group.add(mesh);return mesh;
     }
+    // The service lane has six separate backplanes. All custom labels and lights
+    // belong to the shift, so leaving the hall restores the original sun rig.
+    function fitAisle(){
+      const s=shift;s.aisleMaps=[];s.aisleLights=[];
+      sun.color.setHex(0x9ec6fa);sun.intensity=.38;
+      hemi.color.setHex(0x9ad4ff);hemi.groundColor.setHex(0x553621);hemi.intensity=.51;
+      hallFill.intensity=1.4;scene.fog.color.setHex(0x09243a);scene.fog.density=.043;
+      mats.serverFace.emissiveIntensity=1.37;renderer.toneMappingExposure=.83;
+      const F=detailBatch(workZone);
+      const metal=new THREE.MeshStandardMaterial({color:0x4a5963,metalness:.46,roughness:.46});
+      const frame=new THREE.MeshStandardMaterial({color:0x15212b,metalness:.57,roughness:.43});
+      const lead=new THREE.MeshStandardMaterial({color:0xd87126,roughness:.53});
+      const line=rgb=>new THREE.MeshBasicMaterial({color:new THREE.Color(...rgb)});
+      const white=line([2.6,3.7,4.1]),ice=line([.01,.56,1.25]),amber=line([2,.57,.056]);
+      const lip=bayZ+.69,deck=FLOOR_Y;
+      // Louvered service panels, captive fixings, vertical wire looms and unit markings.
+      for(let i=0;i<6;i++){
+        const x=bayX(i),z=bayZ-.721;
+        F.add(frame,x,1.99,z,1.039,2.78,.075);
+        F.add(mats.ventDoor,x,1.97,z+.047,.712,2.41,.014);
+        for(const sign of [-1,1]){
+          const col=x+.445*sign;
+          F.add(metal,col,1.91,z+.066,.127,2.52,.05);
+          F.add(frame,col,1.94,z+.094,.102,2.4,.014);
+          for(let q=-1;q<=1;q++)F.add(q===0?(sign>0?lead:mats.chilledPipe):mats.darkTrim,col+.027*q,1.94,z+.11,.019,2.37,.018);
+          for(let j=0;j<10;j++)F.add(metal,col,.8+j*.25,z+.13,.127,.021,.015);
+          F.add(ice,x+sign*.368,1.94,z+.086,.008,2.26,.014);
+          for(const j of [0,1,2])F.add(frame,x,deck+.17+j*1.04,z+.064,.697,.057,.04);
+        }
+        const [label,c]=makeCanvas(512,648);
+        c.fillStyle="#122534";c.fillRect(0,0,512,648);
+        for(let j=0;j<640;j+=8){c.fillStyle="#0c1923";c.fillRect(0,j,512,4);}
+        c.fillStyle="#7195a4";c.textAlign="center";c.font="bold 34px monospace";c.fillText("R E T U R N",256,134);
+        for(let j=0;j<3;j++){
+          c.strokeStyle="#38505e";c.lineWidth=14;c.beginPath();c.moveTo(151,270+j*70);c.lineTo(256,209+j*70);c.lineTo(361,270+j*70);c.stroke();
+        }
+        for(let j=0;j<32;j++){c.fillRect(112+j*9,472,j%3===0?7:3,j%4===0?62:41);}
+        c.font="bold 20px monospace";c.fillText("HALL A    /    AIR",256,579);
+        const tex=new THREE.CanvasTexture(label);tex.colorSpace=THREE.SRGBColorSpace;s.aisleMaps.push(tex);
+        const plate=new THREE.Mesh(new THREE.PlaneGeometry(.64,.81),new THREE.MeshBasicMaterial({map:tex}));
+        plate.position.set(x,2.286,z+.1);workZone.add(plate);
+        const signal=line([1,.55,.17]);s.aisleLights.push(signal);
+        F.add(frame,x,3.052,lip-.057,1.04,.095,.16);
+        F.add(signal,x,3.043,lip+.026,.913,.017,.015);
+        for(let j=0;j<6;j++)F.add(metal,x-.44+j*.176,3.06,lip+.026,.014,.014,.014);
+        for(const sign of [-1,1])F.add(signal,x+sign*.437,deck+.055,bayZ+.586,.068,.023,.04);
+        F.add(frame,x,deck+.018,bayZ+1.543,1.04,.025,.205);
+        for(let j=0;j<6;j++){
+          F.add(metal,x-.444+j*.17,deck+.035,bayZ+1.543,.082,.003,.022);
+          F.add(metal,x-.444+j*.17,deck+.035,bayZ+1.543,.022,.003,.082);
+        }
+      }
+      // Linear task lights cast soft cones on the floor and pick out the edges of the cabinets.
+      for(let j=-5;j<6;j++){
+        const x=bayX(2.5)+j*2.1;
+        F.add(frame,x,3.976,lip+.39,2.08,.097,.235);
+        F.add(white,x,3.928,lip+.426,1.95,.029,.127);
+        F.add(white,x,3.953,lip+.51,1.95,.021,.012);
+        for(const q of [-1,1]){
+          F.add(metal,x+q*.96,4.77,lip+.41,.018,1.57,.02);
+          F.add(frame,x+q*.955,3.966,lip+.415,.054,.117,.248);
+        }
+        F.add(frame,x,deck+.008,bayZ+2.87,2.1,.011,.139);
+        F.add(j%3?ice:amber,x,deck+.017,bayZ+2.87,1.94,.008,.017);
+        glow(workZone,x,3.912,lip+.54,3.45,.35,true,0x91dfff,.28);
+        glow(workZone,x,deck+.014,bayZ+1.96,3.23,1.3,false,0x90d7ff,.18);
+        if(Math.abs(j)<3)glow(workZone,x,3.017,lip+.027,2.9,.4,true,0x236f9c,.18);
+      }
+      for(let j=0;j<20;j++){
+        if(j>=9&&j<=14)continue;
+        const x=colToX(j);
+        for(const sign of [-1,1]){
+          F.add(frame,x+sign*.472,1.86,lip-.049,.088,2.43,.167);
+          F.add(metal,x+sign*.472,1.86,lip+.04,.024,2.39,.012);
+          for(let k=0;k<5;k++)F.add(k===2?amber:ice,x+sign*.472,1.04+k*.41,lip+.047,.023,.082,.012);
+        }
+      }
+      F.finish();
+    }
+    // The 28 neighboring racks never change during a shift. Keep their
+    // records in ws for walking and export, but draw repeating steelwork,
+    // cases and indicators in batches instead of rebuilding them every edit.
+    function freezeNeighbors(){
+      const s=shift;
+      loadSnapshot(s.base);
+      const batches=new Map(),finishes=new Map(),shared=new Set(Object.values(mats));
+      intDyn.updateMatrixWorld(true);
+      const local=intDyn.matrixWorld.clone().invert();
+      intDyn.traverse(part=>{
+        if(!part.isMesh)return;
+        const geo=part.geometry,params=geo.parameters,m=part.material;
+        const isBox=geo.type==="BoxGeometry",isTube=geo.type==="CylinderGeometry";
+        const scale=isBox?[params.width,params.height,params.depth]:isTube?[params.radiusTop,params.height,params.radiusBottom]:[1,1,1];
+        const geometryKey=isBox?"b":isTube?"c"+params.radialSegments:geo.uuid;
+        const key=shared.has(m)?m.uuid:[m.type,m.color.getHex(),m.map?.uuid,m.roughness,m.metalness,m.opacity].join("/");
+        if(!finishes.has(key))finishes.set(key,shared.has(m)?m:m.clone());
+        const hash=geometryKey+key;
+        if(!batches.has(hash))batches.set(hash,{
+          shape:isBox?new THREE.BoxGeometry():isTube?new THREE.CylinderGeometry(1,1,1,params.radialSegments):geo.clone(),
+          material:finishes.get(key),matrices:[]
+        });
+        const matrix=local.clone().multiply(part.matrixWorld).scale(new THREE.Vector3(...scale));
+        batches.get(hash).matrices.push(matrix);
+      });
+      for(const {shape,material,matrices} of batches.values()){
+        const obj=new THREE.InstancedMesh(shape,material,matrices.length);
+        matrices.forEach((m,i)=>obj.setMatrixAt(i,m));obj.receiveShadow=true;
+        workZone.add(obj);
+      }
+      s.fixed=new Set([...s.base.rails,...s.base.busways,...s.base.trays,...s.base.cdus,...s.base.racks.map(r=>r.key)]);
+    }
+    function coolingHardware(group,online){
+      const F=detailBatch(group);
+      const shell=new THREE.MeshStandardMaterial({color:0xb4bbc0,roughness:.34,metalness:.51});
+      const ink=new THREE.MeshStandardMaterial({color:0x162535,roughness:.43});
+      const lcd=new THREE.MeshBasicMaterial({color:online?new THREE.Color(.18,1.92,1.03):new THREE.Color(1.22,.67,.05)});
+      F.add(shell,0,1.1,.597,.939,2.126,.014);
+      F.add(ink,0,1.54,.622,.575,.414,.04);
+      F.add(mats.darkTrim,0,1.547,.649,.508,.281,.022);
+      F.add(mats.ventDoor,0,.665,.642,.826,.975,.026);
+      for(let j=0;j<24;j++){
+        F.add(ink,0,.214+j*.039,.659,.8,.011,.035);
+        F.add(lcd,-.209+j*.018,1.56+(j%6===0?.051:j%6===1?-.015:0),.663,.017,.009,.012);
+      }
+      for(let k=0;k<3;k++){
+        F.add(lcd,-.195+k*.068,1.377,.65,.038,.009,.009);
+        F.add(ink,0,1.842+.039*k,.624,.824,.017,.015);
+      }
+      for(const d of [-1,1]){
+        F.add(ink,.441*d,1.106,.614,.014,2.123,.022);
+        F.add(d>0?mats.warmPipe:mats.chilledPipe,.214*d,2.049,.613,.38,.036,.03);
+        F.add(mats.darkTrim,d*.354,1.523,.627,.04,.215,.03);
+        for(let j=0;j<4;j++)F.add(mats.galvanizedSteel,d*.426,.145+j*.64,.628,.02,.02,.018);
+      }
+      F.add(ink,0,.089,.611,.954,.132,.088);
+      F.finish();
+    }
     function prepareZone(){
+      fitAisle();
       const frame=detailBatch(workZone);
       const guide=new THREE.MeshBasicMaterial({color:new THREE.Color(.06,.78,1.7)});
       // Work lights, overhead fiber runs and supports above the live aisle.
-      const main=new THREE.PointLight(0xffefcf,4.9,6,1.8);
+      const main=new THREE.PointLight(0xffd7a1,6.2,6,1.9);
       main.position.set(bayX(0)-1.6,3.9,bayZ+2.35);
-      const fill=new THREE.PointLight(0xa7dfff,6,6.5,1.8);
+      const fill=new THREE.PointLight(0x9deaff,8,6.5,1.9);
       fill.position.set(bayX(4),3.51,bayZ+1.65);workZone.add(main,fill);
       const railMat=new THREE.MeshStandardMaterial({color:0x354353,metalness:.71,roughness:.44});
       const fibers=[0x0080b2,0x066494,0x0b2037,0xee970e,0x156b87].map(color=>new THREE.MeshStandardMaterial({color,roughness:.51}));
@@ -2775,7 +3405,7 @@
       for(let j=0;j<19;j++){
         const x=(j-9)*1.05;
         frame.add(mats.darkTrim,x,FLOOR_Y+.015,bayZ+1.15,1.025,.012,.52);
-        for(let k=0;k<15;k++)frame.add(mats.rackRail,x,FLOOR_Y+.022,bayZ+.92+k*.033,1,.011,.018);
+        for(let k=0;k<15;k++)frame.add(mats.cabinetSide,x,FLOOR_Y+.022,bayZ+.92+k*.033,1,.011,.018);
         for(const side of [-1,1])frame.add(mats.galvanizedSteel,x+side*.49,FLOOR_Y+.027,bayZ+1.15,.025,.012,.49);
       }
       const tape=new THREE.MeshBasicMaterial({color:0xffb235});
@@ -2806,22 +3436,23 @@
     function paintBays(){
       bayLabels.forEach(({tex,ctx},i)=>{
         const active=shift.bay===i,online=shift.workshop?shift.verified&&shift.stats.bays[i].used>0:i<shift.passed||(shift.passed===3&&i===3);
-        const tint=online?"#15ffa8":active?"#42edff":"#879dbb";
-        ctx.fillStyle=active?"#00447a":"#0b1929";ctx.fillRect(0,0,384,112);
-        ctx.fillStyle=tint;ctx.fillRect(0,0,9,112);
-        ctx.fillStyle="#eefaff";ctx.font="bold 67px Arial";ctx.fillText(bayName(i),28,80);
-        ctx.fillStyle=tint;ctx.font="bold 30px Arial";ctx.fillText(online?"ONLINE":active?"TARGET":shift.stats.bays[i].parts.length?"STAGED":"OPEN",217,67);
+        const tint=online?"#62ffb4":active?"#ffc064":"#8ab4ca";
+        const lamp=shift.aisleLights[i];lamp.color.set(online?0x48ffc4:active?0xffb03e:0x7db7cf).multiplyScalar(active||online?2.7:.55);
+        ctx.fillStyle=active?"#21262d":"#07121b";ctx.fillRect(0,0,384,112);
+        ctx.fillStyle=tint;ctx.fillRect(8,12,8,88);
+        ctx.fillStyle="#eefaff";ctx.font="bold 62px Arial";ctx.fillText(bayName(i),28,80);
+        ctx.fillStyle=tint;ctx.font="bold 30px Arial";ctx.fillText(online?"ONLINE":active?"ACTIVE":shift.stats.bays[i].parts.length?"STAGED":"OPEN",217,67);
         tex.needsUpdate=true;
       });
     }
     function cabinetPreview(){
-      release(preview);paintBays();
+      shift.sweep=null;release(preview);paintBays();
       const {bay:i,tool:id,stats}=shift,slot=stats.bays[i];
       const wrong=placementIssue(stats,i,id,careerBudget(career));
-      const color=wrong?new THREE.Color(1.7,.33,.07):new THREE.Color(.03,1.6,2.9);
+      const color=wrong?new THREE.Color(2,.26,.065):new THREE.Color(.15,1.55,2.35);
       const edge=new THREE.MeshBasicMaterial({color});
-      const glass=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.115,depthWrite:false});
-      const stripe=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.33,depthWrite:false});
+      const glass=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.036,depthWrite:false});
+      const stripe=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.24,depthWrite:false});
       const put=(...args)=>drawing(preview,...args);
       preview.position.set(bayX(i),FLOOR_Y,bayZ);
       for(const side of [-1,1]){
@@ -2853,8 +3484,17 @@
         }
       }
       if(!slot.parts.length&&!wrong){
-        for(let j=0;j<14;j++)put(.81,.009,.014,stripe,0,y+.15+j*.135,front);
-        shift.sweep=put(.9,.014,.018,edge,0,1.25,front+.01);
+        for(let j=0;j<4;j++){
+          const level=y+.12+j*(h-.22)/3;
+          for(const side of [-1,1])put(.008,.006,front*1.96,stripe,side*.35,level,0);
+        }
+        for(const side of [-1,1]){
+          put(.007,h,.005,stripe,side*.345,y+h/2,front-.056);
+          put(.007,h,.005,stripe,side*.345,y+h/2,-front+.056);
+        }
+        glow(preview,0,.079,.22,1.24,1.7,false,0x24dcff,.51);
+        shift.sweep=put(.9,.008,.012,edge,0,1.25,front+.01);
+        glow(shift.sweep,0,0,.017,1.9,.21,true,0x3bcbff,.5);
       }else shift.sweep=null;
       dirty=true;
     }
@@ -2877,6 +3517,7 @@
         group.add(mesh);
       };
       const H=b.max*UNIT_U+.22;
+      rackFinish(group,rack,b,online);
       const marker=new THREE.MeshBasicMaterial({color:online?new THREE.Color(.1,2.6,1.05):new THREE.Color(1.8,.66,.06)});
       drawing(group,.29,.032,.023,marker,.18,H-.048,.58);
       if(b.parts.includes("busway")){
@@ -2937,12 +3578,17 @@
       }
     }
     function faceBay(i){
+      const previous=eye.clone();
       shift.actionTime=-10;shift.placed=null;shift.bay=(i+bayCount)%bayCount;
       const center=interiorRoot.position,x=bayX(shift.bay),narrow=camera.aspect<1;
-      const offset=shift.third?(narrow?.89:1.31):narrow?.48:1.33;
+      const offset=shift.third?(narrow?.716:1.15):narrow?.48:1.33;
       eye.set(center.x+x-offset,FLOOR_Y+1.58,center.z+bayZ+(shift.third?1.48:narrow?3.78:3.29));
       yaw=Math.atan2(offset,-(narrow?3.4:2.95));pitch=narrow?.045:-.027;
-      if(shift.third){yaw=Math.PI-(narrow?.22:.34);pitch=narrow?-.066:-.133;}
+      if(shift.third){yaw=Math.PI-(narrow?.185:.214);pitch=narrow?-.067:-.136;}
+      const delta=previous.x-eye.x;
+      shift.step=null;
+      if(!STILL&&shift.third&&Math.abs(delta)>.3&&Math.abs(delta)<2.2&&Math.abs(eye.z-previous.z)<.05)
+        shift.step={offset:delta,start:elapsed,duration:Math.abs(delta)*.34+.14};
       held.clear();grab=null;dirty=true;
     }
     function pickBay(e){
@@ -3154,7 +3800,14 @@
       op.root.position.set(eye.x-h.x,FLOOR_Y+.016,eye.z-h.z);
       // Step up to the equipment while working, then settle back into the aisle.
       // Walking takes control immediately and cancels the installation gesture.
-      if(moving)s.actionTime=-10;
+      if(moving){s.actionTime=-10;s.step=null;}
+      let slide=0,turn=0;
+      if(s.step){
+        const t=Math.min(1,(elapsed-s.step.start)/s.step.duration);
+        slide=s.step.offset*(1-t*t*(3-2*t));
+        turn=Math.sin(t*Math.PI)*Math.sign(s.step.offset);
+        if(t===1)s.step=null;
+      }
       const phase=STILL?1:THREE.MathUtils.clamp((elapsed-s.actionTime)/1.15,0,1);
       const approach=THREE.MathUtils.smoothstep(phase,0,.34)*(1-THREE.MathUtils.smoothstep(phase,.69,1));
       const reach=THREE.MathUtils.smoothstep(phase,.22,.47)*(1-THREE.MathUtils.smoothstep(phase,.60,.82));
@@ -3165,9 +3818,10 @@
       op.root.position.z=THREE.MathUtils.lerp(op.root.position.z,bayZ+1.21,step);
       const toBay=Math.atan2(bayX(s.bay)-op.root.position.x,bayZ-op.root.position.z);
       const delta=THREE.MathUtils.clamp(Math.atan2(Math.sin(toBay-yaw),Math.cos(toBay-yaw)),-.31,.31);
-      op.root.rotation.y=yaw+(moving?0:delta);
-      s.walkCycle+=moving?dt*(1+career.skills[1]*.1)*(held.has("ShiftLeft")||held.has("ShiftRight")?13:8.6):0;
-      const wave=STILL?0:moving?Math.sin(s.walkCycle):Math.sin(phase*6*Math.PI)*step*.7;
+      op.root.rotation.y=yaw+(moving?0:delta)+turn*1.04;
+      op.root.position.x+=slide;
+      s.walkCycle+=(moving||s.step)?dt*(1+career.skills[1]*.1)*(held.has("ShiftLeft")||held.has("ShiftRight")?13:8.6):0;
+      const wave=STILL?0:s.step?Math.abs(turn)*Math.sin((elapsed-s.step.start)*13):moving?Math.sin(s.walkCycle):Math.sin(phase*6*Math.PI)*step*.7;
       const bend=lower?.4*reach:0;
       const breath=STILL?0:Math.sin(elapsed*2.5);
       op.hips.position.y=.92+.026*Math.abs(wave)+.003*breath-bend*.18;
@@ -3184,9 +3838,9 @@
         knee.rotation.x=.085+Math.max(0,-sign*wave)*.54+bend*2;
       }
       const fwd=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)),right=new THREE.Vector3(-fwd.z,0,fwd.x);
-      const narrow=camera.aspect<1,back=narrow?2.23:2.02,side=narrow?.44:.84;
+      const narrow=camera.aspect<1,back=narrow?2.53:2.32,side=narrow?.402:.826;
       camera.position.copy(eye).addScaledVector(fwd,-back).addScaledVector(right,side);
-      camera.position.y+=.37;
+      camera.position.y+=.19;
       // Shorten the follow camera before a cabinet can block the operator.
       const offset=camera.position.clone().sub(eye);
       const length=offset.length();
@@ -3200,6 +3854,7 @@
       if(space<.85){camera.position.copy(eye);op.root.visible=false;}
       else camera.position.copy(eye).addScaledVector(offset,space/length);
       const aim=target.clone().sub(eye);
+      camera.position.x+=slide;
       camera.lookAt(aim.add(camera.position));
     }
     // The profile portrait is a standalone asset so pages outside the game
@@ -3279,7 +3934,7 @@
       if(!reward.gain)return reward;
       const pop=eg(".eg-reward");
       pop.hidden=false;pop.classList.toggle("promotion",reward.promoted);
-      pop.innerHTML='<b>+'+reward.gain+' XP</b>'+(reward.promoted?'<strong>Level '+reward.level+' · '+reward.title+'</strong><span>+'+reward.levels+' attribute point'+(reward.levels===1?"":"s")+' · Open profile</span>':reward.awards.length?'<span>'+HONORS[reward.awards[0]][0]+'</span>':'');
+      pop.innerHTML='<b>+'+reward.gain+' XP</b>'+(reward.promoted?'<strong>Level '+reward.level+' · '+reward.title+'</strong><button data-eng="character">+'+reward.levels+' attribute point'+(reward.levels===1?"":"s")+' · Open profile →</button>':reward.awards.length?'<span>'+HONORS[reward.awards[0]][0]+'</span>':'');
       clearTimeout(rewardTimer);
       rewardTimer=setTimeout(()=>pop.hidden=true,reward.promoted?3700:1650);
       return reward;
@@ -3324,7 +3979,7 @@
           <div class="eg-numbers">${stats.map(([label,n])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join("")}</div>
           <div class="eg-tabs"><button data-eng="attributes" aria-pressed="${attributes}">Attributes</button><button data-eng="medals" aria-pressed="${tab==="medals"}">Badges · ${career.medals.length}/6</button><button data-eng="ranks" aria-pressed="${path}">Ranks</button></div>
           ${attributes?`<div class="eg-available"><b>${remaining} point${remaining===1?"":"s"} available</b> <span>+1 each level</span></div><div class="eg-rows">${rows}</div>`:`<div class="eg-rows">${path?ranks:medals}</div>`}
-          <footer>${careerStored?"Each new installation in a bay earns XP once. Both modes share one career.":"Device storage unavailable. Career progress is temporary."}</footer>
+          <footer>${tab==="medals"?'<button data-eng="patches" class="eg-patches">Patch challenges · '+career.links.length+'/3 →</button>':""}${careerStored?"Each new installation in a bay earns XP once. Both modes share one career.":"Device storage unavailable. Career progress is temporary."}</footer>
         </div>
       </div>`);
       eg(".eg-name h2").textContent=career.name;
@@ -3371,7 +4026,7 @@
       s.stats=shiftStats(s.items);
       const b=s.stats.bays[s.bay],checks=jobChecks(s.stats,level).filter(c=>c.j===level);
       const next=s.workshop?null:checks.find(c=>!c.done);
-      eg(".eg-count").textContent=done?"ALL SYSTEMS ONLINE":"WORK ORDER 0"+(level+1)+" / 03   ·   "+bayName(job[2]);
+      eg(".eg-count").textContent=done?"SHIFT COMPLETE":"ORDER 0"+(level+1)+" / 03   ·   "+bayName(job[2]);
       eg(".eg-job").textContent=done?"Free build":job[0];
       eg(".eg-details p").textContent=done?"Use spare credits to expand the hall. Export your layout from the menu.":job[1];
       eg(".eg-steps").innerHTML=done?"":checks.map(c=>'<button data-step="'+c.id+'" data-bay="'+c.i+'" class="'+(c.done?"complete":c===next?"up-next":"")+'"><i>'+(c.done?"✓":"")+'</i>'+PARTS[c.id].label+(c.id==="cdu"?" · A04":"")+(c.need>1?" · "+Math.min(c.installed,c.need)+"/"+c.need:"")+'</button>').join("");
@@ -3386,11 +4041,20 @@
         eg(".eg-steps").innerHTML="";
         btn.classList.remove("ready");btn.textContent="Test my layout";
       }
+      eg(".eg-countbar").innerHTML=s.workshop||done?"":checks.flatMap(c=>Array.from({length:c.need},(_,i)=>'<i class="'+(i<c.installed?"done":c===next&&i===c.installed?"next":"")+'"></i>')).join("");
+      eg(".eg-lane").innerHTML=s.stats.bays.map((slot,i)=>{
+        const live=s.workshop?s.verified&&slot.used:i<s.passed||i===3&&done;
+        const summary=live?"online":slot.parts.length?"staged":"empty";
+        return '<button data-jump="'+i+'" aria-pressed="'+(s.bay===i)+'" title="Go to '+bayName(i)+' · '+summary+'" class="'+summary+'">'+bayName(i)+'</button>';
+      }).join("");
+      eg(".eg-values").style.setProperty("--load",s.stats.kw/powerLimit*100+"%");
+      rig.classList.toggle("eg-staged",s.items.length>0);
+      eg(".eg-job").title=s.workshop||done?"Free build":job[1];
       control("undo").disabled=!s.undo.length;
       control("remove").disabled=!b.parts.length;
       control("center").textContent=bayName(s.bay)+"  ·  "+(b.rack?b.used+"/"+b.max+"U  ·  "+fmt(b.kw,1)+" kW":b.parts.length?"Coolant unit":"Empty bay");
       control("install").innerHTML='<kbd>E</kbd> Install '+PARTS[s.tool].label.toLowerCase()+' <span>· '+PARTS[s.tool].cost+' cr</span>';
-      if(!s.workshop&&s.placed&&next && placementIssue(s.stats,s.bay,s.tool,careerBudget(career))){
+      if(!s.workshop&&s.placed&&next && (s.bay!==next.i || placementIssue(s.stats,s.bay,s.tool,careerBudget(career)))){
         control("install").innerHTML='Select '+PARTS[next.id].label.toLowerCase()+' →';
       }else if(!s.workshop&&s.placed&&!next&&!done)control("install").innerHTML="<kbd>E</kbd> Power on";
       rig.querySelectorAll("[data-kit]").forEach(button=>{
@@ -3411,7 +4075,7 @@
     }
     function editShift(items,part){
       const s=shift;
-      s.undo.push({items:s.items,bay:s.bay});
+      s.undo.push({items:s.items,bay:s.bay,tool:s.tool});
       s.verified=false;s.items=items;s.stats=shiftStats(items);
       gameHall(part);refreshGame();saveShift();
     }
@@ -3420,7 +4084,7 @@
       if(!s.workshop&&s.placed&&s.passed<3){
         const missing=jobChecks(s.stats,s.passed).find(c=>!c.done);
         if(!missing)return commission();
-        if(placementIssue(s.stats,i,id,careerBudget(career))){faceBay(missing.i);choose(missing.id);return;}
+        if(i!==missing.i || placementIssue(s.stats,i,id,careerBudget(career))){faceBay(missing.i);choose(missing.id);return;}
       }
       const distance=Math.hypot(eye.x-interiorRoot.position.x-bayX(i),eye.z-interiorRoot.position.z-bayZ);
       if(distance>5.4||distance<1.05 || Math.abs(eye.x-interiorRoot.position.x-bayX(i))<.68&&Math.abs(eye.z-interiorRoot.position.z-bayZ)<.85){
@@ -3428,14 +4092,18 @@
       }
       const issue=placementIssue(s.stats,i,id,careerBudget(career));
       if(issue)return notifyEngineer(issue,true);
-      s.actionTime=elapsed;
+      s.actionTime=elapsed;s.step=null;
       s.placed=id;editShift([...s.items,[i,id]],id);
       const progress=grantCareer();
       tick("install");
       const next=s.workshop?null:jobChecks(s.stats,Math.min(s.passed,2)).find(c=>!c.done);
+      // Stage the next requested part but never install it on the player's behalf.
+      if(next && s.passed<3 && next.i===i && id!==next.id && !placementIssue(s.stats,i,next.id,careerBudget(career))){
+        s.tool=next.id;refreshGame();
+      }
       const suffix=s.workshop?"":next?"Next up · "+PARTS[next.id].label+" in "+bayName(next.i):s.passed===3?"":"Ready to power on.";
       notifyEngineer(PARTS[id].label+" installed. "+(progress.gain?"":"XP already earned. ")+suffix);
-      if(!s.workshop && !next && s.passed<3)foldOrders(false);
+      if(!s.workshop && !next && s.passed<3&&!matchMedia("(max-width:760px),(max-height:560px)").matches)foldOrders(false);
     }
     function returnPart(){
       const s=shift,items=s.items.slice();
@@ -3453,7 +4121,7 @@
     }
     function undoShift(){
       const prev=shift.undo.pop();if(!prev)return;
-      shift.verified=false;shift.items=prev.items;faceBay(prev.bay);
+      shift.verified=false;shift.items=prev.items;shift.tool=prev.tool;faceBay(prev.bay);
       shift.stats=shiftStats(shift.items);gameHall();refreshGame();saveShift();tick("pick");
       notifyEngineer("Last change undone.");
     }
@@ -3461,24 +4129,276 @@
       eg(".eg-details").hidden=fold;control("fold").setAttribute("aria-expanded",String(!fold));
     }
     function dialogCard(html){
+      if(shift?.stopPatch){shift.stopPatch();shift.stopPatch=null;}
+      resetCut();
+      stopInspect();
       held.clear();grab=null;
       if(html){clearTimeout(rewardTimer);eg(".eg-reward").hidden=true;}
       const shade=eg(".eg-shade");shade.hidden=!html;stage.inert=!!html;for(const o of rig.children)if(o!==shade)o.inert=!!html;hud(".move").inert=!!html;
-      eg(".eg-panel").innerHTML=html;
-      eg(".eg-panel").setAttribute("aria-label",eg(".eg-sheet")?"Engineer profile":"Engineer menu");
+      eg(".eg-panel").innerHTML=html;eg(".eg-panel").scrollTop=0;
+      eg(".eg-panel").setAttribute("aria-label",eg(".boot")?"Commissioning":eg(".patch")?"Patch challenge":eg(".lab")?"Equipment lab":eg(".eg-sheet")?"Engineer profile":"Engineer menu");
       if(html)eg(".eg-panel button")?.focus({preventScroll:true});
       else {look.tabIndex=-1;look.focus({preventScroll:true});}
     }
     function showMenu(){
-      dialogCard('<small>ENGINEER MODE  /  '+(shift.saved?"AUTOSAVE ON":"LOCAL SESSION")+'</small><h2>'+(shift.workshop?"Free build":"Work orders")+'</h2><p>Work orders and free build save separately. Select a checklist item or use the arrows to target a bay. Credits and the 40 kW IT limit cover your six training bays. Equipment ratings and costs are game assumptions.</p><p>Drag to look. Use WASD to walk and Q to refocus. Choose a part with 1–8 and press E to install. Press Z to undo or R to return the last part in this bay.</p><button data-eng="resume">Resume work</button><button data-eng="character">Engineer profile · C</button><button data-eng="workshop">'+(shift.workshop?"Return to work orders":"Open free build") +'</button><button data-eng="export">Export hall project</button><button data-eng="sound">Sound '+(audioOn?"on":"off")+'</button><button data-eng="reset">Restart shift</button>');
+      dialogCard('<small>ENGINEER MODE  /  '+(shift.saved?"AUTOSAVE ON":"LOCAL SESSION")+'</small><h2>'+(shift.workshop?"Free build":"Work orders")+'</h2><p>Work orders and free build save separately. Select a checklist item or use the arrows to target a bay. Credits and the 40 kW IT limit cover your six training bays. Equipment ratings and costs are game assumptions.</p><p>Drag to look. Use WASD to walk and Q to refocus. Choose a part with 1–8 and press E to install. Press Z to undo or R to return the last part in this bay.</p><button data-eng="resume">Resume work</button><button data-eng="character">Engineer profile · C</button><button data-eng="patches">Patch challenges · '+career.links.length+'/3</button><button data-eng="workshop">'+(shift.workshop?"Return to work orders":"Open free build") +'</button><button data-eng="export">Export hall project</button><button data-eng="sound">Sound '+(audioOn?"on":"off")+'</button><button data-eng="reset">Restart shift</button>');
+    }
+    // A commissioning camera uses the real installed U positions. Colored
+    // tracers are a teaching overlay, separate from the exported geometry.
+    let cut=null;
+    function rackFinish(group,rack,b,online){
+      const F=detailBatch(group),h=b.max*UNIT_U+.22;
+      const metal=new THREE.MeshStandardMaterial({color:0x8d979e,roughness:.3,metalness:.58});
+      const ink=new THREE.MeshStandardMaterial({color:0x161d24,roughness:.52});
+      const led=new THREE.MeshBasicMaterial({color:online?new THREE.Color(.07,2.5,.96):new THREE.Color(.09,.15,.11)});
+      const activity=new THREE.MeshBasicMaterial({color:online?new THREE.Color(.15,1.08,2.54):new THREE.Color(.06,.095,.15)});
+      for(const side of [-1,1]){
+        F.add(ink,side*.38,h/2,.572,.048,h-.15,.026);
+        for(let j=0;j<b.max;j++){
+          F.add(metal,side*.383,.113+j*UNIT_U,.587,.021,.015,.009);
+          if(j%5===0)F.add(mats.galvanizedSteel,side*.383,.098+j*UNIT_U,.587,.021,.005,.01);
+        }
+      }
+      for(const dev of rack.servers){
+        const y=.09+(dev.startU-1+dev.uHeight/2)*UNIT_U,sw=dev.type==="srv1u";
+        const count=sw?18:dev.liquid?5:dev.uHeight===4?9:6;
+        const rows=sw?1:Math.min(4,dev.uHeight);
+        const dx=(dev.liquid?.442:.624)/count,dy=(dev.uHeight*UNIT_U-.009)/rows;
+        const step=dev.liquid?1.4:1;
+        for(let k=0;k<count;k++)for(let q=0;q<rows;q++){
+          const x=(k-(count-1)/2)*dx,v=y+(q-(rows-1)/2)*dy;
+          F.add(sw?metal:ink,x,v,.511,dx*.91,dy*.9,.016);
+          F.add(mats.ventDoor,x,v,.524,dx*.77,dy*.7,.011);
+          F.add(k%3?led:activity,x+.315*dx,v,.531,.006,.008*step,.01);
+          if(!sw)F.add(metal,x-.38*dx,v,.532,.005,dy*.82,.008);
+        }
+      }
+      F.finish();
+    }
+    function resetCut(){
+      if(!cut)return;
+      camera.clearViewOffset();preview.visible=true;
+      interiorRoot.remove(cut.group);release(cut.group);cut=null;
+      operator.root.visible=shift.third;dirty=true;
+    }
+    function tracePath(n){
+      if(!cut)return;
+      const {index:i,group:g}=cut;
+      release(g);cut.path=n;cut.dots=[];
+      const rack=ws.racks.get(bayKey(i)),b=shift.stats.bays[i];
+      const sw=rack.servers.find(x=>x.type==="srv1u"),liquid=b.parts.includes("srv8u");
+      const y=s=>.09+(s.startU-1+s.uHeight*.5)*UNIT_U;
+      const networkY=y(sw),cap=b.max*UNIT_U+.22;
+      const type=liquid?"Liquid loop":"Airflow";
+      const links=rack.servers.length-1;
+      const data=[
+        ["Power feed",fmt(b.kw,1)+" kW", "Overhead conductors feed the rack power strip. Each device adds to the installed IT load."],
+        ["Network",links+(links===1?" link":" links"),"The switch at the top of the rack carries traffic between the installed equipment and the wider network."],
+        [type,liquid?"CDU linked":"Air cooled",liquid?"Supply lines deliver coolant to the GPU trays. The return carries heat back toward the coolant unit.":"Cool air enters at the front of the rack. Fans push it through the equipment toward the hot aisle."]
+      ];
+      const rows=eg(".boot-paths");
+      if(!rows.childElementCount)rows.innerHTML=data.map(([title,value],j)=>'<button data-trace="'+j+'"><i></i>'+title+'<b>'+value+'</b></button>').join("");
+      Array.from(rows.children).forEach((b,j)=>b.setAttribute("aria-pressed",String(j===n)));
+      eg(".boot-note").textContent=data[n][2];
+      const paint=n===0?0xffb12f:n===1?0x38ddff:0x55f4ce;
+      const marble=new THREE.SphereGeometry(.02,10,7);
+      const hot=new THREE.MeshBasicMaterial({color:new THREE.Color(3,3,2)});
+      function flow(points,color=paint,weight=.008){
+        const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+        const shell=new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(2.4),transparent:true,opacity:.84,depthWrite:false});
+        const path=new THREE.Mesh(new THREE.TubeGeometry(curve,34,weight,6,false),shell);
+        g.add(path);
+        const dot=new THREE.Mesh(marble,hot);g.add(dot);
+        const aura=new THREE.Sprite(new THREE.SpriteMaterial({color,map:mats.shadeTex,opacity:.98,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+        aura.scale.set(.245,.245,1);dot.add(aura);
+        const len=curve.getLength();
+        cut.dots.push({dot,curve,len,phase:cut.dots.length*.262});
+      }
+      if(n===0){
+        flow([[0,cap+.29,.02],[-.23,cap+.29,.18],[-.296,cap+.127,.434],[-.39,cap,.623],[-.4,.18,.62]],paint,.013);
+      }else if(n===1){
+        flow([[-.12,cap+.275,.2],[-.13,cap+.1,.65],[-.15,networkY,.65],[-.127,networkY,.547]]);
+      }
+      for(const [k,d] of rack.servers.slice(0,16).entries()){
+        const cy=y(d);
+        if(n===0)flow([[-.4,cy,.62],[-.306,cy,.62],[-.22,cy,.548]]);
+        else if(n===1&&d!==sw){
+          const x=.22-(k%6)*.038;
+          flow([[x,networkY,.548],[.34,networkY-.04,.711],[.42,networkY-.12,.725],[.421,cy+.086,.727],[.286,cy,.726],[.23,cy,.542]]);
+        }else if(n===2&&d.liquid){
+          flow([[.51,cap,.64],[.495,cy-.02,.64],[.42,cy-.094,.768],[.313,cy-.086,.57]],0x45caff,.015);
+          flow([[-.31,cy-.086,.57],[-.385,cy-.078,.79],[-.455,cy+.123,.709],[-.459,cap,.641]],0xff6831,.015);
+        }else if(n===2&&!liquid)for(const x of [-.21,0,.21]){
+          flow([[x,cy-.28,1.44],[x,cy-.121,1.17],[x,cy,.79],[x,cy,.54]],paint,.006);
+        }
+      }
+      dirty=true;
+    }
+    function startCut(i){
+      const group=new THREE.Group();group.position.set(bayX(i),FLOOR_Y+.08,bayZ);
+      interiorRoot.add(group);cut={index:i,group,time:0};preview.visible=false;operator.root.visible=false;
+      tracePath(0);
+    }
+    function powerCamera(dt){
+      const c=cut;
+      c.time+=dt;
+      const small=camera.aspect<1.05||innerWidth<761;
+      const dolly=STILL?1:1-Math.pow(1-Math.min(1,c.time/1.36),3);
+      const target=new THREE.Vector3(bayX(c.index),FLOOR_Y+1.34,bayZ+.54).add(interiorRoot.position);
+      const w=stage.clientWidth,h=stage.clientHeight,panel=eg(".eg-panel");
+      const side=small?0:panel.offsetWidth*.5;
+      const lower=small?Math.min(h*.29,panel.offsetHeight*.5):0;
+      camera.position.copy(target).add(new THREE.Vector3(.91-dolly*.54,.46-dolly*.34,3.45-.65*dolly));
+      camera.fov=small?102:57;
+      camera.setViewOffset(w,h,side,lower,w,h);
+      camera.lookAt(target);
+      for(const {dot,curve,len,phase} of c.dots)dot.position.copy(curve.getPointAt(((STILL?.48:c.time*.74)/len+phase)%1));
     }
     function results(reward){
-      const s=shift,allDone=s.passed===3;
-      dialogCard('<small>✓  WORK ORDER 0'+s.passed+' / 03   ·   ONLINE</small><h2>'+(allDone?"Shift complete":JOBS[s.passed-1][0]+" online")+'</h2><p>'+[
-        "The switch connects your compute node to the network. Its power feed supplies both devices.",
-        "The storage rack combines compute with two NVMe arrays. Their power adds to the load already running in A01.",
-        "The coolant distribution unit supplies the liquid loop for your GPU trays. The rack still needs electrical power and network connectivity."
-      ][s.passed-1]+'</p>'+rewardSummary(reward)+'<div class="eg-report"><b>'+fmt(s.stats.kw,1)+' kW<small>Installed IT</small></b><b>'+fmt(powerLimit-s.stats.kw,1)+' kW<small>Headroom</small></b><b>'+(careerBudget(career)-s.stats.spent)+' cr<small>Remaining</small></b></div><button data-eng="continue">'+(allDone?"Keep building":"Next · "+JOBS[s.passed][0])+'</button><button data-eng="export">Export hall project</button><button data-eng="exit">Back to studio</button>');
+      const s=shift,k=s.passed-1,allDone=s.passed===3;
+      const next=allDone?"Keep building":"Next · "+JOBS[s.passed][0];
+      const completed=career.links.includes(k);
+      const room=fmt(powerLimit-s.stats.kw,1);
+      dialogCard(`<div class="boot">
+        <div class="boot-title"><small>${bayName(k)} · Work order 0${s.passed} / 03</small><button data-eng="resume" aria-label="Back to the aisle">×</button></div>
+        <h2>${allDone?"Shift complete":JOBS[k][0]}</h2>
+        <div class="boot-live"><i></i> Rack online</div>
+        <div class="boot-load"><span><b>${fmt(s.stats.kw,1)} kW</b> installed</span><span>${room} kW free</span></div>
+        <div class="boot-gauge"><i style="width:${s.stats.kw/powerLimit*100}%"></i></div>
+        <small class="boot-trace">Trace a system</small><div class="boot-paths"></div>
+        <p class="boot-note" aria-live="polite"></p>
+        ${rewardSummary(reward)}
+        <button data-eng="continue">${next} <span>→</span></button>
+        <button data-patch="${k}">${completed?"Replay patch challenge":"Patch challenge"} <span>${completed?"✓":"+75 XP"}</span></button>
+        <div class="boot-end"><button data-eng="export">Export layout</button><button data-eng="exit">Back to studio</button></div></div>`);
+      startCut(k);
+    }
+    function patchList(){
+      dialogCard('<small>Cabling lab</small><h2>Patch challenges</h2><p>Complete a work order to unlock its exercise. Match the network and line rate on each cable to earn 75 XP per board.</p>'+
+        PATCHES.map((row,i)=>'<button data-patch="'+i+'" '+(career.medals.includes(i)?"":"disabled")+'>'+bayName(i)+' · '+JOBS[i][0]+' · '+(career.links.includes(i)?"Replay":career.medals.includes(i)?row.length+" links":"Locked")+'</button>').join("")+
+        '<button data-eng="resume">Back to the aisle</button>');
+    }
+    function patchBoard(k,fromCut){
+      if(!career.medals.includes(k)||!PATCHES[k])return;
+      const required=PATCHES[k],n=required.length,links=Array(n).fill(-1);
+      const order=required.map((_,i)=>i);
+      for(let j=n-1;j>0;j--){
+        const pick=Math.floor(Math.random()*j);
+        [order[j],order[pick]]=[order[pick],order[j]];
+      }
+      const colors=["#ffb65c","#52e1ff","#91eda2","#fc8863","#e0edff"];
+      const exit=fromCut?"viewCut":"patches";
+      const socket=(left,id,port)=>{
+        const [network,speed,label]=required[id];
+        const words=left?label+" · "+network:network;
+        return '<button data-jack="'+(left?"device":"port")+'" data-id="'+id+'" aria-pressed="false"><span><b>'+words+'</b><em>'+(left?"":"P0"+(port+1)+"  ·  ")+speed+' Gb/s</em></span><i></i></button>';
+      };
+      dialogCard(`<div class="patch">
+        <div class="patch-header"><small>Patch challenge · ${bayName(k)}</small><button data-eng="${exit}" aria-label="Leave challenge">×</button></div>
+        <h2>${["Connect the rack","Storage network","AI fabric"][k]}</h2>
+        <p>Select a device, then a switch port with the same network and line rate. You can also drag a cable between them.</p>
+        <div class="patch-headings"><small>Device</small><b>0 / ${n}</b><small>Switch port</small></div>
+        <div class="patch-board">
+          <svg preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div>${required.map((_,i)=>socket(true,i,i)).join("")}</div>
+          <div>${order.map((id,i)=>socket(false,id,i)).join("")}</div>
+        </div>
+        <div class="patch-status" role="status">Select any device to start.</div>
+        <div class="patch-actions"><button data-eng="${exit}">${fromCut?"Rack view":"Challenges"}</button><button class="patch-clear">Start over</button></div>
+      </div>`);
+      const box=eg(".patch-board"),art=box.querySelector("svg"),msg=eg(".patch-status"),actions=eg(".patch-actions"),score=eg(".patch-headings b");
+      const sockets=Array.from(box.querySelectorAll("button"));
+      const get=(side,i)=>box.querySelector('[data-jack="'+side+'"][data-id="'+i+'"]');
+      let start=null,wire=null,done=false;
+      function draw(){
+        const rect=box.getBoundingClientRect();
+        const center=button=>{
+          const r=button.querySelector("i").getBoundingClientRect();
+          return [r.left-rect.left+r.width/2,r.top-rect.top+r.height/2];
+        };
+        const cord=(a,b,color)=>{
+          const [x,y]=a,[u,v]=b,h=Math.max(33,Math.abs(x-u)*.51)*(u<x?-1:1);
+          const d="M"+x+" "+y+" C"+(x+h)+" "+(y+6)+", "+(u-h)+" "+(v+6)+", "+u+" "+v;
+          return '<path stroke="#000915" stroke-width="9" d="'+d+'"/><path stroke="'+color+'" stroke-width="5" d="'+d+'"/><path stroke="#ffffff55" stroke-width="1.5" transform="translate(0,-1)" d="'+d+'"/>';
+        };
+        let paths="";
+        for(let i=0;i<n;i++)if(links[i]>=0)paths+=cord(center(get("device",i)),center(get("port",links[i])),colors[i]);
+        if(start&&wire)paths+=cord(center(start),[wire.x-rect.left,wire.y-rect.top],"#cbeaff");
+        art.innerHTML=paths;
+      }
+      const observer=new ResizeObserver(draw);observer.observe(box);
+      shift.stopPatch=()=>observer.disconnect();
+      function message(text,bad=false){
+        msg.textContent=text;msg.classList.toggle("bad",bad);tick(bad?"error":"pick");
+      }
+      function check(){
+        const count=links.filter(i=>i>=0).length;
+        score.textContent=count+" / "+n;
+        if(count<n)return message("Link confirmed. "+(n-count)+" remaining.");
+        done=true;
+        const prev=careerStats(career),xp=signOff(career,k,links),after=careerStats(career);
+        storeCareer();paintCareer();tick("online");
+        const level=after.level>prev.level?" · Level "+after.level+" · +1 training point":"";
+        msg.className="patch-status good";
+        msg.textContent="All "+n+" links online"+(xp?" · +"+xp+" XP":" · Exercise complete")+level;
+        actions.innerHTML='<button data-eng="'+exit+'">'+(fromCut?"Rack view":"Challenges")+'</button>'+
+          (fromCut?'<button data-eng="continue">'+(k===2?"Keep building":"Next order")+' →</button>':'<button data-eng="resume">Back to the aisle</button>');
+      }
+      function select(button){
+        if(done||!button||button.disabled)return;
+        const side=button.dataset.jack;
+        if(start)start.setAttribute("aria-pressed","false");
+        if(start===button){start=null;message("Select a different connection.");return;}
+        if(!start||start.dataset.jack===side){
+          start=button;start.setAttribute("aria-pressed","true");
+          const [net,rate]=required[+start.dataset.id];
+          message("Find "+net+" at "+rate+" Gb/s on the "+(side==="device"?"right.":"left."));
+          return;
+        }
+        const source=side==="device"?button:start,dest=side==="port"?button:start;
+        const i=+source.dataset.id,j=+dest.dataset.id,error=checkLink(k,i,j);
+        if(error){start.setAttribute("aria-pressed","true");message(error,true);return;}
+        links[i]=j;
+        for(const b of [source,dest]){
+          b.style.setProperty("--wire",colors[i]);b.disabled=true;b.setAttribute("aria-pressed","false");
+        }
+        start=null;check();draw();
+      }
+      // Normal clicks and keyboard activation share the same state as dragging.
+      let drag=null,ignoreClick=false;
+      box.addEventListener("pointerdown",e=>{
+        const b=e.target.closest("button");
+        if(!b||b.disabled||done||e.button!==0)return;
+        ignoreClick=false;drag={b,x:e.clientX,y:e.clientY};
+        box.setPointerCapture(e.pointerId);
+      });
+      box.addEventListener("pointermove",e=>{
+        if(!drag)return;
+        if(!wire&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+        if(!wire){
+          if(start)start.setAttribute("aria-pressed","false");
+          start=null;select(drag.b);
+        }
+        wire={x:e.clientX,y:e.clientY};draw();
+      });
+      box.addEventListener("pointerup",e=>{
+        if(!drag)return;
+        const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-jack]");
+        ignoreClick=true;
+        if(!wire)select(drag.b);
+        else if(target&&box.contains(target)&&target!==drag.b)select(target);
+        wire=drag=null;draw();
+      });
+      box.addEventListener("pointercancel",()=>{drag=wire=null;draw();});
+      box.addEventListener("click",e=>{
+        if(!ignoreClick||!e.detail)select(e.target.closest("[data-jack]"));
+        ignoreClick=false;
+      });
+      eg(".patch-clear").addEventListener("click",()=>{
+        for(const b of sockets){b.disabled=false;b.setAttribute("aria-pressed","false");}
+        links.fill(-1);start=null;score.textContent="0 / "+n;
+        message("Board cleared. Select a device.");draw();
+      });
     }
     function commission(){
       const s=shift;
@@ -3520,7 +4440,7 @@
         const next=jobChecks(shift.stats,shift.passed).find(c=>!c.done);
         faceBay(next?.i??job[2]);shift.tool=next?.id??job[3][0];
       }else{faceBay(shift.workshop?0:4);shift.tool="rack42";}
-      foldOrders(matchMedia("(max-width:680px),(max-height:540px)").matches);refreshGame();
+      foldOrders(matchMedia("(max-width:760px),(max-height:560px)").matches);refreshGame();
     }
     function beginShift(){
       if(tour)return;
@@ -3540,16 +4460,20 @@
         base.racks.push({...sample,key,col:c,row:2});
       }
       shift.base=base;
+      freezeNeighbors();
       rig.hidden=false;cinema.classList.add("playing","on-foot");
       cinema.setAttribute("aria-label","Site engineer game");
       operator=makeOperator();
       Object.assign(shift,{third:true,walkCycle:0,actionTime:-10});
       control("perspective").textContent="First person";
       prepareZone();gameHall();nextJob();
+      thumbFrame=requestAnimationFrame(renderKit);
     }
     function finishShift(){
+      disposeBench();
       dialogCard("");saveShift();clearTimeout(toastTimer);clearTimeout(rewardTimer);eg(".eg-reward").hidden=true;
       for(const label of bayLabels)label.tex.dispose();
+      for(const tex of shift.aisleMaps)tex.dispose();
       bayLabels.length=0;release(workZone);release(preview);
       rig.hidden=true;eg(".eg-shade").hidden=true;eg(".eg-toast").hidden=true;
       cinema.classList.remove("playing","on-foot");
@@ -3559,6 +4483,7 @@
     }
     function gameAction(action){
       switch(action){
+        case "inspect":inspectPart(shift.tool);break;
         case "character":case "attributes":characterSheet();break;
         case "medals":case "ranks":characterSheet(action);break;
         case "rename":
@@ -3573,13 +4498,15 @@
           faceBay(shift.bay);refreshGame();break;
         case "exit":finishShift();break;
         case "menu":showMenu();break;
-        case "resume":dialogCard("");break;
+        case "resume":if(cut)nextJob();else dialogCard("");break;
         case "sound":audioOn=!audioOn;showMenu();tick("pick");break;
         case "export":{
           const layouts=new Map(state.hallLayouts);
           layouts.set(selectedHall,serializeWS());
           projectFile({version:2,design:{...savedConfig,cooling:"liquid"},baseline:null,hall:selectedHall,layouts:[...layouts],light:"noon",overlay:"pbr"},"engineer-hall.json");break;
         }
+        case "patches":patchList();break;
+        case "viewCut":results();break;
         case "workshop":switchWorkshop();break;
         case "reset":dialogCard('<small>RESTART SHIFT</small><h2>Start again?</h2><p>This clears the current layout and work orders in this mode. Your career and XP stay with you. Your studio project stays unchanged.</p><button data-eng="resume">Keep progress</button><button data-eng="confirm">Restart shift</button>');break;
         case "confirm":shift.verified=false;shift.items=[];shift.passed=0;shift.undo=[];shift.stats=shiftStats([]);gameHall();nextJob();saveShift();break;
@@ -3596,6 +4523,11 @@
     rig.addEventListener("click",e=>{
       e.stopPropagation();
       const b=e.target.closest("button");if(!b||!shift)return;
+      if(b.dataset.trace!==undefined)return tracePath(+b.dataset.trace);
+      if(b.dataset.patch!==undefined)return patchBoard(+b.dataset.patch,!!cut);
+      if(b.dataset.jump!==undefined){faceBay(Number(b.dataset.jump));refreshGame();tick("pick");return;}
+      if(b.dataset.part)return inspectPart(b.dataset.part);
+      if(b.dataset.equip){dialogCard("");choose(b.dataset.equip);return;}
       if(b.dataset.train!==undefined)requestTraining(Number(b.dataset.train));
       else if(b.dataset.kit)choose(b.dataset.kit);
       else if(b.dataset.step){
@@ -3605,11 +4537,11 @@
     });
     function gameKey(e){
       if(!eg(".eg-shade").hidden){
-        if(e.code==="KeyC"&&!e.repeat&&eg(".eg-sheet"))dialogCard("");
+        if(!e.repeat&&((e.code==="KeyC"&&eg(".eg-sheet"))||(e.code==="KeyI"&&eg(".lab"))))dialogCard("");
         return e.code==="Tab";
       }
       const digit=Number(e.key);
-      const action=({KeyC:"character",KeyV:"perspective",KeyE:"install",KeyZ:"undo",KeyR:"remove",KeyQ:"center",BracketLeft:"left",BracketRight:"right",KeyF:"test",KeyM:"menu"})[e.code];
+      const action=({KeyI:"inspect",KeyC:"character",KeyV:"perspective",KeyE:"install",KeyZ:"undo",KeyR:"remove",KeyQ:"center",BracketLeft:"left",BracketRight:"right",KeyF:"test",KeyM:"menu"})[e.code];
       if(!action&&!(digit>=1&&digit<=8))return true;
       if(!e.repeat){if(action)gameAction(action);else choose(KIT[digit-1][0]);}
       return false;
@@ -3686,7 +4618,11 @@
     }
     cinema.oncancel=e=>{
       e.preventDefault();
-      if(shift){if(!eg(".eg-shade").hidden)dialogCard("");else showMenu();}
+      if(shift){
+        if(cut)nextJob();
+        else if(eg(".patch [data-eng=viewCut]"))results();
+        else if(!eg(".eg-shade").hidden)dialogCard("");else showMenu();
+      }
       else endShow();
     };
     cinema.addEventListener("click",e=>{
@@ -3709,7 +4645,7 @@
     });
     window.addEventListener("keydown",e=>{
       if(!tour || e.ctrlKey || e.metaKey || e.altKey)return;
-      if(shift && e.target.matches?.(".eg-edit input"))return;
+      if(shift && (e.target.matches?.(".eg-edit input") || (e.target.matches?.(".lab-tools input")&&e.code!=="KeyI")))return;
       if(shift && !gameKey(e)){
         if(!["Tab","Escape","Space","Enter"].includes(e.code))e.preventDefault();
         e.stopPropagation();return;
@@ -3751,6 +4687,7 @@
       if(state.activeHall>=0){
         x-=interiorRoot.position.x;z-=interiorRoot.position.z;
         if(Math.abs(x)>15 || Math.abs(z)>10)return false;
+        if(shift&&x>bayX(0)-.72&&x<bayX(5)+.72&&Math.abs(z-bayZ+.72)<.23)return false;
         for(const rack of ws.racks.values())if(Math.abs(x-colToX(rack.col))<.62&&Math.abs(z-rowToZ(rack.row))<.75)return false;
         for(const k of ws.cdus.keys()){
           const [c,r]=k.split(",").map(Number);
@@ -3816,6 +4753,7 @@
 
 
     function cinematography(dt){
+      if(cut)return powerCamera(dt);
       const t=tour;
       if(!t.roam&&t.play){
         t.progress+=dt/10;
@@ -3848,6 +4786,7 @@
       }else{
         eye.set(-d*(.32+u*.32),d*.24,-d*(.92-u*.16));target.set(0,2,0);
       }
+      if(shift)fov=shift.third?(camera.aspect<1?71:57):65;
       if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
       if(t.roam && t.scan)scanView();
 
@@ -4298,13 +5237,13 @@
       requestAnimationFrame(frame);
       if(!dirty && !tour && !orbiting && !camState.tween && now-last<25)return;
       const dt = Math.min(0.15, (now - last) / 1000); last = now;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || benchView || (shift&&!cut&&!eg(".eg-shade").hidden&&!dirty)) return;
       const settled=!camState.tween && !ws.anims.length &&
         Math.abs(camState.radius-camState.goalRadius)<.0001 &&
         Math.abs(camState.theta-camState.goalTheta)<.00001 &&
         Math.abs(camState.phi-camState.goalPhi)<.00001 &&
         camState.target.distanceToSquared(camState.goalTarget)<.000001;
-      if (!dirty && settled && !orbiting && !(tour && (tour.play||held.size)) && !((shift?.sweep||shift?.third)&&!STILL) && (STILL || (state.activeHall>=0 && state.ov==="pbr")))return;
+      if (!dirty && settled && !orbiting && !(tour && (tour.play||held.size)) && !((shift?.sweep||shift?.third||cut)&&!STILL) && (STILL || (state.activeHall>=0 && state.ov==="pbr")))return;
       dirty=false;
       elapsed += dt;
       if(orbiting && !camState.tween)camState.goalTheta+=dt*.104;
@@ -4331,7 +5270,7 @@
       );
       camera.lookAt(camState.target);
       if(tour)cinematography(dt);
-      if(shift?.sweep&&!STILL)shift.sweep.position.y=1.12+.91*Math.sin(elapsed*2.8);
+      if(shift?.sweep&&!STILL)shift.sweep.position.y=1.12+.91*Math.sin(elapsed*1.78);
       lid.visible=state.activeHall>=0 && camera.position.y<5.6;
       gridVisual.visible=!lid.visible;
 

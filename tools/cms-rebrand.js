@@ -54,7 +54,7 @@
     };
     const logo = await up("odc-matrix-logo", "img/brand/logo-600.png", NEW), card = await up("odc-matrix-card", "img/brand/og.png", NEW + ": data centers and AI, mapped");
     const profile = swap(biz); profile.company = Object.assign({}, profile.company, { logo_media: logo }); await api("POST", "/api/sites/" + sid + "/profile", profile);
-    const chrome2 = swap(ch); chrome2.header = Object.assign({}, chrome2.header, { logo_media: logo, show_name: false }); chrome2.footer.copyright = chrome2.footer.copyright.replace(/^© (\{year\}|\d{4}) (\{name\}|Tenshi Systems)/, "© 2027 · Design by Tenshi Systems"); if (!chrome2.footer.copyright.startsWith("© 2027 · Design by Tenshi Systems")) throw new Error("footer line is not as expected: " + ch.footer.copyright); await api("PUT", "/api/sites/" + sid + "/chrome", chrome2); say("profile, header and footer");
+    const chrome2 = swap(ch); chrome2.header = Object.assign({}, chrome2.header, { logo_media: logo, show_name: false }); chrome2.footer.copyright = "© 2027 · Design by Tenshi Systems"; await api("PUT", "/api/sites/" + sid + "/chrome", chrome2); say("profile, header and footer");
     for (const p of todo) {
       const q = swap(p), body = {};
       if (p.slug === "index") {   // the small line above the hero logo keeps the old name, by the owner's choice

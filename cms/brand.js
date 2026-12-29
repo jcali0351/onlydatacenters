@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE BRAND (styles: cms/brand.css) =====================
+/* ===================== ODC MATRIX: THE BRAND (styles: cms/brand.css) =====================
    1. The CMS writes the header logo as its 320 px copy. Swap in the sharp one from the template (brand/logo.svg: an 800 px
       image inside an SVG, since the template only holds text files), but only once it has loaded, so a miss never leaves a
       broken image.
@@ -81,14 +81,26 @@
       actions.appendChild(build);
     }
   }
+  // 4. The homepage's name in the logo's own letters. The words stay as the picture's text, and come back if it can't load.
+  function heroWord() {
+    const h1 = page(location.pathname) === "index" && document.querySelector("main > .hero h1");
+    if (!h1 || h1.textContent.trim() !== "ODC Matrix") return;
+    const pic = new Image(); let done = false;
+    pic.alt = "ODC Matrix"; pic.width = 1280; pic.height = 174;
+    const show = (ok) => { if (done) return; done = true; if (ok) { const s = document.createElement("span"); s.className = "odcm-word"; s.append(pic); h1.replaceChildren(s); } h1.style.opacity = ""; h1.classList.add("odcm-in"); };
+    h1.style.opacity = "0"; setTimeout(() => show(false), 1500);
+    pic.onload = () => show(true); pic.onerror = () => show(false);
+    pic.src = root() + "brand/word.svg";
+  }
   function boot() {
     const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");   // the blue stats band, for browsers without :has()
     heroActions();
+    heroWord();
     globes();
     submenus();
     const img = document.querySelector(".top .brand img");
     if (!img) return;
-    img.alt = "Only Data Centers";
+    img.alt = "ODC Matrix";
     const sharp = new Image();
     sharp.onload = () => { img.removeAttribute("srcset"); img.src = sharp.src; };
     sharp.src = root() + "brand/logo.svg";

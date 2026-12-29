@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: FIELD GUIDE, RACKS, NOISE, HEAT REUSE, THE CLOUD WALK (script: cms/guide.js) ===================== */
+/* ===================== ODC MATRIX: FIELD GUIDE, RACKS, NOISE, HEAT REUSE, THE CLOUD WALK (script: cms/guide.js) ===================== */
 .dc-fieldguide, .dc-racks, .dc-noise, .dc-heatreuse, .dc-cloudwalk { margin: 1.5rem 0 2.75rem; }
 .dc-fg-grid, .dc-hr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
 .dc-fg-card, .dc-hr-card { display: flex; flex-direction: column; padding: 1.25rem 1.35rem; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; }

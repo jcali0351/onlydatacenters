@@ -1,4 +1,4 @@
-/* Only Data Centers: the logo -> Tenshi CMS (files from tools/make_logo.py in img/brand/). Run in a tab signed in to the CMS:
+/* ODC Matrix: the logo -> Tenshi CMS (files from tools/make_logo.py in img/brand/). Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-logo.js")).text())
    1. uploads the logo (logo-600.png) and the link-preview card (og.png) to the media library (reused if already there)
@@ -45,8 +45,8 @@
   }
   // a new version of the artwork gets new titles (ODC.v), so the library keeps the old files and the new ones go up
   const V = O.v || "v2";
-  const logo = await upload("only-data-centers-logo-" + V, "img/brand/logo-600.png", "Only Data Centers", "Only Data Centers logo");
-  const card = await upload("only-data-centers-card-" + V, "img/brand/og.png", "Only Data Centers: data centers and AI, mapped", "The Only Data Centers logo");
+  const logo = await upload("only-data-centers-logo-" + V, "img/brand/logo-600.png", "ODC Matrix", "ODC Matrix logo");
+  const card = await upload("only-data-centers-card-" + V, "img/brand/og.png", "ODC Matrix: data centers and AI, mapped", "The ODC Matrix logo");
 
   // 2. profile and header
   const biz = (await (await fetch("/sites/" + sid + "/business")).text()).match(/<script id="biz-data" type="application\/json">([\s\S]*?)<\/script>/);
@@ -90,14 +90,14 @@
     const bd = new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + P.about, { cache: "no-store" })).text(), "text/html");
     const blocks = JSON.parse((bd.querySelector("#builder-data") || {}).textContent || "{}").blocks || [];
     if (blocks.length && !blocks.some((b) => b.type === "image" && String((b.data || {}).image) === String(card))) {
-      const keep = blocks.filter((b) => !(b.type === "image" && (b.data || {}).caption === "The Only Data Centers logo"));   // replace an older logo picture
-      keep.push(nb("image", { image: String(card), caption: "The Only Data Centers logo", width: "narrow" }));
+      const keep = blocks.filter((b) => !(b.type === "image" && (b.data || {}).caption === "The ODC Matrix logo"));   // replace an older logo picture
+      keep.push(nb("image", { image: String(card), caption: "The ODC Matrix logo", width: "narrow" }));
       await api("PATCH", "/api/pages/" + P.about, { blocks: keep });
       say("About page: logo picture");
     }
   }
   if (!O.deploy) { window.ODC_DONE = true; return; }
-  await deploy("Only Data Centers: the logo");
+  await deploy("ODC Matrix: the logo");
   const host = "https://onlydatacenters.tenshisystems.com/";
   let about = "";   // usually blocked across domains: then set tc-default-image by hand from the live about.html
   try { about = await (await fetch(host + "about.html?x=" + Date.now(), { cache: "no-store" })).text(); } catch (e) {}
@@ -106,7 +106,7 @@
     const url = new URL(m[1], host).href;
     await setHead(ICON.concat(['  <meta name="tc-default-image" content="' + url + '">']));
     say("default link-preview picture " + url);
-    await deploy("Only Data Centers: link-preview picture");
+    await deploy("ODC Matrix: link-preview picture");
   } else say("could not read the card's address from about.html (cross-origin?): set tc-default-image by hand");
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE PIPELINE AND THE NEWS (styles: cms/pipeline.css) =====================
+/* ===================== ODC MATRIX: THE PIPELINE AND THE NEWS (styles: cms/pipeline.css) =====================
    Blocks, found by class:
      .dc-pipeline   what is being built: totals, a timeline of every AI campus still growing (Epoch AI's construction
                     histories and projections), and the power coming online quarter by quarter

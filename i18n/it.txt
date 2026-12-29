@@ -52,7 +52,7 @@ Alcune parti di questa pagina sono ancora in inglese.
 Leggere questo sito in inglese o nella tua lingua?
 Foto:
 Data center e IA, sulla mappa
-Only Data Centers
+ODC Matrix
 Dove vivono fisicamente internet e l'intelligenza artificiale: # data center in # paesi su un'unica mappa, e i # enormi campus IA in costruzione proprio ora, con potenza, chip e costi.
 Esplora la mappa
 data center sulla mappa
@@ -69,8 +69,8 @@ Tutti i data center della Terra
 Apri la mappa completa
 I campus IA
 Perché i data center contano adesso
-Ogni ricerca, streaming, messaggio e risposta dell'IA passa da un data center: un edificio pieno di computer, apparecchiature elettriche e impianti di raffreddamento. L'IA ha avviato la più grande ondata di costruzioni mai vista nel settore, con singoli campus che consumano quanto una città. Only Data Centers mostra dove si trovano, chi li costruisce e di cosa hanno bisogno, da fonti pubbliche e con ogni dato collegato alla sua origine.
-Dentro Only Data Centers
+Ogni ricerca, streaming, messaggio e risposta dell'IA passa da un data center: un edificio pieno di computer, apparecchiature elettriche e impianti di raffreddamento. L'IA ha avviato la più grande ondata di costruzioni mai vista nel settore, con singoli campus che consumano quanto una città. ODC Matrix mostra dove si trovano, chi li costruisce e di cosa hanno bisogno, da fonti pubbliche e con ogni dato collegato alla sua origine.
+Dentro ODC Matrix
 I # maggiori data center per l'IA al mondo: # GW in funzione oggi e # GW a lavori finiti, con chip, proprietari, costi e storia della costruzione.
 Vedi i campus IA
 L'elenco

@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: WHAT RUNS HERE? (styles: cms/explore.css) =====================
+/* ===================== ODC MATRIX: WHAT RUNS HERE? (styles: cms/explore.css) =====================
    .dc-whatruns: pick something people use every day (AI chat, training a frontier model, cloud gaming, 4K streaming,
    stock trading, the public cloud) and the map lights up the kinds of places and cable corridors that serve it, with what
    that workload needs (power, distance, milliseconds) and why it lands where it does. Training-scale campuses come from the

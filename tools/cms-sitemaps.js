@@ -1,4 +1,4 @@
-/* Only Data Centers: the XML sitemaps (tools/build_sitemaps.py -> data/sitemaps/) -> the site's root, then deploy.
+/* ODC Matrix: the XML sitemaps (tools/build_sitemaps.py -> data/sitemaps/) -> the site's root, then deploy.
    Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-sitemaps.js")).text())
@@ -13,6 +13,6 @@
     if (!r.ok) throw new Error(f + " " + r.status + " " + (await r.text()).slice(0, 200));
     LOG.push(f + ": " + Math.round(text.length / 1024) + " KB");
   }
-  if (O.deploy) { const d = await (await fetch("/api/sites/" + O.siteId + "/deploy", { method: "POST", headers: H, body: JSON.stringify({ note: "Only Data Centers: XML sitemaps" }) })).json(); LOG.push("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await (await fetch("/api/sites/" + O.siteId + "/deploy", { method: "POST", headers: H, body: JSON.stringify({ note: "ODC Matrix: XML sitemaps" }) })).json(); LOG.push("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

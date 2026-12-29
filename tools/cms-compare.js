@@ -1,4 +1,4 @@
-/* Only Data Centers: compare -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: compare -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-compare.js")).text())
    Adds cms/compare.js and cms/compare.css to the template as the CMP block (the + Compare button on site pages, the bar of
@@ -47,7 +47,7 @@
   async function page(slug, title, html, seoTitle, seoDesc) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
+    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("compare", "Compare data centers",
     '<p class="dc-kicker">Compare</p><h1>Compare data centers side by side</h1><p class="dc-lead">Pick up to four sites with the <b>+ Compare</b> button on their pages, then line them up here: operator, status, power, AI computing power, cost, water, footprint and the local grid.</p><div class="dc-compare"></div>',
@@ -64,6 +64,6 @@
     { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: compare" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: compare" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

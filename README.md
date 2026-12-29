@@ -1,4 +1,4 @@
-# Only Data Centers
+# ODC Matrix
 
 Every data center we can find, and the giant AI campuses being built, on one map:
 https://onlydatacenters.tenshisystems.com (a native Tenshi CMS site, template `only-data-centers`).

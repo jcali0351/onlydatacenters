@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: FROM SPACE (styles: cms/satellite.css) =====================
+/* ===================== ODC MATRIX: FROM SPACE (styles: cms/satellite.css) =====================
    Sentinel-2 time-lapses of the AI campuses, built by tools/satellite.py into data/sat/ on GitHub and read from there.
      .dc-satgallery   every campus as a card with its own time-lapse, sortable by how much the ground changed
      AI campus records get a "Seen from space" time-lapse above "How it was built" (dc:record from dc.js).

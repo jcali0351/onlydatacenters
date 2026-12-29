@@ -52,7 +52,7 @@ Partes de esta página siguen en inglés.
 ¿Leer este sitio en inglés o en tu idioma?
 Foto:
 Centros de datos e IA, en el mapa
-Only Data Centers
+ODC Matrix
 Donde viven físicamente internet y la inteligencia artificial: # centros de datos en # países en un solo mapa, y los # gigantescos campus de IA que se construyen ahora mismo, con su potencia, chips y costes.
 Explorar el mapa
 centros de datos en el mapa
@@ -69,8 +69,8 @@ Todos los centros de datos de la Tierra
 Abrir el mapa completo
 Los campus de IA
 Por qué importan ahora los centros de datos
-Cada búsqueda, vídeo, mensaje y respuesta de IA se ejecuta en un centro de datos: un edificio lleno de ordenadores, equipos eléctricos y refrigeración. La IA ha desatado la mayor ola de construcción que ha visto el sector, con campus que consumen tanta electricidad como una ciudad. Only Data Centers muestra dónde están, quién los construye y qué necesitan, con fuentes públicas y cada dato enlazado a su origen.
-Dentro de Only Data Centers
+Cada búsqueda, vídeo, mensaje y respuesta de IA se ejecuta en un centro de datos: un edificio lleno de ordenadores, equipos eléctricos y refrigeración. La IA ha desatado la mayor ola de construcción que ha visto el sector, con campus que consumen tanta electricidad como una ciudad. ODC Matrix muestra dónde están, quién los construye y qué necesitan, con fuentes públicas y cada dato enlazado a su origen.
+Dentro de ODC Matrix
 Los # mayores centros de datos de IA del planeta: # GW en funcionamiento hoy y # GW cuando estén terminados, con sus chips, propietarios, costes y cómo se construyeron.
 Ver los campus de IA
 El directorio

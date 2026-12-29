@@ -1,4 +1,4 @@
-/* Only Data Centers: small logos -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: small logos -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-logos.js")).text())
    Adds cms/logos.js and cms/logos.css to the template as the LOGO block (an organisation's small logo before its name in
@@ -40,6 +40,6 @@
   await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["raw.githubusercontent.com"]))], report_only: !!st.report_only });
   say("template block and security");
 
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: small logos" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: small logos" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

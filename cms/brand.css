@@ -1,6 +1,6 @@
-/* ===================== ONLY DATA CENTERS: THE BRAND (the logo on a white header; script: cms/brand.js) =====================
-   The logo artwork is made for white, so the header is white with navy links; the "bold" theme style makes it dark,
-   which these rules undo. Buttons use the logo's blue (#0068E8). The menu (Home ... Contact) folds into the Menu button
+/* ===================== ODC MATRIX: THE BRAND (the logo on a dark header; script: cms/brand.js) =====================
+   The logo is brushed steel and blue gems, made for near-black (#000511), so the header is dark with light links.
+   Buttons use the logo's blue (#0068E8); the header button and the hero's main button wear its steel frame. The menu (Home ... Contact) folds into the Menu button
    below 1380 px (1100 before the Command Center link and the language button), where it would otherwise wrap (Atlas only folds it below 760 px). */
 /* Inter for headings, Source Sans 3 for body copy (both self-hosted in fonts/, SIL Open Font License); html:root beats the theme's own :root fonts */
 @font-face { font-family: "Inter"; src: url("fonts/inter/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -16,21 +16,48 @@
 @font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 html:root { --font-head: "Inter", system-ui, "Segoe UI", Arial, sans-serif; --font-body: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif; }
 body, button, input, select, textarea { font-family: var(--font-body); }
-.style-bold .top, .top.tc-header { background: #fff; border-bottom: 1px solid #E3E9EF; box-shadow: 0 2px 14px rgba(13, 27, 42, .07); backdrop-filter: none; }
-.style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }
-.style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #0068E8; border-bottom-color: #0068E8; background: none; }
-.top .brand { display: flex; align-items: center; flex: none; }
-.top .brand img { height: 54px; width: auto; display: block; }
+.style-bold .top, .top.tc-header { background: linear-gradient(180deg, #020A1C, #000511); border-bottom: 1px solid #12315F; box-shadow: 0 4px 22px rgba(0, 5, 17, .45); backdrop-filter: none; }
+.style-bold .brand, .style-bold .menu a, .style-bold .menu-btn, .top .menu a, .top .menu-btn { color: #E6EEF8; }
+.style-bold .menu a:hover, .style-bold .menu a[aria-current="page"], .top .menu a:hover, .top .menu a[aria-current="page"] { color: #5CB8FF; border-bottom-color: #1E8CFF; background: none; }
+.top :is(a, button):focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.top .brand { position: relative; display: flex; align-items: center; flex: none; }
+.top .brand img { height: 46px; width: auto; display: block; }
+/* a glint of light crosses the logo now and then (only over the artwork: the logo is its own mask) */
+.top .brand::after, .odcm-word::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .75;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, #fff 50%, rgba(255, 255, 255, 0) 56%) 130% 0 / 300% 100% no-repeat;
+  -webkit-mask: url("brand/logo.svg") center / 100% 100% no-repeat; mask: url("brand/logo.svg") center / 100% 100% no-repeat; animation: odcm-glint 9s ease-in-out 1s infinite; }
+@keyframes odcm-glint { 0% { background-position: 130% 0; } 16%, 100% { background-position: -30% 0; } }
+/* the homepage hero's name is the logo's wordmark (cms/brand.js swaps it in; the words stay for readers and search) */
+.odcm-word { position: relative; display: inline-block; width: min(720px, 100%); line-height: 0; vertical-align: top; filter: drop-shadow(0 6px 22px rgba(0, 5, 17, .75)); }
+.odcm-word img { width: 100%; height: auto; display: block; }
+.odcm-word::after { -webkit-mask-image: url("brand/word.svg"); mask-image: url("brand/word.svg"); animation-delay: 1.6s; }
+.odcm-in { animation: odcm-in .7s ease-out both; }
+@keyframes odcm-in { from { opacity: 0; transform: translateY(14px); } }
+/* the steel frame with a light running round it, and the blue gem face, from the logo */
+@property --odcm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes odcm-orbit { to { --odcm-a: 360deg; } }
 .top .menu a { white-space: nowrap; padding-left: 11px; padding-right: 11px; }
-.style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { background: #0068E8; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; margin-left: 12px; align-self: center; }
-.style-bold .top .menu a.btn.tc-cta:hover, .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { background: #0057C2; color: #fff; }
+.style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { color: #fff; border-radius: 8px; padding: 9px 16px; margin-left: 12px; align-self: center; }
+.style-bold .top .menu a.btn.tc-cta:hover, .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { color: #fff; }
+html body .top .menu a.btn.tc-cta, html body main .hero .actions .btn:not(.dc-hero-secondary) { border: 2px solid transparent; animation: odcm-orbit 5s linear infinite; transition: box-shadow .2s, filter .2s;
+  background: linear-gradient(180deg, #1B7DF6 0%, #0068E8 48%, #0058CC 52%, #0064E0 100%) padding-box,
+    conic-gradient(from var(--odcm-a), #7C8CA3, #DDE6F0 8%, #7C8CA3 16%, #5F7089 62%, #38A3FF 82%, #fff 92%, #7C8CA3) border-box;
+  box-shadow: 0 0 16px rgba(0, 104, 232, .45), inset 0 1px 0 rgba(255, 255, 255, .35); }
+html body .top .menu a.btn.tc-cta:hover, html body main .hero .actions .btn:not(.dc-hero-secondary):hover { filter: brightness(1.12); box-shadow: 0 0 28px rgba(30, 140, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .45); }
+@media (prefers-reduced-motion: reduce) {
+  .top .brand::after, .odcm-word::after { display: none; }
+  .odcm-in, html body .top .menu a.btn.tc-cta, html body main .hero .actions .btn:not(.dc-hero-secondary) { animation: none; }
+}
+/* the language button (cms/i18n.css) on the dark bar */
+.top .dc-lang-btn { background: rgba(255, 255, 255, .06); border-color: rgba(147, 180, 224, .4); color: #E6EEF8; }
+.top .dc-lang-btn:hover { border-color: #5CB8FF; color: #5CB8FF; }
 main button[type="submit"], main .btn:not(.dc-more) { background: #0068E8; border-color: #0068E8; color: #fff; }
 main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0057C2; border-color: #0057C2; color: #fff; }
 @media (max-width: 1380px) {
   .top-in { position: relative; }
   .menu-btn { display: block; margin-left: auto; }
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; }
-  .style-bold .menu, .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); border-bottom: 1px solid #E3E9EF; }
+  .style-bold .menu, .menu { background: #020A1C; box-shadow: 0 18px 30px rgba(0, 5, 17, .5); border-bottom: 1px solid #12315F; }
   .menu.open { display: flex; }
   /* the header stays on screen, so the open menu scrolls inside itself when it is taller than what is left of the screen */
   .menu { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
@@ -38,7 +65,13 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
 }
 @media (max-width: 760px) {
-  .top .brand img { height: 38px; }
+  .top .brand img { height: 40px; }
+}
+@media (max-width: 480px) {
+  .top .top-in { gap: 10px; } .top .brand img { height: 34px; } .top .menu-btn { padding: 8px 12px; } .top .dc-lang { margin-left: 0; }
+}
+@media (max-width: 350px) {
+  .top .brand img { height: 27px; } .top .top-in { gap: 7px; }
 }
 /* the homepage hero picture: a light shade so the campus shows, the text kept readable */
 .hero.hero-background { background-image: linear-gradient(180deg, rgba(8, 15, 25, .62) 0%, rgba(8, 15, 25, .30) 42%, rgba(8, 15, 25, .30) 62%, rgba(8, 15, 25, .78) 100%), var(--hero-img);
@@ -53,20 +86,20 @@ html body main .hero .actions .btn.dc-hero-secondary:hover { background: #0068E8
 @media (max-width: 760px) { .hero.hero-background { min-height: 72vh; background-position: 60% 50%; } }
 /* submenus (built by cms/brand.js): hover or click on wide screens, tap to expand in the phone menu */
 .top .dd { position: relative; display: flex; align-items: center; }
-.top .dd-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: -6px; padding: 0; border: 0; border-radius: 6px; background: none; color: #0D1B2A; cursor: pointer; }
-.top .dd-btn:hover, .top .dd-btn:focus-visible { background: #EEF5FF; color: #0068E8; }
+.top .dd-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: -6px; padding: 0; border: 0; border-radius: 6px; background: none; color: #E6EEF8; cursor: pointer; }
+.top .dd-btn:hover, .top .dd-btn:focus-visible { background: rgba(92, 184, 255, .16); color: #5CB8FF; }
 .top .dd-btn svg { transition: transform .15s; }
 .top .dd.open .dd-btn svg { transform: rotate(180deg); }
-.top .dd-menu { display: none; position: absolute; top: calc(100% - 14px); left: 0; z-index: 40; min-width: 230px; padding: 6px; background: #fff; border: 1px solid #E3E9EF; border-radius: 10px; box-shadow: 0 14px 34px rgba(13, 27, 42, .14); }
-.top .dd-menu a { display: block; padding: 9px 12px !important; border: 0 !important; border-radius: 6px; font-size: .92rem; white-space: nowrap; color: #0D1B2A; }
-.top .dd-menu a:hover, .top .dd-menu a[aria-current="page"] { background: #EEF5FF; color: #0068E8; }
+.top .dd-menu { display: none; position: absolute; top: calc(100% - 14px); left: 0; z-index: 40; min-width: 230px; padding: 6px; background: #061330; border: 1px solid #1B3F76; border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 5, 17, .55); }
+.top .dd-menu a { display: block; padding: 9px 12px !important; border: 0 !important; border-radius: 6px; font-size: .92rem; white-space: nowrap; color: #E6EEF8; }
+.top .menu .dd-menu a:hover, .top .menu .dd-menu a[aria-current="page"] { background: rgba(30, 140, 255, .2); color: #8FCFFF; }
 @media (min-width: 1381px) {
   .top .dd:hover .dd-menu, .top .dd:focus-within .dd-menu, .top .dd.open .dd-menu { display: block; }
 }
 @media (max-width: 1380px) {
   .top .dd { flex-wrap: wrap; justify-content: center; }
   .top .dd-btn { margin-left: 0; }
-  .top .dd-menu { position: static; display: none; width: 100%; min-width: 0; margin: 2px 0 6px; box-shadow: none; border: 0; background: #F4F7FA; }
+  .top .dd-menu { position: static; display: none; width: 100%; min-width: 0; margin: 2px 0 6px; box-shadow: none; border: 0; background: #071737; }
   .top .dd.open .dd-menu { display: block; }
   .top .dd-menu a { text-align: center; }
 }

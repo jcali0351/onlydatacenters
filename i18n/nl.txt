@@ -52,7 +52,7 @@ Delen van deze pagina zijn nog in het Engels.
 Deze site in het Engels of in je eigen taal lezen?
 Foto:
 Datacenters en AI, in kaart gebracht
-Only Data Centers
+ODC Matrix
 Waar internet en kunstmatige intelligentie fysiek wonen: # datacenterlocaties in # landen op één kaart, en de # gigantische AI-campussen die nu worden gebouwd, met hun vermogen, chips en kosten.
 Verken de kaart
 datacenterlocaties op de kaart
@@ -69,8 +69,8 @@ Elk datacenter op aarde
 Open de volledige kaart
 De AI-campussen
 Waarom datacenters er nu toe doen
-Elke zoekopdracht, stream, elk bericht en elk AI-antwoord draait in een datacenter: een gebouw vol computers, stroomapparatuur en koeling. AI heeft de grootste bouwgolf ooit in de sector op gang gebracht, met losse campussen die evenveel stroom gebruiken als een stad. Only Data Centers laat zien waar ze staan, wie ze bouwt en wat ze nodig hebben, uit openbare bronnen, met elk feit gekoppeld aan de herkomst.
-In Only Data Centers
+Elke zoekopdracht, stream, elk bericht en elk AI-antwoord draait in een datacenter: een gebouw vol computers, stroomapparatuur en koeling. AI heeft de grootste bouwgolf ooit in de sector op gang gebracht, met losse campussen die evenveel stroom gebruiken als een stad. ODC Matrix laat zien waar ze staan, wie ze bouwt en wat ze nodig hebben, uit openbare bronnen, met elk feit gekoppeld aan de herkomst.
+In ODC Matrix
 De # grootste AI-datacenters ter wereld: # GW nu in bedrijf en # GW als ze klaar zijn, met hun chips, eigenaren, kosten en hoe ze zijn gebouwd.
 Bekijk de AI-campussen
 Het overzicht

@@ -52,7 +52,7 @@ Delar av sidan är fortfarande på engelska.
 Läsa sajten på engelska eller på ditt språk?
 Foto:
 Datacenter och AI, på kartan
-Only Data Centers
+ODC Matrix
 Där internet och artificiell intelligens fysiskt finns: # datacenterplatser i # länder på en karta, och de # jättelika AI-campus som byggs just nu, med effekt, chip och kostnader.
 Utforska kartan
 datacenterplatser på kartan
@@ -69,8 +69,8 @@ Alla datacenter på jorden
 Öppna hela kartan
 AI-campusen
 Varför datacenter spelar roll nu
-Varje sökning, stream, meddelande och AI-svar körs i ett datacenter: en byggnad full av datorer, elutrustning och kylning. AI har satt igång den största byggvåg branschen har sett, med enskilda campus som drar lika mycket el som en stad. Only Data Centers visar var de finns, vem som bygger dem och vad de behöver, från offentliga källor, med varje uppgift länkad till sitt ursprung.
-Inuti Only Data Centers
+Varje sökning, stream, meddelande och AI-svar körs i ett datacenter: en byggnad full av datorer, elutrustning och kylning. AI har satt igång den största byggvåg branschen har sett, med enskilda campus som drar lika mycket el som en stad. ODC Matrix visar var de finns, vem som bygger dem och vad de behöver, från offentliga källor, med varje uppgift länkad till sitt ursprung.
+Inuti ODC Matrix
 Världens # största AI-datacenter: # GW i drift i dag och # GW när de är klara, med chip, ägare, kostnader och hur de byggdes.
 Se AI-campusen
 Katalogen

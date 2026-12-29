@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: CALCULATORS (styles: cms/calc.css) =====================
+/* ===================== ODC MATRIX: CALCULATORS (styles: cms/calc.css) =====================
    Four small tools, each in its own .dc-calc[data-calc] box... but the CMS strips data- attributes, so each has a class:
      .dc-calc-colo    colocation power and cost: racks x kW x utilisation x PUE x price (state prices from EIA, dc/grid.json)
      .dc-calc-gpu     GPU cluster sizer: model size, precision, inference or training, GPU type -> GPUs, servers, racks, power
@@ -157,12 +157,12 @@
     bar.innerHTML = '<button type="button" data-a="copy">Copy results</button><button type="button" data-a="share">Share these figures</button><button type="button" data-a="dl">Download</button><span class="dc-c-msg" role="status"></span>';
     host.appendChild(bar);
     const link = () => { const q = new URLSearchParams(); [...f.elements].forEach((el) => { if (el.name) q.set(el.name, el.value); }); return location.href.split("#")[0] + "#calc-" + id + ":" + q.toString(); };
-    const title = () => { let h = host.previousElementSibling; while (h && !/^H[1-3]$/.test(h.tagName)) h = h.previousElementSibling; return h ? h.textContent.trim() : "Only Data Centers calculator"; };
+    const title = () => { let h = host.previousElementSibling; while (h && !/^H[1-3]$/.test(h.tagName)) h = h.previousElementSibling; return h ? h.textContent.trim() : "ODC Matrix calculator"; };
     const text = () => {
       const ins = [...f.querySelectorAll(".dc-c-f")].filter((l) => !l.hidden).map((l) => { const el = l.querySelector("input,select"); const v = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value; return "  " + l.querySelector("span").textContent + ": " + v; });
       const outs = [...res.querySelectorAll(".dc-c-out > div")].map((d) => "  " + d.querySelector("b").textContent + " " + d.textContent.slice(d.querySelector("b").textContent.length).trim());
       const note = [...res.querySelectorAll(".dc-small")].map((p) => p.textContent.trim()).join(" ");
-      return title() + "\n\nInputs\n" + ins.join("\n") + "\n\nResults\n" + outs.join("\n") + (note ? "\n\n" + note : "") + "\n\n" + link() + "\nOnly Data Centers · estimates for illustration only";
+      return title() + "\n\nInputs\n" + ins.join("\n") + "\n\nResults\n" + outs.join("\n") + (note ? "\n\n" + note : "") + "\n\n" + link() + "\nODC Matrix · estimates for illustration only";
     };
     const say = (t) => { const s = bar.querySelector(".dc-c-msg"); s.textContent = t; clearTimeout(s._t); s._t = setTimeout(() => (s.textContent = ""), 2500); };
     const copy = (t, ok) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say(ok), () => { window.prompt("Copy this:", t); });

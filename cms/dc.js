@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS (styles: cms/dc.css at the end of style.css) =====================
+/* ===================== ODC MATRIX (styles: cms/dc.css at the end of style.css) =====================
    Blocks, found by class (the CMS strips data- attributes from custom HTML):
      .dc-stats      headline numbers (summary.json)
      .dc-map        the world map of every site; filters by search, country, operator, AI campuses, status
@@ -311,7 +311,7 @@
         const s = recs.find((x) => x.id === id) || {};
         const e = r.ai ? ai.find((x) => x.slug === s.ai) : null;
         const where = place(D, r);
-        document.title = r.name + ": " + (r.ai ? "AI data center" : "data center") + " in " + where + " | Only Data Centers";
+        document.title = r.name + ": " + (r.ai ? "AI data center" : "data center") + " in " + where + " | ODC Matrix";
         const meta = $('meta[name="description"]');
         const desc = r.name + (r.op ? ", operated by " + r.op + "," : "") + " is " + (r.ai ? "an AI data center campus" : "a data center") + " in " + where + "." +
           (e && e.power_mw_planned ? " Planned power: " + mw(e.power_mw_planned) + "." : "");
@@ -384,7 +384,7 @@
           ev("Water risk", "WRI Aqueduct 4.0", "Modelled for the river basin, not this site's own use", "Modelled", "mid") +
           ev("Grid mix and prices", r.cc === "US" ? "U.S. Energy Information Administration" : "Ember via Our World in Data", "Official statistics for the state or country", "High", "high") +
           ev("Cooling, redundancy, certifications, utility connection", "—", "Not in our sources", "Unknown", "none") + "</tbody></table></div>" +
-          '<ul class="fp-dates"><li><span>Independently verified by Only Data Centers</span><b>No</b></li><li><span>Catalogue built</span><b>' + esc(D.sum.updated || "—") + '</b></li><li class="fp-osm-edit" hidden><span>Last edited in OpenStreetMap</span><b></b></li><li><span>Location precision</span><b>' + (r.approx ? "Approximate" : "Exact") + "</b></li></ul>";
+          '<ul class="fp-dates"><li><span>Independently verified by ODC Matrix</span><b>No</b></li><li><span>Catalogue built</span><b>' + esc(D.sum.updated || "—") + '</b></li><li class="fp-osm-edit" hidden><span>Last edited in OpenStreetMap</span><b></b></li><li><span>Location precision</span><b>' + (r.approx ? "Approximate" : "Exact") + "</b></li></ul>";
         const corr = "contact.html?subject=" + encodeURIComponent("Correction: " + r.name + " (" + fid + ")");
         host.innerHTML =
           '<nav class="dc-crumbs"><a href="directory.html">Directory</a> / <a href="' + placeUrl(r.cc) + '">' + esc(cname(D, r.cc)) + "</a>" +
@@ -619,7 +619,7 @@
     load().then((D) => {
       const list = D.rows.filter((r) => r.cc === cc && (!st || r.st === st) && (!county || r.county === county));
       const nm = county ? county + ", " + (US[st] || st) : st ? (cc === "US" ? US[st] || st : st) + (cc === "US" ? "" : ", " + cname(D, cc)) : cname(D, cc);
-      document.title = "Data centers in " + nm + " | Only Data Centers";
+      document.title = "Data centers in " + nm + " | ODC Matrix";
       const meta = $('meta[name="description"]'); if (meta) meta.setAttribute("content", list.length + " data center sites in " + nm + " on a map, with their operators, size and the AI campuses being built.");
       const ops = {}; list.forEach((r) => { if (r.op) ops[r.op] = (ops[r.op] || 0) + 1; });
       const topOps = Object.entries(ops).sort((a, b) => b[1] - a[1]).slice(0, 10);

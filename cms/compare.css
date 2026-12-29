@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: COMPARE (script: cms/compare.js) ===================== */
+/* ===================== ODC MATRIX: COMPARE (script: cms/compare.js) ===================== */
 .dc-cmpbtn { margin-top: .9rem; font: inherit; font-weight: 700; font-size: .9rem; padding: .5rem 1rem; border-radius: 8px; border: 1px solid #0068E8; background: #fff; color: #0068E8; cursor: pointer; }
 .dc-cmpbtn:hover { background: #EEF5FF; } .dc-cmpbtn.on { background: #0068E8; color: #fff; }
 .dc-cmpbtn:focus-visible, .dc-cmpbar button:focus-visible, .dc-cmpbar a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }

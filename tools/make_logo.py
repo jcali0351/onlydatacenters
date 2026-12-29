@@ -1,74 +1,59 @@
-"""The Only Data Centers logo (img/brand/source.webp, the owner's artwork) -> web files in img/brand/.
+"""The ODC Matrix logo (img/brand/source.webp, the owner's artwork on near-black) -> web files in img/brand/.
 
-The artwork is on white. Its "ONLY" letters are pale blue-grey (about 226-245), not white (254), so only near-white pixels
-are keyed out: min(R,G,B) >= 252 becomes clear, 238-252 fades, darker stays. That keeps the letters, the blue wordmark,
-the glowing towers and ring, and drops the page white, so the logo sits on the dark navy header.
-Outputs: logo.png (cropped, transparent), logo-600.png, icon-512.png / icon-180.png / icon-32.png (the towers and ring,
-square; 180 on navy for Apple), favicon.svg (icon-512 inside), og.png (1200 x 630 on white for link previews),
-preview-dark.png (to check by eye). Run: python tools/make_logo.py
+The flat background is keyed out (including the holes in O, D, A and R), the silver "ODC" and blue "MATRIX" are closed up,
+and the emblem sits a small gap before the words: any closer and it reads as "MODC". The silver needs a dark background,
+so the site header is dark (cms/brand.css).
+Outputs: logo.png / logo-600.png / logo.svg (emblem and words), word.svg (the words, for the homepage hero),
+icon-512 / 180 / 32.png and favicon.svg (the emblem), og.png (1200 x 630 link preview). Run: python tools/make_logo.py
 """
 import base64, io, os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage as nd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "img", "brand")
-NAVY = (13, 27, 42)
+BG = (0, 5, 17)
+A = np.asarray(Image.open(os.path.join(B, "source.webp")).convert("RGB")).astype(int)
+d = np.abs(A - np.array(BG)).max(2)
+lab, n = nd.label(d < 20)
+clear = lab == lab[3, 3]
+sizes = nd.sum(d < 20, lab, range(n + 1))
+for i in range(1, n + 1):
+    if sizes[i] > 400 and i != lab[3, 3] and np.where(lab == i)[1].min() > 505:
+        clear |= lab == i                                   # the holes in the letters
+near = nd.binary_dilation(clear, iterations=2)
+alpha = np.where(clear, 0, np.where(near, np.clip((d - 14) / 46, 0, 1), 1.0))
+art = np.dstack([A, (alpha * 255).round()]).astype("uint8")
 
-src = Image.open(os.path.join(B, "source.webp")).convert("RGB")
-a = np.asarray(src).astype(np.float32)
-mn = a.min(axis=2)
-alpha = np.clip((252.0 - mn) / 14.0, 0, 1)
-rgba = np.dstack([a, alpha * 255]).astype(np.uint8)
-im = Image.fromarray(rgba, "RGBA")
+emblem = Image.fromarray(art).crop((50, 122, 478, 550))
+word = art[231:427, 505:1963]
+word = Image.fromarray(np.concatenate([word[:, :531], word[:, 548:]], axis=1))
+GAP = 40
+logo = Image.new("RGBA", (428 + GAP + word.width, 428))
+logo.paste(emblem, (0, 0)); logo.paste(word, (428 + GAP, 116))
 
-def crop(img, pad=8):
-    al = np.asarray(img)[:, :, 3]
-    ys, xs = np.where(al > 24)
-    x0, x1, y0, y1 = max(0, xs.min() - pad), min(img.width, xs.max() + pad), max(0, ys.min() - pad), min(img.height, ys.max() + pad)
-    return img.crop((x0, y0, x1, y1))
+path = lambda f: os.path.join(B, f)
+fit = lambda im, w: im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+def svg(im, name, title):
+    """The CMS template only takes text files, so the picture goes inside an SVG."""
+    buf = io.BytesIO(); im.save(buf, "WEBP", quality=90, method=6)
+    open(path(name), "w", encoding="utf-8", newline="\n").write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {im.width} {im.height}" width="{im.width}" height="{im.height}"><title>{title}</title>'
+        f'<image width="{im.width}" height="{im.height}" href="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"/></svg>')
 
-logo = crop(im)
-logo.save(os.path.join(B, "logo.png"), optimize=True)
-w600 = logo.resize((600, round(logo.height * 600 / logo.width)), Image.LANCZOS)
-w600.save(os.path.join(B, "logo-600.png"), optimize=True)
-print("logo", logo.size, "-> 600 x", w600.height)
+logo.save(path("logo.png"), optimize=True)
+fit(logo, 600).save(path("logo-600.png"), optimize=True)
+svg(fit(logo, 800), "logo.svg", "ODC Matrix")
+svg(fit(word, 1280), "word.svg", "ODC Matrix")
+for s in (512, 32):
+    fit(emblem, s).save(path(f"icon-{s}.png"), optimize=True)
+apple = Image.new("RGB", (180, 180), BG); e = fit(emblem, 156); apple.paste(e, (12, 12), e); apple.save(path("icon-180.png"), optimize=True)
+svg(fit(emblem, 128), "favicon.svg", "ODC Matrix")
 
-# the towers and ring: the left part of the artwork, up to where the wordmark starts
-icon = crop(im.crop((0, 0, 712, im.height)), pad=4)
-side = max(icon.size)
-sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-sq.paste(icon, ((side - icon.width) // 2, (side - icon.height) // 2), icon)
-for n in (512, 32):
-    sq.resize((n, n), Image.LANCZOS).save(os.path.join(B, f"icon-{n}.png"), optimize=True)
-apple = Image.new("RGBA", (180, 180), (255, 255, 255, 255))
-small = sq.resize((160, 160), Image.LANCZOS)
-apple.paste(small, (10, 10), small)
-apple.convert("RGB").save(os.path.join(B, "icon-180.png"), optimize=True)
-buf = io.BytesIO(); sq.resize((128, 128), Image.LANCZOS).save(buf, "WEBP", quality=90, method=6)
-open(os.path.join(B, "favicon.svg"), "w", encoding="utf-8").write(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><image width="128" height="128" href="data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode() + '"/></svg>')
-
-# link preview: the original artwork, on white, 1200 x 630
-og = Image.new("RGB", (1200, 630), (255, 255, 255))
-art = crop(Image.fromarray(np.dstack([a, (mn < 250) * 255]).astype(np.uint8), "RGBA"), pad=20).convert("RGB")
-s = min(1100 / art.width, 520 / art.height)
-art = art.resize((round(art.width * s), round(art.height * s)), Image.LANCZOS)
-og.paste(art, ((1200 - art.width) // 2, (630 - art.height) // 2))
-og.save(os.path.join(B, "og.png"), optimize=True)
-
-# the header logo for the template: the CMS only takes text files there, so an 800 px WebP goes inside an SVG
-w800 = logo.resize((800, round(logo.height * 800 / logo.width)), Image.LANCZOS)
-buf = io.BytesIO(); w800.save(buf, "WEBP", quality=90, method=6)
-open(os.path.join(B, "logo.svg"), "w", encoding="utf-8").write(
-    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w800.width} {w800.height}" width="{w800.width}" height="{w800.height}">'
-    f'<title>Only Data Centers</title><image width="{w800.width}" height="{w800.height}" href="data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode() + '"/></svg>')
-
-# a check on the white header
-pv = Image.new("RGBA", (w600.width + 40, w600.height + 40), (255, 255, 255, 255))
-pv.paste(w600, (20, 20), w600)
-pv.convert("RGB").save(os.path.join(B, "preview-white.png"))
-if os.path.exists(os.path.join(B, "preview-dark.png")):
-    os.remove(os.path.join(B, "preview-dark.png"))
-for f in sorted(os.listdir(B)):
-    print(f, round(os.path.getsize(os.path.join(B, f)) / 1024), "KB")
+og = Image.new("RGB", (1200, 630), BG)
+glow = Image.new("RGB", og.size, (0, 0, 0)); ImageDraw.Draw(glow).ellipse((150, 90, 1050, 540), fill=(0, 42, 110))
+og = Image.fromarray(np.clip(np.asarray(og).astype(int) + np.asarray(glow.filter(ImageFilter.GaussianBlur(120))), 0, 255).astype("uint8"))
+l = fit(logo, 1040); og.paste(l, (80, (630 - l.height) // 2), l); og.save(path("og.png"), optimize=True)
+pv = Image.new("RGB", (640, 180), BG); s = fit(logo, 600); pv.paste(s, (20, 20), s); pv.save(path("preview-dark.png"))
+for f in sorted(os.listdir(B)): print(f, round(os.path.getsize(path(f)) / 1024), "KB")

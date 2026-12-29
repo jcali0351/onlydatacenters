@@ -1,4 +1,4 @@
-/* Only Data Centers: refresh the template's code from a commit -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: refresh the template's code from a commit -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-refresh.js")).text())
    Rebuilds site.js and style.css as Atlas + cms/dc.* and then every labelled feature block from its cms/ file, in the order
@@ -32,9 +32,11 @@
     // blocks this script knows that the template doesn't have yet are added at the end
     const have = new Set([...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\//g)].map((m) => m[1]));
     for (const [name, file] of Object.entries(FILES)) if (!have.has(name)) parts.push("/* " + name + "-START */\n" + await raw("cms/" + file + "." + ext) + "\n/* " + name + "-END */");
-    await api("PUT", "/api/templates/" + TPL + "/file", { path, text: parts.join("\n") + "\n" });
+    // the 3D builder's file may still carry the site's old name (Only Data Centers): it goes out as ODC Matrix
+    const text = parts.join("\n").replaceAll("Only Data" + " Centers", "ODC Matrix").replaceAll("ONLY DATA" + " CENTERS", "ODC MATRIX") + "\n";
+    await api("PUT", "/api/templates/" + TPL + "/file", { path, text });
     say(path + ": base + " + (parts.length - 1) + " blocks");
   }
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + O.siteId + "/deploy", { note: "Only Data Centers: code refresh" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + O.siteId + "/deploy", { note: "ODC Matrix: code refresh" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

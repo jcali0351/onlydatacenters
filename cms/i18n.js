@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: LANGUAGES (styles: cms/i18n.css) =====================
+/* ===================== ODC MATRIX: LANGUAGES (styles: cms/i18n.css) =====================
    A language menu in the header, and the page translated in place from our own dictionaries (dc/i18n/<code>.json,
    made by tools/build_i18n.py from i18n/<code>.json). No third party sees the page.
    How: every text node, placeholder, aria-label and title is looked up as it stands in English (spaces collapsed); if that

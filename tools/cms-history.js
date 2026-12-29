@@ -1,4 +1,4 @@
-/* Only Data Centers: "A history of data centers, the cloud and AI" -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: "A history of data centers, the cloud and AI" -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true, refresh: false };
      eval(await (await fetch(ODC.raw + "tools/cms-history.js")).text())
    Writes history.html (kept if edited in the CMS unless refresh), adds a card on the AI hub and a footer link.
@@ -85,7 +85,7 @@
   let id = P.history, isNew = !id;
   if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title: "History", slug: "history" })).id; P.history = id; }
   if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title: "History", blocks: [nb("html", { html })], in_menu: false,
-    seo_title: "A history of data centers, the cloud and AI, 1946 to today | Only Data Centers",
+    seo_title: "A history of data centers, the cloud and AI, 1946 to today | ODC Matrix",
     seo_description: "From ENIAC's room of vacuum tubes to gigawatt AI campuses: the history of data centers, the internet and cloud computing, and artificial intelligence, with photos and a timeline." });
   say("history page " + id);
 
@@ -101,6 +101,6 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const col = (ch.footer.columns || []).find((c) => c.heading === "The AI hub");
   if (col && !col.links.some((l) => l.link === "history")) { col.links.splice(1, 0, { label: "History", link: "history" }); await api("PUT", "/api/sites/" + sid + "/chrome", ch); say("footer link"); }
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: history of data centers, the cloud and AI" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: history of data centers, the cloud and AI" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

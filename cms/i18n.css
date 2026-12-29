@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: LANGUAGES (script: cms/i18n.js) ===================== */
+/* ===================== ODC MATRIX: LANGUAGES (script: cms/i18n.js) ===================== */
 .dc-lang { position: relative; display: inline-flex; align-items: center; flex: none; margin-left: .5rem; }
 .dc-lang-btn { display: inline-flex; align-items: center; gap: .3rem; font: inherit; font-size: .85rem; font-weight: 700; padding: .4rem .6rem; border-radius: 8px;
   border: 1px solid rgba(0, 40, 112, .2); background: #fff; color: #002870; cursor: pointer; line-height: 1; }

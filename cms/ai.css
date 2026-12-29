@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE AI HUB (script: cms/ai.js) ===================== */
+/* ===================== ODC MATRIX: THE AI HUB (script: cms/ai.js) ===================== */
 .ai-chart svg, .dc-fig svg { width: 100%; height: auto; display: block; background: #0D1B2A; border-radius: 12px; }
 .ai-chart { margin: .5rem 0; }
 .ai-chart .grid { stroke: #1E3448; } .ai-chart .ylb, .ai-chart .xlb { fill: #9FB3C6; font-size: 11px; } .ai-chart .ylb { text-anchor: end; } .ai-chart .xlb { text-anchor: middle; }

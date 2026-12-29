@@ -1,4 +1,4 @@
-/* Only Data Centers: the explainer pages -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: the explainer pages -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-learn.js")).text())
    1. the template blocks EXPL (cms/explore.*), GUIDE (cms/guide.*) and WHY (cms/why.*), and dc/why.json
@@ -46,7 +46,7 @@
   async function page(slug, title, html, seoTitle, seoDesc) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
+    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
     say("page: " + slug + (isNew ? " (new)" : O.refresh ? " (rewritten)" : " (kept)"));
   }
   await page("what-runs-here", "What runs here?",
@@ -101,6 +101,6 @@
   cols.splice(ab < 0 ? cols.length : ab, 0, LEARN); ch.footer.columns = cols;
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer links");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: explainers, field guide, why here" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: explainers, field guide, why here" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

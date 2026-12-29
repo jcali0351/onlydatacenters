@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: PHOTOS (styles: cms/photos.css) =====================
+/* ===================== ODC MATRIX: PHOTOS (styles: cms/photos.css) =====================
    Freely licensed photos from Wikimedia Commons, placed on pages by dc/photos.json (tools/commons_photos.py from
    data/photo_picks.json): each page lists where its photos go, either "top" (under the title and lead) or after the first
    paragraph that follows a heading with that text; site records get theirs under the title (dc:record from dc.js).

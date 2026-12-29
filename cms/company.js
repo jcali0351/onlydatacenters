@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: COMPANY PAGES (styles: cms/company.css) =====================
+/* ===================== ODC MATRIX: COMPANY PAGES (styles: cms/company.css) =====================
    The company pages (<op>-data-centers.html from tools/build_pages.py) carry their spending and AI campuses as text.
    This adds the latest headlines that name the company (data/news/news.json on GitHub, refreshed twice a day), above the map. */
 (function () {

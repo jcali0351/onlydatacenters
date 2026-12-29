@@ -1,4 +1,4 @@
-/* Only Data Centers: the Command Center, map layers, the headline ticker, more calculators and 14 languages -> Tenshi CMS.
+/* ODC Matrix: the Command Center, map layers, the headline ticker, more calculators and 14 languages -> Tenshi CMS.
    Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-upgrade.js")).text())
@@ -54,7 +54,7 @@
   if (!P.command) {
     const id = (await api("POST", "/api/sites/" + sid + "/pages", { title: "Command Center", slug: "command" })).id; P.command = id;
     await api("PATCH", "/api/pages/" + id, { title: "Command Center", in_menu: false, blocks: [nb("html", { html: '<div class="dc-cc"></div>' })],
-      seo_title: "Command Center: the data center industry on one screen | Only Data Centers",
+      seo_title: "Command Center: the data center industry on one screen | ODC Matrix",
       seo_description: "Every data center site, the AI campuses being built, the AI power coming online next, the biggest operators and today's news, on one live dashboard." });
     say("page: command (new)");
   } else say("page: command (kept)");
@@ -103,6 +103,6 @@
   if (ex && !hasCmd(ex.links)) { if (ex.links.length < 10) ex.links.splice(1, 0, { label: "Command Center", link: "command" }); else say("footer: Explore is full (10 links), Command Center left out"); }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
 
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: Command Center, map layers, ticker, calculators, 14 languages" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: Command Center, map layers, ticker, calculators, 14 languages" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

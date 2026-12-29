@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Data center map | Only Data Centers</title>
-<!-- Only Data Centers: the embeddable map (template file embed/map.html; the CMS lets other https sites frame embed/ pages).
+<title>Data center map | ODC Matrix</title>
+<!-- ODC Matrix: the embeddable map (template file embed/map.html; the CMS lets other https sites frame embed/ pages).
      ?cc=US&st=VA&county=Loudoun%20County  ?op=Equinix  ?ai=1 (AI campuses only)  &title=...  Every pin links to its page. -->
 <link rel="stylesheet" href="../vendor/leaflet.css">
 <style>
@@ -14,9 +14,9 @@
   @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3/source-sans-3-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
   html, body { margin: 0; height: 100%; font: 15px/1.35 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; color: #0D1B2A; background: #fff; }
   .bar b { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
-  .bar { position: absolute; z-index: 1000; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem; background: rgba(255,255,255,.94); border-bottom: 1px solid #DCE3EA; }
+  .bar { position: absolute; z-index: 1000; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem; background: #000511; color: #fff; border-bottom: 1px solid #12315F; }
   .bar b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar span { color: #5B6B7B; font-size: 12px; white-space: nowrap; }
+  .bar span { color: #A9BBD1; font-size: 12px; white-space: nowrap; }
   .bar a { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: .35rem; color: #0068E8; font-weight: 700; font-size: 12px; text-decoration: none; }
   .bar a img { height: 20px; }
   #map { position: absolute; inset: 0; }
@@ -28,7 +28,7 @@
 </head>
 <body>
 <div id="map"><div class="msg">Loading the map…</div></div>
-<div class="bar"><b id="t">Data centers</b><span id="n"></span><a id="home" href="https://onlydatacenters.tenshisystems.com/" target="_blank" rel="noopener"><img src="../brand/logo.svg" alt="Only Data Centers"></a></div>
+<div class="bar"><b id="t">Data centers</b><span id="n"></span><a id="home" href="https://onlydatacenters.tenshisystems.com/" target="_blank" rel="noopener"><img src="../brand/logo.svg" alt="ODC Matrix"></a></div>
 <script src="../vendor/leaflet.js"></script>
 <script>
 (function () {
@@ -50,7 +50,7 @@
     var title = P.get("title") || ((ai ? "AI data center campuses" : op ? op + " data centers" : "Data centers") + (op && !cc ? "" : " in " + place));
     document.getElementById("t").textContent = title;
     document.getElementById("n").textContent = fmt(rows.length) + (rows.length === 1 ? " site" : " sites");
-    document.title = title + " | Only Data Centers";
+    document.title = title + " | ODC Matrix";
     // the full view of the same selection on the site
     var full = op && pages.company[op] ? pages.company[op] : county && pages.county[st + "|" + county] ? pages.county[st + "|" + county] :
       st && cc === "US" && pages.state[st] ? pages.state[st] : cc && pages.country[cc] ? pages.country[cc] : ai ? "ai.html" : "map.html";
@@ -58,7 +58,7 @@
     var box = document.getElementById("map"); box.innerHTML = "";
     var m = L.map(box, { scrollWheelZoom: false, worldCopyJump: true, attributionControl: true }).setView([30, 0], 2);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18,
-      attribution: '<a href="' + SITE + '" target="_blank" rel="noopener">Only Data Centers</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(m);
+      attribution: '<a href="' + SITE + '" target="_blank" rel="noopener">ODC Matrix</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(m);
     var g = L.featureGroup();
     rows.forEach(function (r) {
       var isAi = r[c.flags].indexOf("a") >= 0, url = SITE + (pages.site[r[c.id]] || "site.html?id=" + encodeURIComponent(r[c.id]));

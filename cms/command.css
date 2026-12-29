@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE COMMAND CENTER (script: cms/command.js) ===================== */
+/* ===================== ODC MATRIX: THE COMMAND CENTER (script: cms/command.js) ===================== */
 .dc-cc { --cc-bg: #07111F; --cc-panel: #0C1A2E; --cc-line: rgba(125, 187, 255, .16); --cc-ink: #E6EEF7; --cc-dim: #93A6BC; --cc-blue: #3B8CFF;
   color: var(--cc-ink); background: radial-gradient(1200px 500px at 15% -10%, rgba(0, 104, 232, .25), transparent 60%), var(--cc-bg);
   border-radius: 16px; padding: clamp(1rem, 2.5vw, 2rem); margin: 0 0 1rem; }

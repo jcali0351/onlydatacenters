@@ -1,4 +1,4 @@
-/* Only Data Centers: the methodology page -> Tenshi CMS (window.ODC = { raw, siteId: 218, deploy, refresh }; eval this file).
+/* ODC Matrix: the methodology page -> Tenshi CMS (window.ODC = { raw, siteId: 218, deploy, refresh }; eval this file).
    Linked from the "Last updated" line on every generated page and from the footer. */
 (async () => {
   const O = Object.assign({ deploy: true, refresh: false }, window.ODC || {});
@@ -11,7 +11,7 @@
   const P = {};
   (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; });
   const S = await (await fetch(O.raw + "data/site/summary.json", { cache: "no-store" })).json();
-  const html = '<div class="ai-read"><p class="dc-kicker">About the data</p><h1>How Only Data Centers is built</h1>' +
+  const html = '<div class="ai-read"><p class="dc-kicker">About the data</p><h1>How ODC Matrix is built</h1>' +
     '<p class="dc-lead">Every number on this site comes from a public source, and every record links to where it came from. This page explains what we include, how we put it together, how often it changes and how to tell us when something is wrong.</p>' +
     "<h2>What is in the catalogue</h2><ul>" +
     "<li><b>" + S.total.toLocaleString("en-US") + " data center sites in " + S.countries.length + " countries</b>, from OpenStreetMap: every feature tagged as a data center (telecom=data_center or building=data_center). Buildings of one campus that sit within 300 m of each other and share an operator, or have no name or operator, are joined into one site.</li>" +
@@ -32,8 +32,8 @@
   let id = P.methodology, isNew = !id;
   if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title: "Methodology", slug: "methodology" })).id; }
   if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title: "Methodology", blocks: [nb("html", { html })], in_menu: false,
-    seo_title: "How Only Data Centers is built: sources, method and corrections | Only Data Centers",
-    seo_description: "Where every number on Only Data Centers comes from, how sites are merged, how often the data changes, what confidence labels mean and how to send corrections." });
+    seo_title: "How ODC Matrix is built: sources, method and corrections | ODC Matrix",
+    seo_description: "Where every number on ODC Matrix comes from, how sites are merged, how often the data changes, what confidence labels mean and how to send corrections." });
   say("methodology page " + id);
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const col = (ch.footer.columns || []).find((c) => c.heading === "About");
@@ -42,6 +42,6 @@
   if (ex && !ex.links.some((l) => l.link === "companies")) ex.links.push({ label: "Companies", link: "companies" });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer: Methodology, Companies");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: methodology" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: methodology" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE COMMAND CENTER (styles: cms/command.css) =====================
+/* ===================== ODC MATRIX: THE COMMAND CENTER (styles: cms/command.css) =====================
    One block, .dc-cc: the whole industry on one screen.
      headline numbers · a dark world map (every site, AI campuses sized by power, proposed projects from the news)
      · the latest headlines · AI power coming online next (Epoch AI's projections) · where the AI power is going, by country,

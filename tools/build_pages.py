@@ -97,7 +97,7 @@ def shell():
 def page(sh, f, title, desc, body, ld=None, image=None):
     s, m = sh
     head = (f"<title>{E(title)}</title>\n<meta name=\"description\" content=\"{E(desc)}\">\n<link rel=\"canonical\" href=\"{BASE}{f}\">\n"
-            f"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"{E(title.replace(' | Only Data Centers', ''))}\">\n"
+            f"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"{E(title.replace(' | ODC Matrix', ''))}\">\n"
             f"<meta property=\"og:description\" content=\"{E(desc)}\">\n<meta property=\"og:url\" content=\"{BASE}{f}\">\n"
             + (f"<meta property=\"og:image\" content=\"{E(image)}\">\n" if image else "")
             + "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
@@ -202,7 +202,7 @@ def site_page(r, s, cx, e, G, N, near, cname):
            "geo": {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lon"]},
            "address": {"@type": "PostalAddress", "addressLocality": (cx.get("town") or {}).get("name", ""), "addressRegion": stname or "", "addressCountry": r["cc"]}},
           bc_ld(items)]
-    return f'{r["name"]}: {kind} in {where} | Only Data Centers', desc, body, ld
+    return f'{r["name"]}: {kind} in {where} | ODC Matrix', desc, body, ld
 
 # ------------------------------------------------------------------ place and company pages
 def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None, gkey=None):
@@ -217,7 +217,7 @@ def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None,
     if sub:
         body += sub
     body += f"<h2>Every site ({len(rows):,})</h2>" + site_list(rows, N) + "</div>" + updated()
-    return f"Data centers in {title_place}: map and directory | Only Data Centers", desc, body, [bc_ld(items)]
+    return f"Data centers in {title_place}: map and directory | ODC Matrix", desc, body, [bc_ld(items)]
 
 # ------------------------------------------------------------------ company profiles
 # names a company goes by in Epoch AI's campus data and in the news, beyond its operator name on the site
@@ -361,14 +361,14 @@ def main():
         body = crumbs(items[:-1] + [(op, None)]) + f'<div class="dc-company" data-op="{E(op)}" data-alias="{E("|".join(sorted(ALIAS.get(op, set()))))}"><header class="dc-head"><p class="dc-kicker">Company</p><h1>{E(op)} data centers</h1><p class="dc-lead">{E(intro)}</p></header>' \
             + sub + money_html(op, co) + ai_html(op, ai, N) + f'<h2>Map</h2><div class="dc-map" data-op="{E(op)}"></div><h2>Every site ({len(lst):,})</h2>' + site_list(lst, N) + "</div>" + updated()
         desc = f"Every {op} data center we can find: {len(lst):,} sites in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}, on a map with their power and location."
-        files[f] = page(sh, f, f"{op} data centers: locations and map | Only Data Centers", desc, body,
+        files[f] = page(sh, f, f"{op} data centers: locations and map | ODC Matrix", desc, body,
                         [{"@context": "https://schema.org", "@type": "Organization", "name": op, "url": BASE + f}, bc_ld(items)])
     # the companies index
     ops = collections.Counter(r["operator"] for r in rows if r["operator"] in N["company"])
     body = crumbs([("Home", "index.html"), ("Companies", None)]) + '<header class="dc-head"><p class="dc-kicker">Directory</p><h1>Data center companies</h1>' \
         f'<p class="dc-lead">{len(ops):,} companies that run two or more of the sites in our catalogue, from the cloud giants to local operators.</p></header>' \
         + race_html(N) + '<h2>Every company</h2><p class="dc-chips">' + "".join(f'<a href="{N["company"][o]}">{E(o)} <b>{n}</b></a>' for o, n in ops.most_common()) + "</p>" + updated()
-    files["companies.html"] = page(sh, "companies.html", "Data center companies and operators | Only Data Centers",
+    files["companies.html"] = page(sh, "companies.html", "Data center companies and operators | ODC Matrix",
                                    f"{len(ops):,} data center companies and operators, each with its sites on a map.", body, [bc_ld([("Home", "index.html"), ("Companies", "companies.html")])])
     for f, h in files.items():
         open(os.path.join(OUT, f), "w", encoding="utf-8").write(h)

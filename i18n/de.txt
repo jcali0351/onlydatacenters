@@ -52,7 +52,7 @@ Teile dieser Seite sind noch auf Englisch.
 Diese Website auf Englisch oder in Ihrer Sprache lesen?
 Foto:
 Rechenzentren und KI, kartiert
-Only Data Centers
+ODC Matrix
 Wo das Internet und die künstliche Intelligenz physisch zu Hause sind: # Rechenzentrumsstandorte in # Ländern auf einer Karte und die # riesigen KI-Campusse, die gerade gebaut werden, mit Leistung, Chips und Kosten.
 Karte erkunden
 Rechenzentrumsstandorte auf der Karte
@@ -69,8 +69,8 @@ Alle Rechenzentren der Erde
 Vollständige Karte öffnen
 Die KI-Campusse
 Warum Rechenzentren gerade jetzt wichtig sind
-Jede Suche, jeder Stream, jede Nachricht und jede KI-Antwort läuft in einem Rechenzentrum: einem Gebäude voller Computer, Stromtechnik und Kühlung. Die KI hat die größte Bauwelle ausgelöst, die die Branche je erlebt hat, mit einzelnen Campussen, die so viel Strom brauchen wie eine Stadt. Only Data Centers zeigt, wo sie stehen, wer sie baut und was sie brauchen, aus öffentlichen Quellen, jede Angabe mit ihrer Herkunft verlinkt.
-Einblick in Only Data Centers
+Jede Suche, jeder Stream, jede Nachricht und jede KI-Antwort läuft in einem Rechenzentrum: einem Gebäude voller Computer, Stromtechnik und Kühlung. Die KI hat die größte Bauwelle ausgelöst, die die Branche je erlebt hat, mit einzelnen Campussen, die so viel Strom brauchen wie eine Stadt. ODC Matrix zeigt, wo sie stehen, wer sie baut und was sie brauchen, aus öffentlichen Quellen, jede Angabe mit ihrer Herkunft verlinkt.
+Einblick in ODC Matrix
 Die # größten KI-Rechenzentren der Welt: # GW heute in Betrieb und # GW nach Fertigstellung, mit Chips, Eigentümern, Kosten und Baugeschichte.
 KI-Campusse ansehen
 Das Verzeichnis

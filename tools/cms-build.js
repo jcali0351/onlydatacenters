@@ -1,4 +1,4 @@
-/* Only Data Centers -> Tenshi CMS. Run in a tab signed in to the CMS (cms.tenshisystems.com):
+/* ODC Matrix -> Tenshi CMS. Run in a tab signed in to the CMS (cms.tenshisystems.com):
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", deploy: true };   // add siteId once the site exists
      eval(await (await fetch(ODC.raw + "tools/cms-build.js")).text())
    Progress: window.ODC_LOG, window.ODC_DONE. Safe to run again: pages someone has edited in the CMS keep their text
@@ -25,7 +25,7 @@
   // 1. the template: Atlas + our styles and script, Leaflet, the catalogue
   const TPL = "only-data-centers";
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
-  if (!(await (await fetch("/templates")).text()).includes('/templates/' + TPL + '"')) say("template " + (await api("POST", "/api/templates", { name: "Only Data Centers", from: "atlas" })).id);
+  if (!(await (await fetch("/templates")).text()).includes('/templates/' + TPL + '"')) say("template " + (await api("POST", "/api/templates", { name: "ODC Matrix", from: "atlas" })).id);
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   // keep any labelled feature blocks (/* NAME-START */ ... /* NAME-END */) other sessions added to the template
   const withBlocks = async (path, base) => {
@@ -43,7 +43,7 @@
   const files = ["points.json", "summary.json", "ai.json", "grid.json"].concat(S.countries.map((c) => "sites/" + c[0] + ".json"), S.countries.map((c) => "ctx/" + c[0] + ".json"));
   const pool = async (items, n, fn) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k]); } })); };
   await pool(files, 4, async (f) => { const r = await fetch(O.raw + "data/site/" + f, { cache: "no-store" }); if (r.ok) await put("dc/" + f, await r.text()); else if (!f.startsWith("ctx/")) throw new Error(f + " " + r.status); });
-  await api("PATCH", "/api/templates/" + TPL, { name: "Only Data Centers", description: "Server-room navy, cooling cyan and electric blue, for Only Data Centers. Copied from Atlas." }).catch(() => {});
+  await api("PATCH", "/api/templates/" + TPL, { name: "ODC Matrix", description: "Server-room navy, cooling cyan and electric blue, for ODC Matrix. Copied from Atlas." }).catch(() => {});
   say("template ready: " + files.length + " data files");
   if (O.dataOnly) { window.ODC_DONE = true; return; }
 
@@ -51,7 +51,7 @@
   let sid = O.siteId, created = false;
   if (!sid) {
     created = true;
-    const r = await api("POST", "/api/sites", { name: "Only Data Centers", template: TPL, subdomain: "onlydatacenters", description: "Every data center we can find, and the AI campuses being built, on one map." });
+    const r = await api("POST", "/api/sites", { name: "ODC Matrix", template: TPL, subdomain: "onlydatacenters", description: "Every data center we can find, and the AI campuses being built, on one map." });
     sid = r.site.id; say("created site " + sid);
   }
   window.ODC_SITE = sid;
@@ -78,37 +78,37 @@
   }
   const gw = (v) => (v / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " GW";
   await page("index", "Home", [
-    nb("hero", { kicker: "Data centers and AI, mapped", heading: "Only Data Centers",
+    nb("hero", { kicker: "Data centers and AI, mapped", heading: "ODC Matrix",
       text: "Where the internet and artificial intelligence physically live: " + fmt(S.total) + " data center sites in " + S.countries.length + " countries on one map, and the " + S.ai +
         " giant AI campuses being built right now, with their power, chips and costs.",
       button_text: "Find a Data Center", button_link: "directory", call_button: false }),
     nb("html", { html: '<div class="dc-stats"></div>' }),
     nb("html", { html: '<section class="dc-globe-sec"><div class="dc-globe-head"><p class="dc-kicker">Live 3D globe</p><h2>Every data center on Earth</h2><p>' + fmt(S.total) + " data center sites in " + S.countries.length + ' countries, with the largest AI campuses glowing violet and sized by power. Spin it, zoom in and click any point for its page.</p><p class="dc-globe-links"><a href="map.html">Open the full map</a><a href="ai.html">The AI campuses</a></p></div><div class="dc-globe"></div></section>' }),
-    nb("columns", { heading: "Inside Only Data Centers", style: "cards", areas: [
+    nb("columns", { heading: "Inside ODC Matrix", style: "cards", areas: [
       { heading: "The AI campuses", text: "<p>The " + S.ai + " largest AI data centers on Earth: " + gw(S.ai_power_mw) + " running today and " + gw(S.ai_power_mw_planned) + " when they are finished, with their chips, owners, costs and how they were built.</p>", button_text: "See the AI campuses", button_link: "ai" },
       { heading: "The directory", text: "<p>Search every site by name, company or place, and filter by country, operator and status. Each site has its own record with its size, power, neighbours and sources.</p>", button_text: "Open the directory", button_link: "directory" },
       { heading: "By place", text: "<p>Data centers by country, by U.S. state and by county, with the biggest operators in each and every site on a map.</p>", button_text: "Browse places", button_link: "places" } ] }),
-    nb("html", { html: "<h2>Why data centers matter now</h2><p>Every search, stream, message and AI answer runs in a data center: a building full of computers, power equipment and cooling. AI has started the largest building wave the industry has seen, with single campuses that draw as much power as a city. Only Data Centers shows where they are, who builds them and what they need, from public sources, with every fact linked to where it came from.</p>" }),
-  ], { seo_title: "Only Data Centers: every data center and AI campus on one map", seo_description: fmt(S.total) + " data center sites in " + S.countries.length + " countries and the " + S.ai + " largest AI campuses, with their power, chips, owners and costs, on a map and in a searchable directory." });
+    nb("html", { html: "<h2>Why data centers matter now</h2><p>Every search, stream, message and AI answer runs in a data center: a building full of computers, power equipment and cooling. AI has started the largest building wave the industry has seen, with single campuses that draw as much power as a city. ODC Matrix shows where they are, who builds them and what they need, from public sources, with every fact linked to where it came from.</p>" }),
+  ], { seo_title: "ODC Matrix: every data center and AI campus on one map", seo_description: fmt(S.total) + " data center sites in " + S.countries.length + " countries and the " + S.ai + " largest AI campuses, with their power, chips, owners and costs, on a map and in a searchable directory." });
   await page("map", "Map", [nb("html", { html: "<h1>The data center map</h1><p>Every data center site in the catalogue. Filter by company, country or status, or show only the AI campuses. Click a site for its record.</p><div class=\"dc-map\"></div>" })],
-    { seo_title: "World map of data centers and AI campuses | Only Data Centers", seo_description: "An interactive map of " + fmt(S.total) + " data center sites in " + S.countries.length + " countries, with the largest AI campuses sized by power." });
+    { seo_title: "World map of data centers and AI campuses | ODC Matrix", seo_description: "An interactive map of " + fmt(S.total) + " data center sites in " + S.countries.length + " countries, with the largest AI campuses sized by power." });
   await page("ai", "AI campuses", [nb("html", { html: "<h1>The AI campuses</h1><p>The largest data centers built for artificial intelligence, tracked by <a href=\"https://epoch.ai/data/ai-data-centers\">Epoch AI</a> from satellite images, building permits and company announcements: how much power each draws today and when finished, how many AI chips it holds, who owns and uses it, and what it costs.</p><div class=\"dc-ai\"></div>" })],
-    { seo_title: "The world's largest AI data centers: power, chips and costs | Only Data Centers", seo_description: "The " + S.ai + " largest AI data center campuses: " + gw(S.ai_power_mw) + " running today, " + gw(S.ai_power_mw_planned) + " planned, with owners, chips and costs." });
+    { seo_title: "The world's largest AI data centers: power, chips and costs | ODC Matrix", seo_description: "The " + S.ai + " largest AI data center campuses: " + gw(S.ai_power_mw) + " running today, " + gw(S.ai_power_mw_planned) + " planned, with owners, chips and costs." });
   await page("directory", "Directory", [nb("html", { html: "<h1>The data center directory</h1><p>Search " + fmt(S.total) + " sites by name, company or place. Click a column to sort; every site opens its own record.</p><div class=\"dc-dir\"></div>" })],
-    { seo_title: "Directory of data centers by company and country | Only Data Centers", seo_description: "Search " + fmt(S.total) + " data center sites by name, operator, country, state and county." });
+    { seo_title: "Directory of data centers by company and country | ODC Matrix", seo_description: "Search " + fmt(S.total) + " data center sites by name, operator, country, state and county." });
   await page("places", "Places", [nb("html", { html: "<h1>Data centers by place</h1><p>Choose a country, a U.S. state or a county to see its data centers, the companies that run them and the AI campuses being built there.</p><div class=\"dc-places\"></div>" })],
-    { seo_title: "Data centers by country, state and county | Only Data Centers", seo_description: "Data centers in " + S.countries.length + " countries and every U.S. state, with counts, operators and maps." });
+    { seo_title: "Data centers by country, state and county | ODC Matrix", seo_description: "Data centers in " + S.countries.length + " countries and every U.S. state, with counts, operators and maps." });
   await page("place", "Place", [nb("html", { html: '<div class="dc-place"><p>Choose a place from <a href="places.html">the list of places</a>.</p></div>' })],
-    { seo_title: "Data centers by place | Only Data Centers", seo_description: "The data centers in a country, state or county, on a map with their operators." });
+    { seo_title: "Data centers by place | ODC Matrix", seo_description: "The data centers in a country, state or county, on a map with their operators." });
   await page("site", "Site record", [nb("html", { html: '<div class="dc-record"><p>Open a site from the <a href="map.html">map</a> or the <a href="directory.html">directory</a> to see its record.</p></div>' })],
-    { seo_title: "Data center record | Only Data Centers", seo_description: "A data center's record: operator, location, size, power, AI chips and sources." });
-  await page("about", "About", [nb("text", { heading: "About Only Data Centers", body:
-    "<p>Only Data Centers is a free public guide to the buildings where the internet and artificial intelligence physically live. It puts every data center we can find on one map, follows the giant AI campuses being built, and explains what they are and what they need, in plain language and with a source for every fact.</p>" +
+    { seo_title: "Data center record | ODC Matrix", seo_description: "A data center's record: operator, location, size, power, AI chips and sources." });
+  await page("about", "About", [nb("text", { heading: "About ODC Matrix", body:
+    "<p>ODC Matrix is a free public guide to the buildings where the internet and artificial intelligence physically live. It puts every data center we can find on one map, follows the giant AI campuses being built, and explains what they are and what they need, in plain language and with a source for every fact.</p>" +
     "<h3>What is in it</h3><ul><li><strong>" + fmt(S.total) + " data center sites</strong> in " + S.countries.length + " countries, from OpenStreetMap, where volunteers map data centers from aerial images, signs and public records. Buildings of one campus are joined into one site.</li>" +
     "<li><strong>" + S.ai + " frontier AI campuses</strong> from Epoch AI's AI data centers database: power today and when finished, AI chips, owners and users with Epoch's confidence, capital cost and a dated history of construction.</li></ul>" +
     "<h3>How to read a record</h3><p>Power is the facility's electrical capacity. An H100-equivalent is the computing power of one NVIDIA H100 chip, a common yardstick for AI computing. Confidence labels (confirmed, likely, speculative) are Epoch AI's. A footprint is the area mapped in OpenStreetMap. Where a campus has no public address it is placed at its town and marked approximate.</p>" +
     "<h3>Our approach</h3><p>We report what is known and link to where it comes from. Data centers carry a great deal of the world's work and much of what comes next; they also need a great deal of power, water and land. We aim to show both clearly and fairly.</p>" +
-    "<h3>Not affiliated</h3><p>Only Data Centers is a free public project from Tenshi Systems. It isn't connected with any data center operator, AI company, Epoch AI or OpenStreetMap.</p>" })]);
+    "<h3>Not affiliated</h3><p>ODC Matrix is a free public project from Tenshi Systems. It isn't connected with any data center operator, AI company, Epoch AI or OpenStreetMap.</p>" })]);
   await page("sources", "Sources", [nb("text", { heading: "Sources and licences", body:
     "<ul><li><strong>Data center sites:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License (ODbL)</a>. Our catalogue of sites is a derived database under the same licence.</li>" +
     "<li><strong>AI campuses:</strong> <a href=\"https://epoch.ai/data/ai-data-centers\">Epoch AI, ‘AI data centers’</a>, published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.</li>" +
@@ -124,17 +124,17 @@
     "<li><strong>Maps:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, drawn with <a href=\"https://leafletjs.com/\">Leaflet</a>.</li>" +
     "<li><strong>Household comparison:</strong> an average U.S. home uses about 10,800 kWh of electricity a year (U.S. Energy Information Administration), an average draw of about 1.23 kW.</li></ul>" })]);
   await page("contact", "Contact", [nb("text", { heading: "Contact", body: "<p>A correction, a missing data center, a better source, or a question. If you know a site we've got wrong, include its link.</p>" }), nb("contact_form", { preset: "contact", heading: "Send a message" })]);
-  await page("privacy", "Privacy", [nb("text", { heading: "Privacy", body: "<p>Only Data Centers has no accounts and no advertising and doesn't track you across sites. Messages sent through the contact form reach the project inbox; your email address is used only to reply. The maps load their tiles from OpenStreetMap, which sees your IP address as any website does.</p>" })]);
-  await page("terms", "Terms", [nb("text", { heading: "Terms", body: "<p>Only Data Centers is provided as is, for information. Figures for power, chips and costs are estimates from public sources and can be wrong; check the linked sources before relying on them. The catalogue of sites is available under the ODbL and the AI campus data under CC BY 4.0, with the credits on the Sources page.</p>" })]);
+  await page("privacy", "Privacy", [nb("text", { heading: "Privacy", body: "<p>ODC Matrix has no accounts and no advertising and doesn't track you across sites. Messages sent through the contact form reach the project inbox; your email address is used only to reply. The maps load their tiles from OpenStreetMap, which sees your IP address as any website does.</p>" })]);
+  await page("terms", "Terms", [nb("text", { heading: "Terms", body: "<p>ODC Matrix is provided as is, for information. Figures for power, chips and costs are estimates from public sources and can be wrong; check the linked sources before relying on them. The catalogue of sites is available under the ODbL and the AI campus data under CC BY 4.0, with the credits on the Sources page.</p>" })]);
   for (const s of ["services", "work"]) if (P[s] && fresh.has(s)) { await api("DELETE", "/api/pages/" + P[s]); delete P[s]; }
   const ids = order.concat(Object.values(P).filter((i) => !order.includes(i)));
   await api("POST", "/api/sites/" + sid + "/pages/order", { ids }).catch((e) => say("order: " + e.message));
   say("pages: " + Object.keys(P).join(", "));
 
   // 4. profile, header and footer
-  await api("POST", "/api/sites/" + sid + "/profile", { company: { name: "Only Data Centers", tagline: "Data centers and AI, mapped",
-    description: "Only Data Centers maps every data center we can find and follows the giant AI campuses being built, with their power, chips, owners and costs. A free public project from Tenshi Systems." },
-    seo: { title: "Only Data Centers: data centers and AI, mapped", description: "Every data center we can find and the largest AI campuses on one map, with power, chips, owners and costs." } }).catch((e) => say("profile: " + e.message));
+  await api("POST", "/api/sites/" + sid + "/profile", { company: { name: "ODC Matrix", tagline: "Data centers and AI, mapped",
+    description: "ODC Matrix maps every data center we can find and follows the giant AI campuses being built, with their power, chips, owners and costs. A free public project from Tenshi Systems." },
+    seo: { title: "ODC Matrix: data centers and AI, mapped", description: "Every data center we can find and the largest AI campuses on one map, with power, chips, owners and costs." } }).catch((e) => say("profile: " + e.message));
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
   ch.header = Object.assign(ch.header || {}, { enabled: true, show_name: !(ch.header || {}).logo_media, show_phone: false, menu: "custom", cta_text: "Find a data center", cta_link: "directory",
@@ -149,6 +149,6 @@
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("header and footer set");
 
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: built from the onlydatacenters builder" }); say("deployed: " + (d.build && d.build.status) + " " + (d.url || "")); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: built from the onlydatacenters builder" }); say("deployed: " + (d.build && d.build.status) + " " + (d.url || "")); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

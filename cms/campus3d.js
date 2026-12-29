@@ -31,9 +31,9 @@
   const FLOOR_Y = 0.62;
 
   const SERVER_SPECS = {
-    srv1u: { label: "1U ToR Switch", uHeight: 2, kw: 0.6, color: 0x166534, led: 0x22c55e, liquid: false },
-    srv2u: { label: "2U Compute Node", uHeight: 3, kw: 1.4, color: 0x1e293b, led: 0x38bdf8, liquid: false },
-    srv4u: { label: "4U NVMe Storage", uHeight: 5, kw: 2.2, color: 0x334155, led: 0xf59e0b, liquid: false },
+    srv1u: { label: "1U ToR Switch", uHeight: 1, kw: 0.6, color: 0x166534, led: 0x22c55e, liquid: false },
+    srv2u: { label: "2U Compute Node", uHeight: 2, kw: 1.4, color: 0x1e293b, led: 0x38bdf8, liquid: false },
+    srv4u: { label: "4U NVMe Storage", uHeight: 4, kw: 2.2, color: 0x334155, led: 0xf59e0b, liquid: false },
     srv8u: { label: "8U AI GPU Tray", uHeight: 8, kw: 12.5, color: 0x0f172a, led: 0x0ea5e9, liquid: true },
   };
 
@@ -232,106 +232,189 @@
     return t;
   }
 
+  // These are illustrative curves from the original builder, not ratings or site measurements.
   function computeSpecs(p) {
-    const halls = Math.max(1, Math.min(12, Math.round(p.mw ? p.halls : 4)));
-    const perHallMw = Math.round(p.mw / halls);
-    const itLoadMw = Math.round((p.mw * p.load) / 100);
-    const tempDelta = Math.max(0, p.temp - 50) / 60;
-    let basePue = 1.14;
-    if (p.cooling === "air") basePue = 1.21 + tempDelta * 0.14;
-    else if (p.cooling === "evap") basePue = 1.14 + tempDelta * 0.09;
-    else basePue = 1.09 + tempDelta * 0.04;
-    const pue = Number(basePue.toFixed(2));
-    const gridMw = Math.round(itLoadMw * pue);
-    const gens = Math.min(240, Math.max(2, Math.ceil((p.mw * 1.15) / 2.75)));
-    const xf = Math.max(2, Math.ceil(p.mw / (p.kv >= 345 ? 110 : 65)));
-    const coolingPerHall = p.cooling === "liquid" ? Math.max(8, Math.ceil(perHallMw / 2.8)) : p.cooling === "evap" ? Math.max(6, Math.ceil(perHallMw / 3.0)) : Math.max(8, Math.ceil(perHallMw / 2.2));
-    const waterGpd = p.cooling === "evap" ? Math.round(itLoadMw * (1800 + Math.max(0, p.temp - 30) * 160)) : p.cooling === "liquid" ? Math.round(itLoadMw * (280 + Math.max(0, p.temp - 45) * 28)) : Math.round(itLoadMw * 25);
-    return { halls, perHallMw, itLoadMw, pue, gridMw, gens, xf, coolingPerHall, totalCooling: coolingPerHall * halls, waterGpd };
+    const {halls,cooling,temp,load} = p;
+    const t = (temp-50)/60;
+    const pue = +(cooling==="air" ? 1.21+t*.14 : cooling==="evap" ? 1.14+t*.09 : 1.09+t*.04).toFixed(2);
+    const itCapacity = p.basis==="grid" ? p.mw/pue : p.mw;
+    const facilityCapacity = p.basis==="grid" ? p.mw : p.mw*pue;
+    const itLoadMw = itCapacity*load/100, gridMw = facilityCapacity*load/100;
+    const perHallMw = itCapacity/halls;
+    const gens = Math.max(2,Math.ceil(facilityCapacity*1.15/2.75));
+    const xf = Math.max(2,Math.ceil(facilityCapacity/(p.kv>=345?110:65)));
+    const coolingPerHall = Math.max(cooling==="evap"?6:8,Math.ceil(perHallMw/(cooling==="liquid"?2.8:cooling==="evap"?3:2.2)));
+    const factor = cooling==="evap"?1800+Math.max(0,temp-30)*160:cooling==="liquid"?280+Math.max(0,temp-45)*28:25;
+    const waterGpd = Math.round(itLoadMw*factor);
+    const mwh = gridMw*8760;
+    return {halls,perHallMw,itCapacity,facilityCapacity,itLoadMw,pue,gridMw,gens,xf,coolingPerHall,totalCooling:coolingPerHall*halls,waterGpd,mwh,cost:mwh*10*p.rate};
   }
 
+  function checkProject(data) {
+    const check = ok => { if (!ok) throw new Error("Unsupported or damaged campus project."); };
+    const between = (v,a,b) => Number.isFinite(v) && v>=a && v<=b;
+    const index = (v,max) => Number.isInteger(v) && between(v,0,max-1);
+    function config(p) {
+      check(p && between(p.mw,.01,100000) && ["it","grid"].includes(p.basis) &&
+        index(p.halls-1,12) && Number.isInteger(p.halls) && ["evap","air","liquid"].includes(p.cooling) &&
+        [138,230,345,500].includes(p.kv) && index(p.temp+10,121) && between(p.load,10,100) && p.load%5===0 && between(p.rate,0,1000));
+    }
+    if (!data.version && data.whiteSpace && data.campus) {
+      data = {version:2,design:{basis:"it",load:80,temp:52,rate:10,...data.campus},layouts:[[data.hall-1,data.whiteSpace]],hall:data.hall-1,light:"golden",overlay:"pbr"};
+    }
+    check(data.version===2 && Array.isArray(data.layouts) && data.layouts.length<=12);
+    config(data.design);
+    if (data.baseline!=null) config(data.baseline);
+    check(index(data.hall,data.design.halls) && ["golden","noon","night"].includes(data.light) && ["pbr","power","thermal"].includes(data.overlay));
+    const seen=new Set();
+    for(const [id,s] of data.layouts) {
+      check(index(id,12) && !seen.has(id)); seen.add(id);
+      const cell=(k,n=6)=>typeof k==="string" && /^(?:[0-9]|1[0-9]|2[01]),[0-5]$/.test(k) && +k.split(",")[1]<n;
+      for(const k of ["rails","busways","cdus","trays","containments"]) {
+        const list=s[k];
+        check(Array.isArray(list) && list.length<=132 && new Set(list).size===list.length && list.every(v=>cell(v,k==="containments"?3:6)));
+      }
+      check(Array.isArray(s.racks) && s.racks.length<=132 && (s.selectedRackKey==null || cell(s.selectedRackKey)));
+      const taken=new Set(s.cdus);
+      for(const r of s.racks) {
+        check(index(r.col,22) && index(r.row,6) && r.key===r.col+","+r.row && !taken.has(r.key) && ["rack48liq","rack42"].includes(r.type) && Array.isArray(r.servers));
+        taken.add(r.key);
+        const used=new Set();
+        for(const item of r.servers) {
+          check(typeof item.type==="string" && Object.hasOwn(SERVER_SPECS,item.type) && Number.isInteger(item.startU) && item.startU>=1);
+          const end = item.startU+SERVER_SPECS[item.type].uHeight;
+          check(end <= (r.type==="rack42"?43:49));
+          for(let i=item.startU;i<end;i++){check(!used.has(i));used.add(i);}
+        }
+      }
+    }
+    return data;
+  }
+
+
   async function builder(host) {
-    host.innerHTML =
-      '<div class="dc-c3-ui"><form class="dc-c3-form">' +
-      '<label><span>Start from</span><select name="preset"><option value="hyper">Hyperscale, 250 MW</option><option value="enterprise">Enterprise, 20 MW</option><option value="ai">AI gigawatt campus, 1,000 MW</option><option value="custom">My own numbers</option></select></label>' +
-      '<label><span>Capacity <b class="v-mw"></b></span><input type="range" name="mw" min="10" max="2500" step="10" value="250"></label>' +
-      '<label><span>Halls <b class="v-halls"></b></span><input type="range" name="halls" min="1" max="12" step="1" value="4"></label>' +
-      '<label><span>Cooling</span><select name="cooling"><option value="evap">Evaporative towers</option><option value="air">Air-cooled dry coolers</option><option value="liquid">Direct-to-chip liquid + dry coolers</option></select></label>' +
-      '<label><span>Substation</span><select name="kv"><option>138</option><option>230</option><option selected>345</option><option>500</option></select></label>' +
-      '<label><span>Outside <b class="v-temp"></b></span><input type="range" name="temp" min="-10" max="110" step="1" value="52"></label>' +
-      '<label><span>IT load <b class="v-load"></b></span><input type="range" name="load" min="10" max="100" step="5" value="80"></label></form></div>' +
-      '<div class="dc-c3-stage" tabindex="0" aria-label="3D data center campus and white-space hall builder. Drag to orbit, right-drag to pan, scroll to zoom, click a hall to enter and place servers and rails.">' +
-      '<canvas></canvas>' +
-      '<div class="dc-c3-envbar">' +
-      '<div class="dc-c3-seg" role="group" aria-label="Lighting preset"><button type="button" data-tod="golden" class="is-active">Golden</button><button type="button" data-tod="noon">Day</button><button type="button" data-tod="night">Night</button></div>' +
-      '<div class="dc-c3-seg" role="group" aria-label="Visualization overlay"><button type="button" data-ov="pbr" class="is-active">PBR</button><button type="button" data-ov="thermal">Thermal</button><button type="button" data-ov="power">Power Flow</button></div>' +
-      '</div>' +
-      '<div class="dc-c3-topbtns"><button type="button" class="dc-c3-fsbtn">Fullscreen</button><button type="button" class="dc-c3-hudbtn" aria-expanded="false">Show stats</button></div>' +
-      '<div class="dc-c3-hud" hidden></div>' +
-      '<aside class="dc-c3-dock" hidden>' +
-      '<div class="dc-c3-dock-head"><div><div class="dc-c3-dock-kicker">HALL 1 · WHITE SPACE</div><div class="dc-c3-dock-title">Rack &amp; Server Builder</div></div><button type="button" class="dc-c3-exit">Exit Hall</button></div>' +
-      '<div class="dc-c3-sec-label">1. Floor &amp; Rack Infrastructure</div>' +
-      '<div class="dc-c3-tools">' +
-      '<button type="button" class="dc-c3-tool is-active" data-tool="rail"><span class="dc-c3-sw sw-rail"></span><span><strong>Floor Rails</strong><small>Seismic base</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="rack42"><span class="dc-c3-sw sw-rack"></span><span><strong>42U Air Rack</strong><small>Standard cab</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="rack48liq"><span class="dc-c3-sw sw-liq"></span><span><strong>48U Liquid Rack</strong><small>AI manifolds</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="cdu"><span class="dc-c3-sw sw-cdu"></span><span><strong>CDU + Pipes</strong><small>Row cooling</small></span></button>' +
-      '</div>' +
-      '<div class="dc-c3-sec-label">2. Slide-In Servers (Click Rack)</div>' +
-      '<div class="dc-c3-tools">' +
-      '<button type="button" class="dc-c3-tool" data-tool="srv1u"><span class="dc-c3-sw sw-net"></span><span><strong>1U Switch</strong><small>400GbE · 0.6 kW</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="srv2u"><span class="dc-c3-sw sw-cpu"></span><span><strong>2U Compute</strong><small>Dual-CPU · 1.4 kW</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="srv4u"><span class="dc-c3-sw sw-stor"></span><span><strong>4U Storage</strong><small>NVMe · 2.2 kW</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="srv8u"><span class="dc-c3-sw sw-gpu"></span><span><strong>8U AI GPU</strong><small>Liquid · 12.5 kW</small></span></button>' +
-      '</div>' +
-      '<div class="dc-c3-sec-label">3. Overhead Rails &amp; Containment</div>' +
-      '<div class="dc-c3-tools">' +
-      '<button type="button" class="dc-c3-tool" data-tool="busway"><span class="dc-c3-sw sw-bus"></span><span><strong>Power Busway</strong><small>400V rail</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="tray"><span class="dc-c3-sw sw-tray"></span><span><strong>Cable Tray</strong><small>Fiber ladder</small></span></button>' +
-      '<button type="button" class="dc-c3-tool" data-tool="contain"><span class="dc-c3-sw sw-cont"></span><span><strong>Containment</strong><small>Glass aisle</small></span></button>' +
-      '<button type="button" class="dc-c3-tool is-danger" data-tool="erase"><span class="dc-c3-sw sw-erase"></span><span><strong>Remove</strong><small>Click to delete</small></span></button>' +
-      '</div>' +
-      '<div class="dc-c3-actions"><button type="button" data-act="undo">Undo</button><button type="button" data-act="fill">Auto-Fill</button><button type="button" data-act="clear">Clear</button><button type="button" data-act="export" class="is-primary">Export</button></div>' +
-      '<div class="dc-c3-inspector" hidden><div class="dc-c3-insp-top"><span class="dc-c3-insp-name">Rack</span><span class="dc-c3-insp-kw">0 kW</span></div><div class="dc-c3-insp-sub">0 / 42U</div></div>' +
-      '</aside>' +
-      '<div class="dc-c3-cambars">' +
-      '<p class="dc-c3-tip">Drag to orbit · Scroll to zoom · Click any Hall to fly inside &amp; place rails, racks, and servers</p>' +
-      '<div class="dc-c3-camdock">' +
-      '<button type="button" data-cam="overview" class="is-active">Campus</button>' +
-      '<button type="button" data-cam="substation">Substation</button>' +
-      '<button type="button" data-cam="generators">Generators</button>' +
-      '<button type="button" data-cam="hall" class="is-cta">Enter Hall 1 (Build)</button>' +
-      '<button type="button" data-cam="rack" class="dc-c3-rackcam" hidden>Rack Close-Up</button>' +
-      '</div></div>' +
-      '<div class="dc-c3-load">Building the 3D campus…</div></div>';
-
-    const f = $("form", host), stage = $(".dc-c3-stage", host), canvas = $("canvas", host), hud = $(".dc-c3-hud", host);
+    const brand = '<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M16 2 30 9 16 16 2 9Z M2 15l14 7 14-7 M2 21l14 7 14-7"/></svg>';
+    host.innerHTML = `
+      <div class="studio">
+        <div class="studio-head"><div class="studio-name">${brand}<div><b>Campus Studio</b><small class="save-state" role="status">Preparing project</small></div></div>
+          <div class="files"><button data-do="open">Open</button><input type="file" accept=".json,application/json" hidden>
+          <button data-do="save">Export project</button><button data-do="print">Report</button></div>
+        </div>
+        <div class="workspace">
+          <div class="viewer">
+            <div class="dc-c3-stage" tabindex="0" aria-label="3D campus. Arrow keys orbit, plus and minus zoom. Use the Hall tab for keyboard editing.">
+              <canvas aria-label="Interactive perspective view of your campus"></canvas>
+              <div class="views">
+                <select aria-label="Time of day" class="light"><option value="golden">Golden hour</option><option value="noon">Daylight</option><option value="night">Night</option></select>
+                <div class="seg"><button data-ov="pbr" class="is-active">Realistic</button><button data-ov="thermal">Airflow</button><button data-ov="power">Power</button></div>
+              </div>
+              <div class="pins"></div>
+              <div class="zoom"><button data-do="full" title="Expand workspace" aria-label="Expand workspace">⛶</button><button data-do="in" aria-label="Zoom in">+</button><button data-do="out" aria-label="Zoom out">−</button><button data-do="fit" aria-label="Recenter view" title="Recenter view">◎</button></div>
+              <div class="dc-c3-camdock"><button data-cam="overview">Campus</button><button data-cam="substation">Substation</button><button data-cam="generators">Backup</button><button data-cam="hall">Enter hall</button><button data-cam="rack" class="dc-c3-rackcam" hidden>Rack</button></div>
+              <div class="dc-c3-load" role="status">Building the campus…</div>
+            </div>
+            <div class="dc-c3-tip" role="status"></div>
+            <div class="meters"></div>
+          </div>
+          <div class="panel">
+            <div class="tabs"><button data-tab="design">Design</button><button data-tab="hall">Hall</button><button data-tab="learn">Learn</button><button data-tab="compare">Compare</button></div>
+            <div class="body-panel">
+            <form class="dc-c3-form" data-pane="design">
+              <label>Campus preset<select name="preset"><option value="hyper">Hyperscale · 250 MW</option><option value="enterprise">Enterprise · 20 MW</option><option value="ai">AI campus · 1 GW</option><option value="custom">Custom design</option></select></label>
+              <div class="origin" hidden></div>
+              <div class="pair"><label>Capacity (MW)<input type="number" name="mw" min="0.01" max="100000" step="any" value="250" required></label>
+              <label>Power basis<select name="basis"><option value="it">IT equipment</option><option value="grid">Entire facility</option></select></label></div>
+              <label><span>Data halls <b class="v-halls"></b></span><input type="range" name="halls" min="1" max="12" step="1" value="4"></label>
+              <label>Cooling system<select name="cooling"><option value="evap">Evaporative towers</option><option value="air">Dry air coolers</option><option value="liquid">Direct-to-chip + dry coolers</option></select></label>
+              <label><span>Outdoor temperature <b class="v-temp"></b></span><input type="range" name="temp" min="-10" max="110" step="1" value="52"></label>
+              <label><span>IT utilization <b class="v-load"></b></span><input type="range" name="load" min="10" max="100" step="5" value="80"></label>
+              <div class="pair"><label>Grid voltage<select name="kv">${[138,230,345,500].map(v=>'<option value="'+v+'" '+(v===345?'selected':'')+'>'+v+' kV</option>').join('')}</select></label>
+              <label>US cents / kWh<input type="number" name="rate" min="0" max="1000" step="any" value="10" required></label></div>
+              <div class="annual"></div>
+              <button class="primary" data-do="enter" type="button">Build inside a hall →</button>
+            </form>
+            <div data-pane="hall" hidden>
+              <div class="hall-head"><select aria-label="Select hall" class="hall-number"></select><button data-do="leave">Exit hall</button></div>
+              <aside class="dc-c3-dock">
+              <div class="aisle-controls"><button data-do="walk">Walk aisle</button><button data-do="back" aria-label="Step back along aisle">←</button><button data-do="forward" aria-label="Step forward along aisle">→</button><button data-do="turn">Turn</button></div>
+              <div class="hall-summary"></div>
+              <div class="dc-c3-actions"><button data-act="undo">Undo</button><button data-act="redo">Redo</button><button data-act="fill">Fill</button><button data-act="clear">Clear</button></div>
+              <div class="dc-c3-inspector" hidden><strong class="dc-c3-insp-name"></strong> · <b class="dc-c3-insp-kw"></b><div class="dc-c3-insp-sub"></div><div class="rackstrip"></div><details><summary>Installed equipment</summary><div class="equipment"></div></details></div>
+              <label class="tool-picker">Active tool<select aria-label="Active hall tool"></select></label>
+              <button class="dc-c3-tool is-active" data-tool="inspect" hidden>Inspect a rack</button>
+              <div class="place"><label>Column<input type="number" min="1" max="22" value="7" aria-label="Column"></label><label>Row<input type="number" min="1" max="6" value="1" aria-label="Row"></label><button data-do="place">Apply tool</button></div>
+              <div class="dc-c3-sec-label">1. Floor &amp; Rack Infrastructure</div><div class="dc-c3-tools"><button type="button" class="dc-c3-tool is-active" data-tool="rail"><span class="dc-c3-sw sw-rail"></span><span><strong>Floor Rails</strong><small>Seismic base</small></span></button><button type="button" class="dc-c3-tool" data-tool="rack42"><span class="dc-c3-sw sw-rack"></span><span><strong>42U Air Rack</strong><small>Standard cab</small></span></button><button type="button" class="dc-c3-tool" data-tool="rack48liq"><span class="dc-c3-sw sw-liq"></span><span><strong>48U Liquid Rack</strong><small>AI manifolds</small></span></button><button type="button" class="dc-c3-tool" data-tool="cdu"><span class="dc-c3-sw sw-cdu"></span><span><strong>CDU + Pipes</strong><small>Row cooling</small></span></button></div><div class="dc-c3-sec-label">2. Slide-In Servers (Click Rack)</div><div class="dc-c3-tools"><button type="button" class="dc-c3-tool" data-tool="srv1u"><span class="dc-c3-sw sw-net"></span><span><strong>1U Switch</strong><small>400GbE · 0.6 kW</small></span></button><button type="button" class="dc-c3-tool" data-tool="srv2u"><span class="dc-c3-sw sw-cpu"></span><span><strong>2U Compute</strong><small>Dual-CPU · 1.4 kW</small></span></button><button type="button" class="dc-c3-tool" data-tool="srv4u"><span class="dc-c3-sw sw-stor"></span><span><strong>4U Storage</strong><small>NVMe · 2.2 kW</small></span></button><button type="button" class="dc-c3-tool" data-tool="srv8u"><span class="dc-c3-sw sw-gpu"></span><span><strong>8U AI GPU</strong><small>Liquid · 12.5 kW</small></span></button></div><div class="dc-c3-sec-label">3. Overhead Rails &amp; Containment</div><div class="dc-c3-tools"><button type="button" class="dc-c3-tool" data-tool="busway"><span class="dc-c3-sw sw-bus"></span><span><strong>Power Busway</strong><small>400V rail</small></span></button><button type="button" class="dc-c3-tool" data-tool="tray"><span class="dc-c3-sw sw-tray"></span><span><strong>Cable Tray</strong><small>Fiber ladder</small></span></button><button type="button" class="dc-c3-tool" data-tool="contain"><span class="dc-c3-sw sw-cont"></span><span><strong>Containment</strong><small>Glass aisle</small></span></button><button type="button" class="dc-c3-tool is-danger" data-tool="erase"><span class="dc-c3-sw sw-erase"></span><span><strong>Remove</strong><small>Click to delete</small></span></button></div>
+              </aside>
+            </div>
+            <div data-pane="learn" hidden><div class="lesson"></div></div>
+            <div data-pane="compare" hidden><div class="comparison"></div><button class="primary" data-do="baseline">Pin current design</button><button data-do="restore">Restore pinned settings</button></div>
+            </div>
+          </div>
+        </div>
+        <details class="assumptions"><summary>How the estimates work</summary><div class="method"></div></details>
+        <div class="printout"></div>
+      </div>`;
+    const f = $("form", host), stage = $(".dc-c3-stage", host), canvas = $("canvas", host);
     const dock = $(".dc-c3-dock", host), tip = $(".dc-c3-tip", host), insp = $(".dc-c3-inspector", host);
-
-    let THREE;
-    try { THREE = await import(root() + "vendor/three.module.min.js"); }
-    catch (e) { $(".dc-c3-load", host).textContent = "The 3D view needs WebGL and a modern browser."; return; }
-    $(".dc-c3-load", host).remove();
-
+    const el = s => $(s, host), all = s => $$(s,host);
+    const studio = el(".studio"), light = el(".light"), hallSelect = el(".hall-number");
     const camp = new URLSearchParams(location.search).get("id");
+    const saveKey = "odc.studio.v2:" + (camp || "scratch");
+    let presetSource = null;
+    const unavailable = () => {
+      el(".dc-c3-load").textContent = "3D unavailable. Enable WebGL and reload to edit the campus.";
+      all("button,select,input").forEach(x=>x.disabled=true);
+    };
+    let THREE, renderer;
+    try {
+      THREE = await import(root() + "vendor/three.module.min.js");
+      renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
+    } catch { unavailable(); return; }
+    if(!document.querySelector("#odc-campus-records")) {
+      const browse=document.createElement("select");
+      browse.setAttribute("aria-label","Load a catalogued AI campus");
+      browse.add(new Option("Sample designs",""));
+      browse.className="campuses";
+      el(".files").prepend(browse);
+      browse.onchange=()=>{
+        const target=new URL(location.href);
+        if(browse.value)target.searchParams.set("id",browse.value);
+        else target.searchParams.delete("id");
+        location.href=target.href;
+      };
+      fetch(root()+"dc/ai.json").then(r=>r.json()).then(list=>{
+        list.sort((a,b)=>a.name.localeCompare(b.name)).forEach(item=>browse.add(new Option(item.name,item.slug)));
+        browse.value=camp||"";
+      }).catch(()=>browse.remove());
+    }
     if (camp) {
       try {
-        const ai = await fetch(root() + "dc/ai.json").then((r) => r.json());
-        const e = ai.find((x) => x.slug === camp);
-        if (e) {
-          f.preset.insertAdjacentHTML("afterbegin", '<option value="campus">' + esc(e.name) + "</option>");
-          f.preset.value = "campus";
-          f.mw.value = Math.max(10, Math.min(2500, Math.round(e.power_mw_planned || e.power_mw || 250)));
-          f.halls.value = Math.max(1, Math.min(12, Math.round((e.power_mw_planned || 250) / 150)));
-          f.cooling.value = (e.power_mw_planned || 0) >= 300 ? "liquid" : "evap";
-        }
-      } catch (err) {}
+        const ai = await fetch(root() + "dc/ai.json").then(r => r.json());
+        const e = ai.find(x => x.slug === camp);
+        const mw = e && (e.power_mw_planned || e.power_mw);
+        if (!(mw >= 0.01 && mw <= 100000)) throw Error();
+        presetSource = {mw, basis:"grid", halls: Math.max(1, Math.min(12, Math.round(mw/150))), cooling:mw>=300?"liquid":"evap", kv:345};
+        f.preset.add(new Option(e.name,"campus"),0);
+        f.preset.value = "campus";
+        Object.entries(presetSource).forEach(([k,v])=>f.elements[k].value=v);
+        el(".origin").textContent = e.name+" · Epoch AI · "+mw+" MW "+(e.power_mw_planned?"planned":"current")+" facility estimate. Layout and cooling are illustrative.";
+      } catch { el(".origin").textContent = "Campus estimate unavailable. Showing an example instead."; }
+      el(".origin").hidden = false;
+    }
+    let baseline = null, lesson = 0, currentTab = "design", selectedHall = 0, savedConfig, restoring = false;
+    const history = new Map();
+    const fields = ["mw","basis","halls","cooling","kv","temp","load","rate"];
+    function settings() {
+      return Object.fromEntries(fields.map(k=>[k,["basis","cooling"].includes(k)?f.elements[k].value:+f.elements[k].value]));
+    }
+    function setFields(p) {
+      for (const k of fields) if (k in p) f.elements[k].value=p[k];
     }
 
-    // ---- WebGL Renderer + ACESFilmic + Sky + PMREM IBL
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+
     renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.autoUpdate=false;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.98;
@@ -383,12 +466,13 @@
     }
     setShadowFrustum(155);
 
+    let dirty=true;
     const state = {
       tod: "golden",
       ov: "pbr",
       fogTarget: 0.00062,
       activeHall: -1,
-      tool: "rail",
+      tool: "inspect",
       hallLayouts: new Map(), // hallIdx -> snapshot
       siteGroup: new THREE.Group(),
       hallEntries: [],
@@ -479,7 +563,6 @@
       trays: new Map(),
       cdus: new Map(),
       containments: new Map(),
-      undoStack: [],
       selectedRackKey: null,
       anims: [],
       airflowPts: [],
@@ -501,11 +584,6 @@
         containments: [...ws.containments.keys()],
         selectedRackKey: ws.selectedRackKey,
       };
-    }
-
-    function pushUndo() {
-      ws.undoStack.push(serializeWS());
-      if (ws.undoStack.length > 25) ws.undoStack.shift();
     }
 
     function loadSnapshot(snap) {
@@ -593,7 +671,7 @@
       let lastSrv = null;
       rd.servers.forEach((srv) => {
         const sh = srv.uHeight * UNIT_U - 0.008;
-        const cy = 0.09 + (srv.startU + srv.uHeight * 0.5) * UNIT_U;
+        const cy = 0.09 + (srv.startU - 1 + srv.uHeight * 0.5) * UNIT_U;
         const sg = new THREE.Group(); sg.position.set(0, cy, 0);
         const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.68, sh, 0.96), new THREE.MeshStandardMaterial({ color: srv.color, roughness: 0.36, metalness: 0.72 }));
         chassis.castShadow = true; sg.add(chassis);
@@ -620,7 +698,20 @@
       return g;
     }
 
+    function release(group) {
+      const materials=new Set(), shapes=new Set();
+      group.traverse(o=>{
+        if(o.isInstancedMesh)o.dispose();
+        if(o.geometry)shapes.add(o.geometry);
+        if(o.material && o.material!==ghostMat && !Object.values(mats).includes(o.material))materials.add(o.material);
+      });
+      shapes.forEach(g=>g.dispose());
+      materials.forEach(m=>m.dispose());
+      group.clear();
+    }
     function rebuildWhiteSpaceMeshes() {
+      renderer.shadowMap.needsUpdate=true;
+      release(intDyn);release(intOv);release(ghostGroup);ws.anims.length=0;
       while (intDyn.children.length) intDyn.remove(intDyn.children[0]);
       while (intOv.children.length) intOv.remove(intOv.children[0]);
       ws.airflowPts.length = 0; ws.powerPts.length = 0;
@@ -729,12 +820,12 @@
       });
     }
 
-    seedSampleLayout("liquid");
+
 
     function findNextOpenU(rack, uHeight) {
       const occ = new Array(rack.maxU + 2).fill(false);
       rack.servers.forEach((s) => { for (let u = s.startU; u < s.startU + s.uHeight; u++) occ[u] = true; });
-      for (let u = 2; u <= rack.maxU - uHeight + 1; u++) {
+      for (let u = 1; u <= rack.maxU - uHeight + 1; u++) {
         let ok = true;
         for (let k = 0; k < uHeight; k++) if (occ[u + k]) { ok = false; break; }
         if (ok) return u;
@@ -756,9 +847,10 @@
     function getWSStats() {
       let racks = 0, servers = 0, totalKw = 0, liquidKw = 0, airKw = 0;
       ws.racks.forEach((r) => { r.servers.forEach((s) => { servers++; totalKw += s.kw; if (s.liquid) liquidKw += s.kw; else airKw += s.kw; }); racks++; });
-      let fit = "Optimal", cls = "is-ok";
+      let fit = "Illustrative rack layout", cls = "is-ok";
       if (liquidKw > 0 && ws.cdus.size === 0) { fit = "Add Row CDU!"; cls = "is-danger"; }
       else if (airKw > 160 && ws.containments.size < 4) { fit = "Add Containment"; cls = "is-warn"; }
+      if(liquidKw>0 && f.cooling.value==="air")fit="Liquid equipment needs a separate coolant loop.";
       const sel = ws.selectedRackKey ? ws.racks.get(ws.selectedRackKey) : null;
       let selInfo = null;
       if (sel) {
@@ -777,14 +869,14 @@
     // ---- Build Parametric PBR Campus
     function buildCampus() {
       scene.remove(state.siteGroup);
-      state.siteGroup.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+      release(state.siteGroup);
       state.siteGroup = new THREE.Group();
       scene.add(state.siteGroup);
       state.hallEntries = []; state.animatedFans = []; state.vaporSprites = []; state.nightLights = []; state.powerPulses = [];
 
-      const p = { mw: +f.mw.value, halls: +f.halls.value, cooling: f.cooling.value, kv: +f.kv.value, temp: +f.temp.value, load: +f.load.value };
-      const sp = computeSpecs(p);
-      state.specs = sp;
+      const p=savedConfig;
+      state.specs = computeSpecs(savedConfig);
+      const sp={...state.specs,gens:Math.min(112,state.specs.gens),xf:Math.min(6,state.specs.xf)};
 
       const hallW = 44, hallD = 28, hallH = 9.4;
       const cols = sp.halls <= 2 ? sp.halls : Math.min(4, Math.ceil(sp.halls / 2));
@@ -793,7 +885,8 @@
       const clusterW = cols * hallW + (cols - 1) * gapX;
       const clusterD = rows * hallD + (rows - 1) * gapZ;
       const padW = Math.max(150, clusterW + 108);
-      const padD = Math.max(116, clusterD + 78);
+      const padD = Math.max(116, clusterD + 98);
+      state.distance=Math.max(150,clusterW*.67+clusterD*.72+85);
 
       const meadow = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), mats.meadow);
       meadow.rotation.x = -Math.PI / 2; meadow.position.y = -0.06; meadow.receiveShadow = true;
@@ -812,7 +905,7 @@
       // Highway, ring road, security gatehouse & parking
       const roadW = -padW / 2 - 14;
       const hwy = box(11, 0.08, 950, mats.asphalt, false, true); hwy.position.set(roadW, 0.01, 0); state.siteGroup.add(hwy);
-      const entryZ = -padD / 2 + 18;
+      const entryZ = -clusterD/2-12;
       const entry = box(28, 0.08, 8.5, mats.roadPlain, false, true); entry.position.set(roadW + 14, 0.015, entryZ); state.siteGroup.add(entry);
 
       const rLX = -clusterW / 2 - 16, rRX = clusterW / 2 + 16, rTZ = -clusterD / 2 - 12, rBZ = clusterD / 2 + 12;
@@ -833,14 +926,14 @@
       gGrp.add(gb, grf, gg, arm); state.siteGroup.add(gGrp);
 
       // Employee parking lot
-      const pLot = box(28, 0.06, 18, mats.roadPlain, false, true); pLot.position.set(rLX - 18, 0.015, entryZ - 16); state.siteGroup.add(pLot);
+      const pLot = box(28, 0.06, 18, mats.roadPlain, false, true); pLot.position.set(rLX - 18, 0.015, entryZ - 8); state.siteGroup.add(pLot);
       const carColors = [0xdbe3eb, 0x3b4958, 0x1e293b, 0x64748b, 0x991b1b, 0x0284c7];
       for (let c = 0; c < 8; c++) {
         const car = new THREE.Group();
         const b = box(1.85, 0.65, 4.1, new THREE.MeshStandardMaterial({ color: carColors[c % 6], roughness: 0.25, metalness: 0.65 })); b.position.y = 0.45;
         const cb = box(1.6, 0.52, 2.1, mats.glassLobby); cb.position.set(0, 0.95, -0.15);
         car.add(b, cb);
-        car.position.set(rLX - 25 + (c % 4) * 3.8, 0.04, entryZ - 21 + Math.floor(c / 4) * 9.2);
+        car.position.set(rLX - 25 + (c % 4) * 3.8, 0.04, entryZ - 13 + Math.floor(c / 4) * 9.2);
         state.siteGroup.add(car);
       }
 
@@ -880,6 +973,23 @@
         const wW = box(wt, hallH, hallD - wt * 2, mats.precastWall); wW.position.set(-hallW / 2 + wt / 2, hallH / 2 + 0.4, 0); wW.userData.hallIndex = i;
         const wE = box(wt, hallH, hallD - wt * 2, mats.precastWall); wE.position.set(hallW / 2 - wt / 2, hallH / 2 + 0.4, 0); wE.userData.hallIndex = i;
         hg.add(wN, wS, wW, wE);
+        const trim = new THREE.MeshStandardMaterial({color:0x0068e8,metalness:.28,roughness:.42,emissive:0x002870,emissiveIntensity:.65});
+        for(const side of [-1,1]){
+          const band=box(hallW+.12,.82,.2,trim);
+          band.position.set(0,8.7,side*hallD/2);hg.add(band);
+          const office=new THREE.MeshStandardMaterial({color:0x0c334b,metalness:.45,roughness:.2,emissive:0xffcf79,emissiveIntensity:.25});
+          state.nightLights.push(office);
+          const glass=box(12,1.5,.16,office);
+          glass.position.set(-4,5.9,side*hallD/2);hg.add(glass);
+          for(let j=0;j<=6;j++){
+            const fin=box(.14,1.65,.22,mats.darkTrim);
+            fin.position.set(-10+j*2,5.9,side*hallD/2);hg.add(fin);
+          }
+        }
+        for(const side of [-1,1]){
+          const stripe=box(.18,.82,hallD,trim);
+          stripe.position.set(side*hallW/2,8.7,0);hg.add(stripe);
+        }
 
         // Glazed lobby vestibule
         const lob = box(7.5, 5.2, 3.2, mats.glassLobby, true, false); lob.position.set(-hallW / 2 + 4.5, 3.0, -hallD / 2 - 1.3);
@@ -969,7 +1079,7 @@
       // Liquid thermal buffer tanks
       if (p.cooling === "liquid" || p.mw >= 500) {
         const tc = Math.min(8, Math.max(4, Math.ceil(sp.halls * 1.2)));
-        const tf = new THREE.Group(); tf.position.set(rRX - 4, 0, rBZ + 14);
+        const tf = new THREE.Group(); tf.position.set(rRX + 21, 0, rTZ - 6); tf.rotation.y=0;
         const fs = box(tc * 5.2 + 4, 0.24, 9, mats.concretePad, false, true); fs.position.set(-((tc - 1) * 5.2) / 2, 0.12, 0); tf.add(fs);
         for (let t = 0; t < tc; t++) {
           const tx = -t * 5.2;
@@ -981,7 +1091,7 @@
       }
 
       // Instanced Generator Yard behind acoustic blast wall
-      const genCenter = new THREE.Vector3(0, 0, rBZ + 16);
+      const genCenter = new THREE.Vector3(0, 0, rBZ + 15);
       state.generatorPos.copy(genCenter);
       const genYard = new THREE.Group(); genYard.position.copy(genCenter);
       const gRows = Math.max(2, Math.min(4, Math.ceil(sp.gens / 28))), perRow = Math.ceil(sp.gens / gRows);
@@ -996,7 +1106,7 @@
       const dmy = new THREE.Object3D();
       for (let i = 0; i < sp.gens; i++) {
         const rr = Math.floor(i / perRow), cc = i % perRow;
-        const gx = -((perRow - 1) * gSpX) / 2 + cc * gSpX, gz = -5.0 + rr * 7.4;
+        const gx = -((perRow - 1) * gSpX) / 2 + cc * gSpX, gz = -6.6 + rr * 6.85;
         dmy.position.set(gx, 1.8, gz); dmy.updateMatrix(); bInst.setMatrixAt(i, dmy.matrix);
         dmy.position.set(gx, 0.3, gz); dmy.updateMatrix(); blInst.setMatrixAt(i, dmy.matrix);
         dmy.position.set(gx - 0.45, 4.1, gz - 1.5); dmy.updateMatrix(); stInst.setMatrixAt(i * 2, dmy.matrix);
@@ -1077,29 +1187,86 @@
       });
       state.siteGroup.add(sub);
 
-      // Perimeter trees for scale
-      const tPos = [];
+      // Conceptual overhead traces follow the site and branch to individual halls.
+      const lineMaterial=new THREE.MeshBasicMaterial({color:0xffb62e,toneMapped:false});
+      const chargeMaterial=new THREE.MeshBasicMaterial({color:0xfff6ca,toneMapped:false});
+      const trace=(a,b)=>{
+        const path=new THREE.LineCurve3(a,b);
+        const beam=new THREE.Mesh(new THREE.TubeGeometry(path,1,.22,5,false),lineMaterial);
+        beam.userData.isStaticConduit=true;
+        const pulse=new THREE.Mesh(new THREE.SphereGeometry(.62,8,8),chargeMaterial);
+        pulse.userData={curve:path,offset:0};
+        pulse.position.copy(a);
+        state.siteGroup.add(beam,pulse);state.powerPulses.push(beam,pulse);
+      };
+      const trunk=new THREE.Vector3(rRX,3,subCenter.z);
+      trace(new THREE.Vector3(subCenter.x,3,subCenter.z),trunk);
+      for(let r=0;r<rows;r++){
+        const z=startZ+r*(hallD+gapZ)-hallD/2-3;
+        const branch=new THREE.Vector3(rRX,3,z);
+        trace(trunk,branch);
+        const rowHalls=state.hallEntries.slice(r*cols,r*cols+cols);
+        trace(branch,new THREE.Vector3(startX,3,z));
+        rowHalls.forEach(h=>trace(new THREE.Vector3(h.position.x,3,z), new THREE.Vector3(h.position.x,3,z+3)));
+      }
+      // Landscaped frontage, access lanes and planted buffers.
+      const tPos = [], seed=seededRand(167), lawn=new THREE.MeshStandardMaterial({color:0x5f894d,roughness:1});
+      const paint=new THREE.MeshStandardMaterial({color:0xe1e8db,roughness:.7});
+      function island(x,z,w,d) {
+        const edge=box(w+.5,.19,d+.5,mats.curb,false);
+        edge.position.set(x,.09,z);
+        const turf=box(w,.23,d,lawn,false);
+        turf.position.set(x,.13,z);
+        state.siteGroup.add(edge,turf);
+      }
+      const lineZ=rTZ-14;
+      island(0,lineZ,clusterW+14,16);
+      for(let i=-clusterW/2;i<=clusterW/2;i+=6){
+        if(Math.abs(i-(clusterW/2-14))>6)tPos.push([i,lineZ-2+seed()*4,.59+seed()*.37]);
+      }
+      island(rLX-17,2,16,clusterD+6);
+      for(let z=-clusterD/2;z<clusterD/2;z+=6)tPos.push([rLX-17+seed()*4,z,.55+seed()*.48]);
+      for(const z of [rTZ,rBZ])for(let x=rLX+4;x<rRX;x+=6) {
+        const stripe=box(2.7,.025,.2,paint,false,false);
+        stripe.position.set(x,.056,z);state.siteGroup.add(stripe);
+      }
+      for(const x of [rLX,rRX])for(let z=rTZ+3;z<rBZ;z+=6) {
+        const stripe=box(.2,.025,2.7,paint,false,false);
+        stripe.position.set(x,.056,z);state.siteGroup.add(stripe);
+      }
+      for(let i=0;i<210;i++){
+        const side=i%2?1:-1;
+        const x=(seed()-.5)*(padW+200),z=side*(padD/2+12+seed()*68);
+        if(x>roadW+7 || x<roadW-7)tPos.push([x,z,.75+seed()*1.16]);
+      }
+      for(let i=0;i<140;i++){
+        const x=(i%2?1:-1)*(padW/2+26+seed()*65),z=(seed()-.5)*padD;
+        if(Math.abs(z)>20 && !(x<0 && z< -padD/2+29))tPos.push([x,z,.6+seed()*1.3]);
+      }
       for (let i = 0; i < 42; i++) {
         const a = (i / 42) * Math.PI * 2, tx = Math.cos(a) * (padW / 2 + 24 + (i % 3) * 14), tz = Math.sin(a) * (padD / 2 + 20 + ((i + 1) % 3) * 14);
         if (tx < -padW / 2 - 6 && tx > -padW / 2 - 24) continue;
         tPos.push([tx, tz, 0.85 + (i % 4) * 0.25]);
       }
       const trInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.4, 3.2, 6), new THREE.MeshStandardMaterial({ color: 0x4b3b2f, roughness: 0.9 }), tPos.length);
-      const crInst = new THREE.InstancedMesh(new THREE.ConeGeometry(2.6, 6.2, 7), new THREE.MeshStandardMaterial({ color: 0x3b5834, roughness: 0.85 }), tPos.length);
+      const crInst = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(2.45, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 }), tPos.length);
       crInst.castShadow = true;
       tPos.forEach(([x, z, s], i) => {
         dmy.position.set(x, 1.6 * s, z); dmy.scale.set(s, s, s); dmy.updateMatrix(); trInst.setMatrixAt(i, dmy.matrix);
+        dmy.scale.set(s,s*(1+seed()*.64),s);dmy.rotation.y=seed()*6;crInst.setColorAt(i,new THREE.Color().setHSL(.21+seed()*.12,.24+seed()*.31,.066+seed()*.117));
         dmy.position.set(x, 4.4 * s, z); dmy.scale.set(s, s, s); dmy.updateMatrix(); crInst.setMatrixAt(i, dmy.matrix);
       });
       state.siteGroup.add(trInst, crInst);
 
       syncHallMode();
       applyTOD(state.tod);
+      applyOverlay(state.ov);
       updateReadouts();
     }
 
     // ---- Lighting & Environment Presets
     function applyTOD(tod) {
+      renderer.shadowMap.needsUpdate=true;
       state.tod = tod;
       skyMat.map = skyTex[tod]; skyMat.needsUpdate = true;
       if (tod === "golden") {
@@ -1132,6 +1299,7 @@
     }
 
     function syncHallMode() {
+      renderer.shadowMap.needsUpdate=true;
       const inside = state.activeHall >= 0;
       state.hallEntries.forEach((hg, idx) => {
         const isThis = idx === state.activeHall;
@@ -1146,55 +1314,215 @@
         hallFill.intensity = 2.8;
         scene.fog.density = 0;
         setShadowFrustum(28, hg.position);
-        dock.hidden = false;
+        ghostGroup.visible=false;
         $(".dc-c3-rackcam", stage).hidden = false;
-        $(".dc-c3-dock-kicker", stage).textContent = `HALL ${state.activeHall + 1} · WHITE SPACE`;
-        tip.textContent = "Click floor grid to place rails/racks · Click any rack to slide in servers & GPU blades";
+
+        tip.textContent = "Choose a tool, then select a rack or floor position.";
       } else {
         interiorRoot.visible = false;
         hallFill.intensity = 0;
         scene.fog.density = state.fogTarget;
         setShadowFrustum(155, new THREE.Vector3());
-        dock.hidden = true;
+        ghostGroup.visible=false;
         $(".dc-c3-rackcam", stage).hidden = true;
-        tip.textContent = "Drag to orbit · Scroll to zoom · Click any Hall to fly inside & place rails, racks, and servers";
+        tip.textContent = "Drag to orbit · Shift-drag to pan · Select a hall to build inside";
       }
       $$("[data-cam]", stage).forEach((b) => b.classList.toggle("is-active", inside ? b.dataset.cam === "hall" : b.dataset.cam === "overview"));
     }
 
-    function updateReadouts() {
-      const sp = state.specs; if (!sp) return;
-      const wsStats = getWSStats();
-      f.querySelector(".v-mw").textContent = fmt(f.mw.value) + " MW";
-      f.querySelector(".v-halls").textContent = sp.halls;
-      f.querySelector(".v-temp").textContent = f.temp.value + " °F";
-      f.querySelector(".v-load").textContent = f.load.value + "%";
-
-      const watText = sp.waterGpd > 1000 ? fmt(Math.round(sp.waterGpd / 1000) * 1000) + " gal/day" : "almost none";
-      hud.innerHTML =
-        `<dl><div><dt>Halls</dt><dd>${sp.halls} × ${fmt(sp.perHallMw)} MW</dd></div>` +
-        `<div><dt>Rooftop cooling units</dt><dd>${fmt(sp.totalCooling)}</dd></div>` +
-        `<div><dt>Backup generators</dt><dd>${fmt(sp.gens)} (~2.75 MW each)</dd></div>` +
-        `<div><dt>Transformers</dt><dd>${sp.xf} at ${f.kv.value} kV</dd></div>` +
-        `<div><dt>IT load now</dt><dd>${fmt(sp.itLoadMw)} MW</dd></div>` +
-        `<div><dt>Drawn from the grid</dt><dd>${fmt(sp.gridMw)} MW (PUE ${sp.pue})</dd></div>` +
-        `<div><dt>On-site water</dt><dd>${watText}</dd></div>` +
-        `<div class="dc-c3-hr"></div>` +
-        `<div><dt>Placed racks (Hall ${state.activeHall >= 0 ? state.activeHall + 1 : 1})</dt><dd>${wsStats.racks}</dd></div>` +
-        `<div><dt>Placed servers</dt><dd>${wsStats.servers}</dd></div>` +
-        `<div><dt>Built hall load</dt><dd>${wsStats.totalKw.toFixed(1)} kW</dd></div>` +
-        `<div><dt>Cooling fit</dt><dd class="${wsStats.cls}">${wsStats.fit}</dd></div></dl>` +
-        `<p>Illustrative layout and typical figures, not a site plan.</p>`;
-
-      if (wsStats.selInfo && state.activeHall >= 0) {
-        insp.hidden = false;
-        $(".dc-c3-insp-name", insp).textContent = wsStats.selInfo.name;
-        $(".dc-c3-insp-kw", insp).textContent = wsStats.selInfo.kw.toFixed(1) + " kW";
-        $(".dc-c3-insp-sub", insp).textContent = `${wsStats.selInfo.usedU} / ${wsStats.selInfo.maxU}U used · ${wsStats.selInfo.type}`;
-      } else {
-        insp.hidden = true;
-      }
+    function remember() {
+      if (state.activeHall>=0) state.hallLayouts.set(state.activeHall,serializeWS());
     }
+    function project() {
+      remember();
+      return {version:2,design:savedConfig,baseline,hall:selectedHall,layouts:[...state.hallLayouts],light:state.tod,overlay:state.ov};
+    }
+    function storeProject() {
+      if (restoring || !savedConfig) return;
+      try {
+        localStorage.setItem(saveKey,JSON.stringify(project()));
+        el(".save-state").textContent="Saved on this device";
+      } catch { el(".save-state").textContent="Export to keep your work"; }
+    }
+    function restore(data) {
+      restoring=true;
+      setFields(data.design);
+      f.preset.value="custom";
+      baseline=data.baseline||null;
+      history.clear();
+      state.activeHall=-1;
+      state.hallLayouts=new Map(data.layouts);
+      selectedHall=data.hall;
+      state.tod=light.value=data.light;
+      state.ov=data.overlay;
+      restoring=false;
+    }
+    function stack() {
+      if (!history.has(state.activeHall)) history.set(state.activeHall,{undo:[],redo:[]});
+      return history.get(state.activeHall);
+    }
+    function pushUndo() {
+      const h=stack();
+      h.undo.push(serializeWS());
+      if(h.undo.length>30) h.undo.shift();
+      h.redo.length=0;
+    }
+    function explain(message) { tip.textContent=message; }
+    function panes(tab) {
+      currentTab=tab;
+      all("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===tab)));
+      all("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==tab);
+      el(".body-panel").scrollTop=0;
+    }
+    function overview() {
+      const d=state.distance/Math.min(1,Math.max(.54,camera.aspect/1.42));
+      flyTo(new THREE.Vector3(-d*.49,d*.69,-d*.54),new THREE.Vector3(0,1,0));
+    }
+    // Eye-level stops in the clear center of each pair of rack rows.
+    let aisle=0, step=0, direction=1, walking=false;
+    function walk(command) {
+      if(state.activeHall<0)return;
+      const selected=ws.racks.get(ws.selectedRackKey);
+      if(!walking || command==="walk") {
+        aisle=selected?Math.floor(selected.row/2):0;
+        step=selected?Math.min(21,selected.col):0;direction=1;
+        walking=true;
+      }
+      if(command==="turn")direction*=-1;
+      if(command==="forward"||command==="back")step=Math.max(0,Math.min(22,step+direction*(command==="forward"?1:-1)));
+      const center=state.hallEntries[state.activeHall].position;
+      const eye=new THREE.Vector3(center.x+(step-11)*COL_STEP,center.y+FLOOR_Y+1.58,center.z+AISLE_MID_Z[aisle]);
+      const target=eye.clone().add(new THREE.Vector3(2.1*direction,-.17,0));
+      flyTo(eye,target,.48);
+      toolChoice(el('[data-tool="inspect"]'));
+      explain("Aisle "+(aisle+1)+" · Stop "+(step+1)+" of 23 · Use the arrows to move or Turn to look back.");
+      all("[data-cam]").forEach(b=>b.classList.remove("is-active"));
+    }
+    function visit(where) {
+      walking=false;
+      if(where==="hall"){enterHall(selectedHall);return;}
+      if(where==="rack"){
+        const item=getWSStats().selInfo;
+        if(!item) return explain("Select an installed rack first.");
+        const p=item.worldPos;explain(item.name+" · "+item.usedU+"U installed · "+fmt(item.kw,1)+" kW nameplate load");
+        flyTo(p.clone().add(new THREE.Vector3(.5,.25,item.facingDir*1.88)),p);
+      } else {
+        remember();
+        if(state.ov==="thermal")applyOverlay("pbr");
+        state.activeHall=-1;
+        syncHallMode();
+        if(currentTab==="hall") panes("design");
+        if(where==="overview") overview();
+        else {
+          const sub=where==="substation", p=sub?state.substationPos:state.generatorPos;
+          flyTo(p.clone().add(sub?new THREE.Vector3(33,26,32):new THREE.Vector3(-38,24,36)),p.clone().add(new THREE.Vector3(0,3,0)));
+        }
+        updateReadouts();
+      }
+      all("[data-cam]").forEach(b=>b.classList.toggle("is-active",b.dataset.cam===where));
+    }
+    const usd=n=>"$"+fmt(n);
+    const mw=n=>fmt(n,4)+" MW";
+    function compare(p) {
+      const a=computeSpecs(baseline||p), b=computeSpecs(p);
+      const line=(name,x,y,format)=>'<tr><th>'+name+'</th><td>'+format(x)+'</td><td>'+format(y)+'</td></tr>';
+      const delta=b.cost-a.cost;
+      el(".comparison").innerHTML=`<b>Scenario comparison</b><p>${baseline?"Change settings in Design, then return here to compare.":"Pin a design to compare two scenarios."}</p>
+        <table><thead><tr><th>Estimate</th><th>${baseline?"Pinned":"Initial"}</th><th>Current</th></tr></thead><tbody>
+        ${line("IT MW",a.itLoadMw,b.itLoadMw,n=>fmt(n,4))}
+        ${line("Grid MW",a.gridMw,b.gridMw,n=>fmt(n,4))}
+        ${line("PUE",a.pue,b.pue,n=>n.toFixed(2))}
+        ${line("Gal/day",a.waterGpd,b.waterGpd,n=>fmt(n))}
+        ${line("MWh/yr",a.mwh,b.mwh,n=>fmt(n))}
+        </tbody></table><p>Electricity per year<br>${usd(a.cost)} → ${usd(b.cost)}</p>
+        <strong>${Math.abs(delta)<.5?"No change in rounded cost":usd(Math.abs(delta))+(delta>0?" more":" less")+" per year"}</strong>
+        <p>${Math.abs(a.itLoadMw-b.itLoadMw)>.00001?"IT load differs. For a cooling comparison, use equal IT capacity and utilization.":"Both designs deliver the same modeled IT load."}</p>`;
+      el('[data-do="restore"]').disabled=!baseline;
+    }
+    const lessons=[
+      ["From the grid to the hall","Follow the incoming lines to the substation. Transformers change voltage. The amber paths represent distribution toward the buildings.","Trace power","power","substation"],
+      ["When utility power fails","A UPS bridges the short gap while generators start. Compare the estimated generator count when you change capacity. The model assumes 15% spare capacity.","See backup power","pbr","generators"],
+      ["The cost of cooling","PUE divides facility draw by IT load. Pin your design, keep the IT load fixed and change cooling. How much energy goes to equipment outside the racks?","Pin and edit","pbr","overview"],
+      ["Air through a rack","Cool air enters the front. Hot exhaust leaves the rear and rises. Containment separates these streams. Colored particles show direction only.","Follow airflow","thermal","hall"],
+      ["Build a GPU rack","Choose a liquid rack, then add an 8U GPU tray. Watch the occupied units and rack power rise. One rack unit is 44.45 mm. Six 8U trays fill an empty 48U rack.","Try the GPU tool","pbr","hall"],
+      ["The power budget","Add equipment until the hall approaches its IT budget. The editor totals nameplate kW. Campus demand uses utilization instead. An example rack row represents only part of a hall.","Check hall load","power","hall"]
+    ];
+    function teach() {
+      const quizzes=[
+        ["What does the transformer change?",["Voltage","Stored energy"],0,"Transformers change AC voltage. Batteries store energy."],
+        ["What supplies power immediately?",["The generator starting up","The UPS"],1,"The UPS covers the brief interruption before backup supply is available."],
+        ["100 MW of IT at PUE 1.2 draws…",["120 MW","100 MW"],0,"100 × 1.2 gives 120 MW, including 20 MW of overhead."],
+        ["Why separate hot and cold aisles?",["To increase mixing","To limit recirculation"],1,"Exhaust can heat the inlet air when the two mix."],
+        ["How many 8U trays fit in 48U with no gaps?",["Four","Six"],1,"48 ÷ 8 = 6. A real rack also has power and cooling limits."],
+        ["A 500 kW layout uses what fraction of a 2 MW budget?",["25%","50%"],0,"2 MW equals 2,000 kW. 500 ÷ 2,000 = 0.25."]
+      ];
+      const [question,answers,correct,why]=quizzes[lesson];
+      const [title,copy,action]=lessons[lesson];
+      el(".lesson").innerHTML=`<small>LESSON ${lesson+1} / ${lessons.length}</small><progress max="6" value="${lesson+1}"></progress><h3>${title}</h3><p>${copy}</p>
+      <button class="primary" data-do="try">${action} →</button><div class="quiz"><strong>${question}</strong>${answers.map((a,i)=>'<button data-answer="'+i+'">'+a+'</button>').join("")}<div role="status"></div></div><div class="pair"><button data-do="prev" ${lesson===0?"disabled":""}>Previous</button><button data-do="next">${lesson===5?"Start over":"Next lesson"}</button></div>`;
+      all("[data-answer]").forEach(b=>b.onclick=()=>{
+        const ok=+b.dataset.answer===correct;
+        all("[data-answer]").forEach(x=>x.removeAttribute("aria-pressed"));
+        b.setAttribute("aria-pressed","true");
+        el(".quiz [role=status]").textContent=(ok?"Correct. ":"Try again. ")+why;
+      });
+    }
+    function drawInspector(info) {
+      const rack=ws.racks.get(ws.selectedRackKey);
+      if(!rack || !info) return;
+      const strip=el(".rackstrip");
+      strip.replaceChildren();
+      strip.style.gridTemplateColumns="repeat("+rack.maxU+",1fr)";
+      for(const s of rack.servers) {
+        const block=document.createElement("span");
+        block.style.gridColumn=s.startU+" / span "+s.uHeight;
+        block.className=s.type;
+        block.title=s.label+" · U"+s.startU;
+        strip.append(block);
+      }
+      el(".equipment").innerHTML=rack.servers.map((s,i)=>'<button data-remove="'+i+'">U'+s.startU+' · '+s.label+' · Remove</button>').join("")||"Empty rack";
+    }
+    function updateReadouts() {
+      dirty=true;
+      const sp=state.specs, p=savedConfig;
+      if(!sp) return;
+      const stats=getWSStats(), inside=state.activeHall>=0;
+      el(".v-halls").textContent=p.halls;
+      el(".v-temp").textContent=p.temp+" °F / "+fmt((p.temp-32)*5/9,1)+" °C";
+      el(".v-load").textContent=p.load+"%";
+      const fields=[["IT load",mw(sp.itLoadMw)],["Grid draw",mw(sp.gridMw)],["PUE",sp.pue.toFixed(2)],["Water / day",fmt(sp.waterGpd)+" gal"]];
+      el(".meters").innerHTML=fields.map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join("");
+      el(".annual").textContent=usd(sp.cost)+" / year at this load";
+      const summary=`<b>${fmt(sp.halls)} halls · ${mw(sp.perHallMw)} IT capacity each</b><p>Full facility capacity ${mw(sp.facilityCapacity)}. At ${p.load}% utilization, ${mw(sp.itLoadMw)} of IT demand plus ${mw(sp.gridMw-sp.itLoadMw)} for cooling and other overhead draws ${mw(sp.gridMw)} from the grid.</p>
+        <p>At steady load for 8,760 hours, that is ${fmt(sp.mwh,1)} MWh/year and ${usd(sp.cost)} at ${fmt(p.rate,4)} US cents/kWh. Energy only. No taxes, demand charges or equipment costs.</p>
+        <p>Estimated equipment totals · ${fmt(sp.gens)} generators, ${fmt(sp.xf)} transformers, ${fmt(sp.totalCooling)} cooling units. Large arrays are drawn as representative groups.</p>`;
+      el(".method").innerHTML=summary+`<p>With t = (°F − 50) / 60, assumed PUE is 1.14 + 0.09t for evaporation, 1.21 + 0.14t for dry air or 1.09 + 0.04t for liquid, rounded to hundredths. Facility MW = IT MW × PUE. With a facility limit the available IT capacity changes as PUE changes.</p>
+        <p>On-site US gallons per day per loaded IT MW are modeled as 1,800 + 160 × degrees above 30°F for evaporation, 280 + 28 × degrees above 45°F for liquid, or 25 for dry air. Generators use 2.75 MW each with a 15% reserve. These are adjustable educational scenarios using the original builder’s assumptions, not engineering predictions or measured site data. Hall equipment is a separate editable example and does not set the campus load.</p>`;
+      if(hallSelect.options.length!==p.halls) hallSelect.replaceChildren(...Array.from({length:p.halls},(_,i)=>new Option("Hall "+(i+1),i)));
+      hallSelect.value=selectedHall;
+      pins[2].b.textContent="Hall "+(selectedHall+1);
+      el(".dc-c3-camdock [data-cam=hall]").textContent=inside?"Hall "+(selectedHall+1):"Enter hall";
+      if(inside) {
+        const budget=sp.perHallMw*1000;
+        el(".hall-summary").innerHTML=`<b>${stats.racks} ${stats.racks===1?"rack":"racks"} · ${stats.servers} ${stats.servers===1?"device":"devices"}</b><br>${fmt(stats.totalKw,1)} / ${fmt(budget,2)} kW IT capacity<progress value="${Math.min(budget,stats.totalKw)}" max="${budget}"></progress>${stats.totalKw>budget?"Over IT budget · ":""}${stats.fit}`;
+        el('[data-act="undo"]').disabled=!stack().undo.length;
+        el('[data-act="redo"]').disabled=!stack().redo.length;
+      }
+      const info=stats.selInfo;
+      insp.hidden=!inside||!info;
+      el('[data-cam="rack"]').disabled=!info;
+      if(!insp.hidden) {
+        el(".dc-c3-insp-name").textContent=info.name;
+        el(".dc-c3-insp-kw").textContent=fmt(info.kw,1)+" kW";
+        el(".dc-c3-insp-sub").textContent=info.usedU+" of "+info.maxU+"U · "+info.type;
+        drawInspector(info);
+      }
+      compare(p);
+      storeProject();
+      el(".printout").innerHTML='<h2>Campus design report</h2><p>'+esc(f.cooling.selectedOptions[0].text)+' · '+p.temp+' °F · '+p.kv+' kV · '+fmt(sp.waterGpd)+' gal/day · PUE '+sp.pue+'</p>'+summary+
+        [...state.hallLayouts].filter(([i])=>i<p.halls).map(([i,h])=>'<p>Hall '+(i+1)+' · '+h.racks.length+' racks · '+fmt(h.racks.reduce((sum,r)=>sum+r.servers.reduce((a,s)=>a+SERVER_SPECS[s.type].kw,0),0),1)+' kW installed</p>').join("")+'<p>Only Data Centers · Illustrative model. Edited hall layouts are independent of the campus load estimate.</p>';
+    }
+
 
     // ---- Damped Orbit + Pan + Smooth Fly-To Camera Controller
     const camState = {
@@ -1207,28 +1535,33 @@
       const off = pos.clone().sub(tgt);
       const r = off.length();
       const phi = Math.acos(Math.max(-0.98, Math.min(0.98, off.y / Math.max(0.01, r))));
-      const theta = Math.atan2(off.z, off.x);
+      const angle = Math.atan2(off.z, off.x)-camState.theta;
+      const theta=camState.theta+Math.atan2(Math.sin(angle),Math.cos(angle));
+      if(STILL)dur=.001;
       camState.tween = { sr: camState.radius, st: camState.theta, sp: camState.phi, sc: camState.target.clone(), er: r, et: theta, ep: phi, ec: tgt.clone(), t: 0, dur };
     }
 
     function enterHall(idx) {
+      walking=false;
       if (!state.hallEntries.length) return;
       if (state.activeHall >= 0) state.hallLayouts.set(state.activeHall, serializeWS());
       state.activeHall = Math.max(0, Math.min(idx, state.hallEntries.length - 1));
+      selectedHall=state.activeHall;
+      panes("hall");
+      toolChoice(el('[data-tool="inspect"]'));
       if (state.hallLayouts.has(state.activeHall)) loadSnapshot(state.hallLayouts.get(state.activeHall));
       else seedSampleLayout(f.cooling.value);
+      const activeRack=ws.racks.get(ws.selectedRackKey);
+      const [column,row]=all(".place input");
+      column.value=activeRack?activeRack.col+1:1;
+      row.value=activeRack?activeRack.row+1:1;
       syncHallMode();
       const hp = state.hallEntries[state.activeHall].position;
-      flyTo(new THREE.Vector3(hp.x - 13.5, hp.y + 13.5, hp.z + 15.5), new THREE.Vector3(hp.x, hp.y + 1.2, hp.z - 0.5), 0.9);
+      flyTo(new THREE.Vector3(hp.x - 7.5, hp.y + 9.8, hp.z + 7.5), new THREE.Vector3(hp.x - 1.5, hp.y + 1.2, hp.z - 3.2), 0.9);
       updateReadouts();
     }
 
-    function exitHall() {
-      if (state.activeHall >= 0) state.hallLayouts.set(state.activeHall, serializeWS());
-      state.activeHall = -1;
-      syncHallMode();
-      flyTo(new THREE.Vector3(-115, 76, 120), new THREE.Vector3(0, 4, 0), 0.9);
-    }
+
 
     // ---- Pointer Controls & Raycasting
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -1243,16 +1576,16 @@
 
     stage.addEventListener("contextmenu", (e) => e.preventDefault());
     stage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button, .dc-c3-hud, .dc-c3-dock, .dc-c3-envbar, .dc-c3-camdock")) return;
+      if (e.target!==canvas) return;
       pts.set(e.pointerId, [e.clientX, e.clientY]);
-      moved = 0; panning = e.button === 2 || e.shiftKey;
+      moved = pts.size>1?100:0; panning = e.button === 2 || e.shiftKey;
       camState.tween = null;
       stage.setPointerCapture(e.pointerId);
     });
 
     stage.addEventListener("pointermove", (e) => {
       if (!pts.has(e.pointerId)) {
-        if (state.activeHall >= 0 && !e.target.closest(".dc-c3-dock, .dc-c3-hud, .dc-c3-camdock, .dc-c3-envbar")) {
+        if (state.activeHall >= 0 && state.tool!=="inspect" && e.target===canvas) {
           updateRay(e);
           updateHoverPreview();
         }
@@ -1281,7 +1614,7 @@
 
     function updateHoverPreview() {
       const hits = ray.intersectObjects([hitPlane, intDyn], true);
-      while (ghostGroup.children.length) ghostGroup.remove(ghostGroup.children[0]);
+      release(ghostGroup);
       if (!hits.length) { ghostGroup.visible = false; return; }
       const hit = hits[0], localPt = interiorRoot.worldToLocal(hit.point.clone()), cell = worldPtToCell(localPt);
       let rk = null, o = hit.object;
@@ -1293,7 +1626,7 @@
         const sp = SERVER_SPECS[tool], nu = findNextOpenU(rack, sp.uHeight);
         if (nu < 0) { ghostGroup.visible = false; return; }
         const h = sp.uHeight * UNIT_U, pv = new THREE.Mesh(new THREE.BoxGeometry(0.76, h, 1.04), ghostMat);
-        pv.position.set(colToX(rack.col), FLOOR_Y + 0.14 + nu * UNIT_U + h / 2, rowToZ(rack.row) + facingDir(rack.row) * 0.18);
+        pv.position.set(colToX(rack.col), FLOOR_Y + 0.09 + (nu-1) * UNIT_U + h / 2, rowToZ(rack.row) + facingDir(rack.row) * 0.18);
         ghostGroup.add(pv); ghostGroup.visible = true; return;
       }
       if (!cell || tool === "erase") { ghostGroup.visible = false; return; }
@@ -1308,14 +1641,19 @@
       if (g) { ghostGroup.add(g); ghostGroup.visible = true; }
     }
 
-    function handleStageClick(e) {
-      updateRay(e);
-      if (state.activeHall >= 0) {
-        const hits = ray.intersectObjects([hitPlane, intDyn], true);
-        if (!hits.length) return;
-        const hit = hits[0], localPt = interiorRoot.worldToLocal(hit.point.clone()), cell = worldPtToCell(localPt);
-        let rk = null, o = hit.object;
-        while (o) { if (o.userData && o.userData.rackKey) { rk = o.userData.rackKey; break; } o = o.parent; }
+    function applyCell(cell,rk) {
+        if(rk){
+          const [col,row]=rk.split(",").map(Number);
+          cell={col,row,podIdx:Math.floor(row/2)};
+        }
+        if(cell){
+          const [c,r]=all(".place input");c.value=cell.col+1;r.value=cell.row+1;
+        }
+        if(state.tool==="inspect"){
+          if(!rk)return explain("Select an occupied rack, or choose a placement tool.");
+          ws.selectedRackKey=rk;rebuildWhiteSpaceMeshes();updateReadouts();explain("Rack selected. Choose Rack for a close-up.");return;
+        }
+        explain("Choose another position or switch tools.");
         const tool = state.tool;
         if (tool === "erase") {
           if (rk && ws.racks.has(rk)) {
@@ -1324,11 +1662,11 @@
             rebuildWhiteSpaceMeshes(); updateReadouts(); return;
           }
           if (cell) {
-            const k = cellKey(cell.col, cell.row); pushUndo();
+            const k = cellKey(cell.col, cell.row); if(![ws.busways,ws.trays,ws.cdus,ws.rails].some(layer=>layer.has(k)) && !ws.containments.has(cell.col+","+cell.podIdx))return; pushUndo();
             if (ws.busways.delete(k) || ws.trays.delete(k) || ws.cdus.delete(k) || ws.rails.delete(k) || ws.containments.delete(`${cell.col},${cell.podIdx}`)) {
               rebuildWhiteSpaceMeshes(); updateReadouts(); return;
             }
-            ws.undoStack.pop();
+            stack().undo.pop();
           }
           return;
         }
@@ -1336,12 +1674,13 @@
           const tk = rk || (cell ? cellKey(cell.col, cell.row) : null);
           if (!tk || !ws.racks.has(tk)) { tip.textContent = "Click on a placed rack to slide a server onto its rails!"; return; }
           const rack = ws.racks.get(tk), sp = SERVER_SPECS[tool], nu = findNextOpenU(rack, sp.uHeight);
+          if(sp.liquid && rack.type!=="rack48liq")return explain("This GPU tray requires a 48U liquid rack.");
           if (nu < 0) { tip.textContent = "Rack is out of contiguous U-space!"; return; }
           pushUndo();
           rack.servers.push(Object.assign({ id: Date.now(), type: tool, startU: nu }, sp));
           ws.selectedRackKey = tk;
           rebuildWhiteSpaceMeshes();
-          if (rack.group && rack.group.userData.lastServerMesh) {
+          if (!STILL && rack.group && rack.group.userData.lastServerMesh) {
             const sm = rack.group.userData.lastServerMesh, tz = sm.position.z;
             sm.position.z = tz + 0.65;
             ws.anims.push({ mesh: sm, sz: tz + 0.65, ez: tz, t: 0, dur: 0.36 });
@@ -1350,6 +1689,7 @@
         }
         if (!cell) return;
         const k = cellKey(cell.col, cell.row);
+        if(["rack42","rack48liq","cdu"].includes(tool) && (ws.racks.has(k)||ws.cdus.has(k)))return explain("Position occupied. Remove the existing equipment first.");
         if (tool === "rail" && !ws.rails.has(k)) { pushUndo(); ws.rails.set(k, true); rebuildWhiteSpaceMeshes(); updateReadouts(); }
         else if (tool === "rack42" || tool === "rack48liq") {
           pushUndo(); ws.rails.set(k, true); ws.cdus.delete(k);
@@ -1365,6 +1705,17 @@
           const ck = `${cell.col},${cell.podIdx}`;
           if (!ws.containments.has(ck)) { pushUndo(); ws.containments.set(ck, true); rebuildWhiteSpaceMeshes(); updateReadouts(); }
         }
+    }
+
+    function handleStageClick(e) {
+      updateRay(e);
+      if (state.activeHall >= 0) {
+        const hits = ray.intersectObjects([hitPlane, intDyn], true);
+        if (!hits.length) return;
+        const hit = hits[0], localPt = interiorRoot.worldToLocal(hit.point.clone()), cell = worldPtToCell(localPt);
+        let rk = null, o = hit.object;
+        while (o) { if (o.userData && o.userData.rackKey) { rk = o.userData.rackKey; break; } o = o.parent; }
+        applyCell(cell,rk);
       } else {
         const hits = ray.intersectObjects(state.hallEntries, true);
         if (!hits.length) return;
@@ -1375,13 +1726,16 @@
     }
 
     const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; panning = false; };
-    stage.addEventListener("pointerup", (e) => { if (moved < 6 && pts.size === 1) handleStageClick(e); up(e); });
+    stage.addEventListener("pointerup", (e) => { if (pts.has(e.pointerId) && !panning && moved < 6 && pts.size === 1) handleStageClick(e); up(e); });
     stage.addEventListener("pointercancel", up);
     stage.addEventListener("wheel", (e) => {
+      if(e.target!==canvas)return;
       e.preventDefault(); camState.tween = null;
       camState.goalRadius = Math.max(1.4, Math.min(700, camState.goalRadius * Math.exp(e.deltaY * 0.0011)));
     }, { passive: false });
     stage.addEventListener("keydown", (e) => {
+      if(e.target!==stage)return;
+      camState.tween=null;
       const k = { ArrowLeft: [-0.08, 0], ArrowRight: [0.08, 0], ArrowUp: [0, -0.05], ArrowDown: [0, 0.05] }[e.key];
       if (k) { e.preventDefault(); camState.goalTheta += k[0]; camState.goalPhi = Math.max(0.18, Math.min(1.48, camState.goalPhi + k[1])); }
       if (e.key === "+" || e.key === "=") camState.goalRadius = Math.max(1.4, camState.goalRadius * 0.88);
@@ -1389,80 +1743,211 @@
     });
 
     // ---- UI Wiring
-    $$("[data-tod]", stage).forEach((b) => b.addEventListener("click", () => applyTOD(b.dataset.tod)));
-    $$("[data-ov]", stage).forEach((b) => b.addEventListener("click", () => applyOverlay(b.dataset.ov)));
-    $(".dc-c3-exit", stage).addEventListener("click", exitHall);
-    $(".dc-c3-hudbtn", stage).addEventListener("click", (e) => {
-      hud.hidden = !hud.hidden;
-      e.target.textContent = hud.hidden ? "Show stats" : "Hide stats";
-      e.target.setAttribute("aria-expanded", String(!hud.hidden));
-    });
-    $(".dc-c3-fsbtn", stage).addEventListener("click", (e) => {
-      const on = stage.classList.toggle("is-fullscreen");
-      e.target.textContent = on ? "Exit Fullscreen" : "Fullscreen";
-      size();
-    });
-    $$(".dc-c3-tool", dock).forEach((b) => b.addEventListener("click", () => {
-      $$(".dc-c3-tool", dock).forEach((x) => x.classList.remove("is-active"));
-      b.classList.add("is-active"); state.tool = b.dataset.tool;
-    }));
-    $$("[data-act]", dock).forEach((b) => b.addEventListener("click", () => {
-      const act = b.dataset.act;
-      if (act === "undo") { const prev = ws.undoStack.pop(); if (prev) { loadSnapshot(prev); updateReadouts(); } }
-      else if (act === "fill") { pushUndo(); seedSampleLayout(f.cooling.value); updateReadouts(); }
-      else if (act === "clear") { pushUndo(); ws.rails.clear(); ws.racks.clear(); ws.busways.clear(); ws.trays.clear(); ws.cdus.clear(); ws.containments.clear(); ws.selectedRackKey = null; rebuildWhiteSpaceMeshes(); updateReadouts(); }
-      else if (act === "export") {
-        const blob = new Blob([JSON.stringify({ campus: { mw: +f.mw.value, halls: +f.halls.value, cooling: f.cooling.value, kv: +f.kv.value }, hall: state.activeHall + 1, whiteSpace: serializeWS() }, null, 2)], { type: "application/json" });
-        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `odc-hall-${state.activeHall + 1}-layout.json`; a.click();
+    function refresh() {
+      if (!f.checkValidity()) {explain("Enter valid design values. The scene shows your last valid settings.");return;}
+      remember();
+      const p=settings();
+      if (tip.textContent.startsWith("Enter valid"))explain("Design updated.");
+      selectedHall=Math.min(selectedHall,p.halls-1);
+      if(state.activeHall>=p.halls){state.activeHall=-1;panes("design");}
+      const reposition = !savedConfig || savedConfig.halls!==p.halls;
+      const next=computeSpecs(p),old=state.specs;
+      const rebuild = !savedConfig || !old || ["halls","cooling","kv"].some(k=>savedConfig[k]!==p[k]) ||
+        ["coolingPerHall","gens","xf"].some(k=>old[k]!==next[k]);
+      savedConfig=p;
+      if(rebuild) buildCampus();
+      else { state.specs=next;updateReadouts(); }
+      if(reposition && state.activeHall<0) overview();
+    }
+    const quickTool=el(".tool-picker select");
+    all("[data-tool]").forEach(b=>quickTool.add(new Option($("strong",b)?.textContent || b.textContent,b.dataset.tool)));
+    quickTool.onchange=()=>toolChoice(all("[data-tool]").find(b=>b.dataset.tool===quickTool.value));
+    function toolChoice(b) {
+      quickTool.value=b.dataset.tool;
+      all("[data-tool]").forEach(x=>x.setAttribute("aria-pressed",String(b===x)));
+      state.tool=b.dataset.tool;
+      ghostGroup.visible=false;
+      explain(state.tool==="inspect"?"Select a rack to inspect its equipment.":state.tool==="erase"?"Remove the last device, then the rack, or select a floor item.":"Choose a position in the scene or use Column, Row and Apply tool.");
+    }
+    function action(act) {
+      const h=stack();
+      if(act==="undo"||act==="redo") {
+        const snap=h[act].pop();
+        if(!snap) return;
+        h[act==="undo"?"redo":"undo"].push(serializeWS());
+        loadSnapshot(snap);
+      } else {
+        pushUndo();
+        if(act==="fill") seedSampleLayout(f.cooling.value);
+        if(act==="clear") loadSnapshot({rails:[],racks:[],busways:[],trays:[],cdus:[],containments:[],selectedRackKey:null});
       }
-    }));
-
-    $$("[data-cam]", stage).forEach((b) => b.addEventListener("click", () => {
-      const c = b.dataset.cam;
-      $$("[data-cam]", stage).forEach((x) => x.classList.remove("is-active"));
-      b.classList.add("is-active");
-      if (c === "overview") exitHall();
-      else if (c === "substation") {
-        if (state.activeHall >= 0) { state.activeHall = -1; syncHallMode(); }
-        const s = state.substationPos; flyTo(new THREE.Vector3(s.x + 34, 18, s.z + 36), new THREE.Vector3(s.x + 2, 4, s.z));
-      } else if (c === "generators") {
-        if (state.activeHall >= 0) { state.activeHall = -1; syncHallMode(); }
-        const g = state.generatorPos; flyTo(new THREE.Vector3(g.x - 42, 22, g.z + 34), new THREE.Vector3(g.x, 3, g.z));
-      } else if (c === "hall") {
-        enterHall(state.activeHall >= 0 ? state.activeHall : 0);
-      } else if (c === "rack") {
-        const st = getWSStats();
-        if (st.selInfo) {
-          const p = st.selInfo.worldPos, d = st.selInfo.facingDir;
-          flyTo(new THREE.Vector3(p.x + 1.25, p.y + 0.15, p.z + d * 3.15), new THREE.Vector3(p.x - 0.1, p.y + 0.05, p.z), 0.75);
+      updateReadouts();
+    }
+    function applyOverlayUI(ov) {
+      if(ov==="thermal" && state.activeHall<0) enterHall(selectedHall);
+      applyOverlay(ov);
+      if(ov==="thermal") explain("Airflow guide · Blue enters the rack. Warm exhaust rises at the back.");
+      else if(ov==="power") explain("Power guide · Follow the lines from the grid to distribution and rack busways.");
+      else explain("Drag to orbit · Shift-drag to pan · Pinch or scroll to zoom");
+      storeProject();
+    }
+    function projectFile() {
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(project(),null,2)],{type:"application/json"}));
+      link.download="campus-studio.json";link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    }
+    const picker=el('input[type="file"]');
+    picker.addEventListener("change",async()=>{
+      const file=picker.files[0];picker.value="";
+      if(!file) return;
+      let data;
+      try{
+        if(file.size>8000000) throw Error();
+        data=checkProject(JSON.parse(await file.text()));
+      }catch{return explain("Could not open that project. Choose a valid Campus Studio JSON file under 8 MB.");}
+      if(!confirm("Replace this design and its local autosave with the imported project? Export first if you need a copy."))return;
+      clearTimeout(pending);
+      restore(data);panes("design");savedConfig=null;
+      el(".origin").textContent="Imported scenario · illustrative campus layout";
+      el(".origin").hidden=false;
+      refresh();applyOverlayUI(state.ov);
+      explain("Project opened. Choose Hall to inspect the saved layouts.");
+    });
+    light.onchange=()=>{applyTOD(light.value);storeProject();};
+    hallSelect.onchange=()=>enterHall(+hallSelect.value);
+    studio.addEventListener("click",e=>{
+      const button=e.target.closest("button");
+      if(!button) return;
+      const d=button.dataset;
+      if(d.tab) {
+        if(d.tab==="hall") {
+          if(state.activeHall<0) enterHall(selectedHall);
+          else panes("hall");
+        } else {
+          if(d.tab==="design" && state.activeHall>=0) visit("overview");
+          panes(d.tab);
         }
       }
-    }));
-
-    f.addEventListener("input", (e) => {
-      if (e.target.name === "preset" && PRESETS[f.preset.value]) {
-        const P = PRESETS[f.preset.value];
-        f.mw.value = P.mw; f.halls.value = P.halls; f.cooling.value = P.cooling; f.kv.value = P.kv;
-      } else if (e.target.name !== "temp" && e.target.name !== "load" && e.target.name !== "preset") {
-        if (f.preset.querySelector('option[value="custom"]')) f.preset.value = "custom";
+      if(d.cam) visit(d.cam);
+      if(d.tool) toolChoice(button);
+      if(d.act) action(d.act);
+      if(d.ov) applyOverlayUI(d.ov);
+      if(d.remove!==undefined) {
+        const r=ws.racks.get(ws.selectedRackKey);
+        if(r && r.servers[+d.remove]){pushUndo();r.servers.splice(+d.remove,1);rebuildWhiteSpaceMeshes();updateReadouts();}
       }
-      buildCampus();
+      switch(d.do) {
+        case "walk":case "back":case "forward":case "turn":walk(d.do);break;
+        case "enter": enterHall(selectedHall);break;
+        case "leave": visit("overview");break;
+        case "place":{
+          const inputs=all(".place input");
+          if(inputs.some(i=>!i.value||!i.reportValidity()))return explain("Choose a column from 1 to 22 and a row from 1 to 6.");
+          const [col,row]=inputs.map(i=>+i.value-1);
+          applyCell({col,row,podIdx:Math.floor(row/2)},ws.racks.has(cellKey(col,row))?cellKey(col,row):null);
+          break;
+        }
+        case "save": if(f.reportValidity()) projectFile();break;
+        case "open":picker.click();break;
+        case "print":if(f.reportValidity())window.print();break;
+        case "baseline":baseline={...savedConfig};updateReadouts();explain("Pinned. Change Design settings, then compare.");break;
+        case "restore":if(baseline){setFields(baseline);f.preset.value="custom";refresh();}break;
+        case "try":{
+          const [,,,ov,view]=lessons[lesson];
+          if(lesson===2){baseline={...savedConfig};panes("design");}
+          visit(view);applyOverlayUI(ov);
+          if(lesson===4)toolChoice(el('[data-tool="srv8u"]'));
+          break;
+        }
+        case "next": case "prev":lesson=(lesson+(d.do==="next"?1:5))%6;teach();break;
+        case "in":case "out":camState.tween=null;camState.goalRadius=Math.max(1.4,Math.min(700,camState.goalRadius*(d.do==="in"?.78:1.3)));break;
+        case "fit":if(state.activeHall>=0)enterHall(state.activeHall);else visit("overview");break;
+        case "full":{
+          const on=studio.classList.toggle("expanded");
+          button.setAttribute("aria-label",on?"Exit expanded view":"Expand workspace");
+          button.title=button.getAttribute("aria-label");
+          button.textContent=on?"×":"⛶";
+          break;
+        }
+      }
     });
-    f.addEventListener("submit", (e) => e.preventDefault());
+    studio.addEventListener("keydown",e=>{
+      if(e.key==="Escape" && studio.classList.contains("expanded"))el('[data-do="full"]').click();
+      if(state.activeHall>=0 && (e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="z" && !e.target.matches("input,select")){
+        e.preventDefault();action(e.shiftKey?"redo":"undo");
+      }
+    });
+    let pending;
+    f.addEventListener("input",e=>{
+      const field=e.target;
+      if(field.name==="preset"){
+        const preset=field.value==="campus"?presetSource:PRESETS[field.value];
+        if(preset)setFields({basis:"it",...preset});
+        el(".origin").hidden=field.value!=="campus";
+      }else if(!["temp","load","rate"].includes(field.name))f.preset.value="custom";
+      clearTimeout(pending);
+      if(field.type==="range" || field.type==="number") {
+        el(".v-temp").textContent=f.temp.value+" °F";
+        el(".v-load").textContent=f.load.value+"%";
+        el(".v-halls").textContent=f.halls.value;
+        pending=setTimeout(refresh,130);
+      } else refresh();
+    });
+    f.addEventListener("change",()=>{clearTimeout(pending);refresh();});
+    f.addEventListener("submit",e=>{e.preventDefault();refresh();});
+    canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();explain("Rendering paused. Reload to restore the last saved project.");});
+    canvas.addEventListener("pointerleave",()=>{ghostGroup.visible=false;dirty=true;});
+    window.addEventListener("pagehide",storeProject);
+    function pin(label,view,position) {
+      const b=document.createElement("button");
+      b.textContent=label;b.dataset.cam=view;
+      el(".pins").append(b);
+      return {b,position};
+    }
+    const pins=[pin("Grid","substation",state.substationPos),pin("Backup","generators",state.generatorPos),pin("Hall 1","hall",new THREE.Vector3())];
+    const screen=new THREE.Vector3();
+    function projectPins() {
+      const w=stage.clientWidth, h=stage.clientHeight;
+      pins[2].position.copy(state.hallEntries[selectedHall].position);
+      const rects=[];
+      pins.forEach(({b,position},i)=>{
+        screen.copy(position);screen.y+=i===2?13:6;screen.project(camera);
+        const x=(1+screen.x)*w/2,y=(1-screen.y)*h/2;
+        b.hidden=state.activeHall>=0 || camState.radius<90 || screen.z>1 || screen.z< -1 || x<42 || x>w-48 || y<98 || y>h-75 || rects.some(([xx,yy])=>Math.abs(x-xx)<95&&Math.abs(y-yy)<48);
+        if(!b.hidden){b.style.transform="translate("+Math.round(x)+"px,"+Math.round(y)+"px) translate(-50%,-100%)";rects.push([x,y]);}
+      });
+    }
+
 
     // ---- Resize, Visibility & Render Loop
     let visible = true, last = performance.now(), elapsed = 0;
+    const invalidate=()=>{dirty=true;};
+    studio.addEventListener("click",invalidate);
+    studio.addEventListener("input",invalidate);
+    studio.addEventListener("pointermove",invalidate);
+    studio.addEventListener("pointerup",invalidate);
+    studio.addEventListener("change",invalidate);
     if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es.some((x) => x.isIntersecting); }).observe(stage);
     function size() {
+      dirty=true;
       const w = stage.clientWidth || 1000, h = stage.clientHeight || 560;
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      if(state.specs && state.activeHall<0 && el('[data-cam="overview"]').classList.contains("is-active"))overview();
     }
     new ResizeObserver(size).observe(stage);
 
     function frame(now) {
       requestAnimationFrame(frame);
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!visible) return;
+      const dt = Math.min(0.15, (now - last) / 1000); last = now;
+      if (!visible || document.hidden) return;
+      const settled=!camState.tween && !ws.anims.length &&
+        Math.abs(camState.radius-camState.goalRadius)<.0001 &&
+        Math.abs(camState.theta-camState.goalTheta)<.00001 &&
+        Math.abs(camState.phi-camState.goalPhi)<.00001 &&
+        camState.target.distanceToSquared(camState.goalTarget)<.000001;
+      if (!dirty && settled && (STILL || (state.activeHall>=0 && state.ov==="pbr")))return;
+      dirty=false;
       elapsed += dt;
 
       if (camState.tween) {
@@ -1527,11 +2012,18 @@
         }
       }
 
+      projectPins();
       renderer.render(scene, camera);
     }
 
-    size();
-    buildCampus();
+    panes("design");teach();size();
+    try {
+      const value=localStorage.getItem(saveKey);
+      if(value)restore(checkProject(JSON.parse(value)));
+    } catch { explain("Stored project unavailable. Starting an example."); }
+    refresh();
+    camState.tween.t=camState.tween.dur;
+    el(".dc-c3-load").remove();
     requestAnimationFrame(frame);
   }
 

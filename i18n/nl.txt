@@ -481,3 +481,5 @@ tankwagens om bij te vullen (elk ongeveer 9.000 gallon)
 $# miljoen
 # dagen
 # uur
+Credits
+Credits en licenties

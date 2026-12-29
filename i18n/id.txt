@@ -481,3 +481,5 @@ truk tangki untuk mengisi ulang (masing-masing sekitar 9.000 galon)
 $# juta
 # hari
 # jam
+Kredit
+Kredit dan lisensi

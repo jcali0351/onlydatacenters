@@ -39,7 +39,7 @@
     const d = JSON.parse(el.textContent), p = d.page || d; return { id, blocks: d.blocks || p.blocks, title: p.title, seo_title: p.seo_title, seo_description: p.seo_description, slug: p.slug };
   })));
   if (pages.some((p) => !Array.isArray(p.blocks) || p.seo_title === undefined)) throw new Error("page data has an unexpected shape: " + JSON.stringify(Object.keys(pages[0])));
-  const todo = pages.filter((p) => has(p));
+  const todo = pages.filter((p) => has(p) || p.slug === "sources");   // Sources becomes the Credits page, at the same address
   say("profile " + has(biz) + ", header/footer " + has(ch) + ", pages " + pages.length + ", to rename " + todo.length + ": " + todo.map((p) => p.slug).join(" "));
   if (!O.write) { window.ODC_DONE = true; return; }
 
@@ -54,7 +54,8 @@
     };
     const logo = await up("odc-matrix-logo", "img/brand/logo-600.png", NEW), card = await up("odc-matrix-card", "img/brand/og.png", NEW + ": data centers and AI, mapped");
     const profile = swap(biz); profile.company = Object.assign({}, profile.company, { logo_media: logo }); await api("POST", "/api/sites/" + sid + "/profile", profile);
-    const chrome2 = swap(ch); chrome2.header = Object.assign({}, chrome2.header, { logo_media: logo, show_name: false }); chrome2.footer.copyright = "© 2027 · Design by Tenshi Systems"; await api("PUT", "/api/sites/" + sid + "/chrome", chrome2); say("profile, header and footer");
+    const chrome2 = swap(ch); chrome2.header = Object.assign({}, chrome2.header, { logo_media: logo, show_name: false }); let creditLinks = 0; (function walk(o) { if (!o || typeof o !== "object") return; if (/^sources(\.html)?$/.test(o.link || "")) { o.label = "Credits"; creditLinks++; } Object.values(o).forEach(walk); })(chrome2.footer); if (creditLinks !== 1) throw new Error("footer: expected one Sources link, found " + creditLinks);
+    chrome2.footer.copyright = "© 2027 · Design by Tenshi Systems"; await api("PUT", "/api/sites/" + sid + "/chrome", chrome2); say("profile, header and footer");
     for (const p of todo) {
       const q = swap(p), body = {};
       if (p.slug === "index") {   // the small line above the hero logo keeps the old name, by the owner's choice
@@ -62,12 +63,18 @@
         hero.data.kicker = OLD;
       }
       if (p.slug === "about") q.blocks.forEach((b) => { if (b.type === "image" && (b.data || {}).caption === "The ODC Matrix logo") b.data.image = String(card); });
-      if (has(p.blocks)) body.blocks = q.blocks;
+      if (has(p.blocks) || p.slug === "sources") body.blocks = q.blocks;
+      if (p.slug === "sources") {
+        const text = q.blocks.find((b) => b.data && /licences/.test(b.data.heading || "") && /<\/ul>\s*$/.test(b.data.body || "")); if (!text) throw new Error("Sources page: list not found");
+        if (!text.data.body.includes("<strong>Design:</strong>")) text.data.body = text.data.body.replace("<ul>", '<ul><li><strong>Design:</strong> <a href="https://tenshisystems.com/">Tenshi Systems</a>.</li>').replace(/<\/ul>\s*$/, '<li><strong>News:</strong> headlines found through <a href="https://www.gdeltproject.org/">the GDELT Project</a>, each linking to its publisher.</li><li><strong>Fonts and software:</strong> <a href="https://rsms.me/inter/">Inter</a> and <a href="https://github.com/adobe-fonts/source-sans">Source Sans 3</a> (SIL Open Font License); 3D scenes drawn with <a href="https://threejs.org/">three.js</a> (MIT License).</li></ul>');
+        text.data.heading = "Credits and licences"; q.title = "Credits"; if (q.seo_title) q.seo_title = "Credits and licences | " + NEW;
+      }
       for (const k of ["title", "seo_title", "seo_description"]) if (q[k] !== p[k]) body[k] = q[k];
       await api("PATCH", "/api/pages/" + p.id, body);
     }
     say("pages renamed " + todo.length);
-    for (const [to, from] of [["brand/logo.svg", "img/brand/logo.svg"], ["brand/word.svg", "img/brand/word.svg"], ["favicon.svg", "img/brand/favicon.svg"], ["embed/map.html", "cms/embed-map.html"]]) await put(to, await (await raw(from)).text());
+    for (const [to, from] of [["brand/logo.svg", "img/brand/logo.svg"], ["brand/word.svg", "img/brand/word.svg"], ["favicon.svg", "img/brand/favicon.svg"], ["embed/map.html", "cms/embed-map.html"],
+      ...["es", "zh", "hi", "ar", "pt", "fr", "ru", "ja", "de", "ko", "id", "it", "nl", "sv"].map((c) => ["dc/i18n/" + c + ".json", "data/site/i18n/" + c + ".json"])]) await put(to, await (await raw(from)).text());
     await api("PATCH", "/api/templates/" + TPL, { name: NEW, description: "Server-room navy, steel and electric blue, for ODC Matrix. Copied from Atlas." });
     say("template files");
   } else {

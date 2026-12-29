@@ -481,3 +481,5 @@ camiones cisterna para rellenar (unos 9.000 galones cada uno)
 # millones de $
 # días
 # horas
+Créditos
+Créditos y licencias

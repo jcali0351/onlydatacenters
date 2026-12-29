@@ -481,3 +481,5 @@ autocisterne per il rifornimento (circa 9.000 galloni ciascuna)
 # milioni di $
 # giorni
 # ore
+Crediti
+Crediti e licenze

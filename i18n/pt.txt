@@ -481,3 +481,5 @@ caminhões-tanque para reabastecer (cerca de 9.000 galões cada)
 US$ # milhões
 # dias
 # horas
+Créditos
+Créditos e licenças

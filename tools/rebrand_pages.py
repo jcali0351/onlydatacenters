@@ -15,6 +15,7 @@ def fix(name, s):
     if name.endswith(".html") and "tc-header" in s:
         s = re.sub(r'<p class="wrap made">.*?</p>', '<p class="wrap made">© 2027 · Design by <a href="https://tenshisystems.com/">Tenshi Systems</a></p>', s, flags=re.S)
         s = IMG.sub(LOGO, s, count=1)
+        s = s.replace('<a href="sources.html">Sources</a>', '<a href="sources.html">Credits</a>')
         head = s.split("</header>")[0]
         if MAP in head and 'href="command.html"' not in head:
             s = s.replace(MAP, MAP + '<a href="command.html">Command Center</a>', 1)

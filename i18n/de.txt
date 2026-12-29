@@ -481,3 +481,5 @@ Tanklaster zum Nachfüllen (je etwa 9.000 Gallonen)
 # Mio. $
 # Tage
 # Stunden
+Credits
+Credits und Lizenzen

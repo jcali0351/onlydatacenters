@@ -497,3 +497,5 @@ tanker trucks to refill (about 9,000 gal each)
 $# million
 # days
 # hours
+Credits
+Credits and licences

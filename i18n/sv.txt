@@ -481,3 +481,5 @@ tankbilar för påfyllning (cirka 9 000 gallon var)
 $# miljoner
 # dagar
 # timmar
+Medverkande och källor
+Källor och licenser

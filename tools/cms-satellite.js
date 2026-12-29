@@ -1,4 +1,4 @@
-/* Only Data Centers: From space (Sentinel-2 time-lapses) -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: From space (Sentinel-2 time-lapses) -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-satellite.js")).text())
    Adds cms/satellite.js and cms/satellite.css to the template as the SAT block, refreshes the BRAND block (cms/brand.js:
@@ -48,7 +48,7 @@
   async function page(slug, title, html, seoTitle, seoDesc) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
+    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("satellite", "From space",
     '<p class="dc-kicker">Satellite time-lapses</p><h1>AI campuses from space</h1><p class="dc-lead">Watch the world\'s largest AI data centers rise out of farmland, forest and desert. Each campus is shown through the eyes of the European Sentinel-2 satellites: one clear day a year, then one every six months, all the way to the latest pass.</p>' +
@@ -67,6 +67,6 @@
     { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: from space" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: from space" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

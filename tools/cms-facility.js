@@ -1,4 +1,4 @@
-/* Only Data Centers: facility profiles -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: facility profiles -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-facility.js")).text())
    Lets the pages reach OpenStreetMap's API (outlines and edit history), USGS and EOX satellite tiles, then runs

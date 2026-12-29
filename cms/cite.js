@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: CITE THIS RECORD (styles: cms/cite.css) =====================
+/* ===================== ODC MATRIX: CITE THIS RECORD (styles: cms/cite.css) =====================
    Under the sources on every site page: the record as an APA-style reference, BibTeX, a Markdown link and the plain address,
    each with a copy button, so reporters, students and researchers can cite the page they used. */
 (function () {
@@ -12,9 +12,9 @@
     const title = r.name + (r.ai ? " (AI data center campus)" : " (data center)");
     const key = "odc_" + (r.id || "site").replace(/[^a-z0-9]+/gi, "_").slice(0, 40);
     const forms = [
-      ["APA", "Only Data Centers. (" + now.getFullYear() + "). " + title + ". Retrieved " + long + ", from " + url],
-      ["BibTeX", "@misc{" + key + ",\n  title = {" + title + "},\n  author = {{Only Data Centers}},\n  year = {" + now.getFullYear() + "},\n  howpublished = {\\url{" + url + "}},\n  note = {Accessed " + day + "}\n}"],
-      ["Markdown", "[" + r.name + " · Only Data Centers](" + url + ")"],
+      ["APA", "ODC Matrix. (" + now.getFullYear() + "). " + title + ". Retrieved " + long + ", from " + url],
+      ["BibTeX", "@misc{" + key + ",\n  title = {" + title + "},\n  author = {{ODC Matrix}},\n  year = {" + now.getFullYear() + "},\n  howpublished = {\\url{" + url + "}},\n  note = {Accessed " + day + "}\n}"],
+      ["Markdown", "[" + r.name + " · ODC Matrix](" + url + ")"],
       ["Link", url]];
     const box = document.createElement("details");
     box.className = "dc-cite";

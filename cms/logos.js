@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: SMALL LOGOS (styles: cms/logos.css) =====================
+/* ===================== ODC MATRIX: SMALL LOGOS (styles: cms/logos.css) =====================
    Puts an organisation's small logo (its website icon, from tools/logos.py, kept in data/logos/ on GitHub) before its name
    wherever the name stands alone in a list: table cells, chips, the spending race, the pipeline's lists and timeline, the
    satellite cards and the company page title. AI campuses are in the index by name (their company's logo). Tables the

@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: FIELD GUIDE, RACKS, NOISE, HEAT REUSE, THE CLOUD WALK (styles: cms/guide.css) =====================
+/* ===================== ODC MATRIX: FIELD GUIDE, RACKS, NOISE, HEAT REUSE, THE CLOUD WALK (styles: cms/guide.css) =====================
    .dc-fieldguide  cards for the equipment you can see from the road, each with a line drawing (SVG is drawn here because the
                    CMS strips it from page HTML)
    .dc-racks       a 2010 web server rack beside a 2026 liquid-cooled AI rack, drawn to the same scale, with the numbers

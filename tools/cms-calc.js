@@ -1,4 +1,4 @@
-/* Only Data Centers: calculators -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: calculators -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-calc.js")).text())
    Adds cms/calc.js and cms/calc.css to the template as the CALC block (colocation power and cost, GPU cluster sizer, uptime
@@ -47,7 +47,7 @@
   async function page(slug, title, html, seoTitle, seoDesc) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
+    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("calculators", "Calculators",
     '<p class="dc-kicker">The AI hub · Tools</p><h1>Data center calculators</h1><p class="dc-lead">Work out what a data center draws: the power bill for your racks, how many GPUs a model needs, what uptime tiers really promise, and what your own AI use adds up to. Every figure shows its assumption.</p>' +
@@ -69,6 +69,6 @@
     { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: calculators" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: calculators" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

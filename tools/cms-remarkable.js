@@ -1,4 +1,4 @@
-/* Only Data Centers: remarkable data centers -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: remarkable data centers -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-remarkable.js")).text())
    Adds cms/remarkable.js and cms/remarkable.css as the RMK block (the map and cards), the remarkable page, and writes the
@@ -47,7 +47,7 @@
   async function page(slug, title, html, seoTitle, seoDesc) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
+    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("remarkable", "Remarkable data centers",
     '<p class="dc-kicker">Places · Collection</p><h1>Remarkable data centers</h1><p class="dc-lead">Most data centers are big grey boxes. These are not: servers in a nuclear bunker, in old mines and mountains, in an Art Deco telegraph building and a chapel, at the bottom of the sea, and in a paper mill cooled by the Baltic.</p><div class="dc-remarkable"></div>' +
@@ -65,6 +65,6 @@
     { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: remarkable data centers" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: remarkable data centers" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

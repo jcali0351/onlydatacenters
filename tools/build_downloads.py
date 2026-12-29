@@ -14,7 +14,7 @@ import csv, datetime, glob, io, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "downloads")
-BASE = "https://onlydatacenters.tenshisystems.com/"
+BASE = os.environ.get("ODC_BASE", "https://odcmatrix.com/").rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
 
 def write_csv(name, header, rows):
@@ -47,8 +47,8 @@ def main():
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [g("lon"), g("lat")]},
                       "properties": {k: v for k, v in zip(head, row) if k not in ("latitude", "longitude")}})
     write_csv("data-centers.csv", head, rows)
-    json.dump({"type": "FeatureCollection", "name": "Only Data Centers catalogue", "license": "ODbL-1.0",
-               "attribution": "Only Data Centers; © OpenStreetMap contributors (ODbL); Epoch AI (CC BY 4.0)", "updated": TODAY, "features": feats},
+    json.dump({"type": "FeatureCollection", "name": "ODC Matrix catalogue", "license": "ODbL-1.0",
+               "attribution": "ODC Matrix; © OpenStreetMap contributors (ODbL); Epoch AI (CC BY 4.0)", "updated": TODAY, "features": feats},
               open(os.path.join(OUT, "data-centers.geojson"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
     ai = json.load(open(os.path.join(SITE, "ai.json"), encoding="utf-8"))
@@ -72,25 +72,25 @@ def main():
             out.append([name, d["entity"], d["ticker"], "quarter", q["end"], q["capex"], q.get("revenue") or ""])
     write_csv("company-capital-spending.csv", ["company", "filer", "ticker", "period", "period_end", "capital_spending_usd", "revenue_usd"], out)
 
-    open(os.path.join(OUT, "README.txt"), "w", encoding="utf-8").write(f"""Only Data Centers: open data (updated {TODAY})
+    open(os.path.join(OUT, "README.txt"), "w", encoding="utf-8").write(f"""ODC Matrix: open data (updated {TODAY})
 {BASE}data.html
 
 data-centers.csv, data-centers.geojson
   Every data center site in our catalogue ({len(rows):,} sites). Built from OpenStreetMap, merged with the frontier AI campuses
   from Epoch AI. Licence: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
   If you share a database made from it, share it under the ODbL too.
-  Credit: "Only Data Centers (onlydatacenters.tenshisystems.com); © OpenStreetMap contributors; Epoch AI".
+  Credit: "ODC Matrix (odcmatrix.com); © OpenStreetMap contributors; Epoch AI".
   location_approximate = yes: placed at the town or county, the exact site isn't public.
 
 ai-campuses.csv
   The frontier AI data center campuses tracked by Epoch AI ({len(ai)} campuses): owners, users, power, AI chips (as H100
   equivalents), capital cost estimates in 2025 U.S. dollars, water, chips and partners. Licence: CC BY 4.0.
-  Credit: "Epoch AI, Frontier AI data centers (epoch.ai/data/ai-data-centers); compiled by Only Data Centers".
+  Credit: "Epoch AI, Frontier AI data centers (epoch.ai/data/ai-data-centers); compiled by ODC Matrix".
 
 company-capital-spending.csv
   Whole-company capital spending (cash paid for property, plant and equipment; finance leases not included) and revenue,
   by fiscal year and by quarter, from each company's 10-K and 10-Q filings on SEC EDGAR. U.S. government data: public domain.
-  Credit appreciated: "SEC EDGAR, compiled by Only Data Centers".
+  Credit appreciated: "SEC EDGAR, compiled by ODC Matrix".
 
 Corrections: {BASE}contact.html
 """)

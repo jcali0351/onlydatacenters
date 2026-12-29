@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: REMARKABLE DATA CENTERS (styles: cms/remarkable.css) =====================
+/* ===================== ODC MATRIX: REMARKABLE DATA CENTERS (styles: cms/remarkable.css) =====================
    .dc-remarkable: a curated collection of extraordinary computing sites, on a map and as cards: bunkers and mines,
    historic carrier hotels, a chapel, a sea-bed capsule, a paper mill. Each entry says what it was, what it is and why it is
    remarkable, with a link to read more (Wikipedia, CC BY-SA). Kept to well-documented facts. */

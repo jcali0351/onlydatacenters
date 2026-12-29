@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: PHOTOS (styles: cms/photos.css) =====================
+/* ===================== ODC MATRIX: PHOTOS (styles: cms/photos.css) =====================
    Freely licensed photos from Wikimedia Commons, placed on pages by dc/photos.json (tools/commons_photos.py from
    data/photo_picks.json): each page lists where its photos go, either "top" (under the title and lead) or after the first
    paragraph that follows a heading with that text; site records get theirs under the title (dc:record from dc.js).
@@ -36,8 +36,10 @@
     const fig = figure(spot.photos, D);
     if (!fig) return;
     if (spot.after === "top") {
+      const tool = main.querySelector(".dc-map, .dc-dir, .dc-ai, .dc-news, .dc-pipeline, .dc-projects, .dc-places, .dc-near-box, .dc-campus3d, .dc-cc");
       const lead = main.querySelector(".dc-lead") || main.querySelector("h1 + p") || main.querySelector("h1");
-      if (lead) lead.after(fig);
+      if (tool) tool.after(fig);
+      else if (lead) lead.after(fig);
       return;
     }
     const h = $$("h2, h3", main).find((x) => norm(x.textContent) === norm(spot.after));

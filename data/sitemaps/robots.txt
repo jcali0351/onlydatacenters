@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onlydatacenters.tenshisystems.com/sitemap-index.xml
-Sitemap: https://onlydatacenters.tenshisystems.com/sitemap.xml
+Sitemap: https://odcmatrix.com/sitemap-index.xml
+Sitemap: https://odcmatrix.com/sitemap.xml

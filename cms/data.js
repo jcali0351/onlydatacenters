@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: OPEN DATA AND EMBEDS (styles: cms/data.css) =====================
+/* ===================== ODC MATRIX: OPEN DATA AND EMBEDS (styles: cms/data.css) =====================
    .dc-embedder on the Data page: choose what the map shows (the world, a country, a U.S. state or county, a company, AI
    campuses only), see it live, and copy the code. The map itself is the template file embed/map.html, which the CMS lets
    other https sites frame. */
@@ -7,7 +7,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   function root() { const sj = [...document.scripts].filter((s) => /site\.js(\?|$)/.test(s.src))[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const SITE = "https://onlydatacenters.tenshisystems.com/";
+  const SITE = (typeof location !== "undefined" && /^https?:/.test(location.origin) ? location.origin : "https://odcmatrix.com") + "/";
   function embedder(host) {
     host.innerHTML = '<div class="dc-loading">Loading…</div>';
     Promise.all([fetch(root() + "dc/points.json").then((r) => r.json()), fetch(root() + "dc/summary.json").then((r) => r.json())]).then(([pts, summ]) => {
@@ -50,7 +50,7 @@
         host.querySelectorAll(".dc-emb-f > label[class^='k-'], .dc-emb-f > label[class*=' k-']").forEach((l) => (l.hidden = !l.classList.contains("k-" + k)));
         const u = url(), h = f.h.value;
         ifr.src = u.replace(SITE, root()); ifr.style.height = h + "px";
-        ta.value = '<iframe src="' + u + '" width="100%" height="' + h + '" style="border:1px solid #DCE3EA;border-radius:8px" loading="lazy" title="Data center map by Only Data Centers"></iframe>';
+        ta.value = '<iframe src="' + u + '" width="100%" height="' + h + '" style="border:1px solid #DCE3EA;border-radius:8px" loading="lazy" title="Data center map by ODC Matrix"></iframe>';
         $(".dc-emb-open", host).href = u;
       }
       f.st.addEventListener("change", counties);

@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: FACILITY PROFILES (styles: cms/facility.css) =====================
+/* ===================== ODC MATRIX: FACILITY PROFILES (styles: cms/facility.css) =====================
    The interactive parts of every site's page (the page itself is drawn by dc.js, record()):
      · a sticky menu of the page's sections, built from its headings once the other blocks have added theirs
      · the site's outline and edit history, read live from OpenStreetMap (api.openstreetmap.org) for its mapped elements
@@ -164,7 +164,7 @@
   function printBtn(host, r) {
     const b = $(".fp-print", host); if (!b) return;
     b.addEventListener("click", () => {
-      const t = document.title; document.title = r.name + " · Facility report · Only Data Centers";
+      const t = document.title; document.title = r.name + " · Facility report · ODC Matrix";
       document.body.classList.add("fp-printing");
       $$("details", host).forEach((d) => { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; });
       setTimeout(() => { window.print(); setTimeout(() => { document.title = t; document.body.classList.remove("fp-printing"); $$("details", host).forEach((d) => (d.open = !!d.dataset.wasOpen)); }, 500); }, 200);
@@ -174,6 +174,7 @@
   document.addEventListener("dc:record", (ev) => {
     const { r, s, host } = ev.detail;
     if (!$(".fp-hero", host)) return;
+    host.setAttribute("data-site-host", location.host || "odcmatrix.com");
     $$(".fp-calc", host).forEach(calc);
     printBtn(host, r);
     history(host, s);

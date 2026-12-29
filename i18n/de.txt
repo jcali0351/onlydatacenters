@@ -52,7 +52,7 @@ Teile dieser Seite sind noch auf Englisch.
 Diese Website auf Englisch oder in Ihrer Sprache lesen?
 Foto:
 Rechenzentren und KI, kartiert
-Only Data Centers
+ODC Matrix
 Wo das Internet und die künstliche Intelligenz physisch zu Hause sind: # Rechenzentrumsstandorte in # Ländern auf einer Karte und die # riesigen KI-Campusse, die gerade gebaut werden, mit Leistung, Chips und Kosten.
 Karte erkunden
 Rechenzentrumsstandorte auf der Karte
@@ -69,8 +69,8 @@ Alle Rechenzentren der Erde
 Vollständige Karte öffnen
 Die KI-Campusse
 Warum Rechenzentren gerade jetzt wichtig sind
-Jede Suche, jeder Stream, jede Nachricht und jede KI-Antwort läuft in einem Rechenzentrum: einem Gebäude voller Computer, Stromtechnik und Kühlung. Die KI hat die größte Bauwelle ausgelöst, die die Branche je erlebt hat, mit einzelnen Campussen, die so viel Strom brauchen wie eine Stadt. Only Data Centers zeigt, wo sie stehen, wer sie baut und was sie brauchen, aus öffentlichen Quellen, jede Angabe mit ihrer Herkunft verlinkt.
-Einblick in Only Data Centers
+Jede Suche, jeder Stream, jede Nachricht und jede KI-Antwort läuft in einem Rechenzentrum: einem Gebäude voller Computer, Stromtechnik und Kühlung. Die KI hat die größte Bauwelle ausgelöst, die die Branche je erlebt hat, mit einzelnen Campussen, die so viel Strom brauchen wie eine Stadt. ODC Matrix zeigt, wo sie stehen, wer sie baut und was sie brauchen, aus öffentlichen Quellen, jede Angabe mit ihrer Herkunft verlinkt.
+Einblick in ODC Matrix
 Die # größten KI-Rechenzentren der Welt: # GW heute in Betrieb und # GW nach Fertigstellung, mit Chips, Eigentümern, Kosten und Baugeschichte.
 KI-Campusse ansehen
 Das Verzeichnis
@@ -481,3 +481,16 @@ Tanklaster zum Nachfüllen (je etwa 9.000 Gallonen)
 # Mio. $
 # Tage
 # Stunden
+Credits
+Credits und Lizenzen
+Eine offene Analyseplattform und ein #D-Ingenieurstudio, die zeigen, wo Internet, Cloud und KI physisch laufen: # Rechenzentren in # Ländern und # führende KI-Megacampus (# GW in Betrieb, # GW geplant), jeweils verknüpft mit nahen Umspannwerken, Kraftwerken, Strompreisen, Wasserstress, Satellitenbildern, SEC-Capex-Meldungen und täglichen Genehmigungsnachrichten. Verfolgen Sie den weltweiten Ausbau im Live-Command-Center und in der GW-Pipeline, nutzen Sie Strom- und Kühlrechner oder gehen Sie in unser #D Campus Studio, um eine Megawatt-Anlage zu erzeugen, flüssigkeitsgekühlte KI-Server und Stromschienen einzubauen und echte Schichten in Play Engineer zu übernehmen.
+Gebaut für
+Ingenieure, Entwickler & Energieversorger
+zur Dimensionierung von Strom, Kühlung und Netzkapazität
+Investoren, Analysten & Journalisten
+zur Prüfung von KI-Rechenleistung, Capex und Zeitplänen
+Politik & Nachbarschaft
+zum Prüfen bestehender und geplanter Standorte in der Nähe
+Studierende & Macher
+zum Lernen vom Umspannwerk bis ins Server-Rack
+Kostenlos, offen und mit öffentlichen Quellen belegt.

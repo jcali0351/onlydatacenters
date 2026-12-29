@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: AIRFLOW SIMULATOR (styles: cms/airflow.css) =====================
+/* ===================== ODC MATRIX: AIRFLOW SIMULATOR (styles: cms/airflow.css) =====================
    .dc-airflow: a top-down data hall on a grid, solved live in the browser. Racks draw air in at the front and blow it out
    of the back 14.6 °C hotter; floor tiles supply cold air; return vents take warm air back to the cooling units; walls
    (blanking and containment) block it. The air moves as potential flow (a pressure field solved each frame), the heat is

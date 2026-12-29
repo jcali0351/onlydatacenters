@@ -17,7 +17,7 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "sitemaps")
-BASE = "https://onlydatacenters.tenshisystems.com/"
+BASE = os.environ.get("ODC_BASE", "https://odcmatrix.com/").rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
 
 # the hand-made pages: (file, changefreq, priority, live) — live pages change every day with the news and the pipeline

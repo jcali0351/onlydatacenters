@@ -52,7 +52,7 @@ Certaines parties de cette page sont encore en anglais.
 Lire ce site en anglais ou dans votre langue ?
 Photo :
 Centres de données et IA, sur la carte
-Only Data Centers
+ODC Matrix
 Là où vivent physiquement Internet et l'intelligence artificielle : # sites de centres de données dans # pays sur une seule carte, et les # campus d'IA géants en construction en ce moment, avec leur puissance, leurs puces et leurs coûts.
 Explorer la carte
 sites de centres de données sur la carte
@@ -69,8 +69,8 @@ Tous les centres de données de la Terre
 Ouvrir la carte complète
 Les campus d'IA
 Pourquoi les centres de données comptent aujourd'hui
-Chaque recherche, vidéo, message et réponse d'IA passe par un centre de données : un bâtiment rempli d'ordinateurs, d'équipements électriques et de refroidissement. L'IA a lancé la plus grande vague de construction qu'ait connue le secteur, avec des campus qui consomment autant d'électricité qu'une ville. Only Data Centers montre où ils se trouvent, qui les construit et de quoi ils ont besoin, à partir de sources publiques, chaque fait étant relié à son origine.
-À l'intérieur d'Only Data Centers
+Chaque recherche, vidéo, message et réponse d'IA passe par un centre de données : un bâtiment rempli d'ordinateurs, d'équipements électriques et de refroidissement. L'IA a lancé la plus grande vague de construction qu'ait connue le secteur, avec des campus qui consomment autant d'électricité qu'une ville. ODC Matrix montre où ils se trouvent, qui les construit et de quoi ils ont besoin, à partir de sources publiques, chaque fait étant relié à son origine.
+À l'intérieur d'ODC Matrix
 Les # plus grands centres de données d'IA du monde : # GW en service aujourd'hui et # GW une fois terminés, avec leurs puces, propriétaires, coûts et l'histoire de leur construction.
 Voir les campus d'IA
 L'annuaire
@@ -481,3 +481,16 @@ camions-citernes pour refaire le plein (environ 9 000 gallons chacun)
 # millions $
 # jours
 # heures
+Crédits
+Crédits et licences
+Une plateforme ouverte de renseignement et un studio d’ingénierie #D cartographiant les lieux physiques où tournent Internet, le cloud et l’IA : # centres de données dans # pays et # mégacampus d’IA de pointe (# GW en service, # GW prévus), chacun relié aux sous-stations proches, centrales électriques, tarifs de réseau, stress hydrique, images satellite, dépôts capex auprès de la SEC et actualités locales d’urbanisme. Suivez le déploiement mondial dans le Centre de commande en direct et le pipeline en GW, utilisez les calculateurs d’énergie et de refroidissement ou entrez dans notre Studio de campus #D pour générer une installation de mégawatts, installer des serveurs IA à refroidissement liquide et des rails d’alimentation, et effectuer des quarts dans Play Engineer.
+Conçu pour
+Ingénieurs, développeurs et opérateurs réseau
+qui dimensionnent l’énergie, le refroidissement et le réseau
+Investisseurs, analystes et journalistes
+qui vérifient le calcul IA, le capex et les calendriers
+Décideurs publics et riverains
+qui vérifient ce qui fonctionne ou est prévu à proximité
+Étudiants et bâtisseurs
+qui apprennent le fonctionnement d’un centre, du poste au rack
+Gratuit, ouvert et appuyé sur des sources publiques.

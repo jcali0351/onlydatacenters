@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: GLOSSARY POP-UPS (styles: cms/gloss.css) =====================
+/* ===================== ODC MATRIX: GLOSSARY POP-UPS (styles: cms/gloss.css) =====================
    The first mention of each technical term on a page (PUE, HBM, hyperscaler, colocation, interconnection queue...) gets a
    dotted underline; hover, tap or tab to it for the definition from the glossary page (read from glossary.html itself, so
    there is one glossary), with a link to it. Headings, links, buttons, forms and the glossary page are left alone. */

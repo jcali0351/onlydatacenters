@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: COMPANY PAGES (script: cms/company.js) ===================== */
+/* ===================== ODC MATRIX: COMPANY PAGES (script: cms/company.js) ===================== */
 .dc-co-money, .dc-co-ai, .dc-co-news, .dc-co-race { margin: 2rem 0; }
 .dc-co-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin: 1rem 0; }
 .dc-co-cards div { padding: .9rem 1rem; border: 1px solid #DCE3EA; border-radius: 10px; background: #fff; font-size: .86rem; color: #4A5B6C; }

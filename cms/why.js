@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: WHY IT'S BUILT HERE (styles: cms/why.css) =====================
+/* ===================== ODC MATRIX: WHY IT'S BUILT HERE (styles: cms/why.css) =====================
    On every country, U.S. state and county page (the dc:place event from cms/dc.js), a "Why it's built here" section from
    dc/why.json (tools/build_why.py): how many hours of the year outside air alone could cool servers, with evaporative help,
    or only with chillers; the nearest major internet hub and the round trip to it; and for the U.S. the grid operator and

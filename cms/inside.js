@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: INSIDE A DATA CENTER (styles: cms/inside.css) =====================
+/* ===================== ODC MATRIX: INSIDE A DATA CENTER (styles: cms/inside.css) =====================
    Three hands-on explainers (the CMS strips <svg> from pages, so each is drawn here from HTML and CSS):
      .dc-anatomy   the stages power and heat pass through, from the substation to the GPU and out to the cooling tower; click a
                    stage for a plain-English or an engineer's view

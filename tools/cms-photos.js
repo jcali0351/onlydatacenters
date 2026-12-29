@@ -1,4 +1,4 @@
-/* Only Data Centers: photos -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: photos -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true };
      eval(await (await fetch(ODC.raw + "tools/cms-photos.js")).text())
    Uploads dc/photos.json (tools/commons_photos.py build), puts cms/photos.js and cms/photos.css in the template as the PHOTO
@@ -21,6 +21,6 @@
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
   await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["upload.wikimedia.org", "thumb.wikimedia.org", "commons.wikimedia.org"]))], report_only: !!st.report_only });
   say("photos.json, PHOTO block, image hosts");
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: photos" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: photos" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

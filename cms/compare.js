@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: COMPARE (styles: cms/compare.css) =====================
+/* ===================== ODC MATRIX: COMPARE (styles: cms/compare.css) =====================
    A "Compare" button on every site page; the sites picked (up to 4) wait in a bar along the bottom of every page, kept in
    this browser (localStorage "odc-compare", nothing sent anywhere); compare.html (.dc-compare) sets them side by side:
    operator, place, status, power, AI computing power, cost, footprint, water, chips, and the local grid's mix and prices. */

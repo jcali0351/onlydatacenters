@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: INSIDE A DATA CENTER (script: cms/inside.js) ===================== */
+/* ===================== ODC MATRIX: INSIDE A DATA CENTER (script: cms/inside.js) ===================== */
 /* anatomy */
 .dc-an-tabs { display: inline-flex; border: 1px solid #C5D0DB; border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
 .dc-an-tabs button { font: inherit; font-weight: 700; font-size: .88rem; padding: .5rem 1rem; border: 0; background: #fff; color: #3C4B5A; cursor: pointer; }

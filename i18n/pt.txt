@@ -52,7 +52,7 @@ Partes desta página ainda estão em inglês.
 Ler este site em inglês ou no seu idioma?
 Foto:
 Data centers e IA, no mapa
-Only Data Centers
+ODC Matrix
 Onde a internet e a inteligência artificial vivem fisicamente: # data centers em # países em um só mapa, e os # gigantescos campi de IA sendo construídos agora, com sua potência, chips e custos.
 Explorar o mapa
 data centers no mapa
@@ -69,8 +69,8 @@ Todos os data centers da Terra
 Abrir o mapa completo
 Os campi de IA
 Por que os data centers importam agora
-Cada busca, vídeo, mensagem e resposta de IA roda em um data center: um prédio cheio de computadores, equipamentos elétricos e refrigeração. A IA iniciou a maior onda de construção que o setor já viu, com campi que consomem tanta energia quanto uma cidade. O Only Data Centers mostra onde eles estão, quem os constrói e do que precisam, com fontes públicas e cada dado ligado à sua origem.
-Por dentro do Only Data Centers
+Cada busca, vídeo, mensagem e resposta de IA roda em um data center: um prédio cheio de computadores, equipamentos elétricos e refrigeração. A IA iniciou a maior onda de construção que o setor já viu, com campi que consomem tanta energia quanto uma cidade. O ODC Matrix mostra onde eles estão, quem os constrói e do que precisam, com fontes públicas e cada dado ligado à sua origem.
+Por dentro do ODC Matrix
 Os # maiores data centers de IA do planeta: # GW em operação hoje e # GW quando estiverem prontos, com seus chips, donos, custos e como foram construídos.
 Ver os campi de IA
 O diretório
@@ -481,3 +481,16 @@ caminhões-tanque para reabastecer (cerca de 9.000 galões cada)
 US$ # milhões
 # dias
 # horas
+Créditos
+Créditos e licenças
+Uma plataforma aberta de inteligência e estúdio de engenharia #D que mapeia onde a internet, a nuvem e a IA operam fisicamente: # data centers em # países e # megacampi de IA de ponta (# GW em operação, # GW planejados), cada um ligado a subestações próximas, usinas, tarifas de rede, estresse hídrico, imagens de satélite, registros de capex da SEC e notícias diárias de zoneamento. Acompanhe a expansão global no Centro de Comando ao vivo e no pipeline de GW, use as calculadoras de energia e resfriamento ou entre no Estúdio de Campus #D para gerar uma instalação de megawatts, instalar servidores de IA refrigerados a líquido e trilhos de energia no salão e cumprir turnos reais em Play Engineer.
+Feito para
+Engenheiros, desenvolvedores e concessionárias
+dimensionando energia, resfriamento e capacidade da rede
+Investidores, analistas e jornalistas
+verificando computação de IA, capex e cronogramas
+Legisladores e vizinhos
+conferindo o que opera ou está proposto por perto
+Estudantes e construtores
+aprendendo como data centers funcionam da subestação ao rack
+Gratuito, aberto e citado a partir de fontes públicas.

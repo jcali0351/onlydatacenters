@@ -1,4 +1,4 @@
-// Only Data Centers: the English strings the language menu translates. One per line; # stands for a number.
+// ODC Matrix: the English strings the language menu translates. One per line; # stands for a number.
 // Each language file i18n/<code>.txt has the same lines in the same order. tools/build_i18n.py checks them and writes data/site/i18n/<code>.json.
 // Lines starting with "//" are comments and are skipped (keep them identical in every file).
 // ---- header, footer, site-wide
@@ -57,7 +57,7 @@ Read this site in English or in your language?
 Photo:
 // ---- home
 Data centers and AI, mapped
-Only Data Centers
+ODC Matrix
 Where the internet and artificial intelligence physically live: # data center sites in # countries on one map, and the # giant AI campuses being built right now, with their power, chips and costs.
 Explore the map
 data center sites on the map
@@ -74,8 +74,8 @@ Every data center on Earth
 Open the full map
 The AI campuses
 Why data centers matter now
-Every search, stream, message and AI answer runs in a data center: a building full of computers, power equipment and cooling. AI has started the largest building wave the industry has seen, with single campuses that draw as much power as a city. Only Data Centers shows where they are, who builds them and what they need, from public sources, with every fact linked to where it came from.
-Inside Only Data Centers
+Every search, stream, message and AI answer runs in a data center: a building full of computers, power equipment and cooling. AI has started the largest building wave the industry has seen, with single campuses that draw as much power as a city. ODC Matrix shows where they are, who builds them and what they need, from public sources, with every fact linked to where it came from.
+Inside ODC Matrix
 The # largest AI data centers on Earth: # GW running today and # GW when they are finished, with their chips, owners, costs and how they were built.
 See the AI campuses
 The directory
@@ -497,3 +497,17 @@ tanker trucks to refill (about 9,000 gal each)
 $# million
 # days
 # hours
+Credits
+Credits and licences
+// ---- hero deck (ODC Matrix)
+An open intelligence platform and #D engineering studio mapping where the internet, cloud, and AI physically run: # data centers across # countries and # frontier AI megacampuses (# GW operating, # GW planned), each linked to nearby substations, power plants, grid rates, water stress, satellite imagery, SEC capex filings, and daily county zoning news. Track the global buildout in the live Command Center and GW pipeline, run power and cooling calculators, or step inside our #D Campus Studio to generate a megawatt facility, rack liquid-cooled AI servers and power rails in the hall, and work live shifts in Play Engineer.
+Built for
+Engineers, developers & utilities
+sizing power, cooling, and grid capacity
+Investors, analysts & journalists
+verifying AI compute, capex, and build timelines
+Policymakers & neighbors
+checking what operates or is proposed nearby
+Students & builders
+learning how data centers work from substation to rack
+Free, open, and cited to public sources.

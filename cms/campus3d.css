@@ -1,4 +1,4 @@
-/* Only Data Centers · campus and hall editor */
+/* ODC Matrix · campus and hall editor */
 .dc-3dlink{display:inline-block;margin:.9rem 0 0 .5rem;padding:.5rem 1rem;border-radius:8px;background:#002870;color:white;font-weight:700;text-decoration:none}
 .dc-3dlink:hover{background:#0068e8}
 .wrap:has(>.dc-campus3d){max-width:1480px;width:96%}

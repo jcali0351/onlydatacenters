@@ -52,7 +52,7 @@ Alcune parti di questa pagina sono ancora in inglese.
 Leggere questo sito in inglese o nella tua lingua?
 Foto:
 Data center e IA, sulla mappa
-Only Data Centers
+ODC Matrix
 Dove vivono fisicamente internet e l'intelligenza artificiale: # data center in # paesi su un'unica mappa, e i # enormi campus IA in costruzione proprio ora, con potenza, chip e costi.
 Esplora la mappa
 data center sulla mappa
@@ -69,8 +69,8 @@ Tutti i data center della Terra
 Apri la mappa completa
 I campus IA
 Perché i data center contano adesso
-Ogni ricerca, streaming, messaggio e risposta dell'IA passa da un data center: un edificio pieno di computer, apparecchiature elettriche e impianti di raffreddamento. L'IA ha avviato la più grande ondata di costruzioni mai vista nel settore, con singoli campus che consumano quanto una città. Only Data Centers mostra dove si trovano, chi li costruisce e di cosa hanno bisogno, da fonti pubbliche e con ogni dato collegato alla sua origine.
-Dentro Only Data Centers
+Ogni ricerca, streaming, messaggio e risposta dell'IA passa da un data center: un edificio pieno di computer, apparecchiature elettriche e impianti di raffreddamento. L'IA ha avviato la più grande ondata di costruzioni mai vista nel settore, con singoli campus che consumano quanto una città. ODC Matrix mostra dove si trovano, chi li costruisce e di cosa hanno bisogno, da fonti pubbliche e con ogni dato collegato alla sua origine.
+Dentro ODC Matrix
 I # maggiori data center per l'IA al mondo: # GW in funzione oggi e # GW a lavori finiti, con chip, proprietari, costi e storia della costruzione.
 Vedi i campus IA
 L'elenco
@@ -481,3 +481,16 @@ autocisterne per il rifornimento (circa 9.000 galloni ciascuna)
 # milioni di $
 # giorni
 # ore
+Crediti
+Crediti e licenze
+Una piattaforma aperta di intelligence e uno studio di ingegneria #D che mappa dove girano fisicamente internet, cloud e IA: # data center in # paesi e # megacampus IA di frontiera (# GW operativi, # GW pianificati), ciascuno collegato a sottostazioni vicine, centrali elettriche, tariffe di rete, stress idrico, immagini satellitari, bilanci capex SEC e notizie locali sulle varianti urbanistiche. Segui l’espansione globale nel Centro di comando dal vivo e nella pipeline in GW, usa i calcolatori di potenza e raffreddamento oppure entra nel nostro Studio Campus #D per generare un impianto da megawatt, montare server IA a liquido e barre di alimentazione, e svolgere turni in Play Engineer.
+Pensato per
+Ingegneri, sviluppatori e utility
+che dimensionano potenza, raffreddamento e rete
+Investitori, analisti e giornalisti
+che verificano calcolo IA, capex e tempi di costruzione
+Amministratori e residenti
+che controllano cosa opera o è previsto nelle vicinanze
+Studenti e costruttori
+che imparano il funzionamento dalla sottostazione al rack
+Gratuito, aperto e documentato con fonti pubbliche.

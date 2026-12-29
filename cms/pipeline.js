@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE PIPELINE AND THE NEWS (styles: cms/pipeline.css) =====================
+/* ===================== ODC MATRIX: THE PIPELINE AND THE NEWS (styles: cms/pipeline.css) =====================
    Blocks, found by class:
      .dc-pipeline   what is being built: totals, a timeline of every AI campus still growing (Epoch AI's construction
                     histories and projections), and the power coming online quarter by quarter
@@ -89,15 +89,26 @@
       if (!all.length) { host.innerHTML = noNews; return; }
       const count = (k) => { const m = {}; all.forEach((i) => (i[k] ? [].concat(i[k]) : []).forEach((v) => (m[v] = (m[v] || 0) + 1))); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
       const kinds = count("kind"), states = count("states"), cos = count("companies");
-      host.innerHTML = '<p class="dc-chips dc-kinds">' + '<a href="#" data-k="" class="on">All <b>' + fmt(all.length) + "</b></a>" + kinds.map(([k, n]) => '<a href="#" data-k="' + esc(k) + '"><i style="background:' + (KC[k] || "#94A3B8") + '"></i>' + esc(k) + " <b>" + n + "</b></a>").join("") + "</p>" +
+      host.innerHTML = '<p class="dc-chips dc-kinds">' + '<a href="news.html" data-k="" class="on">All <b>' + fmt(all.length) + "</b></a>" + kinds.map(([k, n]) => '<a href="news.html?kind=' + encodeURIComponent(k) + '" data-k="' + esc(k) + '"><i style="background:' + (KC[k] || "#94A3B8") + '"></i>' + esc(k) + " <b>" + n + "</b></a>").join("") + "</p>" +
         '<form class="dc-filters"><label class="dc-f-q"><span>Search</span><input type="search" name="q" placeholder="Words in the headline"></label>' +
         '<label><span>U.S. state</span><select name="st"><option value="">All</option>' + states.map(([s, n]) => '<option value="' + s + '">' + s + " (" + n + ")</option>").join("") + "</select></label>" +
         '<label><span>Company</span><select name="co"><option value="">All</option>' + cos.slice(0, 40).map(([s, n]) => "<option>" + esc(s) + "</option>").join("") + "</select></label></form>" +
         '<ul class="dc-newslist"></ul>' + credit(j);
       const f = $("form", host), ul = $(".dc-newslist", host);
       let kind = "", shown = 60;
-      const p = new URLSearchParams(location.search); if (p.get("st")) f.st.value = p.get("st"); if (p.get("co")) f.co.value = p.get("co");
+      const p = new URLSearchParams(location.search);
+      if (p.get("st")) f.st.value = p.get("st");
+      if (p.get("co")) f.co.value = p.get("co");
+      if (p.get("q")) f.q.value = p.get("q");
       if (p.get("kind")) { kind = p.get("kind"); $$(".dc-kinds a", host).forEach((x) => x.classList.toggle("on", x.getAttribute("data-k") === kind)); }
+      function syncUrl() {
+        if (!window.history || !history.replaceState) return;
+        const u = new URL(location.href);
+        [["kind", kind], ["st", f.st.value], ["co", f.co.value], ["q", f.q.value.trim()]].forEach(([k, v]) => {
+          if (v) u.searchParams.set(k, v); else u.searchParams.delete(k);
+        });
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      }
       function draw() {
         const q = f.q.value.trim().toLowerCase(), st = f.st.value, co = f.co.value;
         const list = all.filter((i) => (!kind || i.kind === kind) && (!st || (i.states || []).includes(st)) && (!co || (i.companies || []).includes(co)) && (!q || i.title.toLowerCase().includes(q)));
@@ -106,16 +117,22 @@
           (list.length > shown ? '<li><button type="button" class="dc-more">Show more (' + fmt(list.length - shown) + " left)</button></li>" : "") + (list.length ? "" : '<li class="dc-small">No headlines match.</li>');
       }
       host.addEventListener("click", (e) => {
-        const a = e.target.closest(".dc-kinds a"); if (a) { e.preventDefault(); kind = a.getAttribute("data-k"); $$(".dc-kinds a", host).forEach((x) => x.classList.toggle("on", x === a)); shown = 60; draw(); }
+        const a = e.target.closest(".dc-kinds a"); if (a) { e.preventDefault(); kind = a.getAttribute("data-k"); $$(".dc-kinds a", host).forEach((x) => x.classList.toggle("on", x === a)); shown = 60; syncUrl(); draw(); }
         if (e.target.closest(".dc-more")) { shown += 120; draw(); }
       });
-      f.addEventListener("input", () => { shown = 60; draw(); }); f.addEventListener("submit", (e) => e.preventDefault());
+      f.addEventListener("input", () => { shown = 60; syncUrl(); draw(); });
+      f.addEventListener("change", () => { shown = 60; syncUrl(); draw(); });
+      f.addEventListener("submit", (e) => e.preventDefault());
       draw();
     }).catch(() => { host.innerHTML = noNews; });
   }
   function newsbox(host) {
     news().then((j) => {
-      const items = (j.items || []).filter((i) => i.kind !== "Other news").slice(0, 8);
+      const pool = (j.items || []).filter((i) => i.kind !== "Other news");
+      const src = pool.length >= 14 ? pool.slice(6) : pool;
+      const seen = new Set(), items = [];
+      for (const i of src) { if (items.length >= 8) break; if (!seen.has(i.kind)) { seen.add(i.kind); items.push(i); } }
+      for (const i of src) { if (items.length >= 8) break; if (!items.includes(i)) items.push(i); }
       host.innerHTML = items.length ? '<ul class="dc-newslist">' + items.map(item).join("") + '</ul><p><a href="news.html">All the news →</a></p>' : noNews;
     }).catch(() => { host.innerHTML = noNews; });
   }

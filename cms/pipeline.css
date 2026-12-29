@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE PIPELINE AND THE NEWS (script: cms/pipeline.js) ===================== */
+/* ===================== ODC MATRIX: THE PIPELINE AND THE NEWS (script: cms/pipeline.js) ===================== */
 .dc-gantt { margin: .5rem 0 2rem; font-size: .85rem; }
 .dc-gantt .gh, .dc-gantt .gr { display: grid; grid-template-columns: minmax(150px, 240px) 1fr 74px; gap: .6rem; align-items: center; }
 .dc-gantt .gh { position: sticky; top: 0; background: var(--surface, #F4F7FA); z-index: 1; padding: .3rem 0; }

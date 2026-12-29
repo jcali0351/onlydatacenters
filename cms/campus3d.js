@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE 3D CAMPUS & WHITE-SPACE BUILDER (styles: cms/campus3d.css) =====================
+/* ===================== ODC Matrix: THE 3D CAMPUS & WHITE-SPACE BUILDER (styles: cms/campus3d.css) =====================
    .dc-campus3d: parametric PBR 3D data center campus + interactive zoom-in white-space builder powered solely by
    vendor/three.module.min.js (Three.js r160). Features:
    - Mipmapped anisotropic procedural PBR textures (troweled concrete, striped asphalt, precast walls, 2ft raised floor, LED server bezels)
@@ -652,8 +652,8 @@
             <div class="dc-c3-stage" tabindex="0" aria-label="3D campus. Arrow keys orbit, plus and minus zoom. Use the Hall tab for keyboard editing.">
               <canvas aria-label="Interactive perspective view of your campus"></canvas>
               <div class="views">
-                <select aria-label="Time of day" class="light"><option value="golden">Golden hour</option><option value="noon">Daylight</option><option value="night">Night</option></select>
-                <div class="seg"><button data-ov="pbr" class="is-active">Realistic</button><button data-ov="thermal">Airflow</button><button data-ov="power">Power</button></div>
+                <select aria-label="Time of day" title="Switch campus lighting preset (golden hour, daylight, or night)" class="light"><option value="golden">Golden hour</option><option value="noon">Daylight</option><option value="night">Night</option></select>
+                <div class="seg"><button data-ov="pbr" class="is-active" title="Physically based architectural materials and textures">Realistic</button><button data-ov="thermal" title="Hot/cold aisle airflow and cooling thermal overlay">Airflow</button><button data-ov="power" title="Animated substation-to-rack electrical flow overlay">Power</button></div>
               </div>
               <div class="pins"></div>
               <div class="zoom"><button data-do="quality" aria-label="Cinematic lighting" aria-pressed="false">High</button>
@@ -2680,7 +2680,7 @@
       compare(p);
       storeProject();
       el(".printout").innerHTML='<h2>Campus design report</h2><p>'+esc(f.cooling.selectedOptions[0].text)+' · '+p.temp+' °F · '+p.kv+' kV · '+fmt(sp.waterGpd)+' gal/day · PUE '+sp.pue+'</p>'+summary+
-        [...state.hallLayouts].filter(([i])=>i<p.halls).map(([i,h])=>'<p>Hall '+(i+1)+' · '+h.racks.length+' racks · '+fmt(h.racks.reduce((sum,r)=>sum+r.servers.reduce((a,s)=>a+SERVER_SPECS[s.type].kw,0),0),1)+' kW installed</p>').join("")+'<p>Only Data Centers · Illustrative model. Edited hall layouts are independent of the campus load estimate.</p>';
+        [...state.hallLayouts].filter(([i])=>i<p.halls).map(([i,h])=>'<p>Hall '+(i+1)+' · '+h.racks.length+' racks · '+fmt(h.racks.reduce((sum,r)=>sum+r.servers.reduce((a,s)=>a+SERVER_SPECS[s.type].kw,0),0),1)+' kW installed</p>').join("")+'<p>ODC Matrix · Illustrative model. Edited hall layouts are independent of the campus load estimate.</p>';
     }
 
 
@@ -2690,7 +2690,7 @@
     const cinema=document.createElement("dialog"),viewer=stage.parentElement;
     cinema.className="dc-cinema";cinema.setAttribute("aria-label","Explore your campus");
     cinema.innerHTML=`<div class="look"></div>
-      <div class="hud"><span>ONLY DATA CENTERS</span><button data-show="light">Golden hour</button>
+      <div class="hud"><span>ODC Matrix</span><button data-show="light">Golden hour</button>
         <button data-show="roam">Free roam</button><button data-show="close" aria-label="Exit experience">Exit ×</button></div>
       <div class="scan-result" hidden><b></b><span></span></div><div class="caption"><div aria-live="polite"><small></small><strong></strong><p></p></div>
         <nav aria-label="Scene controls"><button data-show="before" aria-label="Previous scene">←</button>
@@ -5337,7 +5337,16 @@
     if(location.hash==="#engineer")beginShift();
   }
 
-  function boot() { document.querySelectorAll(".dc-campus3d").forEach(builder); }
+  function boot() {
+    if (/campus-3d/.test(location.pathname)) {
+      const main = document.querySelector("main");
+      if (main && !main.querySelector(".dc-crumbs")) {
+        const anchor = main.querySelector(".dc-kicker") || main.querySelector("h1");
+        if (anchor) anchor.insertAdjacentHTML("beforebegin", '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="ai.html">AI Campuses</a> / 3D Campus Builder</nav>');
+      }
+    }
+    document.querySelectorAll(".dc-campus3d").forEach(builder);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
   document.addEventListener("dc:record", (ev) => {

@@ -1,7 +1,7 @@
-/* ===================== ONLY DATA CENTERS: THE BRAND (the logo on a white header; script: cms/brand.js) =====================
-   The logo artwork is made for white, so the header is white with navy links; the "bold" theme style makes it dark,
-   which these rules undo. Buttons use the logo's blue (#0068E8). The menu (Home ... Contact) folds into the Menu button
-   below 1380 px (1100 before the Command Center link and the language button), where it would otherwise wrap (Atlas only folds it below 760 px). */
+/* ===================== ODC MATRIX: THE BRAND (the logo on a dark header; script: cms/brand.js) =====================
+   The logo is brushed steel and blue gems, made for near-black (#000511), so the header is dark with light links.
+   Buttons use the logo's blue (#0068E8); the header button and the hero's main button wear its steel frame. The menu (Home ... Contact) folds into the Menu button
+   below 1180 px, where it would otherwise wrap (Atlas only folds it below 760 px). */
 /* Inter for headings, Source Sans 3 for body copy (both self-hosted in fonts/, SIL Open Font License); html:root beats the theme's own :root fonts */
 @font-face { font-family: "Inter"; src: url("fonts/inter/inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("fonts/inter/inter-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -16,21 +16,49 @@
 @font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3/source-sans-3-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 html:root { --font-head: "Inter", system-ui, "Segoe UI", Arial, sans-serif; --font-body: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif; }
 body, button, input, select, textarea { font-family: var(--font-body); }
-.style-bold .top, .top.tc-header { background: #fff; border-bottom: 1px solid #E3E9EF; box-shadow: 0 2px 14px rgba(13, 27, 42, .07); backdrop-filter: none; }
-.style-bold .brand, .style-bold .menu a, .style-bold .menu-btn { color: #0D1B2A; }
-.style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #0068E8; border-bottom-color: #0068E8; background: none; }
-.top .brand { display: flex; align-items: center; flex: none; }
-.top .brand img { height: 54px; width: auto; display: block; }
-.top .menu a { white-space: nowrap; padding-left: 11px; padding-right: 11px; }
-.style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { background: #0068E8; color: #fff; border: 0; border-radius: 6px; padding: 11px 18px; margin-left: 12px; align-self: center; }
-.style-bold .top .menu a.btn.tc-cta:hover, .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { background: #0057C2; color: #fff; }
+.style-bold .top, .top.tc-header { background: linear-gradient(180deg, #020A1C, #000511); border-bottom: 1px solid #12315F; box-shadow: 0 4px 22px rgba(0, 5, 17, .45); backdrop-filter: none; }
+.style-bold .brand, .style-bold .menu a, .style-bold .menu-btn, .top .menu a, .top .menu-btn { color: #E6EEF8; }
+.style-bold .menu a:hover, .style-bold .menu a[aria-current="page"], .top .menu a:hover, .top .menu a[aria-current="page"] { color: #5CB8FF; border-bottom-color: #1E8CFF; background: none; }
+.top :is(a, button):focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.top .brand { position: relative; display: flex; align-items: center; flex: none; }
+.top .brand img { height: 36px; width: auto; display: block; }
+/* a glint of light crosses the logo now and then (only over the artwork: the logo is its own mask) */
+.top .brand::after, .odcm-word::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .75;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, #fff 50%, rgba(255, 255, 255, 0) 56%) 130% 0 / 300% 100% no-repeat;
+  -webkit-mask: url("brand/logo.svg") center / 100% 100% no-repeat; mask: url("brand/logo.svg") center / 100% 100% no-repeat; animation: odcm-glint 9s ease-in-out 1s infinite; }
+@keyframes odcm-glint { 0% { background-position: 130% 0; } 16%, 100% { background-position: -30% 0; } }
+/* the homepage hero's name is the logo's wordmark (cms/brand.js swaps it in; the words stay for readers and search) */
+.odcm-word { position: relative; display: inline-block; width: min(420px, 72%); line-height: 0; vertical-align: top; filter: drop-shadow(0 6px 22px rgba(0, 5, 17, .75)); }
+.odcm-word img { width: 100%; height: auto; display: block; }
+.odcm-word::after { -webkit-mask-image: url("brand/word.svg"); mask-image: url("brand/word.svg"); animation-delay: 1.6s; }
+.odcm-in { animation: odcm-in .7s ease-out both; }
+@keyframes odcm-in { from { opacity: 0; transform: translateY(14px); } }
+/* the steel frame with a light running round it, and the blue gem face, from the logo */
+@property --odcm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes odcm-orbit { to { --odcm-a: 360deg; } }
+.top .menu a { white-space: nowrap; padding-left: 9px; padding-right: 9px; font-size: .95rem; }
+.style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { color: #fff; border-radius: 8px; padding: 9px 16px; margin-left: 12px; align-self: center; }
+.style-bold .top .menu a.btn.tc-cta:hover, .style-bold .menu a.tc-cta:hover, .menu a.tc-cta:hover { color: #fff; }
+html body .top .menu a.btn.tc-cta, html body main .hero .actions .btn:not(.dc-hero-secondary) { border: 2px solid transparent; animation: odcm-orbit 5s linear infinite; transition: box-shadow .2s, filter .2s;
+  background: linear-gradient(180deg, #1B7DF6 0%, #0068E8 48%, #0058CC 52%, #0064E0 100%) padding-box,
+    conic-gradient(from var(--odcm-a), #7C8CA3, #DDE6F0 8%, #7C8CA3 16%, #5F7089 62%, #38A3FF 82%, #fff 92%, #7C8CA3) border-box;
+  box-shadow: 0 0 16px rgba(0, 104, 232, .45), inset 0 1px 0 rgba(255, 255, 255, .35); }
+html body .top .menu a.btn.tc-cta:hover, html body main .hero .actions .btn:not(.dc-hero-secondary):hover { filter: brightness(1.12); box-shadow: 0 0 28px rgba(30, 140, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .45); }
+@media (prefers-reduced-motion: reduce) {
+  .top .brand::after, .odcm-word::after { display: none; }
+  .odcm-in, html body .top .menu a.btn.tc-cta, html body main .hero .actions .btn:not(.dc-hero-secondary) { animation: none; }
+}
+footer .made a { color: #8FCFFF; text-underline-offset: 3px; } footer .made a:hover { color: #fff; }
+/* the language button (cms/i18n.css) on the dark bar */
+.top .dc-lang-btn { background: rgba(255, 255, 255, .06); border-color: rgba(147, 180, 224, .4); color: #E6EEF8; }
+.top .dc-lang-btn:hover { border-color: #5CB8FF; color: #5CB8FF; }
 main button[type="submit"], main .btn:not(.dc-more) { background: #0068E8; border-color: #0068E8; color: #fff; }
 main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0057C2; border-color: #0057C2; color: #fff; }
-@media (max-width: 1380px) {
+@media (max-width: 1180px) {
   .top-in { position: relative; }
   .menu-btn { display: block; margin-left: auto; }
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 10px 20px 20px; }
-  .style-bold .menu, .menu { background: #fff; box-shadow: 0 12px 24px rgba(13, 27, 42, .1); border-bottom: 1px solid #E3E9EF; }
+  .style-bold .menu, .menu { background: #020A1C; box-shadow: 0 18px 30px rgba(0, 5, 17, .5); border-bottom: 1px solid #12315F; }
   .menu.open { display: flex; }
   /* the header stays on screen, so the open menu scrolls inside itself when it is taller than what is left of the screen */
   .menu { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
@@ -38,50 +66,107 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
 }
 @media (max-width: 760px) {
-  .top .brand img { height: 38px; }
+  .top .brand img { height: 32px; }
+}
+@media (max-width: 480px) {
+  .top .top-in { gap: 10px; } .top .brand img { height: 28px; } .top .menu-btn { padding: 8px 12px; } .top .dc-lang { margin-left: 0; }
+}
+@media (max-width: 350px) {
+  .top .brand img { height: 24px; } .top .top-in { gap: 7px; }
 }
 /* the homepage hero picture: a light shade so the campus shows, the text kept readable */
-.hero.hero-background { background-image: linear-gradient(180deg, rgba(8, 15, 25, .62) 0%, rgba(8, 15, 25, .30) 42%, rgba(8, 15, 25, .30) 62%, rgba(8, 15, 25, .78) 100%), var(--hero-img);
-  background-size: cover; background-position: center 55%; min-height: min(80vh, 760px); display: flex; align-items: center; }
+.hero.hero-background { background-image: linear-gradient(180deg, rgba(6, 13, 24, .68) 0%, rgba(6, 13, 24, .46) 42%, rgba(6, 13, 24, .52) 64%, rgba(6, 13, 24, .84) 100%), var(--hero-img);
+  background-size: cover; background-position: center 55%; min-height: min(80vh, 760px); padding: clamp(44px, 6vw, 80px) 0; display: flex; align-items: center; }
 .hero.hero-background::after { display: none; }
 .hero.hero-background h1, .hero.hero-background p { text-shadow: 0 2px 14px rgba(0, 0, 0, .65); }
+html body main .hero .lead { max-width: min(52rem, 100%); margin: .65rem auto 1.35rem; white-space: pre-line; display: flex; flex-direction: column; gap: .9rem;
+  font-size: clamp(1rem, 1.3vw, 1.13rem); line-height: 1.56; color: #F1F6FC; opacity: 1; }
+.dc-hero-what { display: block; text-wrap: pretty; text-shadow: 0 2px 16px rgba(0, 5, 17, .8); }
+.dc-hero-who { display: block; padding: .78rem 1.05rem; border-radius: 12px; background: rgba(4, 12, 28, .68); border: 1px solid rgba(125, 188, 255, .28);
+  box-shadow: 0 10px 28px rgba(0, 5, 17, .42), inset 0 1px 0 rgba(255, 255, 255, .08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: clamp(.86rem, 1.02vw, .95rem); line-height: 1.52; color: #CFE0F5; text-shadow: none; white-space: normal; text-wrap: pretty; }
+.dc-who-k { display: inline-block; margin-right: .35rem; padding: .12rem .5rem; border-radius: 999px; background: rgba(30, 140, 255, .24); border: 1px solid rgba(92, 184, 255, .48);
+  color: #8FCFFF; font-size: .74rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; }
+.dc-hero-who .dc-who-seg b { color: #fff; font-weight: 700; }
+.dc-who-dot { margin: 0 .42rem; color: #5CB8FF; font-style: normal; font-weight: 700; }
+.dc-who-free { display: inline-block; margin-left: .35rem; font-style: normal; font-weight: 600; color: #8FCFFF; }
 html body .btn { justify-content: center; text-align: center; }
 html body main .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
 html body main .hero .actions .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-width: 210px; }
 html body main .hero .actions .btn.dc-hero-secondary { background: rgba(13, 27, 42, .68); border: 2px solid rgba(255, 255, 255, .52); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 html body main .hero .actions .btn.dc-hero-secondary:hover { background: #0068E8; border-color: #38A3FF; color: #fff; }
-@media (max-width: 760px) { .hero.hero-background { min-height: 72vh; background-position: 60% 50%; } }
+@media (max-width: 760px) {
+  .hero.hero-background { min-height: 0; padding: 36px 0 44px; background-position: 60% 50%; }
+  html body main .hero .lead { font-size: .97rem; line-height: 1.5; gap: .75rem; margin-bottom: 1.1rem; }
+  .dc-hero-who { padding: .68rem .85rem; font-size: .85rem; line-height: 1.48; text-align: left; }
+}
 /* submenus (built by cms/brand.js): hover or click on wide screens, tap to expand in the phone menu */
 .top .dd { position: relative; display: flex; align-items: center; }
-.top .dd-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: -6px; padding: 0; border: 0; border-radius: 6px; background: none; color: #0D1B2A; cursor: pointer; }
-.top .dd-btn:hover, .top .dd-btn:focus-visible { background: #EEF5FF; color: #0068E8; }
+.top .dd-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-left: -6px; padding: 0; border: 0; border-radius: 6px; background: none; color: #E6EEF8; cursor: pointer; }
+.top .dd-btn:hover, .top .dd-btn:focus-visible { background: rgba(92, 184, 255, .16); color: #5CB8FF; }
 .top .dd-btn svg { transition: transform .15s; }
 .top .dd.open .dd-btn svg { transform: rotate(180deg); }
-.top .dd-menu { display: none; position: absolute; top: calc(100% - 14px); left: 0; z-index: 40; min-width: 230px; padding: 6px; background: #fff; border: 1px solid #E3E9EF; border-radius: 10px; box-shadow: 0 14px 34px rgba(13, 27, 42, .14); }
-.top .dd-menu a { display: block; padding: 9px 12px !important; border: 0 !important; border-radius: 6px; font-size: .92rem; white-space: nowrap; color: #0D1B2A; }
-.top .dd-menu a:hover, .top .dd-menu a[aria-current="page"] { background: #EEF5FF; color: #0068E8; }
-@media (min-width: 1381px) {
+.top .dd-menu { display: none; position: absolute; top: calc(100% - 14px); left: 0; z-index: 40; min-width: 230px; padding: 6px; background: #061330; border: 1px solid #1B3F76; border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 5, 17, .55); }
+.top .dd-menu a { display: block; padding: 9px 12px !important; border: 0 !important; border-radius: 6px; font-size: .92rem; white-space: nowrap; color: #E6EEF8; }
+.top .menu .dd-menu a:hover, .top .menu .dd-menu a[aria-current="page"] { background: rgba(30, 140, 255, .2); color: #8FCFFF; }
+@media (min-width: 1181px) {
   .top .dd:hover .dd-menu, .top .dd:focus-within .dd-menu, .top .dd.open .dd-menu { display: block; }
 }
-@media (max-width: 1380px) {
+@media (max-width: 1180px) {
   .top .dd { flex-wrap: wrap; justify-content: center; }
   .top .dd-btn { margin-left: 0; }
-  .top .dd-menu { position: static; display: none; width: 100%; min-width: 0; margin: 2px 0 6px; box-shadow: none; border: 0; background: #F4F7FA; }
+  .top .dd-menu { position: static; display: none; width: 100%; min-width: 0; margin: 2px 0 6px; box-shadow: none; border: 0; background: #071737; }
   .top .dd.open .dd-menu { display: block; }
   .top .dd-menu a { text-align: center; }
 }
+/* global header quick-search button & popover */
+.dc-qsearch { position: relative; display: inline-flex; align-items: center; flex: none; margin-left: .45rem; }
+.dc-qsearch-btn { display: inline-flex; align-items: center; gap: .35rem; font: inherit; font-size: .85rem; font-weight: 700; padding: .42rem .58rem; border-radius: 8px;
+  border: 1px solid rgba(0, 40, 112, .2); background: #fff; color: #002870; cursor: pointer; line-height: 1; }
+.dc-qsearch-btn:hover, .dc-qsearch-btn:focus-visible { border-color: #0068E8; color: #0068E8; outline: none; }
+.dc-qsearch-kbd { font-size: .72rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+.dc-qsearch-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 1010; width: min(360px, calc(100vw - 24px)); padding: .6rem; background: #fff; border: 1px solid #DCE3EA; border-radius: 12px; box-shadow: 0 16px 40px rgba(13, 27, 42, .18); }
+.dc-qsearch-pop[hidden] { display: none; }
+.dc-qsearch-in { width: 100%; box-sizing: border-box; font: inherit; font-size: .92rem; padding: .55rem .7rem; border: 1px solid #CBD5E1; border-radius: 8px; color: #0D1B2A; background: #F8FAFC; }
+.dc-qsearch-in:focus { outline: none; border-color: #0068E8; background: #fff; box-shadow: 0 0 0 3px rgba(0, 104, 232, .14); }
+.dc-qsearch-res { margin-top: .45rem; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.dc-qsearch-hint { margin: .45rem .35rem; font-size: .85rem; color: #64748B; }
+.dc-qsearch-item { display: flex; flex-direction: column; gap: 2px; padding: .48rem .58rem; border-radius: 7px; text-decoration: none; color: #0D1B2A; }
+.dc-qsearch-item:hover, .dc-qsearch-item:focus-visible { background: #EEF5FF; color: #002870; outline: none; }
+.dc-qsearch-item b { font-size: .9rem; line-height: 1.25; }
+.dc-qsearch-item small { font-size: .78rem; color: #64748B; }
+.dc-qsearch-all { display: block; margin-top: .35rem; padding: .5rem .58rem; border-top: 1px solid #E2E8F0; font-size: .85rem; font-weight: 700; color: #0068E8; text-decoration: none; border-radius: 0 0 6px 6px; }
+.dc-qsearch-all:hover { background: #F0F6FF; }
+@media (max-width: 1180px) {
+  .dc-qsearch { margin-left: auto; }
+  .dc-qsearch + .menu-btn { margin-left: .45rem; }
+  .dc-qsearch-kbd { display: none; }
+  .dc-qsearch-pop { position: fixed; top: 76px; left: 12px; right: 12px; width: auto; }
+}
+/* the search button on the dark bar; its panel stays light, like the language list */
+.top .dc-qsearch-btn { background: rgba(255, 255, 255, .06); border-color: rgba(147, 180, 224, .4); color: #E6EEF8; }
+.top .dc-qsearch-btn:is(:hover, :focus-visible) { border-color: #5CB8FF; color: #5CB8FF; }
+.top .dc-qsearch-kbd { background: rgba(255, 255, 255, .1); border-color: rgba(147, 180, 224, .35); color: #C9D8EA; }
+@media (max-width: 480px) { .top .dc-qsearch, .top .dc-qsearch + .menu-btn { margin-left: 0; } .top .brand { margin-right: auto; } }
+/* quick-topic pills on Contact & corrections page */
+.dc-contact-topics { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; }
+.dc-contact-topics button { font: inherit; font-size: .85rem; font-weight: 600; padding: .42rem .75rem; border-radius: 999px; border: 1px solid #CBD5E1; background: #fff; color: #0D1B2A; cursor: pointer; }
+.dc-contact-topics button:hover { border-color: #0068E8; color: #0068E8; }
+.dc-contact-topics button.on { background: #0068E8; border-color: #0068E8; color: #fff; }
+.dc-reset-btn { margin-left: .5rem; font: inherit; font-size: .85rem; font-weight: 600; padding: .35rem .7rem; border-radius: 6px; border: 1px solid #CBD5E1; background: #fff; color: #0068E8; cursor: pointer; }
+.dc-reset-btn:hover { background: #EEF5FF; border-color: #0068E8; }
 /* the homepage globe (cms/brand.js puts World Pulse in .dc-globe): full width, edge to edge */
 html, body { overflow-x: clip; }   /* 100vw includes the scrollbar: never let the full-width section scroll the page sideways */
 .dc-globe-sec { position: relative; width: 100vw; margin-left: calc(50% - 50vw); background: #04060c; color: #fff; overflow: hidden; }
 /* the CMS pads every content band top and bottom: the band holding the globe has none, so it meets the sections around it */
 .band:has(.dc-globe-sec), .band.dc-globe-band { padding-top: 0; padding-bottom: 0; }
-.dc-globe { position: relative; height: min(86vh, 820px); }
+.dc-globe { position: relative; height: clamp(700px, 86vh, 820px); }   /* tall enough for the heading above the globe's own info card (bottom left, up to 285px) */
 .dc-globe iframe { display: block; width: 100%; height: 100%; border: 0; }
-/* the heading sits halfway down the globe, left-aligned with the page's content column, on a dark fade from the left;
+/* the heading sits at the top of the globe, left-aligned with the page's content column, on a dark fade from the left;
    only its buttons take clicks, so the globe can still be dragged through the words */
-.dc-globe-head { position: absolute; z-index: 2; top: 50%; left: 0; transform: translateY(-50%); width: min(100%, calc(max(1.25rem, (100vw - 1180px) / 2) + 44rem));
-  padding: 2.4rem 3rem 2.4rem max(1.25rem, calc((100vw - 1180px) / 2)); box-sizing: border-box; text-align: left; pointer-events: none;
-  background: linear-gradient(90deg, rgba(4, 6, 12, .78), rgba(4, 6, 12, .5) 65%, rgba(4, 6, 12, 0)); }
+.dc-globe-head { position: absolute; z-index: 2; top: 0; left: 0; width: min(100%, calc(max(1.25rem, (100vw - 1180px) / 2) + 44rem));
+  padding: 2.6rem 3rem 3.4rem max(1.25rem, calc((100vw - 1180px) / 2)); box-sizing: border-box; text-align: left; pointer-events: none;
+  background: radial-gradient(ellipse 100% 100% at 0 0, rgba(4, 6, 12, .85), rgba(4, 6, 12, .55) 55%, rgba(4, 6, 12, 0)); }
 .dc-globe-head .dc-globe-links a { pointer-events: auto; }
 .dc-globe-head .dc-kicker { color: #38A3FF; }
 .dc-globe-head h2 { color: #fff; margin: .2rem 0 .5rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .75); }

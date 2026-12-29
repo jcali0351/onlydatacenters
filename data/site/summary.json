@@ -1,14 +1,14 @@
 {
 "updated": "2026-12-13",
-"total": 3637,
-"named": 3084,
+"total": 3634,
+"named": 3081,
 "ai": 101,
 "ai_power_mw": 20985,
 "ai_power_mw_planned": 53928,
 "countries": [
 [
 "US",
-1185
+1183
 ],
 [
 "FR",
@@ -44,7 +44,7 @@
 ],
 [
 "IN",
-70
+69
 ],
 [
 "SG",
@@ -71,11 +71,11 @@
 43
 ],
 [
-"ZA",
+"AR",
 37
 ],
 [
-"AR",
+"ZA",
 37
 ],
 [
@@ -111,11 +111,11 @@
 25
 ],
 [
-"FI",
+"CZ",
 24
 ],
 [
-"CZ",
+"FI",
 24
 ],
 [
@@ -159,7 +159,7 @@
 13
 ],
 [
-"KR",
+"CO",
 13
 ],
 [
@@ -167,7 +167,7 @@
 13
 ],
 [
-"CO",
+"KR",
 13
 ],
 [
@@ -175,7 +175,7 @@
 13
 ],
 [
-"VN",
+"GR",
 10
 ],
 [
@@ -187,20 +187,16 @@
 10
 ],
 [
-"GR",
+"PK",
 10
 ],
 [
-"PK",
+"VN",
 10
 ],
 [
 "EC",
 9
-],
-[
-"TW",
-8
 ],
 [
 "LU",
@@ -211,8 +207,20 @@
 8
 ],
 [
+"TW",
+8
+],
+[
 "BG",
 7
+],
+[
+"CR",
+6
+],
+[
+"IL",
+6
 ],
 [
 "IS",
@@ -223,15 +231,7 @@
 6
 ],
 [
-"CR",
-6
-],
-[
 "MA",
-6
-],
-[
-"IL",
 6
 ],
 [
@@ -243,12 +243,16 @@
 5
 ],
 [
+"RO",
+5
+],
+[
 "SK",
 5
 ],
 [
-"RO",
-5
+"AZ",
+4
 ],
 [
 "BD",
@@ -259,20 +263,12 @@
 4
 ],
 [
-"LV",
-4
-],
-[
-"AZ",
-4
-],
-[
 "IQ",
 4
 ],
 [
-"SV",
-3
+"LV",
+4
 ],
 [
 "BY",
@@ -283,15 +279,23 @@
 3
 ],
 [
-"SI",
-3
-],
-[
 "MK",
 3
 ],
 [
-"SA",
+"SI",
+3
+],
+[
+"SV",
+3
+],
+[
+"AM",
+2
+],
+[
+"BO",
 2
 ],
 [
@@ -299,31 +303,11 @@
 2
 ],
 [
-"UY",
-2
-],
-[
-"RS",
-2
-],
-[
-"UG",
-2
-],
-[
 "IM",
 2
 ],
 [
-"PR",
-2
-],
-[
-"LK",
-2
-],
-[
-"AM",
+"KE",
 2
 ],
 [
@@ -331,11 +315,11 @@
 2
 ],
 [
-"PG",
+"LK",
 2
 ],
 [
-"BO",
+"MD",
 2
 ],
 [
@@ -347,75 +331,35 @@
 2
 ],
 [
-"KE",
-2
-],
-[
 "NP",
 2
 ],
 [
-"MD",
+"PG",
 2
 ],
 [
-"LA",
-1
+"PR",
+2
 ],
 [
-"TZ",
-1
+"RS",
+2
 ],
 [
-"EE",
-1
+"SA",
+2
 ],
 [
-"CW",
-1
+"UG",
+2
 ],
 [
-"CI",
-1
-],
-[
-"MU",
-1
-],
-[
-"LS",
-1
-],
-[
-"BA",
-1
-],
-[
-"PA",
-1
-],
-[
-"MO",
-1
-],
-[
-"TT",
-1
-],
-[
-"TV",
-1
+"UY",
+2
 ],
 [
 "AL",
-1
-],
-[
-"NC",
-1
-],
-[
-"ET",
 1
 ],
 [
@@ -423,7 +367,7 @@
 1
 ],
 [
-"SY",
+"BA",
 1
 ],
 [
@@ -431,31 +375,15 @@
 1
 ],
 [
-"MZ",
+"CI",
 1
 ],
 [
-"TN",
+"CV",
 1
 ],
 [
-"NR",
-1
-],
-[
-"UZ",
-1
-],
-[
-"EG",
-1
-],
-[
-"NG",
-1
-],
-[
-"MV",
+"CW",
 1
 ],
 [
@@ -467,11 +395,15 @@
 1
 ],
 [
-"RW",
+"EE",
 1
 ],
 [
-"CV",
+"EG",
+1
+],
+[
+"ET",
 1
 ],
 [
@@ -479,130 +411,198 @@
 1
 ],
 [
+"LA",
+1
+],
+[
+"LS",
+1
+],
+[
+"MO",
+1
+],
+[
+"MU",
+1
+],
+[
+"MV",
+1
+],
+[
+"MZ",
+1
+],
+[
+"NC",
+1
+],
+[
+"NG",
+1
+],
+[
+"NR",
+1
+],
+[
+"PA",
+1
+],
+[
 "PY",
+1
+],
+[
+"RW",
+1
+],
+[
+"SY",
+1
+],
+[
+"TN",
+1
+],
+[
+"TT",
+1
+],
+[
+"TV",
+1
+],
+[
+"TZ",
+1
+],
+[
+"UZ",
 1
 ]
 ],
 "country_names": {
-"US": "United States",
 "AE": "United Arab Emirates",
-"CN": "People's Republic of China",
-"MY": "Malaysia",
-"PT": "Portugal",
-"FI": "Finland",
-"GB": "United Kingdom",
-"NO": "Norway",
-"ID": "Indonesia",
-"SE": "Sweden",
-"AU": "Australia",
-"FR": "France",
-"IS": "Iceland",
-"BE": "Belgium",
-"BR": "Brazil",
-"NL": "Netherlands",
-"DK": "Denmark",
-"ES": "Spain",
-"CL": "Chile",
-"KZ": "Kazakhstan",
-"MX": "Mexico",
-"RU": "Russia",
-"DE": "Germany",
-"CA": "Canada",
-"ZA": "South Africa",
-"SA": "Saudi Arabia",
-"JP": "Japan",
-"KR": "South Korea",
-"HR": "Croatia",
-"NZ": "New Zealand",
-"IN": "India",
-"SV": "El Salvador",
-"IE": "Ireland",
-"IT": "Italy",
-"BD": "Bangladesh",
-"AT": "Austria",
-"SG": "Singapore",
-"PL": "Poland",
-"TW": "Taiwan",
-"TR": "Turkey",
-"VN": "Vietnam",
-"HK": "Hong Kong",
-"CR": "Costa Rica",
-"LU": "Luxembourg",
-"HU": "Hungary",
-"MA": "Morocco",
-"CO": "Colombia",
-"BH": "Bahrain",
-"GH": "Ghana",
-"LA": "Laos",
-"PH": "Philippines",
+"AL": "Albania",
+"AM": "Armenia",
+"AO": "Angola",
 "AR": "Argentina",
-"CH": "Switzerland",
-"TZ": "Tanzania",
-"IL": "Israel",
-"EE": "Estonia",
-"UY": "Uruguay",
-"RS": "Serbia",
+"AT": "Austria",
+"AU": "Australia",
+"AZ": "Azerbaijan",
+"BA": "Bosnia and Herzegovina",
+"BD": "Bangladesh",
+"BE": "Belgium",
+"BG": "Bulgaria",
+"BH": "Bahrain",
+"BO": "Bolivia",
+"BR": "Brazil",
+"BT": "Bhutan",
 "BY": "Belarus",
-"TH": "Thailand",
-"UA": "Ukraine",
+"CA": "Canada",
+"CH": "Switzerland",
+"CI": "Ivory Coast",
+"CL": "Chile",
+"CN": "People's Republic of China",
+"CO": "Colombia",
+"CR": "Costa Rica",
+"CV": "Cape Verde",
 "CW": "Curaçao",
 "CZ": "Czechia",
-"VE": "Venezuela",
-"EC": "Ecuador",
-"LV": "Latvia",
-"PE": "Peru",
-"LT": "Lithuania",
-"UG": "Uganda",
-"GE": "Georgia",
-"IR": "Iran",
-"CI": "Ivory Coast",
-"IM": "Isle of Man",
-"GR": "Greece",
-"AZ": "Azerbaijan",
-"PR": "Puerto Rico",
-"LK": "Sri Lanka",
-"MU": "Mauritius",
-"SI": "Slovenia",
-"LS": "Lesotho",
-"BG": "Bulgaria",
-"BA": "Bosnia and Herzegovina",
-"AM": "Armenia",
-"LB": "Lebanon",
-"IQ": "Iraq",
-"PG": "Papua New Guinea",
-"PA": "Panama",
-"BO": "Bolivia",
-"MO": "Macau",
-"MK": "North Macedonia",
-"PK": "Pakistan",
-"MG": "Madagascar",
-"TT": "Trinidad and Tobago",
-"SK": "Slovakia",
-"TV": "Tuvalu",
-"MW": "Malawi",
-"AL": "Albania",
-"NC": "New Caledonia",
-"ET": "Ethiopia",
-"AO": "Angola",
-"SY": "Syria",
-"BT": "Bhutan",
-"RO": "Romania",
-"MZ": "Mozambique",
-"TN": "Tunisia",
-"NR": "Nauru",
-"UZ": "Uzbekistan",
-"KE": "Kenya",
-"EG": "Egypt",
-"NP": "Nepal",
-"NG": "Nigeria",
-"MV": "Maldives",
+"DE": "Germany",
+"DK": "Denmark",
 "DO": "Dominican Republic",
 "DZ": "Algeria",
-"RW": "Rwanda",
-"MD": "Moldova",
-"CV": "Cape Verde",
+"EC": "Ecuador",
+"EE": "Estonia",
+"EG": "Egypt",
+"ES": "Spain",
+"ET": "Ethiopia",
+"FI": "Finland",
 "FO": "Faroe Islands",
-"PY": "Paraguay"
+"FR": "France",
+"GB": "United Kingdom",
+"GE": "Georgia",
+"GH": "Ghana",
+"GR": "Greece",
+"HK": "Hong Kong",
+"HR": "Croatia",
+"HU": "Hungary",
+"ID": "Indonesia",
+"IE": "Ireland",
+"IL": "Israel",
+"IM": "Isle of Man",
+"IN": "India",
+"IQ": "Iraq",
+"IR": "Iran",
+"IS": "Iceland",
+"IT": "Italy",
+"JP": "Japan",
+"KE": "Kenya",
+"KR": "South Korea",
+"KZ": "Kazakhstan",
+"LA": "Laos",
+"LB": "Lebanon",
+"LK": "Sri Lanka",
+"LS": "Lesotho",
+"LT": "Lithuania",
+"LU": "Luxembourg",
+"LV": "Latvia",
+"MA": "Morocco",
+"MD": "Moldova",
+"MG": "Madagascar",
+"MK": "North Macedonia",
+"MO": "Macau",
+"MU": "Mauritius",
+"MV": "Maldives",
+"MW": "Malawi",
+"MX": "Mexico",
+"MY": "Malaysia",
+"MZ": "Mozambique",
+"NC": "New Caledonia",
+"NG": "Nigeria",
+"NL": "Netherlands",
+"NO": "Norway",
+"NP": "Nepal",
+"NR": "Nauru",
+"NZ": "New Zealand",
+"PA": "Panama",
+"PE": "Peru",
+"PG": "Papua New Guinea",
+"PH": "Philippines",
+"PK": "Pakistan",
+"PL": "Poland",
+"PR": "Puerto Rico",
+"PT": "Portugal",
+"PY": "Paraguay",
+"RO": "Romania",
+"RS": "Serbia",
+"RU": "Russia",
+"RW": "Rwanda",
+"SA": "Saudi Arabia",
+"SE": "Sweden",
+"SG": "Singapore",
+"SI": "Slovenia",
+"SK": "Slovakia",
+"SV": "El Salvador",
+"SY": "Syria",
+"TH": "Thailand",
+"TN": "Tunisia",
+"TR": "Turkey",
+"TT": "Trinidad and Tobago",
+"TV": "Tuvalu",
+"TW": "Taiwan",
+"TZ": "Tanzania",
+"UA": "Ukraine",
+"UG": "Uganda",
+"US": "United States",
+"UY": "Uruguay",
+"UZ": "Uzbekistan",
+"VE": "Venezuela",
+"VN": "Vietnam",
+"ZA": "South Africa"
 },
 "us_states": [
 [
@@ -627,7 +627,7 @@
 ],
 [
 "AZ",
-50
+49
 ],
 [
 "IL",
@@ -710,16 +710,16 @@
 13
 ],
 [
-"MI",
-13
-],
-[
 "AL",
 13
 ],
 [
 "OK",
 13
+],
+[
+"MI",
+12
 ],
 [
 "WY",
@@ -801,7 +801,7 @@
 ],
 [
 "Maricopa County, AZ",
-48
+47
 ],
 [
 "Santa Clara County, CA",
@@ -1992,10 +1992,6 @@
 1
 ],
 [
-"Macomb County, MI",
-1
-],
-[
 "Capitol Planning Region, CT",
 1
 ]
@@ -2042,11 +2038,11 @@
 33
 ],
 [
-"Vantage Data Centers",
+"Lumen Technologies",
 22
 ],
 [
-"Lumen Technologies",
+"Vantage Data Centers",
 22
 ],
 [
@@ -2102,12 +2098,24 @@
 11
 ],
 [
+"Cologix",
+10
+],
+[
 "DataBank",
 10
 ],
 [
-"Cologix",
-10
+"Datacenter United",
+9
+],
+[
+"Orange",
+9
+],
+[
+"KIO",
+9
 ],
 [
 "CoreWeave",
@@ -2118,19 +2126,7 @@
 9
 ],
 [
-"KIO",
-9
-],
-[
 "DartPoints",
-9
-],
-[
-"Orange",
-9
-],
-[
-"Datacenter United",
 9
 ],
 [
@@ -2138,15 +2134,11 @@
 8
 ],
 [
+"REFSA",
+7
+],
+[
 "Apple",
-7
-],
-[
-"TierPoint",
-7
-],
-[
-"IBM",
 7
 ],
 [
@@ -2154,7 +2146,7 @@
 7
 ],
 [
-"CANTV",
+"IBM",
 7
 ],
 [
@@ -2162,15 +2154,15 @@
 7
 ],
 [
-"REFSA",
+"TierPoint",
 7
 ],
 [
-"Oracle",
-6
+"CANTV",
+7
 ],
 [
-"Data4",
+"AirTrunk",
 6
 ],
 [
@@ -2178,15 +2170,15 @@
 6
 ],
 [
-"Colt",
-6
-],
-[
 "Telehouse",
 6
 ],
 [
-"AirTrunk",
+"Colt",
+6
+],
+[
+"Data4",
 6
 ],
 [
@@ -2194,35 +2186,11 @@
 6
 ],
 [
-"xAI",
-5
-],
-[
-"Yandex",
-5
+"Oracle",
+6
 ],
 [
 "CDC",
-5
-],
-[
-"Global Switch",
-5
-],
-[
-"Cyxtera",
-5
-],
-[
-"Rostelecom",
-5
-],
-[
-"H5 Data Centers",
-5
-],
-[
-"ST Telemedia Global Data Centres",
 5
 ],
 [
@@ -2230,7 +2198,7 @@
 5
 ],
 [
-"Keppel Data Centres",
+"Leading Edge Data Centres",
 5
 ],
 [
@@ -2238,11 +2206,11 @@
 5
 ],
 [
-"Redcentric",
+"Cyxtera",
 5
 ],
 [
-"ETIX",
+"Global Switch",
 5
 ],
 [
@@ -2250,11 +2218,15 @@
 5
 ],
 [
-"Eurofiber",
+"Yandex",
 5
 ],
 [
-"Leading Edge Data Centres",
+"ETIX",
+5
+],
+[
+"Redcentric",
 5
 ],
 [
@@ -2262,23 +2234,31 @@
 5
 ],
 [
-"ODATA",
-4
+"Eurofiber",
+5
 ],
 [
-"T5 Data Centers",
-4
+"ST Telemedia Global Data Centres",
+5
 ],
 [
-"Interxion",
-4
+"Rostelecom",
+5
 ],
 [
-"TIM",
-4
+"Keppel Data Centres",
+5
 ],
 [
-"Sabey Data Centers",
+"xAI",
+5
+],
+[
+"H5 Data Centers",
+5
+],
+[
+"Cirion Technologies",
 4
 ],
 [
@@ -2286,15 +2266,11 @@
 4
 ],
 [
-"Turkcell",
+"O2 Czech Republic a.s.",
 4
 ],
 [
-"Teraco",
-4
-],
-[
-"Csquare",
+"Sabey Data Centers",
 4
 ],
 [
@@ -2302,7 +2278,15 @@
 4
 ],
 [
+"Interxion",
+4
+],
+[
 "BNP Paribas",
+4
+],
+[
+"Euclyde",
 4
 ],
 [
@@ -2314,15 +2298,31 @@
 4
 ],
 [
-"Cirion Technologies",
-4
-],
-[
 "Vodafone",
 4
 ],
 [
-"O2 Czech Republic a.s.",
+"TIM",
+4
+],
+[
+"ODATA",
+4
+],
+[
+"Selectel",
+4
+],
+[
+"Turkcell",
+4
+],
+[
+"T5 Data Centers",
+4
+],
+[
+"Csquare",
 4
 ],
 [
@@ -2334,19 +2334,27 @@
 4
 ],
 [
-"Selectel",
+"Teraco",
 4
 ],
 [
-"Euclyde",
-4
-],
-[
-"AI XPV Platform",
+"Canberra Data Centres",
 3
 ],
 [
-"Nscale",
+"中国电信",
+3
+],
+[
+"Deutsche Telekom",
+3
+],
+[
+"noris network AG",
+3
+],
+[
+"AtlasEdge",
 3
 ],
 [
@@ -2358,15 +2366,19 @@
 3
 ],
 [
-"Deutsche Telekom",
+"Bouygues Telecom",
 3
 ],
 [
-"Stream",
+"TDF",
 3
 ],
 [
-"DataPro",
+"Interoute",
+3
+],
+[
+"RTE",
 3
 ],
 [
@@ -2374,15 +2386,43 @@
 3
 ],
 [
-"noris network AG",
-3
-],
-[
-"Canberra Data Centres",
+"Tata Communications",
 3
 ],
 [
 "Rackspace",
+3
+],
+[
+"Asanti",
+3
+],
+[
+"Magyar Telekom",
+3
+],
+[
+"PT Era Daya Cipta",
+3
+],
+[
+"Nscale",
+3
+],
+[
+"Aruba s.p.a.",
+3
+],
+[
+"DataPro",
+3
+],
+[
+"AI XPV Platform",
+3
+],
+[
+"Stream",
 3
 ],
 [
@@ -2394,31 +2434,11 @@
 3
 ],
 [
-"中国电信",
-3
-],
-[
 "Prime",
 3
 ],
 [
-"Tata Communications",
-3
-],
-[
-"AtlasEdge",
-3
-],
-[
-"Bouygues Telecom",
-3
-],
-[
 "FirstLight",
-3
-],
-[
-"Aruba s.p.a.",
 3
 ],
 [
@@ -2434,31 +2454,55 @@
 3
 ],
 [
-"Asanti",
-3
+"Khazna Data Centers",
+2
 ],
 [
-"Magyar Telekom",
-3
+"Stack IT",
+2
 ],
 [
-"TDF",
-3
+"Firmus",
+2
 ],
 [
-"Interoute",
-3
+"Interactive",
+2
 ],
 [
-"PT Era Daya Cipta",
-3
+"42 - 24 Pty Ltd",
+2
 ],
 [
-"RTE",
-3
+"LCL",
+2
 ],
 [
-"Softbank",
+"Telenet Group NV",
+2
+],
+[
+"Angola Cables",
+2
+],
+[
+"Scala",
+2
+],
+[
+"Qu Data Centres",
+2
+],
+[
+"Bell Canada",
+2
+],
+[
+"Green Datacenter AG",
+2
+],
+[
+"CERN",
 2
 ],
 [
@@ -2470,15 +2514,7 @@
 2
 ],
 [
-"Nebius",
-2
-],
-[
-"Mistral AI",
-2
-],
-[
-"Firmus",
+"万国数据",
 2
 ],
 [
@@ -2486,27 +2522,251 @@
 2
 ],
 [
-"atNorth",
-2
-],
-[
-"Africa Data Centres",
-2
-],
-[
-"Edged",
-2
-],
-[
 "noris network",
 2
 ],
 [
-"Scala",
+"Maincubes",
+2
+],
+[
+"Pfalzkom GmbH",
+2
+],
+[
+"Kyndryl Deutschland GmbH",
+2
+],
+[
+"htp GmbH",
+2
+],
+[
+"Pure DC",
+2
+],
+[
+"Nabiax",
+2
+],
+[
+"KIO Networks España",
+2
+],
+[
+"Nasertic",
+2
+],
+[
+"Nebius",
+2
+],
+[
+"Ficolo",
+2
+],
+[
+"Mistral AI",
+2
+],
+[
+"Crédit Agricole",
+2
+],
+[
+"Natixis",
+2
+],
+[
+"Banque de France",
+2
+],
+[
+"Albiant IT",
+2
+],
+[
+"Worldline",
+2
+],
+[
+"Euroclear",
+2
+],
+[
+"Free Pro (Ex. Jaguar Network - DCForData)",
+2
+],
+[
+"SNCF",
+2
+],
+[
+"Groupama",
+2
+],
+[
+"Air France",
+2
+],
+[
+"Euro Information",
+2
+],
+[
+"Nexeren",
+2
+],
+[
+"Zayo",
+2
+],
+[
+"Cogent Communications, Inc.",
+2
+],
+[
+"France Télévisions",
+2
+],
+[
+"Morgan Stanley",
+2
+],
+[
+"VIRTUS",
+2
+],
+[
+"Yondr",
+2
+],
+[
+"DataVita",
+2
+],
+[
+"Santander",
+2
+],
+[
+"Serverfarm",
+2
+],
+[
+"Stellanor Data Centers",
+2
+],
+[
+"EXA Infrastructure",
+2
+],
+[
+"BT Ireland",
+2
+],
+[
+"Invitech Megoldások Zrt.",
+2
+],
+[
+"Drávanet Zrt.",
+2
+],
+[
+"atNorth",
+2
+],
+[
+"Borealis",
+2
+],
+[
+"Digital Edge",
+2
+],
+[
+"NTT docomo",
+2
+],
+[
+"TOKAIコミュニケーションズ",
+2
+],
+[
+"STNet",
+2
+],
+[
+"電算",
+2
+],
+[
+"Delska",
 2
 ],
 [
 "Triara",
+2
+],
+[
+"MTP",
+2
+],
+[
+"KPN",
+2
+],
+[
+"LeaseWeb",
+2
+],
+[
+"Spark New Zealand",
+2
+],
+[
+"Fibrandes",
+2
+],
+[
+"Polcom",
+2
+],
+[
+"IXcellerate",
+2
+],
+[
+"Bahnhof",
+2
+],
+[
+"31173 Services AB",
+2
+],
+[
+"Glesys AB",
+2
+],
+[
+"Nxera",
+2
+],
+[
+"NeutraDC",
+2
+],
+[
+"CapitaLand",
+2
+],
+[
+"Softbank",
+2
+],
+[
+"Edged",
 2
 ],
 [
@@ -2522,23 +2782,7 @@
 2
 ],
 [
-"Yondr",
-2
-],
-[
-"Morgan Stanley",
-2
-],
-[
 "Stream Data Centers",
-2
-],
-[
-"Pure DC",
-2
-],
-[
-"IXcellerate",
 2
 ],
 [
@@ -2551,254 +2795,6 @@
 ],
 [
 "Hurricane Electric",
-2
-],
-[
-"Khazna Data Centers",
-2
-],
-[
-"Compass Datacenters",
-2
-],
-[
-"MTN",
-2
-],
-[
-"Invitech Megoldások Zrt.",
-2
-],
-[
-"VIRTUS",
-2
-],
-[
-"Crédit Agricole",
-2
-],
-[
-"EdgeCore",
-2
-],
-[
-"Natixis",
-2
-],
-[
-"Banque de France",
-2
-],
-[
-"BCX",
-2
-],
-[
-"Angola Cables",
-2
-],
-[
-"AiNET",
-2
-],
-[
-"Borealis",
-2
-],
-[
-"Nxera",
-2
-],
-[
-"Nabiax",
-2
-],
-[
-"Albiant IT",
-2
-],
-[
-"Centurylink",
-2
-],
-[
-"LCL",
-2
-],
-[
-"Worldline",
-2
-],
-[
-"BT Ireland",
-2
-],
-[
-"NeutraDC",
-2
-],
-[
-"Euroclear",
-2
-],
-[
-"DataVita",
-2
-],
-[
-"Serverfarm",
-2
-],
-[
-"Green Datacenter AG",
-2
-],
-[
-"Santander",
-2
-],
-[
-"Telkom",
-2
-],
-[
-"Cogent Communications, Inc.",
-2
-],
-[
-"Free Pro (Ex. Jaguar Network - DCForData)",
-2
-],
-[
-"EXA Infrastructure",
-2
-],
-[
-"Stellanor Data Centers",
-2
-],
-[
-"Digitel",
-2
-],
-[
-"SNCF",
-2
-],
-[
-"CapitaLand",
-2
-],
-[
-"Maincubes",
-2
-],
-[
-"Groupama",
-2
-],
-[
-"Delska",
-2
-],
-[
-"Pfalzkom GmbH",
-2
-],
-[
-"CERN",
-2
-],
-[
-"Stack IT",
-2
-],
-[
-"Air France",
-2
-],
-[
-"Polcom",
-2
-],
-[
-"Viettel",
-2
-],
-[
-"Interactive",
-2
-],
-[
-"Open Access Data Centres",
-2
-],
-[
-"Euro Information",
-2
-],
-[
-"KIO Networks España",
-2
-],
-[
-"Qu Data Centres",
-2
-],
-[
-"Spark New Zealand",
-2
-],
-[
-"KPN",
-2
-],
-[
-"万国数据",
-2
-],
-[
-"AT&T",
-2
-],
-[
-"Bell Canada",
-2
-],
-[
-"DirecTV",
-2
-],
-[
-"Telenet Group NV",
-2
-],
-[
-"FPT",
-2
-],
-[
-"Digital Edge",
-2
-],
-[
-"Nexeren",
-2
-],
-[
-"Zayo",
-2
-],
-[
-"Nasertic",
-2
-],
-[
-"Kyndryl Deutschland GmbH",
-2
-],
-[
-"Comcast",
 2
 ]
 ]

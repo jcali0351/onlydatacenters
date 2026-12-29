@@ -1,4 +1,4 @@
-/* ===================== ONLY DATA CENTERS: THE AI HUB (styles: cms/ai.css) =====================
+/* ===================== ODC MATRIX: THE AI HUB (styles: cms/ai.css) =====================
    Blocks, found by class:
      .ai-models    every notable AI model (Epoch AI): the training-compute chart, filters, a model's card, the table
      .ai-chips     AI chips: performance over time and the full spec table

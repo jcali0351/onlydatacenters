@@ -1,4 +1,4 @@
-/* Only Data Centers: "The data center debate" page -> Tenshi CMS. Run in a tab signed in to the CMS:
+/* ODC Matrix: "The data center debate" page -> Tenshi CMS. Run in a tab signed in to the CMS:
      window.ODC = { raw: "https://raw.githubusercontent.com/jcali0351/onlydatacenters/<commit>/", siteId: 218, deploy: true, refresh: false };
      eval(await (await fetch(ODC.raw + "tools/cms-debate.js")).text())
    Writes debate.html (kept if edited in the CMS unless refresh), adds a card on the AI hub and a footer link.
@@ -62,7 +62,7 @@
   let id = P.debate, isNew = !id;
   if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title: "The debate", slug: "debate" })).id; P.debate = id; }
   if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title: "The debate", blocks: [nb("html", { html })], in_menu: false,
-    seo_title: "Data centers: the case for and against, side by side | Only Data Centers",
+    seo_title: "Data centers: the case for and against, side by side | ODC Matrix",
     seo_description: "The pros and cons of building large data centers and AI campuses, defined clearly: jobs, taxes, power, electricity bills, water, emissions, land and noise, with the evidence each side relies on." });
   say("debate page " + id);
 
@@ -80,6 +80,6 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const col = (ch.footer.columns || []).find((c) => c.heading === "The AI hub");
   if (col && !col.links.some((l) => l.link === "debate")) { col.links.splice(1, 0, { label: "The debate", link: "debate" }); await api("PUT", "/api/sites/" + sid + "/chrome", ch); say("footer link"); }
-  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Data Centers: the data center debate" }); say("deployed: " + (d.build && d.build.status)); }
+  if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "ODC Matrix: the data center debate" }); say("deployed: " + (d.build && d.build.status)); }
   window.ODC_DONE = true;
 })().catch((e) => { (window.ODC_LOG = window.ODC_LOG || []).push("STOPPED: " + e.message); window.ODC_DONE = true; });

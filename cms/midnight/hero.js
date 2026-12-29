@@ -10,6 +10,19 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const portrait = matchMedia("(max-aspect-ratio: 4/5)");
   const note = controls.querySelector(".mx-note");
+  // The CMS can expand the intro into a full guide. Keep the original nodes,
+  // including their translation state, and give that guide room below the film.
+  function arrangeCopy() {
+    const lead = hero.querySelector(".hero-text .lead");
+    if (!lead || lead.isContentEditable || lead.textContent.length < 390) return;
+    const intro = document.createElement("section");
+    intro.className = "mx-intro";
+    const stats = hero.nextElementSibling;
+    (stats?.querySelector(".dc-stats") ? stats : hero).after(intro);
+    intro.append(lead);
+  }
+  if (document.readyState === "complete") arrangeCopy();
+  else window.addEventListener("load",arrangeCopy,{once:true});
   let current = -1, inside = false, frame = 0, pending = null;
   let wantsPlay = !motion.matches && !navigator.connection?.saveData;
   function resize() {

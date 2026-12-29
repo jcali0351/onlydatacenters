@@ -226,6 +226,12 @@
 
 @media screen{
   html{background:#071729}
+  .mx-intro{padding:clamp(28px,4vw,68px) 24px;background:#0b2036;color:#dcecff}
+  html body .mx-intro .lead{display:grid;gap:clamp(18px,4vw,60px);margin:0 auto;max-width:1200px;text-align:start;line-height:1.6;font-size:1.1rem}
+  .mx-intro .dc-hero-what{text-shadow:none}
+  .mx-intro .dc-hero-who{display:block;background:#122c48;color:#d3e5f6}
+  @media(min-width:930px){.mx-intro .lead:has(.dc-hero-who){grid-template-columns:1.3fr 1fr}}
+  @media(max-width:700px){html body .hero .hero-text p.lead{font-size:17px}}
   html body .top.tc-header{
     background:linear-gradient(180deg,#b0d9ff0c,transparent 72%),#071729eb;
     box-shadow:inset 0 1px #e1f6ff0f,0 6px 18px #0007152b;
@@ -268,6 +274,8 @@
     gap:clamp(22px,3vw,60px);z-index:2;color:#f5faff;text-align:start
   }
   .mx-tour button{font:600 .96rem/1.2 Inter,system-ui,sans-serif;cursor:pointer;letter-spacing:0;color:inherit;text-transform:none}
+  [dir="rtl"] .mx-track button::after{transform-origin:right}
+  [dir="rtl"] .mx-film::after{transform:scaleX(-1)}
   .mx-track{display:flex;gap:clamp(12px,1.2vw,24px)}
   .mx-track button{
     min-width:clamp(108px,10.7vw,170px);display:flex;align-items:center;gap:10px;position:relative;

@@ -146,10 +146,6 @@ def build(src,output,qa):
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
-                        page=page.replace('data-edit="kicker">Only Data Centers</p>','data-edit="kicker">Inside the world of data centers</p>')
-                        page=re.sub(r'(<p class="lead" data-edit="text">)Where the internet and artificial intelligence physically live:[^<]+', r'\1Explore the world’s data centers and AI campuses. Compare power, chips and costs, or design your own campus in 3D.',page,count=1)
-                    if name=="directory.html":
-                        page=re.sub("Search [0-9,]+ sites by name, company or place", "Search by site name, company or place",page)
                     if 'class="brand tc-brand"' in page:
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page
                         page,n=pat.subn(lambda m:m[1]+new_logo,page)

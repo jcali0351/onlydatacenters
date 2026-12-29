@@ -88,9 +88,24 @@
     if (p.get("ai") === "1") bar.ai.checked = true;
     const read = () => ({ q: bar.q.value.trim().toLowerCase(), cc: opts.fixedCc || (bar.cc ? bar.cc.value : ""), st: opts.fixedSt || "", county: opts.fixedCounty || "",
       op: opts.fixedOp || bar.op.value, status: bar.status.value, ai: bar.ai.checked });
+    const syncUrl = (f) => {
+      if (opts.fixedCc || opts.fixedOp || opts.fixedSt || opts.fixedCounty || !window.history || !history.replaceState) return;
+      const u = new URL(location.href);
+      [["q", f.q], ["cc", f.cc], ["op", f.op], ["status", f.status], ["ai", f.ai ? "1" : ""]].forEach(([k, v]) => {
+        if (v) u.searchParams.set(k, v); else u.searchParams.delete(k);
+      });
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    };
+    const emit = () => { const f = read(); syncUrl(f); onChange(f); };
     let t;
-    bar.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => onChange(read()), 150); });
-    bar.addEventListener("submit", (e) => { e.preventDefault(); onChange(read()); });
+    bar.addEventListener("input", (e) => {
+      if (e.target && e.target.tagName !== "INPUT") return;
+      if (e.target.type === "checkbox") return;
+      clearTimeout(t);
+      t = setTimeout(emit, 80);
+    });
+    bar.addEventListener("change", () => { clearTimeout(t); emit(); });
+    bar.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(t); emit(); });
     host.appendChild(bar);
     return read;
   }
@@ -116,7 +131,7 @@
       countUp(host);
     }).catch(fail(host));
   }
-  // numbers count up once, the first time they scroll into view (not at all for people who ask for less motion)
+  // numbers stay legible on initial paint and gently tick up once when scrolled into view (disabled for reduced motion)
   function countUp(host) {
     if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     const els = $$("b", host).map((b) => {
@@ -125,17 +140,16 @@
       return { b, to, dec, tail: m[2], text: b.textContent };
     }).filter(Boolean);
     if (!els.length) return;
-    els.forEach((e) => (e.b.textContent = (0).toFixed(e.dec) + e.tail));
     const io = new IntersectionObserver((ent) => {
       if (!ent.some((x) => x.isIntersecting)) return;
       io.disconnect();
-      const t0 = performance.now(), dur = 1400;
+      const t0 = performance.now(), dur = 600;
       (function step(t) {
         const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-        els.forEach((e) => (e.b.textContent = k >= 1 ? e.text : fmt(e.to * ease, e.dec) + e.tail));
+        els.forEach((e) => (e.b.textContent = k >= 1 ? e.text : fmt(e.to * (0.85 + 0.15 * ease), e.dec) + e.tail));
         if (k < 1) requestAnimationFrame(step);
       })(t0);
-    }, { threshold: 0.3 });
+    }, { threshold: 0.2 });
     io.observe(host);
   }
   // what the catalogue is and isn't: mapped by volunteers, not verified on the ground
@@ -246,14 +260,24 @@
       const COLS = [["name", "Name"], ["op", "Company"], ["place", "Where"], ["size", "Size"], ["status", "Status"]];
       const key = { name: (r) => (r.named ? "0" : "1") + r.name.toLowerCase(), op: (r) => (r.op || "~").toLowerCase(), place: (r) => place(D, r), status: (r) => r.status,
         size: (r) => (r.mw || 0) * 1e7 + (r.area || 0) };
+      function whereCell(r) {
+        const p = place(D, r);
+        if (!r.town) return esc(p || "—");
+        if (p.toLowerCase().startsWith(r.town.toLowerCase())) return esc(p);
+        return "<b>" + esc(r.town) + "</b>" + (p ? ", " + esc(p) : "");
+      }
       function draw() {
         const f = read();
         list = D.rows.filter((r) => match(r, f));
         const k = key[sort.k];
         list.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * (sort.k === "size" ? sort.dir : -sort.dir); });
+        if (!list.length) {
+          out.innerHTML = '<div class="dc-empty"><p class="dc-small">No sites match those filters.</p><button type="button" class="dc-reset-btn">Clear filters</button></div>';
+          return;
+        }
         out.innerHTML = '<p class="dc-small">' + fmt(list.length) + (list.length === 1 ? " site" : " sites") + "</p>" +
           '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (sort.k === c ? "on" : "") + '">' + t + (sort.k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
-          list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" + esc(r.op || "—") + "</td><td>" + (r.town ? "<b>" + esc(r.town) + "</b>, " : "") + esc(place(D, r)) +
+          list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" + esc(r.op || "—") + "</td><td>" + whereCell(r) +
             "</td><td>" + (mw(r.mw) || area(r.area) || "—") + "</td><td>" + esc(r.status) + "</td></tr>").join("") + "</tbody></table></div>" +
           (list.length > shown ? '<button type="button" class="dc-more">Show more (' + fmt(list.length - shown) + " left)</button>" : "");
       }
@@ -261,6 +285,17 @@
         const th = e.target.closest("th[data-k]");
         if (th) { const k = th.getAttribute("data-k"); sort = { k, dir: sort.k === k ? -sort.dir : -1 }; draw(); }
         if (e.target.closest(".dc-more")) { shown += 200; draw(); }
+        if (e.target.closest(".dc-reset-btn")) {
+          const bar = host.querySelector(".dc-filters");
+          if (bar) {
+            if (bar.q) bar.q.value = "";
+            if (bar.cc) bar.cc.value = "";
+            if (bar.op) bar.op.value = "";
+            if (bar.status) bar.status.value = "";
+            if (bar.ai) bar.ai.checked = false;
+            bar.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
       });
       draw();
     }).catch(fail(host));
@@ -386,8 +421,10 @@
           ev("Cooling, redundancy, certifications, utility connection", "—", "Not in our sources", "Unknown", "none") + "</tbody></table></div>" +
           '<ul class="fp-dates"><li><span>Independently verified by Only Data Centers</span><b>No</b></li><li><span>Catalogue built</span><b>' + esc(D.sum.updated || "—") + '</b></li><li class="fp-osm-edit" hidden><span>Last edited in OpenStreetMap</span><b></b></li><li><span>Location precision</span><b>' + (r.approx ? "Approximate" : "Exact") + "</b></li></ul>";
         const corr = "contact.html?subject=" + encodeURIComponent("Correction: " + r.name + " (" + fid + ")");
+        let prevCr = host.previousElementSibling;
+        while (prevCr && prevCr.classList.contains("dc-crumbs")) { const rm = prevCr; prevCr = prevCr.previousElementSibling; rm.remove(); }
         host.innerHTML =
-          '<nav class="dc-crumbs"><a href="directory.html">Directory</a> / <a href="' + placeUrl(r.cc) + '">' + esc(cname(D, r.cc)) + "</a>" +
+          '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="directory.html">Directory</a> / <a href="' + placeUrl(r.cc) + '">' + esc(cname(D, r.cc)) + "</a>" +
           (r.st ? ' / <a href="' + placeUrl(r.cc, r.st) + '">' + esc(r.cc === "US" ? US[r.st] || r.st : r.st) + "</a>" : "") +
           (r.county ? ' / <a href="' + placeUrl(r.cc, r.st, r.county) + '">' + esc(r.county) + "</a>" : "") + "</nav>" +
           '<header class="dc-head fp-hero" id="overview"><p class="fp-badges"><span class="fp-status ' + (STC[r.status] || "op") + '">' + esc(r.status) + '</span><span class="fp-id">Facility profile · ' + esc(fid) + "</span>" +
@@ -627,8 +664,10 @@
       const subs = {};
       list.forEach((r) => { const k = !st ? r.st : !county ? r.county : ""; if (k) subs[k] = (subs[k] || 0) + 1; });
       const subList = Object.entries(subs).sort((a, b) => b[1] - a[1]);
+      let prevCr = host.previousElementSibling;
+      while (prevCr && prevCr.classList.contains("dc-crumbs")) { const rm = prevCr; prevCr = prevCr.previousElementSibling; rm.remove(); }
       host.innerHTML =
-        '<nav class="dc-crumbs"><a href="places.html">Places</a>' + (st ? ' / <a href="' + placeUrl(cc) + '">' + esc(cname(D, cc)) + "</a>" : "") + (county ? ' / <a href="' + placeUrl(cc, st) + '">' + esc(US[st] || st) + "</a>" : "") + "</nav>" +
+        '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="places.html">Places</a>' + (st ? ' / <a href="' + placeUrl(cc) + '">' + esc(cname(D, cc)) + "</a>" : "") + (county ? ' / <a href="' + placeUrl(cc, st) + '">' + esc(US[st] || st) + "</a>" : "") + "</nav>" +
         '<header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>' + esc(nm) + "</h1></header>" +
         '<div class="dc-stats">' + [[fmt(list.length), "data center sites"], [fmt(list.filter((r) => r.named).length), "with a name on the map"], [fmt(ai.length), "frontier AI campuses"], [mw(aiMw) || "—", "planned at AI campuses"]]
           .map(([n, w]) => "<div><b>" + n + "</b><span>" + w + "</span></div>").join("") + "</div>" +

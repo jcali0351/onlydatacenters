@@ -98,7 +98,7 @@
           '<p class="dc-nm-legend">' + MIXN.filter(([k]) => SG.mix[k] > 0.4).map(([k, n]) => '<span><i style="background:' + MIXC[k] + '"></i>' + n + " " + fmt(SG.mix[k], 1) + "%</span>").join("") + "</p>" +
           (SG.price ? "<p>Average electricity price: " + fmt(SG.price.residential, 2) + "¢/kWh for homes, " + fmt(SG.price.industrial, 2) + "¢/kWh for industry" +
             (SG.price.residential_prev ? " (homes " + (SG.price.residential >= SG.price.residential_prev ? "up" : "down") + " from " + fmt(SG.price.residential_prev, 2) + "¢ the year before)" : "") + ".</p>" : "") : "") +
-        '<p class="dc-small dc-nm-src">Sources: data center sites from OpenStreetMap contributors and Epoch AI, compiled by Only Data Centers (some are placed at their town where the exact site is not public); proposals from news headlines; power mix and prices from the U.S. Energy Information Administration (' + esc((SG && SG.year) || "") + '); places from the U.S. Census Bureau. Distances are straight-line. onlydatacenters.tenshisystems.com/near.html</p></section>';
+        '<p class="dc-small dc-nm-src">Sources: data center sites from OpenStreetMap contributors and Epoch AI, compiled by Only Data Centers (some are placed at their town where the exact site is not public); proposals from news headlines; power mix and prices from the U.S. Energy Information Administration (' + esc((SG && SG.year) || "") + '); places from the U.S. Census Bureau. Distances are straight-line. ' + esc((location.host || "onlydatacenters.tenshisystems.com") + "/near.html") + '</p></section>';
       $(".dc-nm-print", out).addEventListener("click", () => window.print());
       history.replaceState(null, "", link);
       leaflet().then((Lf) => {

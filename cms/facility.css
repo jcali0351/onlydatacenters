@@ -77,7 +77,7 @@
   .fp-map.dc-minimap { height: 380px !important; break-inside: avoid; }
   .dc-record h2 { break-after: avoid; } .fp-specs tr, .fp-evid tr, .dc-card, .fp-inf { break-inside: avoid; }
   a[href^="http"]::after { content: ""; }
-  .dc-record::after { content: "Only Data Centers · onlydatacenters.tenshisystems.com · Sites © OpenStreetMap contributors (ODbL) · AI campus data: Epoch AI (CC BY 4.0)"; display: block; margin-top: 2rem; font-size: 9pt; color: #6B7B8B; }
+  .dc-record::after { content: "Only Data Centers · " attr(data-site-host) " · Sites © OpenStreetMap contributors (ODbL) · AI campus data: Epoch AI (CC BY 4.0)"; display: block; margin-top: 2rem; font-size: 9pt; color: #6B7B8B; }
 }
 /* the evidence table: row labels are ordinary cells, not dark column headings; on phones each row becomes a card */
 html body main .fp-evid tbody th { background: #fff; color: #0D1B2A; white-space: normal; font-size: .9rem; font-weight: 700; letter-spacing: 0; cursor: auto; border-top: 1px solid var(--dc-line, #DCE3EA); }

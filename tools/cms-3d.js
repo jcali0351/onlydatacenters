@@ -55,19 +55,22 @@
     if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | Only Data Centers", seo_description: seoDesc });
   }
   await page("campus-3d", "3D campus builder",
+    '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="ai.html">AI Campuses</a> / 3D Campus Builder</nav>' +
     '<p class="dc-kicker">AI campuses · 3D</p><h1>Build a data center campus in 3D</h1><p class="dc-lead">Set the power, the halls, the cooling and the weather, and a whole campus is generated in front of you: the halls, the rooftop cooling and its steam, the generator yard, the substation and the power line in. Click a hall to see inside.</p>' +
     '<div class="dc-campus3d"></div>' +
     '<p class="dc-small">Everything here is drawn by code from typical engineering figures (about 2.75 MW per backup generator, rooftop cooling sized to each hall’s load, PUE and water use by cooling method): an illustration of how the pieces scale, not the plan of any real site. On an AI campus page, <b>Build it in 3D</b> starts from that campus’s planned power.</p>',
     "Build a data center campus in 3D", "Generate a data center campus in 3D from its power, halls, cooling and weather: halls, cooling towers, generators and substation, with a look inside the halls.");
   say("page: campus-3d");
 
-  // 3. menu and footer (keep in step with cms-build.js, cms-ai.js and cms-pipeline.js)
+  // 3. menu and footer (keep in step with cms-build.js, cms/brand.js and cms-launch.js)
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const L = (a) => a.map(([label, link]) => ({ label, link }));
-  ch.header.links = L([["Home", "index"], ["Map", "map"], ["AI campuses", "ai"], ["Pipeline", "pipeline"], ["News", "news"], ["AI hub", "ai-hub"], ["Places", "places"], ["Contact", "contact"]]);
-  ch.footer.columns = [{ heading: "Explore", links: L([["Map", "map"], ["Directory", "directory"], ["AI campuses", "ai"], ["From space", "satellite"], ["Pipeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["Places", "places"], ["What's near me", "near"], ["Companies", "companies"]]) },
-    { heading: "The AI hub", links: L([["AI hub", "ai-hub"], ["Inside a data center", "inside"], ["History", "history"], ["The debate", "debate"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Calculators", "calculators"], ["Glossary", "glossary"]]) },
-    { heading: "Learn", links: L([["How the cloud works", "learn-cloud"], ["Field guide", "field-guide"], ["What runs here?", "what-runs-here"], ["Noise and heat", "neighbors"], ["Careers", "careers"]]) },
+  ch.header = Object.assign(ch.header || {}, { cta_text: "Find a Data Center", cta_link: "directory",
+    links: L([["Map", "map"], ["AI Campuses", "ai"], ["News", "news"], ["Places", "places"], ["AI Hub", "ai-hub"], ["About", "about"]]) });
+  ch.footer.columns = [
+    { heading: "Explore", links: L([["World map", "map"], ["Command Center", "command"], ["Directory", "directory"], ["Places", "places"], ["What's near me", "near"], ["Companies", "companies"], ["From space", "satellite"], ["What runs here?", "what-runs-here"], ["Remarkable sites", "remarkable"]]) },
+    { heading: "AI & Pipeline", links: L([["AI campuses", "ai"], ["3D Campus Builder", "campus-3d"], ["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Calculators", "calculators"]]) },
+    { heading: "Learn", links: L([["AI hub", "ai-hub"], ["Inside a data center", "inside"], ["How the cloud works", "learn-cloud"], ["Field guide", "field-guide"], ["The debate", "debate"], ["Noise and heat", "neighbors"], ["History", "history"], ["Careers", "careers"], ["Glossary", "glossary"]]) },
     { heading: "About", links: L([["About", "about"], ["Methodology", "methodology"], ["Sources", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]) }];
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer");

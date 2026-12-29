@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29 15:13 UTC",
+"updated": "2026-12-29 22:55 UTC",
 "projects": [
 {
 "id": "chilton-county-al",
@@ -22,10 +22,10 @@
 "headlines": [
 {
 "date": "2026-12-29",
-"title": "No vote on data center in Chilton County , neighbors still raise concerns at meeting",
+"title": "No vote on data center in Chilton County, neighbors still raise concerns at meeting",
 "url": "https://www.wbrc.com/2026/12/29/no-vote-data-center-chilton-county-neighbors-still-raise-concerns-meeting/",
 "source": "wbrc.com",
-"kind": "Opposition"
+"kind": "Votes and hearings"
 },
 {
 "date": "2026-12-28",
@@ -53,7 +53,7 @@
 "title": "Developer eyes Chilton County for data center, seeks tax breaks",
 "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd2VMNWVTTnQ0S1R4N3lXcG9kWmpjMTJ5RnhxSUdXalJMMGhCRTZRMG9OXzg4aXEtS1RVckJmSG82LUFDemtwTW85YnN2LXduQkpDWkpSakg5WWNSVnpQcVNuaWs5Q3N5b2lsVDR2NkpldHl1V25zYXltSVIzM1hhUTRzYVpLYjhFeXlxX3JzanhFWmkxN25aUlVZMTRRaUV4RUwyVE9n?oc=5",
 "source": "al.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -235,14 +235,14 @@
 "title": "Warren’s AI Data Center Tax: 10 to 20 Cents per kWh",
 "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPY1EzVURnYUxMaERmdnY5aG5BeHBfN0VWd3I3MFVKaHZtUnhvdURGWHNYZXVtcWc2cERkUWRKbTVFN0ZUeGgxOHh4aTRKUUZ5TW1RRjNpd19WOWpOQTdwME0zYXFLbTdUZk0zZWN3MTIwSHRhdWhBd0xVc2IxVGlueXA5dV9xQQ?oc=5",
 "source": "shattered.io",
-"kind": "Other news"
+"kind": "Power and energy"
 },
 {
 "date": "2026-12-16",
 "title": "Warren, Blunt Rochester, Schneider File AI Data Center kWh Tax",
 "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcEhUV1VVQjdJOTEwOXZSRGFkcVNaMTRSOEJyazdydzFCUG9fS2dSRERNdkFhejR3SXVNOXBzTDl1Q056Zm15MVVBUUhrRFdVZ05GRWNSRkthdjlSTll3V0g3NVhwM0d3MWoySGN5OGJpamJSUnR0RU9KZ3JFSThxRmlTaVdodWlMSHk2Y19kbE8?oc=5",
 "source": "aiweekly.co",
-"kind": "Other news"
+"kind": "Power and energy"
 },
 {
 "date": "2026-12-11",
@@ -375,7 +375,7 @@
 "title": "Local group files request to revoke Springdale’s agreement with data center developer",
 "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9FMWRqT0ZTSTh5bVEzN015MGdMZm1pcWVqNTEwOUhndExvY1JNOHRvVFRLbDRqUDRycEk5bmY0S25LM1ZucDlBUmxMZFNFMGFMck1qVm1B?oc=5",
 "source": "community.triblive.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -442,7 +442,7 @@
 "state": "NV",
 "lat": 36.2141,
 "lon": -115.0144,
-"status": "Moratorium or pause",
+"status": "Proposed or planned",
 "companies": [],
 "invest_usd": 89000000.0,
 "mw": null,
@@ -459,7 +459,7 @@
 "title": "Modernizing Data Center Infrastructure: A Practical Roadmap for Enterprise Hardware Refresh Projects",
 "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPV1c1ekZQLWtfV25VTjZCeHNsWWExaWNDMmhieUR6OEFwdmt5aFl6ZU5aQWlMNzI2UXRVSGFUOE10UUdhT1E1VHdVWWxlRzJ0TWpNcGVnMkNETV9jRzZFRWR5V0I0cThINHM4ZTB2MkY0U1ZDLXRjUnUzbHlPZU9TeDdnWUt4T1ZGVkdnTGVYSzVDYmh5SFd2LWhhNVdVellw?oc=5",
 "source": "cinapse.co",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-23",
@@ -470,7 +470,7 @@
 },
 {
 "date": "2026-12-03",
-"title": "Winchester Gateway wants data center decision voided , seeks $89M in damages",
+"title": "Winchester Gateway wants data center decision voided, seeks $89M in damages",
 "url": "https://www.winchesterstar.com/winchester_star/winchester-gateway-wants-data-center-decision-voided-seeks-89m-in-damages/article_fece7b75-b826-5a1a-8884-6d6f17cf59c9.html",
 "source": "winchesterstar.com",
 "kind": "Other news"
@@ -731,7 +731,7 @@
 },
 {
 "date": "2026-12-04",
-"title": "Watch live : AG Kris Mayes hosts SpaceX data center town hall in Cochise County",
+"title": "Watch live: AG Kris Mayes hosts SpaceX data center town hall in Cochise County",
 "url": "https://www.azpm.org/datacenters/2026-12-03/watch-live-ag-kris-mayes-hosts-spacex-data-center-town-hall-in-cochise-county",
 "source": "azpm.org",
 "kind": "Other news"
@@ -846,7 +846,7 @@
 "title": "Spartanburg County advances four data center projects following heated meeting",
 "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQjFTMHBycHlMUVAzcWxHUjdQNURBaXJvcEpRNG9MYnc4YW5DNzdUc3pCdGFYUW52WVBlQ05fcWUtdkh5NTg2MHhNQWNtWU5zOXg1eDdFZWs3TDU3LWZEN01xZnVkMWtoeVVNVzBlLS1Ta3kxUDJOWjdIX2J2bXlSMzdBeWNHSldKYmU4d1d2MFMtZFAtckpZ?oc=5",
 "source": "wyff4.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -1179,7 +1179,7 @@
 "title": "2026 in Review: Microsoft's hyperscale data center comes online in Mount Pleasant",
 "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUFk5RHVVQUIwODNEczVPMElIMFNYaHVPbHlYd3ZDblN0S3g3Rl9pc2hGeXpRMWprUURfNWVWYW9wLXZyUDhMM3UzQ3dXamtEc1F3X0pNLTBDNm9DcExtODdYOTMxNEV1eks2NmEtcUd3VjFNVldRODdwVUd3bi1Uczl2VUFBQ0pfMTlR?oc=5",
 "source": "bizjournals.com",
-"kind": "Openings and jobs"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -1329,7 +1329,7 @@
 "title": "Sterling Residents File Class Action Suit Against Vantage Data Centers",
 "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNcWhOcW5BY1lEQU41OC1tSnd2UWV0eC1waHNqNTFSQU5URXVuRUp1MXAwUmJoTlJGWHNIZjBIbmJyemxicWtDQVhSaHQ1NzZ0eGdYcUJRTGdObzlTTG5NeUNSYTZKcEFpZHlCVm81aFRFMmJzYng0aVY4elJZODBCYnhvVXlhUXZCMmExdG5ycDY2MVl1T0tRcGtrX0JMUE1ld2ktemdrdDRhanNmT3NSQ29wbXl4d21YMUdqWHNxTGY2NS1yZU5vSkZQTl9FWmFXajhvWVVGWktOV09DSDhOSUlaRGx5Ujg?oc=5",
 "source": "loudounnow.com",
-"kind": "Opposition"
+"kind": "Other news"
 },
 {
 "date": "2026-12-21",
@@ -1354,7 +1354,7 @@
 },
 {
 "date": "2026-12-02",
-"title": "Landowners sue Loudoun County for $344M over data center , substation denials",
+"title": "Landowners sue Loudoun County for $344M over data center, substation denials",
 "url": "https://www.winchesterstar.com/winchester_star/landowners-sue-loudoun-county-for-344m-over-data-center-substation-denials/article_ceeaddab-91e3-5b1f-ba67-6831cdfa1544.html",
 "source": "winchesterstar.com",
 "kind": "Opposition"
@@ -1576,7 +1576,7 @@
 "title": "Greenville County residents to present data center rules to planning committee",
 "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQl9JbmlTcVdwOU5DRDZQSWlYbl9JeWt4SmpQX3BDOTBzR01LU1NzRGZXM3ktUE1FUzVxX1M4T1FoZmFYN0dfMmdPNU5SYTE1OTAtRlM1dk9CVnZyYW5lY0ZRVXlobHlMc1FIWmFiUkNsSGZYemx0TzlHNE5XM2x5VVVkWnlYSDdHeXZVR0ZVel81S0xVcmpHN2lzaF81a3RtNWc0bDRRQnpKcjA0UmtkYUJR0gHGAUFVX3lxTE5RUERJZmEzMUJsZXkzdmhEU3lnblV1VzhCWUNtNXo5NkFDX1RxSGF0QjRHTnZMWV9CejlYaGxYZEFXSURUcjh0TUIzOW16X3VuUEFFODNRRzU3M0NVeDM3THRGN2ZBcTdVcXpjV291TEhjcGhJWDlnMktzR2RqT2JMYzNiZ21hTm1YeEgxY3pkaVNxbFVlZUQzSXJRWkQ3Qzlwd3d1d2lhcDZRZm5JYUJfa0JVRmxfNkNYVnlDQmFUUFM5NUl1dw?oc=5",
 "source": "foxcarolina.com",
-"kind": "Opposition"
+"kind": "Other news"
 }
 ]
 },
@@ -1813,14 +1813,14 @@
 "title": "Huntsville’s Data Center Five Years Later: What Did Residents Actually Gain?",
 "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXZ2RiZzhCd2VWamRWck95MVFfRGtMYk44TkY5R3ZHVWZpSk1OLVZMMFdxME01S1Y2bEZUNzAxLXlyWEg3bjZsVkw4RzgzUEhld2dUT28wc0hoQUhSUFVsZDNJaFB6MGgwUW9WOXR0QmZWQTRTZlJtVnZJNXBSdw?oc=5",
 "source": "weisradio.com",
-"kind": "Opposition"
+"kind": "Other news"
 },
 {
 "date": "2026-12-11",
 "title": "Local residents press city council and Meta for answers on Huntsville data center, call for transparency on future projects",
 "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQWDlxMzUyQXJxOHRVR294NFZIQk1kQ2NIUmlZX2JtOXUwMkYtbzBtS1I3VXMxZlotcVloeEF3ZFVSMFVPLXFvZ2xIcUV5N3BDdUZCcWdQVzVsdmMydjlIZ3FJeW1WU3JPakhXemoxUGYxTE40NnliOHZlM2ZPZ0ZscEVLSmdIV2Y1RFR5S3JpMUI4d1Z5QmpjSkZEUWFRUnp2LTBMOVRwVnNCamwzdjNYZzFNVFJZYVBndzBCUHVYd3VYdWgwc0R0RG94Z1k2TVNzanpYbGNRaXpBZjFkQ1dYbmRaYjFpQVlXQXl0a0pJd0Y5NWptVnoydjVKUmxzanJ3LXVTQjdHTHY?oc=5",
 "source": "huntsvillebusinessjournal.com",
-"kind": "Opposition"
+"kind": "Votes and hearings"
 }
 ]
 },
@@ -1876,7 +1876,7 @@
 "title": "New Albany residents wary of new turbine pollution from data centers",
 "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNNG5tR1dUY01wWVlsRFpobjdJZkZkZUI2cEVkZE80V3hSSGdPbjJLcG9wZDA3Q1RzQTMtMDJOS0g2U3hRRy1INmFvVXQwQXlnUGtuZUxOY3B6NjVzUmRTTGhIa0tpdUFDWTdDazBnSWd4VWFQVTJfc0hGUWV3MWNuT1QyYVh2T1h6ek5uT2NQbmYxb3VyVVlaTmg0QzFBUVJTTm9oS3pIM0hMNldXcU9odTY5c3l0dVVvSFFOUVVOWVBoSUxlRDZtYlQyZEhGaWRCSXZ3MXptQTJQYm8?oc=5",
 "source": "dispatch.com",
-"kind": "Opposition"
+"kind": "Environment"
 }
 ]
 },
@@ -2149,7 +2149,7 @@
 "title": "New Data Centers to Resume Construction in San Jose, Others Face Tougher Review",
 "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaWRTN0hJVjFGTmZDSm9sLU5PWVN0WlhCUC1NdWZYeVJsOXRUSVczbUUwLWp3ZU5fNDQweTVWTUlDX3NhbHJ5aWlvNUlncTJJOGRYaHJwVDhpbXlNTnZMbklhRXJSZDBSLXlpQUxRdHhybk12RC1pc21KMTBlNUxNRi1ua3loOFpGQ1otaWJyaEtjdEF5S0NqbGJfZ281SFprb3lpZGhNMWxET2hUWkNaU3k4eVVRMXdwcWc?oc=5",
 "source": "sanjoseinside.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-09",
@@ -2163,7 +2163,7 @@
 "title": "San Jose adopts development standards for data centers",
 "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQLUJIT3liMkdNRnpoaU14Uko0M2oyaEp2ZncxWjhFWGNwd080X2NYek1MT2RoeFYzb0VpYy14dFVrSVNxRHd2d2ptWVktc2tURkFTaUdmcUZYdjhDclJxTmtKc2s0elNIUlZfMkR4Q2NBUWY5elVzcl9KR1JUanIwb2RnTmVHS0FyWDktOQ?oc=5",
 "source": "sanjosespotlight.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-11-17",
@@ -2244,7 +2244,7 @@
 },
 {
 "date": "2026-12-04",
-"title": "Dowagiac data center plans face EPA review , Michigan group says",
+"title": "Dowagiac data center plans face EPA review, Michigan group says",
 "url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
 "source": "wndu.com",
 "kind": "Investment and plans"
@@ -2277,7 +2277,7 @@
 "title": "Abilene residents challenge data center air permits over toxins",
 "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOG0xTWJ6T25GelRlcDhPMWFlSVJpT3JYekNDMjdIVG5ucEJ6ZVBOdXFnc1BGcUdsbTV1QjA3RnRSTFFMNlFSR0VBM2ZqSG8zQ05zRnN3NWs0Z2RYMjJZNUhzd2d2VXpQWTZuc3h2SzhQdmNxcElaVHJRUmRJVzNKM01oanhnWTRzLWJFNU43VW1Fbk4wUF9YRjV4V2gzRFNCVHgtbUNLRGhuUGtnWXEwTDFGS1FNY1lzSXh0b0d3QQ?oc=5",
 "source": "reporternews.com",
-"kind": "Opposition"
+"kind": "Rules and moratoriums"
 },
 {
 "date": "2026-12-21",
@@ -2498,7 +2498,7 @@
 "title": "Labette County residents debate data center proposition",
 "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWkxVOV8zQmJLbUlYZUpNRy1uQUZ0TFN0OE1rMEZidHl6dGh4VGIyMXZpOHFuR1cxeF96MVlNTENJODFqeEdYdUtoWFp0QUZTN3l5WnVIN0pVUGUxYUJKS3JYNnRFUlF2cEYxVW5iZVBCYzI0ODJxNXkyTFJfUEl2cDA0X3ZpMDNBYUY1dmR6MFBJRkpKYU9mZjh2S3BYRFpwbWdLWFhidXVBSm56aG1MOWUtT3VhenpNRERlbUdRMWx5ckNVYVA3d2xQQnZPSlBWZVhV?oc=5",
 "source": "koamnewsnow.com",
-"kind": "Opposition"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-02",
@@ -3181,7 +3181,7 @@
 "title": "Palm Beach County committee begins crafting data center rules after Project Tango debate",
 "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZmZGLUVGQXdBd282V2VDM3pDOGd4R0lGUHY1SFVUV20wS2xQM1RUSWt1M2hMc0tRRWNMemhxa2FkSU9oZzFVd29MY0VvaUlUamVZcGNnOGpwdHRJdC1PV0NMbnhBenQ3T0xGTS0zTXZnUmJKM2NXWFB5Mi1JN3FDNlhXbmtaUmV4ekhJbGFUZlVPc0lmd21RdkZuRDkzZFljS2N5UGNOalcxZ3FTOGs4alN1S0Z2cHVR?oc=5",
 "source": "cbs12.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -3434,7 +3434,7 @@
 "headlines": [
 {
 "date": "2026-12-21",
-"title": "Philadelphia - area data centers : Key takeaways for 2027",
+"title": "Philadelphia - area data centers: Key takeaways for 2027",
 "url": "https://whyy.org/articles/data-center-philadelphia-area-2026-explainer/",
 "source": "whyy.org",
 "kind": "Other news"
@@ -3476,7 +3476,7 @@
 "state": "VA",
 "lat": 38.2772,
 "lon": -77.1626,
-"status": "Opposition",
+"status": "In the news",
 "companies": [],
 "invest_usd": null,
 "mw": null,
@@ -3493,7 +3493,7 @@
 "title": "King George County data center fight turns into a battle over water",
 "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcXd6b0NHUGJLZFNqUFBKRXRsM0tNbTRSeGJMNHdObUROXzBJVkxZWkdnWmNiR3hSUnFBVzF3RGFFa0NuRGg3clZyblJSRG9TQm5ub1RsakVvbjZzREV6UHg4RTJoVkt5NU10ekpkUE0zM0tpUzFlVFNFUFc4aXJzVW96akUyYUJOQzFjSGs3bUhTbUJibVBQcTRmOFM4WF9xZEFVNHBIekVtc3pZby0zckRKU2ZkdWs?oc=5",
 "source": "wjla.com",
-"kind": "Opposition"
+"kind": "Water"
 }
 ]
 },
@@ -3504,7 +3504,7 @@
 "state": "CO",
 "lat": 38.8311,
 "lon": -104.5277,
-"status": "Writing the rules",
+"status": "Proposed or planned",
 "companies": [],
 "invest_usd": null,
 "mw": null,
@@ -3521,7 +3521,7 @@
 "title": "Colorado Springs mayor: Why I said no to a data center — and yes to responsible growth (Opinion)",
 "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3IweDh1MnlxV1l4Q2s4aVJNMXp3bEtZMmV1SDdoaTJqNzJYMkh1TTRQWkRnd0ZQOTdQX0p5M2ZyUm04WHdsaXBlam9iTTlWckZSMWJnQWtiemVGdHl1b3Vydnhfakl6TEdEeklUUW53ZkFPaVYyXzE1RWVsRllEWDFpdFFtQUdBSkswQ0ZockJVQQ?oc=5",
 "source": "denverpost.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-11",
@@ -3593,7 +3593,7 @@
 "title": "Amazon, local officials show support for data center development ahead of Hermiston project",
 "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQTDFyZnZNQWNIWlJjRGJPcVJLSWlUcEZTWHpWWjhISFZETVV4SlUyZ0pTT2pkaTAwUUJncFFvSDh4VG5wcGpiSVUyaEVQa3hJRXFudmVpWDZ4a0xZSDgtOVh4RG1KcnRVdlkwem81anRiMDJYczluRzJuRm5lVmktWVU3ak90WHRhT2QtcVJWVHhDWnZBNDYyRXlpVnVHTC0yY0xadlZUTUE1SU9PLU52Q3FXdVNxYnJ1X1RPZ1NuT09qSlZoZWxLdkxUYXJXYVNzanM2LUFneVU2T3pPb0NZMG5TWGozWUlvZ0Vya1ZHV09TbG0wajExQzB0blExLTJLRUJBb0ZuaUh5TzlU?oc=5",
 "source": "applevalleynewsnow.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-15",
@@ -3824,7 +3824,7 @@
 "title": "Hudspeth County residents demand answers on $15B data center's noise, water and power",
 "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOQ1RBT1BJRXpmM2RaVHBhOUdQVjRPcGNETnZEdnd2Zl9vMzJuSjk5cVMtbTRaVWdhLWc2OXJaa1Z2cEJ2SkpmTXI4T2JVOWRuOWN0NXRrbzJRZ0REYTBSMGFubnZPWlc1MTFjUV82X1cxck9KaHMwZkE1TEI5QXJxR25sNWdrOGh2SmQ2U0hablBkYlUwMThKMGlCV2xyZHBFUE9PSG9OeEdVM0tscDhuMGN6QnNjWFg3bVQ4aXVXNWJMSlFrVzM3MTlQU05xYmM?oc=5",
 "source": "kfoxtv.com",
-"kind": "Opposition"
+"kind": "Environment"
 }
 ]
 },
@@ -3996,7 +3996,7 @@
 "state": "TX",
 "lat": 32.767,
 "lon": -96.7784,
-"status": "In the news",
+"status": "Proposed or planned",
 "companies": [
 "Tesla"
 ],
@@ -4015,21 +4015,21 @@
 "title": "Tesla linked to data center conversion of Dallas Market Hall",
 "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd0J0VEZHSmRtSE52YkNpek5UTXhLNVZjZ1MzTW1POVRZZUttQ0xDM2tfenQ5em9WMUw3WmREMVdfZnV2ZzFhU1pvSkgwck9mSjh2aGdFbU02RnlQeDU0UlJlUUROcXJwUXE2Z25ZcmJoSlBSeXVRQ1JMbFZlVzJZTlAxWmxLQVhoQkVMTmx5Y1Rqem9wRDJXMEc1d3F5S2Vid0xYWFctTXB0LUVKYTRVbDZKRE9HQzh4VGJMMEFFdXBlQkZNd21yOFUzbnVzTkxJMXZVZGEwT2k?oc=5",
 "source": "wfaa.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-18",
 "title": "Dallas Market Hall’s future hangs in the balance as $800M data center advances",
 "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUTJqMFZXVlJYbVJ5TnlXZFNtRExaWHNXOUdQZFNteWVfWVNzbnQ5X1pTYVljbHk5dWNsUm11dXlpU01wVTZDazEzOFhhSXQ2cVQyZ1JVQlg2U3NIMjJBUTlQaE1vUXJLcC1NY0hRaUpQdTNIZlNSMExfSUl5YlhpRWtyQmRPbFU2R2hMMnljNWtNSG9UeW10TGQ4YkdNazkzZ3c?oc=5",
 "source": "therealdeal.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-01",
 "title": "Samsung, Dallas developer explore floating AI data center on Texas river",
 "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV3MyYXJ4d3Z5dEZ1X0dkSlpZakVfcmlROWNOUDI5MDNHY1RWdDR5OWttMnEwN2dxZWUzZEJwM2hReFRHc04tQXpqZGRjMHJNVzREQ0o4SndGMmJBQW9xUUtMUFdwYmM3MmNNWVc3enhDVTJjRndUZGs5OXlQX2hybU8yWnBPZVdOQnoyeklJUFdKb0RFd0hIZzJPaVFxQ3lqVHFRcEJYYWNlZXcxSnk4?oc=5",
 "source": "audacy.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -4057,7 +4057,7 @@
 "title": "Data center plan has rural residents southeast of Sacramento on edge",
 "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB3SUlNSW5BOFVCZGdjUkJuN1VoOUh2RHpkd0VudkluSlZ4Y3dKVDhuNGlkeF9NeUxRd3JJRzBwajdZaWtmTDNPamJzcG5HNXNKYVZVNFd2MTVKNEZheU1ESGVkNFptYW1jQVHSAWpBVV95cUxQc3R0VXpaMjVMN2dGdE1INGszcVljUDA1QURBWllnRWtWbUFBZnE3LTBSREFKQ3gxR1lUNHZJY3RNdHNWMkFseGFBS0xUdzRmZG8yb1NVNzJSalJXMEY3SlY4TkdQeVdHbEJR?oc=5",
 "source": "sacbee.com",
-"kind": "Opposition"
+"kind": "Investment and plans"
 },
 {
 "date": "2026-12-10",
@@ -4299,7 +4299,7 @@
 "state": "TX",
 "lat": 32.7721,
 "lon": -97.2912,
-"status": "Opposition",
+"status": "Proposed or planned",
 "companies": [
 "Google"
 ],
@@ -4318,7 +4318,7 @@
 "title": "Google answers questions on Roanoke data center as some neighbors demand transparency",
 "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUEhKamdVbnZablJ4c3U3RDJvZy1FTmtUS3dxNjNsaDg3OFhzUXlBa1o2cUswNDNSQllETDkyaHJtZW5VZFJNQVlzTFo3dFUyTnNLQkpKVzFEb0QtUXlIaU5RX05nUUEtcV9JOGNhc3NJMTNyOHRIZ2V2bEVheV9na0Via09oS0t1S3doLXA1eUs5NE1uWDZMa0lpNU82RHFtdnZnZzEyNFFKb1JoYXhhOUxNRdIBxwFBVV95cUxORXJTbTlkaG5tNjRacEhYanYxMWlJeE1ZQ1djUnhKRzdMRlJfOU9BZGN1Ti1ZNWlaX2FfSG5YRDlXcGFKVVNtblVtMGJSZTFTZEdZODdZTWxEYjgzc2h1LUFpY3l3ZDVub01Xdnlad3lCeGQ2cXlLVDcteEl4VkJmV3VTUjNOZFZzdjNxVHhkMTRkUjJKeG0xbnV4YWpQWnBfalppNWhIZHVzc1VKc0VRSkJjLW81OUhMTlVLUUJjZTFHZ2VJM0RJ?oc=5",
 "source": "wdbj7.com",
-"kind": "Opposition"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -4747,7 +4747,7 @@
 "first": "2026-11-26",
 "last": "2026-12-16",
 "n": 2,
-"sites": 48,
+"sites": 47,
 "ai_campuses": 3,
 "page": "data-centers-in-maricopa-county-arizona.html",
 "headlines": [
@@ -4763,7 +4763,7 @@
 "title": "Scottsdale eyes data center rules even as big projects stay away",
 "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObHI2Rzd0UnY1dUpOOVRHMDZNdjNWcHBSUzdCQ0xoRHF4RktzOHpra1gwNGV0SVFnU3VqSU02bnZHTFliS0hpWVJOcjF1dTVjZGVmSlZ1NkpDcWJBNFdYZmNRN1lCdXdEWHVQZ3B6UFFSZERJeXhSYUxzeFQ4NGZvcGZhTU1iajdRTzZWcmVXTFB5M1l1aXQ5LTZSaF9WdFpmc0JIZndSU20tS3lwMmdMSnBQZGsyeWExZURqdGJuZkR1RkZr?oc=5",
 "source": "abc15.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -5154,7 +5154,7 @@
 "headlines": [
 {
 "date": "2026-12-13",
-"title": "Letter to the Editor : Rockland Data Center Audit Should Compare Promises With Results , One Deal at a Time | Rockland County Times Newspaper : Real News Since 1888",
+"title": "Letter to the Editor: Rockland Data Center Audit Should Compare Promises With Results, One Deal at a Time | Rockland County Times Newspaper: Real News Since 1888",
 "url": "https://rocklandtimes.com/2026/12/13/letter-to-the-editor-rocklands-data-center-audit-should-compare-promises-with-results-one-deal-at-a-time/",
 "source": "rocklandtimes.com",
 "kind": "Investment and plans"
@@ -5192,7 +5192,7 @@
 "title": "Dyer County residents question data center zoning plan",
 "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzMwbnFOeGhuVmZPR3NhM1VIRlNoME0ydVlhRnBkcE93aklLUlpTTHAtMjBwWko5NkxuakkxNVBBLTVvTTN3ZmNfMzRXVnpYbnN2MFdjNVc1OUE2cDhoTzY0UmJ0TU1hTU1fUnBnLXZYNTV2dFBRS0hFRjdrSVBxNmdLdXFIZHpiSzFYRU16WGxRSXZ2ZTJUdm1B0gGuAUFVX3lxTE9Zdkx0YkNPeDg4aEphZW9OMDFhNjhfc2s1QkEzUmE4azFGdDRMLW12OVlZN21WRjdLakdiNWw1U0Fua2sxVGk5dTgwR2lkRUlXZ0Vsa0R6VXUtdzIyZXhyeVBKV21uck9uRXpCQXBrQlhDRUpqVGxheHhWOXBtQk5rWFNXQUZCOVlkODRfX3BDU0lxZFQ2UkV6cHFtMXh6WWE4UG9kT1lMaHlaUjhuZw?oc=5",
 "source": "actionnews5.com",
-"kind": "Opposition"
+"kind": "Votes and hearings"
 }
 ]
 },
@@ -5315,7 +5315,7 @@
 "state": "WA",
 "lat": 45.8704,
 "lon": -120.7793,
-"status": "In the news",
+"status": "Proposed or planned",
 "companies": [],
 "invest_usd": null,
 "mw": null,
@@ -5332,7 +5332,7 @@
 "title": "Klickitat County attempts data center ‘compromise’ by limiting development in Columbia River Gorge",
 "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdkJjSjlDcklSdFluMnpFMjBaTFlQaUpRYjRILVdiT2JBMEoyamQwUXdlZGtoaVIwLU9wY3kyRThERlNySWF5YlVENEtna1k0LTJXRXp6bHlQQ0lWZklPX2lxN011V0lXMUV0bkszdS1heE5rWlFiNzlVVGhSWDJrbU1ZNUNQNXp6VEZnZDJadEI3RzJKVUtIOQ?oc=5",
 "source": "opb.org",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -5544,7 +5544,7 @@
 "title": "Controversial Fairfax County data center project back in the spotlight",
 "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQUFQ5dEhFVTA5RjlLWDMtRGxySlg0bV9GZ3VxQnhDZWZfTW5mWmRVSFFLbi1yRGFMMURmMS1zd3hla3YwRF9jaWlzendoUUUxV3JZcUQyUndBYm1FSnFfUUdEXy10ZlVMTDJfN2dKVHlmaGVPSTBiVGsyWEh0Ni1uczFoNHF1R0NQcEo4SWJuS0drY2p3X1V4NHBBTzNUU3pkYjhXZHN1QXhaQVVUdkFLd3pVdlE5akU5MUZUbEM2dkhjaHhOM3BqcHJIY2NkVkdmei1vbHVCZ0gtSW1xSV84ZnJFVW4?oc=5",
 "source": "wusa9.com",
-"kind": "Other news"
+"kind": "Investment and plans"
 }
 ]
 },
@@ -5790,27 +5790,27 @@
 "statuses": [
 [
 "Writing the rules",
-31
+30
 ],
 [
 "Proposed or planned",
-25
+30
 ],
 [
 "Moratorium or pause",
-25
+24
 ],
 [
 "In the news",
-21
-],
-[
-"Opposition",
-15
+20
 ],
 [
 "Approved",
 14
+],
+[
+"Opposition",
+13
 ],
 [
 "Vote or hearing",

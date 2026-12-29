@@ -135,7 +135,14 @@
       '<div class="dc-lang-list" role="menu" hidden>' + LANGS.map(([c, n]) => '<button type="button" role="menuitemradio" lang="' + c + '" data-l="' + c + '">' + n + "</button>").join("") + "</div>";
     if (host) host.appendChild(box); else { box.classList.add("dc-lang-float"); document.body.appendChild(box); }
     btn = box.querySelector(".dc-lang-btn"); list = box.querySelector(".dc-lang-list");
-    const open = (v) => { list.hidden = !v; btn.setAttribute("aria-expanded", v ? "true" : "false"); };
+    const open = (v) => {
+      if (v) {
+        const m = document.getElementById("menu"), mb = document.querySelector(".menu-btn");
+        if (m && m.classList.contains("open")) { m.classList.remove("open"); if (mb) mb.setAttribute("aria-expanded", "false"); }
+        document.dispatchEvent(new CustomEvent("dc:popover", { detail: "lang" }));
+      }
+      list.hidden = !v; btn.setAttribute("aria-expanded", v ? "true" : "false");
+    };
     btn.addEventListener("click", (e) => { e.stopPropagation(); open(list.hidden); if (!list.hidden) (list.querySelector('[aria-current="true"]') || list.firstChild).focus(); });
     list.addEventListener("click", (e) => { const b = e.target.closest("button[data-l]"); if (!b) return; open(false); store.set(b.dataset.l); apply(b.dataset.l); links(); });
     list.addEventListener("keydown", (e) => {
@@ -144,6 +151,7 @@
       else if (e.key === "Escape") { open(false); btn.focus(); }
     });
     document.addEventListener("click", (e) => { if (!box.contains(e.target)) open(false); });
+    document.addEventListener("dc:popover", (e) => { if (e.detail !== "lang") open(false); });
     label();
   }
   // ?lang= on links within the site, so a shared link opens in the language it was shared in

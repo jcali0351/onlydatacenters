@@ -1,0 +1,16 @@
+{
+  "chapters": [
+    {
+      "title": "Substation",
+      "note": "A transformer steps the incoming voltage down for distribution across the site."
+    },
+    {
+      "title": "Power conversion",
+      "note": "Power electronics convert the supply and help keep the load energized through interruptions."
+    },
+    {
+      "title": "Distribution",
+      "note": "A metered outlet strip splits a circuit among individual loads at the rack."
+    }
+  ]
+}

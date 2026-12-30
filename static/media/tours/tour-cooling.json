@@ -1,0 +1,16 @@
+{
+  "chapters": [
+    {
+      "title": "Heat exchange",
+      "note": "A coolant distribution unit transfers heat from the equipment loop to the building loop."
+    },
+    {
+      "title": "Manifold",
+      "note": "Paired headers distribute coolant to each branch and collect the warmer return flow."
+    },
+    {
+      "title": "Rack connections",
+      "note": "Flexible lines let individual trays connect to a shared cooling circuit."
+    }
+  ]
+}

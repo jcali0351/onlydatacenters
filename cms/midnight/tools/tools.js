@@ -326,6 +326,14 @@ const quick=[
 ];
 /* Each trace follows one feature of the tool. All measurements are SVG viewBox units. */
 const odcDrawings={
+ '/policy/moratoriums':["Policy","M25 50h108M37 43h86M42 19v23M53 19v23M80 19v23M107 19v23M118 19v23M29 16l51-13 51 13Z","M59 35l13 8 26-21"],
+ '/power/nuclear-btm':["Power","M43 6l-19 50M43 6l19 50M32 34h22M20 22h45M31 41h25M95 11a22 22 0 1 1 0 42a22 22 0 1 1 0-42","M14 22h29l24 13h24l6-22 9 35 8-16h32"],
+ '/tools/site-finder':["Siting","M80 3l30 15v26L80 59 50 44V18zM50 18l60 26M80 3v56M50 44l60-26","M80 9l24 12-4 17-20 8-12-8-15-18z"],
+ '/tools/civic-brief':["Public review","M45 5h42v52H45zM93 10h23v43H93M53 16h22M53 25h15M53 34h21M53 43h12","M22 46h12l10-9 11 10 36-24 11 9h36"],
+ '/live/inference':["Networks","M29 31a12 12 0 1 1 0 .1M17 8a23 23 0 1 1 0 46M120 31h23M130 15v32","M17 31Q65-6 130 15M17 31Q65 68 130 47M17 31H130"],
+ '/careers/radar':["Careers","M18 53h124M33 53V36h22v17M69 53V25h22v28M105 53V13h22v40","M16 43L49 21l24 5 40-20 18 4"],
+ '/developers/mcp':["Developer","M29 16L9 31l20 15M131 16l20 15-20 15M92 8L68 54","M28 31h18l9-11 11 21 12-10h18l11-12 11 12h14"],
+ '/verify':["Evidence","M29 7h70v48H29zM41 18h38M41 28h14M41 38h22M85 45a18 18 0 1 1 0 .1","M75 28l9 9 15-18 14 14h26"],
  '/tools/campus-builder':["Design","M24 9h112v44H24zM34 16h25v14H34zM67 16h25v14H67zM100 16h25v14h-25zM34 39h58v8H34z","M124 48V35H47v-5M79 35V24M113 35V24"],
  '/tools/network-xray':["Simulation","M18 32Q48 57 78 41T141 23M39 22l12 20M103 14L78 41M103 14l38 9","M18 32Q55 -7 78 41Q105 60 141 23"],
  '/tech/teardown':["Hardware","M34 37l40 14 50-16v8L74 59 34 45ZM34 22l40 14 50-16M34 10l40 14 50-16L83 1 34 10","M34 28l40 14 50-16M74 42v9M74 36V24"],
@@ -351,6 +359,14 @@ function odcDrawing(key){
 }
 
 const destinations=[
+ ["/policy/moratoriums","Policy tracker","Check the exact scope of a proposed bill, land use vote or permit delay."],
+ ["/power/nuclear-btm","Power atlas","Find nearby sites and explore power projects, regional prices and distance rings."],
+ ["/tools/site-finder","Site finder","Weight power, water and network factors across 120 locations."],
+ ["/tools/civic-brief","Civic brief","Create a two-page hearing packet with water comparisons and ten questions."],
+ ["/live/inference","Inference atlas","Model 10, 25 and 50 ms latency zones and edge synchronization."],
+ ["/careers/radar","Career paths","Map an existing trade to 12 roles and compare published wage benchmarks."],
+ ["/developers/mcp","Data tools","Run six read-only queries and inspect the structured response."],
+ ["/verify","Corrections","Document a change to an atlas or policy record with a primary source."],
  ["/tools/campus-builder","Campus builder","Plan land, power and water for a 100 MW pod or a gigawatt campus."],
  ["/tools/network-xray","Network routes","Sever a corridor and watch traffic take a longer path."],
  ["/tech/teardown","Rack anatomy","Separate seven rack layers and follow the cooling loop."],

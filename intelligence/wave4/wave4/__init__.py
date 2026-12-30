@@ -145,6 +145,9 @@ def export_changes(request:Request,format:str='json'):
                              headers={'Cache-Control':'no-store','Content-Disposition':'attachment; filename="sites.'+format+'"'})
 
 def content(page):
+    if page=='/tools/campus-builder' and os.environ.get('ODC_WAVE5')=='1':
+        from wave5 import markets
+        return dict(metros=rows('SELECT * FROM metro_power_rates ORDER BY rowid')+markets())
     if page=='/tools/network-xray':
         return dict(nodes=rows('SELECT * FROM network_nodes'),edges=rows('SELECT * FROM network_corridors'))
     if page=='/tech/teardown':
@@ -164,6 +167,9 @@ def icon():
 
 def search_entries():
     index=[[label,url] for url,label in PAGES.items()]
+    if os.environ.get('ODC_WAVE5')=='1':
+        from wave5 import discovery
+        index.extend(discovery())
     index+=[[r['name'],'/tools/network-xray?edge='+r['corridor_id']] for r in rows('SELECT name,corridor_id FROM network_corridors')]
     index+=[[v+' grid','/live/grid#'+k] for k,v in REGIONS.items()]
     index+=[[r['name']+' energy price','/tools/compute-econ?metro='+r['slug']] for r in rows('SELECT name,slug FROM metro_power_rates')]

@@ -16,7 +16,7 @@ if(!['localhost','127.0.0.1'].includes(base.hostname))throw Error('Use a local b
  const fill=(key,n)=>p.fill('[data-k="'+key+'"]',String(n));
  const value=key=>p.locator('[data-k="'+key+'"]').inputValue();
  const fit=async key=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),key)};
- await go('tools.html');await p.waitForSelector('.tl-graph');assert.equal(await p.locator('.tl-card').count(),43);
+ await go('tools.html');await p.waitForSelector('.tl-graph');assert.equal(await p.locator('.tl-card').count(),51);
  await click('.tl-frontier');await p.waitForTimeout(200);await p.screenshot({path:'schedule.jpg',quality:92});
  assert.equal(await p.locator('#fit-map rect[data-slot]').count(),576);
  await p.selectOption('#fit-start','21');await p.selectOption('#fit-duration','11');await click('#use-fit');

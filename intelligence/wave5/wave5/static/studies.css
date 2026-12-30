@@ -1,0 +1,52 @@
+.wb-notes article{padding:20px 0;border-top:1px solid var(--rule)}
+.wb-notes article>*+*,#asset>*+*,#jobs section>*+*,.w5-page>*+*{margin-top:12px}
+#current article{padding:10px 0;border:0}
+#view .wb-notes p,.w5-page p,#jobs section p{max-width:81ch;color:var(--dim)}
+#register{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+#register article{position:relative}
+#register button{float:right;margin-left:12px}
+#view #review input[type=url]{width:100%}
+#view .wb-row-note{max-height:266px}
+#view #results .wb-row-note{max-height:362px}
+#states,#plants,#rings{cursor:crosshair}
+.w5-right{float:right;font-family:monospace;color:var(--accent)}
+#view #leaders summary{font-size:15px}
+#view #leaders summary::after{content:"";display:table;clear:both}
+#leaders details p{font-size:13px;margin-top:14px}
+#packet,.w5-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.w5-page{padding:28px;border:1px solid var(--rule);background:var(--panel)}
+.w5-page h2{margin-bottom:20px!important}
+.w5-page ol{padding-inline-start:24px}
+.w5-page li{padding:10px 0 16px;border-bottom:1px solid var(--rule)}
+.w5-page li::marker{color:var(--accent);font-weight:650}
+#view .w5-editor textarea,#view pre{font:14px/1.6 ui-monospace,monospace;background:var(--plot);border:1px solid var(--rule);padding:18px;width:100%;max-height:520px;min-height:352px;overflow:auto;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
+#view .w5-editor{margin-top:24px}
+.w5-editor +div{margin-bottom:28px}
+#view .wb-lab>#review{max-width:840px}
+#view .wb-rail .wb-caption{line-height:1.6}
+.wb-notes a,#jobs a,#asset a{font-size:14px}
+@media(max-width:860px){
+ #register,#packet,.w5-editor{grid-template-columns:1fr}
+ .w5-page{padding:16px}
+ #view .wb-rail select{max-width:100%}
+ #view #leaders summary{font-size:14px}
+}
+@page{size:letter;margin:15mm}
+@media print{
+ body:has(#packet){--bg:white;--fg:#101521;--dim:#30343a;--rule:#aab0b5;--accent:#17202c;--panel:white;--link:#161d27;background:white;color:#111;font:10pt/1.4 Arial,sans-serif}
+ body:has(#packet) :is(header,footer,.w4-head,#inputs,#toast,dialog){display:none!important}
+ body:has(#packet) :is(#study,#packet,#view,.w5-page){display:block;width:100%;max-width:none;padding:0;border:0;margin:0}
+ .w5-page{break-inside:avoid}
+ .w5-page+.w5-page{break-before:page}
+ #packet .wb-stats{display:grid;grid-template-columns:repeat(4,1fr)}
+ #packet .wb-stats>div{padding:8px 5px;min-height:44px}
+ #packet .wb-stats strong{font-size:13pt}
+ #packet .wb-stats span{font-size:9pt}
+ #packet .wb-number{font-size:0}
+ #packet .wb-number::after{content:attr(aria-label);font-size:13pt}
+ #packet .wb-track{print-color-adjust:exact}
+ #packet li{padding:10px 0}
+ #packet p{max-width:100%}
+ #packet h2{font-size:18pt}
+ #packet *{animation:none!important}
+}

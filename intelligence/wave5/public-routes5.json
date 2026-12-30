@@ -1,0 +1,21 @@
+{
+  "GET": [
+    "/policy/moratoriums",
+    "/power/nuclear-btm",
+    "/tools/site-finder",
+    "/tools/civic-brief",
+    "/live/inference",
+    "/careers/radar",
+    "/developers/mcp",
+    "/verify",
+    "/llms.txt",
+    "/mcp",
+    "/wave5/studies.js",
+    "/wave5/studies.css",
+    "/wave5/borders.js"
+  ],
+  "POST": [
+    "/mcp",
+    "/verify"
+  ]
+}

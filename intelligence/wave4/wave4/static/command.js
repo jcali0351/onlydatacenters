@@ -171,13 +171,19 @@ function campus(){
     label('6 × 5   /   '+blocks.length+' BLOCKS',33,465,13);
   };
   function compute(){
-    const r=result=M.campus(blocks,val('util')/100,$('silicon').value,metro().avg_grid_wait_months);
+    const market=metro(),r=result=M.campus(blocks,val('util')/100,$('silicon').value,market.avg_grid_wait_months??48);
     html('status',r.deficit?`<span class="wb-warn">POWER DEFICIT REDLINE · ${fmt(r.deficit,2)} MW short</span>`:
       r.it?`<span class="wb-ok">${fmt(r.capacity-r.gross,2)} MW spare</span> · ${fmt(r.capacity)} MW installed supply`:'Add a data hall to start');
     html('numbers',stats([['IT load',r.it,0,' MW'],['Grid + on-site draw',r.gross,1,' MW'],['Site area',r.acres,2,' ac'],['Water per year',r.water,2,' Mgal'],['Facility',r.facility,3,'B','$'],['Silicon',r.silicon,3,'B','$'],['Total',r.total,3,'B','$'],['Effective PUE',r.pue??'—',2]]));
     const path=(n,v)=>`<div class="wb-line wb-copy">${n}<b>${v?v+' mo':'Pending'}</b></div>${track(v||0,Math.max(60,r.full||0))}`;
     html('gantt','<h3>Time to power</h3>'+path('Shell',r.it?18:null)+path('First power',r.first)+path('Full load',r.full)+
       (r.gas?'<p>Gas adds fuel expense and on-site emissions. A battery bridge can advance first power, subject to gas supply.</p>':''));
+    if(market.study){
+      const note=document.createElement('p');
+      note.textContent=(market.avg_grid_wait_months===null?'Illustrative 48-month wait. ':'Modeled wait. ')+
+        (market.industrial_kwh_usd==null?'Local rate unavailable.':fmt(market.industrial_kwh_usd*100,2)+' ¢/kWh · '+market.basis);
+      $('gantt').append(note)
+    }
     draw()
   }
   function inspector(){
@@ -228,6 +234,9 @@ function campus(){
   });
   click('export',()=>{const r=result;factCard('Campus study  /  '+metro().name,[['IT capacity',r.it+' MW'],['Required power',fmt(r.gross,1)+' MW'],['Area',fmt(r.acres,2)+' acres'],['Annual water',fmt(r.water,2)+' Mgal'],['Capital including selected IT','$'+fmt(r.total,3)+'B'],['Power shortfall',fmt(r.deficit,2)+' MW']],el)});
   preset(1);
+  if(query.get('it')==='200'&&d.metros.some(r=>r.slug===query.get('market'))){
+    $('metro').value=query.get('market');blocks=[make('hall',0),make('hall',1),make('grid',5)];compute()
+  }
   if(query.has('layout'))try{
     const raw=query.get('layout');if(raw.length>5000)throw Error();
     const [market,u,s,list]=JSON.parse(atob(raw));
@@ -596,7 +605,8 @@ function embeds(){
 }
 const routes={'/tools/campus-builder':campus,'/tools/network-xray':network,'/tech/teardown':rack,
  '/live/grid':gridPulse,'/live/pipeline':pipeline,'/tools/compute-econ':compute,'/radar':radar,'/tools/embeds':embeds};
-routes[d.page]();
+if(routes[d.page])routes[d.page]();
+else globalThis.ODCRegional({$,all,d,M,root,esc,query,reduced,fmt,select,range,field,val,pair,grid,text,html,title,click,count,stats,track,refs,link,canvas,notify,copy,animate,plot,hit,loop,world,setRepaint:fn=>{repaint=fn}});
 const layout=document.querySelector('.wb-layout');
 if(layout&&layout.querySelector('canvas,svg')){
   const control=document.createElement('button');

@@ -184,6 +184,7 @@ def build(src,output,qa):
         # Build the independent game and study tools from this same export.
         import runpy
         runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
+        add_film=runpy.run_path(str(HERE/"films"/"collection.py"))["catalog"](art,key)
         sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
         if "sitemap-pages.xml" in z.namelist():
             pages=z.read("sitemap-pages.xml").decode()
@@ -226,6 +227,7 @@ def build(src,output,qa):
                         page=intro_below(page,z)
                         page=re.sub(r'(<meta property="og:image" content=")[^"]+',r'\1https://odcmatrix.com/media/odc-matrix-card-f76409.png?v='+key(art["media/odc-matrix-card-f76409.png"]),page)
                         page=cards(page,art)
+                    page=add_film(name,page)
                     if name=="campus-3d.html":
                         guide="""<div class="mx-studio-entry">Explore ODC Matrix Studio<span><a href="studio/arcade.html">Arcade Mode</a><a href="studio/engineer.html">Engineer Mode</a></span></div>
   <details id="quick-start"><summary>Quick start</summary>

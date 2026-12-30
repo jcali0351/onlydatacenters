@@ -1,0 +1,67 @@
+/* Only linked by articles with field films. No homepage or global video styles. */
+.odc-film,.odc-theater{--ice:#72d9ff;--white:#f8fcff;color:var(--white);font:500 16px/1.4 Inter,system-ui,sans-serif}
+figure.odc-film{display:block;width:min(100%,1140px);margin:clamp(24px,3vw,42px) auto;isolation:isolate;text-align:start}
+@supports (width:1cqi){
+  .wrap:has(>.ai-read>figure.odc-film){container-type:inline-size}
+  .wrap>.ai-read>figure.odc-film{width:100cqi;max-width:none}
+}
+.odc-film *,.odc-theater *{box-sizing:border-box}
+.odc-film [hidden]{display:none!important}
+.odc-film .of-screen{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:20/9;background:#031021;border-radius:12px;box-shadow:0 12px 32px #01061733}
+.odc-film .of-screen:after{position:absolute;inset:0;content:"";pointer-events:none;border:1px solid #b7e8ff32;border-radius:inherit;background:linear-gradient(0deg,#010b1af2,transparent min(128px,46%));z-index:1}
+.odc-film .of-screen img,.odc-film .of-screen video{display:block;position:absolute;inset:0;margin:0;border:0;box-shadow:none;border-radius:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.odc-film video:not(.of-ready){opacity:0}
+.odc-film .of-panel{position:absolute;inset:auto 20px 16px;z-index:2;display:flex;align-items:center;gap:13px}
+.odc-film button,.odc-theater button{font:600 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#fff;background:#081728b8;border:1px solid #cbe9ff70;min-height:42px;min-width:42px;box-shadow:none;text-transform:none;border-radius:22px;padding:0;margin:0}
+.odc-film button:hover,.odc-theater button:hover{background:#0a3753;border-color:var(--ice)}
+.odc-film button:disabled{cursor:default;opacity:.5}
+.odc-film :is(button,input):focus-visible,.odc-theater :is(button,a):focus-visible{outline:solid 3px #98eaff;outline-offset:2px}
+.odc-film button svg,.odc-theater button svg{width:18px;height:18px;display:block;fill:currentColor}
+.of-play.of-playing path:first-child,.of-play:not(.of-playing) path:last-child{display:none}
+.odc-film button.of-library{padding:0 16px;margin-inline-start:auto;white-space:nowrap}
+.odc-film .of-library svg{width:15px;height:15px}
+.odc-film .of-title{color:#fff;font-size:clamp(16px,1.55vw,22px);letter-spacing:-.035em;font-weight:650;line-height:1.15;text-shadow:0 1px 8px #020715;overflow-wrap:anywhere}
+.odc-film input.of-timeline{direction:ltr;position:absolute;inset:auto 0 -7px;width:100%;height:22px;border:0;border-radius:0;background:none;margin:0;box-shadow:none;cursor:pointer;appearance:none;padding:0;z-index:3}
+.odc-film input.of-timeline:focus-visible{outline-offset:-5px}
+.of-timeline::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#45cdff var(--t,0%),#88c0de44 var(--t,0%))}
+.of-timeline::-webkit-slider-thumb{appearance:none;background:#edfdff;width:9px;height:9px;margin-top:-3px;border-radius:50%}
+.of-timeline::-moz-range-track{height:4px;background:#88c0de44}
+.of-timeline::-moz-range-progress{background:#45cdff;height:4px}
+.of-timeline::-moz-range-thumb{background:#edfdff;width:9px;height:9px;border:0;border-radius:50%}
+figure.odc-film figcaption{color:#c4d9ed;font:400 clamp(16px,1.13vw,18px)/1.5 "Source Sans 3",system-ui,sans-serif;text-align:start;text-wrap:pretty;max-width:86ch;margin:16px 0 0;padding:0 0 0 15px;border:0;border-left:2px solid #41bfff;letter-spacing:0}
+html:has(.odc-theater[open]){overflow:hidden}
+dialog.odc-theater{color-scheme:dark;box-sizing:border-box;width:min(1260px,94vw,max(780px,calc((100dvh - 305px)*2.22)));max-width:100%;max-height:96dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0 24px 22px;background:radial-gradient(ellipse at top left,#112a46,#061325 75%);border:1px solid #93d0f54d;border-radius:17px;box-shadow:0 36px 130px #0009}
+.odc-theater::backdrop{background:#010711e8;backdrop-filter:blur(9px)}
+.odc-theater .of-head,.odc-theater .of-info{display:flex;align-items:center;gap:12px;padding:12px 0}
+.odc-theater .of-head strong{font-size:20px;letter-spacing:-.04em;color:white}
+.odc-theater .of-count{letter-spacing:.12em;color:var(--ice);font:600 13px/1.1 ui-monospace,monospace}
+.odc-theater .of-close{margin-inline-start:auto}
+.odc-theater :is(.of-close,.of-info button) svg{fill:none;stroke:currentColor;stroke-width:2px}
+.odc-theater figure.odc-film{width:100%;max-width:none;margin:0}
+.odc-theater .of-info a{margin-inline-start:auto;font-size:15px;font-weight:600;color:var(--ice);text-decoration:none;padding:11px 0}
+.odc-theater .of-info a:after{content:" ↗"}
+.odc-theater .of-info a:hover{text-decoration:underline}
+.odc-theater .of-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,1fr);gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#5b7998 transparent;padding:4px}
+.odc-theater .of-strip button{display:grid;grid-template-columns:1fr;gap:8px;font-size:13px;text-align:center;padding:0 0 8px;background:transparent;border:1px solid transparent;color:#c2d6e6;border-radius:8px;overflow:hidden}
+.odc-theater .of-strip button img{aspect-ratio:2;width:100%;height:auto;object-fit:cover;opacity:.72;display:block;border-radius:0}
+.odc-theater .of-strip button[aria-current],.odc-theater .of-strip button:hover{color:var(--ice);background:#0e273f;border-color:#4d9ece}
+.odc-theater .of-strip button:is(:hover,[aria-current]) img{opacity:1}
+@media(max-width:670px){
+ .odc-film .of-screen{aspect-ratio:16/10}
+ .odc-film .of-panel{inset:auto 9px 12px;gap:9px}
+ .odc-film .of-title{font-size:15px}
+ .odc-film button.of-library{font-size:13px;padding:0 10px;gap:6px}
+ .odc-film .of-library svg{display:none}
+ dialog.odc-theater{padding:0 12px 12px;width:96vw}
+ .odc-theater .of-strip{grid-auto-columns:84px;gap:6px}
+ .odc-theater .of-screen{aspect-ratio:20/9}
+ .odc-theater .of-screen:after{background:linear-gradient(0deg,#010b1afd,transparent 60%)}
+ .odc-film[data-film="training"] .of-screen{aspect-ratio:20/9}
+}
+@media(max-width:370px){.odc-film .of-title{font-size:14px}.odc-film .of-panel{gap:6px}.odc-film button.of-library{padding:0 7px}}
+@media(max-height:540px) and (orientation:landscape){
+ dialog.odc-theater{width:100%;height:100dvh;max-height:100dvh;padding-inline:12px}
+ .odc-theater .of-head{position:sticky;top:0;background:#081728;z-index:5;padding:3px 0}
+ .odc-theater .of-screen{max-height:calc(100dvh - 54px);max-width:calc((100dvh - 54px)*2.22);margin:auto}
+}
+@media print{dialog.odc-theater,.odc-film .of-panel,.odc-film .of-timeline,.odc-film video{display:none!important}}

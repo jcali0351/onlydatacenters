@@ -1,0 +1,18 @@
+<figure class="odc-film" data-film="__FILM__">
+  <div class="of-screen">
+    <img src="__POSTER__" loading="lazy" alt="" width="1600" height="720">
+    <video muted loop playsinline preload="none" aria-label="__TITLE__" disablepictureinpicture></video>
+    <div class="of-panel">
+      <button hidden type="button" class="of-play" aria-label="Play film">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <span class="of-title">__TITLE__</span>
+      <button hidden type="button" class="of-library" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h8v7H2zm12 0h8v7h-8zM2 14h8v6H2zm12 0h8v6h-8z"/></svg>
+        All films
+      </button>
+    </div>
+    <input hidden class="of-timeline" type="range" min="0" max="8" step=".05" value="0" aria-label="Film position">
+  </div>
+  <figcaption>__CAPTION__</figcaption>
+</figure>

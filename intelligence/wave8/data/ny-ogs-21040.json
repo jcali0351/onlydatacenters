@@ -1,0 +1,839 @@
+{
+  "award": "https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802ra.pdf",
+  "contract": "PM21040",
+  "currency": "USD",
+  "directory": "https://ogs.ny.gov/node/65091",
+  "price_column": "N",
+  "price_unit_basis": "per_unit",
+  "prices": {
+    "AOC-D-D-400G-10M": {
+      "row": 3507,
+      "usd_cents": 917660
+    },
+    "AOC-D-D-400G-15M": {
+      "row": 3508,
+      "usd_cents": 917660
+    },
+    "AOC-D-D-400G-1M": {
+      "row": 3509,
+      "usd_cents": 917660
+    },
+    "AOC-D-D-400G-20M": {
+      "row": 3510,
+      "usd_cents": 951660
+    },
+    "AOC-D-D-400G-25M": {
+      "row": 3511,
+      "usd_cents": 951660
+    },
+    "AOC-D-D-400G-30M": {
+      "row": 3512,
+      "usd_cents": 951660
+    },
+    "AOC-D-D-400G-3M": {
+      "row": 3513,
+      "usd_cents": 917660
+    },
+    "AOC-D-D-400G-5M": {
+      "row": 4598,
+      "usd_cents": 917660
+    },
+    "AOC-D-D-400G-7M": {
+      "row": 4599,
+      "usd_cents": 917660
+    },
+    "AOC-O-O-400G-10M": {
+      "row": 643,
+      "usd_cents": 917660
+    },
+    "AOC-O-O-400G-15M": {
+      "row": 861,
+      "usd_cents": 917660
+    },
+    "AOC-O-O-400G-1M": {
+      "row": 1308,
+      "usd_cents": 917660
+    },
+    "AOC-O-O-400G-20M": {
+      "row": 644,
+      "usd_cents": 951660
+    },
+    "AOC-O-O-400G-25M": {
+      "row": 1562,
+      "usd_cents": 951660
+    },
+    "AOC-O-O-400G-30M": {
+      "row": 1309,
+      "usd_cents": 951660
+    },
+    "AOC-O-O-400G-3M": {
+      "row": 645,
+      "usd_cents": 917660
+    },
+    "AOC-O-O-400G-5M": {
+      "row": 859,
+      "usd_cents": 917660
+    },
+    "AOC-O-O-400G-7M": {
+      "row": 2002,
+      "usd_cents": 917660
+    },
+    "AOC-Q-Q-100G-10M": {
+      "row": 4600,
+      "usd_cents": 169660
+    },
+    "AOC-Q-Q-100G-15M": {
+      "row": 4601,
+      "usd_cents": 183260
+    },
+    "AOC-Q-Q-100G-1M": {
+      "row": 860,
+      "usd_cents": 162860
+    },
+    "AOC-Q-Q-100G-20M": {
+      "row": 4602,
+      "usd_cents": 183260
+    },
+    "AOC-Q-Q-100G-25M": {
+      "row": 4603,
+      "usd_cents": 183260
+    },
+    "AOC-Q-Q-100G-30M": {
+      "row": 4605,
+      "usd_cents": 183260
+    },
+    "AOC-Q-Q-100G-3M": {
+      "row": 4607,
+      "usd_cents": 162860
+    },
+    "AOC-Q-Q-100G-5M": {
+      "row": 4610,
+      "usd_cents": 162860
+    },
+    "AOC-Q-Q-100G-7M": {
+      "row": 4612,
+      "usd_cents": 169660
+    },
+    "AOC-Q-Q-40G-100M": {
+      "row": 464,
+      "usd_cents": 135660
+    },
+    "AOC-Q-Q-40G-10M": {
+      "row": 465,
+      "usd_cents": 74460
+    },
+    "AOC-Q-Q-40G-15M": {
+      "row": 466,
+      "usd_cents": 81260
+    },
+    "AOC-Q-Q-40G-20M": {
+      "row": 467,
+      "usd_cents": 81260
+    },
+    "AOC-Q-Q-40G-25M": {
+      "row": 468,
+      "usd_cents": 94860
+    },
+    "AOC-Q-Q-40G-30M": {
+      "row": 469,
+      "usd_cents": 94860
+    },
+    "AOC-Q-Q-40G-3M": {
+      "row": 470,
+      "usd_cents": 60860
+    },
+    "AOC-Q-Q-40G-50M": {
+      "row": 471,
+      "usd_cents": 108460
+    },
+    "AOC-Q-Q-40G-5M": {
+      "row": 472,
+      "usd_cents": 67660
+    },
+    "AOC-Q-Q-40G-75M": {
+      "row": 473,
+      "usd_cents": 122060
+    },
+    "AOC-Q-Q-40G-7M": {
+      "row": 474,
+      "usd_cents": 74460
+    },
+    "AOC-S-S-10G-10M": {
+      "row": 475,
+      "usd_cents": 23800
+    },
+    "AOC-S-S-10G-15M": {
+      "row": 476,
+      "usd_cents": 25500
+    },
+    "AOC-S-S-10G-20M": {
+      "row": 477,
+      "usd_cents": 27200
+    },
+    "AOC-S-S-10G-25M": {
+      "row": 478,
+      "usd_cents": 30600
+    },
+    "AOC-S-S-10G-30M": {
+      "row": 1160,
+      "usd_cents": 34000
+    },
+    "AOC-S-S-10G-3M": {
+      "row": 1163,
+      "usd_cents": 21420
+    },
+    "AOC-S-S-10G-5M": {
+      "row": 1874,
+      "usd_cents": 22100
+    },
+    "AOC-S-S-10G-7M": {
+      "row": 496,
+      "usd_cents": 22780
+    },
+    "AOC-S-S-25G-10M": {
+      "row": 1876,
+      "usd_cents": 49980
+    },
+    "AOC-S-S-25G-15M": {
+      "row": 1164,
+      "usd_cents": 52700
+    },
+    "AOC-S-S-25G-20M": {
+      "row": 1159,
+      "usd_cents": 56100
+    },
+    "AOC-S-S-25G-25M": {
+      "row": 498,
+      "usd_cents": 58820
+    },
+    "AOC-S-S-25G-30M": {
+      "row": 1165,
+      "usd_cents": 60860
+    },
+    "AOC-S-S-25G-3M": {
+      "row": 1875,
+      "usd_cents": 47260
+    },
+    "AOC-S-S-25G-5M": {
+      "row": 500,
+      "usd_cents": 47260
+    },
+    "AOC-S-S-25G-7M": {
+      "row": 1161,
+      "usd_cents": 48620
+    },
+    "CAB-D-2Q-200G-1M": {
+      "row": 4353,
+      "usd_cents": 67660
+    },
+    "CAB-D-2Q-200G-2M": {
+      "row": 552,
+      "usd_cents": 88060
+    },
+    "CAB-D-2Q-400G-1M": {
+      "row": 781,
+      "usd_cents": 77860
+    },
+    "CAB-D-2Q-400G-2M": {
+      "row": 1497,
+      "usd_cents": 101660
+    },
+    "CAB-D-2Q-400G-3M": {
+      "row": 4354,
+      "usd_cents": 142460
+    },
+    "CAB-D-4Q-200G-1M": {
+      "row": 4356,
+      "usd_cents": 88060
+    },
+    "CAB-D-4Q-200G-2M": {
+      "row": 4357,
+      "usd_cents": 101660
+    },
+    "CAB-D-4Q-400G-1M": {
+      "row": 4359,
+      "usd_cents": 88060
+    },
+    "CAB-D-4Q-400G-2M": {
+      "row": 4360,
+      "usd_cents": 101660
+    },
+    "CAB-D-4Q-400G-3M": {
+      "row": 3270,
+      "usd_cents": 156060
+    },
+    "CAB-D-8S-200G-1M": {
+      "row": 557,
+      "usd_cents": 108460
+    },
+    "CAB-D-8S-200G-2M": {
+      "row": 1240,
+      "usd_cents": 142460
+    },
+    "CAB-D-8S-400G-1M": {
+      "row": 3272,
+      "usd_cents": 108460
+    },
+    "CAB-D-8S-400G-2M": {
+      "row": 3273,
+      "usd_cents": 132260
+    },
+    "CAB-D-D-400G-1M": {
+      "row": 1499,
+      "usd_cents": 57460
+    },
+    "CAB-D-D-400G-2M": {
+      "row": 1496,
+      "usd_cents": 74460
+    },
+    "CAB-D-D-400G-3M": {
+      "row": 3274,
+      "usd_cents": 91460
+    },
+    "CAB-O-2Q-200G-1M": {
+      "row": 785,
+      "usd_cents": 54060
+    },
+    "CAB-O-2Q-200G-2M": {
+      "row": 1740,
+      "usd_cents": 67660
+    },
+    "CAB-O-2Q-200G-3M": {
+      "row": 1241,
+      "usd_cents": 101660
+    },
+    "CAB-O-2Q-400G-1M": {
+      "row": 559,
+      "usd_cents": 67660
+    },
+    "CAB-O-2Q-400G-2M": {
+      "row": 1976,
+      "usd_cents": 81260
+    },
+    "CAB-O-2Q-400G-3M": {
+      "row": 834,
+      "usd_cents": 115260
+    },
+    "CAB-O-4Q-200G-1M": {
+      "row": 1977,
+      "usd_cents": 60860
+    },
+    "CAB-O-4Q-200G-2M": {
+      "row": 1777,
+      "usd_cents": 81260
+    },
+    "CAB-O-4Q-200G-3M": {
+      "row": 1286,
+      "usd_cents": 108460
+    },
+    "CAB-O-4Q-400G-1M": {
+      "row": 1289,
+      "usd_cents": 67660
+    },
+    "CAB-O-4Q-400G-2M": {
+      "row": 835,
+      "usd_cents": 88060
+    },
+    "CAB-O-4Q-400G-3M": {
+      "row": 616,
+      "usd_cents": 115260
+    },
+    "CAB-O-O-400G-1M": {
+      "row": 1542,
+      "usd_cents": 43860
+    },
+    "CAB-O-O-400G-2M": {
+      "row": 1775,
+      "usd_cents": 57460
+    },
+    "CAB-O-O-400G-3M": {
+      "row": 1776,
+      "usd_cents": 88060
+    },
+    "CAB-Q-2Q-100G-1M": {
+      "row": 4166,
+      "usd_cents": 30260
+    },
+    "CAB-Q-2Q-100G-2M": {
+      "row": 3228,
+      "usd_cents": 40460
+    },
+    "CAB-Q-2Q-100G-3M": {
+      "row": 4499,
+      "usd_cents": 57460
+    },
+    "CAB-Q-4S-100G-1M": {
+      "row": 617,
+      "usd_cents": 43860
+    },
+    "CAB-Q-4S-100G-2M": {
+      "row": 1981,
+      "usd_cents": 50660
+    },
+    "CAB-Q-4S-100G-3M": {
+      "row": 1548,
+      "usd_cents": 57460
+    },
+    "CAB-Q-4S-100G-5M": {
+      "row": 1553,
+      "usd_cents": 77860
+    },
+    "CAB-Q-Q-0.5M": {
+      "row": 1787,
+      "usd_cents": 10608
+    },
+    "CAB-Q-Q-1M": {
+      "row": 1302,
+      "usd_cents": 13056
+    },
+    "CAB-Q-Q-2M": {
+      "row": 850,
+      "usd_cents": 15504
+    },
+    "CAB-Q-Q-3M": {
+      "row": 855,
+      "usd_cents": 18768
+    },
+    "CAB-Q-Q-5M": {
+      "row": 1795,
+      "usd_cents": 23664
+    },
+    "CAB-Q-S-0.5M": {
+      "row": 636,
+      "usd_cents": 30600
+    },
+    "CAB-Q-S-1M": {
+      "row": 1998,
+      "usd_cents": 32232
+    },
+    "CAB-Q-S-2M": {
+      "row": 638,
+      "usd_cents": 35088
+    },
+    "CAB-Q-S-3M": {
+      "row": 637,
+      "usd_cents": 39168
+    },
+    "CAB-Q-S-5M": {
+      "row": 1383,
+      "usd_cents": 44472
+    },
+    "CAB-S-S-25G-0.5M": {
+      "row": 268,
+      "usd_cents": 11220
+    },
+    "CAB-S-S-25G-1.5M": {
+      "row": 269,
+      "usd_cents": 13260
+    },
+    "CAB-S-S-25G-1M": {
+      "row": 1390,
+      "usd_cents": 11220
+    },
+    "CAB-S-S-25G-2.5M": {
+      "row": 270,
+      "usd_cents": 16320
+    },
+    "CAB-S-S-25G-2M": {
+      "row": 1391,
+      "usd_cents": 13260
+    },
+    "CAB-S-S-25G-3M": {
+      "row": 1392,
+      "usd_cents": 16320
+    },
+    "CAB-S-S-25G-5M": {
+      "row": 1393,
+      "usd_cents": 26180
+    },
+    "CAB-SFP-SFP-0.5M": {
+      "row": 4502,
+      "usd_cents": 5440
+    },
+    "CAB-SFP-SFP-1.5M": {
+      "row": 1384,
+      "usd_cents": 7004
+    },
+    "CAB-SFP-SFP-1M": {
+      "row": 1385,
+      "usd_cents": 6460
+    },
+    "CAB-SFP-SFP-2.5M": {
+      "row": 1386,
+      "usd_cents": 8092
+    },
+    "CAB-SFP-SFP-2M": {
+      "row": 1387,
+      "usd_cents": 7480
+    },
+    "CAB-SFP-SFP-3M": {
+      "row": 1388,
+      "usd_cents": 8636
+    },
+    "CAB-SFP-SFP-5M": {
+      "row": 1389,
+      "usd_cents": 10744
+    },
+    "OSFP-400G-2FR4": {
+      "row": 584,
+      "usd_cents": 1359660
+    },
+    "OSFP-400G-DR4": {
+      "row": 1513,
+      "usd_cents": 747660
+    },
+    "OSFP-400G-FR4": {
+      "row": 4122,
+      "usd_cents": 1019660
+    },
+    "OSFP-400G-LR4": {
+      "row": 4123,
+      "usd_cents": 1087660
+    },
+    "OSFP-400G-PLR4": {
+      "row": 4124,
+      "usd_cents": 951660
+    },
+    "OSFP-400G-PLR4-S": {
+      "row": 4125,
+      "usd_cents": 978860
+    },
+    "OSFP-400G-SR8": {
+      "row": 1751,
+      "usd_cents": 543660
+    },
+    "OSFP-400G-SR8-C": {
+      "row": 4126,
+      "usd_cents": 543660
+    },
+    "OSFP-400G-VSR4": {
+      "row": 2313,
+      "usd_cents": 407660
+    },
+    "OSFP-400G-XDR4": {
+      "row": 4127,
+      "usd_cents": 883660
+    },
+    "OSFP-400G-XDR4-S": {
+      "row": 4128,
+      "usd_cents": 910860
+    },
+    "OSFP-800G-2FR4": {
+      "row": 5664,
+      "usd_cents": 1359660
+    },
+    "OSFP-800G-2LR4": {
+      "row": 5660,
+      "usd_cents": 1699660
+    },
+    "OSFP-800G-2PLR4": {
+      "row": 5665,
+      "usd_cents": 1223660
+    },
+    "OSFP-800G-2VSR4": {
+      "row": 2314,
+      "usd_cents": 679660
+    },
+    "OSFP-800G-2XDR4": {
+      "row": 5121,
+      "usd_cents": 1087660
+    },
+    "OSFP-800G-VSR8": {
+      "row": 2432,
+      "usd_cents": 679660
+    },
+    "OSFP-800G-XDR8": {
+      "row": 126,
+      "usd_cents": 1087660
+    },
+    "OSFP-8X25-MR-LR": {
+      "row": 2433,
+      "usd_cents": 543660
+    },
+    "QDD-400G-DR4": {
+      "row": 5778,
+      "usd_cents": 747660
+    },
+    "QDD-400G-ER4": {
+      "row": 5346,
+      "usd_cents": 2379660
+    },
+    "QDD-400G-FR4": {
+      "row": 5181,
+      "usd_cents": 1019660
+    },
+    "QDD-400G-LR4": {
+      "row": 4070,
+      "usd_cents": 1087660
+    },
+    "QDD-400G-LR8": {
+      "row": 4071,
+      "usd_cents": 2141660
+    },
+    "QDD-400G-PLR4": {
+      "row": 4072,
+      "usd_cents": 951660
+    },
+    "QDD-400G-PLR4-S": {
+      "row": 4073,
+      "usd_cents": 978860
+    },
+    "QDD-400G-SR8": {
+      "row": 3162,
+      "usd_cents": 543660
+    },
+    "QDD-400G-SR8-C": {
+      "row": 3164,
+      "usd_cents": 543660
+    },
+    "QDD-400G-VSR4": {
+      "row": 5784,
+      "usd_cents": 407660
+    },
+    "QDD-400G-XDR4": {
+      "row": 4649,
+      "usd_cents": 883660
+    },
+    "QDD-400G-XDR4-C": {
+      "row": 5785,
+      "usd_cents": 914260
+    },
+    "QDD-400G-XDR4-S": {
+      "row": 3165,
+      "usd_cents": 910860
+    },
+    "QDD-400G-ZR-EE": {
+      "row": 5786,
+      "usd_cents": 3399660
+    },
+    "QDD-800G-2FR4": {
+      "row": 5788,
+      "usd_cents": 1359660
+    },
+    "QDD-800G-2PLR4": {
+      "row": 5790,
+      "usd_cents": 1223660
+    },
+    "QDD-800G-2XDR4": {
+      "row": 5791,
+      "usd_cents": 1087660
+    },
+    "QDD-8X25-MR-SR-E": {
+      "row": 5792,
+      "usd_cents": 339660
+    },
+    "QSFP-100G-CWDM4": {
+      "row": 4480,
+      "usd_cents": 339660
+    },
+    "QSFP-100G-DR": {
+      "row": 1261,
+      "usd_cents": 237660
+    },
+    "QSFP-100G-FR": {
+      "row": 1517,
+      "usd_cents": 271660
+    },
+    "QSFP-100G-LR": {
+      "row": 2059,
+      "usd_cents": 292060
+    },
+    "QSFP-100G-LR4": {
+      "row": 3688,
+      "usd_cents": 815660
+    },
+    "QSFP-100G-LRL4": {
+      "row": 3689,
+      "usd_cents": 747660
+    },
+    "QSFP-100G-PLRL4": {
+      "row": 4648,
+      "usd_cents": 203660
+    },
+    "QSFP-100G-PSM4": {
+      "row": 4098,
+      "usd_cents": 271660
+    },
+    "QSFP-100G-SR1.2": {
+      "row": 5795,
+      "usd_cents": 271660
+    },
+    "QSFP-100G-SR4": {
+      "row": 4646,
+      "usd_cents": 169660
+    },
+    "QSFP-100G-SR4-E": {
+      "row": 5796,
+      "usd_cents": 190060
+    },
+    "QSFP-100G-SRBD": {
+      "row": 4647,
+      "usd_cents": 190060
+    },
+    "QSFP-100G-SWDM4": {
+      "row": 1955,
+      "usd_cents": 203660
+    },
+    "QSFP-100G-XCWDM4": {
+      "row": 4482,
+      "usd_cents": 407660
+    },
+    "QSFP-100G-XSR4": {
+      "row": 804,
+      "usd_cents": 169660
+    },
+    "QSFP-40G-LR4": {
+      "row": 4494,
+      "usd_cents": 339660
+    },
+    "QSFP-40G-LRL4": {
+      "row": 805,
+      "usd_cents": 305660
+    },
+    "QSFP-40G-PLR4": {
+      "row": 1754,
+      "usd_cents": 407660
+    },
+    "QSFP-40G-PLRL4": {
+      "row": 1756,
+      "usd_cents": 203592
+    },
+    "QSFP-40G-SR4": {
+      "row": 4155,
+      "usd_cents": 67660
+    },
+    "QSFP-40G-SRBD": {
+      "row": 1525,
+      "usd_cents": 135660
+    },
+    "QSFP-40G-SRBD-R": {
+      "row": 1770,
+      "usd_cents": 135660
+    },
+    "QSFP-40G-UNIV": {
+      "row": 1772,
+      "usd_cents": 203660
+    },
+    "QSFP-40G-XSR4": {
+      "row": 4157,
+      "usd_cents": 81260
+    },
+    "SFP-100M-FX": {
+      "row": 5822,
+      "usd_cents": 33660
+    },
+    "SFP-10G-DZ-T": {
+      "row": 831,
+      "usd_cents": 679660
+    },
+    "SFP-10G-ER": {
+      "row": 3223,
+      "usd_cents": 169660
+    },
+    "SFP-10G-ERBD-D": {
+      "row": 610,
+      "usd_cents": 186660
+    },
+    "SFP-10G-ERBD-U": {
+      "row": 609,
+      "usd_cents": 186660
+    },
+    "SFP-10G-ERLBD-D": {
+      "row": 612,
+      "usd_cents": 74460
+    },
+    "SFP-10G-ERLBD-U": {
+      "row": 1972,
+      "usd_cents": 74460
+    },
+    "SFP-10G-LR": {
+      "row": 4249,
+      "usd_cents": 40460
+    },
+    "SFP-10G-LRL": {
+      "row": 4250,
+      "usd_cents": 33660
+    },
+    "SFP-10G-MRA-T": {
+      "row": 4251,
+      "usd_cents": 74460
+    },
+    "SFP-10G-RA-1G-LX": {
+      "row": 5823,
+      "usd_cents": 74460
+    },
+    "SFP-10G-RA-1G-SX": {
+      "row": 5824,
+      "usd_cents": 67660
+    },
+    "SFP-10G-SR": {
+      "row": 613,
+      "usd_cents": 30260
+    },
+    "SFP-10G-SRL": {
+      "row": 618,
+      "usd_cents": 26860
+    },
+    "SFP-10G-T": {
+      "row": 2079,
+      "usd_cents": 60860
+    },
+    "SFP-10G-T-RP": {
+      "row": 5825,
+      "usd_cents": 74460
+    },
+    "SFP-10G-ZR": {
+      "row": 833,
+      "usd_cents": 679660
+    },
+    "SFP-1G-LX": {
+      "row": 839,
+      "usd_cents": 15776
+    },
+    "SFP-1G-SX": {
+      "row": 1541,
+      "usd_cents": 8568
+    },
+    "SFP-1G-T": {
+      "row": 1287,
+      "usd_cents": 10744
+    },
+    "SFP-25G-ER": {
+      "row": 5832,
+      "usd_cents": 203660
+    },
+    "SFP-25G-LR": {
+      "row": 1329,
+      "usd_cents": 108460
+    },
+    "SFP-25G-LR-E": {
+      "row": 5833,
+      "usd_cents": 122060
+    },
+    "SFP-25G-MR-LR": {
+      "row": 4252,
+      "usd_cents": 108460
+    },
+    "SFP-25G-MR-SR": {
+      "row": 4253,
+      "usd_cents": 52700
+    },
+    "SFP-25G-MR-XSR": {
+      "row": 2060,
+      "usd_cents": 54060
+    },
+    "SFP-25G-SR": {
+      "row": 677,
+      "usd_cents": 54060
+    },
+    "SFP-25G-SR-E": {
+      "row": 5834,
+      "usd_cents": 67660
+    }
+  },
+  "sha256": "d4e8493e5629bf63cfd8c5fc35e8ceb893efe69342e58e4cdefde1959feaa15d",
+  "source_url": "https://comet.ogs.ny.gov/_entity/sharepointdocumentlocation/a7244e1a-297d-ec11-b820-0003ff033e97/d78574f9-20c3-4dcc-8d8d-85cf5b7ac141?file=Arista%20Networks,%20Inc._Appendix%20E.xlsx",
+  "valid_through": "2030-11-29",
+  "verified_at_utc": "2026-12-30T18:38:41Z",
+  "worksheet": "Appendix E"
+}

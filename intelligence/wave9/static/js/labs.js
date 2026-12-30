@@ -18,7 +18,7 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
  html('view',`<div class="switches">`+d.index.slice(0,4).map(([title,url])=>`<a href="${url}" ${url===d.page?'aria-current="page"':''}>${esc(title)}</a>`).join('')+`</div>
   <div class="workspace">
    <section class="instrument">
-     <div class="sim-top"><span>Interactive study</span><div>${preset.map(([name],i)=>`<button id="preset${i}">${name}</button>`).join('')}</div></div>
+     <div class="sim-top"><span>${grid?'Modeled traces · 1 ms steps':'Interactive study'}</span><div>${preset.map(([name],i)=>`<button id="preset${i}">${name}</button>`).join('')}</div></div>
      <div id="summary" tabindex="-1" aria-live="polite"></div>
      <div id="plot" aria-busy="true"></div>
      <div id="scrub" hidden><label>Inspect <output id="cursorVal" for="cursor"></output><input id="cursor" type="range" data-unit="" min="0" max="1000" value="140"></label><div id="reading"></div></div>
@@ -93,6 +93,7 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
      rows.push([ms,hz,pu,lost,rocof])
    }
    const total=r.first+r.second;
+   const cite=name=>link(d.reference.sources[name],name);
    const graph=sweep(w,rows,[
      ['Bus voltage','pu',3,'accent',a=>a[2],1],
      ['Frequency','Hz',3,'cool',a=>a[1],60],
@@ -104,7 +105,10 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
     title:'What happens when a campus leaves the grid?',
     notes:`<p>A transfer can keep servers running while suddenly removing demand from the grid. In this exercise a dip begins at 0.5 seconds. Drag the time control past ${fmt(r.clear/1000,3)} seconds to see the modeled rebound. Try more stored energy, then compare reactive support.</p>
     <p>One per unit (pu) represents normal voltage. The first transfer needs a dip below 0.75 pu lasting beyond the buffer plus 80 ms. A modeled rebound above 1.15 pu for over 100 ms triggers the second group. The two groups reconnect at fixed times.</p>
-    <p>Context from ${link('https://insidelines.pjm.com/reliability-standards-to-manage-large-load-disconnection-events-proposed-by-pjm/','PJM’s July 22 event summary')}. The 4,069 MW case and settings are teaching assumptions. No measured waveform or certification is implied.</p>
+    <h3>Northern Virginia · July 22, 2026</h3>
+    <p>The ${cite('PJM event review')} describes two transfers of 2,970 MW and 1,099 MW. These add up to 4,069 MW. The same account puts the overall reduction near 3,800 MW. The ${cite('NERC paper, page 13')} reports about 3,900 MW. The published figures differ.</p>
+    <p>The starting case uses the sum of the two steps and a rounded 73% initial share. Voltage, timing and recovery are assumptions. Every curve here comes from the model. No measured waveform is plotted.</p>
+    <p>Read the proposed requirements in ${cite('PJM filing ER27-522')} and follow ${cite('NERC project 2026-03')}. For comparison, ${cite('ERCOT NOGRR282')} covers large computational loads in Texas. ${cite('NERC PRC-029-2')} covers inverter-based resources.</p>
     <p class="eng">Fourth-order Runge–Kutta integration at 1 ms. Example system base 100 GVA, frequency 60 Hz, power factor 0.95, governor time constant 0.5 s and 5% droop. Simplified voltage sensitivity, fixed restoration and no network topology. These inputs cannot establish ride-through compliance.</p>`
    }
  }

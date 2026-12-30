@@ -18,6 +18,8 @@ def test_event_variants():
     base=s.defaults('grid-cascade')
     x=s.cascade(base)
     assert x['first']+x['second']==pytest.approx(4069)
+    assert [round(x['first']),round(x['second'])]==s.GRID_REFERENCE['reported_steps_mw']
+    assert len(s.GRID_REFERENCE['sources'])==6
     assert x['first']>x['second']>0
     assert len(x['samples'])==6000 and x['samples'][-1][-1]==0
     assert s.cascade(dict(base,support=80))['second']==0
@@ -26,7 +28,8 @@ def test_event_variants():
 @pytest.mark.skipif(not shutil.which('node'),reason='Worker parity runs on the browser test host')
 def test_worker_parity():
     base=s.defaults('grid-cascade')
-    cases=[base,dict(base,support=80),dict(base,storage=400),dict(base,minV=1),dict(base,dip=99),
+    cases=[base,dict(base,initial=65),dict(base,mw=3800),dict(base,mw=3900),
+        dict(base,support=80),dict(base,storage=400),dict(base,minV=1),dict(base,dip=99),
         dict(base,power=1000,storage=50,dip=130),dict(base,mw=8000,initial=95,inertia=2)]
     results=json.loads(subprocess.check_output(['node',str(Path(__file__).with_name('grid_mirror.cjs'))],
         input=json.dumps(cases).encode()))

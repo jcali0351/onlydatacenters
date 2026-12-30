@@ -5,7 +5,7 @@ from . import wave9_physics as m
 # label, default, lower, upper, step. These values are a study worksheet.
 GRID={
  'mw':('Transfer case (MW)',4069,100,8000,1),
- 'initial':('Initial share (%)',65,10,95,1),
+ 'initial':('Initial share (%)',73,10,95,1),
  'minV':('Dip floor (pu)',.62,.05,1,.01),
  'dip':('Dip duration (ms)',170,20,500,1),
  'storage':('Buffer (J per chip)',65,0,1000,1),
@@ -59,6 +59,22 @@ def validate(key,v):
         delta=(v[k]-lo)/step
         if abs(delta-round(delta))>1e-7:raise ValueError('Invalid increment')
     return {k:int(x) if type(FIELDS[key][k][4]) is int else x for k,x in v.items()}
+
+GRID_REFERENCE = {
+    'date': '2026-07-22',
+    'scope': 'Northern Virginia',
+    'reported_steps_mw': [2970, 1099],
+    'reported_approximate_totals_mw': {'PJM': 3800, 'NERC': 3900},
+    'sources': {
+        'PJM event review': 'https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/',
+        'NERC paper, page 13': 'https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf#page=13',
+        'PJM filing ER27-522': 'https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9995/20261116-er27-522-000.pdf',
+        'NERC project 2026-03': 'https://www.nerc.com/standards/reliability-standards-under-development/2026-03-computational-loads-disturbance-performance',
+        'ERCOT NOGRR282': 'https://www.ercot.com/mktrules/issues/NOGRR282',
+        'NERC PRC-029-2': 'https://www.nerc.com/standards/reliability-standards/prc/prc-029-2',
+    },
+}
+
 
 def cascade(v):
     """Model a dip, two optional transfer intervals, then a simplified reconnect."""

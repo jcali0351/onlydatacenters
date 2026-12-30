@@ -55,10 +55,7 @@ def points(response:Response=None):
     if response is not None:response.headers['Cache-Control']='public, max-age=120, stale-while-revalidate=300'
     result=rows("""SELECT f.id, f.name, f.operator, f.lat, f.lon, f.town, f.cc, f.state, f.status,
         CASE WHEN f.power_mw>0 THEN f.power_mw END AS mw,
-        g.balancing_authority_code AS grid, g.nearest_substation_kv AS kv,
-        (case when json_valid(f.verified_specs) then coalesce(json_extract(f.verified_specs,'$.net_count'),json_extract(f.verified_specs,'$.connected_networks')) end) as nets,
-        (case when json_valid(f.verified_specs) then coalesce(json_extract(f.verified_specs,'$.ix_count'),json_extract(f.verified_specs,'$.internet_exchanges')) end) as ix,
-        (case when json_valid(f.verified_specs) then json_extract(f.verified_specs,'$.peeringdb_id') end) AS pdb
+        g.balancing_authority_code AS grid, g.nearest_substation_kv AS kv
         FROM facilities f LEFT JOIN facility_grid_metrics g ON f.id=g.facility_id
         WHERE f.lat BETWEEN -90 AND 90 AND f.lon BETWEEN -180 AND 180 ORDER BY f.power_mw DESC,f.id""")
     for f in result:
@@ -95,7 +92,7 @@ def html(page):
 <main>{ssr}</main>
 <footer><a href="/index.html">ODC Matrix ↗</a><span>John / Tenshi Systems</span>{library}</footer>
 <dialog id="palette" aria-label="Search ODC Matrix"><div class="row"><input type="search" id="query" aria-label="Search" placeholder="Facility, metro, hardware, topic or tool" autofocus><button onclick="this.closest('dialog').close()">Esc</button></div><div id="matches"></div></dialog>
-<div id="toast" role="status"></div><script id="data" type="application/json">{data}</script><script src="/wave3/app.js?v=38"></script></body></html>"""
+<div id="toast" role="status"></div><script id="data" type="application/json">{data}</script><script src="/wave3/app.js?v=39"></script></body></html>"""
 def page_handler(path):
     def show():return HTMLResponse(html(path))
     return show

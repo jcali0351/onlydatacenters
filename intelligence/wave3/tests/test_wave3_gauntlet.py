@@ -12,7 +12,7 @@ def test_01_records(points):
     assert len(data('hardware'))==pulse['hardware']>=24
     assert len(data('catalog'))==pulse['topics']>=35
     assert sum(1 for f in points if f['mw'])==pulse['rated']>0
-    assert all(set(f)<=set('id name operator lat lon town cc state status mw grid kv nets ix pdb capacity city'.split()) and f['name'] and -90<=f['lat']<=90 and -180<=f['lon']<=180 for f in points)
+    assert all(set(f)<=set('id name operator lat lon town cc state status mw grid kv capacity city'.split()) and f['name'] and -90<=f['lat']<=90 and -180<=f['lon']<=180 for f in points)
     assert 'Vera Rubin' in read('/tech/hardware').decode().split('</main>')[0]
     assert data('briefings/latest') is not None
 @pytest.mark.parametrize('size',[(1440,900),(390,844)])
@@ -89,6 +89,14 @@ def test_05_sites(view,points):
     assert len(four)==4
     visit(p,'/tools/compare?'+urlencode(dict(ids=','.join(s['id'] for s in four))))
     assert p.locator('#comparison h2').all_inner_texts()==[s['name'] for s in four]
+    p.click('#lens')
+    assert not re.search(r'Networks / IXs|PeeringDB ID',p.locator('#comparison').inner_text())
+    import csv
+    rows=list(csv.reader(io.StringIO(export(p,'#siteCsv').decode('utf-8-sig'))))
+    assert rows[0]==['site','operator','metro','region','status','operating_site_mw',
+                     'full_buildout_site_mw','operating_it_mw','as_of','record']
+    assert len(rows)==len(four)+1 and all(len(r)==len(rows[0]) for r in rows)
+    p.click('#lens')
     p.click('[data-drop="1"]')
     assert p.locator('#comparison article').count()==3
     a,b=four[:2]

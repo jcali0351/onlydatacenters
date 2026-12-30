@@ -375,6 +375,7 @@ def build(src,output,qa):
         sample.add("tools.html")
         sample.add("manufacturing.html")
         sample.add("studio/circuit.html")
+        sample.add("studio/rack.html")
         sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
         if "sitemap-pages.xml" in z.namelist():
             pages=z.read("sitemap-pages.xml").decode()
@@ -383,6 +384,8 @@ def build(src,output,qa):
             entries+='<url><loc>https://odcmatrix.com/tools.html</loc></url>\n'
             if 'https://odcmatrix.com/studio/circuit.html</loc>' not in pages:
                 entries+='<url><loc>https://odcmatrix.com/studio/circuit.html</loc></url>\n'
+            if 'https://odcmatrix.com/studio/rack.html</loc>' not in pages:
+                entries+='<url><loc>https://odcmatrix.com/studio/rack.html</loc></url>\n'
             if 'https://odcmatrix.com/manufacturing.html</loc>' not in pages:
                 entries+='<url><loc>https://odcmatrix.com/manufacturing.html</loc></url>\n'
             entries+='<url><loc>https://odcmatrix.com/jobs/</loc></url>\n'

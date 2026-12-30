@@ -45,6 +45,19 @@
     link.append(make('span','Circuit · 3D Builder'),arrow);
     studio.after(link);
   }
+  const rackPath='/studio/rack.html';
+  const circuitLink=one('.odc-bank a[href="/studio/circuit.html"]');
+  if(circuitLink&&!one('.odc-bank a[href="/studio/rack.html"]')){
+    const link=make('a'),arrow=make('i','↗');
+    link.href=rackPath;
+    Object.assign(link.dataset,{previewMode:'rack-xray',population:'',
+      public:'Fill a 3D cabinet, explore its components and watch what happens when cooling stops.',
+      engineer:'Place hardware by rack unit, trace A/B feeds, simulate faults and export your inventory.'});
+    if(location.pathname===rackPath)link.setAttribute('aria-current','page');
+    arrow.setAttribute('aria-hidden','true');
+    link.append(make('span','Rack Studio · 3D'),arrow);
+    circuitLink.after(link);
+  }
   function circuitModule(name){
     const file='/static/circuit/'+name;
     const style=make('link'),script=make('script');
@@ -71,6 +84,25 @@
       make('b','Build a campus →'));
     selector.prepend(entry);
     selector.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,320px),1fr))';
+  }
+  if(selector&&!one('a[href*="rack.html"]',selector)){
+    const entry=make('a'),pic=make('span'),img=make('img');
+    entry.href=rackPath;pic.className='image';img.alt='';img.src='/static/rack/rack.png';
+    pic.append(img);
+    entry.append(pic,make('small','3D equipment lab'),make('h2','Rack Studio'),
+      make('p','Fit equipment into a cabinet, explore its internals, then test power and cooling failures.'),
+      make('b','Build a rack →'));
+    selector.prepend(entry);
+  }
+  if(location.pathname===circuitPath){
+    const footer=one('#circuit footer'),link=make('a','Rack Studio ↗');
+    link.href=rackPath;footer?.append(link);
+  }
+  if(location.pathname==='/tools/rack-lab'||location.pathname.startsWith('/tech/hardware')){
+    const strip=one('.strip8');
+    if(strip&&!strip.querySelector('a[href="/studio/rack.html"]')){
+      const link=make('a','Build a 3D rack ↗');link.href=rackPath;strip.append(link);
+    }
   }
   // Let static lessons load the same four-layer engineering plates as the studio.
   if(/^\/learn-(?:power|cloud|data-centers|training|answering|siting)\.html$/.test(location.pathname)
@@ -308,6 +340,7 @@
     '/debate.html': 'M3 3h13v11H9l-5 4v-4H3zM19 8h2v10h-1v4l-5-4h-4M7 7h5M7 10h3',
     '/studio/': 'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM11.5 4v16M5.5 9v6l4-3ZM14 10l3-1.7 3 1.7v4l-3 1.7-3-1.7ZM14 10l3 1.8 3-1.8M17 12v3.7',
     '/studio/arcade.html': 'M8 5.5h8q4 0 4.7 4l1.1 6.4c.5 3.1-2.2 4.3-4.1 2.2l-2.6-3H8.9l-2.6 3c-1.9 2.1-4.6.9-4.1-2.2l1.1-6.4q.7-4 4.7-4ZM5.4 10.5h4M7.4 8.5v4M15 11.8h.2M17.4 9.3h.2',
+    '/studio/rack.html':'M4 2H20V8H4ZM4 9H20V15H4ZM4 16H20V22H4ZM7 5H9M7 12H9M7 19H9',
     '/studio/circuit.html':'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5M12 12v10',
     '/studio/engineer.html': 'M3.5 15v-1.5A8.5 8.5 0 0 1 9 5.6M15 5.6a8.5 8.5 0 0 1 5.5 7.9V15M10 11 9 4h6l-1 7M3 15h18l1 3q-10 3-20 0ZM6.6 11v1M17.4 11v1',
     '/campus-3d.html': 'M2 10l7-3.5 7 3.5v8l-7 3.5L2 18ZM2 10l7 3.5 7-3.5M9 13.5v8M9 6.5V5l6-3 7 3.5V15l-6 3M22 5.5l-6 3V10M5.5 14.5v2M12.5 14.5v2',

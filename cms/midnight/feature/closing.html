@@ -1,0 +1,35 @@
+<section class="mx-feature" id="from-grid-to-rack" data-no-motion data-film-page="@@page@@" data-start="@@start@@" aria-labelledby="mf-title">
+  <video class="mf-bg" muted loop playsinline preload="none" poster="@@wide-poster@@" aria-hidden="true" tabindex="-1" disablepictureinpicture
+    data-wide="@@wide-video@@" data-tall="@@tall-video@@" data-tall-poster="@@tall-poster@@"></video>
+  <div class="mf-stage">
+    <div class="mf-copy">
+      @@intro@@
+      <div class="mf-actions" translate="no">
+        <a class="mf-build" href="@@link@@">
+          <span>@@cta@@</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <button class="mf-watch" type="button" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.75v14.5L19 12z"/></svg>
+          <span>Watch film</span><small dir="ltr">@@duration@@</small>
+        </button>
+      </div>
+    </div>
+    <div class="mf-player" translate="no" hidden>
+      <div class="mf-scenes" role="group" aria-label="Film scenes">
+        @@scenes@@
+      </div>
+      <button class="mf-toggle" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path class="mf-play-icon" d="M6 4v16l14-8z"/><path class="mf-pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+        <span>Play</span>
+      </button>
+    </div>
+  </div>
+  <dialog class="mf-theater" translate="no" aria-labelledby="mf-movie-title">
+    <div class="mf-toolbar">
+      <strong id="mf-movie-title">@@title@@</strong>
+      <button class="mf-close" type="button" autofocus><span>Close</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <video controls muted playsinline preload="none" aria-labelledby="mf-movie-title"></video>
+  </dialog>
+</section>

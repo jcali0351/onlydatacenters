@@ -288,7 +288,11 @@
     } else if (path === '/jobs/') {
       main.querySelector('.cb-results')?.after(media);
     } else if (path === '/tools.html') {
-      main.querySelector('.tl-intro')?.append(media);
+      // Keep the engineering tour below the tools when the full-length hero is present.
+      if (main.querySelector('.mx-feature')) main.querySelector('#library')?.after(media);
+      else main.querySelector('.tl-intro')?.append(media);
+    } else if (path === '/ai-hub.html' && main.querySelector('.mx-feature')) {
+      main.querySelector('#mf-content > .wrap')?.append(media);
     } else if (['/sim/800v-sst','/sim/scale-across','/tech/stack'].includes(path) || path.startsWith('/legal/')) {
       main.append(media);
     } else {

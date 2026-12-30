@@ -1,0 +1,269 @@
+/* A full-height, dark screening area in both site themes. */
+#from-grid-to-rack {
+  --mf-top: var(--odc-top, clamp(76px, 8.5vw, 102px));
+  --mf-edge: var(--odc-bottom, 0px);
+  --mf-accent: #6bf4df;
+  --mf-angle: 90deg;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #03101c;
+  color: white;
+  text-align: start;
+  color-scheme: dark;
+  scroll-margin-top: var(--mf-top);
+}
+html:has(#odc-busbar) #from-grid-to-rack { scroll-margin-top: -14px }
+#from-grid-to-rack:dir(rtl) { --mf-angle: 270deg }
+#from-grid-to-rack [hidden] { display: none !important }
+.mx-feature .mf-bg, .mx-feature::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  border-radius: 0;
+}
+.mx-feature::before {
+  content: "";
+  z-index: 1;
+  background:
+    linear-gradient(0deg, #020916f7 0%, #0209168a 14%, transparent 36%),
+    linear-gradient(var(--mf-angle), #020b19ed 0%, #020c1cb5 32%, #030f201c 74%),
+    linear-gradient(#030c1d38, #030c1d08);
+}
+.mx-feature .mf-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: var(--mx-col, min(1440px, 88.334%));
+  margin-inline: auto;
+  min-height: calc(100vh - var(--mf-top) - var(--mf-edge) - var(--odc-work, 0px));
+  min-height: calc(100svh - var(--mf-top) - var(--mf-edge) - var(--odc-work, 0px));
+}
+.mx-feature .mf-copy {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(42px, 8vh, 120px) 0 clamp(36px, 5vh, 80px);
+}
+#from-grid-to-rack .mf-kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 24px;
+  color: var(--mf-accent);
+  font-size: clamp(11px, .85vw, 14px);
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.mf-kicker::before { content: ""; width: 34px; height: 2px; background: currentColor }
+#mf-title {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: white;
+  font: inherit;
+  font-size: clamp(64px, 7.65vw, 142px);
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.057em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#mf-title span { display: block; color: inherit }
+#mf-title:lang(ru), #mf-title:lang(fr), #mf-title:lang(id),
+#mf-title:lang(de), #mf-title:lang(pt) { font-size: clamp(50px, 6vw, 112px) }
+#mf-title:is(:lang(ar), :lang(hi), :lang(zh), :lang(ja), :lang(ko)) {
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+.mx-feature:lang(ar) .mf-kicker, .mx-feature:lang(hi) .mf-kicker { letter-spacing: 0 }
+#from-grid-to-rack .mf-deck {
+  max-width: 42ch;
+  margin: clamp(18px, 3vh, 32px) 0 0;
+  color: #f1f6fe;
+  font-size: clamp(17px, 1.38vw, 23px);
+  line-height: 1.48;
+  font-weight: 450;
+  text-wrap: pretty;
+  text-shadow: 0 1px 6px #010a16;
+}
+.mf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px }
+.mx-feature svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+#from-grid-to-rack :is(button, .mf-build) {
+  font: inherit;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  box-shadow: none;
+  min-height: 44px;
+}
+#from-grid-to-rack :is(.mf-build, .mf-watch, .mf-toggle, .mf-close) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 23px;
+  border-radius: 999px;
+  border: 1px solid #ffffff80;
+  background: #041020ab;
+  color: white;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+#from-grid-to-rack .mf-build { background: var(--mf-accent); border-color: transparent; color: #021520; gap: 18px }
+.mf-build:dir(rtl) svg { transform: scaleX(-1) }
+.mf-watch small { font: 500 12px/1.2 ui-monospace, monospace; color: #dae8fc }
+#from-grid-to-rack .mf-build:hover { background: #a4fff1 }
+#from-grid-to-rack :is(.mf-watch, .mf-toggle, .mf-close):hover { background: #102436; border-color: white }
+#from-grid-to-rack :is(button, a):focus-visible { outline: 3px solid white; outline-offset: 4px }
+.mf-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 54px);
+  padding-bottom: max(clamp(26px, 5vh, 70px), env(safe-area-inset-bottom));
+}
+.mf-scenes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 20px);
+}
+#from-grid-to-rack .mf-scenes button {
+  position: relative;
+  display: block;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 19px 0 6px;
+  color: #d9e4ee;
+  font-size: clamp(12px, .94vw, 15px);
+  line-height: 1.3;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.mf-scenes button::before, .mf-scenes button::after {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 3px;
+  background: #ffffff55;
+  border-radius: 3px;
+}
+.mf-scenes button::after { background: var(--mf-accent); transform-origin: left; transform: scaleX(var(--progress, 0)) }
+.mf-scenes:dir(rtl) button::after { transform-origin: right }
+.mf-scenes b { margin-inline-end: 6px; font: 500 12px/1 ui-monospace, monospace; color: #c5d0dc }
+#from-grid-to-rack .mf-scenes button:is(:hover, [aria-current]), .mf-scenes button:is(:hover, [aria-current]) b { color: var(--mf-accent) }
+#from-grid-to-rack .mf-toggle, #from-grid-to-rack .mf-close { padding: 0 16px; min-height: 44px; font-size: 14px; gap: 7px }
+.mf-toggle svg { fill: currentColor; stroke: none; width: 16px; height: 16px }
+.mf-toggle:not(.is-playing) .mf-pause-icon, .mf-toggle.is-playing .mf-play-icon { display: none }
+.mf-theater:not([open]) { display: none }
+.mx-feature .mf-theater {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: auto;
+  width: min(94vw, 145vh, 1540px);
+  max-width: 100vw;
+  max-height: 98dvh;
+  background: #050e1c;
+  color: white;
+  border: 1px solid #ffffff38;
+  border-radius: 14px;
+}
+.mf-theater::backdrop { background: #010612ed }
+html:has(.mf-theater[open]) { overflow: hidden }
+.mf-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 10px 22px; gap: 10px }
+.mf-theater video { display: block; width: 100%; aspect-ratio: 16/9; max-height: calc(98dvh - 70px); background: black; object-fit: contain }
+@media (max-width: 1080px) {
+  .mf-scenes b { display: block; margin-bottom: 6px }
+  .mf-player { align-items: start }
+}
+@media (max-width: 740px) {
+  #from-grid-to-rack { --mf-top: var(--odc-top, 70px) }
+  .mx-feature::before { background: linear-gradient(0deg, #020b19fc, #020b19b8 42%, #020b1944 80%, #020b1930) }
+  .mx-feature .mf-copy { align-self: end; padding-block: 58px clamp(38px, 8svh, 88px) }
+  #from-grid-to-rack .mf-kicker { font-size: 11px; margin-bottom: 17px }
+  #mf-title { font-size: clamp(49px, 14.4vw, 86px) }
+  #mf-title:is(:lang(fr), :lang(ru), :lang(id), :lang(de), :lang(pt), :lang(hi), :lang(ja), :lang(ko)) { font-size: clamp(36px, 10.8vw, 74px) }
+  #from-grid-to-rack .mf-deck { font-size: clamp(16px, 3.8vw, 19px); margin-top: 18px }
+  .mf-actions { gap: 9px; margin-top: 24px }
+  #from-grid-to-rack :is(.mf-watch, .mf-build) { padding: 0 14px; min-height: 48px; font-size: 14px; gap: 6px }
+  .mf-actions svg { width: 18px; height: 18px }
+  .mf-player { align-items: center; gap: 16px; padding-bottom: max(22px, env(safe-area-inset-bottom)) }
+  .mf-scenes b { margin: 0 }
+  .mf-scenes button span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  #from-grid-to-rack .mf-toggle { padding: 0 12px; font-size: 13px; gap: 5px }
+}
+@media (max-width: 380px) {
+  .mf-watch small { display: none }
+  #from-grid-to-rack :is(.mf-watch, .mf-build) { padding: 0 12px }
+}
+@media (max-height: 645px) {
+  .mx-feature .mf-copy { padding-block: 30px }
+  #from-grid-to-rack .mf-kicker { margin-bottom: 12px }
+  #mf-title { font-size: min(11vw, 10vh, 68px) }
+  #from-grid-to-rack .mf-deck { margin-top: 14px; font-size: 16px }
+  .mf-actions { margin-top: 18px }
+  .mf-player { padding-bottom: 16px }
+}
+#from-grid-to-rack .mf-copy > .mx-emblem { display: none }
+@media print {
+  #from-grid-to-rack[data-film-page="home"], .mf-player, .mf-actions, .mf-bg, .mx-feature::before { display: none !important }
+  .mx-feature .mf-stage { min-height: 0 }
+  .mx-feature .mf-copy :is(#mf-title, .mf-deck, .mf-kicker) { color: black !important; text-shadow: none }
+}
+
+/* Interior pages keep their original heading, introduction and in-page links. */
+.mx-feature:not([data-film-page="home"]) #mf-title {
+  max-width: 13ch;
+  font-size: clamp(50px, 5.8vw, 112px);
+  line-height: 1.025;
+  text-wrap: balance;
+}
+.mx-feature[data-film-page="guides"] #mf-title { max-width: 18ch }
+.mx-feature:not([data-film-page="home"]) #mf-title:is(:lang(ar), :lang(hi), :lang(zh), :lang(ja), :lang(ko)) {
+  max-width: 15ch;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+#from-grid-to-rack:not([data-film-page="home"]) .mf-deck {
+  font-size: clamp(16px, 1.24vw, 21px);
+  max-width: min(56ch, 60vw);
+}
+.mx-feature .mf-deck a { color: var(--mf-accent); text-decoration: underline; text-underline-offset: 3px }
+.mx-feature:not([data-film-page="home"]) .mf-build svg { transform: rotate(90deg) }
+.mx-feature:not([data-film-page="home"]) .mf-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+html:not(:has(#odc-busbar)) :is(#mf-content, .mx-tools #library) { scroll-margin-top: clamp(76px, 8.5vw, 102px) }
+@media (max-width: 740px) {
+  .mx-feature:not([data-film-page="home"]) #mf-title { font-size: clamp(36px, 10.5vw, 66px); max-width: 100% }
+  #from-grid-to-rack:not([data-film-page="home"]) .mf-deck { max-width: 52ch; font-size: 16px }
+  .mx-feature:not([data-film-page="home"])::before { background: linear-gradient(0deg, #020b19fc, #020b19cf 50%, #020b194a 95%) }
+  .mx-feature:not([data-film-page="home"]) .mf-copy { padding-bottom: clamp(30px, 6vh, 64px) }
+  .mx-feature:not([data-film-page="home"]) .mf-scenes button span {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .mx-feature:not([data-film-page="home"]) .mf-scenes b { display: none }
+}
+@media (max-height: 645px) {
+  .mx-feature:not([data-film-page="home"]) #mf-title { max-width: 100%; font-size: clamp(34px, 7vh, 56px) }
+}

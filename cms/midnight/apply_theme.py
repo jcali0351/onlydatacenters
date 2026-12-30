@@ -6,6 +6,7 @@ import re
 import zipfile
 from pathlib import Path
 import conduit_export
+from feature.interior import FILM_PAGES, add_feature
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "art"
@@ -421,6 +422,8 @@ def build(src,output,qa):
                         page=why_matter(page,z)
                         page=re.sub(r'(<meta property="og:image" content=")[^"]+',r'\1https://odcmatrix.com/media/odc-matrix-card-f76409.png?v='+key(art["media/odc-matrix-card-f76409.png"]),page)
                         page=numbers(cards(page,art),art)
+                    if name in FILM_PAGES:
+                        page=add_feature(name, page, art, key)
                     page=add_film(name,page)
                     if name=="campus-3d.html":
                         guide="""<div class="mx-studio-entry">Explore ODC Matrix Studio<span><a href="studio/arcade.html">Arcade Mode</a><a href="studio/engineer.html">Engineer Mode</a></span></div>

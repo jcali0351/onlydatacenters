@@ -22,6 +22,10 @@ def test_sitemap_page_contract():
     assert 'href="https://odcmatrix.com/sitemap.html"' in text
     assert '<meta name="description"' in text
     assert '@@' not in text
+    assert text.count('/static/js/odc-sitemap-icons.js?v=2')==1
+    assert text.count('/static/css/odc-sitemap-icons.css?v=2')==1
+    assert text.index('/static/js/odc-sitemap-icons.js?v=2') < text.index('/static/js/odc-sitemap.js?v=2')
+    assert 'not company logos, facility depictions or measured geography' in text
     p=Anchors(); p.feed(text)
     assert p.h1 == 1
     for path in ('/careers.html','/jobs/','/careers/radar','/twin','/tools/rack-lab','/studio/rack.html','/studio/circuit.html','/forum','/sitemap-index.xml','/sitemap-sites.xml'):

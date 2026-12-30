@@ -128,6 +128,7 @@
         el.textContent=content;
         a.append(el);
       }
+      window.odcSitemapIcons?.decorateRow(a,row);
       li.append(a); frag.append(li);
     }
     list.replaceChildren(frag);
@@ -151,5 +152,6 @@
   for(const button of root.querySelectorAll('[data-core]')) button.addEventListener('click',()=>{
     for(const detail of root.querySelectorAll('.sm-core-card')) detail.open=button.dataset.core==='open';
   });
+  window.odcSitemapIcons?.decorateStatic(root);
   load();
 })();

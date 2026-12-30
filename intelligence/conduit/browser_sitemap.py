@@ -34,6 +34,20 @@ addEventListener('DOMContentLoaded',async()=>{
   const totalText=$('sm-total').textContent.replace(/[^0-9]/g,'');
   check(Number(totalText)===(fail?412:4412),'unique count '+totalText);
   check(document.querySelectorAll('#sm-results li').length===48,'initial bounded rows');
+  const iconRows=()=>[...document.querySelectorAll('#sm-results a')];
+  const verifyIcons=(count)=>{
+   const rows=iconRows();check(rows.length===count,'icon row count');
+   check(rows.every(a=>a.querySelector(':scope > .sm-ico[aria-hidden="true"] svg')&&a.querySelector('strong')&&a.querySelector('.sm-result-url')&&a.tabIndex===0&&a.querySelectorAll('button,a,input').length===0),'decorative icon, anchor focus, and unchanged result content');
+   check(new Set(rows.map(a=>a.querySelector('.sm-ico').dataset.smIcon)).size===count,'unique rendered fingerprints');
+   check(rows.every(a=>a.querySelector('.sm-ico svg').getBoundingClientRect().width>0),'visible schematic');
+  };
+  verifyIcons(48);
+  check(document.querySelectorAll('.sm-branches .sm-node .sm-ico').length===5,'five branch symbols');
+  check([...document.querySelectorAll('.sm-core-bank a,.sm-sources a')].every(a=>a.querySelector(':scope > .sm-ico')),'all direct core and XML source links decorated');
+  check(document.querySelector('.sm-icon-disclosure').textContent.includes('illustrative'),'symbolic art disclosure');
+  const firstIcon=iconRows()[0];firstIcon.focus();
+  check(document.activeElement===firstIcon&&firstIcon.href.startsWith(location.origin),'keyboard focus and same-origin destination');
+  check(firstIcon.querySelector('.sm-ico svg').getAttribute('focusable')==='false','decorative SVG not independently focusable');
   check(document.querySelectorAll('#odc-bay-05 .odc-bank a[href="/sitemap.html"]').length===1,'nav link duplicate or missing');
   check(document.querySelectorAll('.sm-footer a[href="/sitemap.html"]').length===1,'footer link duplicate or missing');
   const mobile=innerWidth<=920;
@@ -53,17 +67,31 @@ addEventListener('DOMContentLoaded',async()=>{
   document.querySelector('[data-map="sites"]').click();
   check($('sm-filter').value==='sites','topology selects branch');
   check(document.querySelector('[data-map="sites"]').getAttribute('aria-pressed')==='true','selected state');
+  const activeNode=document.querySelector('[data-map="sites"]');
+  const signal=activeNode.querySelector('.sm-ico .i-flow');
+  window.odcPreferences?.set('motion','off');
+  check(getComputedStyle(signal).animationName==='none','site motion off suppresses all signal animations');
+  check(getComputedStyle(activeNode.querySelector('.sm-ico')).transitionDuration==='0s','site motion off suppresses transitions');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   window.odcPreferences?.set('motion','on');
+   check(getComputedStyle(signal).animationName.includes('sm-icon-flow'),'selected branch animates with motion on');
+  }else{
+   check(getComputedStyle(signal).animationName==='none','system reduced motion honored');
+  }
+  window.odcPreferences?.set('motion','off');
+  verifyIcons(48);
+  check(iconRows().every(a=>a.querySelector('.sm-ico').dataset.iconFamily==='facility'),'facility branch semantic icons');
   check($('sm-query')===document.activeElement,'focus after selection');
   check($('sm-status').textContent.includes('4,000 matching'),'facility count');
-  $('sm-more').click();check(document.querySelectorAll('#sm-results li').length===96,'show more bounded');
+  $('sm-more').click();check(document.querySelectorAll('#sm-results li').length===96,'show more bounded');verifyIcons(96);
   $('sm-query').value='datahall 3999';$('sm-query').dispatchEvent(new Event('input'));
   check(document.querySelectorAll('#sm-results li').length===1,'precise search');
-  check(document.querySelector('#sm-results a').pathname==='/data-center-datahall-3999.html','canonical destination');
+  check(document.querySelector('#sm-results a').pathname==='/data-center-datahall-3999.html','canonical destination');verifyIcons(1);
   $('sm-clear').click();check($('sm-filter').value==='all' && $('sm-query').value==='','clear resets');
   $('sm-query').value='washington';$('sm-query').dispatchEvent(new Event('input'));
   check(document.querySelectorAll('#sm-results li').length===1,'keyword search');
   $('sm-query').value='nonexistentxyz';$('sm-query').dispatchEvent(new Event('input'));
-  check(document.querySelectorAll('#sm-results li').length===0 && $('sm-visible').textContent.includes('No matching'),'no results');
+  check(document.querySelectorAll('#sm-results li').length===0 && $('sm-visible').textContent.includes('No matching'),'no results');check(document.querySelectorAll('#sm-results .sm-ico').length===0,'no stale icons');
   $('sm-clear').click();
   $('sm-sort').value='za';$('sm-sort').dispatchEvent(new Event('change'));
   check(document.querySelector('#sm-results strong').textContent==='Washington County','sort descending');
@@ -73,7 +101,7 @@ addEventListener('DOMContentLoaded',async()=>{
   check([...document.querySelectorAll('.sm-core-card')].every(d=>d.open),'expand all');
   check(document.documentElement.scrollWidth<=document.documentElement.clientWidth+1,'horizontal overflow '+document.documentElement.scrollWidth+'/'+document.documentElement.clientWidth);
   check(!smErrors.length,'console errors: '+smErrors.join(';'));
-  report.textContent='SITEMAP-001 PASS '+innerWidth+'x'+innerHeight+' '+(mobile?'mobile':'desktop')+' '+(fail?'partial, retry, and full':'full')+' 22 checks';
+  report.textContent='SITEMAP-001 PASS '+innerWidth+'x'+innerHeight+' '+(mobile?'mobile':'desktop')+' '+(fail?'partial, retry, and full':'full')+' sitemap + icon assertions';
  }catch(e){report.textContent='SITEMAP-001 FAIL '+e.message}
 });
 </script>"""
@@ -124,7 +152,7 @@ def main():
     try:
         for width,height,query in [(1440,900,''),(390,844,'?legacy=1'),(768,900,'?fail=1')]:
             with tempfile.TemporaryDirectory(prefix='.dot-SITEMAP-001-test-',dir=ROOT,ignore_cleanup_errors=True) as profile:
-                cmd=[str(edge),'--headless=new','--disable-gpu','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--no-first-run','--disable-default-apps','--no-default-browser-check','--force-prefers-reduced-motion','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--window-size='+str(width)+','+str(height),'--user-data-dir='+profile,'--virtual-time-budget=18000','--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/sitemap.html'+query]
+                cmd=[str(edge),'--headless=new','--disable-gpu','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--no-first-run','--disable-default-apps','--no-default-browser-check',*(['--force-prefers-reduced-motion'] if width<900 else []),'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--window-size='+str(width)+','+str(height),'--user-data-dir='+profile,'--virtual-time-budget=18000','--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/sitemap.html'+query]
                 result=subprocess.run(cmd,cwd=ROOT,capture_output=True,encoding='utf8',errors='replace',timeout=50)
                 match=re.search(r'<p id="sm-test-result">([^<]*)</p>',result.stdout)
                 status=unescape(match[1]) if match else 'SITEMAP-001 FAIL no browser test output'

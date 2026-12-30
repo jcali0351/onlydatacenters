@@ -3,7 +3,7 @@
 import {factory} from "./loader.js";
 
 export function company(THREE, url) {
-  const {GLTFLoader,clone}=factory(THREE);
+  const {GLTFLoader,clone,RGBELoader}=factory(THREE);
   const loader=new GLTFLoader(),models=new Map();
   const publicRoles=new Set(["activist","neighbor","organizer","chair","planner","councilor"]);
   const smooth=THREE.MathUtils.smoothstep;
@@ -12,7 +12,7 @@ export function company(THREE, url) {
   const posters=new Map();
   function placard(base,id,seed){
     const chants=id==="activist"?[["NO","AI"],["WATER FOR","HOMES"],["PEOPLE","OVER AI"]]:[["STOP THE","DATA CENTER"],["NO SERVER","FARMS"],["NO AI","CAMPUS"]];
-    const lines=chants[Math.floor(seed/3)%chants.length],key=id+lines[0];
+    const lines=chants[Math.floor(seed/3)%chants.length],variant=Math.floor(seed/3)%4,key=id+lines[0]+variant;
     if(posters.has(key))return posters.get(key);
     const material=base.clone();
     const art=document.createElement("canvas");art.width=512;art.height=320;
@@ -26,9 +26,11 @@ export function company(THREE, url) {
     material.customProgramCacheKey=()=>"picket-"+key;
     material.onBeforeCompile=shader=>{
       shader.uniforms.ink={value:ink};
+      shader.uniforms.coat={value:new THREE.Color([0xffffff,0x3c536e,0x7c3439,0x496346][variant])};
       shader.vertexShader="varying vec3 signLocal;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nsignLocal=position;");
-      shader.fragmentShader="varying vec3 signLocal;uniform sampler2D ink;\n"+shader.fragmentShader.replace("#include <map_fragment>",
+      shader.fragmentShader="varying vec3 signLocal;uniform sampler2D ink;uniform vec3 coat;\n"+shader.fragmentShader.replace("#include <map_fragment>",
         "#include <map_fragment>\n vec2 st=(signLocal.xy-vec2(0.0,"+(water?"1.046":"1.15")+"))/vec2(.43,.256)+.5;"+
+        (variant?"if(signLocal.y>.73&&signLocal.y<1.36&&signLocal.z<.159){float cloth=dot(diffuseColor.rgb,vec3(.21,.72,.07));diffuseColor.rgb=mix(diffuseColor.rgb,cloth*(coat*4.7+.17),.79);}":"")+
         "if(signLocal.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){vec4 p=texture2D(ink,st);diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}");
     };
     posters.set(key,material);return material;
@@ -37,16 +39,18 @@ export function company(THREE, url) {
     const g=mesh.geometry,a=g.getAttribute("position");
     g.computeBoundingBox();
     const h=g.boundingBox.max.y;
-    const shift=[],turn=[];
+    const shift=[],turn=[],lift=[];
     for(let i=0;i<a.count;i++){
       const x=a.getX(i),y=a.getY(i),z=a.getZ(i);
       const w=smooth(y/h,.29,.56);
       shift.push(.034*(y-.36*h)*w,.001*w,.006*w);
       const t=.14*smooth(y/h,.78,.89);
       turn.push(z*t,-z*t*.35,-x*t+(y-.81*h)*t*.35);
+      const hand=smooth(z,.07,.184)*smooth(y,.68,.87)*(1-smooth(y,1.29,1.49));
+      lift.push(.008*hand,.044*hand,.017*hand);
     }
     g.morphTargetsRelative=true;
-    g.morphAttributes.position=[shift,turn].map(list=>new THREE.Float32BufferAttribute(list,3));
+    g.morphAttributes.position=[shift,turn,lift].map(list=>new THREE.Float32BufferAttribute(list,3));
     mesh.updateMorphTargets();
   }
   function source(id){
@@ -131,6 +135,7 @@ export function company(THREE, url) {
         }
         mesh.morphTargetInfluences[0]=.73*Math.sin(wave*1.35);
         mesh.morphTargetInfluences[1]=.76*Math.sin(wave*1.81)+.18*Math.cos(wave*3.64);
+        mesh.morphTargetInfluences[2]=id==="activist"||id==="neighbor"?Math.sin(wave*2.4)*.89:0;
       }
     }
     function dispose(){
@@ -141,5 +146,5 @@ export function company(THREE, url) {
     pose(0);
     return {body,pose,dispose,bones};
   }
-  return {spawn};
+  return {spawn,sky:url=>new RGBELoader().loadAsync(url)};
 }

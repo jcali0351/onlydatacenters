@@ -6,6 +6,16 @@ Serve the contents of `cms/cast/` at `cast/` beside the exported site.js. Keep b
 
 The people, robot designs, dozer, vehicle and hardware references were generated for this project in Meshy. The engineers, officer and Vesper carry skeletal walk and run clips. The other speakers and Morrow use procedural motion on their meshes. The reference equipment is illustrative. The interactive cutaways and power calculations still use the teaching models.
 
+## West campus
+
+Four connected halls share an operations spine. Choose a wing on the model or use the Hall A through D controls. Each new wing requires a utility package, construction and commissioning. One quarter elapses on commissioning. Financing is tied to the construction invoices. The district ledger includes the campus operating margin and the IT load delivered after cooling overhead. These are fictional scenario assumptions. The model compresses distances and equipment counts for play.
+
+The Inside camera opens a practice cutaway. Tripping bus B disconnects half the rack groups in this simplified, nonredundant circuit. The practice controls leave finance and the saved operating state unchanged.
+
+The desktop Cinematic setting uses higher resolution, a multisampled render target, depth-based ambient shading and a clipped reflection camera for wet streets near the ground. Balanced and mobile use the sky fallback. Three.js RGBELoader is distributed under the same license as GLTFLoader. Serve the HDR file with the other cast assets.
+
+The environment textures and sky are [CC0 assets from Poly Haven](https://polyhaven.com/license). Source pages include [Asphalt 02](https://polyhaven.com/a/asphalt_02), [Brown Mud 03](https://polyhaven.com/a/brown_mud_03), [Grass Ground](https://polyhaven.com/a/grass_ground), [Fir Tree 01](https://polyhaven.com/a/fir_tree_01), [Tree Small 02](https://polyhaven.com/a/tree_small_02) and [Kloofendal 48d Partly Cloudy Pure Sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).
+
 ## Campaign checks
 
 The first country to reach 100 engineering points wins. Competitors are simulated, with progress saved separately for each playable country. Switching countries opens an independent campaign. Research and the ending remain available after the result locks. Earlier saves keep their engineering achievements and begin with fresh opponents.

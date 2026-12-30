@@ -1295,6 +1295,39 @@ body:has(.dc-cinema[open]){overflow:hidden}
 .dc-campus3d .lab-model[aria-busy="true"]::after {content:"Loading model…";position:absolute;inset:45% auto auto 33%;color:white;background:#071625dd;padding:7px 12px;border-radius:8px}
 .dc-campus3d .lab-model [hidden]{display:none!important}
 .dc-campus3d .lab-tools label:has(:disabled){opacity:.46}
+.dc-campus3d .engineer .lab-tools [hidden],.dc-campus3d .ee .ee-pins [hidden]{display:none!important}
+.dc-campus3d .engineer .lab-tools .lab-fit{width:68px;font:600 15px system-ui}
+.dc-campus3d .ee .ee-maptools [aria-pressed="true"]{color:#8af6da;background:#144e5b}
+.dc-campus3d dialog.ee {
+  & .ee-west .ee-brief {margin:auto 0;padding-block:9px 24px}
+  & .ee-west .ee-brief h2 {font-size:clamp(25px,2.7vw,42px);line-height:1.05;letter-spacing:-.046em}
+  & .ee-west .ee-brief h3{font-size:20px;margin:18px 0 6px;color:#fff}
+  & .ee-west .ee-kicker {margin-top:16px;color:#8ad9ff}
+  & .ee-west .ee-brief p{font-size:14px;line-height:1.46;margin:12px 0}
+  & .ee-west .ee-pitches{margin:5px 0 12px}
+  & .ee-west .ee-bid{min-height:0;padding:10px 13px}
+  & .ee-west .ee-bid strong{font-size:15px}
+  & .ee-west .ee-bid small{font-size:13px;margin-top:2px}
+  & .ee-west .ee-cta {margin:14px 0 8px}
+  & .ee-west .ee-quiet,& button.ee-west-link{display:block;width:100%;font-weight:700;text-align:center;padding:12px;margin:6px 0}
+  & .ee-west-link,& .ee-west-action{color:#85dbff;border:1px solid #387faa;background:#123558}
+  & .west-label{font-size:12px;letter-spacing:.06em;font-weight:650;color:#afcce0;text-transform:uppercase}
+  & .west-meter{display:flex;gap:4px;margin-top:14px}
+  & .west-meter button{flex:1;font-size:12px;font-weight:700;color:#b9cfe0;background:#162f46;padding:8px 1px;border:0;border-top:3px solid #34516c;border-radius:4px}
+  & .west-meter button:hover,& .west-meter button[aria-pressed=true]{background:#205376;color:white}
+  & .west-score{display:flex;justify-content:space-between;padding:12px 0 0;font-size:13px;font-weight:680}
+  & .west-meter .live{color:#72ffd3;border-color:currentColor}
+  & .west-meter .active{color:#ffca7c;border-color:currentColor}
+  & .ee-west .ee-line{padding-block:7px}
+  & .ee-west .ee-sub{font-size:12px;line-height:1.42}
+  & .west-lenses{max-width:94vw;overflow-x:auto;scrollbar-width:none}
+}
+@media(max-width:790px),(max-aspect-ratio:24/25){
+  .dc-campus3d dialog.ee .west-lenses button{font-size:12px;padding-inline:7px;min-height:31px}
+  .dc-campus3d dialog.ee .ee-west .ee-brief{padding-bottom:18px}
+  .dc-campus3d dialog.ee .ee-west .ee-kicker{margin-top:9px}
+  .dc-campus3d dialog.ee .ee-west .ee-cta{position:sticky;bottom:9px;z-index:2;box-shadow:0 0 0 6px #0b1e30}
+}
 .dc-campus3d dialog.ee button.ee-follow {
   position:absolute;z-index:3;left:18px;bottom:222px;pointer-events:auto;
   font-weight:700;letter-spacing:-.01em;color:#dcf3ff;background:#081828df;

@@ -5,7 +5,7 @@ const vm=require("node:vm");
 const assert=require("node:assert/strict");
 const source=fs.readFileSync(path.join(__dirname,"../cms/campus3d.js"),"utf8");
 const model=source.slice(source.indexOf("  const PRESETS"),source.indexOf("  async function builder"));
-const api=vm.runInNewContext(model+"\n({REGIONS,DISTRICTS,newDistrict,cityResume,cityBook,boardMove,incident,councilVote,creditEngineer,engineering,researchMove,milestones,saveSlot,campusQuote,firstBuild,gridTrial})");
+const api=vm.runInNewContext(model+"\n({REGIONS,DISTRICTS,newDistrict,cityResume,cityBook,boardMove,incident,councilVote,creditEngineer,engineering,researchMove,milestones,saveSlot,campusQuote,firstBuild,gridTrial,campusWork,campusLedger})");
 const {REGIONS,DISTRICTS,newDistrict,cityResume,cityBook,boardMove,incident,councilVote,creditEngineer,engineering,researchMove,milestones,saveSlot}=api;
 function ok(s,a,i){assert.equal(boardMove(s,a,i),"",a+" "+i);milestones(s);}
 function start(id="us",deal=0,plan=0){
@@ -164,4 +164,31 @@ console.log("PASS: all six contracts, financing, payroll, hearings, incident out
     assert.deepEqual(clone(s),s);
   }
   console.log("PASS: street damage, repairs, injuries, lost capacity and pre-damage saves in three regions");
+}
+
+{
+  const {campusWork,campusLedger}=api;
+  for(const id of Object.keys(REGIONS))for(const power of ["grid","local"])for(const cool of ["liquid","dry"]){
+    const s=newDistrict(id),mw=power==="local"&&cool==="dry"?241:250;
+    const play=()=>assert.equal(campusWork(s,power,cool),"");
+    assert.ok(campusWork(s,"solar","liquid"));assert.equal(s.phase,"plan");
+    for(let n=0;n<4;n++){
+      play();
+      assert.equal(s.campus.step,1);assert.equal(cityBook(s).live,n*mw);
+      assert.deepEqual(cityResume(JSON.stringify(s),id),s);
+      s.hold=1;assert.ok(campusWork(s,power,cool));s.hold=0;
+      play();assert.equal(s.campus.step,2);assert.equal(cityBook(s).live,n*mw);
+      play();assert.equal(s.campus.step,0);assert.equal(s.campus.online,n+1);
+      const ledger=campusLedger(s.campus);
+      assert.ok(ledger.draw<=ledger.feed*(n+1));assert.equal(ledger.financed,(n+1)*ledger.perWing);
+      assert.equal(cityBook(s).live,(n+1)*mw);assert.equal(s.quarter,n+1);assert.equal(s.won,n===3);
+      assert.deepEqual(cityResume(JSON.stringify(s),id),s);
+    }
+    const final=JSON.stringify(s);assert.ok(campusWork(s,power,cool));assert.equal(final,JSON.stringify(s));
+    const bad=JSON.parse(final);bad.campus.step=2;assert.equal(cityResume(JSON.stringify(bad),id).phase,"plan");
+    const old=start(id);assert.ok(campusWork(old,power,cool));councilVote(old,0);
+    const prior=old.lots.join();assert.equal(campusWork(old,power,cool),"");assert.equal(prior,old.lots.join());
+    assert.equal(old.campus.flagship,false);assert.equal(milestones(old),false);
+  }
+  console.log("PASS: 12 hyperscale designs, 4 construction phases, power limits, permits, saves and existing districts");
 }

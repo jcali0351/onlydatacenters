@@ -1,0 +1,36 @@
+<main id="main" class="careers-board">
+  <section class="cb-intro" aria-labelledby="cb-title">
+    <div class="cb-wrap">
+      <div class="cb-heading">
+        <div class="cb-label"><i></i> Careers</div>
+        <h1 id="cb-title">Data center <em>jobs</em></h1>
+        <p>Find work building, powering and running data centers. Apply directly with the employer.</p>
+        <a href="/careers.html">Explore career paths <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cb-graphic">
+        <div class="cb-track" aria-hidden="true"></div>
+        <div class="cb-counters">
+          <div><strong id="cb-total">—</strong>Openings</div>
+          <div><strong id="cb-employers">—</strong>Employers</div>
+        </div>
+        <p id="cb-fresh">Checking employer listings…</p>
+      </div>
+    </div>
+  </section>
+  <section class="cb-wrap cb-results" aria-label="Search jobs">
+    <form id="cb-filters" role="search">
+      <label class="cb-search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input aria-label="Search jobs, skills or locations" id="cb-q" type="search" placeholder="Job title, employer or location" autocomplete="off"></label>
+      <label><span class="cb-sr">Field</span><select id="cb-group"><option value="">All fields</option></select></label>
+      <label><span class="cb-sr">Employer</span><select id="cb-company"><option value="">All employers</option></select></label>
+      <button type="reset">Clear</button>
+    </form>
+    <div class="cb-sort"><h2 id="cb-status" aria-live="polite">Open positions</h2>
+      <select aria-label="Sort listings" id="cb-order"><option value="new">Newest first</option><option value="title">Job title</option><option value="employer">Employer</option></select>
+    </div>
+    <noscript>Enable JavaScript to filter the job listings or visit the <a href="/careers.html">career guide</a>.</noscript>
+    <div id="cb-jobs"></div>
+    <button type="button" id="cb-more" hidden>Show more jobs</button>
+    <p class="cb-method">Listings come from public employer boards on Ashby, Greenhouse and Workable. Dates refer to the original posting. Salary ranges appear when an employer supplies an annual USD range. Check the employer’s page for current availability and terms.</p>
+  </section>
+</main>

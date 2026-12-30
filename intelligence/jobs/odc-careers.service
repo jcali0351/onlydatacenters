@@ -1,0 +1,25 @@
+[Unit]
+Description=Read public employer boards into the ODC Matrix careers snapshot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=odcjobs
+Group=odcjobs
+StateDirectory=odc-jobs
+StateDirectoryMode=0755
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/odc-jobs/refresh.py /var/lib/odc-jobs/openings.json
+UMask=0022
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=192M
+TimeoutStartSec=480

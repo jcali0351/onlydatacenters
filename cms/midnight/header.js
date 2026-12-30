@@ -14,6 +14,14 @@
     if (!bar) return;
     const menu = bar.querySelector("#menu"), toggle = bar.querySelector(".menu-btn");
     if (!menu || !toggle) return;
+    // The CMS reconstructs the drawer on load. Restore the board after that pass.
+    if (!menu.querySelector('a[href="/jobs/"]')) {
+      const careers = document.createElement('a');
+      careers.href = '/jobs/';
+      careers.textContent = 'Careers';
+      if (location.pathname === '/jobs/') careers.setAttribute('aria-current','page');
+      menu.prepend(careers);
+    }
     const close = () => {
       menu.classList.remove("open");
       toggle.setAttribute("aria-expanded","false");

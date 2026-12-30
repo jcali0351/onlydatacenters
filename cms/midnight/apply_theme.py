@@ -360,6 +360,7 @@ def build(src,output,qa):
         art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"".join("\n"+(HERE/f).read_text(encoding="utf8") for f in ("cards/cards.css","numbers/numbers.css","motion.css"))).encode()
         art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()
         art["style.css"]+=b"\n"+(HERE/"signals.css").read_bytes()
+        art["style.css"]+=b"\n"+(HERE/"jobs"/"hero.css").read_bytes()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
@@ -373,6 +374,9 @@ def build(src,output,qa):
         runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
         add_film=runpy.run_path(str(HERE/"films"/"collection.py"))["catalog"](art,key)
         tools_page=runpy.run_path(str(HERE/"tools"/"build.py"))["build"](z,art,key)
+        careers=runpy.run_path(str(HERE/"jobs"/"build.py"))
+        jobs_page=careers["build"](z.read("calculators.html").decode("utf8"),art,key)
+        sample.add("jobs/index.html")
         sample.add("tools.html")
         sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
         if "sitemap-pages.xml" in z.namelist():
@@ -380,6 +384,7 @@ def build(src,output,qa):
             entries="".join('<url><loc>https://odcmatrix.com/studio/'+n+'</loc></url>\n'
                             for n in ("index.html","arcade.html","engineer.html"))
             entries+='<url><loc>https://odcmatrix.com/tools.html</loc></url>\n'
+            entries+='<url><loc>https://odcmatrix.com/jobs/</loc></url>\n'
             art["sitemap-pages.xml"]=exact(pages,"</urlset>",entries+"</urlset>").encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
         pat=re.compile(r'(<a class="brand tc-brand"[^>]*>\s*)<img [^>]*>')
@@ -404,10 +409,11 @@ def build(src,output,qa):
             intro=json.loads((HERE/"intro.i18n.json").read_text(encoding="utf8"))
             figures=intro_figures(z)
             why_page=why_matter(z.read("index.html").decode("utf8"),z)
-            for name in [*z.namelist(), "tools.html"]:
+            generated={"tools.html":tools_page,"jobs/index.html":jobs_page}
+            for name in [*z.namelist(), *generated]:
                 if name in art or name.endswith("/"):
                     continue
-                data=tools_page.encode() if name=="tools.html" else z.read(name)
+                data=generated[name].encode() if name in generated else z.read(name)
                 if name.endswith(".html"):
                     counts[0]+=1
                     page=data.decode("utf8")
@@ -435,6 +441,7 @@ def build(src,output,qa):
                     if 'class="brand tc-brand"' in page:
                         nav=links.replace('href="tools.html"', 'href="tools.html" aria-current="page"') if name=="tools.html" else links
                         page=exact(page,'<button class="menu-btn"',nav+'<button class="menu-btn"')
+                        page=careers["navigation"](page,name)
                         # Paint the background before the first stylesheet request finishes.
                         page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#080f1c">\n  <style>html{color-scheme:dark;background:#071729;color:#fff}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page

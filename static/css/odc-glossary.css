@@ -1,0 +1,173 @@
+/* GLOSSARY-001. Self-contained visual field guide; no shared shell rules. */
+main > section.band.html-block:has(.odc-glossary) {padding-block-start:clamp(14px,2vw,28px)}
+.odc-glossary {
+  --og-ink:#edf7ff; --og-muted:#afc3d4; --og-blue:#52d8ff; --og-line:#263d50;
+  --og-bg:#07111d; --og-panel:#102132;
+  box-sizing:border-box; color:var(--og-ink); background:var(--og-bg);
+  border:1px solid var(--og-line); border-radius:22px; overflow:hidden;
+  padding:clamp(14px,3vw,36px); margin:1rem auto 2rem;
+  font-family:inherit; line-height:1.5;
+  position:relative; isolation:isolate;
+}
+.odc-glossary *, .odc-glossary *::before, .odc-glossary *::after {box-sizing:border-box}
+.odc-glossary [hidden] {display:none!important}
+.odc-glossary .odc-glossary-hero {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.36fr);
+  align-items:center;gap:1.4rem;position:relative;overflow:hidden;
+  margin:0 0 1.8rem;padding:clamp(22px,4.4vw,50px);
+  border:1px solid #345164;border-radius:16px;
+  background:
+    radial-gradient(ellipse at 83% 35%,rgba(16,178,222,.17),transparent 54%),
+    linear-gradient(110deg,#14293c,#0e1c2b 52%,#0a1723);
+}
+.odc-glossary .odc-glossary-hero::before{
+  content:"";position:absolute;inset:0;opacity:.19;pointer-events:none;
+  background-image:linear-gradient(#47718a 1px,transparent 1px),
+      linear-gradient(90deg,#47718a 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(90deg,transparent,#000);
+}
+.odc-glossary-hero-copy,.odc-glossary-scope {position:relative}
+.odc-glossary .odc-glossary-hero .dc-kicker {
+  color:#6ce2ff;text-transform:uppercase;font-size:.76rem;letter-spacing:.18em;
+  font-weight:800;margin:0 0 .6rem;
+}
+.odc-glossary .odc-glossary-hero h1 {
+  color:var(--og-ink);font-size:clamp(2.4rem,6vw,4.7rem);font-weight:800;
+  letter-spacing:-.05em;line-height:1;margin:0 0 .8rem;
+}
+.odc-glossary .odc-glossary-hero .dc-lead{
+  color:#c3d7e6;max-width:60ch;font-size:clamp(1rem,1.8vw,1.25rem);margin:0;
+}
+.odc-glossary-scope{
+  display:grid;gap:.1rem;border-left:1px solid #446b80;padding-left:1.5rem;
+  color:#bad5e5;font-size:.7rem;letter-spacing:.11em;font-weight:700;
+}
+.odc-glossary-scope strong {
+  color:#87eaff;font-size:clamp(3.2rem,8vw,5.75rem);
+  line-height:1.09;font-weight:750;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 28px #29bde338;
+}
+.odc-glossary .odc-glossary-scope p{
+  color:#a9bdcc;font-size:.8rem;letter-spacing:0;margin:.35rem 0 0;font-weight:500;
+}
+.odc-glossary .odc-glossary-controls{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;
+  margin-bottom:1.2rem;
+}
+.odc-glossary-search label {
+  display:block;color:var(--og-muted);font-size:.75rem;text-transform:uppercase;
+  letter-spacing:.12em;font-weight:750;margin:0 0 .4rem;
+}
+.odc-glossary-searchbox{
+  display:flex;gap:.45rem;background:#102032;border-radius:10px;
+  border:1px solid #3b5367;padding:5px;
+}
+.odc-glossary .odc-glossary-searchbox input{
+  background:transparent!important;border:0!important;min-width:0;width:100%;
+  color:var(--og-ink)!important;font-size:1rem;font-family:inherit;padding:.65rem .75rem;
+  border-radius:7px;line-height:1.3;box-shadow:none;
+}
+.odc-glossary-searchbox input::placeholder{color:#87a0b5}
+.odc-glossary button {
+  color:var(--og-ink);background:#172b3d;border:1px solid #435d70;
+  border-radius:7px;padding:.62rem .9rem;font-family:inherit;font-weight:600;font-size:.85rem;line-height:1.24;
+  cursor:pointer;min-height:44px;white-space:normal;
+}
+.odc-glossary button:disabled{opacity:.70;cursor:not-allowed}
+.odc-glossary button:not(:disabled):hover{background:#25425a;border-color:#74d9f2}
+.odc-glossary :is(button, input, a):focus-visible{
+  outline:3px solid #7ce8ff;outline-offset:2px;
+}
+.odc-glossary .odc-glossary-motion{
+  align-self:end;min-height:54px;display:inline-flex;align-items:center;justify-content:center;
+  gap:.6rem;
+}
+.odc-glossary .odc-glossary-motion::before{
+  content:"";display:inline-block;width:12px;height:14px;
+  border-left:4px solid #71d7fa;border-right:4px solid #71d7fa;
+}
+.odc-glossary-motion[aria-pressed="true"]::before{border:0;border-left:11px solid #71d7fa;border-top:7px solid transparent;border-bottom:7px solid transparent;width:0;height:0}
+.odc-glossary-filters{display:flex;gap:.5rem;flex-wrap:wrap;grid-column:1/-1}
+.odc-glossary .odc-glossary-filter[aria-pressed="true"]{
+  background:#1b4760;color:#fff;border-color:#62d9ff;
+  box-shadow:inset 0 0 0 1px #62d9ff40;
+}
+.odc-glossary-filter span{color:#b6d3e6;font-size:.74em;margin-left:.24rem;font-variant-numeric:tabular-nums}
+.odc-glossary #odc-glossary-status{
+  color:#b8d2e1;font-size:.88rem;grid-column:1/-1;margin:0;
+}
+.odc-glossary-index{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+  border-top:1px solid var(--og-line);border-bottom:1px solid var(--og-line);
+  padding:.65rem 0;margin:0 0 1.3rem;
+}
+.odc-glossary-index>span{font-size:.65rem;font-weight:800;letter-spacing:.12em;color:#97b1c5}
+.odc-glossary .ai-gloss-nav{display:flex;flex-wrap:wrap;gap:.2rem;margin:0}
+.odc-glossary .ai-gloss-nav a{
+  display:inline-grid;place-items:center;width:35px;min-height:44px;
+  border:1px solid transparent;background:transparent;color:#bde8ff;
+  padding:0;text-decoration:none;font-family:inherit;font-size:.87rem;line-height:1;font-weight:700;border-radius:7px;
+}
+.odc-glossary .ai-gloss-nav a:hover{background:#183347;border-color:#355e74;color:#f1fbff}
+.odc-glossary .odc-glossary-grid{
+  margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  align-items:stretch;padding:0;background:none;
+}
+.odc-glossary .odc-glossary-card{
+  min-width:0;display:flex;flex-direction:column;gap:0;overflow:hidden;
+  background:linear-gradient(145deg,#14273a,#0d1c2c 65%);
+  border:1px solid #30495d;border-radius:14px;padding:17px;
+  box-shadow:0 5px 15px #0003;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.odc-glossary .odc-glossary-card:hover{
+  border-color:#4b849d;box-shadow:0 7px 20px #0005,0 0 0 1px #63d8ff16;
+}
+.odc-glossary .ai-gloss dt{
+  font-size:clamp(1.14rem,1.8vw,1.4rem);font-weight:790;line-height:1.25;
+  color:var(--og-ink);letter-spacing:-.025em;margin:0 0 .4rem;
+  overflow-wrap:anywhere;scroll-margin-top:160px;min-height:1.2em;
+}
+.odc-glossary .ai-gloss dd{color:var(--og-muted);line-height:1.58;margin:0;min-width:0;display:flex;flex-direction:column;flex:1}
+.odc-glossary-meta {display:flex;justify-content:space-between;gap:.4rem;align-items:baseline;margin:0 0 .8rem;color:#acd3e5;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.odc-glossary-meta>span:last-child{color:#9caebd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.odc-glossary-figure{
+  aspect-ratio:5/3;margin:0 0 .85rem;padding:0;width:100%;overflow:hidden;
+  background:#081421;border:1px solid #30495c;border-radius:9px;
+  position:relative;isolation:isolate;
+}
+.odc-glossary:not([data-glossary-ready]) .odc-glossary-figure{display:none}
+.odc-glossary-figure svg{display:block;width:100%;height:100%;overflow:hidden}
+.odc-glossary-figure:not(.is-active) svg * {animation-play-state:paused!important}
+.odc-glossary .odc-glossary-definition{
+  color:#d1e0ea;font-size:.91rem;margin:0;line-height:1.62;overflow-wrap:anywhere;
+}
+.odc-glossary .odc-glossary-empty{
+  padding:2rem;background:#14283b;border:1px dashed #48677a;border-radius:12px;
+  text-align:center;color:#dbeef8;
+}
+@media(min-width:1500px){.odc-glossary .odc-glossary-grid{gap:19px}}
+@media(max-width:1040px){.odc-glossary .odc-glossary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .odc-glossary{border-radius:12px;padding:12px;margin:0 auto 1.25rem}
+  .odc-glossary .odc-glossary-hero{grid-template-columns:1fr;gap:1.2rem;padding:20px}
+  .odc-glossary-scope{border-left:0;border-top:1px solid #446b80;padding:.8rem 0 0;gap:.1rem .65rem;grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .odc-glossary-scope>span:first-child,.odc-glossary-scope>p{grid-column:1/-1}
+  .odc-glossary-scope>strong{font-size:3.3rem}
+  .odc-glossary-scope>span:nth-child(3){font-size:.7rem}
+  .odc-glossary-scope>p{margin:0!important}
+  .odc-glossary .odc-glossary-controls{grid-template-columns:minmax(0,1fr)}
+  .odc-glossary .odc-glossary-motion{justify-self:start;min-height:44px}
+  .odc-glossary .odc-glossary-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .odc-glossary .odc-glossary-card{padding:15px}
+  .odc-glossary .odc-glossary-index{gap:.35rem}
+  .odc-glossary .ai-gloss-nav a{width:31px}
+}
+html[data-motion="off"] .odc-glossary *, html[data-motion="off"] .odc-glossary *::before, html[data-motion="off"] .odc-glossary *::after {
+  animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .odc-glossary *, .odc-glossary *::before,.odc-glossary *::after{
+    animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important;
+  }
+}

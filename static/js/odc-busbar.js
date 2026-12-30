@@ -740,7 +740,7 @@
 // DOT-004 · shared ODC Matrix command center
 if (window.top === window && !document.querySelector('odc-dot')) {
   const dotScript = document.createElement('script');
-  dotScript.src = '/static/dot/odc-dot.js?v=008';
+  dotScript.src = '/static/dot/odc-dot.js?v=011';
   dotScript.async = true;
   document.head.append(dotScript);
 }

@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "logos")
 SITE = os.path.join(ROOT, "data", "site")
 S2 = "https://www.google.com/s2/favicons?domain={}&sz=64"
-UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com)"
+UA = "OnlyDataCentersBuilder/1.0 (https://odcmatrix.com)"
 
 def norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())

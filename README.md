@@ -1,7 +1,7 @@
 # ODC Matrix
 
 Every data center we can find, and the giant AI campuses being built, on one map:
-https://onlydatacenters.tenshisystems.com (a native Tenshi CMS site, template `only-data-centers`).
+https://odcmatrix.com (a native Tenshi CMS site, template `only-data-centers`).
 
 ## Rebuild the catalogue
 1. `python tools/osm_dc.py` - every OpenStreetMap data center worldwide (QLever) -> data/raw/osm.json

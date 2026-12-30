@@ -494,3 +494,11 @@ zum Prüfen bestehender und geplanter Standorte in der Nähe
 Studierende & Macher
 zum Lernen vom Umspannwerk bis ins Server-Rack
 Kostenlos, offen und mit öffentlichen Quellen belegt.
+Standorte vergleichen
+Leitfäden & Tools
+Standorte
+Schnellvergleiche
+Vergleichslink kopieren
+CSV herunterladen
+In meinem Vergleich speichern
+Geteilter Vergleich wird angezeigt.

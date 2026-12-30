@@ -8,7 +8,7 @@ import json, os, re, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "raw", "ctx")
 os.makedirs(OUT, exist_ok=True)
-UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com)"
+UA = "OnlyDataCentersBuilder/1.0 (https://odcmatrix.com)"
 PRE = """PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>

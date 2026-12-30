@@ -11,7 +11,7 @@ import conduit
 import circuit
 import rack
 from wave13 import atlas
-from conduit import sitemap_page
+from conduit import sitemap_page, footer_page
 
 
 def lines(code):
@@ -90,7 +90,7 @@ def static_page(page, name):
                       lambda m: conduit.bar(path, localized=True), page, count=1, flags=re.S)
     if n != 1:
         raise ValueError('Unexpected masthead on ' + name)
-    return sitemap_page.footer_link(page.replace('</head>', conduit.head(path) + '</head>', 1))
+    return footer_page.enhance(sitemap_page.footer_link(page.replace('</head>', conduit.head(path) + '</head>', 1)))
 
 
 def studio(art):
@@ -107,14 +107,14 @@ def studio(art):
             page = re.sub(r'(<div class="brand">)<a.*?</a>', r'\1', page, count=1, flags=re.S)
         page = page.replace('</head>', conduit.head(path) + '</head>', 1)
         page = re.sub(r'<body[^>]*>', lambda m: m[0] + conduit.bar(path), page, count=1)
-        art[key] = sitemap_page.footer_link(page).encode()
+        art[key] = footer_page.enhance(sitemap_page.footer_link(page)).encode()
 
 
 def collect(art, source):
     art['studio/circuit.html'] = sitemap_page.footer_link(circuit.render().decode('utf8')).encode('utf8')
     art['studio/rack.html'] = sitemap_page.footer_link(rack.render().decode('utf8')).encode('utf8')
-    art[atlas.PAGE] = sitemap_page.footer_link(atlas.render().decode('utf8')).encode('utf8')
-    art[sitemap_page.PAGE] = sitemap_page.render()
+    art[atlas.PAGE] = footer_page.enhance(sitemap_page.footer_link(atlas.render().decode('utf8'))).encode('utf8')
+    art[sitemap_page.PAGE] = footer_page.enhance(sitemap_page.render().decode('utf8')).encode('utf8')
     # Retain new export rows while applying audited fields to the known devices.
     original = json.loads(source.read('dc/ai/chips.json'))
     audited = json.loads((ROOT / 'data/site/ai/chips.json').read_bytes())

@@ -169,8 +169,9 @@ def head(path):
 
 def engine(html, path):
     """Finish an HTML document after its route-specific renderer has supplied its content."""
+    from .footer_page import enhance
     if 'id="odc-busbar"' in html:
-        return html
+        return enhance(html)
     route = ROUTES[normalized(path)]
     original = unescape(re.search(r'<title>(.*?)</title>', html, re.S)[1]).split(" | ")[0]
     title = route.name
@@ -202,7 +203,7 @@ def engine(html, path):
         body = body.replace('</h1>', f'</h1><p>{desc}</p>', 1)
     if '@@BUSBAR@@' not in body:
         raise ValueError(f"Missing shared header on {path}")
-    return before + body.replace('@@BUSBAR@@', bar(path), 1)
+    return enhance(before + body.replace('@@BUSBAR@@', bar(path), 1))
 
 
 def sitemap():

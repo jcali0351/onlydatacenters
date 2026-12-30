@@ -1,6 +1,6 @@
-# Wave 7A | Statute, tariff and covenant
+# Wave 7B | Statute, tariff and covenant
 
-This review branch contains the data layer and deterministic calculators. It registers no public routes. Run from this directory with Python 3.12, SQLite with JSON support and pytest.
+This review branch contains the data layer and deterministic calculators. Its two case studies are restricted to private preview until the source and compatibility review is complete. Run from this directory with Python 3.12, SQLite with JSON support and pytest.
 
 ```sh
 python -m pytest -q tests/test_wave7_legal.py
@@ -18,6 +18,14 @@ The optional `--check-sources` flag checks direct HTTPS responses against a clos
 
 ## Integration
 
-The actual staging baseline has text facility keys and migrations through 003. Wave 7A owns six new tables and leaves facilities, event history, capex, the MCP registry and earlier migrations alone. A missing intermediate release must be reconciled before public cutover. The models return screening estimates. Emissions scenarios alone cannot establish a permit obligation. Keep request letters local. Only approved public model inputs and summaries belong in the exhibit ledger. Its digest verifies content integrity, not authorship.
+The current staging baseline has text facility keys and migrations through 005. Wave 7A owns six new tables and leaves facilities, event history, capex, the MCP registry and earlier migrations alone. A missing intermediate release must be reconciled before public cutover. The models return screening estimates. Emissions scenarios alone cannot establish a permit obligation. Keep request letters local. Only approved public model inputs and summaries belong in the exhibit ledger. Its digest verifies content integrity, not authorship.
 
 Structured public-record synthesis and deterministic engineering/fiscal modeling for informational use—not formal legal advice or representation. Verify all figures against the cited primary docket or statute.
+
+## Case studies on staging
+
+Keep the engine snapshot separate from the examples database. Mount wave7.routers.wave7_legal.router in a private preview alongside Wave 4. Set ODC_PREVIEW=1 and ODC_LEGAL_STUDY_DB to the isolated examples path. Never point this setting to an engine database. The router refuses a mixed study database. With preview disabled, only reviewed rows from ODC_DB_PATH may be selected.
+
+The study screens are /legal/tariffs and /tools/fiscal-ledger. POST requests to /api/v1/legal/tariffs/simulate and /api/v1/legal/fiscal-ledger are stateless calculations. Both use user-entered prices and planning horizons instead of pricing real contracts. The fiscal study keeps property on the rolls after a contract exit and shows steady-load energy intensity. No public tax rates are inferred. The review compares power costs under the same local tax assumptions.
+
+Run python -m pytest -q tests for the model checks. With the staging instance connected to port 18809, run python tests/browser_studies.py for phone and desktop controls, sharing, threshold, chart, document and paper checks. Use pypdf, Playwright and Edge. No public deployment is included.

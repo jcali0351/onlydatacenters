@@ -263,6 +263,8 @@ def top_words(name, data, words):
     if len(same)<len(words["same"]):
         print("Not translated ("+code+"):",sorted(set(words["same"])-set(same)))
     known["t"]={**dict(zip(words["en"],words[code])),**same,**known["t"]}
+    # "fix": the site's own lines that put two figures in another order than the English (cms/i18n.js fills them in English order)
+    known["t"].update({en:line for en,line in words.get("fix",{}).get(code,{}).items() if en in known["t"]})
     return json.dumps(known,ensure_ascii=False,separators=(",",":")).encode()
 
 def why_words(name, data, words, page):

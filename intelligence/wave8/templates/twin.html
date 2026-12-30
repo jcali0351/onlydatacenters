@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure atlas | ODC Matrix</title>
+<link rel="icon" href="/wave3/odc-still.png">
+<link rel="stylesheet" href="/wave3/style.css?v=38">
+<link rel="stylesheet" href="/wave8/twin.css">
+<script defer src="/wave8/wave8-twin-gl.js"></script>
+<script defer src="/wave8/wave8-twin.js"></script>
+</head>
+<body class="twin">
+<header>
+<a class="brand" href="/"><picture><img src="/wave3/odc-still.png" width="1224" height="189" alt="ODC Matrix"></picture></a>
+<div class="domains"><a href="/intel/globe">Atlas</a><a href="/tools.html#library">Tools</a><a href="/live/grid">Live grid</a><a href="/policy/moratoriums">Policy</a><a href="/jobs/">Careers</a></div>
+<button id="share">Copy view ↗</button>
+</header>
+<main>
+<section id="deck">
+<div class="hud">
+<div><small>Global infrastructure</small><h1>Capacity atlas</h1></div>
+<div class="tabs"><button id="globe" aria-pressed="true">Globe</button><button id="map" aria-pressed="false">Map</button></div>
+</div>
+<div id="viewport">
+<canvas id="world" tabindex="0" aria-label="Interactive map. Drag to turn, use arrow keys to pan and plus or minus to zoom. Select a point to inspect it. The list provides keyboard access."></canvas>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Reset camera">◎</button></div>
+<div class="readout"><span id="engine"></span><output id="coordinates"></output></div>
+<div id="hint" role="status">Loading the atlas…</div>
+</div>
+<div class="axis">
+<div><strong id="date">2026</strong><span id="basis"></span></div>
+<div class="scrub"><input id="year" type="range" min="2020" max="2032" value="2026" step="1" aria-label="Capacity year">
+<div class="ticks"><button>2020</button><button>2023</button><button>2026</button><button>2029</button><button>2032</button></div></div>
+</div>
+<div id="totals"><div><small>Mapped sites</small><b id="total">—</b></div><div><small>MW records</small><b id="known">—</b></div><div><small>Operating</small><b id="active">—</b></div><div><small>Building / planned</small><b id="plan">—</b></div></div>
+</section>
+<aside>
+<div class="bar"><h2>Explore</h2><span id="matching"></span></div>
+<label class="search"><input type="search" id="query" placeholder="Find a city or site" aria-label="Filter by city or site"><kbd>/</kbd></label>
+<div id="layers"></div>
+<label id="recorded"><input type="checkbox" id="only"> Show only sites with MW records</label>
+<div id="chips"></div>
+<div id="focus" aria-live="polite"><small>Site details</small><h3>Choose a point</h3><p>Zoom in or select a name below to inspect a location.</p></div>
+<details id="drawer" open><summary>Matching records</summary>
+<div id="results" aria-label="Matching records" tabindex="0"><div id="spacer"></div><div id="rows"></div></div>
+</details>
+<details id="methods"><summary>Coverage and method</summary>
+<p>Locations show catalog coverage. They do not establish when a site opened. The year control changes capacity readings only. Bright cores identify sites with an annual record. Blue rings indicate construction or prospective capacity.</p>
+<p>Plant, network and policy markers use the current catalog regardless of the year selected. They imply neither a physical connection nor a jurisdiction boundary. Markers can coincide. Use the list to choose among them.</p>
+<p>Daylight follows the current UTC time using the <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA solar position equations</a>. Pan to refresh it. The compatibility view uses simplified shading.</p>
+<a href="/live/pipeline">See annual source records ↗</a></details>
+</aside>
+</main>
+</body>
+</html>

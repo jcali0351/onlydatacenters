@@ -1,4 +1,4 @@
-# Wave 8A · Planetary twin staging
+# Wave 8B · Planetary twin staging
 
 Run these commands inside this folder using Python 3.12 and a **separate SQLite backup** with facilities(id,lat,lon). The tool never needs the production database.
 
@@ -23,3 +23,11 @@ Missing values have distinct wire encodings. MW uses NaN, radar and price use -3
 The initial employer selection adapts the [LastRoundAI ATS directory](https://github.com/fyrosofttech/lastroundai-hiring-data/tree/main/ats-directory) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The selection was filtered, grouped, checked against public employer endpoints and extended with other providers. Agency entries and the single-page structured data source require independent confirmation. A working response is not an endorsement or legal determination.
 
 The models implement the supplied scenarios and separate the user-defined coefficients from measured facts. See [ACI 360](https://www.concrete.org/portals/0/files/pdf/previews/360r-10web.pdf) for factors outside the footprint illustration and [NASA thermal design notes](https://ntrs.nasa.gov/citations/20230001953) for thermal balance. No simulation grants approval for field installation.
+
+## Private atlas preview
+
+Use a private working copy with the earlier Wave 4 pipeline, Wave 5 layers and migration 008. Run `python -m wave8.scripts.build_twin /path/to/copy.db /path/to/new/folder` from the package parent. Set ODC_TWIN_RELEASE to the completed directory and mount wave8.routers.twin.router alongside Wave 3. The published projection excludes enrichment and private fields. A missing reading is distinct from zero. Location coverage stays fixed when scrubbing the annual MW series. The public pipeline supplies annual data between 2022 and 2030. Subsequent years after 2026 are scenarios. Power, network and policy locations are catalog markers. They imply no verified collocation rights or interconnects.
+
+Visit /twin through private staging. The 1, 3, 4 and 9 keys control populated layers. Other sensor overlays, parcel geometry and the separate orbital and evidence studies are pending. Solar shading follows the NOAA equations linked in the method notes. The map stays idle until a state change and handles devices without WebGL 2 through a 2D renderer. It reads Wave 3's land, logo and font assets.
+
+For the staging check, use Playwright and Edge. Forward the private preview to loopback port 18809 and run `python tests/browser_twin.py` from this directory. Test data for graphics load exists only in a separate browser canvas. An RTX 4070 ran the 1080 by 540 synthetic 100,000 point renderer at 59.9 FPS over 75 measured frames. Renderer CPU was 0.037 percent over a 4.01 second idle sample on the actual atlas. These machine-specific observations do not include live satellite, parcel or alert overlays.

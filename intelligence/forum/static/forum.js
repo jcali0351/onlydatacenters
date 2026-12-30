@@ -49,7 +49,7 @@ function connect(button,note,box){
       const PK=window.PublicKeyCredential;
       if(!PK?.parseCreationOptionsFromJSON||!PK?.parseRequestOptionsFromJSON)
         throw Error('A current browser with passkey support is required to submit.');
-      const values=box?{mode:'reply',topic:box.closest('article').id,body:box.value.trim()}:{mode:'register'};
+      const values=box?{mode:'reply',topic:box.closest('article').id,body:box.value.trim()}:{mode:'register',owner:button.id==='enroll'};
       note.textContent='Requesting a passkey…';
       const {token,options}=await send('options',values);
       const result=box?await navigator.credentials.get({publicKey:PK.parseRequestOptionsFromJSON(options)}):
@@ -66,7 +66,7 @@ function connect(button,note,box){
           if(!file||file.size>100)throw Error('Select your private invitation file first.');
           const invitation=(await file.text()).trim();
           const owner=await send('register',{token,credential,invitation});
-          if(owner.moderator)note.textContent='Moderator enrolled. Use this passkey to open the queue.';
+          if(owner.moderator)note.textContent='Moderator enrolled. Welcome, Tenshi. Use this passkey to open the queue.';
           document.querySelector('#invite').value='';
           return;
         }
@@ -123,4 +123,8 @@ async function review(button,action,reply,card){
 }
 const reviewButton=document.querySelector('#review');
 reviewButton.onclick=()=>review(reviewButton,'queue');
-if(location.hash==='#moderation')document.querySelector('#moderation').open=true;
+if(['#moderation','#setup'].includes(location.hash)){
+  document.querySelector('#moderation').open=true;
+  if(location.hash==='#setup')document.querySelector('#setup').open=true;
+  document.querySelector('#moderation').scrollIntoView();
+}

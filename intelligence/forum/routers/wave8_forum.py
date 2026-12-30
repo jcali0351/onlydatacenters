@@ -64,7 +64,7 @@ def card(row):
         '</span><div><strong>'+NAMES[i]+'</strong> <small>Example</small><p>'+escape(message)+'</p></div></div>'
         for i,message in EXAMPLES[row['slug']])+'</details>'
     if row['slug'] in ('radar','sag','cost','shift'):sample=sample.replace('<details ','<details open ')
-    replies=''.join('<blockquote><small>Reader '+r['handle']+' · '+r['posted']+' UTC</small><p>'+
+    replies=''.join('<blockquote><small>'+escape(r['handle'])+' · '+r['posted']+' UTC</small><p>'+
         escape(r['body'])+'</p><div class="stamp">SHA-256 '+r['digest']+'</div></blockquote>'
         for r in members.visible(row['slug']))
     action='<button type="button" data-post>Verify &amp; submit for review</button>' if members.enabled() else ''
@@ -105,11 +105,11 @@ def forum(channel='',q:str=Query('',max_length=96)):
     <nav aria-label="Channels">{links}</nav><div class="bar"><span><b>{len(rows)}</b> {'topic' if len(rows)==1 else 'topics'}</span><button id="print">Print archive</button></div>
     <section>{cards}</section>
     <details id="moderation"><summary>Moderator access</summary>
-      <p>Use the moderator passkey to review submissions. Each decision needs your approval.</p>
+      <p><strong>Tenshi · Moderator</strong> — Sign in with your passkey to review submissions.</p>
       <button id="review">Open review queue</button>
-      <details><summary>First-time setup</summary>
+      <details id="setup"><summary>First-time setup</summary>
       <label>Private moderator invitation <input type="file" id="invite" accept=".txt"></label>
-      <button id="enroll">Create moderator passkey</button></details>
+      <button id="enroll">Create passkey for Tenshi</button></details>
       <output id="review-note" aria-live="polite"></output><div id="queue"></div>
     </details><div class="copyright"><a href="https://tenshisystems.com">© 2027 · Design by Tenshi Systems</a></div></main></body></html>''',headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
     'Content-Security-Policy':"default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"})

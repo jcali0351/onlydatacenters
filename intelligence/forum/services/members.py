@@ -71,7 +71,7 @@ def issue(data):
     if mode=='register':
         key=''
         opt=generate_registration_options(rp_id=rp,rp_name='ODC Matrix',user_id=token.encode(),
-            user_name='Reader '+token[:10],timeout=90000,
+            user_name='Tenshi' if data.get('owner') is True else 'Reader '+token[:10],timeout=90000,
             authenticator_selection=AuthenticatorSelectionCriteria(
                 resident_key=ResidentKeyRequirement.REQUIRED,require_resident_key=True,user_verification=verified))
     elif mode in ('reply','moderate'):
@@ -122,7 +122,7 @@ def verify(data,mode):
                 if not isinstance(invite,str) or not hmac.compare_digest(sha256(invite.encode()).hexdigest(),expected):
                     raise HTTPException(403,'This moderator invitation is invalid.')
                 db.execute('INSERT INTO moderator VALUES(1,?)',(row['token'],))
-        return dict(member='Reader '+row['token'][:10],moderator='invitation' in data)
+        return dict(member='Tenshi' if 'invitation' in data else 'Reader '+row['token'][:10],moderator='invitation' in data)
     if mode=='moderate' and row['binding']!=moderation_binding(data):raise HTTPException(403,'Decision changed.')
     if mode=='reply' and not check_work(row['value'],data.get('nonce')):raise HTTPException(403,'Invalid work token.')
     if mode=='reply' and row['binding']!=binding(data):raise HTTPException(403,'The draft changed. Sign once more.')
@@ -163,7 +163,8 @@ def visible(topic,query=''):
     clause=' AND id IN (SELECT rowid FROM published WHERE published MATCH ?)' if words else ''
     params=[topic]+([' AND '.join('"'+w+'"*' for w in words)] if words else [])
     with database() as db:
-        return [dict(row) for row in db.execute("""SELECT id,substr(member,1,10) AS handle,body,digest,
+        return [dict(row) for row in db.execute("""SELECT id,CASE WHEN member=(SELECT member FROM moderator WHERE slot=1)
+            THEN 'Tenshi · Moderator' ELSE 'Reader '||substr(member,1,10) END AS handle,body,digest,
             datetime(created,'unixepoch') AS posted FROM replies WHERE status='published'
             AND topic=?"""+clause+' ORDER BY id DESC LIMIT 50',params)]
 

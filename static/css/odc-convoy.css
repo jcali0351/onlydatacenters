@@ -97,6 +97,27 @@ html body main.cv:has(#cv-atlas) {padding-block:0}
 .cv-actions button {min-height:46px}
 #cv-near {flex:auto}
 #cv-feedback:empty {display:none}
+#cv-lab {display:flex;align-items:center;flex-wrap:wrap;gap:14px 21px;margin-top:18px;
+  padding:16px 22px;border:1px solid var(--odc-rule);border-radius:13px;
+  background:linear-gradient(110deg,var(--odc-hover),var(--odc-pane) 65%)}
+#cv-lab svg {flex:none;color:var(--odc-on)}
+#cv-lab div {flex:1 1 270px}
+#cv-lab span {display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--odc-soft)}
+#cv-lab a {font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:42px}
+#cv-equipment {max-width:25ch}
+#cv-builder {background:var(--odc-on);border-radius:7px;text-decoration:none;padding:10px 15px;color:var(--odc-bg)}
+#cv-builder:hover {background:var(--odc-ink)}
+@media(prefers-reduced-motion:no-preference) {
+  [data-motion=on] #cv-lab:is(:hover,:focus-within) .cv-tray {animation:cv-dock 1.3s ease-in-out}
+  @keyframes cv-dock {50% {transform:translateY(10px)}}
+}
+@media(max-width:860px) {
+  #cv-lab {display:grid;grid-template-columns:auto 1fr;gap:8px 12px;padding:13px}
+  #cv-lab svg {width:55px}
+  #cv-equipment {grid-column:1/-1;max-width:none}
+  #cv-builder {justify-self:end}
+}
+@media print {#cv-lab {display:none}}
 #cv-register {padding:clamp(34px,4vw,65px) 0}
 .cv-fields {display:grid;grid-template-columns:1.2fr 1.05fr 1fr 1.07fr 1fr;gap:12px;margin:20px 0 13px}
 .cv-fields label,.cv-choices {color:var(--odc-soft);font-size:14px;font-weight:500}

@@ -1,0 +1,62 @@
+/* CIRCUIT connections in the shared equipment index and rack studies. */
+.cf-box {
+  --cf-glow:#54e7ce;
+  display:flex;align-items:center;flex-wrap:wrap;gap:15px 21px;
+  padding:16px clamp(14px,1.7vw,26px);margin:22px 0;
+  background:linear-gradient(112deg,var(--odc-hover),var(--odc-pane) 57%);
+  border:1px solid var(--odc-rule);border-radius:13px;
+  color:var(--odc-ink);font-size:15px;line-height:1.45
+}
+[data-theme=light] .cf-box {--cf-glow:#007666}
+.cf-art {width:122px;flex:none;color:var(--odc-on)}
+.cf-art svg {width:100%;height:auto;display:block}
+.cf-flow {stroke-dasharray:3 26}
+.cf-copy {flex:1 1 240px}
+.cf-copy strong {display:block;font-size:18px;line-height:1.22;letter-spacing:-.025em}
+.cf-copy span {display:block;max-width:62ch;margin-top:6px;color:var(--odc-soft);font-size:14px}
+.cf-actions,.cf-select,.cf-extra {
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 19px;
+  font-size:14px;font-weight:600
+}
+.cf-actions,.cf-art,.cf-copy,.cf-select,.cf-box a,.cf-select select {min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.cf-actions {max-width:min(100%,590px)}
+.cf-select {gap:6px 11px}
+.cf-select select {font:inherit;font-weight:500;color:var(--odc-ink);padding:7px 12px;background:var(--odc-bg);border:1px solid var(--odc-rule);border-radius:7px;max-width:min(100%,174px);min-height:42px}
+.cf-actions a,.cf-index,.cf-extra a,.cf-shortcuts a {
+  display:inline-flex;align-items:center;min-height:42px;color:var(--odc-on);text-underline-offset:4px
+}
+.cf-actions a.cf-launch {background:var(--odc-on);color:var(--odc-bg);padding:10px 14px;
+  border-radius:8px;text-decoration:none}
+#workshop .cf-actions a.cf-launch:hover,.cf-actions a.cf-launch:hover {background:var(--odc-ink);text-decoration:none}
+.cf-count,.cf-shortcuts {display:inline-flex;gap:14px;align-items:center;flex-wrap:wrap;margin-left:14px;font-size:13px}
+.cf-count {color:var(--odc-on);font-weight:600}
+.cf-shortcuts a {font-size:14px;min-height:29px}
+.cf-extra {justify-content:space-between;gap:5px 12px;border-top:1px solid var(--odc-rule);grid-column:1/-1;font-size:13px}
+.cf-extra a {min-height:36px}
+.cf-index {font-weight:600;font-size:14px;padding:7px 13px;border:1px solid var(--odc-rule);border-radius:7px;background:var(--odc-pane)}
+.cf-index:hover {border-color:var(--odc-on)}
+.cf-box :focus-visible,.cf-extra a:focus-visible,.cf-shortcuts a:focus-visible,.cf-index:focus-visible {outline:2px solid var(--odc-on);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference) {
+  [data-motion=on] .cf-box .cf-lid {transition:transform .38s var(--odc-spring,ease-out)}
+  [data-motion=on] .cf-box:is(:hover,:focus-within) .cf-lid {transform:translateY(9px)}
+  [data-motion=on] .cf-box:is(:hover,:focus-within) .cf-flow {animation:cf-packet 1.35s linear infinite}
+  @keyframes cf-packet {to {stroke-dashoffset:-58}}
+}
+@media(max-width:900px) {
+  .cf-actions {flex:1 0 100%;max-width:100%}
+  .cf-art {width:86px}
+}
+@media(max-width:550px) {
+  .cf-box {display:grid;grid-template-columns:68px 1fr;gap:13px}
+  .cf-actions {grid-column:1/-1;row-gap:3px;justify-content:space-between}
+  .cf-select {width:100%;justify-content:space-between}
+  .cf-select select {max-width:calc(100% - 94px);font-size:16px}
+  .cf-copy strong {font-size:16px}
+  .cf-copy span {font-size:13px}
+  .cf-shortcuts {margin-left:0;display:flex}
+  .cf-actions a.cf-launch {width:100%;justify-content:center}
+}
+@media(max-width:360px) {
+  .cf-select select {max-width:100%;width:100%}
+}
+@media print { .cf-box,.cf-count,.cf-index,.cf-extra,.cf-shortcuts {display:none!important} }

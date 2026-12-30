@@ -7,9 +7,9 @@
 <meta property="og:title" content="Manufacturing Atlas | ODC Matrix">
 <meta property="og:url" content="@@CANONICAL@@"><meta property="og:image" content="@@CARD@@">
 @@HEAD@@
-<link rel="stylesheet" href="/static/css/odc-convoy.css?v=1">
+<link rel="stylesheet" href="/static/css/odc-convoy.css?v=2">
 <script defer src="/static/js/odc-convoy-globe.js?v=1"></script>
-<script defer src="/static/js/odc-convoy.js?v=1"></script>
+<script defer src="/static/js/odc-convoy.js?v=2"></script>
 </head><body>
 @@BAR@@
 <main class="cv">
@@ -73,6 +73,20 @@
         <span id="cv-feedback" role="status"></span>
       </aside>
     </section>
+    <nav id="cv-lab" aria-label="Explore the selected equipment family">
+      <svg width="74" height="62" viewBox="0 0 74 62" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+        <path d="m4 39 33-15 33 15-33 16Z" fill="currentColor" fill-opacity=".06"/>
+        <path d="M4 39v5l33 16 33-16v-5M37 55v5M20 32l33 15m0-15L20 47" opacity=".5"/>
+        <path d="m16 25 21-10 21 10v11L37 46 16 36Z" fill="var(--odc-pane)"/>
+        <path d="m16 25 21 10 21-10M37 35v11m-18-15 14 7m7 0 14-7"/>
+        <g class="cv-tray"><path d="m16 13 21-10 21 10v5L37 28 16 18Z" fill="var(--odc-pane)"/>
+        <path d="m16 13 21 10 21-10M37 23v5M25 13l12-6 12 6-12 6Z" fill="currentColor" fill-opacity=".15"/></g>
+      </svg>
+      <div><strong id="cv-family-title"></strong><span id="cv-context"></span></div>
+      <a id="cv-equipment" href="/tech/hardware">Browse hardware</a>
+      <a id="cv-bom" href="/tools/bom-studio">BOM Studio</a>
+      <a id="cv-builder" href="/studio/circuit.html">Open in 3D ↗</a>
+    </nav>
     <section id="cv-register">
       <div class="cv-row"><h2 tabindex="-1" id="cv-title">Plant register</h2>
         <button id="cv-clear">Clear filters</button></div>

@@ -28,6 +28,18 @@ STATUS = {"operating": "Operating", "planned": "Planned",
           "under_construction": "Under construction", None: "Unconfirmed"}
 # Only link dossiers present in the published Foundry catalogue.
 DOSSIERS = {"caterpillar", "hpe", "lenovo", "schneider-electric", "sel", "supermicro", "vertiv"}
+# One published example per matching maker and equipment family. Nothing in the
+# register identifies the place of assembly of a specific SKU.
+EXAMPLES = {
+    ("caterpillar", "generation_backup"): ("caterpillar-c175-20", "C175-20"),
+    ("hpe", "compute_rack"): ("dl380", "ProLiant DL380 Gen11"),
+    ("lenovo", "compute_rack"): ("neptune", "Neptune Vera Rubin NVL72"),
+    ("schneider-electric", "power_800v_ups"): ("schneider-electric-gvpm125kh", "Galaxy VXL power module"),
+    ("schneider-electric", "enclosure_floor"): ("schneider-electric-ar9550b2", "NetShelter SX Advanced 42U"),
+    ("sel", "transformer_substation"): ("sel-sel-487e", "SEL-487E protection relay"),
+    ("supermicro", "compute_rack"): ("dlc2", "DLC-2 · HGX B300"),
+    ("vertiv", "liquid_cooling"): ("vertiv-xdu-1350", "Liebert XDU 1350"),
+}
 # ABB discloses one product family collectively for five expansion sites.
 GROUPED = {"abb-przasnysz", "abb-rakovski", "abb-ratingen", "abb-skien", "abb-vaasa"}
 
@@ -58,6 +70,8 @@ def projection(seed, geo):
             location=p["city"] or p["place_as_stated"] or p["region"] or COUNTRIES[p["country_iso2"]],
             country=COUNTRIES[p["country_iso2"]], cc=p["country_iso2"],
             family=CATEGORIES[p["category_slug"]], basis=basis,
+            category=p["category_slug"] if basis == "plant" else None,
+            example=EXAMPLES.get((p["vendor_id"], p["category_slug"])) if basis == "plant" else None,
             product=p["product_text"] if basis == "plant" else None,
             status=p["operating_status"] or "unknown", phase=STATUS[p["operating_status"]],
             date=p["status_as_of"], checked=p["verified_on"], source=url(p["source_url"]),

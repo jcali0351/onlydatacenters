@@ -25,6 +25,31 @@
     const options = new Map(plants.map(p => [p[k],k === 'status' ? p.phase : p[k]]));
     [...options].sort((a,b) => compare(a[1],b[1])).forEach(([v,name]) => $(k).add(new Option(name,v)));
   }
+  // Match only an exact public maker ID or name. A company can own several
+  // locations, and a shared link can also identify one plant within that set.
+  const requested = norm(url.searchParams.get('maker') || '');
+  const manufacturer = requested && plants.find(p => p.vendor === requested || norm(p.maker) === requested);
+  if (manufacturer) $('maker').value = manufacturer.maker;
+  function syncMaker(address) {
+    if ($('maker').value) address.searchParams.set('maker',plant.vendor || plant.maker);
+    else address.searchParams.delete('maker');
+  }
+  const focuses = {
+    compute_rack:'hall',enclosure_floor:'hall',generation_backup:'gen',liquid_cooling:'cool',
+    metering_acoustics:'grid',network_optics:'fiber',power_800v_ups:'ups',transformer_substation:'grid'
+  };
+  function lab(p) {
+    const focus = focuses[p.category];
+    const params = new URLSearchParams({focus:focus || 'hall'});
+    if (site) params.set('site',site.id);
+    $('builder').href = '/studio/circuit.html?' + params;
+    $('family-title').textContent = p.category ? p.family : 'Explore the campus';
+    $('context').textContent = p.example ? 'Same manufacturer and category. The model’s production site is unconfirmed.' :
+      p.category ? 'Explore the equipment family in a planning model.' : 'This plant’s product line is unconfirmed. Start with a model data hall.';
+    $('equipment').href = p.example ? '/tech/hardware/'+p.example[0]+'#equipment-cutaway' :
+      p.category ? '/tech/hardware?category='+encodeURIComponent(p.category) : '/tech/hardware';
+    $('equipment').textContent = p.example ? p.example[1]+' ↗' : 'Browse hardware';
+  }
 
   // Round locality-to-site figures. Regional centroids are never distance-ranked.
   function km(p, s) {
@@ -68,6 +93,8 @@
     $('feedback').textContent = '';
     url.searchParams.set('plant',p.id);
     if (site) url.searchParams.set('site',site.id);
+    syncMaker(url);
+    lab(p);
     history.replaceState(null,'',url);
   }
   function select(id,fromTable) {
@@ -104,6 +131,7 @@
   $('link').onclick = async () => {
     const link = new URL(location.pathname,location.origin);
     link.searchParams.set('plant',plant.id);
+    syncMaker(link);
     if (site) link.searchParams.set('site',site.id);
     try {
       await navigator.clipboard.writeText(link.href);
@@ -186,7 +214,7 @@
       if (changed) plant = matches[0];
       display(recenter || changed);
     }
-    $('atlas').hidden = !matches.length;
+    $('atlas').hidden = $('lab').hidden = !matches.length;
     breakdown();
     table();
   }

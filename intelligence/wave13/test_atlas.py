@@ -116,6 +116,36 @@ def test_each_source_stays_with_its_plant_and_dossier(records):
     assert {row["vendor"] for _, row, _ in records if row["vendor"]} == set(VENDORS.values())
 
 
+def test_circuit_directory_uses_exact_public_maker_and_plant_ids(records):
+    source = (ROOT / "static/circuit/foundry.js").read_text(encoding="utf-8")
+    manifest, = re.findall(r"const locations = (\{.*?\});", source, re.S)
+    directory = json.loads(manifest)
+    assert set(directory) == set(VENDORS.values())
+    for vendor, entries in directory.items():
+        points = {row["id"]: row for _, row, _ in records if row["vendor"] == vendor}
+        assert len(points) == len(entries)
+        assert {vendor + "-" + slug for slug, _ in entries} == set(points)
+        for slug, text in entries:
+            point = points[vendor + "-" + slug]
+            assert text.startswith(point["location"]) and text.endswith(" · " + point["cc"])
+
+
+def test_product_examples_require_a_maker_and_plant_category(records, atlas):
+    seen = set()
+    for plant, row, _ in records:
+        category = plant["category_slug"] if row["basis"] == "plant" else None
+        assert row["category"] == category
+        key = (row["vendor"], category)
+        if row["example"]:
+            sku, text = row["example"]
+            assert key in atlas.EXAMPLES and category and row["vendor"] and row["product"]
+            assert (sku, text) == atlas.EXAMPLES[key] and re.fullmatch("[a-z0-9-]+", sku)
+            seen.add(key)
+        else:
+            assert key not in atlas.EXAMPLES
+    assert seen == set(atlas.EXAMPLES)
+
+
 def test_malformed_source_coverage_and_coordinates_rejected(atlas):
     plant = PLANTS[0]
     key = plant["plant_id"]

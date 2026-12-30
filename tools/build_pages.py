@@ -86,6 +86,8 @@ def names(rows, summ, recs):
         if n < 2:
             continue
         f = slugify(seo.LATIN.get(o, o)) + "-data-centers.html"
+        if f == "x-data-centers.html":
+            raise SystemExit(f"{o} has no Latin letters: give it a name for its address in LATIN in page_seo.py")
         if taken.setdefault(f, o) != o:
             raise SystemExit(f"{o} and {taken[f]} would share {f}: add one of them to LATIN in page_seo.py")
         company[o] = f
@@ -414,7 +416,7 @@ def main():
     # robots.txt points at the XML sitemaps from tools/build_sitemaps.py (run it after this script)
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap-index.xml\nSitemap: " + BASE + "sitemap.xml\n")
     # the pages' addresses, for dc.js
-    pages = {"site": N["site"], "state": N["state"], "country": N["country"], "county": {f"{k[0]}|{k[1]}": v for k, v in N["county"].items()}, "company": N["company"]}
+    pages = {"site": N["site"], "state": N["state"], "country": N["country"], "county": {f"{k[0]}|{k[1]}": v for k, v in N["county"].items()}, "company": {o: N["company"][k] for k, l in spell.items() if k in N["company"] for o in sorted({k, *l})}}      # every spelling in the data finds its page
     json.dump(pages, open(os.path.join(SITE, "pages.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(files):,} pages ({sum(len(v) for v in groups.values()):,} in sitemaps), {sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)) / 1e6:.1f} MB")
     if "--pack" in sys.argv:

@@ -14,7 +14,7 @@ CITY_STATES = {"SG", "HK", "MO", "MC", "GI", "VA", "SM", "LI", "BH"}      # the 
 # the same company under two spellings with equal counts: which one to show
 PREFER = {"visa": "Visa", "bankofamerica": "Bank of America", "natwestgroup": "NatWest Group", "nextstream": "NextStream", "bt": "BT",
           "thales": "Thales", "telefonica": "Telefónica", "cineca": "CINECA", "groupecanal": "Groupe CANAL", "coltdatacentreservices": "Colt Data Centre Services"}
-LATIN = {"中国电信": "China Telecom", "万国数据": "GDS", "電算": "Densan"}    # an address and a second name in Latin letters
+LATIN = {"中国电信": "China Telecom", "万国数据": "GDS", "電算": "Densan", "ООО «ДатаПорт»": "DataPort"}    # an address and a second name in Latin letters
 # one building mapped twice in OpenStreetMap (a point inside its own outline): the point's page names the outline's as the main one
 SAME = {"n8208598779": "w453391020",      # Global Switch, Singapore
         "n8208595607": "w453391021",      # China Mobile International, Singapore

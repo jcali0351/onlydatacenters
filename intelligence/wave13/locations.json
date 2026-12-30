@@ -1,0 +1,1330 @@
+{
+  "credits": [
+    {
+      "name": "Place coordinates adapted from GeoNames",
+      "url": "https://www.geonames.org/"
+    },
+    {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "points": {
+    "abb-albuquerque": {
+      "lat": 35.084,
+      "lon": -106.651,
+      "precision": "city",
+      "label": "Albuquerque, New Mexico",
+      "source": "https://www.geonames.org/5454711/"
+    },
+    "abb-dalmine": {
+      "lat": 45.649,
+      "lon": 9.606,
+      "precision": "city",
+      "label": "Dalmine, Lombardy",
+      "source": "https://www.geonames.org/3177650/"
+    },
+    "abb-nashik": {
+      "lat": 19.997,
+      "lon": 73.791,
+      "precision": "city",
+      "label": "Nashik, Maharashtra",
+      "source": "https://www.geonames.org/1261731/"
+    },
+    "abb-nelamangala": {
+      "lat": 13.1,
+      "lon": 77.394,
+      "precision": "city",
+      "label": "Nelamangala, Karnataka",
+      "source": "https://www.geonames.org/1261539/"
+    },
+    "abb-pinetops": {
+      "lat": 35.788,
+      "lon": -77.638,
+      "precision": "city",
+      "label": "Pinetops, North Carolina",
+      "source": "https://www.geonames.org/4485294/"
+    },
+    "abb-przasnysz": {
+      "lat": 53.019,
+      "lon": 20.88,
+      "precision": "city",
+      "label": "Przasnysz",
+      "source": "https://www.geonames.org/761218/"
+    },
+    "abb-quartino": {
+      "lat": 46.152,
+      "lon": 8.896,
+      "precision": "city",
+      "label": "Quartino",
+      "source": "https://www.geonames.org/2659121/"
+    },
+    "abb-rakovski": {
+      "lat": 42.288,
+      "lon": 24.968,
+      "precision": "city",
+      "label": "Rakovski",
+      "source": "https://www.geonames.org/727791/"
+    },
+    "abb-ratingen": {
+      "lat": 51.297,
+      "lon": 6.849,
+      "precision": "city",
+      "label": "Ratingen",
+      "source": "https://www.geonames.org/2850174/"
+    },
+    "abb-richmond": {
+      "lat": 37.554,
+      "lon": -77.46,
+      "precision": "city",
+      "label": "Richmond, Virginia",
+      "source": "https://www.geonames.org/4781708/"
+    },
+    "abb-selmer": {
+      "lat": 35.17,
+      "lon": -88.592,
+      "precision": "city",
+      "label": "Selmer, Tennessee",
+      "source": "https://www.geonames.org/4656442/"
+    },
+    "abb-senatobia": {
+      "lat": 34.618,
+      "lon": -89.969,
+      "precision": "city",
+      "label": "Senatobia, Mississippi",
+      "source": "https://www.geonames.org/4445447/"
+    },
+    "abb-skien": {
+      "lat": 59.21,
+      "lon": 9.609,
+      "precision": "city",
+      "label": "Skien",
+      "source": "https://www.geonames.org/3139075/"
+    },
+    "abb-vaasa": {
+      "lat": 63.096,
+      "lon": 21.616,
+      "precision": "city",
+      "label": "Vaasa",
+      "source": "https://www.geonames.org/632978/"
+    },
+    "alfa-laval-jiangyin": {
+      "lat": 31.911,
+      "lon": 120.263,
+      "precision": "city",
+      "label": "Jiangyin, Jiangsu",
+      "source": "https://www.geonames.org/1815251/"
+    },
+    "alfa-laval-richmond": {
+      "lat": 37.554,
+      "lon": -77.46,
+      "precision": "city",
+      "label": "Richmond, Virginia",
+      "source": "https://www.geonames.org/4781708/"
+    },
+    "alfa-laval-ronneby": {
+      "lat": 56.21,
+      "lon": 15.276,
+      "precision": "city",
+      "label": "Ronneby",
+      "source": "https://www.geonames.org/2681825/"
+    },
+    "alfa-laval-san-bonifacio": {
+      "lat": 45.396,
+      "lon": 11.274,
+      "precision": "city",
+      "label": "San Bonifacio, Veneto",
+      "source": "https://www.geonames.org/3168514/"
+    },
+    "baltimore-aircoil-cape-town": {
+      "lat": -33.926,
+      "lon": 18.423,
+      "precision": "city",
+      "label": "Cape Town",
+      "source": "https://www.geonames.org/3369157/"
+    },
+    "baltimore-aircoil-cienega-de-flores": {
+      "lat": 25.954,
+      "lon": -100.166,
+      "precision": "city",
+      "label": "Ciénega de Flores, Nuevo León",
+      "source": "https://www.geonames.org/4013892/"
+    },
+    "baltimore-aircoil-dalian": {
+      "lat": 38.912,
+      "lon": 121.602,
+      "precision": "city",
+      "label": "Dalian, Liaoning",
+      "source": "https://www.geonames.org/1814087/"
+    },
+    "baltimore-aircoil-dayton": {
+      "lat": 35.494,
+      "lon": -85.012,
+      "precision": "city",
+      "label": "Dayton, Tennessee",
+      "source": "https://www.geonames.org/4617536/"
+    },
+    "baltimore-aircoil-heist-op-den-berg": {
+      "lat": 51.075,
+      "lon": 4.728,
+      "precision": "city",
+      "label": "Heist-op-den-Berg",
+      "source": "https://www.geonames.org/2796153/"
+    },
+    "baltimore-aircoil-madera": {
+      "lat": 36.961,
+      "lon": -120.061,
+      "precision": "city",
+      "label": "Madera, California",
+      "source": "https://www.geonames.org/5369568/"
+    },
+    "baltimore-aircoil-milford": {
+      "lat": 38.913,
+      "lon": -75.428,
+      "precision": "city",
+      "label": "Milford, Delaware",
+      "source": "https://www.geonames.org/4143658/"
+    },
+    "baltimore-aircoil-somersby": {
+      "lat": -33.367,
+      "lon": 151.283,
+      "precision": "city",
+      "label": "Somersby, New South Wales",
+      "source": "https://www.geonames.org/2149141/"
+    },
+    "bloom-energy-fremont": {
+      "lat": 37.548,
+      "lon": -121.989,
+      "precision": "city",
+      "label": "Fremont, California",
+      "source": "https://www.geonames.org/5350734/"
+    },
+    "bloom-energy-newark": {
+      "lat": 39.684,
+      "lon": -75.75,
+      "precision": "city",
+      "label": "Newark, Delaware",
+      "source": "https://www.geonames.org/4143861/"
+    },
+    "carrier-charlotte": {
+      "lat": 35.227,
+      "lon": -80.843,
+      "precision": "city",
+      "label": "Charlotte, North Carolina",
+      "source": "https://www.geonames.org/4460243/"
+    },
+    "carrier-culoz": {
+      "lat": 45.849,
+      "lon": 5.785,
+      "precision": "city",
+      "label": "Culoz",
+      "source": "https://www.geonames.org/3022093/"
+    },
+    "carrier-montluel": {
+      "lat": 45.852,
+      "lon": 5.058,
+      "precision": "city",
+      "label": "Montluel",
+      "source": "https://www.geonames.org/2992290/"
+    },
+    "caterpillar-alpharetta": {
+      "lat": 34.075,
+      "lon": -84.294,
+      "precision": "city",
+      "label": "Alpharetta, Georgia",
+      "source": "https://www.geonames.org/4179574/"
+    },
+    "caterpillar-lafayette": {
+      "lat": 40.417,
+      "lon": -86.875,
+      "precision": "city",
+      "label": "Lafayette, Indiana",
+      "source": "https://www.geonames.org/4922462/"
+    },
+    "caterpillar-larne": {
+      "lat": 54.85,
+      "lon": -5.817,
+      "precision": "city",
+      "label": "Larne",
+      "source": "https://www.geonames.org/2644849/"
+    },
+    "corning-hickory": {
+      "lat": 35.733,
+      "lon": -81.341,
+      "precision": "city",
+      "label": "Hickory, North Carolina",
+      "source": "https://www.geonames.org/4470778/"
+    },
+    "corning-mszczonow": {
+      "lat": 51.974,
+      "lon": 20.521,
+      "precision": "city",
+      "label": "Mszczonów",
+      "source": "https://www.geonames.org/764269/"
+    },
+    "corning-strykow": {
+      "lat": 51.902,
+      "lon": 19.605,
+      "precision": "city",
+      "label": "Stryków",
+      "source": "https://www.geonames.org/3084464/"
+    },
+    "cummins-ahmednagar": {
+      "lat": 19.095,
+      "lon": 74.738,
+      "precision": "city",
+      "label": "Ahilyanagar, Maharashtra",
+      "source": "https://www.geonames.org/1279228/"
+    },
+    "cummins-clovis": {
+      "lat": 34.405,
+      "lon": -103.205,
+      "precision": "city",
+      "label": "Clovis, New Mexico",
+      "source": "https://www.geonames.org/5462393/"
+    },
+    "cummins-craiova": {
+      "lat": 44.317,
+      "lon": 23.8,
+      "precision": "city",
+      "label": "Craiova",
+      "source": "https://www.geonames.org/680332/"
+    },
+    "cummins-daventry": {
+      "lat": 52.257,
+      "lon": -1.161,
+      "precision": "city",
+      "label": "Daventry",
+      "source": "https://www.geonames.org/2651485/"
+    },
+    "cummins-elkhart": {
+      "lat": 41.682,
+      "lon": -85.977,
+      "precision": "city",
+      "label": "Elkhart, Indiana",
+      "source": "https://www.geonames.org/4919987/"
+    },
+    "cummins-fridley": {
+      "lat": 45.086,
+      "lon": -93.263,
+      "precision": "city",
+      "label": "Fridley, Minnesota",
+      "source": "https://www.geonames.org/5027482/"
+    },
+    "cummins-kenosha": {
+      "lat": 42.585,
+      "lon": -87.821,
+      "precision": "city",
+      "label": "Kenosha, Wisconsin",
+      "source": "https://www.geonames.org/5258393/"
+    },
+    "cummins-phaltan": {
+      "lat": 17.991,
+      "lon": 74.432,
+      "precision": "city",
+      "label": "Phaltan, Maharashtra",
+      "source": "https://www.geonames.org/1259811/"
+    },
+    "cummins-pune": {
+      "lat": 18.52,
+      "lon": 73.855,
+      "precision": "city",
+      "label": "Pune, Maharashtra",
+      "source": "https://www.geonames.org/1259229/"
+    },
+    "cummins-ranjangaon": {
+      "lat": 18.754,
+      "lon": 74.244,
+      "precision": "city",
+      "label": "Ranjangaon Ganpati, Maharashtra",
+      "source": "https://www.geonames.org/1258437/"
+    },
+    "cummins-san-luis-potosi": {
+      "lat": 22.152,
+      "lon": -100.971,
+      "precision": "city",
+      "label": "San Luis Potosí",
+      "source": "https://www.geonames.org/3985606/"
+    },
+    "cummins-sao-paulo": {
+      "lat": -23.547,
+      "lon": -46.636,
+      "precision": "city",
+      "label": "São Paulo",
+      "source": "https://www.geonames.org/3448439/"
+    },
+    "cummins-seymour": {
+      "lat": 38.959,
+      "lon": -85.89,
+      "precision": "city",
+      "label": "Seymour, Indiana",
+      "source": "https://www.geonames.org/4264617/"
+    },
+    "cummins-wuhan": {
+      "lat": 30.583,
+      "lon": 114.267,
+      "precision": "city",
+      "label": "Wuhan, Hubei",
+      "source": "https://www.geonames.org/1791247/"
+    },
+    "cummins-wuxi": {
+      "lat": 31.569,
+      "lon": 120.289,
+      "precision": "city",
+      "label": "Wuxi, Jiangsu",
+      "source": "https://www.geonames.org/1790923/"
+    },
+    "daikin-applied-phoenix": {
+      "lat": 33.448,
+      "lon": -112.074,
+      "precision": "city",
+      "label": "Phoenix, Arizona",
+      "source": "https://www.geonames.org/5308655/"
+    },
+    "daikin-applied-tijuana": {
+      "lat": 32.503,
+      "lon": -117.004,
+      "precision": "city",
+      "label": "Tijuana, Baja California",
+      "source": "https://www.geonames.org/3981609/"
+    },
+    "danfoss-tallahassee": {
+      "lat": 30.438,
+      "lon": -84.281,
+      "precision": "city",
+      "label": "Tallahassee, Florida",
+      "source": "https://www.geonames.org/4174715/"
+    },
+    "eaton-bellevue": {
+      "lat": 41.137,
+      "lon": -95.891,
+      "precision": "city",
+      "label": "Bellevue, Nebraska",
+      "source": "https://www.geonames.org/5063805/"
+    },
+    "eaton-dubai": {
+      "lat": 25.077,
+      "lon": 55.309,
+      "precision": "city",
+      "label": "Dubai",
+      "source": "https://www.geonames.org/292223/"
+    },
+    "eaton-henrico-county": {
+      "lat": 37.458,
+      "lon": -77.296,
+      "precision": "region",
+      "label": "Henrico County, Virginia",
+      "source": "https://www.geonames.org/4763688/"
+    },
+    "eaton-jonesville": {
+      "lat": 34.836,
+      "lon": -81.681,
+      "precision": "city",
+      "label": "Jonesville, South Carolina",
+      "source": "https://www.geonames.org/4583722/"
+    },
+    "eaton-minden": {
+      "lat": 32.615,
+      "lon": -93.287,
+      "precision": "city",
+      "label": "Minden, Louisiana",
+      "source": "https://www.geonames.org/4333533/"
+    },
+    "eaton-nacogdoches": {
+      "lat": 31.604,
+      "lon": -94.655,
+      "precision": "city",
+      "label": "Nacogdoches, Texas",
+      "source": "https://www.geonames.org/4713735/"
+    },
+    "eaton-north-little-rock": {
+      "lat": 34.77,
+      "lon": -92.267,
+      "precision": "city",
+      "label": "North Little Rock, Arkansas",
+      "source": "https://www.geonames.org/4124112/"
+    },
+    "eaton-omaha": {
+      "lat": 41.256,
+      "lon": -95.94,
+      "precision": "city",
+      "label": "Omaha, Nebraska",
+      "source": "https://www.geonames.org/5074472/"
+    },
+    "eaton-waukesha": {
+      "lat": 43.012,
+      "lon": -88.231,
+      "precision": "city",
+      "label": "Waukesha, Wisconsin",
+      "source": "https://www.geonames.org/5278052/"
+    },
+    "evapco-taneytown": {
+      "lat": 39.658,
+      "lon": -77.174,
+      "precision": "city",
+      "label": "Taneytown, Maryland",
+      "source": "https://www.geonames.org/4370931/"
+    },
+    "fluence-goodyear": {
+      "lat": 33.435,
+      "lon": -112.358,
+      "precision": "city",
+      "label": "Goodyear, Arizona",
+      "source": "https://www.geonames.org/5296266/"
+    },
+    "ge-vernova-charleroi": {
+      "lat": 40.138,
+      "lon": -79.898,
+      "precision": "city",
+      "label": "Charleroi, Pennsylvania",
+      "source": "https://www.geonames.org/5183891/"
+    },
+    "ge-vernova-clearwater": {
+      "lat": 27.966,
+      "lon": -82.8,
+      "precision": "city",
+      "label": "Clearwater, Florida",
+      "source": "https://www.geonames.org/4151316/"
+    },
+    "ge-vernova-greenville": {
+      "lat": 34.853,
+      "lon": -82.394,
+      "precision": "city",
+      "label": "Greenville, South Carolina",
+      "source": "https://www.geonames.org/4580543/"
+    },
+    "generac-beaver-dam": {
+      "lat": 43.458,
+      "lon": -88.837,
+      "precision": "city",
+      "label": "Beaver Dam, Wisconsin",
+      "source": "https://www.geonames.org/5245193/"
+    },
+    "generac-belvidere": {
+      "lat": 42.264,
+      "lon": -88.844,
+      "precision": "city",
+      "label": "Belvidere, Illinois",
+      "source": "https://www.geonames.org/4884453/"
+    },
+    "generac-oshkosh": {
+      "lat": 44.025,
+      "lon": -88.543,
+      "precision": "city",
+      "label": "Oshkosh, Wisconsin",
+      "source": "https://www.geonames.org/5265838/"
+    },
+    "generac-sussex": {
+      "lat": 43.134,
+      "lon": -88.222,
+      "precision": "city",
+      "label": "Sussex, Wisconsin",
+      "source": "https://www.geonames.org/5275222/"
+    },
+    "hd-hyundai-electric-cheongju": {
+      "lat": 36.637,
+      "lon": 127.49,
+      "precision": "city",
+      "label": "Cheongju-si",
+      "source": "https://www.geonames.org/1845604/"
+    },
+    "hd-hyundai-electric-montgomery": {
+      "lat": 32.367,
+      "lon": -86.3,
+      "precision": "city",
+      "label": "Montgomery, Alabama",
+      "source": "https://www.geonames.org/4076784/"
+    },
+    "hd-hyundai-electric-montgomery-2": {
+      "lat": 32.367,
+      "lon": -86.3,
+      "precision": "city",
+      "label": "Montgomery, Alabama",
+      "source": "https://www.geonames.org/4076784/"
+    },
+    "hd-hyundai-electric-ulsan": {
+      "lat": 35.539,
+      "lon": 129.312,
+      "precision": "city",
+      "label": "Ulsan",
+      "source": "https://www.geonames.org/1833747/"
+    },
+    "hd-hyundai-electric-ulsan-seonam": {
+      "lat": 35.539,
+      "lon": 129.312,
+      "precision": "city",
+      "label": "Ulsan",
+      "source": "https://www.geonames.org/1833747/"
+    },
+    "hitachi-energy-alamo": {
+      "lat": 35.785,
+      "lon": -89.117,
+      "precision": "city",
+      "label": "Alamo, Tennessee",
+      "source": "https://www.geonames.org/4602167/"
+    },
+    "hitachi-energy-bad-honnef": {
+      "lat": 50.643,
+      "lon": 7.228,
+      "precision": "city",
+      "label": "Bad Honnef",
+      "source": "https://www.geonames.org/2953435/"
+    },
+    "hitachi-energy-chongqing": {
+      "lat": 29.56,
+      "lon": 106.558,
+      "precision": "city",
+      "label": "Chongqing",
+      "source": "https://www.geonames.org/1814906/"
+    },
+    "hitachi-energy-crystal-springs": {
+      "lat": 31.987,
+      "lon": -90.357,
+      "precision": "city",
+      "label": "Crystal Springs, Mississippi",
+      "source": "https://www.geonames.org/4423227/"
+    },
+    "hitachi-energy-dos-quebradas": {
+      "lat": 4.837,
+      "lon": -75.669,
+      "precision": "city",
+      "label": "Dosquebradas",
+      "source": "https://www.geonames.org/3685095/"
+    },
+    "hitachi-energy-gallman": {
+      "lat": 31.932,
+      "lon": -90.389,
+      "precision": "city",
+      "label": "Gallman, Mississippi",
+      "source": "https://www.geonames.org/4427439/"
+    },
+    "hitachi-energy-hanoi": {
+      "lat": 21.024,
+      "lon": 105.841,
+      "precision": "city",
+      "label": "Hanoi",
+      "source": "https://www.geonames.org/1581130/"
+    },
+    "hitachi-energy-jefferson-city": {
+      "lat": 38.577,
+      "lon": -92.174,
+      "precision": "city",
+      "label": "Jefferson City, Missouri",
+      "source": "https://www.geonames.org/4392388/"
+    },
+    "hitachi-energy-ludvika": {
+      "lat": 60.15,
+      "lon": 15.188,
+      "precision": "city",
+      "label": "Ludvika",
+      "source": "https://www.geonames.org/2693759/"
+    },
+    "hitachi-energy-mount-pleasant": {
+      "lat": 40.149,
+      "lon": -79.541,
+      "precision": "city",
+      "label": "Mount Pleasant, Pennsylvania",
+      "source": "https://www.geonames.org/5202286/"
+    },
+    "hitachi-energy-reynosa": {
+      "lat": 26.08,
+      "lon": -98.285,
+      "precision": "city",
+      "label": "Reynosa, Tamaulipas",
+      "source": "https://www.geonames.org/3520339/"
+    },
+    "hitachi-energy-south-boston": {
+      "lat": 36.699,
+      "lon": -78.901,
+      "precision": "city",
+      "label": "South Boston, Virginia",
+      "source": "https://www.geonames.org/4786522/"
+    },
+    "hitachi-energy-south-boston-large-power": {
+      "lat": 36.699,
+      "lon": -78.901,
+      "precision": "city",
+      "label": "South Boston, Virginia",
+      "source": "https://www.geonames.org/4786522/"
+    },
+    "hitachi-energy-varennes": {
+      "lat": 45.683,
+      "lon": -73.432,
+      "precision": "city",
+      "label": "Varennes, Quebec",
+      "source": "https://www.geonames.org/6173508/"
+    },
+    "hpe-kutna-hora": {
+      "lat": 49.948,
+      "lon": 15.268,
+      "precision": "city",
+      "label": "Kutná Hora",
+      "source": "https://www.geonames.org/3072463/"
+    },
+    "hyosung-heavy-industries-changwon": {
+      "lat": 35.228,
+      "lon": 128.681,
+      "precision": "city",
+      "label": "Changwon",
+      "source": "https://www.geonames.org/1846326/"
+    },
+    "hyosung-heavy-industries-memphis": {
+      "lat": 35.15,
+      "lon": -90.049,
+      "precision": "city",
+      "label": "Memphis, Tennessee",
+      "source": "https://www.geonames.org/4641239/"
+    },
+    "janitza-lahnau": {
+      "lat": 50.591,
+      "lon": 8.567,
+      "precision": "region",
+      "label": "Lahnau",
+      "source": "https://www.geonames.org/3208080/"
+    },
+    "lenovo-whitsett": {
+      "lat": 36.071,
+      "lon": -79.564,
+      "precision": "city",
+      "label": "Whitsett, North Carolina",
+      "source": "https://www.geonames.org/4498946/"
+    },
+    "modine-airedale-bradford": {
+      "lat": 53.794,
+      "lon": -1.752,
+      "precision": "city",
+      "label": "Bradford",
+      "source": "https://www.geonames.org/2654993/"
+    },
+    "modine-airedale-calgary": {
+      "lat": 51.05,
+      "lon": -114.085,
+      "precision": "city",
+      "label": "Calgary, Alberta",
+      "source": "https://www.geonames.org/5913490/"
+    },
+    "modine-airedale-chennai": {
+      "lat": 13.088,
+      "lon": 80.278,
+      "precision": "city",
+      "label": "Chennai, Tamil Nadu",
+      "source": "https://www.geonames.org/1264527/"
+    },
+    "modine-airedale-consett": {
+      "lat": 54.854,
+      "lon": -1.832,
+      "precision": "city",
+      "label": "Consett",
+      "source": "https://www.geonames.org/2652437/"
+    },
+    "modine-airedale-franklin": {
+      "lat": 42.889,
+      "lon": -88.038,
+      "precision": "city",
+      "label": "Franklin, Wisconsin",
+      "source": "https://www.geonames.org/5253710/"
+    },
+    "modine-airedale-grand-prairie": {
+      "lat": 32.746,
+      "lon": -96.998,
+      "precision": "city",
+      "label": "Grand Prairie, Texas",
+      "source": "https://www.geonames.org/4694482/"
+    },
+    "modine-airedale-grenada": {
+      "lat": 33.769,
+      "lon": -89.808,
+      "precision": "city",
+      "label": "Grenada, Mississippi",
+      "source": "https://www.geonames.org/4428539/"
+    },
+    "modine-airedale-guadalajara": {
+      "lat": 40.629,
+      "lon": -3.162,
+      "precision": "city",
+      "label": "Guadalajara",
+      "source": "https://www.geonames.org/3121070/"
+    },
+    "modine-airedale-leeds": {
+      "lat": 53.796,
+      "lon": -1.548,
+      "precision": "city",
+      "label": "Leeds",
+      "source": "https://www.geonames.org/2644688/"
+    },
+    "modine-airedale-rockbridge": {
+      "lat": 37.815,
+      "lon": -79.448,
+      "precision": "region",
+      "label": "Rockbridge County, Virginia",
+      "source": "https://www.geonames.org/4782531/"
+    },
+    "motivair-buffalo": {
+      "lat": 42.886,
+      "lon": -78.878,
+      "precision": "city",
+      "label": "Buffalo, New York",
+      "source": "https://www.geonames.org/5110629/"
+    },
+    "munters-bowin": {
+      "lat": 13.052,
+      "lon": 101.092,
+      "precision": "region",
+      "label": "Bo Win, Chon Buri",
+      "source": "https://www.geonames.org/12644507/"
+    },
+    "munters-daleville": {
+      "lat": 37.41,
+      "lon": -79.913,
+      "precision": "city",
+      "label": "Daleville, Virginia",
+      "source": "https://www.geonames.org/4755173/"
+    },
+    "munters-little-island": {
+      "lat": 51.896,
+      "lon": -8.379,
+      "precision": "region",
+      "label": "Little Island, County Cork",
+      "source": "https://www.geonames.org/2962858/"
+    },
+    "munters-newmarket": {
+      "lat": 52.217,
+      "lon": -9.0,
+      "precision": "city",
+      "label": "Newmarket, County Cork",
+      "source": "https://www.geonames.org/2962265/"
+    },
+    "munters-ronchi": {
+      "lat": 45.827,
+      "lon": 13.504,
+      "precision": "city",
+      "label": "Ronchi dei Legionari, Friuli Venezia Giulia",
+      "source": "https://www.geonames.org/3169015/"
+    },
+    "munters-selma": {
+      "lat": 29.584,
+      "lon": -98.306,
+      "precision": "city",
+      "label": "Selma, Texas",
+      "source": "https://www.geonames.org/4727785/"
+    },
+    "nvent-anoka": {
+      "lat": 45.198,
+      "lon": -93.387,
+      "precision": "city",
+      "label": "Anoka, Minnesota",
+      "source": "https://www.geonames.org/5016450/"
+    },
+    "nvent-blaine-1": {
+      "lat": 45.161,
+      "lon": -93.235,
+      "precision": "city",
+      "label": "Blaine, Minnesota",
+      "source": "https://www.geonames.org/5018651/"
+    },
+    "nvent-blaine-2": {
+      "lat": 45.161,
+      "lon": -93.235,
+      "precision": "city",
+      "label": "Blaine, Minnesota",
+      "source": "https://www.geonames.org/5018651/"
+    },
+    "omterra-charlotte": {
+      "lat": 35.227,
+      "lon": -80.843,
+      "precision": "city",
+      "label": "Charlotte, North Carolina",
+      "source": "https://www.geonames.org/4460243/"
+    },
+    "panduit-apodaca-escobedo-200": {
+      "lat": 25.781,
+      "lon": -100.189,
+      "precision": "city",
+      "label": "Ciudad Apodaca, Nuevo León",
+      "source": "https://www.geonames.org/4018390/"
+    },
+    "panduit-apodaca-escobedo-296": {
+      "lat": 25.781,
+      "lon": -100.189,
+      "precision": "city",
+      "label": "Ciudad Apodaca, Nuevo León",
+      "source": "https://www.geonames.org/4018390/"
+    },
+    "panduit-arad": {
+      "lat": 46.183,
+      "lon": 21.317,
+      "precision": "city",
+      "label": "Arad",
+      "source": "https://www.geonames.org/686254/"
+    },
+    "panduit-grecia": {
+      "lat": 10.072,
+      "lon": -84.311,
+      "precision": "city",
+      "label": "Grecia",
+      "source": "https://www.geonames.org/3623620/"
+    },
+    "panduit-lockport": {
+      "lat": 41.589,
+      "lon": -88.058,
+      "precision": "city",
+      "label": "Lockport, Illinois",
+      "source": "https://www.geonames.org/4900292/"
+    },
+    "panduit-orland-park": {
+      "lat": 41.63,
+      "lon": -87.854,
+      "precision": "city",
+      "label": "Orland Park, Illinois",
+      "source": "https://www.geonames.org/4904937/"
+    },
+    "panduit-wuxi": {
+      "lat": 31.569,
+      "lon": 120.289,
+      "precision": "city",
+      "label": "Wuxi, Jiangsu",
+      "source": "https://www.geonames.org/1790923/"
+    },
+    "prolec-ge-canoas": {
+      "lat": -29.918,
+      "lon": -51.184,
+      "precision": "city",
+      "label": "Canoas, Rio Grande do Sul",
+      "source": "https://www.geonames.org/3467467/"
+    },
+    "prolec-ge-dallas": {
+      "lat": 32.783,
+      "lon": -96.807,
+      "precision": "city",
+      "label": "Dallas, Texas",
+      "source": "https://www.geonames.org/4684888/"
+    },
+    "prolec-ge-goldsboro": {
+      "lat": 35.385,
+      "lon": -77.993,
+      "precision": "city",
+      "label": "Goldsboro, North Carolina",
+      "source": "https://www.geonames.org/4468261/"
+    },
+    "prolec-ge-monterrey": {
+      "lat": 25.684,
+      "lon": -100.317,
+      "precision": "city",
+      "label": "Monterrey, Nuevo León",
+      "source": "https://www.geonames.org/3995465/"
+    },
+    "prolec-ge-shreveport": {
+      "lat": 32.525,
+      "lon": -93.75,
+      "precision": "city",
+      "label": "Shreveport, Louisiana",
+      "source": "https://www.geonames.org/4341513/"
+    },
+    "prolec-ge-sterling": {
+      "lat": 41.789,
+      "lon": -89.696,
+      "precision": "city",
+      "label": "Sterling, Illinois",
+      "source": "https://www.geonames.org/4912499/"
+    },
+    "prolec-ge-waukesha": {
+      "lat": 43.012,
+      "lon": -88.231,
+      "precision": "city",
+      "label": "Waukesha, Wisconsin",
+      "source": "https://www.geonames.org/5278052/"
+    },
+    "rehlko-brest": {
+      "lat": 48.39,
+      "lon": -4.486,
+      "precision": "city",
+      "label": "Brest",
+      "source": "https://www.geonames.org/3030300/"
+    },
+    "rehlko-cholet": {
+      "lat": 47.059,
+      "lon": -0.88,
+      "precision": "city",
+      "label": "Cholet",
+      "source": "https://www.geonames.org/3025053/"
+    },
+    "rehlko-kenosha": {
+      "lat": 42.585,
+      "lon": -87.821,
+      "precision": "city",
+      "label": "Kenosha, Wisconsin",
+      "source": "https://www.geonames.org/5258393/"
+    },
+    "rittal-haiger": {
+      "lat": 50.742,
+      "lon": 8.208,
+      "precision": "city",
+      "label": "Haiger",
+      "source": "https://www.geonames.org/2911964/"
+    },
+    "rittal-urbana": {
+      "lat": 40.108,
+      "lon": -83.752,
+      "precision": "city",
+      "label": "Urbana, Ohio",
+      "source": "https://www.geonames.org/5174897/"
+    },
+    "rolls-royce-mtu-aiken": {
+      "lat": 33.56,
+      "lon": -81.72,
+      "precision": "city",
+      "label": "Aiken, South Carolina",
+      "source": "https://www.geonames.org/4569067/"
+    },
+    "rolls-royce-mtu-mankato": {
+      "lat": 44.159,
+      "lon": -94.009,
+      "precision": "city",
+      "label": "Mankato, Minnesota",
+      "source": "https://www.geonames.org/5036420/"
+    },
+    "schneider-electric-columbia": {
+      "lat": 38.952,
+      "lon": -92.334,
+      "precision": "city",
+      "label": "Columbia, Missouri",
+      "source": "https://www.geonames.org/4381982/"
+    },
+    "schneider-electric-dunavecse": {
+      "lat": 46.915,
+      "lon": 18.971,
+      "precision": "city",
+      "label": "Dunavecse",
+      "source": "https://www.geonames.org/3053432/"
+    },
+    "schneider-electric-el-paso": {
+      "lat": 31.759,
+      "lon": -106.487,
+      "precision": "city",
+      "label": "El Paso, Texas",
+      "source": "https://www.geonames.org/5520993/"
+    },
+    "schneider-electric-mt-juliet-1": {
+      "lat": 36.2,
+      "lon": -86.519,
+      "precision": "city",
+      "label": "Mount Juliet, Tennessee",
+      "source": "https://www.geonames.org/4643336/"
+    },
+    "schneider-electric-mt-juliet-2": {
+      "lat": 36.2,
+      "lon": -86.519,
+      "precision": "city",
+      "label": "Mount Juliet, Tennessee",
+      "source": "https://www.geonames.org/4643336/"
+    },
+    "schneider-electric-red-oak": {
+      "lat": 32.518,
+      "lon": -96.804,
+      "precision": "city",
+      "label": "Red Oak, Texas",
+      "source": "https://www.geonames.org/4721921/"
+    },
+    "schneider-electric-sant-boi-de-llobregat": {
+      "lat": 41.344,
+      "lon": 2.037,
+      "precision": "city",
+      "label": "Sant Boi de Llobregat",
+      "source": "https://www.geonames.org/3110834/"
+    },
+    "sel-lake-zurich": {
+      "lat": 42.197,
+      "lon": -88.093,
+      "precision": "city",
+      "label": "Lake Zurich, Illinois",
+      "source": "https://www.geonames.org/4899170/"
+    },
+    "sel-lewiston": {
+      "lat": 46.417,
+      "lon": -117.018,
+      "precision": "city",
+      "label": "Lewiston, Idaho",
+      "source": "https://www.geonames.org/5598538/"
+    },
+    "sel-moscow": {
+      "lat": 46.732,
+      "lon": -117.0,
+      "precision": "city",
+      "label": "Moscow, Idaho",
+      "source": "https://www.geonames.org/5601538/"
+    },
+    "sel-moscow-2": {
+      "lat": 46.732,
+      "lon": -117.0,
+      "precision": "city",
+      "label": "Moscow, Idaho",
+      "source": "https://www.geonames.org/5601538/"
+    },
+    "sel-pullman": {
+      "lat": 46.731,
+      "lon": -117.18,
+      "precision": "city",
+      "label": "Pullman, Washington",
+      "source": "https://www.geonames.org/5807540/"
+    },
+    "sel-west-lafayette": {
+      "lat": 40.426,
+      "lon": -86.908,
+      "precision": "city",
+      "label": "West Lafayette, Indiana",
+      "source": "https://www.geonames.org/4928096/"
+    },
+    "siemens-fort-worth": {
+      "lat": 32.725,
+      "lon": -97.321,
+      "precision": "city",
+      "label": "Fort Worth, Texas",
+      "source": "https://www.geonames.org/4691930/"
+    },
+    "siemens-frankfurt": {
+      "lat": 50.116,
+      "lon": 8.684,
+      "precision": "city",
+      "label": "Frankfurt am Main",
+      "source": "https://www.geonames.org/2925533/"
+    },
+    "siemens-grand-prairie": {
+      "lat": 32.746,
+      "lon": -96.998,
+      "precision": "city",
+      "label": "Grand Prairie, Texas",
+      "source": "https://www.geonames.org/4694482/"
+    },
+    "siemens-pomona": {
+      "lat": 34.055,
+      "lon": -117.752,
+      "precision": "city",
+      "label": "Pomona, California",
+      "source": "https://www.geonames.org/5384170/"
+    },
+    "siemens-prince-george-county": {
+      "lat": 37.187,
+      "lon": -77.224,
+      "precision": "region",
+      "label": "Prince George County, Virginia",
+      "source": "https://www.geonames.org/4780374/"
+    },
+    "siemens-raleigh": {
+      "lat": 35.772,
+      "lon": -78.639,
+      "precision": "city",
+      "label": "Raleigh, North Carolina",
+      "source": "https://www.geonames.org/4487042/"
+    },
+    "siemens-roebuck": {
+      "lat": 34.88,
+      "lon": -81.966,
+      "precision": "city",
+      "label": "Roebuck, South Carolina",
+      "source": "https://www.geonames.org/4593372/"
+    },
+    "siemens-spartanburg": {
+      "lat": 34.95,
+      "lon": -81.932,
+      "precision": "city",
+      "label": "Spartanburg, South Carolina",
+      "source": "https://www.geonames.org/4597200/"
+    },
+    "siemens-wendell": {
+      "lat": 35.781,
+      "lon": -78.37,
+      "precision": "city",
+      "label": "Wendell, North Carolina",
+      "source": "https://www.geonames.org/4498084/"
+    },
+    "solar-turbines-san-diego": {
+      "lat": 32.716,
+      "lon": -117.165,
+      "precision": "city",
+      "label": "San Diego, California",
+      "source": "https://www.geonames.org/5391811/"
+    },
+    "stulz-dayton": {
+      "lat": 35.494,
+      "lon": -85.012,
+      "precision": "city",
+      "label": "Dayton, Tennessee",
+      "source": "https://www.geonames.org/4617536/"
+    },
+    "stulz-denton": {
+      "lat": 33.215,
+      "lon": -97.133,
+      "precision": "city",
+      "label": "Denton, Texas",
+      "source": "https://www.geonames.org/4685907/"
+    },
+    "stulz-frederick": {
+      "lat": 39.414,
+      "lon": -77.411,
+      "precision": "city",
+      "label": "Frederick, Maryland",
+      "source": "https://www.geonames.org/4355585/"
+    },
+    "stulz-hamburg": {
+      "lat": 53.551,
+      "lon": 9.993,
+      "precision": "city",
+      "label": "Hamburg",
+      "source": "https://www.geonames.org/2911298/"
+    },
+    "supermicro-san-jose": {
+      "lat": 37.339,
+      "lon": -121.895,
+      "precision": "city",
+      "label": "San Jose, California",
+      "source": "https://www.geonames.org/5392171/"
+    },
+    "tesla-energy-shanghai": {
+      "lat": 31.222,
+      "lon": 121.458,
+      "precision": "city",
+      "label": "Shanghai",
+      "source": "https://www.geonames.org/1796236/"
+    },
+    "trane-technologies-fort-smith": {
+      "lat": 35.386,
+      "lon": -94.399,
+      "precision": "city",
+      "label": "Fort Smith, Arkansas",
+      "source": "https://www.geonames.org/4111410/"
+    },
+    "trane-technologies-grand-rapids": {
+      "lat": 42.963,
+      "lon": -85.668,
+      "precision": "city",
+      "label": "Grand Rapids, Michigan",
+      "source": "https://www.geonames.org/4994358/"
+    },
+    "trane-technologies-la-crosse": {
+      "lat": 43.801,
+      "lon": -91.24,
+      "precision": "city",
+      "label": "La Crosse, Wisconsin",
+      "source": "https://www.geonames.org/5258957/"
+    },
+    "vertiv-ambernath": {
+      "lat": 19.2,
+      "lon": 73.167,
+      "precision": "city",
+      "label": "Ambarnath, Maharashtra",
+      "source": "https://www.geonames.org/1278903/"
+    },
+    "vertiv-anderson": {
+      "lat": 34.503,
+      "lon": -82.65,
+      "precision": "city",
+      "label": "Anderson, South Carolina",
+      "source": "https://www.geonames.org/4569298/"
+    },
+    "vertiv-burnfoot": {
+      "lat": 55.058,
+      "lon": -7.403,
+      "precision": "city",
+      "label": "Burnfoot, County Donegal",
+      "source": "https://www.geonames.org/2965905/"
+    },
+    "vertiv-ironton": {
+      "lat": 38.537,
+      "lon": -82.683,
+      "precision": "city",
+      "label": "Ironton, Ohio",
+      "source": "https://www.geonames.org/4515247/"
+    },
+    "vertiv-johor": {
+      "lat": 2.0,
+      "lon": 103.5,
+      "precision": "region",
+      "label": "Johor",
+      "source": "https://www.geonames.org/1733049/"
+    },
+    "vertiv-monterrey": {
+      "lat": 25.684,
+      "lon": -100.317,
+      "precision": "city",
+      "label": "Monterrey, Nuevo León",
+      "source": "https://www.geonames.org/3995465/"
+    },
+    "vertiv-nove-mesto": {
+      "lat": 48.758,
+      "lon": 17.831,
+      "precision": "city",
+      "label": "Nové Mesto nad Váhom",
+      "source": "https://www.geonames.org/3058477/"
+    },
+    "vertiv-pelzer": {
+      "lat": 34.642,
+      "lon": -82.456,
+      "precision": "city",
+      "label": "Pelzer, South Carolina",
+      "source": "https://www.geonames.org/4590747/"
+    },
+    "vertiv-pune": {
+      "lat": 18.761,
+      "lon": 73.864,
+      "precision": "city",
+      "label": "Chākan, Maharashtra",
+      "source": "https://www.geonames.org/1274914/"
+    },
+    "vertiv-ras-al-khaimah": {
+      "lat": 25.79,
+      "lon": 55.943,
+      "precision": "city",
+      "label": "Ras Al Khaimah",
+      "source": "https://www.geonames.org/291074/"
+    },
+    "virginia-transformer-chihuahua-1": {
+      "lat": 28.635,
+      "lon": -106.089,
+      "precision": "city",
+      "label": "Chihuahua",
+      "source": "https://www.geonames.org/4014338/"
+    },
+    "virginia-transformer-chihuahua-2": {
+      "lat": 28.635,
+      "lon": -106.089,
+      "precision": "city",
+      "label": "Chihuahua",
+      "source": "https://www.geonames.org/4014338/"
+    },
+    "virginia-transformer-pocatello": {
+      "lat": 42.871,
+      "lon": -112.446,
+      "precision": "city",
+      "label": "Pocatello, Idaho",
+      "source": "https://www.geonames.org/5604045/"
+    },
+    "virginia-transformer-rincon": {
+      "lat": 32.296,
+      "lon": -81.235,
+      "precision": "city",
+      "label": "Rincon, Georgia",
+      "source": "https://www.geonames.org/4218882/"
+    },
+    "virginia-transformer-roanoke": {
+      "lat": 37.271,
+      "lon": -79.941,
+      "precision": "city",
+      "label": "Roanoke, Virginia",
+      "source": "https://www.geonames.org/4782167/"
+    },
+    "virginia-transformer-troutville": {
+      "lat": 37.418,
+      "lon": -79.875,
+      "precision": "city",
+      "label": "Troutville, Virginia",
+      "source": "https://www.geonames.org/4790176/"
+    },
+    "wistron-fort-worth": {
+      "lat": 32.725,
+      "lon": -97.321,
+      "precision": "city",
+      "label": "Fort Worth, Texas",
+      "source": "https://www.geonames.org/4691930/"
+    }
+  }
+}

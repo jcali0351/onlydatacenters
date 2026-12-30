@@ -59,7 +59,7 @@ put("credits.txt","ODC MATRIX / STUDIO\n\nThe people,"+credits.split("The people
     "Three.js r160 and its loaders use the MIT license. See vendor/three-LICENSE.txt and cast/LICENSE.txt.\n"+
     "Inter and Source Sans 3 are distributed with license files under fonts/.\n\n"+
     "The environment textures"+credits.split("The environment textures")[1].split("## Campaign checks")[0])
-for label in ["campus","lab","drive","hearing","gate","power","engineer","trailer"]:
+for label in ["campus","lab","drive","hearing","gate","power","engineer","trailer","demolition"]:
     name="scene-"+label+".jpg"
     put("views/"+name,(art/name).read_bytes())
 for name in ["Cooling-study.json","Cooling-study.pdf","Cooling-study.csv","ODC-Matrix-Engineer-Classroom.zip"]:
@@ -203,9 +203,16 @@ page('arcade.html',"""<!doctype html>
 <link rel="stylesheet" href="arcade.css"><link rel="stylesheet" id="odc-portrait" href="engineer-portrait.css">
 <script defer src="arcade.js"></script></head>
 <body class="style-bold"><div id="arcade-nav"><a href="index.html" aria-label="ODC Matrix mode selector"><img src="brand/logo.svg" alt="ODC Matrix"></a>
-<span class="stage-name">Arcade Mode</span><a href="index.html">All modes</a><a href="engineer.html">Engineer Mode →</a></div>
+<span class="stage-name">Arcade Mode</span><a href="index.html">All modes</a><a href="rampage.html">Total Demolition</a><a href="engineer.html">Engineer Mode →</a></div>
 <main><noscript>Enable JavaScript to play.</noscript><div class="dc-campus3d"></div></main></body></html>""",
 'Develop a gigawatt data center campus in this fictional strategy campaign. Raise funding, construct halls and compete in the race to AGI.')
+
+# Total Demolition: a self-contained action game that shares the cast models.
+ramp=cms/"rampage"
+put("rampage.js",read(ramp/"rampage.js"))
+put("rampage.css",read(ramp/"rampage.css"))
+page("rampage.html",re.sub(r'<meta name="claude:search"[^>]*>\s*',"",read(ramp/"rampage.html")),
+    "Drive a bulldozer through a fully destructible town or defend a data center in a first-person action game.")
 
 class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):

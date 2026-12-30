@@ -36,3 +36,7 @@ If a texture cannot load, the scene keeps the procedural surfaces. Test the depl
 The power drill uses pooled supply. It simulates removal of one generator without writing to the campaign ledger. The diagram connects two representative parcels. It does not model a physical feeder network. The example PUE is for teaching facility overhead and does not alter the game's IT-only budget.
 
 Run the four campus3d test scripts in tools with Node. For a browser check, select the US cloud contract and a gas plant, take equity funding, clear both sites, fund the park, build both facilities, then open Trace power. Disconnecting the plant should take the hall offline. Restore power and start an engineer shift. Reloading the campaign should keep the original buildings and cash balance.
+
+## Total Demolition
+
+`cms/rampage/` holds the action game (`rampage.html`, `rampage.js`, `rampage.css`). `studio.py` publishes it as `studio/rampage.html`. It shares `cast/`: the `lite-*.glb` files are reduced copies of the campaign models. `breaker.glb`, `raider-drone.glb` and `gun-*.glb` were modelled in Blender for this game. `sprinter.glb` and `overlord.glb` come from Meshy models, reduced and split into separate limbs in Blender. Townspeople never bleed and always get up. Only armed raiders bleed, and the menu has a switch for it.

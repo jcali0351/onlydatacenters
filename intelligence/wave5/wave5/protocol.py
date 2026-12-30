@@ -51,10 +51,25 @@ TOOLS=[
       ['system_slug','racks','cooling','power_bus']),
  spec('get_live_grid_pulse','Read one US grid region and its freshness flag. Cached readings can be stale.',
       dict(region_code=enum('PJM','ERCO','MISO','CISO','SWPP','AZPS','SOCO')),['region_code'])]
+# Extra studies require an isolated preview. Ordinary Foundry or jobs flags must
+# never make held legal records or simulation endpoints discoverable.
+EXTENDED=os.getenv('ODC_MCP_STUDY')=='1' and os.getenv('ODC_PREVIEW')=='1'
+EXTENSIONS={}
+if EXTENDED:
+    from wave7.services import public_tools as legal
+    from wave8.services import hardware_compat as foundry
+    from wave9.services import public_tools as observatory
+    from .study_schema import prepare, project
+    for module in (legal,foundry,observatory):
+        TOOLS.extend(module.tools(spec,string,enum))
+        EXTENSIONS.update(dict.fromkeys(module.NAMES,module.execute))
+    prepare(TOOLS)
 CATALOG={r['name']:r for r in TOOLS}
 
 def valid(value,schema):
+    if 'anyOf' in schema:return any(valid(value,s) for s in schema['anyOf'])
     kind=schema['type']
+    if kind=='boolean':return type(value) is bool
     if kind=='object':
         return (type(value) is dict and set(schema['required'])<=value.keys()<=schema['properties'].keys()
                 and all(valid(v,schema['properties'][k]) for k,v in value.items()))
@@ -76,6 +91,10 @@ def measures(state=None):
 
 def execute(name,args):
     if name not in CATALOG or not valid(args,CATALOG[name]['inputSchema']):raise ValueError('Invalid arguments')
+    result=EXTENSIONS.get(name,base_tool)(name,args)
+    return project(name,result) if EXTENDED else result
+
+def base_tool(name,args):
     if name=='search_facilities':
         sql="""SELECT f.id,f.name,f.town,f.cc,f.state,f.power_mw,f.status,g.balancing_authority_code AS iso_rto
                 FROM facilities f LEFT JOIN facility_grid_metrics g ON f.id=g.facility_id WHERE 1=1"""
@@ -183,7 +202,8 @@ def rpc(payload,start):
     label=name
     try:answer=execute(name,params.get('arguments',{}))
     except ValueError:return respond(error=(-32602,'Invalid tool arguments'))
-    except LookupError:return respond(dict(isError=True,content=[dict(type='text',text='No matching public record')]))
+    except (LookupError,HTTPException,OSError,sqlite3.Error):
+        return respond(dict(isError=True,content=[dict(type='text',text='No matching public record')]))
     return respond(dict(isError=False,structuredContent=answer,content=[dict(type='text',text=json.dumps(answer,allow_nan=False))]))
 
 @router.get('/mcp')

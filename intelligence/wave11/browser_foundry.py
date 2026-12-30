@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from wave11.test_wave11_seed import live_catalog
 from wave11.load_foundry import load
+from wave8.scripts.gsa_and_disti_price_verifier import load as load_contract
 from wave8.routers.foundry import dataset
 from wave8.services.hardware_compat import evaluate, report_text, search
 
@@ -66,9 +67,14 @@ def sweep(browser, db, width, height):
 
     p.goto(BASE+'/tech/vendors')
     p.locator('#type8').select_option('PUBLIC_CONTRACT')
-    expect(p.locator('.list8 a')).to_have_count(4)
+    expect(p.locator('.list8 a')).to_have_count(5)
+    expect(p.locator('a[href="/tech/vendors/ingram-technologies"]')).to_be_visible()
     p.locator('a[href="/tech/vendors/gsa-advantage"]').click()
     expect(p.locator('#workshop')).to_contain_text('No individual equipment')
+    check()
+    p.goto(BASE+'/tech/hardware/arista-qdd-400g-zr-ee')
+    for label in ('Texas DIR-CPO-6121','Eligible buyers only','$40,295.97','excluded from subtotal'):
+        expect(p.locator('.offers8')).to_contain_text(label)
     check()
     p.goto(BASE+'/tech/vendors')
     p.locator('#line8').select_option('power_800v_ups')
@@ -119,6 +125,7 @@ def sweep(browser, db, width, height):
 if __name__=='__main__':
     with closing(live_catalog()) as db, sync_playwright() as pw:
         load(db)
+        load_contract(db)
         # A duration solely for this test of the schedule bar.
         db.execute("UPDATE hardware_vendor_listings SET est_lead_time_weeks=8 WHERE sku_id='ubiquiti-usp-pdu-pro'")
         browser=pw.chromium.launch(channel=os.environ.get('ODC_BROWSER_CHANNEL','msedge'))

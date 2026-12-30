@@ -6,6 +6,10 @@ This is the dark-blue presentation layer for the static ODC Matrix export. It co
 
 After refreshing the plain CMS export, run the build below before uploading. The generated ZIP is the release input. Uploading the plain export directly would remove the header, theme and movie. The build does not edit the CMS or publish anything itself. Preserve a rollback copy on the web server and check the public homepage, builder, facility pages, navigation and both movie orientations after switching releases.
 
+The theme build now creates `studio/index.html`, `studio/arcade.html` and `studio/engineer.html` together. Keep `studio.py`, the grid and overview files, and the matching `tools/seo_finish.py` in sync. The build reads `campus3d.js`, `campus3d.css`, `campus3d-assets.md`, both district WebP files, `cast/` and `engineer/` (including `public/`) from the parent CMS directory. The separate publishing folder keeps a copy of those inputs in `tools/studio-src/` next to `tools/midnight/`.
+
+Before publishing, run all five Node tests in `tools/*test.cjs`, check the finished ZIP with `python tools/seo_finish.py --check <zip>` from the repository root, then verify both modes and the classroom downloads. Rebuild from the latest export for each release. A previous full-site ZIP can remove Studio and the new identity.
+
 ## Build a local copy
 
 From `cms/midnight` with Python 3.10 or later, run the following command. Supply an original, trusted site export. The source ZIP stays untouched.

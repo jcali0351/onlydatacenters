@@ -51,7 +51,7 @@
     box-shadow:0 6px 32px #0209161a;backdrop-filter:blur(16px);
   }
   .top .top-in{width:min(1440px,100% - clamp(36px,7.2vw,140px));gap:clamp(8px,1.15vw,21px);min-height:76px}
-  .top.tc-header .brand img{height:auto;width:clamp(158px,13.8vw,196px);aspect-ratio:806/94}
+  .top.tc-header .brand img{height:auto;width:clamp(158px,13.8vw,196px);aspect-ratio:1224/189}
   body .fp-nav{background:rgba(8,23,42,.97);backdrop-filter:blur(14px);border-color:#294661}
   body .fp-nav a{color:#f4f9ff}
   .top .brand::after,.odcm-word::after{content:none;display:none}

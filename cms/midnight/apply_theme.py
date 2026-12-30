@@ -77,8 +77,8 @@ def update_styles(css):
     return css.rstrip()+"\n\n"+(HERE/"matrix.css").read_text(encoding="utf8").rstrip()+"\n"
 
 def update_js(js,word_hash):
-    js=re.sub(r"pic.width = (?:1280|652); pic.height = (?:177|87);","pic.width = 652; pic.height = 87;",js)
-    js=exact(js, 'root() + "brand/word.svg"', 'root() + "brand/word.svg?v='+word_hash+'"')
+    js=re.sub(r"pic.width = (?:1280|652); pic.height = (?:177|87);","pic.width = 1224; pic.height = 189;",js)
+    js=exact(js, 'root() + "brand/word.svg"', 'root() + "brand/logo.svg?v='+word_hash+'"')
     # The header ships as a native SVG even if JavaScript is disabled.
     js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
@@ -98,28 +98,34 @@ def update_js(js,word_hash):
 """)
     return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")+"\n"+(HERE/"motion.js").read_text(encoding="utf8")
 
-def intro_below(page):
-    """The long introduction goes under the numbers in the page itself, so nothing moves while the page loads.
-    The markup is the one heroCopy() in cms/brand.js makes, which keeps its translations working."""
+def intro_below(page, archive):
+    """Render the homepage overview immediately below its catalogue totals."""
+    import json
     m=re.search(r'\n[ \t]*<p class="lead" data-edit="text">([^<]*)</p>',page)
     if not m or len(m[1])<390:
         return page
-    what,_,who=m[1].partition("Built for:")
-    who,_,free=who.partition(" \u2014 ")
-    text='<span class="dc-hero-what">'+what.strip()+'</span>'
-    segs=re.findall(r'(Engineers, developers &amp; utilities|Investors, analysts &amp; journalists|Policymakers &amp; neighbors|Students &amp; builders) ([^\u00b7]+?)\s*(?:\u00b7|$)',who)
-    if who and len(segs)!=who.count("\u00b7")+1:
-        raise ValueError("The homepage introduction changed: review intro_below")
-    if segs:
-        text+='<span class="dc-hero-who"><b class="dc-who-k">Built for</b> '+'<i class="dc-who-dot" aria-hidden="true">\u00b7</i>'.join(
-            '<span class="dc-who-seg"><b>'+a+'</b> <span>'+b.strip()+'</span></span>' for a,b in segs)
-        text+=' <em class="dc-who-free">Free, open, and cited to public sources.</em></span>'
+    if not m[1].startswith("An open intelligence platform and 3D engineering studio"):
+        raise ValueError("Review the changed homepage introduction before replacing it")
+    totals=json.loads(archive.read("dc/summary.json"))
+    layers=json.loads(archive.read("dc/layers.json"))
+    def count(n):
+        return f"{n:,}"
+    def gigawatts(mw):
+        return f"{mw/1000:,.1f}".removesuffix(".0")
+    overview=(HERE/"overview.html").read_text(encoding="utf8").strip().format(
+        sites=count(totals["total"]), countries=count(len(totals["countries"])),
+        campuses=count(totals["ai"]), running=gigawatts(totals["ai_power_mw"]),
+        planned=gigawatts(totals["ai_power_mw_planned"]),
+        substations=count(len(layers["subs"])), plants=count(len(layers["plants"])),
+        water=count(len(layers["water"])))
+    style=(HERE/"overview.css").read_text(encoding="utf8").strip()
     page=page[:m.start()]+page[m.end():]
+    page=exact(page,"</head>",'<style id="mx-overview-css">\n'+style+'\n</style>\n</head>')
     stats=page.index('<div class="dc-stats"></div>')
     at=page.index("</section>",stats)+len("</section>")
-    page=page[:at]+'\n<section class="mx-intro"><p class="lead">'+text+'</p></section>'+page[at:]
+    page=page[:at]+'\n'+overview+page[at:]
     # the second button is added by site.js otherwise, which moves the first
-    return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="campus-3d.html">Build a Data Center</a>')
+    return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="studio/index.html">Arcade &amp; Engineer</a>')
 
 CARDS={  # the page a homepage card opens: its clip, and what the picture shows
     "ai.html":("campuses","Animated drawing of an AI campus: data halls and substations, 21.0 GW of AI campus power running and 53.9 GW when finished"),
@@ -161,6 +167,8 @@ def cards(page,art):
 
 def build(src,output,qa):
     additions={
+        "brand/mark.svg":"mark-night.svg", "brand/grid.svg":"grid.svg",
+        "brand/logo-still.png":"logo-night.png",
         "brand/logo.svg":"logo-night.svg","brand/word.svg":"word-night.svg",
         "brand/build.svg":"build.svg","brand/directory.svg":"directory.svg","favicon.svg":"favicon.svg",
         "brand/icon-180.png":"icon-180.png","brand/favicon.png":"favicon.png",
@@ -190,18 +198,28 @@ def build(src,output,qa):
         if 'ODC Matrix | Midnight' in oldcss:
             raise ValueError("Use the original, unstyled export")
         art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"".join("\n"+(HERE/f).read_text(encoding="utf8") for f in ("cards/cards.css","numbers/numbers.css","motion.css"))).encode()
+        art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
             sample.update([n for n in z.namelist() if n.startswith(prefix) and n.endswith(".html")][:1])
         sample.update([n for n in z.namelist() if n.endswith("-data-centers.html")][:1])
         sample.update(n for n in z.namelist() if n.endswith(".html") and not n.startswith("data-center") and not n.endswith("-data-centers.html"))
-        art["site.js"]=update_js(oldjs,key(art["brand/word.svg"])).encode()
+        art["site.js"]=update_js(oldjs,key(art["brand/logo.svg"])).encode()
+        # Build the independent game and study tools from this same export.
+        import runpy
+        runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
+        sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
+        if "sitemap-pages.xml" in z.namelist():
+            pages=z.read("sitemap-pages.xml").decode()
+            entries="".join('<url><loc>https://odcmatrix.com/studio/'+n+'</loc></url>\n'
+                            for n in ("index.html","arcade.html","engineer.html"))
+            art["sitemap-pages.xml"]=exact(pages,"</urlset>",entries+"</urlset>").encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
         pat=re.compile(r'(<a class="brand tc-brand"[^>]*>\s*)<img [^>]*>')
         logo='brand/logo.svg?v='+key(art["brand/logo.svg"])
-        new_logo='<img src="'+logo+'" alt="ODC Matrix" width="806" height="94" decoding="async">'
-        head='<link rel="icon" href="favicon.svg?v='+key(art["favicon.svg"])+'" type="image/svg+xml">\n  <link rel="alternate icon" type="image/png" href="brand/favicon.png">\n  <link rel="apple-touch-icon" href="brand/icon-180.png">'
+        new_logo='<img src="'+logo+'" alt="ODC Matrix" width="1224" height="189" decoding="async">'
+        head='<link rel="icon" href="favicon.svg?v='+key(art["favicon.svg"])+'" type="image/svg+xml">\n  <link rel="alternate icon" type="image/png" href="brand/favicon.png?v='+key(art["brand/favicon.png"])+'">\n  <link rel="apple-touch-icon" href="brand/icon-180.png?v='+key(art["brand/icon-180.png"])+'">'
         counts=[0,0,0]
         if qa:
             qa.mkdir(exist_ok=True,parents=True)
@@ -230,10 +248,12 @@ def build(src,output,qa):
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
-                        page=intro_below(page)
+                        page=intro_below(page,z)
+                        page=re.sub(r'(<meta property="og:image" content=")[^"]+',r'\1https://odcmatrix.com/media/odc-matrix-card-f76409.png?v='+key(art["media/odc-matrix-card-f76409.png"]),page)
                         page=numbers(cards(page,art),art)
                     if name=="campus-3d.html":
-                        guide="""<details id="quick-start"><summary>Quick start</summary>
+                        guide="""<div class="mx-studio-entry">Explore ODC Matrix Studio<span><a href="studio/arcade.html">Arcade Mode</a><a href="studio/engineer.html">Engineer Mode</a></span></div>
+  <details id="quick-start"><summary>Quick start</summary>
   <ol><li>Choose a campus preset. Change the capacity or hall count to see the site take shape.</li>
   <li>Switch cooling systems and compare the grid draw and daily water use.</li>
   <li>Select a hall to inspect the racks. Drag to orbit and scroll to zoom.</li></ol></details>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODC Matrix · Arcade &amp; Engineer Mode</title>
+<style>
+@font-face{font-family:Inter;src:url(Preview/fonts/inter.woff2);font-display:swap;font-weight:100 900}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#060e1b;color:white;font:16px Inter,system-ui,sans-serif}
+body,h1,h2,p{margin:0}body{--g:clamp(18px,5.3vw,90px);max-width:1650px;margin:auto}
+header,section>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px var(--g);border-bottom:1px solid #20354c}
+header img{width:min(182px,43vw);height:auto}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #4de0ff;outline-offset:4px}
+header a,footer a{color:#91daff;font-weight:600;font-size:.87rem}header a:hover,footer a:hover{color:white}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,2vw,32px);padding:clamp(20px,3vw,45px) var(--g) 10px}
+nav a{display:flex;position:relative;flex-direction:column;align-items:start;border-radius:17px;overflow:hidden;background:linear-gradient(125deg,#10243d,#0a182b);box-shadow:0 10px 42px #020a1544;border:1px solid #29445e;padding:0 clamp(21px,2.55vw,46px) clamp(21px,2.35vw,40px)}
+nav a:hover{border-color:#4abfff}
+.image{position:relative;display:block;width:calc(100% + clamp(42px,5.1vw,92px));align-self:center;aspect-ratio:2.05;overflow:hidden;mask-image:linear-gradient(#000 77%,transparent)}
+nav img{width:100%;height:100%;object-fit:cover}
+nav a:first-child img{object-position:50% 52%}
+nav a:last-child img{object-position:50% 40%}
+small{font:700 .75rem/1.6 Consolas,monospace;letter-spacing:.14em;color:#79cdff;text-transform:uppercase;margin-top:7px}
+small:before{display:inline-block;width:2em;height:2px;content:"";background:#16b5ff;vertical-align:middle;margin-right:12px}
+h1,h2{font-weight:670;letter-spacing:-.05em;line-height:1.1}
+h1{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+nav h2{font-size:clamp(1.85rem,3.42vw,3.9rem);margin:6px 0 12px}
+p{color:#bfd2e7;line-height:1.55;text-wrap:pretty;font-size:clamp(.89rem,1.15vw,1.05rem)}
+nav p{margin-bottom:25px}
+nav b{display:flex;align-items:center;gap:25px;padding:13px 18px;margin-top:auto;font-weight:660;border-radius:7px;font-size:.93rem;border:1px solid #2f9bd5;color:#8edaff}
+nav a:last-child b{background:#2cb4ff;color:#061525}
+nav a:hover b{background:#76d4ff;color:#061525}
+section,footer{padding:28px var(--g)}section>div{margin-bottom:20px}section p,footer{font-size:.83rem;color:#9eb8d3}
+section h2{font-size:1.38rem}
+ul{padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;list-style:none;margin:0}
+li a{display:block}li div{aspect-ratio:1.56;overflow:hidden;border-radius:8px;border:1px solid #34506e;background:#102334}
+li a:hover div{border-color:#4dd2ff}li a:hover{color:#7cd6ff}
+li img{display:block;object-fit:cover;width:100%;height:100%}
+li strong{font-size:clamp(.91rem,1.14vw,1.1rem);letter-spacing:-.03em;display:block;margin:12px 0 4px}
+li span{font-size:.79rem;color:#9eb6ce;line-height:1.4}
+footer{border-top:1px solid #20354c;margin-top:10px}
+@media(prefers-reduced-motion:no-preference){nav img,li img{transition:transform .35s}a:hover .image img,li a:hover img{transform:scale(1.045)}}
+@media(max-width:1090px){ul{grid-template-columns:repeat(3,1fr);row-gap:24px}}
+@media(max-width:680px){header{padding-block:18px}header a,footer a{font-size:.75rem}nav{grid-template-columns:1fr}nav a{border-radius:12px}.image{aspect-ratio:2.6}nav p{margin-bottom:15px}nav b{font-size:.83rem;padding:11px 14px}ul{grid-template-columns:repeat(2,1fr)}footer{flex-wrap:wrap}small{font-size:.67rem}section>div{align-items:start;flex-direction:column;gap:6px}}
+</style></head>
+<body>
+<header><img src="release/brand/logo.svg" alt="ODC Matrix"><a href="Model-library.html">Model library ↗</a></header>
+<main>
+<h1>Choose your mode</h1>
+<nav aria-label="Choose your mode">
+<a href="ODC-Matrix-Campaign.html"><span class="image"><img src="scene-campus.jpg" alt=""></span>
+<small>Strategy campaign</small>
+<h2>Arcade Mode</h2>
+<p>Lead the US, China or India in the race to AGI. Raise capital and build a gigawatt campus across four data halls.</p>
+<b>Play campaign <span aria-hidden="true">→</span></b></a>
+<a href="ODC-Matrix-Engineer.html"><span class="image"><img src="scene-lab.jpg" alt=""></span>
+<small>Hall design studio</small>
+<h2>Engineer Mode</h2>
+<p>Design a server hall rack by rack. Test power and cooling failures, compare energy use and export your calculations.</p>
+<b>Open studio <span aria-hidden="true">→</span></b></a>
+</nav>
+<section><div><h2>Arcade practice</h2><p>These scenes reset on reload. Your campaign and engineering study stay separate.</p></div>
+<ul>
+<li><a href="Meet-the-district.html#drive"><div><img src="scene-drive.jpg" alt=""></div><strong>Break ground</strong><span>Drive with WASD or the arrows.</span></a></li>
+<li><a href="Meet-the-district.html#hearing"><div><img src="scene-hearing.jpg" alt=""></div><strong>Face the council</strong><span>Choose a response at the hearing.</span></a></li>
+<li><a href="Meet-the-district.html#gate"><div><img src="scene-gate.jpg" alt=""></div><strong>At the gate</strong><span>See the protest up close.</span></a></li>
+<li><a href="ODC-Matrix-Grid-Drill.html"><div><img src="scene-power.jpg" alt=""></div><strong>Trace the power</strong><span>Test the backup supply.</span></a></li>
+<li><a href="Meet-the-district.html#engineer"><div><img src="scene-engineer.jpg" alt=""></div><strong>Work the floor</strong><span>Press C for your profile or I to inspect equipment.</span></a></li>
+<li><a href="Meet-the-district.html#trailer"><div><img src="scene-trailer.jpg" alt=""></div><strong>The night crew</strong><span>Watch the finale. Contains spoilers.</span></a></li>
+</ul></section></main>
+<footer><span>Offline preview &nbsp;·&nbsp; Progress saves in this browser.</span><a href="Meet-the-district.html#patrol">Visit the district →</a></footer>
+</body></html>

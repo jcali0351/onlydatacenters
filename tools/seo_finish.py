@@ -102,7 +102,10 @@ def check(path):
             if not n.endswith(".html") or n.startswith("embed/"):
                 continue
             t = z.read(n).decode(); p = read(t); m = p["meta"]
-            links |= {x for x in re.findall(r'href="([\w.-]+\.html)', t)}
+            # Resolve Studio's relative links against each document's folder.
+            import posixpath
+            links |= {posixpath.normpath(posixpath.join(posixpath.dirname(n),x)).lstrip("/")
+                      for x in re.findall(r'href="([\w./-]+\.html)', t)}
             if re.search(r'href="[^"]*(site|place)\.html\?', t): bad["links to a template address"].append(n)
             if "onlydatacenters.tenshisystems" in t: bad["names the old address"].append(n)
             if not p["open"]:

@@ -102,3 +102,37 @@ dialog.core{background:#040610;border-color:#b8adff44;box-shadow:0 28px 140px #0
 :host([compact]) .studyHeading{letter-spacing:0;font-size:10px}
 @media(max-width:720px){.studiesGrid{grid-template-columns:1fr}.studies{margin:18px 12px}.studyHeading{font-size:10px;letter-spacing:1px}}
 @media print{:host(odc-studies){display:none!important}}
+
+/* DOT-007: quiet glass, readable citations and responsive conversation-first layout. */
+:host{--dot-glow:#9579ff}
+:host([data-dot-state="retrieving"]){--dot-glow:#56dfff}
+:host([data-dot-state="thinking"]){--dot-glow:#aa85ff}
+:host([data-dot-state="streaming"]){--dot-glow:#69cffc}
+:host([data-dot-state="voice"]){--dot-glow:#cc9aff}
+:host([data-dot-state="success"]){--dot-glow:#70e5fe}
+:host([data-dot-state="error"]){--dot-glow:#ed96dc}
+.companion{image-rendering:auto}
+dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-shadow:0 32px 110px #020113d9,0 0 36px color-mix(in srgb,var(--dot-glow) 20%,transparent);transition:border-color .45s,box-shadow .45s}
+.core article{grid-template-columns:minmax(0,1fr) clamp(370px,32vw,470px)}
+.core section{background:radial-gradient(ellipse at center,#100f2c,#040610 70%)}
+#identity small{color:var(--dot-glow);text-shadow:0 0 16px color-mix(in srgb,var(--dot-glow) 55%,transparent);transition:color .35s,text-shadow .35s}
+.core #thread a{display:table;color:#a9e7ff;font-size:12px;font-weight:600;text-decoration:none;text-underline-offset:4px;padding:7px 12px;margin:3px 0;border:1px solid #6b8daa54;border-radius:10px;background:#151a32;max-width:100%;overflow-wrap:anywhere}
+.core #thread a:hover{text-decoration:underline;background:#24314f}
+.core #thread .assistant:last-child{background:linear-gradient(135deg,#292345,#171c35)}
+.core aside{min-height:0;position:relative}
+.core form{flex:none}
+@media(max-width:820px){
+ .core article{min-height:0;height:calc(100dvh - 61px);display:flex}
+ .core section{height:clamp(165px,29dvh,245px);min-height:165px}
+ .core aside{min-height:0;overflow:auto;flex:1;padding:10px 14px 14px;gap:7px}
+ .core #thread{flex:1 1 auto;min-height:90px}
+ .core #thread a{font-size:11px;padding:6px 9px}
+ #identity{bottom:6%;font-size:18px}
+}
+@media(max-width:820px) and (max-height:600px){
+ .core section{height:135px;min-height:135px}
+ .core #intro{display:none}
+ .core aside{padding:7px 11px}
+}
+@media(prefers-reduced-motion:reduce){dialog.core,#identity small{transition:none!important}}
+:host(:not([moving])) dialog.core,:host(:not([moving])) #identity small{transition:none!important}

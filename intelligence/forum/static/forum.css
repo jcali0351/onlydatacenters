@@ -43,3 +43,85 @@ footer{gap:20px;flex-wrap:wrap;font-size:.91rem;margin-top:15px}footer a{text-de
 @media(max-width:870px){header .width{flex-wrap:wrap;padding-top:13px;gap:0}header nav{order:3;width:100%;justify-content:space-between;gap:8px}header nav a{padding:12px 0;font-size:.87rem}.layout{display:flex;flex-direction:column;gap:0;padding-top:10px}.side{display:contents}.side nav{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:14px}.side nav a{font-size:.88rem;padding:10px;gap:6px}.side nav h2{display:none}aside{order:3;margin-top:16px}aside button{width:auto}.lead{background-position:center}.lead .width{padding-block:35px}}
 @media(max-width:570px){.lead{background-image:linear-gradient(90deg,#06192bee,#06192b88),url(/brand/hall-wide.jpg)}.lead p{max-width:295px}.brand img{width:151px}.join{font-size:.82rem;min-height:40px;padding:9px 12px}.bar{flex-wrap:wrap;gap:9px}.bar h2{font-size:1.15rem}.bar form,.bar input{width:100%}.side nav svg{display:none}.side nav a{font-size:.83rem;margin:1px 0;padding:10px 8px}.identity{width:34px;height:34px;border-radius:9px}.identity svg{width:19px;height:19px}.discussion>summary{gap:10px;padding:18px 12px}.subject small{font-size:.73rem;gap:5px}.endbar{flex-wrap:wrap}.thread{padding:16px}}
 @media print{@page{margin:14mm}body{background:white;color:black;font:10pt/1.4 system-ui}header,nav,aside,.endbar,.side,.identity,.expand,.view,.thread details,#moderation,form{display:none!important}.layout,.thread,.width,.discussion>summary,section{display:block;width:100%;padding:0;border:0;overflow:visible}section,.lead,.discussion[open]>summary{background:white}p,.lead p,a,small,.subject small{color:black}.topic{break-inside:avoid;padding-block:10pt}h1{font-size:22pt}.lead .width{padding:0 0 10pt}.stamp{display:block;font:8pt monospace;overflow-wrap:anywhere}footer a:after{content:" " attr(href);overflow-wrap:anywhere}}
+
+/* FORUM-001 · Signal Deck — isolated to the existing forum, no shared busbar changes. */
+body.forum-signal-deck{--forum-surface:#0a1c2c;--forum-raised:#10283c;--forum-line:#284e65;--forum-ink:#e9f6ff;--forum-muted:#a8c4d9;--forum-cyan:#61d9ff}
+body.forum-signal-deck .forum-skip{position:fixed;z-index:10000;left:12px;top:12px;transform:translateY(-160%);padding:11px 16px;border-radius:8px;background:#9de9ff;color:#061529;font-weight:750}
+body.forum-signal-deck .forum-skip:focus{transform:none}
+body.forum-signal-deck #forum-topic-feed{scroll-margin-top:112px}
+body.forum-signal-deck #forum-topic-feed:focus-visible{outline:3px solid var(--forum-cyan);outline-offset:8px;border-radius:8px}
+body.forum-signal-deck main>.lead.odc-forum-film .width{display:block;padding-block:clamp(22px,2.6vw,38px)}
+body.forum-signal-deck .lead h1{font-size:clamp(34px,4.15vw,56px);margin:7px 0 7px}
+body.forum-signal-deck .lead small{display:block;color:#9eeeff;font-size:.74rem;letter-spacing:.15em}
+body.forum-signal-deck .lead p{font-size:clamp(.95rem,1.25vw,1.1rem)}
+body.forum-signal-deck .forum-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:19px;padding-right:92px}
+body.forum-signal-deck .forum-hero-actions .join,body.forum-signal-deck .forum-browse{position:static!important;float:none!important;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px 15px;border-radius:9px}
+body.forum-signal-deck .forum-browse{border:1px solid #6596ae;color:#dff8ff;background:#071827c9;font-weight:650;font-size:.91rem}
+body.forum-signal-deck .forum-browse:hover{background:#0f3650;color:#fff;text-decoration:none}
+body.forum-signal-deck .layout{gap:clamp(22px,3.1vw,46px);padding-block:25px 38px;grid-template-columns:240px minmax(0,1fr)}
+body.forum-signal-deck .side nav{padding:0 0 14px}
+body.forum-signal-deck .side nav a{padding:10px 12px;min-height:44px;gap:9px;font-size:.91rem}
+body.forum-signal-deck .side nav h2{padding:2px 10px 10px}
+body.forum-signal-deck .forum-channel-count{margin-left:auto;color:var(--forum-cyan);font:650 .72rem/1.3 ui-monospace,monospace;background:#0b2b40;border:1px solid #286078;border-radius:5px;padding:3px 6px;min-width:21px;text-align:center}
+body.forum-signal-deck aside{border:1px solid var(--forum-line);background:var(--forum-surface);border-radius:12px;padding:16px;scroll-margin-top:112px}
+body.forum-signal-deck aside p{margin:8px 0 12px}
+body.forum-signal-deck aside summary,body.forum-signal-deck .modlink{margin-top:10px}
+.forum-signal-deck .feed .bar{margin-bottom:6px;align-items:center}
+body.forum-signal-deck .bar>h2{flex:1 1 auto}
+body.forum-signal-deck .bar>odc-dot{position:static;inset:auto;display:block;flex:none;z-index:auto}
+body.forum-signal-deck .bar form,body.forum-signal-deck .bar input{min-width:0}
+@media(max-width:1000px){
+  body.forum-signal-deck .bar{flex-wrap:wrap;gap:10px}
+  body.forum-signal-deck .bar>h2{flex-basis:100%}
+  body.forum-signal-deck .bar form{flex:1 1 0}
+  body.forum-signal-deck .bar input{width:100%}
+}
+body.forum-signal-deck .bar h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.forum-signal-deck .bar b{font:650 .76rem/1.2 ui-monospace,monospace;border:1px solid #2c6781;vertical-align:baseline}
+body.forum-signal-deck .forum-feed-status{color:var(--forum-muted);font-size:.8rem;margin:0 0 12px;letter-spacing:.01em}
+body.forum-signal-deck .feed>section{background:var(--forum-surface);border:1px solid var(--forum-line);border-radius:11px;overflow:hidden}
+body.forum-signal-deck .feed>section>p{padding:22px;line-height:1.7}
+html body.forum-signal-deck main .feed .topic{padding:0;min-width:0;overflow-wrap:anywhere}
+body.forum-signal-deck .topic{--topic-accent:#61d9ff;scroll-margin-top:112px}
+body.forum-signal-deck .topic.grid-silicon{--topic-accent:#ffc979}
+body.forum-signal-deck .topic.law-civic{--topic-accent:#59e7d3}
+body.forum-signal-deck .topic.careers-trades{--topic-accent:#8cbaff}
+body.forum-signal-deck .topic+.topic{border-color:var(--forum-line)}
+body.forum-signal-deck .topic .discussion>summary{min-height:77px;padding:14px 19px;gap:14px;border-left:3px solid transparent;background:var(--forum-surface)}
+body.forum-signal-deck .topic .discussion>summary:hover,body.forum-signal-deck .topic .discussion[open]>summary{border-left-color:var(--topic-accent);background:var(--forum-raised)}
+body.forum-signal-deck .topic .discussion>summary:focus-visible{outline:3px solid var(--forum-cyan);outline-offset:-4px}
+body.forum-signal-deck .identity{width:37px;height:37px;border-radius:9px}
+body.forum-signal-deck .identity svg{width:21px;height:21px}
+body.forum-signal-deck .subject small{color:var(--topic-accent);font-size:.75rem;margin-bottom:3px}
+body.forum-signal-deck .subject strong{font-size:clamp(.96rem,1.15vw,1.09rem);color:var(--forum-ink);line-height:1.35}
+body.forum-signal-deck .forum-reply-count{display:block;flex:none;min-width:106px;max-width:145px;text-align:right;color:var(--forum-muted);font-size:.7rem;font-weight:600;line-height:1.4}
+body.forum-signal-deck .forum-reply-date{display:block;color:var(--forum-cyan);font:500 .66rem/1.5 ui-monospace,monospace;margin-top:3px}
+body.forum-signal-deck .expand{color:var(--topic-accent);width:16px;flex:none}
+body.forum-signal-deck .thread{padding:19px 26px 26px 69px;border-top:1px solid var(--forum-line);max-width:none;background:color-mix(in srgb,var(--forum-surface) 86%,#000)}
+body.forum-signal-deck .thread>p{font-size:1rem;line-height:1.7}
+body.forum-signal-deck .forum-evidence{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:13px 14px;margin-top:14px;border:1px solid var(--forum-line);border-radius:9px;background:var(--forum-raised)}
+body.forum-signal-deck .forum-evidence-label{display:block;width:100%;font:650 .68rem/1.35 ui-monospace,monospace;color:var(--forum-cyan);letter-spacing:.09em}
+body.forum-signal-deck .forum-evidence a{display:inline-flex;gap:5px;min-height:36px;align-items:center;padding:3px 9px;border-radius:6px;border:1px solid var(--forum-line);background:var(--forum-surface)}
+body.forum-signal-deck .forum-discussion-actions{margin-top:10px;display:flex;justify-content:flex-end}
+body.forum-signal-deck .forum-permalink{font-size:.78rem;color:var(--forum-cyan);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:38px}
+body.forum-signal-deck .endbar{padding-bottom:54px}
+body.forum-signal-deck .thread details,body.forum-signal-deck blockquote{border-color:var(--forum-line)}
+html[data-theme=light] body.forum-signal-deck{--forum-surface:#f3f6f9;--forum-raised:#e5eff5;--forum-line:#a2becd;--forum-ink:#152b3d;--forum-muted:#43677d;--forum-cyan:#075f81}
+html[data-theme=light] body.forum-signal-deck .topic{--topic-accent:#075f81}
+html[data-theme=light] body.forum-signal-deck .topic.grid-silicon{--topic-accent:#80530d}
+html[data-theme=light] body.forum-signal-deck .topic.law-civic{--topic-accent:#076f63}
+html[data-theme=light] body.forum-signal-deck .topic.careers-trades{--topic-accent:#2454a6}
+html[data-theme=light] body.forum-signal-deck .thread{background:var(--forum-surface)}
+html[data-theme=light] body.forum-signal-deck .forum-channel-count{background:#deebf2;border-color:#96b8cb;color:#075f81}
+@media(max-width:1000px){body.forum-signal-deck .layout{grid-template-columns:206px minmax(0,1fr);gap:24px}body.forum-signal-deck .thread{padding:18px 21px}}
+@media(max-width:870px){body.forum-signal-deck .layout{display:flex;flex-direction:column;gap:0;padding-top:10px}body.forum-signal-deck .side{display:contents}body.forum-signal-deck .side nav{order:0;padding:0 0 8px}body.forum-signal-deck .side nav a{min-height:44px;padding:8px 10px;font-size:.82rem}body.forum-signal-deck aside{order:3;margin:12px 0 15px;padding:12px}body.forum-signal-deck aside p{font-size:.81rem;margin:5px 0 8px}body.forum-signal-deck aside summary,body.forum-signal-deck .modlink{font-size:.8rem;margin-top:7px}body.forum-signal-deck .feed{order:2}body.forum-signal-deck main>.lead.odc-forum-film .width{padding-bottom:47px}}
+@media(max-width:570px){body.forum-signal-deck main>.lead.odc-forum-film .width{padding-block:20px 72px}body.forum-signal-deck .forum-hero-actions{margin-top:12px;padding-right:0}body.forum-signal-deck .forum-hero-actions .join,body.forum-signal-deck .forum-browse{font-size:.8rem;padding:6px 11px;min-height:44px}body.forum-signal-deck .topic .discussion>summary{min-height:81px;padding:10px 11px;gap:9px;display:grid;grid-template-columns:32px minmax(0,1fr) 13px;grid-template-rows:auto auto}body.forum-signal-deck .identity{grid-column:1;grid-row:1/3;width:32px;height:32px}body.forum-signal-deck .subject{grid-column:2;grid-row:1}body.forum-signal-deck .forum-reply-count{grid-column:2;grid-row:2;max-width:none;min-width:0;text-align:left}body.forum-signal-deck .forum-reply-date{display:inline;margin-left:8px}body.forum-signal-deck .expand{grid-column:3;grid-row:1/3;width:13px}body.forum-signal-deck .thread{padding:15px 13px}body.forum-signal-deck .forum-evidence{padding:10px}body.forum-signal-deck .forum-evidence a{min-height:44px}body.forum-signal-deck .bar{gap:7px}body.forum-signal-deck .forum-feed-status{font-size:.75rem;margin-bottom:9px}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion="off"]):not([data-odc-motion="off"]) body.forum-signal-deck .topic .discussion>summary{transition:background .18s,border-color .18s}}
+@media(prefers-reduced-motion:reduce){body.forum-signal-deck .topic .discussion>summary,body.forum-signal-deck .expand,body.forum-signal-deck .side nav a{transition:none!important}}
+html[data-motion="off"] body.forum-signal-deck .topic .discussion>summary,html[data-odc-motion="off"] body.forum-signal-deck .topic .discussion>summary{transition:none!important}
+@media print{body.forum-signal-deck .forum-skip,body.forum-signal-deck .forum-hero-actions,body.forum-signal-deck .forum-feed-status,body.forum-signal-deck .forum-discussion-actions,body.forum-signal-deck .forum-reply-count{display:none!important}body.forum-signal-deck .layout,body.forum-signal-deck .thread,body.forum-signal-deck .topic .discussion>summary,body.forum-signal-deck .feed>section{display:block;background:white!important;color:black!important;border:0;padding:0}body.forum-signal-deck .subject strong,body.forum-signal-deck .subject small{color:black!important}body.forum-signal-deck .forum-evidence,body.forum-signal-deck .forum-evidence a{background:white!important;border:0;color:black!important;padding:0}body.forum-signal-deck .forum-evidence-label{color:black!important}}
+
+/* Match the shared motion preference before the navigation stylesheet loads. */
+@media screen and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}

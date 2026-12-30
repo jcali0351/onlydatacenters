@@ -1,6 +1,6 @@
 .careers-board{--ink:#f6fbff;--cyan:#50ccff;--line:#25445e;background:#071729;color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;min-height:90vh}
 .careers-board [hidden]{display:none!important}
-.careers-board .cb-wrap{width:min(88.334%,1220px);margin:auto}
+.careers-board .cb-wrap{width:var(--mx-col);margin:auto}
 .cb-intro{background:radial-gradient(ellipse at 74% 40%,#103864 0,transparent 58%),#081c33;border-bottom:1px solid var(--line)}
 .cb-intro .cb-wrap{display:grid;grid-template-columns:1.22fr 1fr;gap:6%;align-items:center;padding:clamp(40px,4.8vw,76px) 0}
 .cb-heading .cb-label,.cb-row time,.cb-counters>div,.cb-row small{font:600 12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#92dbff}

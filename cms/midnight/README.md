@@ -34,3 +34,7 @@ ffmpeg -y -ss 1.2 -i hall-tall.mp4 -frames:v 1 -q:v 3 hall-tall.jpg
 ```
 
 The site uses the rendered video and poster only. It never runs the studio renderer on a visitor's device.
+
+## The homepage cards
+
+`cards/` holds the four looping clips on the homepage cards ("Inside ODC Matrix"), their stills, `cards.css` and `cards.js`. `cards()` in `apply_theme.py` puts each clip on the card whose button opens the matching page, and stops the build if those cards change. The figures drawn into the clips (site counts, campus names and megawatts) come from the catalogue of 29 December 2026; re-render the clips when they fall out of date.

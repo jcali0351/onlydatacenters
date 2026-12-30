@@ -108,6 +108,34 @@ def intro_below(page):
     # the second button is added by site.js otherwise, which moves the first
     return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="campus-3d.html">Build a Data Center</a>')
 
+CARDS={  # the page a homepage card opens: its clip, and what the picture shows
+    "ai.html":("campuses","Animated drawing of an AI campus: data halls and substations, 21.0 GW of AI campus power running and 53.9 GW when finished"),
+    "directory.html":("directory","The directory at work: a search for active U.S. sites over 250 MW, with QTS Richmond 1, OpenAI Stargate Abilene, Google New Albany and Google Omaha"),
+    "places.html":("place","World map of data center places, with site counts for Northern Virginia, Frankfurt and Tokyo"),
+    "ai-hub.html":("hub","An AI chip beside a timeline of AI models from Turing in 1950 to frontier AI in 2026"),
+}
+
+def cards(page,art):
+    """Puts each clip on top of its homepage card, found by the page the card's button opens."""
+    m=re.search(r'(<h2 [^>]*>[^<]*</h2>)\s*<div class="(tw-cols tw-cols-4 tw-cols-cards[^"]*)">(.*?)</section>',page,re.S)
+    found=[]
+    def clip(part):
+        link=re.search(r'class="tw-btn" href="([^"]+)"',part)
+        if not link or link[1] not in CARDS:
+            return part
+        found.append(link[1])
+        name,alt=CARDS[link[1]]
+        still,film=("brand/card-"+name+end for end in (".webp",".mp4"))
+        return ('<div class="mx-clip"><img src="'+still+'?v='+key(art[still])+'" alt="'+alt+'" width="1120" height="630" loading="lazy" decoding="async">'
+                '<video data-src="'+film+'?v='+key(art[film])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>'+part)
+    if m:
+        first,*parts=m[3].split('<div class="tw-col">')
+        inner='<div class="tw-col">'.join([first]+[clip(x) for x in parts])
+        page=page[:m.start()]+'<div class="mx-cards-head">'+m[1]+'</div><div class="'+m[2]+' mx-cards">'+inner+'</section>'+page[m.end():]
+    if sorted(found)!=sorted(CARDS):
+        raise ValueError("The homepage cards changed: review cards()")
+    return exact(page,'</head>','  <script defer src="brand/cards.js?v='+key(art['brand/cards.js'])+'"></script>\n</head>')
+
 def build(src,output,qa):
     additions={
         "brand/logo.svg":"logo-night.svg","brand/word.svg":"word-night.svg",
@@ -121,6 +149,8 @@ def build(src,output,qa):
     controls=(HERE/'controls.html').read_text(encoding='utf8').strip()
     for f in ["hero.js","hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg"]:
         art["brand/"+f]=(HERE/f).read_bytes()
+    for f in ["cards.js"]+["card-"+name+end for name,_ in CARDS.values() for end in (".webp",".mp4")]:
+        art["brand/"+f]=(HERE/"cards"/f).read_bytes()
     maps=(HERE/"maps.css").read_text(encoding="utf8")
     sample={"index.html","ai.html","about.html","contact.html","directory.html","map.html","news.html","places.html",
             "data.html","learn.html","campus-3d.html","command.html","calculators.html","near.html","ai-hub.html",
@@ -134,7 +164,7 @@ def build(src,output,qa):
         oldjs=z.read('site.js').decode()
         if 'ODC Matrix | Midnight' in oldcss:
             raise ValueError("Use the original, unstyled export")
-        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")).encode()
+        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"\n"+(HERE/"cards"/"cards.css").read_text(encoding="utf8")).encode()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
@@ -176,6 +206,7 @@ def build(src,output,qa):
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
                         page=intro_below(page)
+                        page=cards(page,art)
                     if name=="campus-3d.html":
                         guide="""<details id="quick-start"><summary>Quick start</summary>
   <ol><li>Choose a campus preset. Change the capacity or hall count to see the site take shape.</li>

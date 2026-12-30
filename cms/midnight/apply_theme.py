@@ -85,6 +85,29 @@ def update_js(js,word_hash):
         raise ValueError("Check logo fallback in export")
     return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")
 
+def intro_below(page):
+    """The long introduction goes under the numbers in the page itself, so nothing moves while the page loads.
+    The markup is the one heroCopy() in cms/brand.js makes, which keeps its translations working."""
+    m=re.search(r'\n[ \t]*<p class="lead" data-edit="text">([^<]*)</p>',page)
+    if not m or len(m[1])<390:
+        return page
+    what,_,who=m[1].partition("Built for:")
+    who,_,free=who.partition(" \u2014 ")
+    text='<span class="dc-hero-what">'+what.strip()+'</span>'
+    segs=re.findall(r'(Engineers, developers &amp; utilities|Investors, analysts &amp; journalists|Policymakers &amp; neighbors|Students &amp; builders) ([^\u00b7]+?)\s*(?:\u00b7|$)',who)
+    if who and len(segs)!=who.count("\u00b7")+1:
+        raise ValueError("The homepage introduction changed: review intro_below")
+    if segs:
+        text+='<span class="dc-hero-who"><b class="dc-who-k">Built for</b> '+'<i class="dc-who-dot" aria-hidden="true">\u00b7</i>'.join(
+            '<span class="dc-who-seg"><b>'+a+'</b> <span>'+b.strip()+'</span></span>' for a,b in segs)
+        text+=' <em class="dc-who-free">Free, open, and cited to public sources.</em></span>'
+    page=page[:m.start()]+page[m.end():]
+    stats=page.index('<div class="dc-stats"></div>')
+    at=page.index("</section>",stats)+len("</section>")
+    page=page[:at]+'\n<section class="mx-intro"><p class="lead">'+text+'</p></section>'+page[at:]
+    # the second button is added by site.js otherwise, which moves the first
+    return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="campus-3d.html">Build a Data Center</a>')
+
 def build(src,output,qa):
     additions={
         "brand/logo.svg":"logo-night.svg","brand/word.svg":"word-night.svg",
@@ -152,6 +175,7 @@ def build(src,output,qa):
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
+                        page=intro_below(page)
                     if name=="campus-3d.html":
                         guide="""<details id="quick-start"><summary>Quick start</summary>
   <ol><li>Choose a campus preset. Change the capacity or hall count to see the site take shape.</li>

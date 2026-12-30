@@ -324,3 +324,18 @@
   @media(prefers-reduced-motion:reduce){.mx-film video.visible{transition:none}html body .hero .odcm-word,html body .hero .odcm-in{animation:none}}
 }
 @media print{.mx-tour,.mx-film{display:none}}
+
+@media screen{
+  /* News and project labels keep their colour and stay readable on navy */
+  html body main :is(.dc-ni,.dc-pj,.dc-tk-run,.cc-newslist) .k{
+    color:color-mix(in srgb,var(--k) 50%,#fff);border-color:color-mix(in srgb,var(--k) 72%,#fff)
+  }
+  html body main .dc-page-guide .dc-pg-links a{background:#102a47;border-color:#34536e;color:#b9dcff;text-decoration:none}
+  html body main .dc-page-guide .dc-pg-links a:is(:hover,:focus-visible){background:#173a61;border-color:#6bb8ff;color:#fff}
+  html body main .dc-cc .dc-tk-lab{background:#1c62d1;color:#fff}
+  /* The catalogue pages start right under the header: give the path and the title some room */
+  html body main>.wrap:first-child{padding-top:clamp(22px,2.6vw,38px);padding-bottom:clamp(34px,4vw,60px)}
+  /* the opening paragraph of a place is in English only: other languages keep the figures below it */
+  html:not([lang^="en"]) body .dc-place .dc-lead{display:none}
+  html body main>.wrap:first-child .dc-crumbs{margin-bottom:clamp(14px,1.6vw,22px);line-height:1.6}
+}

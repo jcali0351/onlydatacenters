@@ -21,6 +21,7 @@
   const news = () => newsP || (newsP = fetch(NEWS, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("news " + r.status); return r.json(); }));
   const aiP = () => fetch(root() + "dc/ai.json").then((r) => r.json());
   const ptsP = () => fetch(root() + "dc/points.json").then((r) => r.json());
+  const pagesP = () => fetch(root() + "dc/pages.json").then((r) => r.json()).catch(() => ({}));
   const TODAY = new Date().toISOString().slice(0, 10);
   const yr = (d) => +d.slice(0, 4) + ((+d.slice(5, 7) || 1) - 1) / 12 + ((+d.slice(8, 10) || 1) - 1) / 365;
   const KC = { "Paused or cancelled": "#DC2626", "Rules and moratoriums": "#0F766E", Approved: "#16A34A", "Votes and hearings": "#0EA5E9", Opposition: "#F97316",
@@ -37,7 +38,7 @@
   // ------------------------------------------------------------------ .dc-pipeline
   function pipeline(host) {
     host.innerHTML = '<div class="dc-loading">Loading the pipeline…</div>';
-    Promise.all([aiP(), ptsP()]).then(([ai, pts]) => {
+    Promise.all([aiP(), ptsP(), pagesP()]).then(([ai, pts, PG]) => {
       const c = {}; pts.cols.forEach((k, i) => (c[k] = i));
       const idOf = {}; pts.rows.forEach((r) => { if (r[c.flags].includes("a")) idOf[r[c.name]] = r[c.id]; });
       const growing = ai.filter((e) => e.power_mw_planned > (e.power_mw || 0) * 1.02 && e.timeline.length);
@@ -47,7 +48,7 @@
       const by = {}; steps.forEach((s) => { const q = s.date.slice(0, 4) + " Q" + Math.ceil(+s.date.slice(5, 7) / 3); by[q] = by[q] || {};
         if (by[q][s.e.name]) by[q][s.e.name].add += s.add; else by[q][s.e.name] = Object.assign({}, s); });
       Object.keys(by).forEach((q) => (by[q] = Object.values(by[q])));
-      const link = (e) => idOf[e.name] ? "site.html?id=" + encodeURIComponent(idOf[e.name]) : "ai.html";
+      const link = (e) => idOf[e.name] ? (PG.site && PG.site[idOf[e.name]]) || "site.html?id=" + encodeURIComponent(idOf[e.name]) : "ai.html";
       const next12 = steps.filter((s) => s.date <= new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10)).reduce((a, s) => a + s.add, 0);
       const owners = [...new Set(growing.map((e) => (e.owner[0] || {}).name).filter(Boolean))].sort();
       host.innerHTML =

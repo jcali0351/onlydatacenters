@@ -5,13 +5,17 @@ wrapped in the live site's own header, footer, styles and scripts, plus sitemaps
 
   python tools/build_pages.py              build data/pages/ from data/site/ and the live shell
   python tools/build_pages.py --pack OUT   also pack them as a tar for the template folder (see README: publish pages)
+  ODC_SITE=DIR ODC_SHELL=FILE              use this data folder and this saved site.html instead
 
 Run after build_catalog.py, build_context.py and build_ai.py.
 """
 import collections, datetime, html, json, math, os, re, sys, tarfile, unicodedata, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import page_seo as seo
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, "data", "site")
+SITE = os.environ.get("ODC_SITE") or os.path.join(ROOT, "data", "site")
 OUT = os.path.join(ROOT, "data", "pages")
 BASE = os.environ.get("ODC_BASE", "https://odcmatrix.com/").rstrip("/") + "/"
 UA = f"OnlyDataCentersBuilder/1.0 ({BASE.rstrip('/')})"
@@ -77,29 +81,46 @@ def names(rows, summ, recs):
         if r["cc"] == "US" and r["county"] and r["state"] in US:
             county[(r["state"], r["county"])] = "data-centers-in-" + slugify(r["county"] + " " + US[r["state"]]) + ".html"
     ops = collections.Counter(r["operator"] for r in rows if r["operator"])
-    company = {o: slugify(o) + "-data-centers.html" for o, n in ops.items() if n >= 2}
+    company, taken = {}, {}
+    for o, n in ops.items():
+        if n < 2:
+            continue
+        f = slugify(seo.LATIN.get(o, o)) + "-data-centers.html"
+        if taken.setdefault(f, o) != o:
+            raise SystemExit(f"{o} and {taken[f]} would share {f}: add one of them to LATIN in page_seo.py")
+        company[o] = f
     return {"site": site, "state": state, "country": country, "county": county, "company": company}
 
 # ------------------------------------------------------------------ the shell
 def shell():
-    req = urllib.request.Request(BASE + "site.html", headers={"User-Agent": UA})
-    s = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    if os.environ.get("ODC_SHELL"):
+        s = open(os.environ["ODC_SHELL"], encoding="utf-8").read()
+    else:
+        req = urllib.request.Request(BASE + "site.html", headers={"User-Agent": UA})
+        s = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    if "mx-links" in s:
+        raise SystemExit("this shell already has the odcmatrix.com look; use site.html from the CMS build (ODC_SHELL)")
+    global CARD
+    CARD = (re.search(r'<meta property="og:image" content="([^"]+)"', s) or ["", ""])[1]
     s = re.sub(r"<title>[\s\S]*?</title>", "", s, flags=re.I)
     s = re.sub(r'<meta\s+(name="description"|property="og:(title|description|url|image|image:alt|image:width|image:height|type)"|name="twitter:[a-z]+")[^>]*>\s*', "", s, flags=re.I)
     s = re.sub(r'<link rel="canonical"[^>]*>\s*', "", s, flags=re.I)
     s = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>', "", s, flags=re.I)
-    s = re.sub(r'(href|src)="(style\.css|site\.js)\?v=[^"]*"', r'\1="\2"', s)
+    s = re.sub(r'(href|src)="(style\.css|site\.js|favicon\.svg|brand/[^"?]+)\?v=[^"]*"', r'\1="\2"', s)
     m = re.search(r"(<main\b[^>]*>)[\s\S]*?(</main>)", s)
     if not m or "</head>" not in s:
         raise SystemExit("the live page doesn't look like a site page")
     return s, m
 
-def page(sh, f, title, desc, body, ld=None, image=None):
+CARD = ""
+def page(sh, f, title, desc, body, ld=None, image=None, main=None):
+    """main: the page this one repeats, if any; search engines then keep only that one"""
     s, m = sh
-    head = (f"<title>{E(title)}</title>\n<meta name=\"description\" content=\"{E(desc)}\">\n<link rel=\"canonical\" href=\"{BASE}{f}\">\n"
+    head = (f"<title>{E(title)}</title>\n<meta name=\"description\" content=\"{E(desc)}\">\n<link rel=\"canonical\" href=\"{BASE}{main or f}\">\n"
             f"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"{E(title.replace(' | ODC Matrix', ''))}\">\n"
             f"<meta property=\"og:description\" content=\"{E(desc)}\">\n<meta property=\"og:url\" content=\"{BASE}{f}\">\n"
-            + (f"<meta property=\"og:image\" content=\"{E(image)}\">\n" if image else "")
+            f"<meta property=\"og:updated_time\" content=\"{TODAY}\">\n"
+            + (f"<meta property=\"og:image\" content=\"{E(image or CARD)}\">\n" if image or CARD else "")
             + "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
             + "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n" for x in (ld or [])))
     out = s[: m.start()] + m.group(1) + '<div class="wrap">' + body + "</div>" + m.group(2) + s[m.end():]
@@ -109,25 +130,22 @@ def crumbs(items):
     return '<nav class="dc-crumbs">' + " / ".join(f'<a href="{E(u)}">{E(t)}</a>' if u else E(t) for t, u in items) + "</nav>"
 def bc_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
-            [{"@type": "ListItem", "position": i + 1, "name": t, "item": BASE + u} for i, (t, u) in enumerate(items) if u] }
+            [{"@type": "ListItem", "position": i + 1, "name": t, "item": BASE + ("" if u == "index.html" else u)} for i, (t, u) in enumerate(items) if u] }
 def site_list(rows, N, limit=None):
     rows = sorted(rows, key=lambda r: (-(r["power_mw"] or 0), -(r["area_m2"] or 0), r["name"]))
     lim = rows[:limit] if limit else rows
     return '<ul class="dc-seo-list">' + "".join(
         f'<li><a href="{N["site"][r["id"]]}">{E(r["name"])}</a><span>' + " · ".join(x for x in [E(r["operator"] or ""), E(r["town"]) if r.get("town") else "", mw(r["power_mw"]) if r["power_mw"] else "", "AI campus" if "a" in r["flags"] else ""] if x) + "</span></li>" for r in lim) + "</ul>"
+UPDATED = TODAY
 def updated(note=""):
-    return f'<p class="dc-small dc-updated">Last updated {TODAY}{". " + note if note else ""}. <a href="methodology.html">How this is built</a> · <a href="contact.html">Suggest a correction</a></p>'
+    return f'<p class="dc-small dc-updated">Last updated {UPDATED}{". " + note if note else ""}. <a href="methodology.html">How this is built</a> · <a href="contact.html">Suggest a correction</a></p>'
 
 # ------------------------------------------------------------------ site pages
-def site_page(r, s, cx, e, G, N, near, cname):
+def site_page(r, s, cx, e, G, N, near, cname, texts):
     stname = US.get(r["state"], r["state"]) if r["cc"] == "US" else r["state"]
     where = ", ".join(x for x in dict.fromkeys([r["county"], stname, cname]) if x)
     kind = "AI data center campus" if e else "data center"
-    desc = f'{r["name"]}{", operated by " + r["operator"] + "," if r["operator"] else ""} is {"an" if e else "a"} {kind} in {where}.'
-    if e and e.get("power_mw_planned"):
-        desc += f' Planned power: {mw(e["power_mw_planned"])}.'
-    if cx.get("town"):
-        desc += f' Near {cx["town"]["name"]}.'
+    title, desc, lead = texts
     items = [("Home", "index.html"), (cname, N["country"].get(r["cc"]))]
     if r["cc"] == "US" and r["state"] in US:
         items.append((stname, N["state"][r["state"]]))
@@ -194,20 +212,20 @@ def site_page(r, s, cx, e, G, N, near, cname):
         src += [f'<li><a href="{E(x["url"])}" rel="nofollow noopener">{E(x["title"])}</a></li>' for x in (e.get("sources") or [])[:8]]
     body = (f'<div class="dc-record" data-id="{E(r["id"])}">' + crumbs(items[:-1] + [(r["name"], None)]) +
             f'<header class="dc-head"><p class="dc-kicker">{"AI campus · " if e else "Data center · "}{E(where)}</p><h1>{E(r["name"])}</h1>'
-            f'<p class="dc-lead">{E(desc)}</p></header><table class="dc-facts">{"".join(rows)}</table>'
+            f'<p class="dc-lead">{E(lead)}</p></header><table class="dc-facts">{"".join(rows)}</table>'
             + ("<h2>Why here: power, water and people</h2>" + "".join(f"<p>{x}</p>" for x in ctxp) if ctxp else "")
             + tl + near_html + "<h2>Sources</h2><ul class=\"dc-sources\">" + "".join(src) + "</ul></div>" + updated())
     ld = [{"@context": "https://schema.org", "@type": "Place", "name": r["name"], "description": desc, "url": BASE + N["site"][r["id"]],
            "geo": {"@type": "GeoCoordinates", "latitude": r["lat"], "longitude": r["lon"]},
-           "address": {"@type": "PostalAddress", "addressLocality": (cx.get("town") or {}).get("name", ""), "addressRegion": stname or "", "addressCountry": r["cc"]}},
+           "address": {k: v for k, v in {"@type": "PostalAddress", "streetAddress": seo.street(s), "addressLocality": seo.spot(r, s, cx, stname, cname)[0],
+                       "addressRegion": stname or "", "postalCode": s.get("postcode"), "addressCountry": r["cc"]}.items() if v}},
           bc_ld(items)]
-    return f'{r["name"]}: {kind} in {where} | ODC Matrix', desc, body, ld
+    return title, desc, body, ld
 
 # ------------------------------------------------------------------ place and company pages
-def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None, gkey=None):
-    ai = [r for r in rows if "a" in r["flags"]]
+def place_page(title_place, rows, N, items, data_attrs, extra=(), sub=None, full=""):
+    title, desc, intro = seo.place_texts(title_place, rows, mw, extra, full)
     ops = collections.Counter(r["operator"] for r in rows if r["operator"]).most_common(12)
-    desc = f'{len(rows):,} data center sites in {title_place}' + (f', including {len(ai)} AI campuses' if ai else "") + ", on a map with their operators, power and the local grid."
     body = f'<div class="dc-place" {data_attrs}>' + crumbs(items[:-1] + [(items[-1][0], None)]) + f'<header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>{E(title_place)}</h1>' \
         f'<p class="dc-lead">{E(intro)}</p></header>'
     if ops:
@@ -216,7 +234,17 @@ def place_page(title_place, rows, N, items, data_attrs, intro, sub=None, G=None,
     if sub:
         body += sub
     body += f"<h2>Every site ({len(rows):,})</h2>" + site_list(rows, N) + "</div>" + updated()
-    return f"Data centers in {title_place}: map and directory | ODC Matrix", desc, body, [bc_ld(items)]
+    return title, desc, body, [collection_ld(title_place, desc, items[-1][1]), bc_ld(items)]
+def collection_ld(name, desc, f):
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Data centers in {name}", "description": desc, "url": BASE + f}
+def grid_line(name, g):
+    if not g or g.get("low_carbon") is None or not g.get("mix"):
+        return ""
+    top = max(((g["mix"].get(k) or 0, n) for k, n in MIXN), default=(0, ""))
+    return f'{name} got {fmt(g["low_carbon"], 0)}% of its electricity from low-carbon sources in {g["year"]}' + (f"; {top[1]} was the largest source" if top[0] else "") + "."
+def people_line(name, rows, ctx):
+    k = next((ctx[r["id"]]["county"] for r in rows if (ctx.get(r["id"]) or {}).get("county")), None)
+    return f'{name} has about {fmt(k["pop"])} residents' + (f' and a median household income of ${fmt(k["income"])}' if k.get("income") else "") + "." if k and k.get("pop") else ""
 
 # ------------------------------------------------------------------ company profiles
 # names a company goes by in Epoch AI's campus data and in the news, beyond its operator name on the site
@@ -287,7 +315,10 @@ def ai_html(op, ai, N):
 
 def main():
     pts, rows, summ, G, ai, recs, ctx = load()
+    spell = seo.merge_operators(rows)
     N = names(rows, summ, recs)
+    global UPDATED
+    UPDATED = summ.get("updated") or TODAY
     global CO
     CO = companies()
     cn = summ["country_names"]
@@ -300,14 +331,15 @@ def main():
     cells = collections.defaultdict(list)
     for r in rows:
         cells[(round(r["lat"]), round(r["lon"]))].append(r)
+    texts = seo.site_texts(rows, recs, ctx, ai, US, cn, mw)
     for r in rows:
         cand = [x for dy in (-1, 0, 1) for dx in (-1, 0, 1) for x in cells.get((round(r["lat"]) + dy, round(r["lon"]) + dx), []) if x["id"] != r["id"]]
         near = sorted(((x, km(r["lat"], r["lon"], x["lat"], x["lon"])) for x in cand), key=lambda p: p[1])
         near = [p for p in near if p[1] <= 50][:10]
         s = recs.get(r["id"], {})
         e = ai.get(s.get("ai")) if s.get("ai") else None
-        t, d, b, ld = site_page(r, s, ctx.get(r["id"], {}), e, G, N, near, cn.get(r["cc"], r["cc"]))
-        files[N["site"][r["id"]]] = page(sh, N["site"][r["id"]], t, d, b, ld)
+        t, d, b, ld = site_page(r, s, ctx.get(r["id"], {}), e, G, N, near, cn.get(r["cc"], r["cc"]), texts[r["id"]])
+        files[N["site"][r["id"]]] = page(sh, N["site"][r["id"]], t, d, b, ld, main=N["site"].get(seo.SAME.get(r["id"])))
     # countries
     by_cc = collections.defaultdict(list)
     for r in rows:
@@ -322,11 +354,11 @@ def main():
             sub = "<h2>By state</h2><p class=\"dc-chips\">" + "".join(f'<a href="{N["state"][k]}">{E(US[k])} <b>{n}</b></a>' for k, n in sorted(st.items(), key=lambda x: -x[1])) + "</p>"
             lst_show = [r for r in lst if "a" in r["flags"]]
             items = [("Home", "index.html"), (name, N["country"][cc])]
-            t, d, b, ld = place_page(name, lst, N, items, f'data-cc="{cc}"', f"Every data center we can find in the United States, by state, with the AI campuses being built.", sub)
+            t, d, b, ld = place_page(name, lst, N, items, f'data-cc="{cc}"', [grid_line("The country", G["countries"].get(cc))], sub, full="the United States")
             b = b.replace(f"<h2>Every site ({len(lst):,})</h2>" + site_list(lst, N), "<h2>AI campuses</h2>" + site_list(lst_show, N))
         else:
             items = [("Home", "index.html"), (name, N["country"][cc])]
-            t, d, b, ld = place_page(name, lst, N, items, f'data-cc="{cc}"', f"Every data center we can find in {name}, with its operator, size and power.")
+            t, d, b, ld = place_page(name, lst, N, items, f'data-cc="{cc}"', [grid_line("The country", G["countries"].get(cc))], full=name + " (country)" if name in US.values() else "")
         files[N["country"][cc]] = page(sh, N["country"][cc], t, d, b, ld)
     # U.S. states and counties
     us = by_cc.get("US", [])
@@ -336,39 +368,41 @@ def main():
             continue
         co = collections.Counter(r["county"] for r in lst if r["county"])
         sub = "<h2>By county</h2><p class=\"dc-chips\">" + "".join(f'<a href="{N["county"][(st, k)]}">{E(k)} <b>{n}</b></a>' for k, n in co.most_common()) + "</p>"
-        g = G["us_states"].get(st, {})
-        intro = f"Every data center we can find in {name}." + (f' {name} got {fmt(g["low_carbon"], 0)}% of its electricity from low-carbon sources in {g["year"]}.' if g.get("low_carbon") is not None else "")
+        grid = grid_line(name, G["us_states"].get(st))
         items = [("Home", "index.html"), ("United States", N["country"]["US"]), (name, N["state"][st])]
-        t, d, b, ld = place_page(name, lst, N, items, f'data-cc="US" data-st="{st}"', intro, sub)
+        t, d, b, ld = place_page(name, lst, N, items, f'data-cc="US" data-st="{st}"', [grid], sub, full="Georgia, USA" if st == "GA" else "")
         files[N["state"][st]] = page(sh, N["state"][st], t, d, b, ld)
         for cty in co:
             l2 = [r for r in lst if r["county"] == cty]
             items2 = items + [(cty, N["county"][(st, cty)])]
-            t, d, b, ld = place_page(f"{cty}, {name}", l2, N, items2, f'data-cc="US" data-st="{st}" data-county="{E(cty)}"', f"Every data center we can find in {cty}, {name}.")
+            t, d, b, ld = place_page(f"{cty}, {name}", l2, N, items2, f'data-cc="US" data-st="{st}" data-county="{E(cty)}"', [people_line(cty, l2, ctx), grid])
             files[N["county"][(st, cty)]] = page(sh, N["county"][(st, cty)], t, d, b, ld)
     # companies
     for op, f in N["company"].items():
         lst = [r for r in rows if r["operator"] == op]
         ccs = collections.Counter(cn.get(r["cc"], r["cc"]) for r in lst)
-        ai_mw = sum(r["power_mw"] or 0 for r in lst if "a" in r["flags"])
-        intro = f"{op} runs {len(lst):,} of the data center sites in our catalogue, in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}" + (f", with about {mw(ai_mw)} planned at its AI campuses" if ai_mw else "") + "."
         sub = "<h2>Where</h2><p class=\"dc-chips\">" + "".join(f"<span>{E(k)} <b>{n}</b></span>" for k, n in ccs.most_common(20)) + "</p>"
         items = [("Home", "index.html"), ("Companies", "companies.html"), (op, f)]
         co = CO["companies"].get(op)
-        if co and co.get("ttm"):
-            intro += f" It spent {bn(co['ttm']['capex'])} on buildings and equipment in the 12 months to {qlabel(co['ttm']['end'])}."
-        body = crumbs(items[:-1] + [(op, None)]) + f'<div class="dc-company" data-op="{E(op)}" data-alias="{E("|".join(sorted(ALIAS.get(op, set()))))}"><header class="dc-head"><p class="dc-kicker">Company</p><h1>{E(op)} data centers</h1><p class="dc-lead">{E(intro)}</p></header>' \
-            + sub + money_html(op, co) + ai_html(op, ai, N) + f'<h2>Map</h2><div class="dc-map" data-op="{E(op)}"></div><h2>Every site ({len(lst):,})</h2>' + site_list(lst, N) + "</div>" + updated()
-        desc = f"Every {op} data center we can find: {len(lst):,} sites in {len(ccs)} {'country' if len(ccs) == 1 else 'countries'}, on a map with their power and location."
-        files[f] = page(sh, f, f"{op} data centers: locations and map | ODC Matrix", desc, body,
-                        [{"@context": "https://schema.org", "@type": "Organization", "name": op, "url": BASE + f}, bc_ld(items)])
+        spent = f"It spent {bn(co['ttm']['capex'])} on buildings and equipment in the 12 months to {qlabel(co['ttm']['end'])}." if co and co.get("ttm") else ""
+        title, desc, intro = seo.company_texts(op, lst, ccs, mw, spent)
+        also = sorted((ALIAS.get(op, set()) | set(spell.get(op, []))) - {op})
+        body = crumbs(items[:-1] + [(op, None)]) + f'<div class="dc-company" data-op="{E(op)}" data-alias="{E("|".join(also))}"><header class="dc-head"><p class="dc-kicker">Company</p><h1>{E(seo.heading(op))}</h1><p class="dc-lead">{E(intro)}</p></header>' \
+            + sub + money_html(op, co) + ai_html(op, ai, N) + f'<h2>Map</h2><div class="dc-map" data-op="{E("|".join([op] + [x for x in spell.get(op, []) if x != op]))}"></div><h2>Every site ({len(lst):,})</h2>' + site_list(lst, N) + "</div>" + updated()
+        files[f] = page(sh, f, title, desc, body,
+                        [{"@context": "https://schema.org", "@type": "CollectionPage", "name": seo.heading(op), "description": desc, "url": BASE + f, "about": {"@type": "Organization", "name": op}}, bc_ld(items)])
     # the companies index
     ops = collections.Counter(r["operator"] for r in rows if r["operator"] in N["company"])
     body = crumbs([("Home", "index.html"), ("Companies", None)]) + '<header class="dc-head"><p class="dc-kicker">Directory</p><h1>Data center companies</h1>' \
         f'<p class="dc-lead">{len(ops):,} companies that run two or more of the sites in our catalogue, from the cloud giants to local operators.</p></header>' \
         + race_html(N) + '<h2>Every company</h2><p class="dc-chips">' + "".join(f'<a href="{N["company"][o]}">{E(o)} <b>{n}</b></a>' for o, n in ops.most_common()) + "</p>" + updated()
     files["companies.html"] = page(sh, "companies.html", "Data center companies and operators | ODC Matrix",
-                                   f"{len(ops):,} data center companies and operators, each with its sites on a map.", body, [bc_ld([("Home", "index.html"), ("Companies", "companies.html")])])
+                                   f"Compare {len(ops):,} data center companies and operators, from cloud giants to local hosts: how many sites each runs, where they are and what they spend.", body, [bc_ld([("Home", "index.html"), ("Companies", "companies.html")])])
+    # an old shared address: x-data-centers.html showed three companies whose names have no Latin letters
+    gone = {"x-data-centers.html": "companies.html"}
+    for f, to in gone.items():
+        files[f] = f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | ODC Matrix</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={to}"></head><body><main id="main"><p>This page moved to <a href="{to}">{to}</a>.</p></main></body></html>'
+    skip = set(gone) | {N["site"][i] for i in seo.SAME if i in N["site"]}
     for f, h in files.items():
         open(os.path.join(OUT, f), "w", encoding="utf-8").write(h)
     # sitemaps and robots.txt
@@ -376,7 +410,7 @@ def main():
               "sitemap-places.txt": [f for f in files if f.startswith("data-centers-in-")],
               "sitemap-companies.txt": [f for f in files if f.endswith("-data-centers.html") or f == "companies.html"]}
     for g, lst in groups.items():
-        open(os.path.join(OUT, g), "w", encoding="utf-8").write("\n".join(BASE + f for f in sorted(lst)) + "\n")
+        open(os.path.join(OUT, g), "w", encoding="utf-8").write("\n".join(BASE + f for f in sorted(lst) if f not in skip) + "\n")
     # robots.txt points at the XML sitemaps from tools/build_sitemaps.py (run it after this script)
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap-index.xml\nSitemap: " + BASE + "sitemap.xml\n")
     # the pages' addresses, for dc.js

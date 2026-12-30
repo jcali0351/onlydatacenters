@@ -110,7 +110,7 @@
     return read;
   }
   function match(r, f) {
-    return (!f.cc || r.cc === f.cc) && (!f.st || r.st === f.st) && (!f.county || r.county === f.county) && (!f.op || r.op === f.op) &&
+    return (!f.cc || r.cc === f.cc) && (!f.st || r.st === f.st) && (!f.county || r.county === f.county) && (!f.op || f.op === r.op || f.op.split("|").includes(r.op)) &&
       (!f.status || r.status === f.status) && (!f.ai || r.ai) && (!f.q || f.q.split(/\s+/).every((w) => r.q.includes(w)));
   }
 
@@ -333,9 +333,17 @@
       '<path d="' + past + '" class="past"/>' + (fut ? '<path d="' + fut + '" class="fut"/>' : "") + "</svg>" +
       "<figcaption>Facility power over time. Solid: built; dashed: Epoch AI's projection from announced plans.</figcaption></figure>";
   }
+  // site.html?id= and place.html?cc= show what a page of its own already has: name that page as the main one
+  function mainPage(f) {
+    const c = $('link[rel="canonical"]'), g = $('meta[name="robots"]');
+    if (!c || !/^data-center/.test(f)) return;
+    c.href = new URL(f, c.href).href; if (g) g.remove();
+  }
   function record(host) {
     const id = params().get("id") || host.getAttribute("data-id");
     if (!id) return;
+    // a data center's own page already has its title, description and opening text (tools/page_seo.py); site.html?id= gets them here
+    const own = !params().get("id"), lead0 = own && $(".dc-lead", host) ? $(".dc-lead", host).textContent : "";
     host.innerHTML = '<div class="dc-loading">Loading the record…</div>';
     load().then((D) => {
       const r = D.byId[id];
@@ -346,11 +354,13 @@
         const s = recs.find((x) => x.id === id) || {};
         const e = r.ai ? ai.find((x) => x.slug === s.ai) : null;
         const where = place(D, r);
-        document.title = r.name + ": " + (r.ai ? "AI data center" : "data center") + " in " + where + " | ODC Matrix";
+        if (!own) document.title = r.name + ": " + (r.ai ? "AI data center" : "data center") + " in " + where + " | ODC Matrix";
         const meta = $('meta[name="description"]');
-        const desc = r.name + (r.op ? ", operated by " + r.op + "," : "") + " is " + (r.ai ? "an AI data center campus" : "a data center") + " in " + where + "." +
+        const what = r.ai ? "an AI data center campus" : "a data center";
+        const desc = lead0 || (/^data cent(er|re) in /i.test(r.name) ? "A" + what.slice(1) + " in " + where + (r.op ? ", run by " + r.op : "") : r.name + (r.op ? ", operated by " + r.op + "," : "") + " is " + what + " in " + where) + "." +
           (e && e.power_mw_planned ? " Planned power: " + mw(e.power_mw_planned) + "." : "");
-        if (meta) meta.setAttribute("content", desc);
+        if (meta && !own) meta.setAttribute("content", desc);
+        if (!own) mainPage(siteUrl(r.id));
         const homes = (v) => v ? "about " + fmt(Math.round(v * 1000 / HOME_KW / 1000) * 1000) + " U.S. homes' average use" : "";
         // ---- the specification table: the same fields for every site; what our sources don't report says so, never a guess
         const NIS = '<span class="fp-nis">Not in our sources</span>';
@@ -639,7 +649,7 @@
         const k = sort.k, val = (e) => k === "owner" ? owner(e).toLowerCase() : typeof e[k] === "string" ? e[k].toLowerCase() : e[k] || 0;
         const list = ai.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
         tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
-          list.map((e) => '<tr><td><a href="' + siteUrl(idOf[e.name] || e.slug) + '">' + esc(e.name) + "</a></td><td>" + esc(owner(e)) + "</td><td>" + esc(e.country) + "</td><td>" + esc(e.status) +
+          list.map((e) => "<tr><td>" + (idOf[e.name] ? '<a href="' + siteUrl(idOf[e.name]) + '">' + esc(e.name) + "</a>" : esc(e.name)) + "</td><td>" + esc(owner(e)) + "</td><td>" + esc(e.country) + "</td><td>" + esc(e.status) +
             "</td><td>" + (mw(e.power_mw) || "—") + "</td><td>" + (mw(e.power_mw_planned) || "—") + "</td><td>" + (e.h100e ? fmt(Math.round(e.h100e / 1000)) + "k" : "—") + "</td><td>" + (e.capex_busd_planned ? "$" + fmt(e.capex_busd_planned, 1) + "B" : "—") + "</td></tr>").join("") +
           "</tbody></table></div>";
       }
@@ -653,11 +663,12 @@
     const p = params(), cc = (p.get("cc") || host.getAttribute("data-cc") || "").toUpperCase(), st = p.get("st") || host.getAttribute("data-st") || "",
       county = p.get("county") || host.getAttribute("data-county") || "";
     if (!cc) return;
+    const own = !p.get("cc"), lead0 = own && $(".dc-lead", host) ? $(".dc-lead", host).textContent : "";
     load().then((D) => {
       const list = D.rows.filter((r) => r.cc === cc && (!st || r.st === st) && (!county || r.county === county));
       const nm = county ? county + ", " + (US[st] || st) : st ? (cc === "US" ? US[st] || st : st) + (cc === "US" ? "" : ", " + cname(D, cc)) : cname(D, cc);
-      document.title = "Data centers in " + nm + " | ODC Matrix";
-      const meta = $('meta[name="description"]'); if (meta) meta.setAttribute("content", list.length + " data center sites in " + nm + " on a map, with their operators, size and the AI campuses being built.");
+      if (!own) { document.title = "Data centers in " + nm + " | ODC Matrix"; mainPage(placeUrl(cc, st, county)); }
+      const meta = $('meta[name="description"]'); if (meta && !own) meta.setAttribute("content", list.length + " data center sites in " + nm + " on a map, with their operators, size and the AI campuses being built.");
       const ops = {}; list.forEach((r) => { if (r.op) ops[r.op] = (ops[r.op] || 0) + 1; });
       const topOps = Object.entries(ops).sort((a, b) => b[1] - a[1]).slice(0, 10);
       const ai = list.filter((r) => r.ai), aiMw = ai.reduce((a, r) => a + (r.mw || 0), 0);
@@ -668,7 +679,7 @@
       while (prevCr && prevCr.classList.contains("dc-crumbs")) { const rm = prevCr; prevCr = prevCr.previousElementSibling; rm.remove(); }
       host.innerHTML =
         '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="places.html">Places</a>' + (st ? ' / <a href="' + placeUrl(cc) + '">' + esc(cname(D, cc)) + "</a>" : "") + (county ? ' / <a href="' + placeUrl(cc, st) + '">' + esc(US[st] || st) + "</a>" : "") + "</nav>" +
-        '<header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>' + esc(nm) + "</h1></header>" +
+        '<header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>' + esc(nm) + "</h1>" + (lead0 ? '<p class="dc-lead">' + esc(lead0) + "</p>" : "") + "</header>" +
         '<div class="dc-stats">' + [[fmt(list.length), "data center sites"], [fmt(list.filter((r) => r.named).length), "with a name on the map"], [fmt(ai.length), "frontier AI campuses"], [mw(aiMw) || "—", "planned at AI campuses"]]
           .map(([n, w]) => "<div><b>" + n + "</b><span>" + w + "</span></div>").join("") + "</div>" +
         (topOps.length ? "<h2>Biggest operators here</h2><p class=\"dc-chips\">" + topOps.map(([o, n]) => '<a href="directory.html?cc=' + cc + "&op=" + encodeURIComponent(o) + '">' + esc(o) + " <b>" + n + "</b></a>").join("") + "</p>" : "") +

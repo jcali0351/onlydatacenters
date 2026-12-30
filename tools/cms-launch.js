@@ -159,8 +159,8 @@
     }
     await api("PATCH", "/api/pages/" + P.index, {
       blocks,
-      seo_title: "ODC Matrix: global data center & AI infrastructure intelligence + 3D studio",
-      seo_description: "Open intelligence atlas and 3D engineering studio for " + fmt(S.total) + " data centers in " + S.countries.length + " countries and " + S.ai + " AI megacampuses—built for engineers, investors, journalists, policymakers, neighbors, and students.",
+      seo_title: "ODC Matrix: data center map, AI campuses and 3D builder",
+      seo_description: "Map of " + fmt(S.total) + " data centers in " + S.countries.length + " countries and " + S.ai + " AI campuses, with their power, owners, costs and news, plus calculators and a 3D campus builder.",
     });
     say("patched page: index hero & SEO");
   }
@@ -202,21 +202,18 @@
     "Report a missing data center, submit a record correction, or reach the ODC Matrix team.");
 
   await upsertPage("privacy", "Privacy", [nb("html", { html:
-    "<h1>Privacy</h1>" +
-    "<p class=\"dc-lead\">ODC Matrix has no accounts, no advertising, and does not track you across websites.</p>" +
-    "<p>Messages sent through the <a href=\"contact.html\">contact form</a> reach the project inbox; your email address is used only to reply. Interactive maps load tiles from OpenStreetMap, which sees your IP address as any website does. For details on how our site and open datasets are licensed, see <a href=\"terms.html\">terms</a> and <a href=\"sources.html\">sources</a>.</p>" })],
+    "<h1>Privacy</h1><p class=\"dc-lead\">ODC Matrix has no accounts and no advertising. It counts visits with Google Analytics and loads some maps and pictures from other services. This page says what that involves.</p><h2>Visitor statistics</h2><p>Google Analytics, loaded through Google Tag Manager, records the pages you open, how far you scroll, searches on the site, links you follow to other sites, file downloads, video plays and whether a form was started or sent. It also records your device, browser, approximate location and the site that sent you here. It sets cookies whose names start with <code>_ga</code>, which can last up to two years. <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\" target=\"_blank\">How Google uses this information</a>.</p><p>To opt out, block cookies for this site in your browser or install <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\" target=\"_blank\">Google's opt-out add-on</a>. Everything on the site works without them.</p><h2>Messages you send</h2><p>Messages sent through the <a href=\"contact.html\">contact form</a> reach the project inbox. Your email address is used only to reply.</p><h2>Saved in your own browser</h2><p>Your language, your list of sites to compare and your progress in the 3D campus builder stay in your browser. They are not sent to us. Clearing your browser's site data removes them.</p><h2>Services that load as you browse</h2><p>Some pages load content straight from other services, which see your IP address as any website does: map tiles from OpenStreetMap, aerial and satellite pictures from the U.S. Geological Survey and EOX, photographs from Wikimedia Commons, weather from Open-Meteo, British grid data from the Carbon Intensity API, news files from GitHub, and the homepage globe from tenshisystems.com.</p><h2>Questions</h2><p>Ask through the <a href=\"contact.html\">contact form</a>. How the site and its data are licensed is on the <a href=\"terms.html\">terms</a> and <a href=\"sources.html\">credits</a> pages.</p>" })],
     "Privacy policy | ODC Matrix",
-    "ODC Matrix privacy statement: no user accounts, no advertising, and no cross-site tracking.");
+    "How ODC Matrix handles your data: no accounts or ads, visitor statistics with Google Analytics, contact messages and the services its maps use.");
 
   await upsertPage("terms", "Terms", [nb("html", { html:
     "<h1>Terms</h1>" +
     "<p class=\"dc-lead\">ODC Matrix is provided as is, for public information and research.</p>" +
     "<p>Figures for power, chips and costs are estimates from public sources and can change or be incomplete; check the linked sources before relying on them for engineering, legal, or financial decisions. The catalogue of sites is available under the ODbL and AI campus data under CC BY 4.0, with full credits on the <a href=\"sources.html\">Credits page</a>. Download files on <a href=\"data.html\">open data</a> or read our <a href=\"privacy.html\">privacy policy</a>.</p>" })],
     "Terms of use | ODC Matrix",
-    "Terms of use and open-data attribution rules for ODC Matrix.");
+    "Terms of use for ODC Matrix: how the map, data and downloads may be used, and how to credit the open-data sources behind them.");
 
   await upsertPage("campus-3d", "3D campus builder", [nb("html", { html:
-    '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="ai.html">AI Campuses</a> / 3D Campus Builder</nav>' +
     '<p class="dc-kicker">AI campuses · 3D</p><h1>Build a data center campus in 3D</h1><p class="dc-lead">Set the power, the halls, the cooling and the weather, and a whole campus is generated in front of you: the halls, the rooftop cooling and its steam, the generator yard, the substation and the power line in. Click a hall to see inside.</p>' +
     '<div class="dc-campus3d"></div>' +
     '<p class="dc-small">Everything here is drawn by code from typical engineering figures (about 2.75 MW per backup generator, rooftop cooling sized to each hall’s load, PUE and water use by cooling method): an illustration of how the pieces scale, not the plan of any real site. On an AI campus page, <b>Build it in 3D</b> starts from that campus’s planned power.</p>' })],
@@ -227,8 +224,8 @@
   const guideHtml = (heading, cards, links) =>
     '<section class="dc-page-guide" aria-label="' + escHtml(heading) + '"><h2>' + escHtml(heading) + '</h2><div class="dc-pg-grid">' +
     cards.map(([t, p]) => '<article class="dc-pg-card"><h3>' + escHtml(t) + "</h3><p>" + escHtml(p) + "</p></article>").join("") +
-    '</div><nav class="dc-pg-links" aria-label="Related guides and data">' +
-    links.map(([t, u]) => '<a href="' + escHtml(u) + '">' + escHtml(t) + " →</a>").join("") + "</nav></section>";
+    '</div><div class="dc-pg-links" aria-label="Related guides and data">' +      // the CMS removes <nav> tags
+    links.map(([t, u]) => '<a href="' + escHtml(u) + '">' + escHtml(t) + " →</a>").join("") + "</div></section>";
 
   await upsertPage("command", "Command Center", [nb("html", { html:
     '<div class="dc-cc"><header class="cc-top"><div><p class="cc-kick"><span class="cc-live"></span>Command Center</p><h1>The data center industry, live</h1><p>Every site we can find, the AI campuses being built, the power coming online and today&#39;s news, on one screen.</p></div></header></div>' +
@@ -237,7 +234,7 @@
       ["Forward GW & grid context", "Tracks phased MW additions due online over the next 12 months alongside state (EIA) and national (Ember) grid carbon and power baselines."],
       ["Live siting coverage", "Surfaces daily county hearings, approvals, moratoriums, power deals, and water reporting indexed through GDELT, each linking to its publisher."],
     ], [["World map", "map.html"], ["Build pipeline", "pipeline.html"], ["Proposed projects", "projects.html"], ["Calculators", "calculators.html"], ["Open data", "data.html"]]) })],
-    "Command Center: the data center industry on one screen | ODC Matrix",
+    "Command Center: live data center dashboard | ODC Matrix",
     "Live dashboard of " + fmt(S.total) + " data centers, " + S.ai + " AI campuses, upcoming GW additions, top operators, grid carbon baselines, and daily siting news.");
 
   await upsertPage("map", "Map", [nb("html", { html:
@@ -267,7 +264,7 @@
       ["Epoch AI confidence tiers", "Owner, user, power, and H100-equivalent figures carry confirmed, likely, or speculative labels based on satellite imagery, permits, and public disclosures."],
       ["Shell vs. silicon capex", "Typical 2026 cost guides place the building, power, and cooling shell around $10–15M/MW, while high-density AI chips often add $25–35M/MW on top."],
     ], [["3D Campus Builder", "campus-3d.html"], ["AI campuses from space", "satellite.html"], ["Build pipeline", "pipeline.html"], ["How AI is trained", "learn-training.html"], ["Cooling and water", "learn-cooling.html"]]) })],
-    "The world's largest AI data centers: power, chips and costs | ODC Matrix",
+    "Largest AI data centers: power, chips and costs | ODC Matrix",
     "Explore the " + S.ai + " largest AI data center campuses: " + gw(S.ai_power_mw) + " running today and " + gw(S.ai_power_mw_planned) + " planned, with owners, chips, costs, and timelines.");
 
   await upsertPage("places", "Places", [nb("html", { html:
@@ -287,7 +284,7 @@
       ["Committed vs. ceiling MW", "Reported planned totals reflect master-plan ceilings or multi-year builds; early phases often energize years before a campus reaches peak nameplate draw."],
       ["Tracking schedule risk", "Cross-check projected energization dates against permitting votes, grid studies, moratoriums, and local reporting updated daily in News and Projects."],
     ], [["Proposed projects", "projects.html"], ["Data center news", "news.html"], ["Power and the grid", "learn-power.html"], ["Calculators", "calculators.html"]]) })],
-    "The AI data center pipeline: what is being built and when | ODC Matrix",
+    "AI data center pipeline: what's being built | ODC Matrix",
     "Track frontier AI data center campuses under construction or expanding, with phased megawatts due online by quarter and permitting risk context.");
 
   await upsertPage("projects", "Proposed projects", [nb("html", { html:
@@ -297,7 +294,7 @@
       ["Reported vs. verified status", "Investment dollars, MW, and acreage reflect what local news stories name; projects frequently resize, split into phases, or pause before groundbreaking."],
       ["Checking impact nearby", "Residents, planners, and reporters can inspect existing mapped sites near any U.S. ZIP code, review acoustic and heat basics, and compare policy arguments."],
     ], [["What's near me", "near.html"], ["Noise and heat", "neighbors.html"], ["The debate", "debate.html"], ["Data center news", "news.html"]]) })],
-    "Proposed data center projects in the U.S., county by county | ODC Matrix",
+    "Proposed data centers in the U.S. by county | ODC Matrix",
     "Daily U.S. tracker of proposed, approved, debated, and paused data center projects by county, with named operators, megawatts, investment, and acreage.");
 
   await upsertPage("news", "News", [nb("html", { html:
@@ -327,7 +324,7 @@
       ["Why campuses keep growing", "Since 2010, frontier training compute has grown roughly 4–5× per year, driving dedicated campuses built around liquid cooling and synchronous high-speed fabrics."],
       ["Training vs. inference", "One-time training runs dominate headlines, while serving daily user prompts and reasoning models consumes a rapidly rising share of continuous fleet power."],
     ], [["How AI is trained", "learn-training.html"], ["Training vs. answering", "learn-answering.html"], ["Energy per answer", "learn-energy-per-answer.html"], ["Calculators", "calculators.html"]]) })],
-    "Every notable AI model: training compute, chips and cost | ODC Matrix",
+    "AI models: training compute, chips and cost | ODC Matrix",
     "Explore notable AI models since 1950 from Epoch AI with training FLOPs, parameter counts, chips, cost estimates, and the physical power behind frontier scaling.");
 
   await upsertPage("chips", "AI chips", [nb("html", { html:

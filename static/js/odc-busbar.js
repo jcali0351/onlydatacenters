@@ -32,6 +32,57 @@
     link.append(make('span','Manufacturing Atlas'),arrow);
     vendors.after(link);
   }
+  // Support the existing static exports and the independently served engines.
+  const circuitPath='/studio/circuit.html';
+  const studio=one('.odc-bank a[href="/studio/"]');
+  if(studio&&!one('.odc-bank a[href="/studio/circuit.html"]')){
+    const link=make('a'),arrow=make('i','↗');
+    link.href=circuitPath;
+    Object.assign(link.dataset,{previewMode:'studio-3d',population:'',
+      public:'Build a campus and follow electricity, heat and data through its equipment.',
+      engineer:'Compare IT demand, supply capacity, UPS losses and heat rejection under load.'});
+    arrow.setAttribute('aria-hidden','true');
+    link.append(make('span','Circuit · 3D Builder'),arrow);
+    studio.after(link);
+  }
+  function circuitModule(name){
+    const file='/static/circuit/'+name;
+    const style=make('link'),script=make('script');
+    style.rel='stylesheet';style.href=file+'.css?v=1';
+    script.src=file+'.js?v=1';
+    document.head.append(style,script);
+  }
+  if(one('.dc-record')||location.pathname==='/site.html'||location.pathname.startsWith('/data-center-')){
+    document.addEventListener('dc:record',e=>{
+      if(!window.odcCircuitProfile)window.odcCircuitRecord=e.detail;
+    },{once:true});
+    circuitModule('profile');
+  }
+  if(/^\/(?:tech\/(?:hardware|vendors)(?:\/|$)|tech\/teardown\/?$|tools\/rack-lab\/?$)/.test(location.pathname)){
+    circuitModule('foundry');
+  }
+  const selector=one('main nav[aria-label="Choose your mode"]');
+  if(selector&&!one('a[href*="circuit.html"]',selector)){
+    const entry=make('a'),pic=make('span'),img=make('img');
+    entry.href=circuitPath;pic.className='image';img.alt='';img.src='/static/circuit/campus.webp';
+    pic.append(img);
+    entry.append(pic,make('small','Interactive model'),make('h2','Circuit'),
+      make('p','Place equipment in 3D, follow power to the GPU and see how your campus handles a grid outage.'),
+      make('b','Build a campus →'));
+    selector.prepend(entry);
+    selector.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,320px),1fr))';
+  }
+  // Let static lessons load the same four-layer engineering plates as the studio.
+  if(/^\/learn-(?:power|cloud|data-centers|training|answering|siting)\.html$/.test(location.pathname)
+    && !one('script[src*="/odc-cutaway.js"]')){
+    const css=make('link');
+    css.rel='stylesheet';css.href='/static/css/odc-cutaway.css?v=1';document.head.append(css);
+    for(const file of ['js/odc-cutaway-systems','js/odc-cutaway-plant','js/odc-cutaway-links',
+                       'circuit/anatomy','circuit/thermal','js/odc-cutaway']){
+      const script=make('script');script.async=false;script.src='/static/'+file+'.js?v=14';
+      document.head.append(script);
+    }
+  }
   // Load the film treatment only for registered pages. Keep standalone maps,
   // games and the existing homepage movie out of the loading path.
   if (one('.odc-bank a[aria-current="page"]') && !location.pathname.startsWith('/studio/') &&
@@ -257,6 +308,7 @@
     '/debate.html': 'M3 3h13v11H9l-5 4v-4H3zM19 8h2v10h-1v4l-5-4h-4M7 7h5M7 10h3',
     '/studio/': 'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM11.5 4v16M5.5 9v6l4-3ZM14 10l3-1.7 3 1.7v4l-3 1.7-3-1.7ZM14 10l3 1.8 3-1.8M17 12v3.7',
     '/studio/arcade.html': 'M8 5.5h8q4 0 4.7 4l1.1 6.4c.5 3.1-2.2 4.3-4.1 2.2l-2.6-3H8.9l-2.6 3c-1.9 2.1-4.6.9-4.1-2.2l1.1-6.4q.7-4 4.7-4ZM5.4 10.5h4M7.4 8.5v4M15 11.8h.2M17.4 9.3h.2',
+    '/studio/circuit.html':'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5M12 12v10',
     '/studio/engineer.html': 'M3.5 15v-1.5A8.5 8.5 0 0 1 9 5.6M15 5.6a8.5 8.5 0 0 1 5.5 7.9V15M10 11 9 4h6l-1 7M3 15h18l1 3q-10 3-20 0ZM6.6 11v1M17.4 11v1',
     '/campus-3d.html': 'M2 10l7-3.5 7 3.5v8l-7 3.5L2 18ZM2 10l7 3.5 7-3.5M9 13.5v8M9 6.5V5l6-3 7 3.5V15l-6 3M22 5.5l-6 3V10M5.5 14.5v2M12.5 14.5v2',
     '/ai-hub.html': 'M12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8ZM12 7.5V5M8 9.8 5.5 8.4M8 14.2l-2.5 1.4M12 16.5V19M16 14.2l2.5 1.4M16 9.8l2.5-1.4M10.5 3.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0ZM2.5 7.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0ZM2.5 16.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0ZM10.5 20.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0ZM18.5 16.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0ZM18.5 7.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0Z',

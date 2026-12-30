@@ -196,8 +196,11 @@ CHANNELS = [
     ("Studio & Field", "Build, work, discuss and cite", [
         ("3D & Learning", [
             D("/studio/", "Studio Selector", "studio-3d", "hardware",
-              "Choose between building a campus in Arcade and studying a hall in Engineer Mode.",
+              "Build a campus in Circuit, play Arcade or study a hall in Engineer Mode.",
               "Choose an independent design study or the campaign with separate saved progress."),
+            D("/studio/circuit.html", "Circuit · 3D Builder", "studio-3d", "",
+              "Build a campus and follow electricity, heat and data through its equipment.",
+              "Compare IT demand, supply capacity, UPS losses and heat rejection under load."),
             D("/studio/arcade.html", "Arcade", "studio-3d", "hardware",
               "Play a campus-building campaign and work through challenges on the floor.",
               "Test the effects of capital, equipment and site choices in a fictional district."),

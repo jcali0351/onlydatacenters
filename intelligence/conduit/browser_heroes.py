@@ -22,7 +22,7 @@ EXCLUDE = {
     # Existing film heroes and interactive, prominently placed films
     '/', '/forum', '/tools.html', '/ai-hub.html', '/ai.html', '/tech/hardware', '/tech/vendors',
     # Dedicated globe, game and mode-selection screens
-    '/twin', '/intel/globe', '/manufacturing.html', '/studio/', '/studio/arcade.html', '/studio/engineer.html', '/campus-3d.html',
+    '/twin', '/intel/globe', '/manufacturing.html', '/studio/circuit.html', '/studio/', '/studio/arcade.html', '/studio/engineer.html', '/campus-3d.html',
     # Their own visual headers or task-first worksheets
     '/jobs/', '/tools/bom-studio', '/tech/hardware/compare'
 }

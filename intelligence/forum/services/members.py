@@ -52,12 +52,14 @@ def initialize(path):
 
 def binding(data):
     from ..routers.wave8_forum import THREADS
+    from .entities import contact_text
     topic=data.get('topic')
     body=data.get('body')
     if topic not in [t[0] for t in THREADS] or not isinstance(body,str) or not 12<=len(body.strip())<=2500:
         raise HTTPException(422,'Choose a topic and write 12 to 2,500 characters.')
     if any(not c.isprintable() and c!='\n' for c in body) or re.search(
-            r'[<>@]|\b(?:dm me|seeking clients|we are hiring|wholesale mw|whatsapp|telegram)\b|(?:\d[ ().+-]*){10}',body,re.I):
+            r'[<>@]|\b(?:dm me|seeking clients|we are hiring|wholesale mw|whatsapp|telegram)\b',body,re.I) or re.search(
+            r'(?:\d[ ().+-]*){10}',contact_text(body)):
         raise HTTPException(422,'Use plain text. Remove personal details, markup and solicitations.')
     return sha256((topic+'\n'+body.strip()).encode()).hexdigest()
 

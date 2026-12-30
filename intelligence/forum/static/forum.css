@@ -31,6 +31,9 @@ section{border-radius:15px;border:1px solid #25435f;overflow:hidden;background:#
 .subject small i{width:3px;height:3px;border-radius:50%;background:#6389aa}.subject strong{font-size:clamp(1rem,1.27vw,1.17rem);letter-spacing:-.018em;display:block;line-height:1.38}
 .view{font-size:.84rem;color:#99bdd9}.expand{color:#7cd4fc;width:19px}.discussion[open] .expand{transform:rotate(180deg)}
 .thread{padding:20px 30px 27px 93px;max-width:860px}.thread>p{font-size:1.03rem;line-height:1.76}
+.thread .forum-entity{font-weight:600;color:var(--odc-on,#81d7ff);text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.thread .forum-help{margin:0 0 1rem;padding:.6rem 0;border:0;font-size:.86rem}
+.forum-help p{margin:.6rem 0}.forum-help code{display:block;overflow-wrap:anywhere;margin:.2rem 0}
 footer{gap:20px;flex-wrap:wrap;font-size:.91rem;margin-top:15px}footer a{text-decoration:underline;text-underline-offset:4px}
 .thread details,#moderation,blockquote,#queue article{padding:16px 0;border-top:1px solid #284866;margin-top:20px}
 .thread summary,#moderation summary{font-weight:640;color:#8cdcfe}label,output{display:block;margin-top:12px;overflow-wrap:anywhere}textarea{display:block;width:100%;margin-block:10px;resize:vertical}

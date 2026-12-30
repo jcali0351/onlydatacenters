@@ -7,6 +7,7 @@ from fastapi import APIRouter,HTTPException,Query,Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from ..services import members
+from ..services.entities import render as render_entities
 from ..services.examples import NAMES,EXAMPLES
 from fastapi.responses import HTMLResponse
 
@@ -69,13 +70,14 @@ def icon(c):
 def card(row):
     sig=hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     fields={k:escape(v,quote=True) for k,v in row.items()}
+    fields['prompt']=render_entities(row['prompt'])
     sample='<details class="sample"><summary>Sample conversation · fictional profiles</summary>'+''.join(
         '<div class="exchange"><span aria-hidden="true" class="avatar a'+str(i)+'">'+NAMES[i][0]+NAMES[i].split()[1][0]+
-        '</span><div><strong>'+NAMES[i]+'</strong> <small>Example</small><p>'+escape(message)+'</p></div></div>'
+        '</span><div><strong>'+escape(NAMES[i])+'</strong> <small>Example</small><p>'+render_entities(message)+'</p></div></div>'
         for i,message in EXAMPLES[row['slug']])+'</details>'
     live=members.visible(row['slug'])
-    replies=''.join('<blockquote><small>'+escape(r['handle'])+' · '+r['posted']+' UTC</small><p>'+
-        escape(r['body'])+'</p><div class="stamp">SHA-256 '+r['digest']+'</div></blockquote>'
+    replies=''.join('<blockquote><small>'+escape(r['handle'])+' · '+escape(r['posted'])+' UTC</small><p>'+
+        render_entities(r['body'])+'</p><div class="stamp">SHA-256 '+escape(r['digest'])+'</div></blockquote>'
         for r in live)
     action='<button type="button" data-post>Verify &amp; submit for review</button>' if members.enabled() else ''
     count=f"{len(live)} {'reply' if len(live)==1 else 'replies'}" if live else 'Open topic'
@@ -86,7 +88,11 @@ def card(row):
       <div class="thread"><p>{prompt}</p>
       <footer><a href="{url}">{source} ↗</a><a href="{study}">{action} →</a></footer>
       {sample}{replies}<details><summary>Write a response</summary><label>Draft · 12 to 2,500 characters
-        <textarea maxlength="2500" rows="5" autocomplete="off"></textarea></label>
+        <textarea maxlength="2500" rows="5" autocomplete="off" aria-describedby="{slug}-links"></textarea></label>
+      <details class="forum-help" id="{slug}-links"><summary>Link equipment, a facility or a simulator</summary>
+        <p>Use the ID from a public record. These examples become links when a reply is published.</p>
+        <code>[[sku:vertiv-xdu-1350]]</code> <code>[[facility:meta-hyperion]]</code> <code>[[sim:800v-sst]]</code>
+      </details>
       <button type="button" data-save>Save on device</button> <button type="button" data-clear>Clear</button>
       {reply_button}<output aria-live="polite"></output></details>
       <div class="stamp">SHA-256 '''+sig+'''</div></div></details></article>''').format(**fields,sample=sample,replies=replies,reply_button=action,icon=icon(row['channel']),count=count)
@@ -101,7 +107,7 @@ def forum(channel='',q:str=Query('',max_length=96)):
     <meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence forum | ODC Matrix</title>
     <meta name="description" content="Discuss data center engineering, planning records, operations and careers. Read the evidence, search four channels and contribute a moderated reply.">
     <link rel="canonical" href="https://odcmatrix.com/forum{'/'+channel if channel else ''}">
-    <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css?v=discussions2">
+    <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css?v=entities1">
     <script defer src="/forum-assets/forum.js?v=discussions2"></script></head><body>
     @@BUSBAR@@
     <main>

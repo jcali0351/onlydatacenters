@@ -1,0 +1,112 @@
+/* Keep the original heading and summary in the reading order, above a quiet film. */
+@media screen {
+  html body main .odc-cinema[data-hero] {
+    --cinema-fade:90deg;
+    position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    gap:10px;min-height:clamp(172px,14vw,218px);
+    border:1px solid #28455d;border-radius:10px;
+    background:#061528;color:#f7fbff;text-align:start;
+    margin:0 0 clamp(18px,1.7vw,28px);
+    padding:clamp(20px,1.8vw,32px) clamp(24px,2.6vw,44px);
+  }
+  html body main .odc-cinema[data-layout=article] {
+    min-height:clamp(186px,18vw,286px);gap:14px;
+  }
+  html body main .odc-cinema[data-hero] > svg.mx-emblem {
+    float:none;width:clamp(84px,9vw,136px);max-width:28%;margin:0;
+  }
+  html body main .odc-cinema[data-hero]:dir(rtl){--cinema-fade:270deg}
+  html body main .odc-cinema[data-hero] .odc-cinema__film {
+    position:absolute;z-index:-2;inset:0;inset-inline-start:auto;
+    width:69%;max-width:none;height:100%;max-height:none;margin:0;
+    border:0;border-radius:0;object-fit:cover;object-position:center;pointer-events:none;
+  }
+  html body main .odc-cinema[data-hero]::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(var(--cinema-fade),#061528 31%,#061528e8 42%,#061528ab 59%,#0615280a 82%),
+      linear-gradient(0deg,#030e2040,transparent 40%);
+  }
+  html body main .odc-cinema[data-hero] > :is(div,h1,p) {
+    width:59%;max-width:none;min-width:0;box-sizing:border-box;
+    padding:0;margin:0;border:none;
+  }
+  html body main .odc-cinema[data-hero] h1 {
+    color:#f7fbff!important;font:650 clamp(34px,3.55vw,56px)/1.065 var(--odc-sans);
+    margin:0;padding:0;letter-spacing:-.045em;text-transform:none;
+    overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 1px 9px #04111b61;
+  }
+  html body main .odc-cinema[data-hero] :is(.dc-kicker,.w4-label,.eyebrow) {
+    display:flex;align-items:center;gap:10px;margin:0;padding:0;
+    font:600 12px/1.4 var(--odc-mono);letter-spacing:.085em;
+    text-transform:uppercase;color:#81e6ff!important;
+  }
+  html body main .odc-cinema[data-hero] :is(.dc-kicker,.w4-label,.eyebrow)::before {
+    content:"";display:block;flex:0 0 24px;height:1px;margin:0;background:currentColor;
+  }
+  html body main .odc-cinema[data-hero] .w4-label {width:fit-content}
+  html body main .odc-cinema[data-hero] .w4-label:hover {text-decoration:underline;text-underline-offset:4px}
+  html body main .odc-cinema[data-hero] div > h1 {margin-top:8px}
+  html body main .odc-cinema[data-hero] > p:not(.dc-kicker) {
+    font:450 clamp(15px,1.15vw,17px)/1.47 var(--odc-sans);
+    color:#d6e6f5!important;max-width:65ch;text-wrap:pretty;
+  }
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle {
+    position:absolute;inset-inline-end:14px;bottom:14px;z-index:1;
+    display:grid;place-items:center;box-sizing:border-box;
+    width:40px;height:40px;min-height:0;padding:0;margin:0;
+    appearance:none;cursor:pointer;border:1px solid #f1f8ff80;border-radius:50%;
+    color:#fff;background:#031224bd;box-shadow:0 1px 12px #030c1830;
+  }
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle:hover {
+    border-color:#fff;background:#061528;color:#81e6ff;
+  }
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle:focus-visible {
+    outline:3px solid #81e6ff;outline-offset:3px;
+  }
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle::before {
+    content:"";display:block;box-sizing:content-box;margin-left:3px;
+    width:0;height:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor;
+  }
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle[data-playing]::before {
+    margin:0;width:5px;height:14px;border:solid currentColor;border-width:0 3px;
+  }
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle[hidden] {display:none}
+  /* Trade some of the existing top gutter for the film on working tools. */
+  html body :is(main#study,main):has(> .odc-cinema[data-layout=tool]) {padding-top:clamp(14px,1.4vw,22px)}
+  html body main > .band:first-child:has(.odc-cinema) {padding-top:clamp(16px,2vw,32px)}
+}
+@media screen and (max-width:840px) {
+  html body main .odc-cinema[data-hero] {
+    padding:20px;min-height:166px;gap:8px;
+  }
+  html body main .odc-cinema[data-hero] > :is(div,h1,p) {width:68%}
+  html body main .odc-cinema[data-hero]::before {
+    background:linear-gradient(var(--cinema-fade),#061528 31%,#061528b8 64%,#06152810);
+  }
+}
+@media screen and (max-width:600px) {
+  html body main .odc-cinema[data-hero] {
+    padding:18px 16px;min-height:166px;gap:10px;border-radius:8px;
+  }
+  html body main .odc-cinema[data-layout=article] {min-height:190px;justify-content:flex-end}
+  html body main .odc-cinema[data-hero] .odc-cinema__film {width:100%;object-position:65% center}
+  html body main .odc-cinema[data-hero]::before {
+    background:linear-gradient(0deg,#031125fa 0%,#06152899 62%,#06152812),
+      linear-gradient(var(--cinema-fade),#061528cc,transparent 95%);
+  }
+  html body main .odc-cinema[data-layout=tool] > p {
+    text-shadow:0 1px 4px #031125;
+  }
+  html body main .odc-cinema[data-hero] > :is(div,h1,p.dc-kicker) {width:calc(100% - 42px)}
+  html body main .odc-cinema[data-hero] h1 {font-size:clamp(28px,7.3vw,36px);line-height:1.09}
+  html body main .odc-cinema[data-hero] :is(.dc-kicker,.w4-label,.eyebrow) {font-size:11px}
+  html body main .odc-cinema[data-hero] > p:not(.dc-kicker) {width:100%;font-size:14px}
+  html body main .odc-cinema[data-hero] button.odc-cinema__toggle {
+    inset-inline-end:9px;top:9px;bottom:auto;width:42px;height:42px;
+  }
+}
+@media print {
+  .odc-cinema__film,.odc-cinema__toggle {display:none!important}
+  .odc-cinema[data-layout=article] {display:contents}
+}

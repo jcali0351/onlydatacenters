@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Multiple proposed load requests enter a common system study before individual decisions</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M163 72h101v95h-101Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M134 31v176M296 35v166"/>
+<path pathLength="100" d="M25 26h41l12 12v37h-53ZM66 26v12h12M34 49h35M34 56h35M34 63h35M25 95h41l12 12v37h-53ZM66 95v12h12M34 118h35M34 125h35M34 132h35M25 164h41l12 12v37h-53ZM66 164v12h12M34 187h35M34 194h35M34 201h35M163 72h101v95h-101ZM315 57h78v123h-78Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M78 50h38v138H78M78 119h84m-6 -4l6 4-6 4M265 119h49m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M326 80a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM344 80h35M326 118a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM344 118h35M326 156a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM344 156h35"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="213" y="59" fill="var(--svg-ink,#f1f8ff)" font-size="12">ERCOT</text>
+<text x="214" y="115" fill="var(--svg-ink,#f1f8ff)" font-size="12">GROUP</text>
+<text x="214" y="133" fill="var(--svg-ink,#f1f8ff)" font-size="12">STUDY</text>
+<text x="354" y="46" fill="var(--svg-ink,#f1f8ff)" font-size="12">REVIEW</text>
+<text x="214" y="202" fill="var(--svg-ink,#f1f8ff)" font-size="12">PROPOSED LOADS</text>
+</g>
+</svg>

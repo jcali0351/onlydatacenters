@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Annual site water consumption divided by annual IT energy</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M286 133h80v54h-80Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M249 36v160M42 115h335"/>
+<path pathLength="100" d="M110 77a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM119 77a16 16 0 0 1 32 0M135 77l10 -10M121 87h28M133 77a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM110 160a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM119 160a16 16 0 0 1 32 0M135 160l10 -10M121 170h28M133 160a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM286 133h80v54h-80ZM292 139h68v11h-68ZM350.5 144a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM292 154h68v11h-68ZM350.5 159a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM292 169h68v11h-68ZM350.5 174a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM284 51h85v51h-85ZM307 76a19 19 0 1 0 38 0a19 19 0 1 0 -38 0ZM322 76a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM326 72q-22 -13 0 -13Q335 66 329 73M330 76q13 -20 13 0Q335 84 329 79M326 80q22 13 0 13Q317 86 323 79M322 76q-13 20 -13 0Q317 68 323 73"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M69 51q-33 46 0 49q33-3 0-49ZM85 77h24m-6 -4l6 4-6 4M161 77h123m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M52 160a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM58 160q5 -12 10 0t10 0M84 160h25m-6 -4l6 4-6 4M161 160h124m-6 -4l6 4-6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="66" y="129" fill="var(--svg-ink,#f1f8ff)" font-size="12">IT</text>
+<text x="135" y="37" fill="var(--svg-aqua,#5edfff)" font-size="12">LITERS</text>
+<text x="205" y="219" fill="var(--svg-ink,#f1f8ff)" font-size="12">WUE = SITE LITERS / IT kWh</text>
+<text x="325" y="36" fill="var(--svg-ink,#f1f8ff)" font-size="12">SITE WATER</text>
+</g>
+</svg>

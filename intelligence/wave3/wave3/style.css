@@ -238,9 +238,8 @@ button:disabled{cursor:default;opacity:.45}
 @media(max-width:840px){#disciplines{gap:6px}.catalogCount{flex-flow:column;align-items:center;padding:8px 2px;font-size:11px}.catalogCount strong{font-size:19px}.definition{grid-template-columns:1fr;gap:0}.definition .blueprint{max-width:420px}.catalogSearch #filter{width:100%}}
 @media(max-width:360px){#disciplines{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:no-preference){
- .blueprint.inView .tracer{animation:transmit 1.85s ease-in-out 2}
+ html:not([data-motion=off]) #inspect .blueprint .tracer{animation:transmit 3.6s linear infinite}
  .blueprint.inView svg>path:nth-child(2){animation:etch 1.2s ease-out both}
- .catalogCount.inView i{animation:capacity-in .82s ease-out both}
  @keyframes transmit{from{stroke-dashoffset:56}to{stroke-dashoffset:-44}}
  @keyframes etch{from{stroke-dasharray:0 500}to{stroke-dasharray:500 0}}
 }

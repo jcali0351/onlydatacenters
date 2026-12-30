@@ -1,0 +1,16 @@
+{
+  "chapters": [
+    {
+      "title": "Rack frame",
+      "note": "Mounting rails support the equipment and leave space for cable paths."
+    },
+    {
+      "title": "Switch fabric",
+      "note": "A switch directs traffic between servers and other switches through its front ports."
+    },
+    {
+      "title": "Optical link",
+      "note": "A transceiver converts electrical signals to light and reverses the process at the receiving end."
+    }
+  ]
+}

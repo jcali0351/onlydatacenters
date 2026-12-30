@@ -471,3 +471,27 @@ html body .diagram8 [data-port]{white-space:normal;overflow-wrap:anywhere;flex:1
 html body .odc-thermal-scale{direction:ltr}
 html body .odc-thermal-scale span:nth-child(2){position:absolute;left:27.71%;transform:translateX(-45%)}
 html body .odc-thermal-scale span:nth-child(3){position:absolute;left:75.9%;transform:translateX(-63%)}
+
+html body .definition:has([data-diagram]){grid-template-columns:minmax(0,1fr) minmax(305px,42%);gap:28px}
+html body .odc-plate {
+  width:100%;min-width:0;max-width:570px;aspect-ratio:7/4;display:grid;align-items:center;
+  background:radial-gradient(var(--odc-rule) .75px,transparent .9px) 0 0 / 14px 14px,var(--odc-pane);
+  border:1px solid var(--odc-rule);border-radius:8px;margin-block:12px
+}
+html body .odc-plate svg{display:block;width:100%;height:auto;margin:0;max-height:none}
+html body .odc-addenda{margin-block:45px}
+html body .odc-addenda>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+html body .odc-addenda .entry summary{font-size:20px}
+@media(max-width:840px){
+  html body .definition:has([data-diagram]),html body .odc-addenda>div{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+
+html body .dc-globe:has(.odc-atlas-link){
+  display:grid;place-items:center;min-height:130px;max-height:200px;aspect-ratio:auto;
+  background:radial-gradient(var(--odc-rule) .6px,transparent 1px) 0 0 / 14px 14px,var(--odc-pane);
+  border:1px solid var(--odc-rule)
+}
+html body .dc-globe .odc-atlas-link {
+  padding:12px 24px;border:1px solid var(--odc-on);border-radius:6px;
+  background:var(--odc-bg);color:var(--odc-on);font:600 16px var(--odc-sans)
+}

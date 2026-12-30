@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Generation project review and load connection requests follow distinct paths</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M145 42h122v58h-122Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M17 119h385"/>
+<path pathLength="100" d="M43 71a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM49 71q5 -12 10 0t10 0M34 137h50v55h-50ZM40 143h38v11h-38ZM68.5 148a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM40 158h38v11h-38ZM68.5 164a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM40 173h38v11h-38ZM68.5 179a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM145 42h122v58h-122ZM145 138h122v58h-122ZM318 43h50l12 12v42h-62ZM368 43v12h12M327 66h44M327 73h44M327 80h44M318 139h50l12 12v42h-62ZM368 139v12h12M327 162h44M327 169h44M327 176h44"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M76 71h68m-6 -4l6 4-6 4M267 71h51m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M84 166h61m-6 -4l6 4-6 4M267 166h51m-6 -4l6 4-6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="58" y="35" fill="var(--svg-ink,#f1f8ff)" font-size="12">SUPPLY</text>
+<text x="207" y="65" fill="var(--svg-ink,#f1f8ff)" font-size="12">RELIABILITY</text>
+<text x="207" y="82" fill="var(--svg-ink,#f1f8ff)" font-size="12">REVIEW</text>
+<text x="207" y="162" fill="var(--svg-ink,#f1f8ff)" font-size="12">LOAD</text>
+<text x="207" y="178" fill="var(--svg-ink,#f1f8ff)" font-size="12">REQUEST</text>
+<text x="58" y="210" fill="var(--svg-ink,#f1f8ff)" font-size="12">DEMAND</text>
+</g>
+</svg>

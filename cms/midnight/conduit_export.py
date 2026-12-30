@@ -44,6 +44,27 @@ def scripts(js):
     js = js.replace('document.querySelector("header.top, .tc-header")', 'document.getElementById("odc-busbar")')
     js = js.replace('    quickSearch();\n', '').replace('    wirePopoverSync();\n', '')
     js = js.replace('    normalizeHeader();\n', '').replace('    submenus();\n', '')
+    # The embedded globe permits only the two site origins. Other builds keep a direct link.
+    js = js.replace('        f.src = GLOBE; f.title = ', """        const origins = ['https://odcmatrix.com','https://onlydatacenters.tenshisystems.com','https://tenshisystems.com'];
+        const fallback = () => {
+          const link = document.createElement('a');
+          link.href = '/twin';
+          link.className = 'odc-atlas-link';
+          link.textContent = 'Explore the Capacity Atlas ↗';
+          box.replaceChildren(link);
+        };
+        const sync = () => {
+          if (window.odcMotion?.matches || navigator.connection?.saveData || !origins.includes(location.origin)) {
+            fallback();
+          } else if (!box.contains(f)) {
+            box.replaceChildren(f);
+          }
+        };
+        if (!origins.includes(location.origin)) {fallback();return;}
+        f.src = GLOBE; f.title = """)
+    js = js.replace('        box.prepend(f);', """        sync();
+        window.odcMotion?.addEventListener('change',sync);
+        navigator.connection?.addEventListener?.('change',sync);""")
     # Do not split the navigation labels into glossary definitions.
     js = js.replace('if (SKIP_TAGS.has(p.tagName)', 'if (p.closest(".odc-ui") || SKIP_TAGS.has(p.tagName)')
     return js
@@ -96,7 +117,7 @@ def collect(art, source):
     for asset in sorted((ROOT / 'static').rglob('*')):
         if asset.is_file() and asset.suffix in {'.js', '.css', '.svg', '.glb', '.mp4', '.webp', '.json', '.txt'}:
             art[asset.relative_to(ROOT).as_posix()] = asset.read_bytes()
-    manifest = dict(tours={}, categories=[], models=[], catalog={}, previews=[])
+    manifest = dict(tours={}, categories=[], models=[], catalog={}, supplemental=[], previews=[])
     supplied = json.loads(art.get('static/svg/manifest.json', b'{}')).get('items', [])
     maps = {x['file']: x.get('catalog_id') for x in supplied if x['category'] == 'catalog'}
     for key in list(art):
@@ -106,6 +127,8 @@ def collect(art, source):
                 if slug in manifest['catalog']:
                     raise ValueError('Duplicate catalog diagram for ' + slug)
                 manifest['catalog'][slug] = Path(key).stem
+            else:
+                manifest['supplemental'].append(Path(key).stem)
         if key.startswith('static/media/categories/') and key.endswith('.mp4') and art[key]:
             if art.get(key[:-4] + '.webp') and re.fullmatch('[a-z0-9_-]+', Path(key).stem):
                 manifest['categories'].append(Path(key).stem)

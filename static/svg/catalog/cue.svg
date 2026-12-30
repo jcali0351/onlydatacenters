@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Facility energy emissions divided by IT electricity for a common accounting period</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M167 50h108v54h-108Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M28 116h367"/>
+<path pathLength="100" d="M61 77a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM70 77a16 16 0 0 1 32 0M86 77l10 -10M72 87h28M84 77a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM61 160a25 25 0 1 0 50 0a25 25 0 1 0 -50 0ZM70 160a16 16 0 0 1 32 0M86 160l10 -10M72 170h28M84 160a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM167 50h108v54h-108ZM306 133h72v54h-72ZM312 139h60v11h-60ZM362.5 144a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM312 154h60v11h-60ZM362.5 159a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM312 169h60v11h-60ZM362.5 174a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM304 52h75v50h-75Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M112 160h194m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M112 77h54m-6 -4l6 4-6 4M275 77h29m-6 -4l6 4-6 4M131 70l14 14m0-14-14 14"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="86" y="38" fill="var(--svg-ink,#f1f8ff)" font-size="12">SITE kWh</text>
+<text x="220" y="73" fill="var(--svg-ink,#f1f8ff)" font-size="12">EMISSION</text>
+<text x="220" y="90" fill="var(--svg-ink,#f1f8ff)" font-size="12">FACTOR</text>
+<text x="342" y="81" fill="var(--svg-warm,#ffc578)" font-size="12">kg CO₂e</text>
+<text x="209" y="219" fill="var(--svg-ink,#f1f8ff)" font-size="12">CUE = kg CO₂e / IT kWh</text>
+<text x="86" y="124" fill="var(--svg-aqua,#5edfff)" font-size="12">IT kWh</text>
+</g>
+</svg>

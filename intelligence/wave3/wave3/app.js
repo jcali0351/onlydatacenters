@@ -621,6 +621,26 @@ init().catch(e=>{
 });
 function catalog(){
  const disciplines=[...new Set(cat.map(c=>c.category))];
+ const addenda = [
+   ['uqd-blind-mate','Quick disconnect coupling'],['tier4f-genset','Standby generator assembly'],
+   ['raised-floor-shear','Raised floor and equipment loads'],['clo003-monitor','Disturbance recorder']
+ ];
+ async function illustrate(card){
+   const slot=card?.querySelector('[data-diagram]');
+   if(!slot||!card.open||slot.dataset.ready||!window.odcDrawing)return;
+   const id=slot.dataset.diagram;
+   slot.dataset.ready='loading';
+   const assets=await window.odcAssets();
+   const name=assets.catalog?.[id]||assets.supplemental?.find(key=>id===key);
+   const svg=name?await window.odcDrawing('catalog',name):null;
+   if(!svg){delete slot.dataset.ready;return}
+   slot.replaceChildren(svg);slot.dataset.ready='true';slot.classList.add('odc-blueprint')
+ }
+ function visible(){for(const card of document.querySelectorAll('details[open].entry'))illustrate(card)}
+ document.addEventListener('toggle',event=>{
+   if(event.target.matches('details.entry[open]'))illustrate(event.target);
+ },true);
+ document.addEventListener('DOMContentLoaded',visible,{once:true});
  const schematic=topic=>{
    const groups=[['grid','sts','bess','ups','sidecar','bus','vrm'],['plate','pg25','cdu','powerloop','warm','dry','tower'],['nvlink','osfp','cpo','uec','exchange','peering','hollow']];
    const tab=groups.findIndex(row=>row.includes(topic.slug));
@@ -642,9 +662,18 @@ function catalog(){
   text('#termCount',rows.length+(rows.length===1?' term':' terms'));
   $$('.catalogCount').forEach(b=>b.setAttribute('aria-pressed',b.dataset.section===val('category')));
   if(selected&&rows.includes(selected))rows.unshift(...rows.splice(rows.indexOf(selected),1));
-  put('#entries',rows.map((c,i)=>`<details class="entry" ${!i?'open':''}><summary><small>${c.category}</small> ${c.name}</summary><div class="definition"><div><p>${lensText(c.public,c.engineer)}</p><div class="buttons"><a href="?id=${c.related}">${cat.find(x=>x.slug===c.related)?.name} →</a>${src(c.source,'Reference')}<a href="${schematic(c)}">See schematic ↗</a></div></div>${blueprint(c.slug)}</div></details>`).join('')||'<p>No matching terms.</p>');
+  put('#entries',rows.map((c,i)=>`<details class="entry" ${!i?'open':''}><summary><small>${c.category}</small> ${c.name}</summary><div class="definition"><div><p>${lensText(c.public,c.engineer)}</p><div class="buttons"><a href="?id=${c.related}">${cat.find(x=>x.slug===c.related)?.name} →</a>${src(c.source,'Reference')}<a href="${schematic(c)}">See schematic ↗</a></div></div><div class="odc-plate" data-diagram="${esc(c.slug)}">${blueprint(c.slug)}</div></div></details>`).join('')||'<p>No matching terms.</p>');
+  visible();
  }
- on('#filter',show,'input');on('#category',show,'change');show()
+ on('#filter',show,'input');on('#category',show,'change');show();
+ window.odcAssets?.().then(assets=>{
+   const extra=addenda.filter(([id])=>assets.supplemental?.includes(id));
+   if(!extra.length)return;
+   const host=document.createElement('section');host.className='odc-addenda';
+   host.innerHTML='<h2>Supporting drawings</h2><p>Four equipment details outside the term index.</p><div>'+
+     extra.map(([id,name])=>'<details class="entry"><summary>'+name+'</summary><div class="odc-plate" data-diagram="'+id+'"></div></details>').join('')+'</div>';
+   $('#entries').after(host);
+ });
 }
 
 function stack(){

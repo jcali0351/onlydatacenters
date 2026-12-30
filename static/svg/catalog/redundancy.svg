@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>A spare module on a common path compared with two complete systems</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M132 69h38v48h-38ZM319 56h52v40h-52ZM319 114h52v40h-52Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M206 25v194"/>
+<path pathLength="100" d="M26 69h38v48h-38ZM79 69h38v48h-38ZM132 69h38v48h-38ZM243 56h52v40h-52ZM319 56h52v40h-52ZM243 114h52v40h-52ZM319 114h52v40h-52ZM51 169h99v25h-99ZM256 181h100v24h-100Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M45 117v21h106v-21M98 117v52M269 96v18M269 154v27"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M345 96v18m0 40v27M151 117v21"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="99" y="42" fill="var(--svg-aqua,#5edfff)" font-size="12">N + 1</text>
+<text x="306" y="34" fill="var(--svg-aqua,#5edfff)" font-size="12">2N</text>
+<text x="45" y="96" fill="var(--svg-ink,#f1f8ff)" font-size="12">1</text>
+<text x="98" y="96" fill="var(--svg-ink,#f1f8ff)" font-size="12">2</text>
+<text x="151" y="96" fill="var(--svg-warm,#ffc578)" font-size="12">+1</text>
+<text x="101" y="186" fill="var(--svg-ink,#f1f8ff)" font-size="12">LOAD</text>
+<text x="306" y="198" fill="var(--svg-ink,#f1f8ff)" font-size="12">LOAD</text>
+<text x="269" y="80" fill="var(--svg-ink,#f1f8ff)" font-size="12">A</text>
+<text x="345" y="80" fill="var(--svg-ink,#f1f8ff)" font-size="12">B</text>
+</g>
+</svg>

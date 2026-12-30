@@ -45,11 +45,18 @@
 
   function direction(event,activation) {
     if (!event.viewTransition) return;
-    if (motion.matches) {event.viewTransition.skipTransition(); return;}
+    const transition = event.viewTransition;
+    // Browsers can decline a transition during fast successive navigations or a download.
+    // A skipped transition still leaves a fully rendered destination.
+    transition.ready.catch(error => {
+      if (!['AbortError','InvalidStateError','TimeoutError'].includes(error.name)) console.warn(error);
+    });
+    if (motion.matches) {transition.skipTransition(); return;}
     const previous = activation?.from?.index;
     const next = activation?.entry?.index;
     root.dataset.travel = next >= 0 && previous > next ? 'back' : 'forward';
-    event.viewTransition.finished.finally(() => delete root.dataset.travel);
+    const clear = () => delete root.dataset.travel;
+    transition.finished.then(clear,clear);
   }
   if ('onpagereveal' in window && window.navigation?.activation) {
     window.addEventListener('pagereveal', e => direction(e, window.navigation.activation));

@@ -46,6 +46,9 @@
     studio.after(link);
   }
   const rackPath='/studio/rack.html';
+  if(location.pathname==='/forum'||location.pathname.startsWith('/forum/')){
+    import('/static/rack/discussion.js').catch(()=>{}); // Forum remains readable if the optional lab is offline.
+  }
   const circuitLink=one('.odc-bank a[href="/studio/circuit.html"]');
   if(circuitLink&&!one('.odc-bank a[href="/studio/rack.html"]')){
     const link=make('a'),arrow=make('i','↗');

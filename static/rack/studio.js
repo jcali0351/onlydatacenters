@@ -1,7 +1,7 @@
-import {parts,preset,layouts,totals,free,rows,clamp,controls,clean,nextSlot,span,watts,inventory,encode,decode} from './model.js';
+import {parts,preset,layouts,totals,free,rows,clamp,controls,clean,nextSlot,span,watts,inventory,encode,decode} from './model.js?v=2';
 import {icon,picture} from './icons.js';
 import {normalize,solve,designer} from './power.js';
-import {run,lab,heatAt,faults} from './thermal.js';
+import {run,lab,heatAt,faults} from './thermal.js?v=2';
 
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const main=$('#rs'), canvas=$('#rs-canvas'), stage=$('#rs-stage'), dialog=$('#rs-dialog');
@@ -101,14 +101,18 @@ function library(){
  <span><strong>${i.name}</strong><small>${i.h}U <i>·</i> ${i.kw?money(i.kw)+' kW':'Passive'}</small></span></button>
  <button class="rs-add" data-fit="${i.type}" aria-label="Add ${i.name} to first open position" title="Fit automatically">${icon('plus')}</button></div>`).join('')||'<p>No equipment found.</p>';
 }
+let lastRail;
 function renderRail(){
+ const signature=[project.items,project.units,pending,selected];
+ if(lastRail&&signature.every((value,n)=>value===lastRail[n]))return;
+ lastRail=signature;
  const units=project.units,items=rows(project);
  let slots='',ticks='';
  for(let u=units;u>0;u--){
    const item=items.find(i=>i.u<=u&&i.u+i.h>u);
    const top=(units-u)*100/units;
    const valid=pending&&free(project,pending.type,u,pending.id);
-   const label='U'+u+' · '+(item?.name||'Available');
+   const label='U'+u+' · '+(item?.name||'Available')+(valid?' · fits':'');
    slots+=`<button data-u="${u}" class="${item?'used ':''}${item&&item.id===selected?'active ':''}${valid?'valid':''}" aria-label="${label}" title="${label}"></button>`;
    if(u===units||u===1||(u%5===0&&units-u>=3)) ticks+=`<span style="top:${top+50/units}%">${String(u).padStart(2,'0')}</span>`;
  }
@@ -187,10 +191,13 @@ function sampleAt(){
  const at=sessionTime??0,sample=series[at];
  $('#rs-seconds').value=at;
  $('#rs-event').textContent=faults[project.fault];
+ const heat=heatAt(project,sample);
+ const reading=heat[selected];
  $('#rs-temp').textContent=sample.temp.toFixed(1)+' °C';
+ $('#rs-shelf-temp').textContent=Number.isFinite(reading)?span(current())+' · '+reading.toFixed(1)+' °C shelf estimate':'Select equipment for a reading';
  $('#rs-time').textContent=Math.floor(at/60)+':'+String(at%60).padStart(2,'0');
  if(!playback)$('#rs-play').textContent=at===600?'Replay':'Run';
- return {heat:heatAt(project,sample)};
+ return {heat};
 }
 function capacity(){
  const t=totals(project),p=solve(project.power,t.load);
@@ -266,13 +273,14 @@ function share(){
  openBox('Share your design',`<p>The link contains this rack layout, load, power connections and cooling scenario. Anyone with the link can open an independent copy. Leave private details out of the project name.</p>
  <label>Project link<input id="rs-link" readonly></label><div class="rs-menu"><button class="rs-primary" data-act="clip">Copy link</button>
  <button data-act="brief">Copy forum summary</button><a href="/forum/grid-silicon" target="_blank" rel="noopener">Grid &amp; silicon forum ↗</a>
- <button data-act="json">Download JSON</button></div><output id="rs-result" aria-live="polite"></output>
- <p>Review your summary and paste it into a discussion. Nothing is posted automatically.</p>`);
+ <button data-act="json">Download JSON</button></div><div class="rs-menu"><a id="rs-discuss" class="rs-primary" target="_blank" rel="noopener">Discuss this rack ↗</a></div><output id="rs-result" aria-live="polite"></output>
+ <p>Discuss opens a private preview in Grid &amp; silicon. Add the study to your draft and review it before submitting. No post is made automatically.</p>`);
  $('#rs-link').value=location.origin+location.pathname+'#rack='+encode(project)+'&tab='+tab;
+ $('#rs-discuss').href='/forum/grid-silicon#study='+encode({...project,name:'Shared rack'})+'&tab='+tab;
 }
 async function copy(brief){
- const link=$('#rs-link'),t=totals(project);
- const text=brief?`${project.name} · ${t.used}/${project.units}U · ${money(t.load)} kW at ${project.load}% compute load. Cooling capacity ${t.capacity} kW. Open my rack: ${link.value}`:link.value;
+ const link=$('#rs-link'),t=totals(project),url=location.origin+location.pathname+'#rack='+encode(project)+'&tab='+tab;
+ const text=brief?`${project.name} · ${t.used}/${project.units}U · ${money(t.load)} kW at ${project.load}% compute load. Cooling capacity ${t.capacity} kW. Open my rack: ${url}`:url;
  try{await navigator.clipboard.writeText(text);$('#rs-result').textContent=brief?'Summary and link copied.':'Link copied.'}
  catch{link.value=text;link.select();$('#rs-result').textContent='Copy the selected text with your device controls.'}
 }
@@ -290,7 +298,7 @@ function guide(){
    t.max>limit?'Your operating point fits, but the rack would exceed capacity at full load.':'Test what happens if a pump or utility feed fails.';
  openBox('Ask Dot · Rack review',`<p>Local calculations for this design</p><h3>${money(t.load)} kW requested · ${money(s.servedKW)} kW served</h3>
  <p>${money(t.compute)} kW goes to compute. The remaining ${money(t.load-t.compute)} kW covers storage, network and support equipment. Total equipment mass is ${money(t.kg)} kg.</p>
- <p>${issue}</p><div class="rs-menu"><button data-act="review-power">Trace power</button><button data-act="review-thermal">Test a failure</button></div>
+ <p>${issue}</p>${current()?'<h3>'+current().name+'</h3><p>'+current().description+'</p>':''}<div class="rs-menu"><button data-act="review-power">Trace power</button><button data-act="review-thermal">Test a failure</button></div>
  <h3>Scale this rack with Dot</h3><label>Identical racks<input type="number" min="1" max="100000" step="1" value="48" id="rs-scale"></label>
  <p id="rs-projection"></p><button class="rs-primary" data-act="dot" ${t.load?'':'disabled'}>Open question in Ask Dot</button>
  <p id="rs-dot-note">You can review the power calculation before sending it.</p>`);

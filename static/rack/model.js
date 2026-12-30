@@ -56,12 +56,15 @@ export function clean(input){
   return p;
 }
 export function encode(p){
-  const bytes=new TextEncoder().encode(JSON.stringify({...p,v:1,items:p.items.map(({type,u})=>({type,u}))}));
+  const bytes=new TextEncoder().encode(JSON.stringify({...p,v:1,items:p.items.map(({type,u})=>[type,u])}));
   return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
 export function decode(code){
   if(!code||code.length>12000||!/^[\w-]+$/.test(code))throw Error('Invalid project link.');
-  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
+  const raw=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
+  // The original release used objects. Read both shapes, including old forum links.
+  if(Array.isArray(raw?.items))raw.items=raw.items.map(i=>Array.isArray(i)?{type:i[0],u:i[1]}:i);
+  return raw;
 }
 export function inventory(p){
   const lines=rows(p).sort((a,b)=>b.u-a.u).map(i=>[i.name,i.u,i.h,i.kw,+watts(i,p.load).toFixed(3),i.kg]);

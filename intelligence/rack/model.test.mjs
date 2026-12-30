@@ -162,3 +162,15 @@ test('CSV is deterministic, ordered top down and includes the exact rack totals'
   assert.deepEqual(p,original);
   assert.equal(inventory(preset('empty')).trim().split('\r\n').length,1);
 });
+
+test('Old rack links and compact v1 tuples both restore the same installation',()=>{
+  const design=file({items:[{type:'switch',u:41},{type:'server',u:3}]});
+  const legacy=Buffer.from(JSON.stringify(design)).toString('base64url');
+  assert.deepEqual(clean(decode(legacy)),clean(decode(encode(design))));
+});
+test('Even a full 48U network study leaves space for a question in a forum response',()=>{
+  const study=file({units:48,items:Array.from({length:48},(_,k)=>({type:'switch',u:k+1})),power:normalize(),fault:'utility',name:'Shared rack'});
+  const text='https://odcmatrix.com/studio/rack.html#rack='+encode(study)+'&tab=thermal';
+  assert.ok(text.length<1700);
+  assert.equal(totals(clean(decode(encode(study)))).used,48);
+});

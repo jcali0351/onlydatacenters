@@ -1,5 +1,6 @@
 import {totals,rows,watts,clamp} from './model.js';
 import {solve} from './power.js';
+import {loop} from './loop.js';
 export const faults={normal:'Normal operation',pump:'Pump trip',fan:'Air cooling loss',utility:'Grid outage',transfer:'Generator fails to start'};
 const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US');
 const time=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
@@ -61,12 +62,13 @@ export function lab(root,initial,{motion,onChange,onBuild}){
  <button id="rt-return">View heat on the rack ↗</button><button id="rt-export">Export time series CSV</button></div>
  <section class="rt-main"><div class="rt-head"><h2 id="rt-title"></h2><b id="rt-time"></b></div>
  <div class="rt-readouts"><div>Load served<strong id="rt-kw"></strong></div><div>Heat removed<strong id="rt-remove"></strong></div><div>Temperature<strong id="rt-temp"></strong></div></div>
- <div id="rt-chart"></div><div class="rt-legend"><span>Scenario</span><span>Normal</span><span>Warning</span></div>
+ <div id="rt-loop"></div><div id="rt-chart"></div><div class="rt-legend"><span>Scenario</span><span>Normal</span><span>Warning</span></div>
  <div class="rt-play"><button class="rs-primary" id="rt-start">Run test</button><input id="rt-scrub" type="range" min="0" max="600" value="0" aria-label="Elapsed seconds"><button id="rt-reset">Reset</button></div>
  <div id="rt-verdict"></div>
  <details><summary>What this test measures</summary><p>Each second, temperature changes by (served rack kW − heat removed in kW) ÷ thermal mass in kJ/K. Heat removal rises linearly from zero at sink temperature to full capacity 8 °C above it. Initially the rack is at the expected steady temperature, capped at that 8 °C rise. If cooling is insufficient the baseline also warms.</p>
- <p>This is a lumped heat balance, with one effective temperature for the entire rack. The heat map adds a relative power-density tint per shelf. It cannot predict chip temperature, safe runtime or shutdowns. The warning level is your study threshold. External cooling power is independent. A pump trip removes one CDU, an air fault removes all air capacity. Grid events start at zero and follow the transfer settings from Power. Playback compresses ten minutes into twenty seconds.</p></details></section>`;
+ <p>This is a lumped heat balance, with one effective temperature for the entire rack. The heat map adds an illustrative offset of 6.6 °C per kW/U, capped at 13 °C, scaled by the fraction of power served. The diagram allocates removed heat by each path’s share of available capacity. It cannot predict chip temperature, safe runtime or shutdowns. The warning level is your study threshold. External cooling power is independent. A pump trip removes one CDU, an air fault removes all air capacity. Grid events start at zero and follow the transfer settings from Power. Playback compresses ten minutes into twenty seconds.</p></details></section>`;
  $('#rt-fault').value=p.fault;
+ const updateFlow=loop($('#rt-loop'));
  function plot(){
   const top=Math.max(p.threshold+5,Math.ceil(Math.max(data.temp,base.temp,data.series[0].temp)/5)*5+2),low=p.supply-2;
   const y=v=>238-212*(v-low)/(top-low);
@@ -86,6 +88,8 @@ export function lab(root,initial,{motion,onChange,onBuild}){
   $('#rt-verdict').innerHTML=`<strong>${msg}</strong><p>At 10:00 the model reaches ${fmt(data.temp)} °C, compared with ${fmt(base.temp)} °C under normal cooling. ${data.loss?fmt(data.shortfall)+' kWh of demand goes unserved over '+data.loss+' seconds.':'The power system supports the requested load throughout.'}</p>`;
   function draw(){
    const sample=data.series[s],x=58+s*1.05;
+   const air=p.fault==='fan'?0:p.air;
+   updateFlow({...sample,air,liquid:Math.max(0,data.cooling-air),fault:p.fault,motion});
    $('#rt-time').textContent=time(s);$('#rt-scrub').value=s;
    $('#rt-kw').textContent=fmt(sample.kw)+' kW';$('#rt-remove').textContent=fmt(sample.removed)+' kW';
    $('#rt-temp').textContent=sample.temp.toFixed(1)+' °C';
@@ -126,5 +130,5 @@ export function lab(root,initial,{motion,onChange,onBuild}){
   listen(input,'input',()=>{update({[key]:Number(input.value)});$('#rt-'+key).textContent=input.value+' '+settings[key][1]});
   listen(input,'change',()=>onChange({[key]:Number(input.value)}));
  }
- return ()=>{pause();ac.abort()};
+ return ()=>{pause();ac.abort();updateFlow.destroy?.()};
 }

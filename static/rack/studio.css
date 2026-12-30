@@ -232,3 +232,12 @@ body{margin:0;background:#060f1c;color:#eaf5ff;font:15px/1.5 Inter,system-ui,san
 #rt-export{width:100%;margin-top:8px}
 #rs .rs-hot #rs-meta{display:none}
 @media(max-width:450px){#rs .rs-hot #rs-meta{display:none}.rt-head{align-items:baseline}.rt-head b{font-size:11px;text-align:right}.rt-head h2{max-width:65%}}
+
+#rs-shelf-temp{display:block;text-align:center;color:#b5d2e8;font-size:11px;letter-spacing:.02em;margin-top:2px}
+#rs .rs-hot #rs-canvas{height:calc(100% - 216px)}
+#rs .rs-hot #rs-plan{bottom:190px}
+#rs .rs-hot :is(#rs-rail,#rs-ruler){bottom:calc(15% + 114px)}
+#rs .rs-hot #rs-tip{bottom:190px}
+#rs .rs-hot #rs-playback{bottom:58px}
+#rs .rt-main #rt-chart svg{max-height:clamp(230px,32vh,340px)}
+@media(max-width:740px){#rs .rt-main #rt-chart svg{margin-top:8px}.rt-main #rt-chart text{font-size:19px}.rt-readouts>div{font-size:11px}}

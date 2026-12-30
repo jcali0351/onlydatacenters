@@ -88,3 +88,6 @@
   }
 }
 @media print { .mx-links {display:none} }
+/* The hidden "Skip to content" link waits off the left edge. In Arabic that side can be scrolled to, and phones opened there, on an empty screen. */
+html[dir="rtl"] .skip {left:auto;right:-999px}
+html[dir="rtl"] .skip:focus {right:12px}

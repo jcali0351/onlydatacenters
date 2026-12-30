@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title><meta name="description" content="@@DESCRIPTION@@"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="@@CANONICAL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:url" content="@@CANONICAL@@"><meta property="og:image" content="@@CARD@@">
+<style>@media screen and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+@@HEAD@@
+<link rel="stylesheet" href="/static/css/odc-engineering.css?v=1">
+<script defer src="/static/js/odc-engineering.js?v=1"></script>
+</head>
+<body>
+@@BAR@@
+<main class="en" id="en-main">
+<section class="en-hero" aria-labelledby="en-title"><div class="en-shell en-hero-grid">
+<div><p class="en-kicker"><span></span> ODC MATRIX / ENGINEERING OPERATIONS</p><h1 id="en-title">From <em>rack</em> to <em>campus.</em></h1>
+<p>One portable project brief. Calibrate your assumptions, carry explicit docked context, then move between the real engineering tools. Your brief stays on this device.</p><a class="en-btn" href="#en-design">Start your brief &darr;</a></div>
+<svg class="en-graphic" viewBox="0 0 420 220" role="img" aria-label="Illustrative rack, campus and power network schematic">
+<defs><pattern id="en-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#163144"/></pattern><linearGradient id="en-grad" x1="0" x2="1"><stop stop-color="#1a5574"/><stop offset="1" stop-color="#0d2238"/></linearGradient></defs>
+<rect width="420" height="220" rx="12" fill="#091c2d"/><rect width="420" height="220" rx="12" fill="url(#en-grid)"/>
+<g stroke="#5ce7ff" stroke-width="1.7" fill="url(#en-grad)"><path d="M21 55 66 31 111 55v92l-45 24-45-24Z"/><path d="M21 55l45 24 45-24M66 79v92" fill="none"/><path d="M36 82l18 10v12l-18-10ZM36 113l18 10v12l-18-10Z" fill="#1caccb"/><path d="M156 125l51-28 65 32v35l-65 34-51-39Z"/><path d="M156 125l51 28 65-24M207 153v45" fill="none"/><path d="M290 57l55-30 51 29v95l-51 30-55-30Z"/><path d="M290 57l55 30 51-31M345 87v94" fill="none"/><path d="M306 91l23 13v12l-23-13ZM359 101l23-12v12l-23 12Z" fill="#1caccb"/></g>
+<path class="en-flow-path" d="M111 105h47V62h132M207 97V62M272 146h18" stroke="#5ce7ff" stroke-width="2.5" stroke-dasharray="7 7" fill="none"/>
+<g fill="#e2faff" font-size="10" font-family="monospace"><text x="25" y="192">RACK</text><text x="163" y="213">POWER + HEAT</text><text x="299" y="205">CAMPUS</text></g></svg>
+</div></section>
+<div class="en-shell">
+<section id="en-design" class="en-panel" aria-labelledby="en-design-title"><div class="en-heading"><div><p class="en-kicker">01 / DESIGN INPUTS</p><h2 id="en-design-title">Calibrate the scenario</h2></div><p id="en-save-status" role="status">Example inputs; not yet saved.</p></div>
+<p class="en-caption">Starting values are illustrative. Replace with project assumptions. No device or site is implicitly selected.</p>
+<form id="en-form" novalidate><label>Project name<input id="en-name" required maxlength="80" value="Example engineering brief"></label>
+<div class="en-inputs">
+<label>Installed racks <span>count</span><input id="en-racks" required type="number" min="1" max="100000" step="1" value="48"></label>
+<label>Installed IT per rack <span>kW</span><input id="en-rack" required type="number" min="1" max="1000" step="any" value="120"></label>
+<label>Operating utilization <span>%</span><input id="en-util" required type="number" min="0" max="100" step="any" value="80"></label>
+<label>Scenario PUE <span>ratio</span><input id="en-pue" required type="number" min="1" max="5" step="any" value="1.2"></label>
+<label>Water loop temp rise <span>K</span><input id="en-delta" required type="number" min="0.1" max="100" step="any" value="10"></label>
+</div><p id="en-error" class="en-error" role="alert" hidden></p></form>
+<div class="en-results" aria-label="Scenario results">
+<div><small>INSTALLED IT</small><strong id="en-installed">—</strong><span>MW capacity</span></div>
+<div><small>OPERATING IT</small><strong id="en-running">—</strong><span>MW at utilization</span></div>
+<div><small>FACILITY DRAW</small><strong id="en-facility">—</strong><span>MW at PUE</span></div>
+<div><small>ANNUAL ENERGY</small><strong id="en-energy">—</strong><span>MWh if constant 8,760h</span></div>
+<div><small>WATER LOOP FLOW</small><strong id="en-flow">—</strong><span>L/min, hypothetical</span></div>
+</div><details class="en-assumption" open><summary>Model assumptions and formulas</summary><p>Installed IT = racks × kW/rack. Operating IT = installed IT × utilization. Facility draw = operating IT × PUE. Annual energy = facility draw × 8,760 hours (constant demand, not a forecast). Water flow = operating IT kW × 60 ÷ (4.186 kJ/kg·K × ΔT K); assumes pure water at approximately 1 kg/L, and that the loop captures 100% of operating IT heat. This is a first-pass estimate, not a pump, plant, water-consumption or design specification. PUE overhead is not assumed to enter the IT water loop. Compare against actual equipment data in <a href="/tools/rack-lab">Rack &amp; Pod Lab</a> and <a href="/tools/campus-builder">Campus Builder</a>.</p></details>
+</section>
+<section class="en-panel" aria-labelledby="en-context-title"><div class="en-heading"><div><p class="en-kicker">02 / EXPLICIT HANDOFF</p><h2 id="en-context-title">Capture docked context</h2></div></div>
+<p>Use the existing Matrix Workbench pins from compatible tools. This page reads them only when you click Capture. Nothing is pushed back to the Workbench, Studio, or a server.</p>
+<div class="en-actions"><button type="button" id="en-capture">Capture current Workbench pins</button><button type="button" class="en-secondary" id="en-remove" hidden>Remove snapshot</button><button type="button" id="en-apply" hidden>Apply compatible rack assumptions</button></div>
+<p id="en-context-status" role="status">No snapshot captured. Existing tool saves are untouched.</p><div id="en-context" class="en-context" hidden></div>
+</section>
+<section class="en-panel" aria-labelledby="en-workflow-title"><div class="en-heading"><div><p class="en-kicker">03 / BUILD PATH</p><h2 id="en-workflow-title">Engineering workflow</h2></div><p id="en-progress" role="status">0 of 6 reviewed</p></div>
+<p>Mark a step when you have reviewed it. Each opens an actual ODC Matrix tool. This checklist records review only; it is neither technical certification nor evidence that a design is approved.</p>
+<div class="en-steps">
+<article><span class="en-step-no">01</span><h3>Specify equipment</h3><p>Verify dimensions, manufacturer references, electrical loads and unknown specifications.</p><a href="/tech/hardware/compare" target="_blank" rel="noopener">Hardware Compare &#8599;</a><a href="/tech/hardware" target="_blank" rel="noopener">Hardware Index &#8599;</a><label><input type="checkbox" data-step="hardware"> Reviewed</label></article>
+<article><span class="en-step-no">02</span><h3>Build the rack</h3><p>Explore rack equipment and calculate IT power and cooling using explicit assumptions.</p><a href="/studio/rack.html" target="_blank" rel="noopener">Rack Studio &#8599;</a><a href="/tools/rack-lab" target="_blank" rel="noopener">Rack &amp; Pod Lab &#8599;</a><label><input type="checkbox" data-step="rack"> Reviewed</label></article>
+<article><span class="en-step-no">03</span><h3>Validate the bill</h3><p>Check the configuration and quantities. Missing quotes are not zero-cost equipment.</p><a href="/tools/bom-studio" target="_blank" rel="noopener">BOM Studio &#8599;</a><label><input type="checkbox" data-step="bom"> Reviewed</label></article>
+<article><span class="en-step-no">04</span><h3>Lay out the campus</h3><p>Validate site power, overhead, water assumptions and design geometry separately.</p><a href="/tools/campus-builder" target="_blank" rel="noopener">Campus Builder &#8599;</a><a href="/campus-3d.html" target="_blank" rel="noopener">3D Campus &#8599;</a><label><input type="checkbox" data-step="campus"> Reviewed</label></article>
+<article><span class="en-step-no">05</span><h3>Evaluate constraints</h3><p>Check acoustic, thermal and permitting assumptions before a real-world design decision.</p><a href="/tools/permit-physics" target="_blank" rel="noopener">Air &amp; Sound Physics &#8599;</a><a href="/legal/global-compliance" target="_blank" rel="noopener">Global Compliance &#8599;</a><label><input type="checkbox" data-step="constraints"> Reviewed</label></article>
+<article><span class="en-step-no">06</span><h3>Review financials</h3><p>Evaluate public costs and scenario revenue; keep assumptions distinct from verified data.</p><a href="/tools/fiscal-ledger" target="_blank" rel="noopener">Fiscal Ledger &#8599;</a><label><input type="checkbox" data-step="fiscal"> Reviewed</label></article>
+</div></section>
+<section class="en-panel" aria-labelledby="en-save-title"><div class="en-heading"><div><p class="en-kicker">04 / PROJECT FILE</p><h2 id="en-save-title">Your portable brief</h2></div></div>
+<p>Save a local draft or export a versioned JSON brief for yourself. To transfer data, use each tool's own compatible formats and manually enter assumptions where needed. This project JSON is only accepted by this page; it is not a Rack Studio, Campus Studio, or BOM import file.</p>
+<label>Engineering notes <span>(optional, local only)</span><textarea id="en-notes" maxlength="2000" rows="3" placeholder="Record assumptions, reference IDs and outstanding checks. Avoid credentials or sensitive customer data."></textarea></label>
+<div class="en-actions"><button type="button" id="en-save">Save locally</button><button type="button" id="en-export">Export brief JSON</button><label class="en-upload en-secondary">Import brief JSON<input id="en-import" type="file" accept=".json,application/json"></label><button type="button" class="en-secondary" id="en-reset">Reset local brief</button></div>
+<div id="en-preview" hidden><p id="en-preview-text"></p><div class="en-actions"><button type="button" id="en-confirm">Load imported draft</button><button type="button" class="en-secondary" id="en-cancel">Cancel import</button></div></div><p id="en-file-status" role="status"></p>
+<noscript><p>JavaScript is needed to compute and save the local brief; the tool links above are available without it.</p></noscript></section>
+<footer class="sm-footer"><span>ODC Matrix — Engineering project brief</span><nav aria-label="Footer"><a href="/">Home</a><a href="/sitemap.html">Site map</a><a href="/contact.html">Contact</a></nav></footer>
+</div></main></body></html>

@@ -111,6 +111,9 @@ CHANNELS = [
             D("/tools/rack-lab", "Rack & Pod Lab", "busbar-800v", "hardware",
               "Size a group of racks and see how much electricity and cooling it needs.",
               "Model rack count, utilization, PUE and cooling loads before building a parts list."),
+            D("/engineering.html", "Engineering Brief", "studio-3d", "",
+              "Carry an explicit local project brief across the Matrix engineering tools.",
+              "Validate scenario assumptions, capture docked context, export and review six engineering steps."),
         ]),
     ]),
     ("Simulators", "How it behaves", [

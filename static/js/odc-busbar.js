@@ -134,6 +134,22 @@
     siteMapLink.append(make('span','Site Map'),arrow);
     sourceLink.parentElement.querySelector('strong').after(siteMapLink);
   }
+  // ENGINEER-001: older Foundry menus predate the Engineering Brief.
+  const briefPath = '/engineering.html';
+  const rackLab = one('#odc-bay-02 .odc-bank a[href="/tools/rack-lab"]');
+  if (rackLab && !all('#odc-bay-02 .odc-bank a[href]').some(a => a.origin === location.origin && a.pathname === briefPath)) {
+    const brief = make('a');
+    brief.href = briefPath;
+    brief.dataset.previewMode = 'studio-3d';
+    brief.dataset.population = '';
+    brief.dataset.public = 'Carry an explicit local project brief across the Matrix engineering tools.';
+    brief.dataset.engineer = 'Validate scenario assumptions, capture docked context, export and review six engineering steps.';
+    if (location.pathname === briefPath) brief.setAttribute('aria-current','page');
+    const arrow = make('i','\u2197');
+    arrow.setAttribute('aria-hidden','true');
+    brief.append(make('span','Engineering Brief'),arrow);
+    rackLab.after(brief);
+  }
   // CONTACT-002: fill Contact Us in older native menu shells.
   const contactPath = '/contact.html';
   const mapMenuLink = one('#odc-bay-05 .odc-bank a[href="/sitemap.html"]');

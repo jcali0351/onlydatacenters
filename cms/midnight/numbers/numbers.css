@@ -1,0 +1,55 @@
+/* The headline numbers under the homepage film: each has a looping picture under it, and they come in one after another. */
+@media screen {
+  main>.hero+.band .dc-stats:empty{min-height:clamp(150px,20vw,300px)}
+  main>.hero+.band .wrap{position:relative}
+  html body main>.hero+.band .dc-stats.mx-numbers{
+    --gap:clamp(18px,2.2vw,36px);display:grid;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px var(--gap);padding:34px 0 20px
+  }
+  html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(n):nth-child(n){
+    padding:0;margin:0;border:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;background:none
+  }
+  html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(n)::after{
+    content:"";display:block;position:absolute;inset-block:4px 8px;inset-inline:calc(var(--gap)/-2) auto;width:1px;background:linear-gradient(#456a8f,#456a8f66 45%,#456a8f00);transform-origin:top
+  }
+  html body main>.hero+.band .dc-stats.mx-numbers>:first-child::after{display:none}
+  .mx-kpi{display:block;position:relative;aspect-ratio:8/5;margin-top:auto}
+  .mx-kpi>span{position:absolute;inset:0;display:block;overflow:hidden}
+  .mx-kpi :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 6%,#000 94%,#0000);-webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000),linear-gradient(#0000,#000 6%,#000 94%,#0000);mask-composite:intersect;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease,filter .3s ease}
+  .mx-kpi video{opacity:0;pointer-events:none}
+  .mx-kpi video.on{opacity:1}
+  .mx-kpi::after{content:"";position:absolute;inset:auto 0 -6px;height:1px;background:linear-gradient(90deg,#4db1ff,#4db1ff59 40%,#4db1ff00);opacity:.6;transform-origin:left;transition:opacity .3s ease}
+  [dir="rtl"] .mx-kpi::after{background:linear-gradient(270deg,#4db1ff,#4db1ff59 40%,#4db1ff00);transform-origin:right}
+  @media(hover:hover){
+    .mx-numbers>a:hover .mx-kpi :is(img,video){transform:scale(1.045);filter:brightness(1.18)}
+    .mx-numbers>a:hover .mx-kpi::after{opacity:1}
+  }
+  main>.hero+.band .dc-asof{padding:10px 60px 20px 0}
+  [dir="rtl"] main>.hero+.band .dc-asof{padding:10px 0 20px 60px}
+  main>.hero+.band .wrap>.mx-clips-toggle{position:absolute;inset-inline-end:0;bottom:9px}
+  /* coming in: the number wipes in and counts up, its words rise, then the picture switches on like a screen */
+  .mx-numbers.hold>*>*,.mx-numbers.hold>::after{opacity:0!important}
+  .mx-numbers.go>*{--t:calc(var(--i)*.13s)}
+  .mx-numbers.go b{animation:mx-wipe .9s cubic-bezier(.22,.7,.2,1) var(--t) backwards}
+  .mx-numbers.go>*>span{animation:mx-rise .75s cubic-bezier(.22,.7,.2,1) calc(var(--t) + .2s) backwards}
+  .mx-numbers.go>::after{animation:mx-draw-down .9s cubic-bezier(.22,.7,.2,1) var(--t) backwards}
+  .mx-numbers.go .mx-kpi>span{animation:mx-power 1.15s cubic-bezier(.35,.6,.2,1) calc(var(--t) + .35s) backwards}
+  .mx-numbers.go .mx-kpi::after{animation:mx-draw-across .9s cubic-bezier(.22,.7,.2,1) calc(var(--t) + .85s) backwards}
+  @media(max-width:900px){
+    html body main>.hero+.band .dc-stats.mx-numbers{grid-template-columns:repeat(6,minmax(0,1fr));padding-block:26px 18px}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(n):nth-child(n){grid-column:span 2}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(n+4):nth-child(n){grid-column:span 3}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(4)::after{display:none}
+  }
+  @media(max-width:580px){
+    html body main>.hero+.band .dc-stats.mx-numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 26px;--gap:26px}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(n):nth-child(n){grid-column:auto}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(4)::after{display:block}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(odd)::after{display:none}
+    html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(5):last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px;align-content:center}
+    .mx-numbers>:nth-child(5):last-child>b{align-self:end}
+    .mx-numbers>:nth-child(5):last-child>span{grid-column:1;align-self:start}
+    .mx-numbers>:nth-child(5):last-child>.mx-kpi{grid-column:2;grid-row:1/span 2;margin:0}
+  }
+}
+@media print{.mx-kpi,.mx-clips-toggle{display:none}}

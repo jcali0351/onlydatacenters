@@ -42,6 +42,7 @@
         else item.removeAttribute("aria-current");
       });
       note.textContent = scenes[n].dataset.note;
+      if (!motion.matches && current >= 0) note.animate?.([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(.22,.7,.2,1)" });
       current = n;
     }
     scenes[n].style.setProperty("--mx-time", ((t - n * 8) / 8).toFixed(4));

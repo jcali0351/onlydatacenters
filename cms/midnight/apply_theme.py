@@ -83,7 +83,20 @@ def update_js(js,word_hash):
     js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
         raise ValueError("Check logo fallback in export")
-    return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")
+    # The headline numbers count up from zero, one after another.
+    js=exact(js,"const t0 = performance.now(), dur = 600;","const t0 = performance.now(), dur = 1500, gap = 130;")
+    js=exact(js,"""        const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        els.forEach((e) => (e.b.textContent = k >= 1 ? e.text : fmt(e.to * (0.85 + 0.15 * ease), e.dec) + e.tail));
+        if (k < 1) requestAnimationFrame(step);
+""","""        let busy = false;
+        els.forEach((e, i) => {
+          const k = Math.max(0, Math.min(1, (t - t0 - i * gap) / dur));
+          if (k < 1) busy = true;
+          e.b.textContent = k >= 1 ? e.text : fmt(e.to * (1 - Math.pow(1 - k, 3)), e.dec) + e.tail;
+        });
+        if (busy) requestAnimationFrame(step);
+""")
+    return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")+"\n"+(HERE/"motion.js").read_text(encoding="utf8")
 
 def intro_below(page, archive):
     """Render the homepage overview immediately below its catalogue totals."""
@@ -114,12 +127,78 @@ def intro_below(page, archive):
     # the second button is added by site.js otherwise, which moves the first
     return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="studio/index.html">Arcade &amp; Engineer</a>')
 
+def why_matter(page, archive):
+    """Upgrade the 'Why data centers matter now' homepage band into a three-pillar Midnight story feature."""
+    import html as html_mod, json
+    m=re.search(r'<section class="band html-block"><div class="wrap"><h2>Why data centers matter now</h2><p>.*?</p></div></section>',page,re.S)
+    if not m:
+        raise ValueError("The 'Why data centers matter now' section changed: review why_matter()")
+    totals=json.loads(archive.read("dc/summary.json"))
+    ai=json.loads(archive.read("dc/ai.json"))
+    pts=json.loads(archive.read("dc/points.json"))
+    photos=json.loads(archive.read("dc/photos.json"))["photos"]
+    pages=json.loads(archive.read("dc/pages.json"))
+    cols={k:i for i,k in enumerate(pts["cols"])}
+    esc=lambda s:html_mod.escape(str(s or ""),quote=True)
+    count=lambda n:f"{n:,}"
+    gw_campuses=sum(1 for e in ai if (e.get("power_mw_planned") or 0)>=1000)
+    peak_gw=max((e.get("power_mw_planned") or 0) for e in ai)/1000
+    capex_t=sum((e.get("capex_busd_planned") or 0) for e in ai)/1000
+    va_rows=[r for r in pts["rows"] if r[cols["cc"]]=="US" and r[cols["state"]]=="VA"]
+    loudoun_sites=sum(1 for r in va_rows if "Loudoun" in (r[cols["county"]] or ""))
+    loudoun_href=pages["county"]["VA|Loudoun County"]
+    pryor_href=pages["site"]["google-pryor-north"]
+    def media(pid, href):
+        p=photos[pid]
+        big=p["src"]
+        small=big.replace("/1280px-","/960px-") if "/1280px-" in big else ""
+        srcset=(f' srcset="{esc(small)} 960w, {esc(big)} 1280w" sizes="(max-width: 979px) 92vw, 31vw"' if small else "")
+        img=(f'<a href="{esc(href)}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async"'
+             f' src="{esc(small or big)}"{srcset} alt="{esc(p["alt"])}" width="{int(p["w"])}" height="{int(p["h"])}"></a>')
+        lic=(f'<a href="{esc(p["license_url"])}" target="_blank" rel="noopener license">{esc(p["license"])}</a>'
+             if p.get("license_url") else esc(p.get("license")))
+        cred=(f'Photo: {esc(p.get("author") or "unknown")} · {lic} · '
+              f'<a href="{esc(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a>')
+        return img, cred
+    p_ash, c_ash = media("ashburn-aerial", loudoun_href)
+    p_cern, c_cern = media("cern-aisle", "inside.html")
+    p_may, c_may = media("google-mayes", pryor_href)
+    section=(HERE/"why.html").read_text(encoding="utf8").strip().format(
+        campuses=count(totals["ai"]),
+        gw_campuses=count(gw_campuses),
+        peak_gw=f"{peak_gw:,.2f}",
+        reactors={2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine"}.get(round(peak_gw),str(round(peak_gw))),  # about 1 GW each
+        capex_t=f"{capex_t:,.2f}",
+        loudoun_sites=count(loudoun_sites),
+        va_sites=count(len(va_rows)),
+        loudoun_href=esc(loudoun_href),
+        pryor_href=esc(pryor_href),
+        photo_ashburn=p_ash, credit_ashburn=c_ash,
+        photo_cern=p_cern, credit_cern=c_cern,
+        photo_mayes=p_may, credit_mayes=c_may,
+    )
+    style=(HERE/"why.css").read_text(encoding="utf8").strip()
+    page=page[:m.start()]+section+page[m.end():]
+    return exact(page,"</head>",'<style id="mx-why-css">\n'+style+'\n</style>\n</head>')
+
 CARDS={  # the page a homepage card opens: its clip, and what the picture shows
     "ai.html":("campuses","Animated drawing of an AI campus: data halls and substations, 21.0 GW of AI campus power running and 53.9 GW when finished"),
     "directory.html":("directory","The directory at work: a search for active U.S. sites over 250 MW, with QTS Richmond 1, OpenAI Stargate Abilene, Google New Albany and Google Omaha"),
     "places.html":("place","World map of data center places, with site counts for Northern Virginia, Frankfurt and Tokyo"),
     "ai-hub.html":("hub","An AI chip beside a timeline of AI models from Turing in 1950 to frontier AI in 2026"),
 }
+
+NUMBERS=["sites","countries","campuses","today","finished"]  # the pictures under the headline numbers, in their order
+
+def film(art,name,size):
+    still,clip=("brand/"+name+end for end in (".webp",".mp4"))
+    return ('<img src="'+still+'?v='+key(art[still])+'" alt="%s" '+size+' loading="lazy" decoding="async">'
+            '<video data-src="'+clip+'?v='+key(art[clip])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>')
+
+def numbers(page,art):
+    """Leaves the pictures beside the headline numbers; clips.js hangs them under the numbers once those are written."""
+    pics="".join('<i class="mx-kpi" aria-hidden="true"><span>'+film(art,"kpi-"+n,'width="640" height="400"')%""+'</span></i>' for n in NUMBERS)
+    return exact(page,'<div class="dc-stats"></div>','<div class="dc-stats"></div><template id="mx-numbers">'+pics+'</template>')
 
 def cards(page,art):
     """Puts each clip on top of its homepage card, found by the page the card's button opens."""
@@ -131,16 +210,14 @@ def cards(page,art):
             return part
         found.append(link[1])
         name,alt=CARDS[link[1]]
-        still,film=("brand/card-"+name+end for end in (".webp",".mp4"))
-        return ('<div class="mx-clip"><img src="'+still+'?v='+key(art[still])+'" alt="'+alt+'" width="1120" height="630" loading="lazy" decoding="async">'
-                '<video data-src="'+film+'?v='+key(art[film])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>'+part)
+        return '<div class="mx-clip">'+film(art,"card-"+name,'width="1120" height="630"')%alt+'</div>'+part
     if m:
         first,*parts=m[3].split('<div class="tw-col">')
         inner='<div class="tw-col">'.join([first]+[clip(x) for x in parts])
         page=page[:m.start()]+'<div class="mx-cards-head">'+m[1]+'</div><div class="'+m[2]+' mx-cards">'+inner+'</section>'+page[m.end():]
     if sorted(found)!=sorted(CARDS):
         raise ValueError("The homepage cards changed: review cards()")
-    return exact(page,'</head>','  <script defer src="brand/cards.js?v='+key(art['brand/cards.js'])+'"></script>\n</head>')
+    return exact(page,'</head>','  <script defer src="brand/clips.js?v='+key(art['brand/clips.js'])+'"></script>\n</head>')
 
 def build(src,output,qa):
     additions={
@@ -152,13 +229,15 @@ def build(src,output,qa):
         "media/odc-matrix-card-f76409.png":"og.png",
     }
     art={dest:(ART/f).read_bytes() for dest,f in additions.items()}
-    film=(HERE/'hero.html').read_text(encoding='utf8').strip()
+    tour=(HERE/'hero.html').read_text(encoding='utf8').strip()
     links=(HERE/'header.html').read_text(encoding='utf8').strip()
     controls=(HERE/'controls.html').read_text(encoding='utf8').strip()
     for f in ["hero.js","hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg"]:
         art["brand/"+f]=(HERE/f).read_bytes()
-    for f in ["cards.js"]+["card-"+name+end for name,_ in CARDS.values() for end in (".webp",".mp4")]:
-        art["brand/"+f]=(HERE/"cards"/f).read_bytes()
+    art["brand/clips.js"]=(HERE/"clips.js").read_bytes()
+    for folder,names in (("cards",["card-"+n for n,_ in CARDS.values()]),("numbers",["kpi-"+n for n in NUMBERS])):
+        for f in [n+end for n in names for end in (".webp",".mp4")]:
+            art["brand/"+f]=(HERE/folder/f).read_bytes()
     maps=(HERE/"maps.css").read_text(encoding="utf8")
     sample={"index.html","ai.html","about.html","contact.html","directory.html","map.html","news.html","places.html",
             "data.html","learn.html","campus-3d.html","command.html","calculators.html","near.html","ai-hub.html",
@@ -172,7 +251,7 @@ def build(src,output,qa):
         oldjs=z.read('site.js').decode()
         if 'ODC Matrix | Midnight' in oldcss:
             raise ValueError("Use the original, unstyled export")
-        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"\n"+(HERE/"cards"/"cards.css").read_text(encoding="utf8")).encode()
+        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"".join("\n"+(HERE/f).read_text(encoding="utf8") for f in ("cards/cards.css","numbers/numbers.css","motion.css"))).encode()
         art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
@@ -219,14 +298,15 @@ def build(src,output,qa):
                     if name=="embed/map.html":
                         page=exact(page,"</style>",maps+"\nhtml,body,.bar{color-scheme:dark;background:#071729;color:#d5e6fa}.bar a,.msg{color:#9ed1ff}.bar{border-color:#2c4565}</style>")
                     if name=="index.html":
-                        page=exact(page,'<div class="wrap hero-in">',film+'\n  <div class="wrap hero-in">')
+                        page=exact(page,'<div class="wrap hero-in">',tour+'\n  <div class="wrap hero-in">')
                         hero_at=page.index('<div class="wrap hero-in">')
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
                         page=intro_below(page,z)
+                        page=why_matter(page,z)
                         page=re.sub(r'(<meta property="og:image" content=")[^"]+',r'\1https://odcmatrix.com/media/odc-matrix-card-f76409.png?v='+key(art["media/odc-matrix-card-f76409.png"]),page)
-                        page=cards(page,art)
+                        page=numbers(cards(page,art),art)
                     page=add_film(name,page)
                     if name=="campus-3d.html":
                         guide="""<div class="mx-studio-entry">Explore ODC Matrix Studio<span><a href="studio/arcade.html">Arcade Mode</a><a href="studio/engineer.html">Engineer Mode</a></span></div>

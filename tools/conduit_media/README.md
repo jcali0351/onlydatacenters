@@ -1,6 +1,6 @@
 # Equipment reference library
 
-John · Tenshi Systems
+Tenshi Systems
 
 These original, unbranded assemblies are class references. They illustrate form, connectivity and cooling or power paths. They carry no dimensions, equipment ratings, procurement claims or product photography rights.
 

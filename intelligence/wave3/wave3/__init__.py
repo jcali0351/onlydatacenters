@@ -109,7 +109,7 @@ def html(page):
 <link rel="stylesheet" href="/wave3/style.css?v=39"></head><body>
 @@BUSBAR@@
 <main>{ssr}</main>
-<footer><a href="/index.html">ODC Matrix ↗</a><span>John / Tenshi Systems</span>{library}</footer>
+<footer><a href="/index.html">ODC Matrix ↗</a><span>Tenshi Systems</span>{library}</footer>
 <div id="toast" role="status"></div><script id="data" type="application/json">{data}</script>{studio}<script src="/wave3/app.js?v=41"></script></body></html>"""
 def page_handler(path):
     def show():return HTMLResponse(engine(html(path),path))

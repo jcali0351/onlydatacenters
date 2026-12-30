@@ -163,8 +163,8 @@
         const L2 = all.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
         tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + C.map(([c, t]) => '<th scope="col" data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
           L2.map((c) => "<tr><td>" + (c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="nofollow noopener">' + esc(c.name) + "</a>" : esc(c.name)) + "</td><td>" + esc(c.maker) + "</td><td>" + esc(c.date) +
-            "</td><td>" + (c.bf16 ? fmt(c.bf16 / 1e12) : "—") + "</td><td>" + (c.fp8 ? fmt(c.fp8 / 1e12) : "—") + "</td><td>" + (c.memory ? fmt(c.memory / 1e9) + " GB" : "—") +
-            "</td><td>" + (c.bandwidth ? fmt(c.bandwidth / 1e12, 1) + " TB/s" : "—") + "</td><td>" + (c.tdp ? fmt(c.tdp) + " W" : "—") + "</td><td>" + (c.nm ? fmt(c.nm) + " nm" : "—") + "</td><td>" + money(c.price) + "</td></tr>").join("") +
+            "</td><td>" + (c.bf16 ? fmt(c.bf16 / 1e12) : "—") + "</td><td>" + (c.fp8 ? fmt(c.fp8 / 1e12) : "—") + "</td><td>" + (c.memory ? fmt(c.memory / 1e9) + " GB" + (/^Meta MTIA v[12] /.test(c.name) ? " LPDDR5" : "") : "—") +
+            "</td><td>" + (c.bandwidth ? (c.bandwidth < 1e12 ? fmt(c.bandwidth / 1e9, 1) + " GB/s" : fmt(c.bandwidth / 1e12, 1) + " TB/s") : "—") + "</td><td>" + (c.tdp ? fmt(c.tdp) + " W" : "—") + "</td><td>" + (c.nm ? fmt(c.nm) + " nm" : "—") + "</td><td>" + money(c.price) + "</td></tr>").join("") +
           "</tbody></table></div>";
       }
       tbl.addEventListener("click", (e) => { const th = e.target.closest("th[data-k]"); if (!th) return; const k = th.getAttribute("data-k"); sort = { k, dir: sort.k === k ? -sort.dir : (k === "name" || k === "maker" ? 1 : -1) }; drawT(); });

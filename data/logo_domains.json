@@ -1,6 +1,7 @@
 {
  "_note": "Organisation name as written in our data -> its own website domain, for its small logo (website icon). Hand-checked. tools/logos.py adds operators whose catalogued sites' websites clearly match their name.",
  "OpenAI": "openai.com",
+ "Alienor.net": "alienor.net",
  "Google DeepMind": "deepmind.google",
  "DeepMind": "deepmind.google",
  "Alibaba": "alibaba.com",

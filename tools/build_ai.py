@@ -57,6 +57,15 @@ def models():
     json.dump({"cols": cols, "rows": out, "meta": meta}, open(os.path.join(OUT, "models.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(out), "models; frontier compute grows", meta["growth_per_year"], "x a year; largest", meta["largest"])
 
+def normalize_chip(row):
+    """Use the off-chip memory pair in Meta's April 2024 comparison, separate from local SRAM."""
+    row[0] = row[0].replace(" PCle", " PCIe")
+    reference = {"Meta MTIA v1 (MTIA 100)": (64, 176), "Meta MTIA v2 (MTIA 200)": (128, 204.8)}
+    if row[0] in reference:
+        size, rate = reference[row[0]]
+        row[8:10] = [int(size * 1e9), int(rate * 1e9)]
+        row[14] = "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/"
+
 def chips():
     cols = ["name", "maker", "type", "date", "price", "bf16", "fp8", "fp4", "memory", "bandwidth", "tdp", "nm", "transistors", "foundry", "link"]
     out = []
@@ -68,6 +77,7 @@ def chips():
                     sig(bf16), sig(num(c["FP8 performance (FLOP/s)"])), sig(num(c["FP4 performance (FLOP/s)"])), sig(num(c["Memory (bytes)"])),
                     sig(num(c["Memory bandwidth (byte/s)"])), sig(num(c["TDP (W)"])), sig(num(c["Process size (nm)"])), sig(num(c["Transistors (millions)"])),
                     c["Foundry"].strip(), (c["Link to datasheet"] or "").split()[0] if (c["Link to datasheet"] or "").startswith("http") else ""])
+        normalize_chip(out[-1])
     out.sort(key=lambda r: r[3] or "0")
     json.dump({"cols": cols, "rows": out}, open(os.path.join(OUT, "chips.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(out), "chips")

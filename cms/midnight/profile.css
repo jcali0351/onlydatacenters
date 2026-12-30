@@ -1,0 +1,49 @@
+/* Directory profile • the cooling state is conveyed in text as well as by the border. */
+@media screen {
+  html body .top .mx-links {gap:clamp(19px,2.9vw,52px)}
+  @media(max-width:1060px){html body .top .mx-links a[href*="quick-start"]{display:none}}
+  @media(max-width:860px){html body .top .mx-links a[title]{display:none}}
+  body .dc-live p.dc-cool,body .dc-live p.dc-cool b,body .dc-live p.dc-cool strong { color:#fff!important;opacity:1 }
+  body .dc-live p.dc-cool {line-height:1.75;padding:1.05rem 1.2rem}
+  .dc-record .fp-hero{padding-block:clamp(1.6rem,3.3vw,3.25rem);margin:0}
+  .dc-record .fp-hero.has-site-view{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:center;gap:clamp(1.8rem,4vw,4.8rem)}
+  .dc-record .fp-intro{min-width:0}
+  .dc-record .fp-intro h1{font-size:clamp(2.1rem,4vw,4.35rem);line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere;margin:.5rem 0 1.15rem}
+  .dc-record .fp-intro .dc-lead{font-size:1.04rem;line-height:1.8;max-width:64ch}
+  .dc-record .fp-badges{margin-bottom:1.65rem;gap:.6rem}
+  .dc-record .fp-intro .fp-actions{margin-top:1.7rem;gap:.7rem}
+  .dc-record .fp-btn{min-height:44px}
+  .dc-record .fp-title-line{display:flex;align-items:center;gap:1.05rem;margin-bottom:.7rem}
+  .dc-record .fp-title-line h1{margin-block:.25rem}
+  .dc-record .fp-operator-mark{display:grid;flex:0 0 clamp(44px,4vw,66px);aspect-ratio:1;place-items:center;border:1px solid #386386;border-radius:15px;background:#113350;box-shadow:0 5px 18px #0002;color:#85ddff;font:750 1.1rem Inter,system-ui}
+  .dc-record .fp-operator-mark.has-image{background:#f6fbff;border-color:#bed5e6}
+  .dc-record .fp-operator-mark img{width:72%;height:72%;object-fit:contain;max-height:49px}
+  .dc-record .fp-scene{position:relative;isolation:isolate;overflow:hidden;border:1px solid #335c7f;background:#0a243e;border-radius:18px;box-shadow:0 20px 42px #01091640;display:block;margin:0;min-height:0}
+  .dc-record .fp-scene-link{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.5;background:radial-gradient(ellipse at 50% 50%,#124060,#0c233c)}
+  .dc-record .fp-scene-link:focus-visible{outline:3px solid white;outline-offset:-5px}
+  .dc-record .fp-scene-link img{position:absolute;display:block;margin:0;max-width:none;border-radius:0}
+  .dc-record .fp-scene-link .fp-fallback{object-fit:cover;width:100%;height:100%;inset:0}
+  .dc-record .fp-aerial{position:absolute;left:0;top:50%;translate:0 -50%;width:100%;aspect-ratio:1;visibility:hidden}
+  .dc-record .fp-aerial.ready{visibility:visible}
+  .dc-record .fp-aerial.ready::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:12px;height:12px;background:#00aaff;border-radius:50%;border:2px solid white;box-shadow:0 0 0 6px #087fe977,0 0 0 8px #fff6,0 0 12px #001}
+  .dc-record .fp-view-label{position:absolute;top:1rem;left:1rem;color:#fff;background:#05172ee6;border:1px solid #7296ac99;padding:.45rem .8rem;border-radius:7px;font:700 .74rem/1.36 Inter,system-ui;letter-spacing:.04em}
+  .dc-record .fp-scene figcaption{color:#c8dbed;padding:.94rem 1.12rem;font-size:.78rem;line-height:1.55}
+  .dc-record .fp-scene figcaption a{color:#87daff;text-decoration:underline}
+  .dc-record .fp-tiles{margin:1rem 0 2rem;gap:1rem}
+  .dc-record .fp-tile{padding:1.55rem 1.2rem;gap:.5rem}
+  .dc-record .fp-nav{padding-block:.85rem;margin-block:1.55rem 2.1rem}
+  .dc-record h2[id]{margin-block:clamp(3.25rem,5vw,5.2rem) 1.65rem}
+  .dc-record .dc-facts td,.dc-record .dc-facts th{padding-top:1.28rem;padding-bottom:1.28rem;line-height:1.65}
+  .dc-record .dc-card{padding:1.55rem}
+  .dc-record .fp-inf{padding:1.2rem 1.1rem}
+  .dc-record .dc-near li{padding-block:1rem}
+  .dc-record .fp-intro .dc-kicker{margin-bottom:.9rem}
+  @media(max-width:930px){.dc-record .fp-hero.has-site-view{grid-template-columns:1fr;gap:1.65rem}.dc-record .fp-scene-link{aspect-ratio:1.85}.dc-record .fp-tile{padding:1.2rem .95rem}.dc-record .fp-tiles{gap:.72rem}}
+  @media(max-width:520px){.dc-record .fp-title-line{gap:.78rem}.dc-record .fp-intro h1{font-size:clamp(1.9rem,8vw,2.35rem)}.dc-record .fp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-record .fp-hero{padding-top:1.1rem}.dc-record .dc-facts td,.dc-record .dc-facts th{padding-block:1rem}.dc-record .fp-tile{min-width:0;overflow-wrap:anywhere}.dc-record .fp-tile:last-child:nth-child(odd){grid-column:1/-1}}
+}
+@media print{.fp-scene,.fp-operator-mark{display:none!important}.dc-live .dc-cool,.dc-live .dc-cool b{color:black!important;background:none!important}}
+@media screen{
+  .dc-record .fp-photo .ph-img{display:block;aspect-ratio:1.5}
+  .dc-record .fp-photo .ph-img img{width:100%;height:100%;object-fit:cover}
+  .dc-record .fp-photo small{display:block;margin-top:.35rem}
+}

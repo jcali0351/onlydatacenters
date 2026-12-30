@@ -2,13 +2,13 @@
 html body main svg.mx-signal {
   --light:#60ddff; --mid:#176caa; --slab:#124271; --line:#5ba8df;
   display:block; width:100%; height:78px; max-width:176px; flex:none;
-  margin:-5px auto 9px; overflow:visible; pointer-events:none;
+  margin:-5px auto 9px; overflow:hidden; pointer-events:none;
   fill:none; stroke:var(--line); stroke-width:1.25;
   stroke-linejoin:round; stroke-linecap:round;
   background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--mid) 23%,transparent),transparent);
 }
 html body main svg.mx-signal.mint {--light:#62ffdc;--mid:#087d8e;--slab:#0a465e;--line:#54bfd0}
-html body main svg.mx-signal.violet {--light:#c3bcff;--mid:#4955b4;--slab:#2c3870;--line:#8ca4ff}
+html body main svg.mx-signal.violet {--light:#9deaff;--mid:#0575be;--slab:#0a3e69;--line:#57bfff}
 html body main svg.mx-signal.amber {--light:#ffce88;--mid:#975835;--slab:#513c3e;--line:#ffac71}
 .mx-signal .guide {stroke-dasharray:2 4;opacity:.74}
 .mx-signal .ghost {stroke:var(--line);opacity:.34;stroke-width:1}
@@ -24,7 +24,8 @@ html body main svg.mx-signal.amber {--light:#ffce88;--mid:#975835;--slab:#513c3e
 .mx-signal .pulse {stroke:#ecffff;stroke-width:2.1;stroke-dasharray:11 100;stroke-dashoffset:-52}
 .mx-signal .ping {stroke:var(--light);opacity:.5}
 .mx-signal .clear {stroke:none;fill:none}
-.mx-signal :is(g,.ping) {transform-box:fill-box;transform-origin:center}
+.mx-signal :is(g:not([transform]),.ping) {transform-box:fill-box;transform-origin:center}
+.mx-signal g[transform] {transform-box:view-box;transform-origin:0 0}
 .mx-signal :is(.grow,.rise,.extend,.gate) {transform-origin:center bottom}
 .mx-signal :is(.extend,.gate) {transform-origin:left center}
 .mx-signal .sweep {transform-origin:left bottom}

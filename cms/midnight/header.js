@@ -22,6 +22,13 @@
       if (location.pathname === '/jobs/') careers.setAttribute('aria-current','page');
       menu.prepend(careers);
     }
+    if (!menu.querySelector('a[href="/forum"]')) {
+      const forum = document.createElement("a");
+      forum.href = "/forum";
+      forum.textContent = "Forum";
+      const careers = menu.querySelector('a[href="/jobs/"]');
+      (careers.closest(".dd") || careers).after(forum);
+    }
     const close = () => {
       menu.classList.remove("open");
       toggle.setAttribute("aria-expanded","false");
@@ -33,7 +40,7 @@
     for (const box of bar.querySelectorAll(".dc-qsearch,.dc-lang")) bar.insertBefore(box, menu);
     const extra = document.createElement("div");
     extra.className = "mx-mobile-links";
-    extra.append(...[...bar.querySelectorAll(".mx-links a:not(.mx-build)")].map(a=>a.cloneNode(true)));
+    extra.append(...[...bar.querySelectorAll('.mx-links a:not(.mx-build):not([href="/forum"])')].map(a=>a.cloneNode(true)));
     menu.prepend(extra);
     document.addEventListener("click", e => {
       if (!bar.contains(e.target) || e.target.closest(".mx-links a,#menu a")) close();

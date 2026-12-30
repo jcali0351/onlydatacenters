@@ -361,6 +361,7 @@ def build(src,output,qa):
         art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()
         art["style.css"]+=b"\n"+(HERE/"signals.css").read_bytes()
         art["style.css"]+=b"\n"+(HERE/"jobs"/"hero.css").read_bytes()
+        art["style.css"]+=b"\n"+(HERE/"profile.css").read_bytes()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
@@ -369,6 +370,8 @@ def build(src,output,qa):
         sample.update(n for n in z.namelist() if n.endswith(".html") and not n.startswith("data-center") and not n.endswith("-data-centers.html"))
         art["site.js"]=update_js(oldjs,key(art["brand/logo.svg"])).encode()
         art["site.js"]+=b"\n;\n"+(HERE/"signals.js").read_bytes()
+        art["site.js"]+=b"\n;\n"+(HERE/"profile.js").read_bytes()
+        art["brand/operators/alienor.net.png"]=(HERE.parents[1]/"data"/"logos"/"alienor.net.png").read_bytes()
         # Build the independent game and study tools from this same export.
         import runpy
         runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
@@ -442,6 +445,8 @@ def build(src,output,qa):
                         nav=links.replace('href="tools.html"', 'href="tools.html" aria-current="page"') if name=="tools.html" else links
                         page=exact(page,'<button class="menu-btn"',nav+'<button class="menu-btn"')
                         page=careers["navigation"](page,name)
+                        page=re.sub(r'(<nav id="menu"[^>]*>.*?<a [^>]*href="/jobs/"[^>]*>.*?</a>)',
+                                    r'\1<a href="/forum">Forum</a>',page,count=1,flags=re.S)
                         # Paint the background before the first stylesheet request finishes.
                         page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#080f1c">\n  <style>html{color-scheme:dark;background:#071729;color:#fff}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page

@@ -6,7 +6,7 @@ import json,os
 
 router=APIRouter()
 ROOT=Path(__file__).resolve().parents[1]
-FILES={'jobs-radar.css':'css','jobs-radar.js':'js','labs.css':'css','labs.js':'js','grid-rk4-worker.js':'js/workers','observations.css':'css','observations.js':'js','twin.css':'css','wave8-twin-gl.js':'js','wave8-twin.js':'js'}
+FILES={'observatory.css':'css','observatory.js':'js','jobs-radar.css':'css','jobs-radar.js':'js','labs.css':'css','labs.js':'js','grid-rk4-worker.js':'js/workers','observations.css':'css','observations.js':'js','twin.css':'css','wave8-twin-gl.js':'js','wave8-twin.js':'js'}
 
 def directory():
     path=os.environ.get('ODC_TWIN_RELEASE')
@@ -50,3 +50,6 @@ router.include_router(lab_router)
 
 from .wave8_jobs import router as hiring_router
 router.include_router(hiring_router)
+
+from .observatory import router as monitor_router
+router.include_router(monitor_router)

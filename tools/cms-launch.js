@@ -28,10 +28,12 @@
     }
     throw new Error(method + " " + url + " failed");
   }
+  const got = new Map();
   const raw = async (p) => {
+    if (got.has(p)) return got.get(p);
     for (let i = 0; i < 4; i++) {
       const r = await fetch(O.raw + p, { cache: "no-store" });
-      if (r.ok) return r.text();
+      if (r.ok) { const t = await r.text(); got.set(p, t); return t; }
       if (r.status !== 429 && r.status < 500) throw new Error(p + " " + r.status);
       await sleep(2000 * (i + 1));
     }
@@ -56,9 +58,10 @@
   window.ODC_SITE = sid;
   say("using siteId " + sid);
 
-  // 1. Upload cleaned catalog files, origin-agnostic embed-map.html, brand SVGs, 14 i18n dicts, and odcmatrix.com sitemaps/robots.txt
+  // 1. Upload cleaned catalog files, origin-agnostic embed-map.html, brand SVGs and 14 i18n dicts.
+  //    The XML sitemaps stay out: the CMS refuses .xml template files, and data/sitemaps/robots.txt would point crawlers at an
+  //    index the site cannot serve. The CMS's own robots.txt, sitemap.xml and .txt sitemaps stay as they are.
   const I18N_LANGS = ["es", "zh", "hi", "ar", "pt", "fr", "ru", "ja", "de", "ko", "id", "it", "nl", "sv"];
-  const SITEMAPS = ["sitemap-index.xml", "sitemap-pages.xml", "sitemap-facilities.xml", "sitemap-places.xml", "sitemap-companies.xml", "robots.txt"];
   const uploads = [
     ["data/site/points.json", "dc/points.json"],
     ["data/site/summary.json", "dc/summary.json"],
@@ -70,15 +73,7 @@
     ["img/brand/word.svg", "brand/word.svg"],
     ["img/brand/favicon.svg", "favicon.svg"],
     ...I18N_LANGS.map((c) => ["data/site/i18n/" + c + ".json", "dc/i18n/" + c + ".json"]),
-    ...SITEMAPS.map((f) => ["data/sitemaps/" + f, f]),
   ];
-  for (const [src, dst] of uploads) {
-    await put(dst, await raw(src));
-    say("uploaded " + dst);
-  }
-  const S = JSON.parse(await raw("data/site/summary.json"));
-
-  // 2. Refresh style.css and site.js (Atlas + dc.* + all 23 labelled blocks)
   const FILES = {
     AIHUB: "ai", PIPE: "pipeline", BRAND: "brand", PHOTO: "photos", SAT: "satellite",
     CO: "company", LOGO: "logos", DATA: "data", NEAR: "near", CALC: "calc",
@@ -86,6 +81,20 @@
     GLOSS: "gloss", AIR: "airflow", EXPL: "explore", GUIDE: "guide", WHY: "why",
     CMD: "command", I18N: "i18n", FAC: "facility",
   };
+  // Everything is fetched before the first write, so a missing file can't leave the CMS half updated
+  const EDITABLE = /\.(j2|css|js|json|html|svg|txt|csv)$/;
+  const refused = uploads.filter(([, dst]) => !EDITABLE.test(dst)).map(([, dst]) => dst);
+  if (refused.length) throw new Error("the CMS does not accept " + refused.join(", ") + "; nothing was changed");
+  for (const [src] of uploads) await raw(src);
+  for (const file of ["dc", ...Object.values(FILES)]) for (const ext of ["css", "js"]) await raw("cms/" + file + "." + ext);
+  say("fetched " + got.size + " files");
+  for (const [src, dst] of uploads) {
+    await put(dst, await raw(src));
+    say("uploaded " + dst);
+  }
+  const S = JSON.parse(await raw("data/site/summary.json"));
+
+  // 2. Refresh style.css and site.js (Atlas + dc.* + all 23 labelled blocks)
   for (const [path, ext] of [["style.css", "css"], ["site.js", "js"]]) {
     const live = await (await fetch("/t/" + TPL + "/" + path, { cache: "no-store" })).text();
     const atlas = await (await fetch("/t/atlas/" + path)).text();

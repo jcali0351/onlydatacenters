@@ -1,13 +1,19 @@
 # ODC-10-CONDUIT
 
-Codex prepared the changes on `wave10/conduit-navigation` from `f509279c009e30c21dcfbe849cbc93bae361ebfd`. The owner approved only the organization credit for production. Navigation, new media and all other feature work remain on this branch. The default branch was left unchanged.
+Codex prepared the changes on `wave10/conduit-navigation` from `f509279c009e30c21dcfbe849cbc93bae361ebfd`. The owner approved the organization credit and the homepage and interior films for production. The navigation, engineering drawings and remaining Wave 10 work stay on this branch. The default branch was left unchanged.
 
 ## What to retain
 
 - Use **Tenshi Systems** alone for the organization credit. The two engineering footer templates live in `intelligence/wave3/wave3/__init__.py` and `intelligence/wave4/wave4/template.html`. The isolated credit change is `5e12f4d`. Keep the organization credit if reverting the rest of this feature.
 - The destination list is in `intelligence/conduit/registry.py`. It contains 68 destinations plus the home link. The same header runs on the site, engineering pages, Studio, careers and forum. No held routes were added. Do not promote the broader staging branch.
 - The published footprint is under `cms/`, `data/site/ai/`, `i18n/`, `intelligence/`, `static/` and `tools/`. For the exact path list run `git diff --name-status f509279 HEAD` on this branch.
-- Keep the 28 supplied SVG files and manifest byte-identical. Use the inline renderer and preserve the film and photograph credits. Equipment films and cutaways are class illustrations. They do not increase the licensed product photo count.
+- Keep all 65 drawings and the Batch 3 manifest byte-identical to `a8da50f`. There are 12 navigation previews, 47 catalog topics, four supplementary drawings and two silicon drawings. Keep the silicon page out of navigation until it ships. Use the inline renderer and preserve the film and photograph credits. Equipment films and cutaways are class illustrations. They do not increase the licensed product photo count.
+
+## Film and cutover preparation
+
+ODC-HOME-FILM-01 is complete. The [film notes](../../cms/midnight/feature/README.md) cover the approved four-page publication, current file checks and rollback. Check the live digest against `940cfc94494a2742c1bc7db743cd0940` before any further release. The previous pre-film digest has been superseded.
+
+The feature branch includes the logo alignment fix and the cumulative Batch 3 drawings. All 35 overlapping drafts were retired. The technical pages and the header share the same content width. Internet exchanges and autonomous systems use separate RFC Editor sources in both the seed and the read-only catalog response. These changes remain in preview.
 
 ## Verified on the public site
 

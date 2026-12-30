@@ -22,7 +22,7 @@ nav a[aria-current]{color:var(--fg);text-decoration:underline;text-underline-off
 .actions{gap:5px}.actions button,#menu{padding:7px 10px;font-size:13px}
 #menu{display:none}.ticker{font-size:10px;min-height:37px;gap:8px;padding-block:7px}
 .ticker>span:first-child{color:var(--fg)}footer{min-height:76px;border-block:1px solid var(--rule) transparent}
-main{width:min(1450px,92%);min-height:calc(100svh - 180px);margin:0 auto;padding:clamp(26px,4vw,62px) 0 60px}
+main{width:var(--mx-col,min(1440px,88.334%));min-height:calc(100svh - 180px);margin:0 auto;padding:clamp(26px,4vw,62px) 0 60px}
 .intro{display:grid;grid-template-columns:1.45fr 1fr;align-items:end;gap:24px;margin-bottom:34px}
 h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(42px,5vw,83px);letter-spacing:-.057em;line-height:1.02;font-weight:600;margin-top:12px}
 h2{font-size:clamp(21px,2vw,34px);letter-spacing:-.045em;line-height:1.15;margin:10px 0}h3{font-size:18px;letter-spacing:-.02em;margin-block:13px}

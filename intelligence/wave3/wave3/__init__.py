@@ -46,10 +46,12 @@ def hardware():
 def catalog():
     result=rows("SELECT * FROM tech_components UNION ALL SELECT * FROM metrics_glossary")
     for item in result:
-        if item['slug'] in ('peering','exchange'):
-            item['source']='https://www.rfc-editor.org/rfc/rfc4271.html'
-        if item['slug']=='peering':
-            item['engineer']='Confirm whether the networks exchange routes. Check their routing policies and measure latency separately.'
+        # Existing read-only projections can predate the corrected seed.
+        if item['slug']=='exchange':
+            item['source']='https://www.rfc-editor.org/rfc/rfc7947.html'
+        elif item['slug']=='peering':
+            item['source']='https://www.rfc-editor.org/rfc/rfc1930.html'
+            item['engineer']='An autonomous system number (ASN) identifies a group of networks with a common routing policy. Verify which routes the peers exchange and measure latency separately.'
     return result
 @router.get(api+'/pulse')
 def pulse():

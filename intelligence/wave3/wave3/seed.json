@@ -756,7 +756,7 @@
    "Networks meet and exchange traffic at shared interconnects.",
    "An ASN identifies a network. Shared facility presence alone does not establish an active peering session.",
    "peering",
-   "https://www.rfc-editor.org/rfc/rfc4271.html"
+   "https://www.rfc-editor.org/rfc/rfc7947.html"
   ],
   [
    "pcie",
@@ -880,9 +880,9 @@
    "Metrics",
    "Peering and ASN",
    "Networks can exchange traffic directly at an agreed point.",
-   "Confirm whether the networks exchange routes. Check their routing policies and measure latency separately.",
+   "An autonomous system number (ASN) identifies a group of networks with a common routing policy. Verify which routes the peers exchange and measure latency separately.",
    "exchange",
-   "https://www.rfc-editor.org/rfc/rfc4271.html"
+   "https://www.rfc-editor.org/rfc/rfc1930.html"
   ],
   [
    "queue",

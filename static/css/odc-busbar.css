@@ -1,5 +1,6 @@
 /* The optical rail shares its colour and motion state with the instrument pages. */
 :root {
+  --mx-col:min(1440px,88.334%);
   --odc-bg:#07111f;--odc-pane:#0b1b2d;--odc-hover:#102b44;--odc-rule:#21394e;
   --odc-soft:#9eb6cb;--odc-ink:#f1f8ff;--odc-on:#5edfff;--odc-warm:#ffc578;
   --odc-glass:rgba(7,17,31,.975);--odc-shadow:0 18px 55px #0006;
@@ -8,6 +9,8 @@
   --svg-ink:#f1f8ff;--svg-line:#2b4c6b;--svg-aqua:#5edfff;--svg-warm:#ffc578;--svg-fill:rgba(16,46,74,.45);
   scroll-padding-top:calc(var(--odc-top) + 14px);scroll-padding-bottom:calc(20px + var(--odc-bottom) + var(--odc-work,0px))
 }
+@media(max-width:960px){:root{--mx-col:calc(100% - 48px)}}
+@media(max-width:740px){:root{--mx-col:calc(100% - 28px)}}
 html:root[data-theme=light] {
   color-scheme:light;--odc-bg:#faf8f2;--odc-pane:#fffefa;--odc-hover:#e5f1f6;--odc-rule:#bbcad4;
   --odc-soft:#435f75;--odc-ink:#10263a;--odc-on:#00618e;--odc-warm:#98420a;
@@ -39,7 +42,7 @@ html body .odc-ui [hidden] {display:none!important}
 html body .odc-ui svg{display:block;flex:none}
 html body .odc-ui :is(i,kbd){font-family:var(--odc-mono);font-style:normal}
 html body #odc-busbar{position:sticky;top:0;z-index:1010;background:var(--odc-glass);border-bottom:1px solid var(--odc-rule);backdrop-filter:blur(15px);anchor-name:--odc-bar;isolation:isolate}
-#odc-busbar .odc-row{display:flex;align-items:center;gap:clamp(10px,1.45vw,28px);width:var(--mx-col,calc(100% - var(--odc-gutter)*2));max-width:1600px;margin-inline:auto}
+#odc-busbar .odc-row{display:flex;align-items:center;gap:clamp(10px,1.45vw,28px);width:var(--mx-col);margin-inline:auto}
 #odc-busbar .odc-rail .odc-row{min-height:59px}
 #odc-busbar .odc-brand{display:inline-flex;align-items:center;gap:7px;font-weight:760;font-size:16px;white-space:nowrap;letter-spacing:.012em;flex-shrink:0}
 #odc-busbar .odc-brand b{color:var(--odc-on);font-weight:750}
@@ -155,14 +158,14 @@ html body .dc-campus3d dialog.ee[data-arcade=page]{
 body:has(#odc-busbar) .odc-mast .brand>span{display:inline}
 html body .odc-ui:not(:popover-open)[popover],html body .odc-ui .odc-preferences:not(:popover-open),html body .odc-console:not([open]){display:none}
 @media (max-width:1280px){
-  #odc-busbar .odc-row{gap:12px;width:calc(100% - 52px)}
+  #odc-busbar .odc-row{gap:12px}
   #odc-busbar .odc-channel{gap:4px;padding:0 6px}
   #odc-busbar .odc-sector{padding-inline-start:11px}
   #odc-busbar .odc-search{gap:6px;padding-inline:10px}
 }
 @media (max-width:1160px){
   #odc-busbar .odc-sector span:not(:last-child),#odc-busbar .odc-search span{display:none}
-  #odc-busbar .odc-row{gap:10px;width:calc(100% - 36px)}
+  #odc-busbar .odc-row{gap:10px}
   #odc-busbar .odc-channel{font-size:12px}
   #odc-busbar .odc-pulse [data-reading=jobs]{display:none}
   html body .odc-switchboard .odc-banks{gap:16px;padding:20px}
@@ -191,7 +194,7 @@ html body .odc-ui:not(:popover-open)[popover],html body .odc-ui .odc-preferences
   html body .odc-thumb .odc-channel[data-active],html body .odc-thumb .odc-channel[aria-expanded=true]{color:var(--odc-on)}
   html body .odc-thumb .odc-channel[aria-expanded=true]{background:var(--odc-hover)}
   html body .odc-thumb .odc-channel[data-active]::before{content:"";position:absolute;top:0;width:36px;height:2px;background:currentColor}
-  #odc-busbar .odc-rail .odc-row,#odc-busbar[data-chrome=compact] .odc-rail .odc-row{min-height:53px;gap:5px;width:calc(100% - 24px)}
+  #odc-busbar .odc-rail .odc-row,#odc-busbar[data-chrome=compact] .odc-rail .odc-row{min-height:53px;gap:5px}
   #odc-busbar .odc-channels,#odc-busbar .odc-sector,#odc-busbar .odc-strip,#odc-busbar .odc-search kbd:last-child{display:none}
   #odc-busbar .odc-settings,#odc-busbar .odc-mobile-theme{display:flex}
   #odc-busbar .odc-brand{margin-inline-end:auto;gap:5px;font-size:14px}

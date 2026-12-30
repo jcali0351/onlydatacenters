@@ -18,7 +18,7 @@ if not HEADER.exists():
 
 ORIGIN = "https://odcmatrix.com"
 CARD = ORIGIN + "/media/odc-matrix-card-f76409.png"
-REV = "conduit-2"
+REV = "conduit-3"
 
 # This small script runs before paint, including under the forum's self-only CSP.
 HEAD = f"""<script src="/static/js/odc-preferences.js?v={REV}"></script>

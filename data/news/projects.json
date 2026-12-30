@@ -1,6 +1,164 @@
 {
-"updated": "2026-12-29 23:47 UTC",
+"updated": "2026-12-30 01:18 UTC",
 "projects": [
+{
+"id": "lea-county-nm",
+"name": "Google data center plans in Lea County, New Mexico",
+"county": "Lea County",
+"state": "NM",
+"lat": 32.7957,
+"lon": -103.4133,
+"status": "Rejected or halted",
+"companies": [
+"Google"
+],
+"invest_usd": 130000000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-15",
+"last": "2026-12-30",
+"n": 9,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-new-mexico.html",
+"headlines": [
+{
+"date": "2026-12-30",
+"title": "New Mexico Supreme Court halts Lea County data center bonds amid attorney general lawsuit",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRUVLSGt1azVnNEcxVWxiNks4UlVxRExnV2wtNnQ0VlFESE41TDV4QjBWc2RKbHI5akl1aVFkNUZUQVFVa0Qzc0RMUTZuUF9RQjljV0V4UjZ6TWxTZHVGSGFlcmxzNHVhSzczR0txaVdZSmpCMGlCQ0JoSFhUNlh1TFAzck95aDhla3ZDU2VxcUxqbnRqcVRCbUxtd0NaTDhSR3lQaw?oc=5",
+"source": "bizjournals.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-30",
+"title": "New Mexico Supreme Court hits pause on $130 billion Google data center deal in Lea County",
+"url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbFAzeEQyVVR2Z2xfaFVKNi1UVlVQN0hYeVN5VndBZjB5Yk9qdE9RTEFhWkQtSm1XelRuMEtaZ1pOZkdJUnE4UkRpb090REhkMHBab1V0eWI0bERtNENkenNEWktDbUpScDRyQkF5N3JFRjNJNEQ3WUp5SHh3LVBWNGdSWW9sMnBCSlV1U3I1bk9fZGJtVUxDRF85ZlJZbXMwOUhaWlc1ajJBTXBqQmZhUzFtdGZ0Y19oa2RvSXZNb0kwZ3hkcHhVMVpwakhfd3pXbkdxZA?oc=5",
+"source": "abqjournal.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-29",
+"title": "New Mexico Supreme Court allows NMDOJ to halt Lea County data center deal",
+"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeWtBaEFmd3puX0pSTWpERzQ1bFhJMHNqeE9PY2ZIZnpuTWdQSnJLSmZQV3cwSkZHUld5SkVwV1hKb0ZUZm1HNnRMOWlpVnlIUGlSTVh5MTZXUHQxbFV3RnN6eE92YVRjN0RfamRyYUE1bmJZRXVrUWxjOGU4VXlDNUZLdWpocFpqeXhaQnJDUEljZkNuN1RUNDU1dnVNcnZWcXF4TW1PX2pITmRIc2hpWQ?oc=5",
+"source": "koat.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-21",
+"title": "Lea County responds to lawsuit over proposed Google data center",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTTR2LXZ2MWJtU2Z3dXI3eThpdTFhaHVJVGp6MU9XdlBSSS1nbG90V0VTN0VXalZsVzNrazlPYUVUTF8zZXk1ZHdJbG1yVzhpWmNYaVFjODloZDlCNVBXUEIyN09mdVN5bFNiZmEwNTRPaVJLazVLSmhlSTgzM0pjelRKOXZVU3UyNzRFbWNySEFlVkd2WkdyVlFLNjE3X2pLSlHSAbYBQVVfeXFMTmd3Zmd2WjEyQzF5dzd5b3RhcG9qVEFsZXd3RWJRYlZSbEw3ZllkTm1UNjFEa3U2akZQbFM3Z3Atc0NhRVNHZGVCREZaTXY5N3JmSjlfSHBtMUloN3VObF96VUhwdEdRcl9vS3pkTDJzb3VDYmVvb0Uxd2FzQWNuRVI0X1c4YlREUUNpNWUzVTlmYnVVaDNnR0Y5dmRsaEpxMDFxS1dYMldwcnlWYXV1dk1MUkJoUGc?oc=5",
+"source": "firstalert7.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico DOJ sues Lea County, Google over $135B data center deal",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcmQ1SnFZQjBPZTk3QkMyU0tsU0hHNGhQSmRTZWZBeUR5ak1LYXJzWjRpdFZOaDRFekx5RUxlYVpLV182RkJuREUzdW5lZndtRUlDSVFIVGhPdWZidnVXTHpLSGxJRWxyelRIS3NRSUIwa2hXb1laVmRGdm9RSlo0Mmd5dFUzWnd0ZVB2MHFXTHVqN1Bzalp5SEExTUNIdw?oc=5",
+"source": "sourcenm.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico DOJ sues Lea County, Google over data center deal",
+"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSlhYUWNuZGstTE5qWUh0UXNaSVdvNkxzT2hIbGNyd2Fpc2ppWDNjbUF3SnIwZnp4ZW45b2NKV05Rc0o2ekVsU1VxbXJtOG9RX3hhQ3o4Q3lMcGpHNTJNMUJGV2RBVGlLay05X2JpZnFwd21paS0yVk0ydXhzU2ppeGhBWDc4UjIzcU85aFFUMnNmLUVLMkQ3Znk0TjlSMTNY?oc=5",
+"source": "abqjournal.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico Department of Justice files lawsuit against Lea County, Google over data center",
+"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTV94S3N0Y0Yzcng0UUV2YzNyU2RQVFJJZ3NaZnJBd0xzRUFHRUdNdVFibmpiWXJPeFV6N05QTmdvVzJhSUtialZEUVpzZVZqV1FfdmlhanNCZy00Nk54ODRsY0J3cmwyVG9pOVNSNkFEMlFWYzJvMWtkcFpfa0U3SGhmSEYxSmdLUEtfYlpmOVpBSVdHa2xiR3drLWw4dHp4dWRIX3d6aGRuWDJyMHkyUC1Ka2ZWZ3NkRTNiWHhZbG9YdEo5M2fSAcsBQVVfeXFMUENWa1NJZFhkY1Zsak5LV3ZkY3d2WEdyMzZVdFhtOGloYktaaVVsR3hNd3dteEJhMzJ5ejhIdlpVVjE2cnlldXAzZUpzWlVTTnBCWllrQXIzbVMwOE4xUloybVlZZ3lKUEtUNVhTQzV4dlJpdGhoSE5BdGVPVU1iWUtCOUlZMmJXVmdRNzRDRmJMVlVyanlydGoxcFdJLUc1SllNVHRjbXhucE9yM3BvUUlTLU5ZcGdLY2VZaVFKaXJRYVg3c2ZHQ1dNbmM?oc=5",
+"source": "krqe.com",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-18",
+"title": "New Mexico sues Lea County and Google over $130B data center bond deal",
+"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSWdZY0dxbGdlb09ZdEFjUjkxM3FtYWphN3V5MTduQWRjQWo4Rndhd2pqdklnVmdfUDA3TWIyaGl0OFBIblF0YXV0a1dyVXJreXJXampyRFVyRWhYV2ppYWFIVkFUdTJ0QVZOTDI1TzdYZWppaUowYjliZDJ6UWN3OFVraktwczdua3VKWHZRczBxamRO?oc=5",
+"source": "mlq.ai",
+"kind": "Opposition"
+},
+{
+"date": "2026-12-15",
+"title": "Project Rancho data center approved for Lea County faces scrutiny",
+"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1iVWh6R3N2cGZ2eXZZNWxCOTVSalhGSjNnYjFWeVpTUnZDN3cxWGtncE1Kc0FsUHhwaGs2bHJXTV9DOTk2MHExMjNRRW5tUURSOF9tbDgtb250OERFb1VxV09hUk5JamJQaFdOQ3cwdGRnemhtS0lmeXRnZzNaOFFGa2c4TFRkVlF2NE4xUHk3a1JWeWJKT1FpU21wSGUtQ2EyQ2EwS0FZQ3M?oc=5",
+"source": "dailylobo.com",
+"kind": "Approved"
+}
+]
+},
+{
+"id": "washtenaw-county-mi",
+"name": "Oracle data center plans in Washtenaw County, Michigan",
+"county": "Washtenaw County",
+"state": "MI",
+"lat": 42.2522,
+"lon": -83.8434,
+"status": "Rejected or halted",
+"companies": [
+"Oracle"
+],
+"invest_usd": 43000000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-17",
+"last": "2026-12-30",
+"n": 3,
+"sites": 1,
+"ai_campuses": 1,
+"page": "data-centers-in-washtenaw-county-michigan.html",
+"headlines": [
+{
+"date": "2026-12-30",
+"title": "Judge Temporarily Halts Oracle’s Saline Township Data Center Tax Break",
+"url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ25jNDlnbEc3aURzZWJDbkUwUlJ5U09Vb1pOb1hVTzlaUGFKc0tvbWZKeXNMTU9aaVJVR3NaOFM3ZnlZSUJ3VFN5WG1FNUR2X1lsYzRCMC1NOXFlN0Z5VEk1RmdkVElXVzNnb0JrNzFDbzhFM2d0TXFLVG0xVG43RmNiU3BIYzFZSE96d3N0ekl1em1vbThaRklFZVdEbm8?oc=5",
+"source": "thesuntimesnews.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-24",
+"title": "Worker Cleared After Electrical Shock at Saline Township Data Center",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNVhQaFJKT01lM0FOekY2OWVlb1pmSUFBY19UVEdKVWxEWUJVZE5ONnZtb2NYYWZrcjJSRVM4ODFrTVJia3VEdzB0ZFZWajRPZnVwUVYya0QwaTVzNzNXYzFyVFpKUV9LSy01eFBhbl9DQTE4ZUFIUG9IY2hsU3VVTHNCVkpuSllFNElVak9Nb3VHZjB5T2dEb1R0RjRiUQ?oc=5",
+"source": "thesuntimesnews.com",
+"kind": "Power and energy"
+},
+{
+"date": "2026-12-17",
+"title": "Saline Township residents frustrated after state approves major tax break for $43 billion data center",
+"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZ0tmMGMxTWNVUXpFSG5BeFIzZUJiYUhzdHAtLTIyclFHaWYtWk45WEJqU0Q1aTZnOFg4MFh4ZjRGNTB0ZDc3QWdNUFh2eVBHTzF4bTNpdUF4czVKS2xacHJJN1ZQUHRDZjRadVBBM3htTjFzTkE2UXBCMlYyNHhSQTJpT0NDbXVOeGpJc1dlUmxLbFJ4cmlrdjRWc2RBNDhIblBpdEhhTXRUdmZsbUlHa3o3VjFRSE52X0haX05LeUo0TzNK?oc=5",
+"source": "wxyz.com",
+"kind": "Approved"
+}
+]
+},
+{
+"id": "salem-city-va",
+"name": "Data center activity in Salem city, Virginia",
+"county": "Salem city",
+"state": "VA",
+"lat": 37.2853,
+"lon": -80.0552,
+"status": "In the news",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-30",
+"last": "2026-12-30",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-virginia.html",
+"headlines": [
+{
+"date": "2026-12-30",
+"title": "TOP STORIES: Data center, Julie Hoy’s ethics case, Salem city elections",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOFZFMjU1eTV1R0daNFByWHZIUk13MnBXMjlPQm90ODluZEN2SEZTN2dZQUVnczVQOV9ZdUU5dEx2VGxQcjh2VGtfVUlfYTlWdWZ3Y2RhLWUwekZEMEZyRHV0Zko0UXpid2FMNnhyYXZhYVJPMUlnV1lFaWZTejFJbzNFMGpVVDRweXRPUGFUWnRKUjlOTU9FX2RwRDRXMy1tTWlSOHZoaHpfekpYLXc?oc=5",
+"source": "salemreporter.com",
+"kind": "Other news"
+}
+]
+},
 {
 "id": "cochise-county-az",
 "name": "SpaceX data center plans in Cochise County, Arizona",
@@ -409,74 +567,67 @@
 ]
 },
 {
-"id": "lea-county-nm",
-"name": "Google data center plans in Lea County, New Mexico",
-"county": "Lea County",
-"state": "NM",
-"lat": 32.7957,
-"lon": -103.4133,
-"status": "Opposition",
+"id": "botetourt-county-va",
+"name": "Google data center plans in Botetourt County, Virginia",
+"county": "Botetourt County",
+"state": "VA",
+"lat": 37.5655,
+"lon": -79.7975,
+"status": "Approved",
 "companies": [
 "Google"
 ],
 "invest_usd": null,
 "mw": null,
 "acres": null,
-"first": "2026-12-15",
+"first": "2026-11-23",
 "last": "2026-12-29",
-"n": 7,
+"n": 6,
 "sites": 0,
 "ai_campuses": 0,
-"page": "data-centers-in-new-mexico.html",
+"page": "data-centers-in-virginia.html",
 "headlines": [
 {
 "date": "2026-12-29",
-"title": "New Mexico Supreme Court allows NMDOJ to halt Lea County data center deal",
-"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeWtBaEFmd3puX0pSTWpERzQ1bFhJMHNqeE9PY2ZIZnpuTWdQSnJLSmZQV3cwSkZHUld5SkVwV1hKb0ZUZm1HNnRMOWlpVnlIUGlSTVh5MTZXUHQxbFV3RnN6eE92YVRjN0RfamRyYUE1bmJZRXVrUWxjOGU4VXlDNUZLdWpocFpqeXhaQnJDUEljZkNuN1RUNDU1dnVNcnZWcXF4TW1PX2pITmRIc2hpWQ?oc=5",
-"source": "koat.com",
-"kind": "Paused or cancelled"
+"title": "Botetourt County data center meeting",
+"url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0MmhNVGtCSVdDa1hZYzMyMlBSY3F3X3lBcV9fTFdtRXNtVEc4ZkdPTlowRmpaU01VY21WWkZmOHk3LUxESTJWeGRDVl9iR2I5UnNIRkhVQlp6dzROaFhtZGo0bF9ZQVhYaEwxQzNiLW5FaXFOYnc?oc=5",
+"source": "roanoke.com",
+"kind": "Other news"
 },
 {
-"date": "2026-12-21",
-"title": "Lea County responds to lawsuit over proposed Google data center",
-"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTTR2LXZ2MWJtU2Z3dXI3eThpdTFhaHVJVGp6MU9XdlBSSS1nbG90V0VTN0VXalZsVzNrazlPYUVUTF8zZXk1ZHdJbG1yVzhpWmNYaVFjODloZDlCNVBXUEIyN09mdVN5bFNiZmEwNTRPaVJLazVLSmhlSTgzM0pjelRKOXZVU3UyNzRFbWNySEFlVkd2WkdyVlFLNjE3X2pLSlHSAbYBQVVfeXFMTmd3Zmd2WjEyQzF5dzd5b3RhcG9qVEFsZXd3RWJRYlZSbEw3ZllkTm1UNjFEa3U2akZQbFM3Z3Atc0NhRVNHZGVCREZaTXY5N3JmSjlfSHBtMUloN3VObF96VUhwdEdRcl9vS3pkTDJzb3VDYmVvb0Uxd2FzQWNuRVI0X1c4YlREUUNpNWUzVTlmYnVVaDNnR0Y5dmRsaEpxMDFxS1dYMldwcnlWYXV1dk1MUkJoUGc?oc=5",
-"source": "firstalert7.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-18",
-"title": "New Mexico DOJ sues Lea County, Google over $135B data center deal",
-"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcmQ1SnFZQjBPZTk3QkMyU0tsU0hHNGhQSmRTZWZBeUR5ak1LYXJzWjRpdFZOaDRFekx5RUxlYVpLV182RkJuREUzdW5lZndtRUlDSVFIVGhPdWZidnVXTHpLSGxJRWxyelRIS3NRSUIwa2hXb1laVmRGdm9RSlo0Mmd5dFUzWnd0ZVB2MHFXTHVqN1Bzalp5SEExTUNIdw?oc=5",
-"source": "sourcenm.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-18",
-"title": "New Mexico DOJ sues Lea County, Google over data center deal",
-"url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSlhYUWNuZGstTE5qWUh0UXNaSVdvNkxzT2hIbGNyd2Fpc2ppWDNjbUF3SnIwZnp4ZW45b2NKV05Rc0o2ekVsU1VxbXJtOG9RX3hhQ3o4Q3lMcGpHNTJNMUJGV2RBVGlLay05X2JpZnFwd21paS0yVk0ydXhzU2ppeGhBWDc4UjIzcU85aFFUMnNmLUVLMkQ3Znk0TjlSMTNY?oc=5",
-"source": "abqjournal.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-18",
-"title": "New Mexico Department of Justice files lawsuit against Lea County, Google over data center",
-"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTV94S3N0Y0Yzcng0UUV2YzNyU2RQVFJJZ3NaZnJBd0xzRUFHRUdNdVFibmpiWXJPeFV6N05QTmdvVzJhSUtialZEUVpzZVZqV1FfdmlhanNCZy00Nk54ODRsY0J3cmwyVG9pOVNSNkFEMlFWYzJvMWtkcFpfa0U3SGhmSEYxSmdLUEtfYlpmOVpBSVdHa2xiR3drLWw4dHp4dWRIX3d6aGRuWDJyMHkyUC1Ka2ZWZ3NkRTNiWHhZbG9YdEo5M2fSAcsBQVVfeXFMUENWa1NJZFhkY1Zsak5LV3ZkY3d2WEdyMzZVdFhtOGloYktaaVVsR3hNd3dteEJhMzJ5ejhIdlpVVjE2cnlldXAzZUpzWlVTTnBCWllrQXIzbVMwOE4xUloybVlZZ3lKUEtUNVhTQzV4dlJpdGhoSE5BdGVPVU1iWUtCOUlZMmJXVmdRNzRDRmJMVlVyanlydGoxcFdJLUc1SllNVHRjbXhucE9yM3BvUUlTLU5ZcGdLY2VZaVFKaXJRYVg3c2ZHQ1dNbmM?oc=5",
-"source": "krqe.com",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-18",
-"title": "New Mexico sues Lea County and Google over $130B data center bond deal",
-"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQSWdZY0dxbGdlb09ZdEFjUjkxM3FtYWphN3V5MTduQWRjQWo4Rndhd2pqdklnVmdfUDA3TWIyaGl0OFBIblF0YXV0a1dyVXJreXJXampyRFVyRWhYV2ppYWFIVkFUdTJ0QVZOTDI1TzdYZWppaUowYjliZDJ6UWN3OFVraktwczdua3VKWHZRczBxamRO?oc=5",
-"source": "mlq.ai",
-"kind": "Opposition"
-},
-{
-"date": "2026-12-15",
-"title": "Project Rancho data center approved for Lea County faces scrutiny",
-"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1iVWh6R3N2cGZ2eXZZNWxCOTVSalhGSjNnYjFWeVpTUnZDN3cxWGtncE1Kc0FsUHhwaGs2bHJXTV9DOTk2MHExMjNRRW5tUURSOF9tbDgtb250OERFb1VxV09hUk5JamJQaFdOQ3cwdGRnemhtS0lmeXRnZzNaOFFGa2c4TFRkVlF2NE4xUHk3a1JWeWJKT1FpU21wSGUtQ2EyQ2EwS0FZQ3M?oc=5",
-"source": "dailylobo.com",
+"date": "2026-12-29",
+"title": "Botetourt County Economic Development Authority greenlights continued construction of Google data center",
+"url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQRWVYWVliWGJXOXJLcmcwR0RIX1NObkl2LTE2cVdibGd3Y0lWQXIyMjJOSlF4Y3NMQ3FMVC1VZnpwNVkzZGlQMGdoaEw5eTBPX0duc1dTS0MzeTJRRzZtOXlfNHp0Y1FXTEtnbXZpUUZCa3l2S2dBVW4yM2Z3WjBnOVJIN3I0NEgtSC1XcWFCajl5NHFOYzRxWWpaanhXekJSeTFwS2dvNm1sMl9JRFc1ekk5REViUlhCTGdJM2xkQlBCd042Nlg3M0J2LWhwZjVzc1RwLW8yVmRfajd3dGRoTWV3?oc=5",
+"source": "wsls.com",
 "kind": "Approved"
+},
+{
+"date": "2026-12-22",
+"title": "Botetourt County citizens say they’re upset with data center public hearing being scheduled the Monday after Christmas",
+"url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPbV84YXkxNUVBRHlsRUw0eEZ2dy1KU2huV0hNR0FZNzN3eVE0SXpIRTl5aGU2UTU5U0VralVaaGc5bjdqYkRxQl90R08zTkZGNEMzemhWTUoyendWZDlCWG92Y09aV2o3UFFsaXlRaExqM1laeTB6OVY4TUt0aXplVGhJWkIwamZrcjR2TVJTTlRvUWloWEZFVE9QMkpUcHRod3JsQUprUGlZc3ZiTkNzbVV5TDgxOGVXVXJKVFV0YndidmwzQVNtcXh0TVRSbGJHalpsZUY4TVJkUHRlZ2o5TDZ4ZWREcnJhRmwwNlRUa9IB9AFBVV95cUxQdFA1ckktbWJocEpwV25fdE9Tc3EzZGtxZ3hXNF9fd2Y3TFZRQjN2Q2NSUndIelQtNFVRckl5QTVHd1dzN2V0UUhxSms0ZFpYby1FMmZDVzU2VklyV1FrbGF5cV92Q09CSHVweHhBRFIzbTgwV1NYVjVwS0VqVXpHZVhiSmxHTVJaV0JGeEktejJocll3d21iMnRFZVhwLUxhM2NmUnJvTnhlUlNWVGlBM1BMYzI4MXVwRl9oc1NZelZTQUt4VkQ1RUFWeDJQdHVEanp2ZHo2MlhIWmlhcEtGUTlTYU9DNnZwdWhDWG84T1EwTUl1?oc=5",
+"source": "wfxrtv.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-16",
+"title": "Botetourt County and Google release new data center agreement",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOVp4ZjgzWWxGZ3V5S0c2Z2xhcVdYcHFSVC1Jc0c1YURpdjdNZF9uTnJiMHFBc2lUZHhfSkdwNWk5Z09PU2ZEVEhJQl9DSDRxMTR0akQ4M2JObkkxNVpuZ052Um5rUXZSVHZYejh5N3hXeS1UX0JFZ3NDUHNqazVCazZNTlVxaEE1YnRPeWxfSEFvUnF2R2d2SG9obDdsTHFXc2ZNSVllWkM?oc=5",
+"source": "wsls.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-16",
+"title": "Date Set For New Botetourt County Hearing On Google Data Center Agreement",
+"url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQmhDSmtKeVF5UGl6M1B4aXRienR0OUREZ1hidDdFQVBGb3AtN18wbWRQOHpxY0I5QTJqRFhCT3d6NGdBZjlhS2lmR1NaanZLS2tzVkRWb0pmM1BidzFUakZqMllSR0llRmxaQU9PZHBEUGd5RU83WUU4WG5MbjJlSkx1X21WdGpPVGVQLXl1d3Z6T3ducEtISW1BYUljVFNfTG91V3VDdnpMRkc5?oc=5",
+"source": "fox10tv.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-11-23",
+"title": "Judge halts Google data center construction in Botetourt County, orders public hearing",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQX0F5OV9LWFlwTnhKOVB3Zm1BaDFjMHhXdzlEVjFHbGZqTkZvaVJsRkxWRUtmQUw5WjhPUjN4Q1NvbmJzUEZrRkplOXBHX1JDNE9zMFo0VUFSOXFfenhKWWM0U2lJa2doenN6T252TktxREUxMlFTZFVvRnRSbW00YXdOMDMtWkFEYktxaWdncFNiYmlKc0x0YkY1bU9vSmI4Wi14TGplS2xRY2lXX3MxWWpqNTdTbTNtNTRSSGRqYw?oc=5",
+"source": "cardinalnews.org",
+"kind": "Paused or cancelled"
 }
 ]
 },
@@ -654,64 +805,6 @@
 "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWUFHa1Zua2ZvNmM0WFFTWlY1ZU9vMkFUR25xTDVRcmJaNnc5OVRtVDV4NzJxcndVX1pfc3Y1ejZmV0IwUjJrczMxUWFDYmxRV2RSNVRCamU2eHFDeUJpMDJleGZCWlFZS2RxblRXeVl2cmpxMVRyczVvX2JzR2h1WUJ3UHdyZ19OWnp3eVlrNmFyejdHeTduYnE4MTJ2cVF5d0FkWnpEM3dGWUFKcFZkajhrM0RRazRtR0hkQTFLUHNxRlVPSXY1OV84S1diYUNXTGJHUQ?oc=5",
 "source": "saportareport.com",
 "kind": "Opposition"
-}
-]
-},
-{
-"id": "botetourt-county-va",
-"name": "Google data center plans in Botetourt County, Virginia",
-"county": "Botetourt County",
-"state": "VA",
-"lat": 37.5655,
-"lon": -79.7975,
-"status": "Vote or hearing",
-"companies": [
-"Google"
-],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-11-23",
-"last": "2026-12-29",
-"n": 5,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-virginia.html",
-"headlines": [
-{
-"date": "2026-12-29",
-"title": "Botetourt County data center meeting",
-"url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0MmhNVGtCSVdDa1hZYzMyMlBSY3F3X3lBcV9fTFdtRXNtVEc4ZkdPTlowRmpaU01VY21WWkZmOHk3LUxESTJWeGRDVl9iR2I5UnNIRkhVQlp6dzROaFhtZGo0bF9ZQVhYaEwxQzNiLW5FaXFOYnc?oc=5",
-"source": "roanoke.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-22",
-"title": "Botetourt County citizens say they’re upset with data center public hearing being scheduled the Monday after Christmas",
-"url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPbV84YXkxNUVBRHlsRUw0eEZ2dy1KU2huV0hNR0FZNzN3eVE0SXpIRTl5aGU2UTU5U0VralVaaGc5bjdqYkRxQl90R08zTkZGNEMzemhWTUoyendWZDlCWG92Y09aV2o3UFFsaXlRaExqM1laeTB6OVY4TUt0aXplVGhJWkIwamZrcjR2TVJTTlRvUWloWEZFVE9QMkpUcHRod3JsQUprUGlZc3ZiTkNzbVV5TDgxOGVXVXJKVFV0YndidmwzQVNtcXh0TVRSbGJHalpsZUY4TVJkUHRlZ2o5TDZ4ZWREcnJhRmwwNlRUa9IB9AFBVV95cUxQdFA1ckktbWJocEpwV25fdE9Tc3EzZGtxZ3hXNF9fd2Y3TFZRQjN2Q2NSUndIelQtNFVRckl5QTVHd1dzN2V0UUhxSms0ZFpYby1FMmZDVzU2VklyV1FrbGF5cV92Q09CSHVweHhBRFIzbTgwV1NYVjVwS0VqVXpHZVhiSmxHTVJaV0JGeEktejJocll3d21iMnRFZVhwLUxhM2NmUnJvTnhlUlNWVGlBM1BMYzI4MXVwRl9oc1NZelZTQUt4VkQ1RUFWeDJQdHVEanp2ZHo2MlhIWmlhcEtGUTlTYU9DNnZwdWhDWG84T1EwTUl1?oc=5",
-"source": "wfxrtv.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-12-16",
-"title": "Botetourt County and Google release new data center agreement",
-"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOOVp4ZjgzWWxGZ3V5S0c2Z2xhcVdYcHFSVC1Jc0c1YURpdjdNZF9uTnJiMHFBc2lUZHhfSkdwNWk5Z09PU2ZEVEhJQl9DSDRxMTR0akQ4M2JObkkxNVpuZ052Um5rUXZSVHZYejh5N3hXeS1UX0JFZ3NDUHNqazVCazZNTlVxaEE1YnRPeWxfSEFvUnF2R2d2SG9obDdsTHFXc2ZNSVllWkM?oc=5",
-"source": "wsls.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-16",
-"title": "Date Set For New Botetourt County Hearing On Google Data Center Agreement",
-"url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQmhDSmtKeVF5UGl6M1B4aXRienR0OUREZ1hidDdFQVBGb3AtN18wbWRQOHpxY0I5QTJqRFhCT3d6NGdBZjlhS2lmR1NaanZLS2tzVkRWb0pmM1BidzFUakZqMllSR0llRmxaQU9PZHBEUGd5RU83WUU4WG5MbjJlSkx1X21WdGpPVGVQLXl1d3Z6T3ducEtISW1BYUljVFNfTG91V3VDdnpMRkc5?oc=5",
-"source": "fox10tv.com",
-"kind": "Votes and hearings"
-},
-{
-"date": "2026-11-23",
-"title": "Judge halts Google data center construction in Botetourt County, orders public hearing",
-"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQX0F5OV9LWFlwTnhKOVB3Zm1BaDFjMHhXdzlEVjFHbGZqTkZvaVJsRkxWRUtmQUw5WjhPUjN4Q1NvbmJzUEZrRkplOXBHX1JDNE9zMFo0VUFSOXFfenhKWWM0U2lJa2doenN6T252TktxREUxMlFTZFVvRnRSbW00YXdOMDMtWkFEYktxaWdncFNiYmlKc0x0YkY1bU9vSmI4Wi14TGplS2xRY2lXX3MxWWpqNTdTbTNtNTRSSGRqYw?oc=5",
-"source": "cardinalnews.org",
-"kind": "Paused or cancelled"
 }
 ]
 },
@@ -2032,41 +2125,6 @@
 "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNUHQ4VnN0V2QzbFBnVFZHNlJKSGNydEV2U0FiY2FrdkVmTm1aYmQ2VmNGMm9rQmp1SVZpZmZPRG9WOTdIOVpqUXZTSGE2VF9uX3dmb0V4aXVTNjhrTER0eF9TQ3NqdnpETjV6Q1BiTTI0ZlpNR3BJUy1HNnlqZllXbDNuU3NQYkQ3ZU1YUHRDYmxMbHFyeWkwZFNLbVJZT3U4UVNpLTJHOWNnM0NVTm9DNDZMdnZxbUJrOVpialgzOUU3YUdnQTR4Ri01dFZHalFrVGV6ck5pOVVsamF1UDlOQTV3?oc=5",
 "source": "tradingview.com",
 "kind": "Water"
-}
-]
-},
-{
-"id": "washtenaw-county-mi",
-"name": "Data center activity in Washtenaw County, Michigan",
-"county": "Washtenaw County",
-"state": "MI",
-"lat": 42.2522,
-"lon": -83.8434,
-"status": "Approved",
-"companies": [],
-"invest_usd": 43000000000.0,
-"mw": null,
-"acres": null,
-"first": "2026-12-17",
-"last": "2026-12-24",
-"n": 2,
-"sites": 1,
-"ai_campuses": 1,
-"page": "data-centers-in-washtenaw-county-michigan.html",
-"headlines": [
-{
-"date": "2026-12-24",
-"title": "Worker Cleared After Electrical Shock at Saline Township Data Center",
-"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNVhQaFJKT01lM0FOekY2OWVlb1pmSUFBY19UVEdKVWxEWUJVZE5ONnZtb2NYYWZrcjJSRVM4ODFrTVJia3VEdzB0ZFZWajRPZnVwUVYya0QwaTVzNzNXYzFyVFpKUV9LSy01eFBhbl9DQTE4ZUFIUG9IY2hsU3VVTHNCVkpuSllFNElVak9Nb3VHZjB5T2dEb1R0RjRiUQ?oc=5",
-"source": "thesuntimesnews.com",
-"kind": "Power and energy"
-},
-{
-"date": "2026-12-17",
-"title": "Saline Township residents frustrated after state approves major tax break for $43 billion data center",
-"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZ0tmMGMxTWNVUXpFSG5BeFIzZUJiYUhzdHAtLTIyclFHaWYtWk45WEJqU0Q1aTZnOFg4MFh4ZjRGNTB0ZDc3QWdNUFh2eVBHTzF4bTNpdUF4czVKS2xacHJJN1ZQUHRDZjRadVBBM3htTjFzTkE2UXBCMlYyNHhSQTJpT0NDbXVOeGpJc1dlUmxLbFJ4cmlrdjRWc2RBNDhIblBpdEhhTXRUdmZsbUlHa3o3VjFRSE52X0haX05LeUo0TzNK?oc=5",
-"source": "wxyz.com",
-"kind": "Approved"
 }
 ]
 },
@@ -6154,24 +6212,24 @@
 27
 ],
 [
+"In the news",
+18
+],
+[
 "Approved",
 18
 ],
 [
-"In the news",
-17
-],
-[
 "Vote or hearing",
-13
-],
-[
-"Opposition",
 12
 ],
 [
+"Opposition",
+11
+],
+[
 "Rejected or halted",
-3
+5
 ],
 [
 "Building or opening",

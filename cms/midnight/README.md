@@ -1,0 +1,40 @@
+# ODC Matrix Midnight
+
+This is the dark-blue presentation layer for the static ODC Matrix export. It contains the shared header, vector logo, icons and silent 24-second tour. Visitors with reduced motion or data saving enabled start on a still and can press Play.
+
+## Publishing
+
+After refreshing the plain CMS export, run the build below before uploading. The generated ZIP is the release input. Uploading the plain export directly would remove the header, theme and movie. The build does not edit the CMS or publish anything itself. Preserve a rollback copy on the web server and check the public homepage, builder, facility pages, navigation and both movie orientations after switching releases.
+
+## Build a local copy
+
+From `cms/midnight` with Python 3.10 or later, run the following command. Supply an original, trusted site export. The source ZIP stays untouched.
+
+```sh
+python apply_theme.py /path/to/export.zip ODC-Matrix-Midnight.zip --qa sample
+```
+
+The ZIP contains the full site. The sample directory contains representative pages and their assets for inspection. The builder logic and all catalogue data come from the input archive. To review new builder functionality together with the theme, use an export that already includes those builder changes. The theme keeps the existing release process separate and never publishes. Use a fresh source export each time. Review the result before any release, particularly after changes to the homepage template, brand module or translations.
+
+## Test and reproduce the film
+
+The optional local checks use Node.js, Microsoft Edge and playwright-core. Install playwright-core in a development environment accessible to Node. The test loads the sample via file URLs and blocks outbound HTTP requests.
+
+```sh
+node tour-test.cjs
+```
+
+The included media is ready to use. To re-render on Windows, use a WebGL 2 capable GPU, Edge and FFmpeg on PATH. The renderer uses the repository's existing Three.js module. Rendering overwrites the four generated media files below.
+
+```sh
+node shoot.cjs film wide
+node shoot.cjs film tall
+ffmpeg -y -ss 1.2 -i hall-wide.mp4 -frames:v 1 -q:v 3 hall-wide.jpg
+ffmpeg -y -ss 1.2 -i hall-tall.mp4 -frames:v 1 -q:v 3 hall-tall.jpg
+```
+
+The site uses the rendered video and poster only. It never runs the studio renderer on a visitor's device.
+
+## The homepage cards
+
+`cards/` holds the four looping clips on the homepage cards ("Inside ODC Matrix"), their stills, `cards.css` and `cards.js`. `cards()` in `apply_theme.py` puts each clip on the card whose button opens the matching page, and stops the build if those cards change. The figures drawn into the clips (site counts, campus names and megawatts) come from the catalogue of 29 December 2026; re-render the clips when they fall out of date.

@@ -1,0 +1,14 @@
+@media screen{
+  html body .leaflet-container,html body .leaflet-popup-content-wrapper,html body .leaflet-popup-tip,
+  html body .leaflet-bar a,html body .leaflet-control-layers,html body .leaflet-tooltip{
+    background:#0a2036;color:#d0e3f5;color-scheme:dark;--s:#0a2036;--p:#89caff;--i:#e4f0ff
+  }
+  html body .leaflet-container .leaflet-bar a:hover,html body .leaflet-container .leaflet-bar a:focus{background:#1d405e;color:white}
+  html body .leaflet-container .leaflet-bar a.leaflet-disabled{background:#0c243c;color:#8aa4bc}
+  html body .leaflet-container a,html body .leaflet-popup-content a{color:#8bc9ff}
+  html body .leaflet-bar a{border-color:#355271}
+  html body .leaflet-container .leaflet-control-attribution{background:#071729ef;color:#c4d6ea}
+  html body .leaflet-container .leaflet-control-attribution a{color:#98d6ff}
+  .leaflet-tile-pane .leaflet-layer:has(.leaflet-tile[src*="tile.openstreetmap.org"]){filter:invert(.96) grayscale(1) sepia(.66) hue-rotate(166deg) saturate(2.1) brightness(1.32)}
+  html body .leaflet-container .leaflet-tooltip{border-color:#436284}
+}

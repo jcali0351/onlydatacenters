@@ -1,0 +1,58 @@
+/* The four homepage cards ("Inside ODC Matrix"): a looping clip on top, words below, the whole card opens its page. */
+@media screen {
+  html body main .mx-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(16px,1.7vw,26px)}
+  html body main .mx-cards>.tw-col{
+    container-type:inline-size;position:relative;isolation:isolate;border-radius:14px;border:1px solid #28435f;overflow:hidden;
+    background:linear-gradient(180deg,#0f2843,#0b1f36);box-shadow:inset 0 1px #d0efff14,0 10px 30px #020b1a40;
+    transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease
+  }
+  .mx-clip{position:relative;aspect-ratio:16/9;overflow:hidden;background:#04111f}
+  .mx-clip img,.mx-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+  .mx-clip video{opacity:0;pointer-events:none}
+  .mx-clip video.on{opacity:1}
+  /* the clip runs into the card: a soft fade and a line of light instead of a hard edge */
+  .mx-clip::after{content:"";position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(0deg,#0f2843,#0f284300);pointer-events:none}
+  .mx-clip::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#4db1ff8c 30%,#4db1ff8c 70%,transparent);opacity:.55;transition:opacity .25s ease}
+  html body main .mx-cards>.tw-col>.tw-col-body{display:flex;flex-direction:column;flex:1;gap:0;padding:clamp(18px,3.4cqi,26px) clamp(18px,4cqi,30px) clamp(20px,3.8cqi,30px)}
+  html body main .mx-cards h3{font:700 clamp(1.2rem,1rem + 1.2cqi,1.6rem)/1.2 Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 .5rem}
+  html body main .mx-cards .tw-col-text p{margin:0;color:#c4d8ec;font-size:1.03rem;line-height:1.55;max-width:54ch;text-wrap:pretty}
+  html body main .mx-cards>.tw-col>.tw-col-body>.tw-col-act{margin:auto 0 0;padding-top:1.15rem}
+  html body main .mx-cards .tw-btn{display:inline-flex;align-items:center;gap:.6em;white-space:nowrap;padding:.72em 1.15em;transition:background .2s ease,box-shadow .2s ease}
+  html body main .mx-cards .tw-btn::before{                         /* the arrow */
+    content:"";order:2;width:.95em;height:.95em;background:currentColor;transition:transform .25s ease;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat
+  }
+  html[dir="rtl"] body main .mx-cards .tw-btn::before{scale:-1 1}
+  html body main .mx-cards .tw-btn::after{content:"";position:absolute;inset:0;z-index:2;border-radius:14px}     /* the link covers the card */
+  html body main .mx-cards .tw-btn:focus-visible{outline:none}
+  html body main .mx-cards .tw-btn:focus-visible::after{outline:3px solid #6bc0ff;outline-offset:-4px}
+  html body main .mx-cards>.tw-col:has(.tw-btn:focus-visible){border-color:#5ab4ff}
+  @media(hover:hover){
+    html body main .mx-cards>.tw-col:hover{border-color:#3f8fdc;transform:translateY(-4px);box-shadow:inset 0 1px #d0efff24,0 0 0 1px #3f8fdc66,0 20px 54px #0068e83d}
+    .mx-cards>.tw-col:hover .mx-clip :is(img,video){transform:scale(1.025)}
+    .mx-cards>.tw-col:hover .mx-clip::before{opacity:1}
+    html body main .mx-cards>.tw-col:hover .tw-btn{background:#1277f2;box-shadow:0 6px 22px #0068e866}
+    html body main .mx-cards>.tw-col:hover .tw-btn::before{transform:translateX(4px)}
+    html[dir="rtl"] body main .mx-cards>.tw-col:hover .tw-btn::before{transform:translateX(-4px)}
+  }
+  /* on a wide card the button sits beside the words */
+  @container (min-width:620px){
+    html body main .mx-cards>.tw-col>.tw-col-body{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:36px;align-content:start}
+    html body main .mx-cards>.tw-col>.tw-col-body>:is(h3,.tw-col-text){grid-column:1}
+    html body main .mx-cards>.tw-col>.tw-col-body>.tw-col-act{grid-column:2;grid-row:1/span 2;align-self:center;margin:0;padding:0}
+  }
+  .mx-cards-head{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;margin-bottom:clamp(16px,1.7vw,26px)}
+  html body main .mx-cards-head h2{margin:0}
+  .mx-cards-toggle{
+    flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#dcefff;
+    background:#0f2a47;border:1px solid #34536f;transition:border-color .2s ease,background .2s ease
+  }
+  .mx-cards-toggle:is(:hover,:focus-visible){background:#173a61;border-color:#6bb8ff}
+  .mx-cards-toggle svg{width:16px;height:16px;fill:currentColor}
+  .mx-cards-toggle.running path:first-child,.mx-cards-toggle:not(.running) path:last-child{display:none}
+  @media(max-width:700px){html body main .mx-cards{grid-template-columns:minmax(0,1fr)!important}}
+  @media(prefers-reduced-motion:reduce){
+    html body main .mx-cards>.tw-col,.mx-clip img,.mx-clip video,html body main .mx-cards .tw-btn::before{transition:none;transform:none!important}
+  }
+}
+@media print{.mx-clip,.mx-cards-toggle{display:none}}

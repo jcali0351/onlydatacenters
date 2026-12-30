@@ -10,7 +10,7 @@ import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "news", "news.json")
 SITE = os.path.join(ROOT, "data", "site")
-UA = "OnlyDataCentersNews/1.0 (https://onlydatacenters.tenshisystems.com)"
+UA = "OnlyDataCentersNews/1.0 (https://odcmatrix.com)"
 KEEP_DAYS = 120
 QUERIES = [
     '"data center" sourcelang:english',

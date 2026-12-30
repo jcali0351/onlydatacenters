@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="94" viewBox="86 29 806 94" role="img" aria-label="ODC Matrix">
+  <g fill="#0af" transform="translate(86 30) scale(.6)">
+    <path d="M0 21h35v131H0zm180 0h35v131h-35zM81.5 62l26 19.5 26-19.5v90h-52z"/>
+    <path fill="#005dc9" d="M35 21L61 0h6v6L42 25zm145 0L154 0h-6v6l25 19zM44 34l26 19.5V117l-26 33zm127 0l-26 19.5V117l26 33z"/>
+    <path fill="#55cbff" d="M0 21L42 0h19L35 21zm215 0L173 0h-19l26 21zM42 24L66 5l41.5 31.5L149 5l24 19-65.5 49z"/>
+  </g>
+  <path fill="#fff" fill-rule="evenodd" d="M263 32h25q23 0 23 23v41q0 23-23 23h-25q-23 0-23-23V55q0-23 23-23zm6 19q-8 0-8 8v33q0 8 8 8h13q8 0 8-8V59q0-8-8-8zM320 32h43q23 0 23 23v41q0 23-23 23h-43zm21 19v49h16q8 0 8-8V59q0-8-8-8zM417 32h21q23 0 23 23v7h-21v-3q0-8-8-8h-9q-8 0-8 8v33q0 8 8 8h9q8 0 8-8v-4h21v8q0 23-23 23h-21q-23 0-23-23V55q0-23 23-23z"/>
+  <path fill="#0af" fill-rule="evenodd" d="M487 32h22l21 34 21-34h22v87h-22V72l-21 33-21-33v47h-22zm89 87 30-87h22l30 87h-22l-6-18h-26l-6 18zm33-36h16l-8-24zm39-51h61v19h-20v68h-21V51h-20zm68 0h39q24 0 24 23v9q0 17-16 22l21 33h-24l-18-32h-5v32h-21zm21 19v17h12q9 0 9-8v-1q0-8-9-8zm52-19h21v87h-21zm26 0h24l14.5 25L868 32h24l-26 43 26 44h-24l-14.5-25L839 119h-24l26-44z"/>
+</svg>

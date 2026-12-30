@@ -19,4 +19,20 @@
 .dc-cmp .na { color: #A0AEC0; }
 .dc-cmp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .dc-cmp-empty { padding: 1.1rem 1.25rem; border-radius: 10px; background: #EEF5FF; color: #0D1B2A; }
-@media print { .dc-cmpbar, .dc-cmpbtn { display: none !important; } }
+.dc-cmp-shared { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; margin: 1rem 0 .85rem; padding: .75rem 1rem; border-radius: 10px; background: #EEF5FF; border: 1px solid #C7DCF7; color: #002870; font-size: .9rem; }
+.dc-cmp-shared button { font: inherit; font-weight: 700; font-size: .84rem; padding: .38rem .85rem; border-radius: 7px; border: 0; background: #0068E8; color: #fff; cursor: pointer; }
+.dc-cmp-shared button:hover { background: #0052B8; }
+.dc-cmp-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1rem 0 -.6rem; }
+.dc-cmp-actions button { font: inherit; font-weight: 700; font-size: .84rem; padding: .44rem .9rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #fff; color: #0D1B2A; cursor: pointer; }
+.dc-cmp-actions button:hover, .dc-cmp-actions button:focus-visible { border-color: #0068E8; color: #0068E8; outline: none; }
+.dc-cmp-actions .dc-cmp-clear { margin-left: auto; color: #64748B; }
+.dc-cmp-presets { margin: 1.75rem 0 1rem; }
+.dc-cmp-presets h2 { margin: 0 0 .9rem; font-size: 1.12rem; }
+.dc-cmp-preset-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.dc-cmp-preset { display: flex; flex-direction: column; gap: .35rem; text-align: left; font: inherit; padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid #DCE3EA; background: #F8FAFC; color: #0D1B2A; cursor: pointer; transition: border-color .15s, background .15s; }
+.dc-cmp-preset:hover, .dc-cmp-preset:focus-visible { border-color: #0068E8; background: #EEF5FF; outline: none; }
+.dc-cmp-preset b { color: #002870; font-size: .95rem; }
+.dc-cmp-preset span { color: #475569; font-size: .84rem; line-height: 1.45; }
+.dc-cmp-preset:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 820px) { .dc-cmp-preset-grid { grid-template-columns: 1fr; } .dc-cmp-actions .dc-cmp-clear { margin-left: 0; } }
+@media print { .dc-cmpbar, .dc-cmpbtn, .dc-cmp-actions, .dc-cmp-presets, .dc-cmp-shared { display: none !important; } }

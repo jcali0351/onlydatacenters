@@ -494,3 +494,11 @@ qui vérifient ce qui fonctionne ou est prévu à proximité
 Étudiants et bâtisseurs
 qui apprennent le fonctionnement d’un centre, du poste au rack
 Gratuit, ouvert et appuyé sur des sources publiques.
+Comparer les sites
+Guides et outils
+Installations
+Comparaisons rapides
+Copier le lien de comparaison
+Télécharger en CSV
+Enregistrer dans ma comparaison
+Affichage d'une comparaison partagée.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 275 275" role="img" aria-label="ODC Matrix">
+  <rect width="275" height="275" rx="52" fill="#080f1c"/>
+  <g transform="translate(30 61.5)">
+  <g fill="#0af">
+    <path d="M0 21h35v131H0zm180 0h35v131h-35zM81.5 62l26 19.5 26-19.5v90h-52z"/>
+    <path fill="#005dc9" d="M35 21L61 0h6v6L42 25zm145 0L154 0h-6v6l25 19zM44 34l26 19.5V117l-26 33zm127 0l-26 19.5V117l26 33z"/>
+    <path fill="#55cbff" d="M0 21L42 0h19L35 21zm215 0L173 0h-19l26 21zM42 24L66 5l41.5 31.5L149 5l24 19-65.5 49z"/>
+  </g>
+  </g>
+</svg>

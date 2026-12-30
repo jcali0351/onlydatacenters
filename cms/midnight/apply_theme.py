@@ -1,0 +1,246 @@
+"""Build a separate navy ODC Matrix site from a transferred static export."""
+import argparse
+import hashlib
+import re
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ART = HERE / "art"
+
+def key(data):
+    return hashlib.sha256(data).hexdigest()[:10]
+
+def exact(body, before, after):
+    if before not in body:
+        raise ValueError("Export changed. Check " + before[:60])
+    return body.replace(before, after)
+
+def palette(css):
+    # Re-map project CSS declarations only. Never touch chart data, map tiles,
+    # third-party CSS, engineering simulations, images or named series colours.
+    ink = {
+        "#2c3a48":"#bfd1e5", "#4a5a6a":"#bfd1e5", "#1f3a5f":"#d2e6ff",
+        "#0d1b2a":"#edf6ff", "#0f1720":"#edf6ff", "#002870":"#e6f2ff", "#102c4c":"#d9eafb",
+        "#3c4b5a":"#c0d3e6", "#334155":"#c6dbef", "#475569":"#b7cce0", "#48627d":"#adc6de",
+        "#5b6b7b":"#a8bed5", "#6b7b8b":"#a3bad1", "#64748b":"#a9c1d9",
+        "#0068e8":"#77c1ff","#0050b5":"#75bfff","#0057c2":"#8accff","#004ca8":"#8accff",
+        "#b42318":"#ff9385","#dc2626":"#ff9489","#1e6b35":"#72dfb2","#15803d":"#72dfb2",
+        "#b45309":"#ffbc7d","#92400e":"#ffbc7d","#166534":"#6be1ab",
+        "var(--p)":"var(--mx-link)","var(--a)":"var(--mx-link)","var(--dc-teal)":"var(--mx-link)",
+        "var(--dc-ai-d)":"var(--mx-link)","var(--dc-ai)":"var(--mx-link)",
+        "var(--dc-ink)":"var(--mx-text)","var(--blue)":"var(--mx-link)"
+    }
+    def recolor(m):
+        prop, value = m.groups()
+        prop=prop.lower()
+        def token(t):
+            c=t.group().lower()
+            if prop in ("color","-webkit-text-fill-color"):
+                return ink.get(c,t.group())
+            if not c.startswith("#"):
+                return t.group()
+            rgb=c[1:]
+            if len(rgb)==3:
+                rgb="".join(a*2 for a in rgb)
+            if len(rgb)!=6:
+                return t.group()
+            red,green,blue=bytes.fromhex(rgb)
+            if prop.startswith(("border","outline")):
+                return "#324c68" if min(red,green,blue)>175 else c
+            if c in ("#fff","#ffffff"):
+                return "#0e243d"
+            if min(red,green,blue)>198:
+                if red>green+14 and green>blue+5:
+                    return "#3e3021"
+                if red>green+14:
+                    return "#3b2432"
+                if green>red+18 and green>blue+5:
+                    return "#103531"
+                if blue>red+10:
+                    return "#163456"
+                return "#0d223a"
+            return t.group()
+        return prop+":"+re.sub(r"#[a-fA-F0-9]{3,8}\b|var\(--[\w-]+\)",token,value)
+    fn = lambda text: re.sub(r"(?<![\w-])(color|background(?:-color)?|border(?:-(?:left|right|top|bottom))?(?:-color)?|outline):([^;{}]+)",recolor,text)
+    parts = re.split(r"(/\* (?:CMD|C3D)-START \*/[\s\S]*?/\* (?:CMD|C3D)-END \*/)",css)
+    for i,block in enumerate(parts):
+        if block.startswith("/* CMD-START"):
+            continue
+        parts[i]=fn(block)
+    return "".join(parts)
+
+def update_styles(css):
+    css=re.sub(r"/\* a glint of light[\s\S]*?(?=/\* the homepage's name)", "", css)
+    css=re.sub(r"(?m)^\.odcm-word::after\s*\{[^}]+\}", "",css)
+    css=palette(css)
+    return css.rstrip()+"\n\n"+(HERE/"matrix.css").read_text(encoding="utf8").rstrip()+"\n"
+
+def update_js(js,word_hash):
+    js=re.sub(r"pic.width = (?:1280|652); pic.height = (?:177|87);","pic.width = 652; pic.height = 87;",js)
+    js=exact(js, 'root() + "brand/word.svg"', 'root() + "brand/word.svg?v='+word_hash+'"')
+    # The header ships as a native SVG even if JavaScript is disabled.
+    js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
+    if n!=1:
+        raise ValueError("Check logo fallback in export")
+    return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")
+
+def intro_below(page):
+    """The long introduction goes under the numbers in the page itself, so nothing moves while the page loads.
+    The markup is the one heroCopy() in cms/brand.js makes, which keeps its translations working."""
+    m=re.search(r'\n[ \t]*<p class="lead" data-edit="text">([^<]*)</p>',page)
+    if not m or len(m[1])<390:
+        return page
+    what,_,who=m[1].partition("Built for:")
+    who,_,free=who.partition(" \u2014 ")
+    text='<span class="dc-hero-what">'+what.strip()+'</span>'
+    segs=re.findall(r'(Engineers, developers &amp; utilities|Investors, analysts &amp; journalists|Policymakers &amp; neighbors|Students &amp; builders) ([^\u00b7]+?)\s*(?:\u00b7|$)',who)
+    if who and len(segs)!=who.count("\u00b7")+1:
+        raise ValueError("The homepage introduction changed: review intro_below")
+    if segs:
+        text+='<span class="dc-hero-who"><b class="dc-who-k">Built for</b> '+'<i class="dc-who-dot" aria-hidden="true">\u00b7</i>'.join(
+            '<span class="dc-who-seg"><b>'+a+'</b> <span>'+b.strip()+'</span></span>' for a,b in segs)
+        text+=' <em class="dc-who-free">Free, open, and cited to public sources.</em></span>'
+    page=page[:m.start()]+page[m.end():]
+    stats=page.index('<div class="dc-stats"></div>')
+    at=page.index("</section>",stats)+len("</section>")
+    page=page[:at]+'\n<section class="mx-intro"><p class="lead">'+text+'</p></section>'+page[at:]
+    # the second button is added by site.js otherwise, which moves the first
+    return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="campus-3d.html">Build a Data Center</a>')
+
+CARDS={  # the page a homepage card opens: its clip, and what the picture shows
+    "ai.html":("campuses","Animated drawing of an AI campus: data halls and substations, 21.0 GW of AI campus power running and 53.9 GW when finished"),
+    "directory.html":("directory","The directory at work: a search for active U.S. sites over 250 MW, with QTS Richmond 1, OpenAI Stargate Abilene, Google New Albany and Google Omaha"),
+    "places.html":("place","World map of data center places, with site counts for Northern Virginia, Frankfurt and Tokyo"),
+    "ai-hub.html":("hub","An AI chip beside a timeline of AI models from Turing in 1950 to frontier AI in 2026"),
+}
+
+def cards(page,art):
+    """Puts each clip on top of its homepage card, found by the page the card's button opens."""
+    m=re.search(r'(<h2 [^>]*>[^<]*</h2>)\s*<div class="(tw-cols tw-cols-4 tw-cols-cards[^"]*)">(.*?)</section>',page,re.S)
+    found=[]
+    def clip(part):
+        link=re.search(r'class="tw-btn" href="([^"]+)"',part)
+        if not link or link[1] not in CARDS:
+            return part
+        found.append(link[1])
+        name,alt=CARDS[link[1]]
+        still,film=("brand/card-"+name+end for end in (".webp",".mp4"))
+        return ('<div class="mx-clip"><img src="'+still+'?v='+key(art[still])+'" alt="'+alt+'" width="1120" height="630" loading="lazy" decoding="async">'
+                '<video data-src="'+film+'?v='+key(art[film])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>'+part)
+    if m:
+        first,*parts=m[3].split('<div class="tw-col">')
+        inner='<div class="tw-col">'.join([first]+[clip(x) for x in parts])
+        page=page[:m.start()]+'<div class="mx-cards-head">'+m[1]+'</div><div class="'+m[2]+' mx-cards">'+inner+'</section>'+page[m.end():]
+    if sorted(found)!=sorted(CARDS):
+        raise ValueError("The homepage cards changed: review cards()")
+    return exact(page,'</head>','  <script defer src="brand/cards.js?v='+key(art['brand/cards.js'])+'"></script>\n</head>')
+
+def build(src,output,qa):
+    additions={
+        "brand/logo.svg":"logo-night.svg","brand/word.svg":"word-night.svg",
+        "brand/build.svg":"build.svg","brand/directory.svg":"directory.svg","favicon.svg":"favicon.svg",
+        "brand/icon-180.png":"icon-180.png","brand/favicon.png":"favicon.png",
+        "media/odc-matrix-card-f76409.png":"og.png",
+    }
+    art={dest:(ART/f).read_bytes() for dest,f in additions.items()}
+    film=(HERE/'hero.html').read_text(encoding='utf8').strip()
+    links=(HERE/'header.html').read_text(encoding='utf8').strip()
+    controls=(HERE/'controls.html').read_text(encoding='utf8').strip()
+    for f in ["hero.js","hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg"]:
+        art["brand/"+f]=(HERE/f).read_bytes()
+    for f in ["cards.js"]+["card-"+name+end for name,_ in CARDS.values() for end in (".webp",".mp4")]:
+        art["brand/"+f]=(HERE/"cards"/f).read_bytes()
+    maps=(HERE/"maps.css").read_text(encoding="utf8")
+    sample={"index.html","ai.html","about.html","contact.html","directory.html","map.html","news.html","places.html",
+            "data.html","learn.html","campus-3d.html","command.html","calculators.html","near.html","ai-hub.html",
+            "inside.html","pipeline.html","compare.html","faq.html","404.html","history.html","glossary.html","field-guide.html",
+            "company-amazon.html","country-united-states.html","state-virginia.html","remarkable.html","models.html",
+            "chips.html","companies.html","water.html","power.html","careers.html","learn-cloud.html","debate.html","compute.html"}
+    if src.resolve()==output.resolve() or output.name.startswith("site-"):
+        raise ValueError("Use a separate output filename outside the publishing queue.")
+    with zipfile.ZipFile(src) as z:
+        oldcss=z.read('style.css').decode()
+        oldjs=z.read('site.js').decode()
+        if 'ODC Matrix | Midnight' in oldcss:
+            raise ValueError("Use the original, unstyled export")
+        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"\n"+(HERE/"cards"/"cards.css").read_text(encoding="utf8")).encode()
+        sample.add("embed/map.html")
+        # All primary pages plus one representative of each catalogue template.
+        for prefix in ("data-center-", "data-centers-in-"):
+            sample.update([n for n in z.namelist() if n.startswith(prefix) and n.endswith(".html")][:1])
+        sample.update([n for n in z.namelist() if n.endswith("-data-centers.html")][:1])
+        sample.update(n for n in z.namelist() if n.endswith(".html") and not n.startswith("data-center") and not n.endswith("-data-centers.html"))
+        art["site.js"]=update_js(oldjs,key(art["brand/word.svg"])).encode()
+        cache={p:key(art[p]) for p in ("style.css","site.js")}
+        pat=re.compile(r'(<a class="brand tc-brand"[^>]*>\s*)<img [^>]*>')
+        logo='brand/logo.svg?v='+key(art["brand/logo.svg"])
+        new_logo='<img src="'+logo+'" alt="ODC Matrix" width="806" height="94" decoding="async">'
+        head='<link rel="icon" href="favicon.svg?v='+key(art["favicon.svg"])+'" type="image/svg+xml">\n  <link rel="alternate icon" type="image/png" href="brand/favicon.png">\n  <link rel="apple-touch-icon" href="brand/icon-180.png">'
+        counts=[0,0,0]
+        if qa:
+            qa.mkdir(exist_ok=True,parents=True)
+        def write(path,data):
+            out.writestr(path,data)
+            if qa and (not path.endswith(".html") or path in sample):
+                file=(qa/path).resolve()
+                if not file.is_relative_to(qa.resolve()):
+                    raise ValueError("Unexpected archive path")
+                file.parent.mkdir(parents=True,exist_ok=True)
+                file.write_bytes(data)
+        output.parent.mkdir(parents=True,exist_ok=True)
+        with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+            for name in z.namelist():
+                if name in art or name.endswith("/"):
+                    continue
+                data=z.read(name)
+                if name.endswith(".html"):
+                    counts[0]+=1
+                    page=data.decode("utf8")
+                    if name=="embed/map.html":
+                        page=exact(page,"</style>",maps+"\nhtml,body,.bar{color-scheme:dark;background:#071729;color:#d5e6fa}.bar a,.msg{color:#9ed1ff}.bar{border-color:#2c4565}</style>")
+                    if name=="index.html":
+                        page=exact(page,'<div class="wrap hero-in">',film+'\n  <div class="wrap hero-in">')
+                        hero_at=page.index('<div class="wrap hero-in">')
+                        where=page.index("</section>",hero_at)
+                        page=page[:where]+"  "+controls+"\n"+page[where:]
+                        page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
+                        page=intro_below(page)
+                        page=cards(page,art)
+                    if name=="campus-3d.html":
+                        guide="""<details id="quick-start"><summary>Quick start</summary>
+  <ol><li>Choose a campus preset. Change the capacity or hall count to see the site take shape.</li>
+  <li>Switch cooling systems and compare the grid draw and daily water use.</li>
+  <li>Select a hall to inspect the racks. Drag to orbit and scroll to zoom.</li></ol></details>
+  <div id="builder" class="dc-campus3d"></div>"""
+                        page=exact(page,'<div class="dc-campus3d"></div>',guide)
+                    if 'class="brand tc-brand"' in page:
+                        page=exact(page,'<button class="menu-btn"',links+'<button class="menu-btn"')
+                        # Paint the background before the first stylesheet request finishes.
+                        page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#080f1c">\n  <style>html{color-scheme:dark;background:#071729;color:#fff}</style>\n</head>')
+                        page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page
+                        page,n=pat.subn(lambda m:m[1]+new_logo,page)
+                        if n!=1:
+                            raise ValueError("Review header for "+name)
+                        counts[1]+=1
+                    page=re.sub(r'<link rel="icon" href="favicon\.svg(?:\?v=\w+)?" type="image/svg\+xml">',lambda m:head,page)
+                    for asset in ('style.css','site.js'):
+                        page=re.sub(r'"'+re.escape(asset)+r'(?:\?v=[a-f0-9]+)?"', '"'+asset+'?v='+cache[asset]+'"',page)
+                    if '"style.css?v=' in page:
+                        counts[2]+=1
+                    data=page.encode("utf8")
+                write(name,data)
+            for name,data in art.items():
+                write(name,data)
+        with zipfile.ZipFile(output) as result:
+            assert not result.testzip()
+            assert set(z.namelist())-set(result.namelist())==set()
+            assert counts[1]>1000
+            print(src.name,counts[0],"pages,",counts[1],"brand headers,",counts[2],"theme references,",len(result.namelist()),"files")
+if __name__=="__main__":
+    a=argparse.ArgumentParser(description=__doc__)
+    a.add_argument("original",type=Path)
+    a.add_argument("output",type=Path)
+    a.add_argument("--qa",type=Path)
+    o=a.parse_args()
+    build(o.original,o.output,o.qa)

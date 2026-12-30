@@ -1,7 +1,5 @@
 /* ===================== ODC MATRIX: THE BRAND (styles: cms/brand.css) =====================
-   1. The CMS writes the header logo as its 320 px copy. Swap in the sharp one from the template (brand/logo.svg: an 800 px
-      image inside an SVG, since the template only holds text files), but only once it has loaded, so a miss never leaves a
-      broken image.
+   1. The CMS provides a PNG fallback. Replace it with the local vector after it loads.
    2. Submenus. The CMS menu is a flat list of links, so the dropdowns are built here: a menu link whose page is a key of SUB
       gets an arrow button and a submenu (hover or click on wide screens; tap to expand inside the phone menu). */
 (function () {
@@ -19,7 +17,7 @@
     ["Contact", "contact"],
   ];
   const SUB = {
-    map: [["World map", "map"], ["Command Center", "command"], ["From space", "satellite"], ["What runs here?", "what-runs-here"]],
+    map: [["World map", "map"], ["Command Center", "command"], ["Directory", "directory"], ["Compare sites", "compare"], ["From space", "satellite"], ["What runs here?", "what-runs-here"]],
     ai: [["All AI campuses", "ai"], ["3D Campus Builder", "campus-3d"], ["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["Companies", "companies"]],
     places: [["All places", "places"], ["What's near me", "near"], ["Noise and heat", "neighbors"], ["Remarkable sites", "remarkable"]],
     "ai-hub": [["AI hub overview", "ai-hub"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"],
@@ -28,10 +26,42 @@
     about: [["About ODC Matrix", "about"], ["Methodology", "methodology"], ["Credits", "sources"], ["Open data & embeds", "data"]],
   };
   const FOOTER_COLS = [
-    ["Explore", [["World map", "map"], ["Command Center", "command"], ["Directory", "directory"], ["Places", "places"], ["What's near me", "near"], ["Companies", "companies"], ["From space", "satellite"], ["What runs here?", "what-runs-here"], ["Remarkable sites", "remarkable"]]],
+    ["Explore", [["World map", "map"], ["Command Center", "command"], ["Directory", "directory"], ["Compare sites", "compare"], ["Places", "places"], ["What's near me", "near"], ["Companies", "companies"], ["From space", "satellite"], ["What runs here?", "what-runs-here"], ["Remarkable sites", "remarkable"]]],
     ["AI & Pipeline", [["AI campuses", "ai"], ["3D Campus Builder", "campus-3d"], ["Build timeline", "pipeline"], ["Proposed projects", "projects"], ["News", "news"], ["AI models", "models"], ["AI chips", "chips"], ["Who owns the compute", "compute"], ["Calculators", "calculators"]]],
     ["Learn", [["AI hub", "ai-hub"], ["Inside a data center", "inside"], ["How the cloud works", "learn-cloud"], ["Field guide", "field-guide"], ["The debate", "debate"], ["Noise and heat", "neighbors"], ["History", "history"], ["Careers", "careers"], ["Glossary", "glossary"]]],
     ["About", [["About", "about"], ["Methodology", "methodology"], ["Credits", "sources"], ["Open data", "data"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]]],
+  ];
+  const SITE_PAGES = [
+    ["Command Center", "command.html", "Live dashboard", "industry live dashboard map kpis power news"],
+    ["3D Campus Builder & Play Engineer", "campus-3d.html", "3D studio", "3d builder rack servers liquid cooling hall game engineer"],
+    ["Compare data centers", "compare.html", "Tool", "compare side by side shortlist power grid water capex"],
+    ["Data center calculators", "calculators.html", "Tool", "calculator pue wue gpu power cost cooling generators latency training"],
+    ["What's near me?", "near.html", "Tool", "near me zip code city radius local briefing"],
+    ["The data center pipeline", "pipeline.html", "Data", "pipeline timeline construction gw megawatts coming online"],
+    ["Proposed U.S. projects", "projects.html", "Daily tracker", "proposed projects county zoning moratoriums approvals opposition"],
+    ["AI models", "models.html", "Data", "ai models training compute flops parameters epoch"],
+    ["AI chips", "chips.html", "Data", "ai chips gpu tpu h100 b200 gb200 hbm power price"],
+    ["Who owns the AI compute", "compute.html", "Data", "compute ownership nvidia shipments imports h100 equivalents"],
+    ["AI campuses from space", "satellite.html", "Visual", "satellite sentinel space timelapse construction"],
+    ["What runs here?", "what-runs-here.html", "Explorer", "what runs here cables subsea cloud streaming gaming trading"],
+    ["Inside a data center", "inside.html", "Interactive", "inside anatomy substation ups chillers redundancy tier"],
+    ["Field guide to data centers", "field-guide.html", "Explainer", "field guide cooling towers plumes generators fiber racks"],
+    ["The data center debate", "debate.html", "Analysis", "debate pros cons jobs tax grid water community"],
+    ["Noise and heat reuse", "neighbors.html", "For neighbors", "noise decibels generators district heating neighbors"],
+    ["What is a data center?", "learn-data-centers.html", "Explainer", "what is a data center basics colocation hyperscale enterprise"],
+    ["How AI is trained", "learn-training.html", "Explainer", "how ai is trained clusters pretraining checkpoints"],
+    ["Training vs. answering (inference)", "learn-answering.html", "Explainer", "training vs answering inference latency tokens"],
+    ["AI chips, explained", "learn-chips.html", "Explainer", "ai chips explained tensor cores hbm memory nvlink"],
+    ["Power and the grid", "learn-power.html", "Explainer", "power grid interconnection substations nuclear gas renewables"],
+    ["Cooling and water", "learn-cooling.html", "Explainer", "cooling water evaporative dry coolers direct to chip immersion wue"],
+    ["The energy of one AI answer", "learn-energy-per-answer.html", "Explainer", "energy per answer prompt watt hours query electricity"],
+    ["Where data centers go, and why", "learn-siting.html", "Explainer", "siting where data centers go land fiber taxes climate"],
+    ["How the cloud physically works", "learn-cloud.html", "Explainer", "cloud works fiber internet exchange latency packets"],
+    ["History of data centers & AI", "history.html", "Timeline", "history eniac mainframe arpanet cloud gpu"],
+    ["Careers in data centers", "careers.html", "Careers", "careers jobs technicians electricians hvac fiber noc"],
+    ["Glossary", "glossary.html", "Reference", "glossary terms definitions pue wue mw flops"],
+    ["Open data & map embeds", "data.html", "Downloads", "open data csv geojson download iframe embed"],
+    ["Methodology", "methodology.html", "About", "methodology sources confidence osm epoch verification"],
   ];
   const page = (href) => (href || "").split("?")[0].split("#")[0].split("/").pop().replace(/\.html$/, "") || "index";
 
@@ -64,9 +94,9 @@
   function normalizeFooter() {
     const footer = document.querySelector("footer");
     if (!footer) return;
-    // Only rebuild when stale (missing command/campus-3d/remarkable or outdated column count)
+    // Only rebuild when stale (missing command/compare/campus-3d/remarkable or outdated column count)
     const links = [...footer.querySelectorAll("a[href]")].map((a) => page(a.getAttribute("href")));
-    const hasAll = links.includes("command") && links.includes("campus-3d") && links.includes("remarkable") && links.includes("learn-cloud") && links.includes("calculators");
+    const hasAll = links.includes("command") && links.includes("compare") && links.includes("campus-3d") && links.includes("remarkable") && links.includes("learn-cloud") && links.includes("calculators");
     const headings = [...footer.querySelectorAll("h2, h3, h4")].filter((h) => /^(Explore|AI & Pipeline|The AI hub|Learn|About)$/i.test(h.textContent.trim()));
     if (!headings.length) return;
     if (hasAll && headings.length === 4) return;
@@ -187,24 +217,42 @@
     };
     const draw = () => {
       const q = inp.value.trim().toLowerCase();
-      if (!q) { res.innerHTML = '<p class="dc-qsearch-hint">Type a site, operator, city, or state…</p>'; return; }
-      if (!idx) { res.innerHTML = '<p class="dc-qsearch-hint">Loading catalogue…</p>'; return; }
+      if (!q) { res.innerHTML = '<p class="dc-qsearch-hint">Type a site, operator, city, state, or guide…</p>'; return; }
       const words = q.split(/\s+/);
+      const pageHits = SITE_PAGES.filter(([title, , cat, kw]) => {
+        const hay = (title + " " + cat + " " + kw).toLowerCase();
+        return words.every((w) => hay.includes(w));
+      }).slice(0, 3);
+      const pageHtml = pageHits.length
+        ? '<div class="dc-qsearch-sec">Guides &amp; tools</div>' +
+          pageHits.map(([title, href, cat]) =>
+            '<a class="dc-qsearch-item dc-qsearch-page" href="' + esc(href) + '"><b>' + esc(title) + '</b><small>' + esc(cat) + '</small></a>'
+          ).join("")
+        : "";
+      if (!idx) {
+        res.innerHTML = pageHtml + '<p class="dc-qsearch-hint">Loading catalogue…</p>';
+        return;
+      }
       const hits = idx.rows.filter((r) => words.every((w) => r.q.includes(w)))
         .sort((a, b) => (b.ai - a.ai) || (b.mw - a.mw) || a.name.localeCompare(b.name));
-      if (!hits.length) {
+      if (!hits.length && !pageHits.length) {
         res.innerHTML = '<p class="dc-qsearch-hint">No matches for "' + esc(inp.value.trim()) + '".</p>' +
           '<a class="dc-qsearch-all" href="directory.html?q=' + encodeURIComponent(inp.value.trim()) + '">Open Directory →</a>';
         return;
       }
-      res.innerHTML = hits.slice(0, 8).map((r) => {
-        const loc = [r.town, r.county, r.st, r.cc].filter(Boolean).slice(0, 3).join(", ");
-        const sub = [r.op, loc, r.mw ? (r.mw >= 1000 ? (r.mw / 1000).toFixed(2) + " GW" : Math.round(r.mw) + " MW") : ""].filter(Boolean).join(" · ");
-        return '<a class="dc-qsearch-item" href="' + esc(siteHref(idx.pg, r.id)) + '">' +
-          '<b>' + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + esc(r.name) + '</b>' +
-          (sub ? '<small>' + esc(sub) + '</small>' : "") + '</a>';
-      }).join("") +
-        '<a class="dc-qsearch-all" href="directory.html?q=' + encodeURIComponent(inp.value.trim()) + '">Search all ' + hits.length.toLocaleString("en-US") + ' in Directory →</a>';
+      const facHtml = hits.length
+        ? '<div class="dc-qsearch-sec">Facilities</div>' +
+          hits.slice(0, 8).map((r) => {
+            const loc = [r.town, r.county, r.st, r.cc].filter(Boolean).slice(0, 3).join(", ");
+            const sub = [r.op, loc, r.mw ? (r.mw >= 1000 ? (r.mw / 1000).toFixed(2) + " GW" : Math.round(r.mw) + " MW") : ""].filter(Boolean).join(" · ");
+            return '<a class="dc-qsearch-item" href="' + esc(siteHref(idx.pg, r.id)) + '">' +
+              '<b>' + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + esc(r.name) + '</b>' +
+              (sub ? '<small>' + esc(sub) + '</small>' : "") + '</a>';
+          }).join("")
+        : "";
+      res.innerHTML = pageHtml + facHtml +
+        '<a class="dc-qsearch-all" href="directory.html?q=' + encodeURIComponent(inp.value.trim()) + '">' +
+        (hits.length ? "Search all " + hits.length.toLocaleString("en-US") + " in Directory →" : "Open Directory →") + "</a>";
     };
     btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(pop.hidden); });
     inp.addEventListener("input", draw);
@@ -290,6 +338,12 @@
         f.src = GLOBE; f.title = "Interactive 3D globe of every data center in the catalogue"; f.loading = "lazy";
         f.allow = "fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
         box.prepend(f);
+        // the globe's info panel starts at the logo's left edge: tell the globe where the header's column begins
+        const align = () => {
+          const col = document.querySelector(".top .top-in");
+          if (col && f.contentWindow) f.contentWindow.postMessage({ type: "odc-align", left: col.getBoundingClientRect().left - f.getBoundingClientRect().left }, new URL(GLOBE).origin);
+        };
+        f.addEventListener("load", align); window.addEventListener("resize", align);
       };
       if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "400px" }); io.observe(box); }
       else load();
@@ -346,7 +400,7 @@
     const h1 = page(location.pathname) === "index" && document.querySelector("main > .hero h1");
     if (!h1 || h1.textContent.trim() !== "ODC Matrix") return;
     const pic = new Image(); let done = false;
-    pic.alt = "ODC Matrix"; pic.width = 1280; pic.height = 177;
+    pic.alt = "ODC Matrix"; pic.width = 652; pic.height = 87;
     const show = (ok) => { if (done) return; done = true; if (ok) { const s = document.createElement("span"); s.className = "odcm-word"; s.append(pic); h1.replaceChildren(s); } h1.style.opacity = ""; h1.classList.add("odcm-in"); };
     h1.style.opacity = "0"; setTimeout(() => show(false), 1500);
     pic.onload = () => show(true); pic.onerror = () => show(false);
@@ -358,6 +412,91 @@
     if (!t) return;
     const name = t.splitText(t.data.indexOf("Tenshi Systems")); name.splitText("Tenshi Systems".length);
     const a = document.createElement("a"); a.href = "https://tenshisystems.com/"; name.replaceWith(a); a.append(name);
+  }
+  const PAGE_GUIDES = {
+    command: [".dc-cc", "How to read the Command Center", [
+      ["Open catalog baseline", "Combines 3,634 OpenStreetMap data center sites across 119 countries with 101 frontier AI megacampuses tracked by Epoch AI."],
+      ["Forward GW & grid context", "Tracks phased MW additions due online over the next 12 months alongside state (EIA) and national (Ember) grid carbon and power baselines."],
+      ["Live siting coverage", "Surfaces daily county hearings, approvals, moratoriums, power deals, and water reporting indexed through GDELT, each linking to its publisher."],
+    ], [["World map", "map.html"], ["Build pipeline", "pipeline.html"], ["Proposed projects", "projects.html"], ["Calculators", "calculators.html"], ["Open data", "data.html"]]],
+    directory: [".dc-dir", "What is in the directory", [
+      ["Five facility types", "Covers colocation buildings, hyperscale cloud campuses, carrier hotels and internet exchanges, enterprise halls, and frontier AI training sites."],
+      ["What each record pairs", "Links reported power and mapped OpenStreetMap building footprints (m²) to the nearest transmission substations, power plants, grid mix, and WRI Aqueduct water stress."],
+      ["Verify or reuse the data", "Line up to four sites side by side in Compare, download CSV or GeoJSON bundles from Open data, or flag an update with a public source link."],
+    ], [["Compare sites", "compare.html"], ["World map", "map.html"], ["Open data", "data.html"], ["Methodology", "methodology.html"], ["Submit a correction", "contact.html"]]],
+    map: [".dc-map", "Reading the map and infrastructure layers", [
+      ["Scaled AI campuses", "Ordinary OpenStreetMap sites render as uniform pins, while Epoch AI megacampuses scale by electrical capacity (MW/GW) so gigawatt hubs stand out."],
+      ["Grid & power overlays", "Toggle nearest transmission substations and power plants of 1 MW or more within 50 km of mapped data centers—covering site corridors, not every asset worldwide."],
+      ["Watershed stress", "WRI Aqueduct 4.0 scores indicate local baseline water stress around each site from low to extremely high, or arid / low-use where applicable."],
+    ], [["What's near me", "near.html"], ["AI campuses from space", "satellite.html"], ["What runs here?", "what-runs-here.html"], ["Open data", "data.html"]]],
+    ai: [".dc-ai", "Understanding frontier AI campuses", [
+      ["Why campuses reach gigawatts", "Large training clusters link tens or hundreds of thousands of accelerators in one campus, driving 100 MW to 2.8 GW loads, 345–500 kV substations, and direct-to-chip liquid cooling."],
+      ["Epoch AI confidence tiers", "Owner, user, power, and H100-equivalent figures carry confirmed, likely, or speculative labels based on satellite imagery, permits, and public disclosures."],
+      ["Shell vs. silicon capex", "Typical 2026 cost guides place the building, power, and cooling shell around $10–15M/MW, while high-density AI chips often add $25–35M/MW on top."],
+    ], [["3D Campus Builder", "campus-3d.html"], ["AI campuses from space", "satellite.html"], ["Build pipeline", "pipeline.html"], ["How AI is trained", "learn-training.html"], ["Cooling and water", "learn-cooling.html"]]],
+    places: [".dc-places", "Why data centers cluster where they do", [
+      ["Low-latency metro hubs", "Markets like Northern Virginia, Dallas, Silicon Valley, Frankfurt, London, Dublin, Singapore/Johor, and Tokyo anchor cloud regions and carrier exchanges near users."],
+      ["Gigawatt power corridors", "Frontier AI training sites increasingly expand into rural corridors across Wisconsin, Louisiana, Texas, Indiana, Ohio, and the Nordics where land and bulk power align."],
+      ["Local context per market", "Every country, U.S. state, and county page pairs its mapped sites and top operators with local grid mix, electricity prices, and county proposals."],
+    ], [["Where data centers go", "learn-siting.html"], ["What's near me", "near.html"], ["Proposed projects", "projects.html"], ["Noise and heat", "neighbors.html"]]],
+    pipeline: [".dc-pipeline", "From proposal to energized megawatts", [
+      ["The physical critical path", "New capacity moves through land control and county rezoning, 3–7 year utility interconnection and transformer queues, shell construction, and phased rack bring-up."],
+      ["Committed vs. ceiling MW", "Reported planned totals reflect master-plan ceilings or multi-year builds; early phases often energize years before a campus reaches peak nameplate draw."],
+      ["Tracking schedule risk", "Cross-check projected energization dates against permitting votes, grid studies, moratoriums, and local reporting updated daily in News and Projects."],
+    ], [["Proposed projects", "projects.html"], ["Data center news", "news.html"], ["Power and the grid", "learn-power.html"], ["Calculators", "calculators.html"]]],
+    projects: [".dc-projects", "How proposed U.S. projects are compiled", [
+      ["Local public record signals", "Daily updates aggregate county reporting on planning commission dockets, tax-abatement votes, water and sewer agreements, utility resource plans, and moratoriums."],
+      ["Reported vs. verified status", "Investment dollars, MW, and acreage reflect what local news stories name; projects frequently resize, split into phases, or pause before groundbreaking."],
+      ["Checking impact nearby", "Residents, planners, and reporters can inspect existing mapped sites near any U.S. ZIP code, review acoustic and heat basics, and compare policy arguments."],
+    ], [["What's near me", "near.html"], ["Noise and heat", "neighbors.html"], ["The debate", "debate.html"], ["Data center news", "news.html"]]],
+    news: [".dc-news", "How news coverage is organized", [
+      ["Topic classification", "Headlines collected through GDELT are tagged across approvals, votes and hearings, opposition, pauses or moratoriums, power deals, water use, and new builds."],
+      ["Filter by state or operator", "Narrow coverage to a U.S. state or major operator to follow regional permitting patterns, utility tariffs, and campus expansion milestones."],
+      ["Verify primary filings", "Headlines link straight to their publishers. Pair news items with Epoch AI timelines, county project logs, and official utility or zoning filings before citing figures."],
+    ], [["Proposed projects", "projects.html"], ["Build pipeline", "pipeline.html"], ["Command Center", "command.html"], ["The debate", "debate.html"]]],
+    compare: [".dc-compare", "Reading side-by-side comparisons fairly", [
+      ["Power basis matters", "IT equipment load excludes cooling and electrical losses (PUE). Power figures appear only for Epoch AI frontier campuses; blank or dash entries mean unstated, not zero."],
+      ["Footprint vs. parcel area", "OpenStreetMap building footprint (m²) measures mapped hall structures rather than total land acreage, setbacks, substation yards, or future expansion pads."],
+      ["Grid context is regional", "Low-carbon share, largest generation source, and industrial ¢/kWh prices come from U.S. state (EIA) or country (Ember) baselines rather than site-specific power contracts."],
+    ], [["Methodology", "methodology.html"], ["Calculators", "calculators.html"], ["Power and the grid", "learn-power.html"], ["Open data", "data.html"]]],
+    models: [".ai-models", "What training compute means physically", [
+      ["Reading the FLOP curve", "Standard pretraining compute scales roughly as 6 × parameters × tokens, turning directly into GPU-months, rack power density, and megawatt-hours of electricity."],
+      ["Why campuses keep growing", "Since 2010, frontier training compute has grown roughly 4–5× per year, driving dedicated campuses built around liquid cooling and synchronous high-speed fabrics."],
+      ["Training vs. inference", "One-time training runs dominate headlines, while serving daily user prompts and reasoning models consumes a rapidly rising share of continuous fleet power."],
+    ], [["How AI is trained", "learn-training.html"], ["Training vs. answering", "learn-answering.html"], ["Energy per answer", "learn-energy-per-answer.html"], ["Calculators", "calculators.html"]]],
+    chips: [".ai-chips", "Three specs that drive hall design", [
+      ["Tensor throughput (FP8/BF16)", "Higher matrix compute per watt dictates how many H100-equivalents fit inside a fixed utility interconnection and power envelope."],
+      ["HBM memory & bandwidth", "Model size and serving speed hinge on high-bandwidth memory capacity and TB/s transfer rates across chip-to-chip links inside each rack."],
+      ["Thermal envelope (TDP)", "Rising chip and rack power pushes operators past air cooling limits into direct-to-chip cold plates, coolant distribution units (CDUs), and rear-door exchangers."],
+    ], [["AI chips, explained", "learn-chips.html"], ["Inside a data center", "inside.html"], ["Field guide", "field-guide.html"], ["3D Campus Builder", "campus-3d.html"]]],
+    compute: [".ai-compute", "How global AI compute is tracked", [
+      ["H100-equivalent yardstick", "Fleets spanning different chip generations are normalized into NVIDIA H100-equivalents so owners, clouds, and countries can be compared on one scale."],
+      ["Supply-chain constraints", "Realized capacity depends on leading-edge foundry wafers, advanced packaging (CoWoS), HBM stacks, high-voltage transformers, and grid interconnection queues."],
+      ["Owner vs. host location", "Companies owning compute often lease halls from colocation providers across jurisdictions, while trade and export-control rules shape where chips ship."],
+    ], [["AI campuses", "ai.html"], ["Companies", "companies.html"], ["AI chips", "chips.html"], ["AI models", "models.html"]]],
+  };
+  function editorialGuides() {
+    if (document.querySelector(".dc-page-guide")) return;
+    const g = PAGE_GUIDES[page(location.pathname)];
+    if (!g) return;
+    const [sel, heading, cards, links] = g;
+    const mount = document.querySelector(sel);
+    if (!mount) return;
+    const wrap = mount.closest(".wrap") || mount.parentElement;
+    if (!wrap) return;
+    const sec = document.createElement("section");
+    sec.className = "dc-page-guide";
+    sec.setAttribute("aria-label", heading);
+    sec.innerHTML =
+      "<h2>" + esc(heading) + "</h2>" +
+      '<div class="dc-pg-grid">' +
+      cards.map(([t, p]) => '<article class="dc-pg-card"><h3>' + esc(t) + "</h3><p>" + esc(p) + "</p></article>").join("") +
+      "</div>" +
+      '<nav class="dc-pg-links" aria-label="Related guides and data">' +
+      links.map(([t, u]) => '<a href="' + esc(u) + '">' + esc(t) + " →</a>").join("") +
+      "</nav>";
+    wrap.appendChild(sec);
+    if (window.dcT) document.dispatchEvent(new CustomEvent("dc:translate"));
   }
   function boot() {
     const sb = document.querySelector("main > .hero + .band .dc-stats"); if (sb) sb.closest(".band").classList.add("dc-stats-band");
@@ -372,12 +511,13 @@
     quickSearch();
     wirePopoverSync();
     contactEnhancements();
+    editorialGuides();
     const img = document.querySelector(".top .brand img");
     if (!img) return;
     img.alt = "ODC Matrix";
     const sharp = new Image();
-    sharp.onload = () => { img.removeAttribute("srcset"); img.src = sharp.src; };
-    sharp.src = root() + "brand/logo.svg";
+    sharp.onload = () => { img.removeAttribute("srcset"); img.width = 806; img.height = 94; img.src = sharp.src; };
+    sharp.src = root() + "brand/logo.svg?v=matrix-fold-2";
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

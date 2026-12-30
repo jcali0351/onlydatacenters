@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "data", "site")
-UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com; photos of data centers)"
+UA = "OnlyDataCentersBuilder/1.0 (https://odcmatrix.com; photos of data centers)"
 API = "https://commons.wikimedia.org/w/api.php?"
 FREE = re.compile(r"^(cc0|public domain|pd|pdm|cc by(-sa)? \d|cc-by(-sa)?-\d|cc by(-sa)?$)", re.I)
 DC = re.compile(r"data ?cent(er|re)s?|datacent(er|re|rum|ret)|rechenzentrum|centre de donn|centro de (datos|dados|procesamiento)|centro dati|datasenter|datakeskus|"

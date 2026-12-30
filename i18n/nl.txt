@@ -494,3 +494,11 @@ die bekijken wat in de buurt draait of gepland staat
 Studenten & bouwers
 die leren hoe datacenters werken van onderstation tot rack
 Gratis, open en onderbouwd met openbare bronnen.
+Locaties vergelijken
+Gidsen en tools
+Faciliteiten
+Snelle vergelijkingen
+Vergelijkingslink kopiëren
+CSV downloaden
+Opslaan in mijn vergelijking
+U bekijkt een gedeelde vergelijking.

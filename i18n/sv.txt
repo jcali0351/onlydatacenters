@@ -494,3 +494,11 @@ som kollar vad som körs eller planeras i närheten
 Studenter & byggare
 som lär sig hur datacenter fungerar från ställverk till rack
 Gratis, öppet och källbelagt med offentliga data.
+Jämför anläggningar
+Guider och verktyg
+Anläggningar
+Snabbjämförelser
+Kopiera jämförelselänk
+Ladda ner CSV
+Spara i min jämförelse
+Visar en delad jämförelse.

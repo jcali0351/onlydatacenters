@@ -511,3 +511,12 @@ checking what operates or is proposed nearby
 Students & builders
 learning how data centers work from substation to rack
 Free, open, and cited to public sources.
+// ---- navigation, search & comparison
+Compare sites
+Guides & tools
+Facilities
+Quick comparisons
+Copy comparison link
+Download CSV
+Save to my comparison
+Viewing a shared comparison.

@@ -98,7 +98,7 @@
   }
   if (!O.deploy) { window.ODC_DONE = true; return; }
   await deploy("ODC Matrix: the logo");
-  const host = "https://onlydatacenters.tenshisystems.com/";
+  const host = (typeof location !== "undefined" && /^https?:/.test(location.origin) && !/cms\.tenshisystems\.com/i.test(location.host) ? location.origin : "https://odcmatrix.com") + "/";
   let about = "";   // usually blocked across domains: then set tc-default-image by hand from the live about.html
   try { about = await (await fetch(host + "about.html?x=" + Date.now(), { cache: "no-store" })).text(); } catch (e) {}
   const m = about.match(/<main[\s\S]*?<img[^>]+src="([^"]*media\/[^"]+)"/);

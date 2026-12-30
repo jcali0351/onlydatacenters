@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw", "photos")
-UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com)"
+UA = "OnlyDataCentersBuilder/1.0 (https://odcmatrix.com)"
 API = "https://commons.wikimedia.org/w/api.php?"
 
 TOPICS = {

@@ -1,4 +1,4 @@
-#study{width:min(94%,1480px);margin:auto;padding:35px 0 72px;min-height:82vh}
+#study{width:var(--mx-col,min(1440px,88.334%));margin:auto;padding:35px 0 72px;min-height:82vh}
 .w4-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin:8px 0 32px}
 .w4-head h1{font-size:clamp(35px,4.7vw,64px);font-weight:640;line-height:1.07;letter-spacing:-.052em;margin:10px 0 0}
 .w4-head p{max-width:46ch;font-size:16px;color:var(--dim);margin:0}
@@ -78,7 +78,7 @@
   .wb-stats>div{padding:13px;min-height:78px;border-bottom:1px solid var(--rule)}
   .wb-stats>div:nth-child(even){border-inline-end:0}
   .wb-stats>div:last-child:nth-child(odd){grid-column:1/-1}
-  #study{padding:24px 0 54px;width:92%}
+  #study{padding:24px 0 54px}
   .w4-head{margin-bottom:20px}
   .wb-bar{gap:6px}
   .wb-bar button{flex-grow:1}

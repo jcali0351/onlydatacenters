@@ -101,7 +101,7 @@ def forum(channel='',q:str=Query('',max_length=96)):
     <meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence forum | ODC Matrix</title>
     <meta name="description" content="Discuss data center engineering, planning records, operations and careers. Read the evidence, search four channels and contribute a moderated reply.">
     <link rel="canonical" href="https://odcmatrix.com/forum{'/'+channel if channel else ''}">
-    <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css?v=discussions2">
+    <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css?v=discussions3">
     <script defer src="/forum-assets/forum.js?v=discussions2"></script></head><body>
     @@BUSBAR@@
     <main>

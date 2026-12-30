@@ -4,8 +4,8 @@ Conduit shipped on 30 December 2026 at `f0f66ae`. This revision includes the cur
 
 ## What to retain
 
-- Use **Tenshi Systems** alone for the organization credit. The two engineering footer templates live in `intelligence/wave3/wave3/__init__.py` and `intelligence/wave4/wave4/template.html`. The isolated credit change is `5e12f4d`. Keep the organization credit if reverting the rest of this feature.
-- The destination list is in `intelligence/conduit/registry.py`. It contains 68 destinations plus the home link. The same header runs on the site, engineering pages, Studio, careers and forum. No held routes were added. Do not promote the broader staging branch.
+- Every page ends with "© 2027 · Design by Tenshi Systems", linked to tenshisystems.com, and names no one else. The two engineering footer templates live in `intelligence/wave3/wave3/__init__.py` and `intelligence/wave4/wave4/template.html`. The isolated credit change is `5e12f4d`. Keep the organization credit if reverting the rest of this feature.
+- The destination list is in `intelligence/conduit/registry.py`. It contains 68 destinations. `LINKS` in the same file adds Home (first) and Contact (last) to the desktop and phone menus and to search. Keep both. The same header runs on the site, engineering pages, Studio, careers and forum. No held routes were added. Do not promote the broader staging branch.
 - The published footprint is under `cms/`, `data/site/ai/`, `i18n/`, `intelligence/`, `static/` and `tools/`. For the exact path list run `git diff --name-status f509279 HEAD` on this branch.
 - Keep all 65 drawings and the Batch 3 manifest byte-identical to `a8da50f`. There are 12 navigation previews, 47 catalog topics, four supplementary drawings and two silicon drawings. Keep the silicon page out of navigation until it ships. Use the inline renderer and preserve the film and photograph credits. Equipment films and cutaways are class illustrations. They do not increase the licensed product photo count.
 

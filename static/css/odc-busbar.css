@@ -54,8 +54,8 @@ html body #odc-busbar{position:sticky;top:0;z-index:1010;background:var(--odc-gl
 #odc-busbar .odc-channel{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:49px;padding:0 9px;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:600}
 #odc-busbar .odc-channel i{color:var(--odc-soft);font:500 10.5px/1 var(--odc-mono);letter-spacing:.04em}
 #odc-busbar .odc-channel:is(:hover,[aria-expanded=true]){background:var(--odc-hover)}
-#odc-busbar .odc-channel:is([data-active],[aria-expanded=true]) :is(i,span),#odc-busbar .odc-channel[data-active]{color:var(--odc-on)}
-#odc-busbar .odc-channel:is([data-active],[aria-expanded=true])::before{content:"";position:absolute;inset:auto 6px 0;height:2px;background:var(--odc-on);box-shadow:0 0 10px #5edfff55}
+#odc-busbar .odc-channel:is([data-active],[aria-current],[aria-expanded=true]) :is(i,span),#odc-busbar .odc-channel:is([data-active],[aria-current]){color:var(--odc-on)}
+#odc-busbar .odc-channel:is([data-active],[aria-current],[aria-expanded=true])::before{content:"";position:absolute;inset:auto 6px 0;height:2px;background:var(--odc-on);box-shadow:0 0 10px #5edfff55}
 #odc-busbar .odc-channel[data-active]::after{content:"";position:absolute;inset:auto auto 0 0;width:30%;background:linear-gradient(90deg,transparent,#fff,transparent);height:2px}
 #odc-busbar .odc-channel:focus-visible{outline-offset:-4px!important}
 #odc-busbar .odc-search{display:flex;gap:9px;align-items:center;flex:none;height:35px;border:1px solid var(--odc-rule);border-radius:18px;background:var(--odc-pane);padding-inline:13px;color:var(--odc-soft);font-size:12px;white-space:nowrap}
@@ -89,6 +89,8 @@ html[data-theme=dark] #odc-busbar .odc-theme span:first-child,html[data-theme=li
 #odc-busbar .dc-lang .dc-lang-list{position:absolute;display:grid;gap:2px;grid-template-columns:1fr 1fr;inset-block-start:calc(100% + 8px);inset-inline-end:0;z-index:20;padding:8px;background:var(--odc-bg);border:1px solid var(--odc-rule);border-radius:8px;box-shadow:var(--odc-shadow);max-height:65dvh;overflow:auto;min-width:234px}
 #odc-busbar .dc-lang .dc-lang-list button{font:500 14px/1.3 var(--odc-sans);text-align:start;padding:9px 12px}
 #odc-busbar .dc-lang .dc-lang-list button[aria-current=true]{color:var(--odc-on);background:var(--odc-hover)}
+#odc-busbar .dc-lang .dc-lang-list[hidden]{display:none}
+#odc-busbar .dc-lang .odc-language-note{grid-column:1/-1;padding:9px 12px 5px;border-top:1px solid var(--odc-rule);color:var(--odc-soft);font:12px/1.45 var(--odc-sans)}
 html[dir=rtl] #odc-busbar .odc-preferences{right:auto;left:10px}
 html[dir=rtl] #odc-busbar :is(.odc-brand,.odc-search kbd){direction:ltr}
 html body .odc-switchboard[popover]{position:fixed;inset:calc(var(--odc-top) + 8px) 16px auto;max-width:1280px;width:calc(100% - 32px);margin:0 auto;max-height:calc(100dvh - var(--odc-top) - 26px);overflow:auto;overscroll-behavior:contain;box-shadow:var(--odc-shadow);background:var(--odc-bg);border:1px solid var(--odc-rule);border-radius:10px;color:var(--odc-ink)}
@@ -187,13 +189,13 @@ html body .odc-ui:not(:popover-open)[popover],html body .odc-ui .odc-preferences
 }
 @media (max-width:920px){
   html:root{--odc-top:54px;--odc-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
-  html body .odc-ui.odc-thumb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--odc-glass);border-top:1px solid var(--odc-rule);position:fixed;inset:auto 0 0;z-index:1009;height:var(--odc-bottom);padding:0 4px env(safe-area-inset-bottom,0px);box-shadow:0 -4px 20px #00152926;backdrop-filter:blur(12px)}
-  html body .odc-thumb .odc-channel{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;gap:5px;min-height:56px;font-size:11px;font-weight:580;line-height:1.15;color:var(--odc-soft);overflow-wrap:anywhere}
+  html body .odc-ui.odc-thumb{display:flex;gap:0;background:var(--odc-glass);border-top:1px solid var(--odc-rule);position:fixed;inset:auto 0 0;z-index:1009;height:var(--odc-bottom);padding:0 4px env(safe-area-inset-bottom,0px);box-shadow:0 -4px 20px #00152926;backdrop-filter:blur(12px)}
+  html body .odc-thumb .odc-channel{flex:1 1 auto;min-width:40px;padding-inline:1px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;gap:5px;min-height:56px;font-size:11px;font-weight:580;line-height:1.15;color:var(--odc-soft);overflow-wrap:anywhere}
   html body .odc-thumb .odc-channel span{overflow-wrap:anywhere}
   html body .odc-thumb .odc-channel svg{width:20px;height:20px}
-  html body .odc-thumb .odc-channel[data-active],html body .odc-thumb .odc-channel[aria-expanded=true]{color:var(--odc-on)}
+  html body .odc-thumb .odc-channel:is([data-active],[aria-current],[aria-expanded=true]){color:var(--odc-on)}
   html body .odc-thumb .odc-channel[aria-expanded=true]{background:var(--odc-hover)}
-  html body .odc-thumb .odc-channel[data-active]::before{content:"";position:absolute;top:0;width:36px;height:2px;background:currentColor}
+  html body .odc-thumb .odc-channel:is([data-active],[aria-current])::before{content:"";position:absolute;top:0;width:36px;height:2px;background:currentColor}
   #odc-busbar .odc-rail .odc-row,#odc-busbar[data-chrome=compact] .odc-rail .odc-row{min-height:53px;gap:5px}
   #odc-busbar .odc-channels,#odc-busbar .odc-sector,#odc-busbar .odc-strip,#odc-busbar .odc-search kbd:last-child{display:none}
   #odc-busbar .odc-settings,#odc-busbar .odc-mobile-theme{display:flex}
@@ -237,9 +239,11 @@ html body .odc-ui:not(:popover-open)[popover],html body .odc-ui .odc-preferences
   #odc-busbar .odc-brand,#odc-busbar[data-chrome=compact] .odc-brand{font-size:12px}
   #odc-busbar .odc-search kbd{display:none}
   #odc-busbar .odc-mobile-theme button{padding-inline:1px}
-  html body .odc-thumb .odc-channel{font-size:10px}
+  html body .odc-thumb .odc-channel{font-size:10px;min-width:32px;padding-inline:0}
 }
 /* One accent travels from each channel into its own panel and drawing. */
+:where(.odc-channel){--beam:#5ce3ff}
+html[data-theme=light] :where(.odc-direct){--beam:#006c90}
 :where(.odc-channel,.odc-switchboard)[data-channel="01"]{--beam:#5ce3ff}
 :where(.odc-channel,.odc-switchboard)[data-channel="02"]{--beam:#57edce}
 :where(.odc-channel,.odc-switchboard)[data-channel="03"]{--beam:#b7a1ff}
@@ -457,7 +461,7 @@ html body .odc-trace>.screen{margin:0;min-width:0;min-height:215px;height:auto}
 html body .odc-trace>p.fine{margin:10px 0 0;max-width:100%}
 html body main figure.odc-video {
   display:grid;isolation:isolate;grid-template-columns:minmax(240px,1fr) minmax(260px,.94fr);
-  width:min(1120px,100%);margin:clamp(22px,3vw,44px) auto;gap:0;align-items:stretch;
+  width:100%;margin:clamp(22px,3vw,44px) auto;gap:0;align-items:stretch;
   padding:0;overflow:hidden;position:relative;border-radius:10px;
   background:var(--odc-pane);color:var(--odc-ink);border:1px solid var(--odc-rule);
   font:500 15px/1.5 var(--odc-sans);text-align:start;letter-spacing:normal
@@ -516,7 +520,8 @@ html body .odc-video select.odc-film-name{min-width:0;max-width:100%;flex:0 0 au
 html body .odc-instruments .odc-video:not(.odc-chaptered) select{max-width:55%}
 html body main:has(.strip8){padding-block-start:24px}
 html body main>.strip8{margin-top:0}
-html body main>.odc-video{max-width:min(1120px,calc(100% - 32px))}
+/* Films fill the page column, so they start under the logo. These two pages have a full-width main. */
+html body main:is(.careers-board,.studio-home)>figure.odc-video{width:var(--mx-col)}
 @media(max-width:970px){
   html body .odc-instruments,html body .odc-instruments.odc-directory{grid-template-columns:1fr}
   html body .odc-instruments figure.odc-video{grid-template-columns:minmax(280px,1fr) minmax(210px,.75fr)}
@@ -767,7 +772,7 @@ main>.odc-forum-film::before{
   content:"";z-index:-1;background:linear-gradient(90deg,#05152afc,#071b30f2 30%,#051b3488 75%,#07111f50)
 }
 main>.odc-forum-film .odc-play{
-  display:inline-flex;gap:9px;align-items:center;justify-content:center;position:absolute;inset:auto max(4.5%,(100% - 1220px)/2) 16px auto;
+  display:inline-flex;gap:9px;align-items:center;justify-content:center;position:absolute;inset-block:auto 16px;inset-inline:auto calc((100% - var(--mx-col,min(1220px,91%)))/2);
   font:600 13px/1.2 var(--odc-sans);background:#07111fe8;color:#fff;border:1px solid #92d6ff85;padding:9px 15px
 }
 main>.odc-forum-film .odc-play[hidden]{display:none}

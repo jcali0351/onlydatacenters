@@ -8,7 +8,7 @@ from html import escape, unescape
 from pathlib import Path
 import re
 
-from .registry import CHANNELS, ENGINE, ROUTES
+from .registry import CHANNELS, ENGINE, LINKS, ROUTES
 
 PACKAGE = Path(__file__).resolve().parent
 ROOT = PACKAGE.parents[1]
@@ -18,7 +18,7 @@ if not HEADER.exists():
 
 ORIGIN = "https://odcmatrix.com"
 CARD = ORIGIN + "/media/odc-matrix-card-f76409.png"
-REV = "conduit-3"
+REV = "conduit-4"
 
 # This small script runs before paint, including under the forum's self-only CSP.
 HEAD = f"""<script src="/static/js/odc-preferences.js?v={REV}"></script>
@@ -33,6 +33,10 @@ ICONS = (
     'M3 9l9-6 9 6H3ZM6 12v6m6-6v6m6-6v6M3 21h18',
     'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10',
 )
+LINK_ICONS = {
+    "/": 'M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6',
+    "/contact.html": 'M3 5h18v14H3ZM3 6l9 7 9-7',
+}
 
 def normalized(path):
     if path.endswith("/index.html"):
@@ -60,13 +64,23 @@ def bus(path):
     return "01", CHANNELS[0][0]
 
 
+def drawing(icon):
+    return (f'<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" '
+            f'fill="none" stroke="currentColor" stroke-linejoin="round" '
+            f'stroke-linecap="round" stroke-width="1.6"><path d="{icon}"/></svg>')
+
+
+def link(target, path, mobile=False):
+    current = ' aria-current="page"' if target == path else ''
+    glyph = drawing(LINK_ICONS[target]) if mobile else ''
+    return (f'<a class="odc-channel odc-direct" href="{target}"{current}>'
+            f'{glyph}<span>{LINKS[target]}</span></a>')
+
+
 def channel(number, name, active, mobile=False):
     current = ' data-active="true"' if number == active else ''
     if mobile:
-        icon = ICONS[int(number) - 1]
-        glyph = (f'<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" '
-                 f'fill="none" stroke="currentColor" stroke-linejoin="round" '
-                 f'stroke-linecap="round" stroke-width="1.6"><path d="{icon}"/></svg>')
+        glyph = drawing(ICONS[int(number) - 1])
         if number == "03":
             name = "Sims"
         if number == "05":
@@ -107,30 +121,35 @@ def board(number, name, question, groups, path):
 
 
 @lru_cache(maxsize=160)
-def _bar(path, sector, chrome, localized):
+def _bar(path, sector, chrome):
     active, name = bus(sector)
-    buttons, thumb, boards = [], [], []
+    # Home and Contact mark themselves instead of a channel.
+    marked = None if path in LINKS else active
+    buttons, thumb, boards = [link("/", path)], [link("/", path, True)], []
     for idx, (label, question, groups) in enumerate(CHANNELS, 1):
         number = f"{idx:02}"
-        buttons.append(channel(number, label, active))
-        thumb.append(channel(number, label, active, True))
+        buttons.append(channel(number, label, marked))
+        thumb.append(channel(number, label, marked, True))
         boards.append(board(number, label, question, groups, path))
+    buttons.append(link("/contact.html", path))
+    thumb.append(link("/contact.html", path, True))
     values = dict(ACTIVE=active, NAME=escape(name), CHROME=chrome,
                   HOME=' aria-current="page"' if path == "/" else "",
-                  LANGUAGE='<div class="odc-language"></div>' if localized else "",
+                  LANGUAGE='<div class="odc-language"></div>',
                   BUTTONS=''.join(buttons), THUMB=''.join(thumb), PANELS=''.join(boards))
     return re.sub(r'@@(\w+)@@', lambda m: values[m[1]], HEADER.read_text(encoding="utf8"))
 
 
-def bar(path, localized=False):
+def bar(path):
     if path.endswith('/index.html'):
         path = path[:-10]
     chrome = "compact" if path in {"/studio/engineer.html", "/studio/arcade.html"} else "full"
-    return _bar(path if path in ROUTES or path == '/' else '', normalized(path), chrome, localized)
+    return _bar(path if path in ROUTES or path in LINKS else '', normalized(path), chrome)
 
 
-def head(path):
-    extra = ""
+def head(path, localized=False):
+    # Site pages translate themselves. Everywhere else the menu needs its own language choice.
+    extra = "" if localized else f'<script defer src="/static/js/odc-language.js?v={REV}"></script>'
     if path in ("/tech/teardown", "/sim/800v-sst"):
         extra += f'<script defer src="/static/js/odc-thermal.js?v={REV}"></script>'
     if path.startswith("/tech/hardware/") and path != "/tech/hardware/compare":

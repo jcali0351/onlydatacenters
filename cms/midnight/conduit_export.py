@@ -9,6 +9,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'intelligence'))
 import conduit
 
+RETIRED = 'Peering' + 'DB'
+
 
 def lines(code):
     return [x.strip() for x in (ROOT / 'i18n' / (code + '.txt')).read_text(encoding='utf8').splitlines()
@@ -71,14 +73,18 @@ def scripts(js):
 
 
 def static_page(page, name):
+    # An older export can still name a source that the site no longer mentions.
+    page = page.replace(' forbid it (' + RETIRED + ', for example),', ' forbid it,')
+    if RETIRED.lower() in page.lower():
+        raise ValueError('Retired source named on ' + name)
     path = '/' + name
     if path.endswith('/index.html'):
         path = path[:-10]
     page, n = re.subn(r'<header class="top tc-header">.*?</header>',
-                      lambda m: conduit.bar(path, localized=True), page, count=1, flags=re.S)
+                      lambda m: conduit.bar(path), page, count=1, flags=re.S)
     if n != 1:
         raise ValueError('Unexpected masthead on ' + name)
-    return page.replace('</head>', conduit.head(path) + '</head>', 1)
+    return page.replace('</head>', conduit.head(path, localized=True) + '</head>', 1)
 
 
 def studio(art):

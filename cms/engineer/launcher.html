@@ -6,7 +6,7 @@
 @font-face{font-family:Inter;src:url(Preview/fonts/inter.woff2);font-display:swap;font-weight:100 900}
 *{box-sizing:border-box}
 html{color-scheme:dark;background:#060e1b;color:white;font:16px Inter,system-ui,sans-serif}
-body,h1,h2,p{margin:0}body{--g:clamp(18px,5.3vw,90px);max-width:1650px;margin:auto}
+body,h1,h2,p{margin:0}body{--g:calc((100% - var(--mx-col,88.334%))/2);max-width:1650px;margin:auto}
 header,section>div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{padding:25px var(--g);border-bottom:1px solid #20354c}
 header img{width:min(182px,43vw);height:auto}
@@ -44,7 +44,7 @@ footer{border-top:1px solid #20354c;margin-top:10px}
 </style></head>
 <body>
 <header><img src="release/brand/logo.svg" alt="ODC Matrix"><a href="Model-library.html">Model library ↗</a></header>
-<main>
+<main class="studio-home">
 <h1>Choose your mode</h1>
 <nav aria-label="Choose your mode">
 <a href="ODC-Matrix-Campaign.html"><span class="image"><img src="scene-campus.jpg" alt=""></span>
@@ -67,5 +67,5 @@ footer{border-top:1px solid #20354c;margin-top:10px}
 <li><a href="Meet-the-district.html#engineer"><div><img src="scene-engineer.jpg" alt=""></div><strong>Work the floor</strong><span>Press C for your profile or I to inspect equipment.</span></a></li>
 <li><a href="Meet-the-district.html#trailer"><div><img src="scene-trailer.jpg" alt=""></div><strong>The night crew</strong><span>Watch the finale. Contains spoilers.</span></a></li>
 </ul></section></main>
-<footer><span>Offline preview &nbsp;·&nbsp; Progress saves in this browser.</span><a href="Meet-the-district.html#patrol">Visit the district →</a></footer>
+<footer><span>Offline preview &nbsp;·&nbsp; Progress saves in this browser.</span><span class="made">© 2027 · Design by <a href="https://tenshisystems.com/">Tenshi Systems</a></span><a href="Meet-the-district.html#patrol">Visit the district →</a></footer>
 </body></html>

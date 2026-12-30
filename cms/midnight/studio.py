@@ -181,6 +181,9 @@ arc=one(arc,'>Play campaign</button>','>Arcade Mode</button>')
 # In the compact game HUD, keep the region label and use the same animated mark.
 arc,n=re.subn(r'(<div class="ee-brand">)<svg .*?</svg>',r'\1<img class="ee-current" alt="" src="brand/mark.svg">',arc)
 assert n==1
+# The game fills the page, so its opening panel carries the footer credit.
+arc=one(arc,'"Start with two neighborhood lots","ee-quiet")+',"""\"Start with two neighborhood lots\",\"ee-quiet\")+
+          '<p class="ee-credit">© 2027 · Design by <a href="https://tenshisystems.com/">Tenshi Systems</a></p>'+""")
 put("arcade.js",arc)
 css+="""
 html,body{background:#071729;color:#f1f7ff;margin:0}
@@ -188,6 +191,7 @@ html,body{background:#071729;color:#f1f7ff;margin:0}
 #arcade-nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0}
 #arcade-nav img{width:min(184px,42vw);height:auto;display:block}
 #arcade-nav a{color:#7dd3ff;font-weight:600;font-size:14px}#arcade-nav a:hover{color:white}
+.ee-credit{margin:14px 0 0;font-size:12px;color:#9eb8d3}.ee-credit a{color:#8fcfff}
 .stage-name{margin-right:auto;color:#b5cbe3;font-size:14px}
 @media(max-width:550px){.stage-name{display:none}}
 """

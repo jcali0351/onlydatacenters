@@ -17,7 +17,7 @@
       !['/twin','/intel/globe','/tools.html','/ai-hub.html','/forum'].includes(location.pathname)) {
     const style=document.createElement('link');
     style.rel='stylesheet';
-    style.href='/static/css/odc-heroes.css?v=1';
+    style.href='/static/css/odc-heroes.css?v=2';
     const films=document.createElement('script');
     films.src='/static/js/odc-heroes.js?v=1';
     document.head.append(style,films);
@@ -309,7 +309,7 @@
     svg.append(path.cloneNode());
     return svg;
   }
-  for (const button of all('.odc-channels .odc-channel',top)) {
+  for (const button of all('.odc-channels button.odc-channel',top)) {
     one('i',button).replaceChildren(glyph(channels[button.dataset.channel]));
   }
 
@@ -510,12 +510,13 @@
     return null;
   }
   const norm = s => String(s||'').toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').trim();
-  const excluded = s => /(?:^|[^a-z0-9])(?:pdb|nets|ix|peeringdb)(?:$|[^a-z0-9])/i.test(s);
+  const excluded = s => /(?:^|[^a-z0-9])(?:p(?:eering)?db|nets|ix)(?:$|[^a-z0-9])/i.test(s);
   const clean = v => typeof v==='string' && v.length>0 && !excluded(v);
   const slug = v => clean(v) && /^[a-zA-Z0-9_.-]{1,120}$/.test(v) && !/^\.{1,2}$/.test(v);
   const row=(name,section,href,keywords='')=>({name,section,href,keywords:norm([name,section,keywords].join(' '))});
   function tools() {
-    return [row('ODC Matrix','Home','/'),...all('.odc-banks a').map(a=>row(
+    const direct=(href,words) => row(one('.odc-direct[href="'+href+'"] span',top).textContent,'ODC Matrix',href,words);
+    return [direct('/','home start page'),direct('/contact.html','contact email message feedback help'),...all('.odc-banks a').map(a=>row(
       one('span',a).textContent,one('.odc-board-head strong',a.closest('.odc-switchboard')).textContent,
       a.getAttribute('href'),[a.pathname,a.dataset.public,a.dataset.engineer].join(' ')
     ))];
@@ -643,7 +644,7 @@
     e.preventDefault();
     e.stopImmediatePropagation();
     if (chord || key==='/') {showConsole();return;}
-    const button=mobile.matches ? one('.odc-thumb [data-active]') : one('[data-sector]');
+    const button=mobile.matches ? one('.odc-thumb [data-active]')||one('.odc-thumb button') : one('[data-sector]');
     button.focus({preventScroll:true});
     button.click();
   },true);

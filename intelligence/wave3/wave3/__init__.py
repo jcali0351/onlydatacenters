@@ -108,10 +108,10 @@ def html(page):
           <a href="{escape(s['source'])}">Documentation</a></article>""" for s in hw)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{pages[page]} | ODC Matrix</title><meta name="description" content="Explore {pages[page]} with public data, engineering assumptions and sources from ODC Matrix."><link rel="icon" href="data:,">
-<link rel="stylesheet" href="/wave3/style.css?v=39"></head><body>
+<link rel="stylesheet" href="/wave3/style.css?v=40"></head><body>
 @@BUSBAR@@
 <main>{ssr}</main>
-<footer><a href="/index.html">ODC Matrix ↗</a><span>Tenshi Systems</span>{library}</footer>
+<footer><a href="/index.html">ODC Matrix ↗</a><span class="made">© 2027 · Design by <a href="https://tenshisystems.com/">Tenshi Systems</a></span>{library}</footer>
 <div id="toast" role="status"></div><script id="data" type="application/json">{data}</script>{studio}<script src="/wave3/app.js?v=41"></script></body></html>"""
 def page_handler(path):
     def show():return HTMLResponse(engine(html(path),path))

@@ -5,10 +5,11 @@
     position:relative;isolation:isolate;box-sizing:border-box;overflow:hidden;
     display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
     gap:10px;min-height:clamp(172px,14vw,218px);
-    border:1px solid #28455d;border-radius:10px;
     background:#061528;color:#f7fbff;text-align:start;
+    /* The band runs to both edges of the window. The words start at the logo. */
+    border:0;border-radius:0;box-shadow:0 0 0 100vmax #061528;clip-path:inset(0 -100vmax);
     margin:0 0 clamp(18px,1.7vw,28px);
-    padding:clamp(20px,1.8vw,32px) clamp(24px,2.6vw,44px);
+    padding:clamp(20px,1.8vw,32px) 0;
   }
   html body main .odc-cinema[data-layout=article] {
     min-height:clamp(186px,18vw,286px);gap:14px;
@@ -21,6 +22,7 @@
     position:absolute;z-index:-2;inset:0;inset-inline-start:auto;
     width:69%;max-width:none;height:100%;max-height:none;margin:0;
     border:0;border-radius:0;object-fit:cover;object-position:center;pointer-events:none;
+    mask-image:linear-gradient(var(--cinema-fade),#000 84%,transparent);
   }
   html body main .odc-cinema[data-hero]::before {
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -52,7 +54,7 @@
     color:#d6e6f5!important;max-width:65ch;text-wrap:pretty;
   }
   html body main .odc-cinema[data-hero] button.odc-cinema__toggle {
-    position:absolute;inset-inline-end:14px;bottom:14px;z-index:1;
+    position:absolute;inset-inline-end:0;bottom:14px;z-index:1;
     display:grid;place-items:center;box-sizing:border-box;
     width:40px;height:40px;min-height:0;padding:0;margin:0;
     appearance:none;cursor:pointer;border:1px solid #f1f8ff80;border-radius:50%;
@@ -72,13 +74,13 @@
     margin:0;width:5px;height:14px;border:solid currentColor;border-width:0 3px;
   }
   html body main .odc-cinema[data-hero] button.odc-cinema__toggle[hidden] {display:none}
-  /* Trade some of the existing top gutter for the film on working tools. */
-  html body :is(main#study,main):has(> .odc-cinema[data-layout=tool]) {padding-top:clamp(14px,1.4vw,22px)}
-  html body main > .band:first-child:has(.odc-cinema) {padding-top:clamp(16px,2vw,32px)}
+  /* The band sits directly under the menu. */
+  html body :is(main#study,main):has(> .odc-cinema[data-layout=tool]) {padding-top:0}
+  html body main > .band:first-child:has(.odc-cinema) {padding-top:0}
 }
 @media screen and (max-width:840px) {
   html body main .odc-cinema[data-hero] {
-    padding:20px;min-height:166px;gap:8px;
+    padding:20px 0;min-height:166px;gap:8px;
   }
   html body main .odc-cinema[data-hero] > :is(div,h1,p) {width:68%}
   html body main .odc-cinema[data-hero]::before {
@@ -87,10 +89,12 @@
 }
 @media screen and (max-width:600px) {
   html body main .odc-cinema[data-hero] {
-    padding:18px 16px;min-height:166px;gap:10px;border-radius:8px;
+    padding:18px 0;min-height:166px;gap:10px;overflow:visible;
   }
   html body main .odc-cinema[data-layout=article] {min-height:190px;justify-content:flex-end}
-  html body main .odc-cinema[data-hero] .odc-cinema__film {width:100%;object-position:65% center}
+  /* The page gutter is 14px at this size. */
+  html body main .odc-cinema[data-hero] .odc-cinema__film {inset-inline:-14px;width:calc(100% + 28px);object-position:65% center;mask-image:none}
+  html body main .odc-cinema[data-hero]::before {inset-inline:-14px}
   html body main .odc-cinema[data-hero]::before {
     background:linear-gradient(0deg,#031125fa 0%,#06152899 62%,#06152812),
       linear-gradient(var(--cinema-fade),#061528cc,transparent 95%);
@@ -103,7 +107,7 @@
   html body main .odc-cinema[data-hero] :is(.dc-kicker,.w4-label,.eyebrow) {font-size:11px}
   html body main .odc-cinema[data-hero] > p:not(.dc-kicker) {width:100%;font-size:14px}
   html body main .odc-cinema[data-hero] button.odc-cinema__toggle {
-    inset-inline-end:9px;top:9px;bottom:auto;width:42px;height:42px;
+    inset-inline-end:0;top:9px;bottom:auto;width:42px;height:42px;
   }
 }
 @media print {

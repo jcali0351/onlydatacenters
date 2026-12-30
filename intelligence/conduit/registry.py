@@ -256,5 +256,7 @@ CHANNELS = [
         ]),
     ]),
 ]
+# These two pages sit at either end of the main menu, on every page.
+LINKS = {"/": "Home", "/contact.html": "Contact"}
 ROUTES = {d.path: d for _, _, groups in CHANNELS for _, links in groups for d in links}
 ENGINE = frozenset(path for path in ROUTES if not path.endswith((".html", "/")))

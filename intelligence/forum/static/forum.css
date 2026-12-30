@@ -1,6 +1,6 @@
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#071728;color:#f4f9ff;font:16px/1.55 Inter,system-ui,sans-serif;color-scheme:dark}
-.width{width:min(1220px,91%);margin-inline:auto}h1,h2,p{margin:0}h1,h2{letter-spacing:-.032em;line-height:1.14}h2{font-size:1.32rem}
+.width{width:var(--mx-col,min(1220px,91%));margin-inline:auto}h1,h2,p{margin:0}h1,h2{letter-spacing:-.032em;line-height:1.14}h2{font-size:1.32rem}
 p{color:#c6d9eb}a{color:#81d7ff;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}svg{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 header{background:#061629 url(/brand/grid.svg) center/auto 102px;border-bottom:1px solid #255270}
 header .width,header nav,nav a,.bar,.endbar,footer,.subject small,.exchange,.discussion>summary{display:flex;align-items:center}

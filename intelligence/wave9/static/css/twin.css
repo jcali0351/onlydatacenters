@@ -9,7 +9,7 @@
 .twin small{color:var(--accent)}
 #deck{position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 68px)}
 .hud,.axis,.readout,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.hud{padding:18px 26px;border-bottom:1px solid var(--rule)}
+.hud{padding:18px 24px;border-bottom:1px solid var(--rule)}
 .twin h1{font:600 clamp(27px,2.6vw,41px)/1.16 Inter,Arial,sans-serif;letter-spacing:-.045em}
 .tabs{display:flex;gap:4px}
 .hud button{padding:8px 16px}
@@ -60,6 +60,9 @@
 #rows button span{font-size:12px;margin-top:4px;color:var(--dim)}
 #methods{margin-top:8px;border-top:1px solid var(--rule)}
 #methods a{color:var(--accent);font-size:13px}
+/* Start the heading, timeline and totals under the logo. */
+.twin main{container-type:inline-size}
+@media(min-width:961px){.hud,.axis,#totals{padding-left:max(24px,calc((100cqw - min(1440px,88.334cqw))/2))}}
 @media(max-width:890px){
  .domains{display:none}
  .twin main{display:block}

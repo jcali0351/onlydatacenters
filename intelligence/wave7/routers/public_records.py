@@ -14,7 +14,7 @@ LETTERS='/legal/foia'
 ROUTES={EFFICIENCY:('Efficiency review','Check an annual energy and water balance against reporting indicators.'),PERMIT:('Air and sound','Model testing hours and move the receiver to compare sound levels.'),
         TERMS:('Development terms','Set ten draft conditions and compare their costs with a balanced case.'),
         FILES:('Project filings','Trace each application to a public record. A filing by itself does not establish ownership.'),
-        LETTERS:('Records request','Prepare a letter for a specific office. Your project description and dates stay in this browser.')}
+        LETTERS:('Records request','Draft a letter in this browser. Nothing is submitted to an agency.')}
 AIR=dict(it_mw=100,pue=1.25,gen_mw=3,redundancy='N+1',load_frac=1,test_hours=50,outage_hours=0,tier='Tier 2',
     attainment='Attainment',distance_ft=500,barrier_ft=0,fan_lwa=110,plant_lwc=120,generator_lwa=118,
     nox_g_kwh=None,co_g_kwh=None,pm25_g_kwh=None,retrofit_usd_per_kw=None,other_nox_tpy=0)
@@ -29,28 +29,52 @@ def read(table):
         return [dict(r) for r in db.execute('SELECT * FROM '+table+' WHERE record_status=? ORDER BY slug',
            ('study' if preview() else 'reviewed',))]
 
+def filing_rows():
+    """Limit the held preview to mapped source documents. No automatic ownership inference."""
+    from .wave7_legal import lessons
+    if lessons():
+        known={'filing-pjm':('EL26-67-000','https://www.ferc.gov/sites/default/files/2026-06/EL26-67-000.pdf'),
+               'filing-interconnection':('RM26-4','https://ferc.gov/rm26-4')}
+    else:
+        from ..scripts.seed_wave7 import dockets
+        permitted={'filing-ok','filing-ble','filing-la','filing-tx','filing-ferc','filing-report'}
+        known={r['slug']:(r['docket_id'],r['source_url']) for r in dockets() if r['slug'] in permitted}
+    rows=[]
+    for row in read('entity_docket_links'):
+        if known.get(row['slug'])!=(row['docket_id'],row['source_url']):
+            continue
+        if row['confidence_tier'] not in ('confirmed_filing','likely_linkage','unverified_applicant'):
+            continue
+        # The Louisiana brief addresses a proceeding, not proof of a named project applicant.
+        if row['slug']=='filing-la':
+            row=dict(row,confidence_tier='unverified_applicant',applicant=None)
+        rows.append(dict(row,parent_operator=None))
+    return rows
+
 def index():
-    from .wave7_legal import PAGES
+    from .wave7_legal import PAGES,lessons
     out=[[v,k] for k,v in PAGES.items()]+[[v[0],k] for k,v in ROUTES.items()]
-    out.extend([[x['project']+' · '+x['docket_id'],FILES+'#id='+x['slug']] for x in read('entity_docket_links')])
+    if not lessons():
+        out.extend([[x['project']+' · '+x['docket_id'],FILES+'#id='+x['slug']] for x in filing_rows()])
     out.extend([[label+' · condition '+str(i),TERMS+'#pillar='+str(i)] for i,label in enumerate(TITLE,1)])
     from .wave7_legal import catalog
     out.extend([[r['utility']+' · '+r['schedule'],'/legal/tariffs#utility='+k] for k,r in catalog().items()])
     out.extend([[r['code']+' · '+r['reference'],EFFICIENCY] for r in matrix()])
     out.extend([[r['plain_english_brief']+' · '+r['posture'],TERMS+'#pillar='+str(r['pillar'])] for r in read('ordinance_covenant_clauses')])
-    from .wave7_legal import lessons
     if lessons():out=[row for row in out if row[1].split('#')[0] not in ('/legal/dockets','/legal/tariffs','/legal/foia')]
     return out
 
 def documents(page):
     from .wave7_legal import preview
     if page==EFFICIENCY:return dict(metrics=METRICS,indicators=evaluate(METRICS),matrix=matrix())
-    if page==FILES:return dict(rows=read('entity_docket_links'))
+    if page==FILES:return dict(rows=filing_rows())
     if page==TERMS:return dict(rows=read('ordinance_covenant_clauses'),titles=TITLE)
     if page==LETTERS:
-        return dict(orders=[dict(code=r['slug'][8:],name=r['citation'],source=r['source_url'])
-            for r in read('statutory_regimes') if r['slug'].startswith('records-')],offices=list(m.REQUESTS),
-            projects=[dict(slug=x['slug'],project=x['project'],docket_id=x['docket_id']) for x in read('entity_docket_links')])
+        return dict(orders=[dict(code=r['slug'][8:],name=r['citation'],source=m.citation(r['source_url']),
+                    terms=' '.join(r[k] for k in ('response_rule','fee_rule','disclosure_rule') if r[k]))
+            for r in read('statutory_regimes') if r['slug'].startswith('records-') and r['regime_kind']=='records'],
+            offices=list(m.REQUESTS),checklists=m.REQUESTS,
+            projects=[dict(slug=x['slug'],project=x['project'],docket_id=x['docket_id']) for x in filing_rows()])
     return dict(assumptions=AIR,baseline=m.simulate_permit_physics(**AIR))
 
 @public_router.get('/api/v1/legal/covenants')
@@ -75,7 +99,7 @@ def simulate(page,data):
             if set(data)-{'choices','it_mw'}:raise ValueError()
             return m.evaluate_ordinance_covenants(data.get('choices','balanced'),data.get('it_mw',100),db=db,study=preview())
         if page==LETTERS:
-            # Only an agency and public region code can cross this boundary.
+            # Offline reference helper for text parity checks. No HTTP route is registered.
             if set(data)!={'code','agency'}:raise ValueError()
             return m.build_foia_request(m.clean(data['code']),m.clean(data['agency']),'[[project]]',db=db,
                    study=preview(),recipient='[[office]]',period='[[dates]]')
@@ -95,7 +119,7 @@ def post(page):
             raise HTTPException(422,'Check the case parameters and source coverage')
     return render
 
-for route,p in [('permit-physics',PERMIT),('covenants/assemble',TERMS),('foia/generate',LETTERS)]:
+for route,p in [('permit-physics',PERMIT),('covenants/assemble',TERMS)]:
     public_router.add_api_route('/api/v1/legal/'+route,post(p),methods=['POST'],name='study_'+route.replace('/','_'))
 
 def render(page):

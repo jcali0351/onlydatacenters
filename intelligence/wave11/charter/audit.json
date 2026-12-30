@@ -1,0 +1,1586 @@
+[
+  {
+    "host": "sustainability.dominionenergy.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "400960b6d54f7d37761405bf38ea0d9f9358dc836ae4afe7f0445516c9e5eb92",
+    "size": 13831372,
+    "kind": "tariff",
+    "slug": "va",
+    "seed_sha256": "6d5710222638b3996bee7f6ad07e1e3a31511dac24d597c608f7ea76fc28f7d8",
+    "disposition": "hold",
+    "scope": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "signals": {
+      "threshold_seen": false,
+      "seed_basis": "meter_mw",
+      "effective_on": "2027-01-01",
+      "date_seen": true,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "sustainability.dominionenergy.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "400960b6d54f7d37761405bf38ea0d9f9358dc836ae4afe7f0445516c9e5eb92",
+    "size": 13831372,
+    "kind": "docket",
+    "slug": "filing-va",
+    "seed_sha256": "7f0349363fa11f7acb8719dd65c64c288685d4193151e967245f73b78636f785",
+    "disposition": "hold",
+    "scope": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "signals": {
+      "docket_key_seen": false,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "news.duke-energy.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "c59ae961a4a078b886461a94b8ff472afdf82d1977fc36f163a3792536ee0d88",
+    "size": 34076,
+    "kind": "tariff",
+    "slug": "nc",
+    "seed_sha256": "f696fcd52e93ca6624165169eba3b887b8269e494c21bef18c51c647a6be8d69",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": "2027-01-01",
+      "date_seen": false,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "www.pacificpower.net",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "949e42ceb285362c6a585a4f6b5ac4f0e2fb37167fa85770b4729f846c8fa301",
+    "size": 586166,
+    "kind": "tariff",
+    "slug": "or",
+    "seed_sha256": "62fb0fe52a7ea30e6ff8725cce97a3c28cc11a3cb261d29678d7f0258c345fca",
+    "disposition": "hold",
+    "scope": [
+      1,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": "2027-01-01",
+      "date_seen": true,
+      "contract_words": true,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "s202.q4cdn.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "80745aead38692dd61d2496fb9e6563976755a1b0e69e5388da124ead6b5536b",
+    "size": 2810193,
+    "kind": "tariff",
+    "slug": "co",
+    "seed_sha256": "0d418c314b00d32f552449f4008217d96f1652b542e3ad36f6790820a1d588f8",
+    "disposition": "hold",
+    "scope": [
+      1,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "signals": {
+      "threshold_seen": false,
+      "seed_basis": "meter_mw",
+      "effective_on": "2027-01-08",
+      "date_seen": false,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "s202.q4cdn.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "80745aead38692dd61d2496fb9e6563976755a1b0e69e5388da124ead6b5536b",
+    "size": 2810193,
+    "kind": "tariff",
+    "slug": "mn",
+    "seed_sha256": "2c87dc4ed5ce40159cc3c50140efd2333c689259751293fea729b2d6c79ac4e2",
+    "disposition": "hold",
+    "scope": [
+      1,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "static.epb.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "6d19d071481ca4bb005d8ae0c42b5fb8c0ecc0de069fed48cdd5741d9a66a3ed",
+    "size": 113516,
+    "kind": "tariff",
+    "slug": "tva",
+    "seed_sha256": "9a0eb51622f1b12e6e92c0a02d477035aa4e7fb891c12841c007ba892e296841",
+    "disposition": "hold",
+    "scope": [
+      1,
+      10,
+      11,
+      12,
+      13
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": "2026-10-01",
+      "date_seen": true,
+      "contract_words": true,
+      "meter_words": true
+    }
+  },
+  {
+    "host": "www.aepohio.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "43a736cca26c033ec2c5762a00006364b68c56116ec9e858dfe6cf0bc93e28a3",
+    "size": 3349462,
+    "kind": "tariff",
+    "slug": "oh",
+    "seed_sha256": "9c92572a192c14bcbf1e42c9bf0a9bcee80cb825181202f5e64bbbbb78a8d629",
+    "disposition": "hold",
+    "scope": [
+      1,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": "2025-07-23",
+      "date_seen": false,
+      "contract_words": true,
+      "meter_words": true
+    }
+  },
+  {
+    "host": "www.sos.texas.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "15b143d55d27f31d3bc57df2400767ca85ea4a1b47b07aa25dcbb748b5402abc",
+    "size": 635723,
+    "kind": "tariff",
+    "slug": "tx",
+    "seed_sha256": "ebbff9ba93f51c9a5ccf9ae6e83bb341cb8151b44bb186307da7c30729cca70c",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": "2026-10-08",
+      "date_seen": true,
+      "contract_words": false,
+      "meter_words": true
+    }
+  },
+  {
+    "host": "www.sos.texas.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:42+00:00",
+    "document_sha256": "15b143d55d27f31d3bc57df2400767ca85ea4a1b47b07aa25dcbb748b5402abc",
+    "size": 635723,
+    "kind": "docket",
+    "slug": "filing-tx",
+    "seed_sha256": "423bd5d931e9c0dbdcbb4e96923f859f7f5de35a88965eed2e7f43c5bb809dae",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "docket_key_seen": true,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "lpscpubvalence.lpsc.louisiana.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:43+00:00",
+    "document_sha256": "f4d7ae4d534cf67e70c071328781134770773b181714e8f4c67953f39b415542",
+    "size": 1932099,
+    "kind": "tariff",
+    "slug": "la",
+    "seed_sha256": "aefd20d766cba617732f7292d517f479ca5d5427107b8750bdcb7cb0b984743a",
+    "disposition": "hold",
+    "scope": [
+      1,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "signals": {
+      "threshold_seen": false,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": true,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "lpscpubvalence.lpsc.louisiana.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:43+00:00",
+    "document_sha256": "f4d7ae4d534cf67e70c071328781134770773b181714e8f4c67953f39b415542",
+    "size": 1932099,
+    "kind": "docket",
+    "slug": "filing-la",
+    "seed_sha256": "c455e03b393420c5e0d58dabb17c1cf0712061519529100181d2b6d2c898dce8",
+    "disposition": "hold",
+    "scope": [
+      1,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "signals": {
+      "docket_key_seen": true,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "iurc.portal.in.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:43+00:00",
+    "document_sha256": "b30dff310d647604571a1c21378cd2223effdb90be9a3a4feeb3f930702656f0",
+    "size": 4996194,
+    "kind": "tariff",
+    "slug": "in",
+    "seed_sha256": "2f783e679731c06f52352979ea0ad6ff04eb33c20af8e65a93889d95323f4a9e",
+    "disposition": "hold",
+    "scope": [
+      1,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": true,
+      "meter_words": true
+    }
+  },
+  {
+    "host": "www.pplelectric.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:44+00:00",
+    "document_sha256": "dae923fe300e00a5a14b54be4c549fa60b9ef19604e1cb1a1885bd9e928787bc",
+    "size": 254145,
+    "kind": "tariff",
+    "slug": "pa",
+    "seed_sha256": "bc2cef660d94a7e3825c621546c579cd358a95358ef5caa2680b33b2bdc91c30",
+    "disposition": "hold",
+    "scope": [
+      1,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "portlandgeneral.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:44+00:00",
+    "document_sha256": "e4a41aabb814c7ed916c6f7e3f57726c2276e53644e12074a5b49f2b620bfd0c",
+    "size": 296457,
+    "kind": "tariff",
+    "slug": "pge",
+    "seed_sha256": "6a17cd42e64bf3009afbbd18cd6c99ceceeac3dc27edebed0e33a64c9583cae4",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "threshold_seen": false,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "www.kcc.ks.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:44+00:00",
+    "document_sha256": "7a600939f96856f88efdb05f039af1336fc12f15f783df501622837854a731d9",
+    "size": 58898,
+    "kind": "tariff",
+    "slug": "ks",
+    "seed_sha256": "ca9f412cd6a94b120c4d5cf405d4581887321fe610cdce11f75b0fadf1af208d",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": true,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "efis.psc.mo.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:44+00:00",
+    "document_sha256": "5979e894e3e50db698fa1de3c144f7d3b168d5c899dba44c549ea868304a1ca9",
+    "size": 520838,
+    "kind": "tariff",
+    "slug": "mo",
+    "seed_sha256": "4d336076f0aaecf93bb3f02c9d8c857406b430f0429615a4a6a9936ec73b6f7c",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "signals": {
+      "threshold_seen": false,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "psc.wi.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "ea454a56317ff3ba4d057e2bb9cd1dbc6b84ed2ee47e5991e096cfa4e1c69cda",
+    "size": 167640,
+    "kind": "tariff",
+    "slug": "wi",
+    "seed_sha256": "32ec6722ada6d555117efdb76e17f7cd3c627b46f6227ff4b4c172550c187d59",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "psc.wi.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "ea454a56317ff3ba4d057e2bb9cd1dbc6b84ed2ee47e5991e096cfa4e1c69cda",
+    "size": 167640,
+    "kind": "docket",
+    "slug": "filing-wi",
+    "seed_sha256": "2a51bb641335b7c20eb70e271d4b5e66628d7d9e1c5609efe3c4a7e2ebcdc2ae",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3
+    ],
+    "signals": {
+      "docket_key_seen": true,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "psc.ky.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "6e87ffdcab2d9fd7f3d803b0111e5b95636567d663cd44fdc5695feaf6ee612f",
+    "size": 2569902,
+    "kind": "tariff",
+    "slug": "ky",
+    "seed_sha256": "c2d17e05b2679934dc3a8e385ca891f5d29ff1abeacb8ecbf5898ffd2dd3fab9",
+    "disposition": "hold",
+    "scope": [
+      1,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mva",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": true,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "psc.ga.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "5514cf0cee4f6b2e71b434bf2d1773d91f9c9b34f3d40c095b3ae922df512acf",
+    "size": 99986,
+    "kind": "tariff",
+    "slug": "ga",
+    "seed_sha256": "62e5acbc7481fcc2d7e4422fe67a4a1531efbdc12b5107ae5b598f61bed48e14",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "www.floridapsc.com",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "3450fcbcf06a42075fffdeb7e7ee0484fa4120b77983581ef9cc325d455199ce",
+    "size": 1545519,
+    "kind": "tariff",
+    "slug": "fl",
+    "seed_sha256": "eb9b76def27859d7712002c3b63ce83a43b6de64e684a9e22b39135fe79d4658",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3
+    ],
+    "signals": {
+      "threshold_seen": true,
+      "seed_basis": "meter_mw",
+      "effective_on": null,
+      "date_seen": null,
+      "contract_words": false,
+      "meter_words": false
+    }
+  },
+  {
+    "host": "piedmont-ok.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "ee62c7be78feab8c793fc9442fac4b891ac85cd451dc42b8727348b9dad0357e",
+    "size": 1076336,
+    "kind": "docket",
+    "slug": "filing-ok",
+    "seed_sha256": "265433e52bb359f1ca141c114a2f5b74fe920b89b7512d961fb138d4945fe466",
+    "disposition": "hold",
+    "scope": [
+      1,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "signals": {
+      "docket_key_seen": false,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "piedmont-ok.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:45+00:00",
+    "document_sha256": "0306abce862db0e02c26e79537e106b19d25dd4a9281b562bc373a1196a7d62c",
+    "size": 719961,
+    "kind": "docket",
+    "slug": "filing-ble",
+    "seed_sha256": "99a61cdae3a69321aafcada508b62559ac5e602757674fd76e230bbe571497ec",
+    "disposition": "hold",
+    "scope": [
+      1,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "signals": {
+      "docket_key_seen": false,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "azleg.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:46+00:00",
+    "document_sha256": "bf248ee87d6aa7b41232385be0d00638031ba0045250bd7a03d2b473418a976c",
+    "size": 52119,
+    "kind": "docket",
+    "slug": "filing-az",
+    "seed_sha256": "c7a4f4bf0689f2de5b4ae1e087b8e16836c9d684f41619433cf251d9df0eb936",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "docket_key_seen": false,
+      "seed_tier": "unverified_applicant"
+    }
+  },
+  {
+    "host": "www.govinfo.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:46+00:00",
+    "document_sha256": "c50b1dab1bd3ab0e23431f00c18bc628f7b153767d72ec2636426a8f2abb25ab",
+    "size": 3125,
+    "kind": "docket",
+    "slug": "filing-ferc",
+    "seed_sha256": "3d8439ee6cf491c97210a7b24380846d150d710b76d22f14978452fc7d32f5c6",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "docket_key_seen": true,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "op.europa.eu",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:46+00:00",
+    "document_sha256": "3f3513090cb7a131a7a833054a14ae02f7db23154db8978db748204bda0f4b92",
+    "size": 477791,
+    "kind": "docket",
+    "slug": "filing-report",
+    "seed_sha256": "fafbb7ed316384477283dc6d7a2549e2dd0b1d557330a9a7c2893ff5f380faea",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "signals": {
+      "docket_key_seen": true,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "codelibrary.amlegal.com",
+    "http": 403,
+    "checked_at_utc": "2026-12-30T18:29:46+00:00",
+    "error": "HTTPError",
+    "kind": "docket",
+    "slug": "filing-mason",
+    "seed_sha256": "b71e573937dc433131eb01bb68a621523ac9215dea0a2d28f9db44af468fd05d",
+    "disposition": "exclude"
+  },
+  {
+    "host": "data.consilium.europa.eu",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:46+00:00",
+    "document_sha256": "acadd9ca75046e71fcc422096a6e93fa83fde604486f191ec398c754126c3e33",
+    "size": 393427,
+    "kind": "docket",
+    "slug": "filing-wrong",
+    "seed_sha256": "7b1e931bc18efdab0be541a2dd155ae3c712880af8203a18f8375f89d7a6ad57",
+    "disposition": "exclude",
+    "scope": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "signals": {
+      "docket_key_seen": true,
+      "seed_tier": "confirmed_filing"
+    }
+  },
+  {
+    "host": "www.sos.alabama.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:46+00:00",
+    "document_sha256": "07af98f38857418b6969e95649e32e2fd3f5065a5d7ff65ef9f8bcb68495751d",
+    "size": 41024,
+    "kind": "records",
+    "slug": "records-AL",
+    "seed_sha256": "d38ac21fa295860e1050165d9bcee5f2b991ff51f38e5fa45780a48233a390e3",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "36-12-40",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.law.alaska.gov",
+    "http": 403,
+    "checked_at_utc": "2026-12-30T18:29:47+00:00",
+    "error": "HTTPError",
+    "kind": "records",
+    "slug": "records-AK",
+    "seed_sha256": "99902bf6ea51519eb64ad0f8f5dc70b852239cecc806366256d8d342dc900bc7",
+    "disposition": "hold"
+  },
+  {
+    "host": "www.azleg.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:47+00:00",
+    "document_sha256": "0516bbbbe91d5b43159c75f161a4d5b48dca481c2e0c7d8c45842ab263e696c5",
+    "size": 542,
+    "kind": "records",
+    "slug": "records-AZ",
+    "seed_sha256": "8c71f45a4fa122f4a6ddde449395b860fced18739e640201cedfa960bf95cf1e",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "39-121.01",
+      "key_seen": false,
+      "records_words": true
+    }
+  },
+  {
+    "host": "dws.arkansas.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:47+00:00",
+    "document_sha256": "58c3fe452e627eaee140c8f81d762cf3c8c8818b09c14bdda4362bf2636d73bc",
+    "size": 1644559,
+    "kind": "records",
+    "slug": "records-AR",
+    "seed_sha256": "9c90e9c4e5b0aa5c416a2d2c7b54d99b17847d42ab17c4a1b5358f02927e0188",
+    "disposition": "hold",
+    "scope": [
+      1,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "signals": {
+      "section_key": "25-19-105",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "cchcs.ca.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:47+00:00",
+    "document_sha256": "a419bca8b61b244f46a64996f3b2034408674431055bc65d82580ff6c74e4882",
+    "size": 163750,
+    "kind": "records",
+    "slug": "records-CA",
+    "seed_sha256": "9105890b096378e79740a4093340d8ddc460f92aa12c4e8141f373b098ecd449",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "7922.535",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "content.leg.colorado.gov",
+    "http": 404,
+    "checked_at_utc": "2026-12-30T18:29:47+00:00",
+    "error": "HTTPError",
+    "kind": "records",
+    "slug": "records-CO",
+    "seed_sha256": "8f9c064923a6bf30395fb7195507e317d683cf6b4d9eb06a1406d2a0b488fbba",
+    "disposition": "hold"
+  },
+  {
+    "host": "portal.ct.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "441165bf9c3b387d33dada7e48dc01c412118a7954c224e24656f43fd000e7b3",
+    "size": 83746,
+    "kind": "records",
+    "slug": "records-CT",
+    "seed_sha256": "1231be9a3689a22250ff52351aef08bc4c280145c8c4db57c7fcd73ace77d297",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "1-210",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "delcode.delaware.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "7681cc265e364b544d7518f0658dcd32508785006e699d2e25d51aca96ec38c6",
+    "size": 80550,
+    "kind": "records",
+    "slug": "records-DE",
+    "seed_sha256": "3424c2ba24b798f76b27eab48c8e695a454db64752cf57fbf8022ae04d806946",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "10003",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.flsenate.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "26f2675a571cc3ad0865f1f20bd68f6f3744b340f93fd0b02a7000af4de35a30",
+    "size": 60110,
+    "kind": "records",
+    "slug": "records-FL",
+    "seed_sha256": "0a50bb1117e1d31d8ac44b7e4e17311081ae7969a704bcc70b1acd72ebc2b199",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "119.07",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "law.georgia.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "2bc66e2de5cc446f202c0e072358d578e1f1588333207c5d71b626a2fe8d6d4f",
+    "size": 148142,
+    "kind": "records",
+    "slug": "records-GA",
+    "seed_sha256": "cdd1eac7779f094b139a8d42863f450b6c616035fb44f3ca4dfd396f042dadfd",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "50-18-71",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "ags.hawaii.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "393f0ccf5d5d657c61f50dd7ac4502efb521e1bf7e771e78bebe703e9d08cb2b",
+    "size": 134088,
+    "kind": "records",
+    "slug": "records-HI",
+    "seed_sha256": "967d875c73746e719ae6e659c3901c9d8387c54ba5e847f810292b27920ae66b",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "2-71-13",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "legislature.idaho.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "a14ccdc9e971a3ad26cc7b8dfe98f3ccd41373931a734f9572685e9e90c6401f",
+    "size": 88766,
+    "kind": "records",
+    "slug": "records-ID",
+    "seed_sha256": "767ecf9c92fbbf4fad5877ffe330073f085a9ce7671175bb6eca5766ca6893d1",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "74-103",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "ilcc.illinois.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "e720caeb64df773dcd1871da260fc72cb4a3513e6a979d2809ec52e349fb7c0d",
+    "size": 145065,
+    "kind": "records",
+    "slug": "records-IL",
+    "seed_sha256": "d23a6cfead06441bb4b62f1ee8bce43927ce95a47fd17d35a0a2af7c0adbec7a",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "140/3",
+      "key_seen": false,
+      "records_words": true
+    }
+  },
+  {
+    "host": "secure.in.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:48+00:00",
+    "document_sha256": "86ec85b61ab7c97c67fa8aff526e8f1877b6dfe8830eb5966b20b6d63dc454e7",
+    "size": 49153,
+    "kind": "records",
+    "slug": "records-IN",
+    "seed_sha256": "1be1c55dcddaecba4b0cc7ed50ed417796df78c549c4ef66230a364696d8f9a0",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "signals": {
+      "section_key": "5-14-3-9",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "ipib.iowa.gov",
+    "http": 403,
+    "checked_at_utc": "2026-12-30T18:29:49+00:00",
+    "error": "HTTPError",
+    "kind": "records",
+    "slug": "records-IA",
+    "seed_sha256": "7a8e762df933564678bfcedd96c31a4fea589d8df6022777ea65c06e715e92a1",
+    "disposition": "hold"
+  },
+  {
+    "host": "www.ksrevisor.gov",
+    "http": 404,
+    "checked_at_utc": "2026-12-30T18:29:49+00:00",
+    "error": "HTTPError",
+    "kind": "records",
+    "slug": "records-KS",
+    "seed_sha256": "11a926170c0fd0c373cc7cf9e9f55698d3b10255dfcdb5e5de0bc6193460d14c",
+    "disposition": "hold"
+  },
+  {
+    "host": "www.ag.ky.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:49+00:00",
+    "document_sha256": "3cf32e33b73eb09e12d8048e9321d4d5beb3d15208154ff6e817164f2c4295df",
+    "size": 271727,
+    "kind": "records",
+    "slug": "records-KY",
+    "seed_sha256": "fdbc91d33929dfbc834d08dfefd048bdc2b46a3f96eb53b74411543c56d52eec",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3
+    ],
+    "signals": {
+      "section_key": "61.880",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "legis.la.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:49+00:00",
+    "document_sha256": "0d831d6fe720741e22a55a140aa1f916681e3e1bdf67cedd28cba3564a5e39da",
+    "size": 35353,
+    "kind": "records",
+    "slug": "records-LA",
+    "seed_sha256": "570e77c60c9f798f2f9591d798d84a0198142bf6d371be2942c67dd0b12b5e56",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "44:32",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "legislature.maine.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:49+00:00",
+    "document_sha256": "010f5f1addfe3f328f4b870aebd91318fb0df5a6f9323c224cfe6d826e53db9f",
+    "size": 33617,
+    "kind": "records",
+    "slug": "records-ME",
+    "seed_sha256": "8e75a820ce66b041c8d4b7db341ae92cd4d5579318728ea16495dd420bff0560",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "408-A",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "mgaleg.maryland.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:49+00:00",
+    "document_sha256": "203ef7d0d7cfb6bb3d4e07b7542d4740a3393396be3b3b965708ddd0752ebcfe",
+    "size": 66945,
+    "kind": "records",
+    "slug": "records-MD",
+    "seed_sha256": "4b08c538cdf208e9d4afca8814ebd56eb1c4b933f8740257316989146c28738c",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "4-203",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "malegislature.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "76750bda223ace43a736df4a8e78568e16842960b8974ac6e794c98ab4d05ef9",
+    "size": 86645,
+    "kind": "records",
+    "slug": "records-MA",
+    "seed_sha256": "3af17d0e619015ffef43413114f36a6ecbbfe7323b797d0c15e3ef21baff16ca",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "10",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.michigan.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "9f21bb38c8465ef5fb11c941c170bd32b31ff0c9fa88483c69297c3259d63218",
+    "size": 370535,
+    "kind": "records",
+    "slug": "records-MI",
+    "seed_sha256": "2dccec9b5933933cbcf6eba4d21668a72eebedd82510de8fc9f724310a2f1d88",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "15.235",
+      "key_seen": false,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.revisor.mn.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "f7c9559a3ec1fdb4ce04ab3881ce735381cf8d5439c03683cfff4c3b96e4762a",
+    "size": 85125,
+    "kind": "records",
+    "slug": "records-MN",
+    "seed_sha256": "3246b300017b550b4b3b2cfbd2a86e21e073443132632cd350bc0f4e404d1551",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "13.03",
+      "key_seen": true,
+      "records_words": false
+    }
+  },
+  {
+    "host": "www.ethics.ms.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "42b3b36afef16be32040217c81908650db06d41966cb47e84055491b1262088f",
+    "size": 63381,
+    "kind": "records",
+    "slug": "records-MS",
+    "seed_sha256": "17ab6baeabcb7d31971439d4caa31c21c4db426fc7611662fe65ebdd81468734",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "25-61-5",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "ago.mo.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "15ae0e4e1942bdf760985938cff22def60942483653a2588617c4ffe83c952f9",
+    "size": 573541,
+    "kind": "records",
+    "slug": "records-MO",
+    "seed_sha256": "4113e5e1ff580f663c44bbdd9aedf960996d0a376b43a8a009637f6d7a63214e",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "610.023",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "dli.mt.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "1e27a67c3bebe2209b88eb4821444ca357a2886b24961187910789e7e8423293",
+    "size": 253527,
+    "kind": "records",
+    "slug": "records-MT",
+    "seed_sha256": "f29d51e7a30799ccc6cb46322755cd51d0d88f3e80ce41956aaf6e0517966ddd",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3
+    ],
+    "signals": {
+      "section_key": "2-6-1006",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "nebraskalegislature.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "ef3e6b4c9b48061c768012f9845dcce2397c77c6118fcebf04f2e4ad389d14eb",
+    "size": 12341,
+    "kind": "records",
+    "slug": "records-NE",
+    "seed_sha256": "8160a2cb20a521abe3e0703c9826cc7656a7fe6570896d870336e59e1de59c1b",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "84-712",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.ag.nv.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "b81521731d79652845275d54594f988e741c394dd82f4946d1fe0f4d106bc6f2",
+    "size": 897760,
+    "kind": "records",
+    "slug": "records-NV",
+    "seed_sha256": "dc15ae96cd6947fabfe9d945fb64ac8c3b6d6bf11c4c925f8f54785a5203661a",
+    "disposition": "hold",
+    "scope": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "signals": {
+      "section_key": "239.0107",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.gc.nh.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:50+00:00",
+    "document_sha256": "62cfa9f5d5a15342c15c09a61b318d0de157fe6f94f57c383a70b825bd74b6a6",
+    "size": 11264,
+    "kind": "records",
+    "slug": "records-NH",
+    "seed_sha256": "51fda89269d94da4d3c95cf0d75c09e1556265ac566d949d6ddd7a4418fab9b6",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "91-A:4",
+      "key_seen": true,
+      "records_words": false
+    }
+  },
+  {
+    "host": "nj.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:51+00:00",
+    "document_sha256": "64fbd6c603f5d12015eefe2fe0904a1e2d14858c125abf3595f1578f9254072f",
+    "size": 16168,
+    "kind": "records",
+    "slug": "records-NJ",
+    "seed_sha256": "56e89bd67e0f6e49acc127fb7f9d7ae6e646075263739ac1ea2ce2af1a9db937",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "47:1A-5",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.workerscomp.nm.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:51+00:00",
+    "document_sha256": "596ce8b0227fb560f4684e1b5861db9ef56cbea9fae8dc4c37ee8a305a1b5149",
+    "size": 5829413,
+    "kind": "records",
+    "slug": "records-NM",
+    "seed_sha256": "9e9aa3ccdd5a27a9e8d04d298eb84ba54f164a21457fca2379172eff183531bc",
+    "disposition": "hold",
+    "scope": [
+      1,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "signals": {
+      "section_key": "14-2-8",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "docs.dos.ny.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:51+00:00",
+    "document_sha256": "d239bb22e563963b0e68c65de090d5ee01ff6fc447e0eae6968316627628721a",
+    "size": 289232,
+    "kind": "records",
+    "slug": "records-NY",
+    "seed_sha256": "201e3f9018a88e9a74de9e8264e6fab15dd0f4ed6b3c25862b681d9dde6ee4b2",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "signals": {
+      "section_key": "89",
+      "key_seen": true,
+      "records_words": false
+    }
+  },
+  {
+    "host": "ncleg.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:51+00:00",
+    "document_sha256": "10889dc6b2dd388bbbce3d4861cb1b5fac41a20011a6174a8bd6159513d23374",
+    "size": 8829,
+    "kind": "records",
+    "slug": "records-NC",
+    "seed_sha256": "c466f32f5f0b48489750eafafca7a0526b17c6db8c00f6320bb896e2f70c0409",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "132-6",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "attorneygeneral.nd.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:51+00:00",
+    "document_sha256": "ae20527f0c6102a47030d792bbac06c1c68056ce56c86fd61b9fe0e847880df9",
+    "size": 259229,
+    "kind": "records",
+    "slug": "records-ND",
+    "seed_sha256": "5f0b27a8e0c362094f3f0ddc925acaa5384c3e8799cf352840a87cc50c4bdce2",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "44-04-18",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "codes.ohio.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:51+00:00",
+    "document_sha256": "51b848170b6dbd623e6343ccfc560dbcd93144bc817e8d152bd009099f4f10da",
+    "size": 95596,
+    "kind": "records",
+    "slug": "records-OH",
+    "seed_sha256": "4d08c872a5ae5881393808c787b6ebbd70dd80206badae276b79fb2d1a50fbf1",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "149.43",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "digitalprairie.ok.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:52+00:00",
+    "document_sha256": "d8fcd6da0870456ddf61bedf902befe63c421f904a648ab500a427225658e9de",
+    "size": 350848,
+    "kind": "records",
+    "slug": "records-OK",
+    "seed_sha256": "6a9be16d8fea2771c2d93de21277a080486a79ad5957635695b8a108ce08e13d",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "signals": {
+      "section_key": "24A.5",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.oregon.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:52+00:00",
+    "document_sha256": "0077ac0298f4eebc79a4035c82d40dffbd6f2aa627b2018e3d302a511bb95b65",
+    "size": 3901843,
+    "kind": "records",
+    "slug": "records-OR",
+    "seed_sha256": "335b993a771bbd933c2217d960290bddbe52ae23c7a97c82aa9fc650f359e64a",
+    "disposition": "hold",
+    "scope": [
+      1,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "signals": {
+      "section_key": "192.324",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.pa.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:52+00:00",
+    "document_sha256": "2fccec93ce2743ed38c70285cab7f6f1b97383e733d0df1a4302d39f76c62d2e",
+    "size": 102123,
+    "kind": "records",
+    "slug": "records-PA",
+    "seed_sha256": "ed7b09543d70ebf6b405d266562937a255c3c54861d9683e7a07d0d002ae0840",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "67.901",
+      "key_seen": false,
+      "records_words": true
+    }
+  },
+  {
+    "host": "ltgov.ri.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:52+00:00",
+    "document_sha256": "1d1db04534f094ff39670d4237ffd1b0e6f2be935e57b2d44e8d31a445233f47",
+    "size": 63135,
+    "kind": "records",
+    "slug": "records-RI",
+    "seed_sha256": "6db0416a1712dd9a131cd0f7bf3b89fa681a6d17a2cfcc32b10e5d6fcc6969c4",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "38-2-3",
+      "key_seen": false,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.scstatehouse.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "7716e7c95a98d93a5074979b15543d666ddf4553fcf363c3b08e843f4b72a692",
+    "size": 72856,
+    "kind": "records",
+    "slug": "records-SC",
+    "seed_sha256": "b551ff789fca8a057b2060cb1f59f94f871e11801627a807bf73a28b5b155b49",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "30-4-30",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "sdlegislature.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "d1e97784a0e6485a23ed4750a6e4e7356435174fce2d2ac4d4a8d54315df7e93",
+    "size": 6641,
+    "kind": "records",
+    "slug": "records-SD",
+    "seed_sha256": "bc716b811807aa2fbb39bf6c26ca684d1e3bf52fe1cc18ae8434d51a99effaba",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "1-27-37",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "revenue.support.tn.gov",
+    "http": 403,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "error": "HTTPError",
+    "kind": "records",
+    "slug": "records-TN",
+    "seed_sha256": "a6ae0b0a94703ee9da10b87815e6f3b04c69a3029121797cdafe04b76cc9d976",
+    "disposition": "hold"
+  },
+  {
+    "host": "www.texasattorneygeneral.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "937097fb0194fb934339c0f070960ce06871dc79a55280821974ce47fa5e253a",
+    "size": 9229349,
+    "kind": "records",
+    "slug": "records-TX",
+    "seed_sha256": "937812870d95d16062ae988346137e243be4c7fd4142baed64862f554234c907",
+    "disposition": "hold",
+    "scope": [
+      1,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247
+    ],
+    "signals": {
+      "section_key": "552.221",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "www.sjc.utah.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "d1849ca73370e895403e561745c6adaa87887394881cbf40b1439680c773bfe9",
+    "size": 138358,
+    "kind": "records",
+    "slug": "records-UT",
+    "seed_sha256": "b8e779fd4a3a555c2999025e19cd1f80ac3c748f264dc935f97f6770a5827ffb",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "63G-2-204",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "legislature.vermont.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "e8088648f5f5ee71d71c26688634bf48c5ca0f0ecf65e5340971508d42b3cc99",
+    "size": 67810,
+    "kind": "records",
+    "slug": "records-VT",
+    "seed_sha256": "9ce13bb84ae06931303c64b8094f96ac446fa44ecc10f99a11b2584c15319172",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "318",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "law.lis.virginia.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "bbab037476fbdd80065a4b068920c5e8677aada951263ddf3654af5dce85f998",
+    "size": 46337,
+    "kind": "records",
+    "slug": "records-VA",
+    "seed_sha256": "5dd23ccde951310c872b789a5ef9ec9bbedae2e18fbdc5d955af21d05a029ec4",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "2.2-3704",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "apps.leg.wa.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "0f03baeaab1579f57080dcb82a8ddc6add8dd608039ba9b11a49ef32d4ab348a",
+    "size": 113014,
+    "kind": "records",
+    "slug": "records-WA",
+    "seed_sha256": "a123b07ca273ac9dd8ccba7e3ccc07b963961ea7a47c69de4c67d3617277a225",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "42.56.520",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "code.wvlegislature.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:53+00:00",
+    "document_sha256": "0b45669549c1956bf6b4480edb6d9648187e693ead8c401b0342be668812a9b6",
+    "size": 28781,
+    "kind": "records",
+    "slug": "records-WV",
+    "seed_sha256": "2b81aa8931ade5b48bb95338471453236e8e7df921e867fdab11cf0248a0265a",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "29B-1-3",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "dcf.wisconsin.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:54+00:00",
+    "document_sha256": "e20f034c0e7dbd190fd1c132c79a3255306e62931d187885cb3d291415b7bb48",
+    "size": 81871,
+    "kind": "records",
+    "slug": "records-WI",
+    "seed_sha256": "2686d180ebf5aa154f3656d7c49024bf7f05f9a76cb17a9e86840ff2176fed8b",
+    "disposition": "hold",
+    "scope": "html",
+    "signals": {
+      "section_key": "19.35",
+      "key_seen": true,
+      "records_words": true
+    }
+  },
+  {
+    "host": "wyoleg.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:29:54+00:00",
+    "document_sha256": "5f5516db9aae07613e2bf72eb94da3aeea4058f57734f2d86b9fa1cd04dad51a",
+    "size": 1511124,
+    "kind": "records",
+    "slug": "records-WY",
+    "seed_sha256": "ff72977f6e5e1193363fa1eaf02bb692b6b64b2d16c7cc9828c2dd26364b2805",
+    "disposition": "hold",
+    "scope": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "signals": {
+      "section_key": "16-4-202",
+      "key_seen": false,
+      "records_words": true
+    }
+  }
+]

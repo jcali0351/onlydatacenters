@@ -1,0 +1,85 @@
+[
+  {
+    "host": "law.alaska.gov",
+    "http": 403,
+    "checked_at_utc": "2026-12-30T18:33:10+00:00",
+    "error": "HTTPError",
+    "kind": "records",
+    "slug": "records-AK",
+    "seed_sha256": "99902bf6ea51519eb64ad0f8f5dc70b852239cecc806366256d8d342dc900bc7",
+    "disposition": "review-lead",
+    "candidate_url": "https://law.alaska.gov/doclibrary/APRA.html"
+  },
+  {
+    "host": "olls.info",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:33:10+00:00",
+    "document_sha256": "19afb8ccf61a13d62f45a8cbb6ccd5e2800bd76684fe40bd07da78cc3005b1fc",
+    "size": 22394074,
+    "kind": "records",
+    "slug": "records-CO",
+    "seed_sha256": "8f9c064923a6bf30395fb7195507e317d683cf6b4d9eb06a1406d2a0b488fbba",
+    "disposition": "review-lead",
+    "scope": "html",
+    "signals": {
+      "section_key": "24-72-203",
+      "key_seen": true,
+      "records_words": true
+    },
+    "candidate_url": "https://olls.info/crs/crs2026-title-24.htm"
+  },
+  {
+    "host": "www.legis.iowa.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:33:13+00:00",
+    "document_sha256": "ba6fceff904b9db441060564bf9fb20658273ad393c453031f5de1ea31c38f44",
+    "size": 540321,
+    "kind": "records",
+    "slug": "records-IA",
+    "seed_sha256": "7a8e762df933564678bfcedd96c31a4fea589d8df6022777ea65c06e715e92a1",
+    "disposition": "review-lead",
+    "scope": "html",
+    "signals": {
+      "section_key": "22",
+      "key_seen": true,
+      "records_words": true
+    },
+    "candidate_url": "https://www.legis.iowa.gov/docs/code/2026/22.html"
+  },
+  {
+    "host": "www.kslegislature.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:33:14+00:00",
+    "document_sha256": "334b9ba620eba7536f5b5608643c4d6007a6c51715ebcb7d514f370b298f42e3",
+    "size": 64346,
+    "kind": "records",
+    "slug": "records-KS",
+    "seed_sha256": "11a926170c0fd0c373cc7cf9e9f55698d3b10255dfcdb5e5de0bc6193460d14c",
+    "disposition": "review-lead",
+    "scope": "html",
+    "signals": {
+      "section_key": "45-218",
+      "key_seen": true,
+      "records_words": true
+    },
+    "candidate_url": "https://www.kslegislature.gov/b2025_26/laws/045_000_0000_chapter/045_002_0000_article/045_002_0018_section/045_002_0018_k"
+  },
+  {
+    "host": "comptroller.tn.gov",
+    "http": 200,
+    "checked_at_utc": "2026-12-30T18:33:14+00:00",
+    "document_sha256": "5e94fbcf191c88a1f942384a3e0ff3107f7500f3f7db1010437cc777a239d774",
+    "size": 57524,
+    "kind": "records",
+    "slug": "records-TN",
+    "seed_sha256": "a6ae0b0a94703ee9da10b87815e6f3b04c69a3029121797cdafe04b76cc9d976",
+    "disposition": "review-lead",
+    "scope": "html",
+    "signals": {
+      "section_key": "10-7-503",
+      "key_seen": true,
+      "records_words": true
+    },
+    "candidate_url": "https://comptroller.tn.gov/office-functions/open-records-counsel/open-meetings/frequently-asked-questions/tennessee-public-records-act-faqs.html"
+  }
+]

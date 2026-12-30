@@ -119,14 +119,19 @@ function terms(){
 function clampIndex(s,max){return Number.isInteger(+s)&&+s>=1&&+s<=max?+s:0}
 function dockets(){
  const rows=d.rows,unique=k=>[['','All'],...opts([...new Set(rows.map(x=>x[k]))].sort())];
+ const badge=r=>{
+   const tier=r.confidence_tier;
+   const label=tier==='confirmed_filing'?'Filing only':tier==='likely_linkage'?'Possible link':'Applicant unverified';
+   return '<span class="filing-tier" data-tier="'+esc(tier)+'">'+label+'</span>';
+ };
  form('<h2>Find filings</h2><label>Project, party or docket<input type="search" id="filter"></label>'+
    select('scope','Jurisdiction',unique('jurisdiction'))+select('kind','Document type',unique('docket_type'))+
    '<div id="links"></div>');
  function show(r){
    if(!r){html(heading,'<p>No matching filings. Clear a filter to expand the list.</p>');publish('');return}
-   const boxes=[['Named party',r.applicant||'General proceeding'],['Record',r.docket_id],['Jurisdiction',r.jurisdiction]];
+   const boxes=[['Named party',r.applicant||'Unverified'],['Record',r.docket_id],['Jurisdiction',r.jurisdiction]];
    const code=r.jurisdiction==='US-FED'?'FED':r.jurisdiction;
-   html(heading,'<div class="mono">Reference · '+esc(r.docket_type.replaceAll('_',' '))+'</div><h2>'+esc(r.project)+'</h2>'+
+   html(heading,'<div class="mono">Reference · '+esc(r.docket_type.replaceAll('_',' '))+'</div>'+badge(r)+'<h2>'+esc(r.project)+'</h2>'+
      '<div class="chain">'+boxes.map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+
      '<h3>What the filing covers</h3><p>'+esc(r.evidence_note)+'</p><p>'+esc(r.parent_operator?'Reviewed operator · '+r.parent_operator:'No parent attribution established.')+'</p>'+
      source(r.source_url,'Open the source document')+
@@ -138,7 +143,7 @@ function dockets(){
    const q=$('filter').value.toLowerCase().trim();
    const visible=rows.filter(r=>(!$('scope').value||r.jurisdiction===$('scope').value)&&(!$('kind').value||r.docket_type===$('kind').value)&&
      [r.docket_id,r.project,r.applicant,r.parent_operator,r.county,r.jurisdiction].join(' ').toLowerCase().includes(q));
-   html('links','<h3>'+visible.length+' matching records</h3>'+visible.map(r=>'<button data-id="'+esc(r.slug)+'">'+esc(r.project)+'<br><small>'+esc(r.docket_id)+'</small></button>').join(''));
+   html('links','<h3>'+visible.length+' matching records</h3>'+visible.map(r=>'<button data-id="'+esc(r.slug)+'">'+esc(r.project)+'<br><small>'+esc(r.docket_id)+'</small><br>'+badge(r)+'</button>').join(''));
    for(const b of $('links').querySelectorAll('button'))b.onclick=()=>{
       history.replaceState(null,'','#id='+encodeURIComponent(b.dataset.id));show(visible.find(r=>r.slug===b.dataset.id))
    };
@@ -147,40 +152,44 @@ function dockets(){
  $('inputs').oninput=list;list()
 }
 function letter(){
+ if(!d.orders.length||!d.checklists){
+   html(heading,'<p>No records templates are available. Check the source before preparing a draft.</p>');return
+ }
  const ref=d.projects.find(x=>x.slug===hash.get('id'));
  const directions='Check eligibility, the correct recipient and delivery instructions before sending. No request has been filed.';
  form('<h2>Your request</h2>'+select('code','Jurisdiction',d.orders.map(v=>[v.code,v.code+' · '+v.name]))+
    select('agency','Office type',[])+
-   '<label>Recipient<input id="office" maxlength="160"></label><label>Project or docket<input id="project" maxlength="300"></label>'+
-   '<label>Records period<input id="dates" maxlength="100" placeholder="e.g. calendar year 2026"></label>'+
-   '<p>'+directions+'</p><button id="letterfile">Download draft</button>');
+   '<label>Recipient<input id="office" maxlength="160" autocomplete="off" spellcheck="false"></label><label>Project or docket<input id="project" maxlength="300" autocomplete="off" spellcheck="false"></label>'+
+   '<label>Records period<input id="dates" maxlength="100" autocomplete="off" spellcheck="false" placeholder="e.g. calendar year 2026"></label>'+
+   '<p>Your edits stay in this tab. Download a copy before closing it.</p><button id="letterfile" type="button">Download draft</button>');
  if(ref)$('project').value=ref.project+' · '+ref.docket_id;
- let template,draft;
  function draw(){
-   if(!template)return;
-   const parts={office:$('office').value.trim()||$('agency').value,project:$('project').value.trim()||'[project and docket]',dates:$('dates').value.trim()||'[requested period]'};
-   const msg=template.letter.replace(/\[\[(office|project|dates)\]\]/g,(_,k)=>parts[k]);
-   draft=msg+'\n\n'+template.source_url;
-   html(heading,'<h2>Draft letter</h2><div id="letter"></div>'+source(template.source_url,template.citation)+'<p>'+directions+'</p>');
-   text('letter',msg);publish(draft)
+   const order=d.orders.find(x=>x.code===$('code').value),agency=$('agency').value;
+   const checklist=d.checklists[agency];
+   if(!order||typeof checklist!=='string'){
+     publish('');$('letterfile').disabled=true;html(heading,'<p>Select an office and jurisdiction.</p>');return
+   }
+   const office=$('office').value.trim()||agency,project=$('project').value.trim()||'[project and docket]';
+   const dates=$('dates').value.trim()||'[requested period]';
+   const msg='To the records custodian at '+office+',\n\nUnder '+order.name+', I request existing records about '+project+' for '+dates+'. '+
+     'Please include '+checklist+'. I prefer searchable electronic copies in their existing formats.\n\n'+order.terms+' '+
+     'Please list the legal grounds for each withholding, release reasonably separable material and explain the available review process. '+
+     'If you need more detail to locate these records, please contact me.\n\nThank you.';
+   html(heading,'<h2>Draft letter</h2><div id="letter"></div>'+source(order.source,order.name)+'<p>'+directions+'</p>');
+   text('letter',msg);publish(msg+'\n\n'+order.source);$('letterfile').disabled=false
  }
- function request(){
-   template=null;$('letterfile').disabled=true;
-   const data={code:$('code').value,agency:$('agency').value};
-   $('office').value='';
-   ask('foia/generate',data,t=>{template=t;draw();$('letterfile').disabled=false})
- }
+ function changeOffice(){$('office').value='';draw()}
  function offices(){
    const v=$('code').value;
    const matches=d.offices.filter(x=>(x==='Federal EPA/USACE/FERC')===(v==='FED')&&(x==='EU/UK EIR')===['EU','UK'].includes(v));
-   html('agency',matches.map(x=>'<option>'+esc(x)+'</option>').join(''));request()
+   html('agency',matches.map(x=>'<option>'+esc(x)+'</option>').join(''));changeOffice()
  }
  for(const k of ['office','dates','project'])$(k).oninput=draw;
  click('letterfile',()=>{
-   if(!template)return;
+   if($('letterfile').disabled)return;
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([renderText],{type:'text/plain'}));a.download='records-request-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
  });
- fill('code',hash.get('code')||'FED');$('code').onchange=offices;$('agency').onchange=request;offices();
+ fill('code',hash.get('code')||'FED');$('code').onchange=offices;$('agency').onchange=changeOffice;offices();
 }
 publish('');
 const go={'/legal/global-compliance':()=>window.efficiencyStudy({$,d,pair,select,esc,html,text,count,stats,copy,click}),'/tools/permit-physics':permit,'/legal/covenants':terms,'/legal/dockets':dockets,'/legal/foia':letter};

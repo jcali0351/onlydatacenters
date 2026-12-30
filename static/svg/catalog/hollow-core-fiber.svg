@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Two fibers compared: light in a solid glass core, and light in an air core held by thin glass tubes, which arrives about 31% sooner</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M58 86a60 60 0 1 0 120 0a60 60 0 1 0 -120 0zM242 86a60 60 0 1 0 120 0a60 60 0 1 0 -120 0zM70 176h293.4v12h-293.4zM70 198h201v12h-201z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M295.5 52.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0zM327.4 75.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0zM315.2 113.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0zM275.8 113.1a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0zM263.6 75.6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z"/>
+<path pathLength="100" d="M58 86a60 60 0 1 0 120 0a60 60 0 1 0 -120 0zM242 86a60 60 0 1 0 120 0a60 60 0 1 0 -120 0zM262 86a40 40 0 1 0 80 0a40 40 0 1 0 -80 0zM289.5 58.5a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0zM315.7 77.5a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0zM305.7 108.2a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0zM273.3 108.2a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0zM263.3 77.5a12.5 12.5 0 1 0 25 0a12.5 12.5 0 1 0 -25 0zM70 176h293.4v12h-293.4zM70 198h201v12h-201z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M74 182H359M355 184.3L359 182L355 179.7M74 204H267M263 206.3L267 204L263 201.7"/>
+<path stroke-width=".9" pathLength="100" d="M110 86a8 8 0 1 0 16 0a8 8 0 1 0 -16 0zM293 86a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM289 86a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M113.7 86a4.3 4.3 0 1 0 8.6 0a4.3 4.3 0 1 0 -8.6 0zM297 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M112 85a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM340 66a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM113 85L66 57M341 66L369 57"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="118" y="16" text-anchor="middle">SOLID GLASS CORE</text>
+<text x="302" y="16" text-anchor="middle">HOLLOW AIR CORE</text>
+<text x="14" y="60">9 µm CORE</text>
+<text x="118" y="160" text-anchor="middle">n = 1.468</text>
+<text x="302" y="160" text-anchor="middle">n ≈ 1.00</text>
+<text x="372" y="60">GLASS</text>
+<text x="372" y="71">TUBES</text>
+<text x="64" y="185" text-anchor="end">GLASS</text>
+<text x="64" y="207" text-anchor="end">AIR</text>
+<text x="369" y="185">4.89 µs</text>
+<text x="277" y="207">3.35 µs, ABOUT 31% LESS</text>
+<text x="70" y="228">DELAY PER KILOMETER</text>
+</g>
+</g></svg>

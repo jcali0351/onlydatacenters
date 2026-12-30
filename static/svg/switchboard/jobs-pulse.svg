@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Campus construction timeline in four stages, with crew size stepping up and back down</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M12 122V106H31V96H50V78H68.4V56H86.8V38H105.2V32H123.6V50H142V70H169V88H196V102H223H250V122z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M21.5 121V109M35.8 121V99M45.2 121V99M53.1 121V81M59.2 121V81M65.3 121V81M70.7 121V59M75.3 121V59M79.9 121V59M84.5 121V59M88.6 121V41M92.3 121V41M96 121V41M99.7 121V41M103.4 121V41M106.7 121V35M109.8 121V35M112.9 121V35M115.9 121V35M119 121V35M122.1 121V35M125.9 121V53M130.5 121V53M135.1 121V53M139.7 121V53M144.7 121V73M150.1 121V73M155.5 121V73M160.9 121V73M166.3 121V73M173.5 121V91M182.5 121V91M191.5 121V91M202.8 121V105M216.2 121V105M229.8 121V105M243.2 121V105"/>
+<path pathLength="100" d="M8 122H254M12 119V127M50 119V127M142 119V127M196 119V127M250 119V127"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M12 122V106H31V96H50V78H68.4V56H86.8V38H105.2V32H123.6V50H142V70H169V88H196V102H223H250V122"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M19.9 106a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM38.9 96a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM57.6 78a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM76 56a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM94.4 38a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM112.8 32a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM131.2 50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM153.9 70a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM180.9 88a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM207.9 102a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM234.9 102a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M50 26V74M142 26V66M196 26V98"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="31" y="140" text-anchor="middle">SITE</text>
+<text x="96" y="140" text-anchor="middle">CIVIL/MEP</text>
+<text x="169" y="140" text-anchor="middle">CxA</text>
+<text x="223" y="140" text-anchor="middle">24×7 OPS</text>
+<text x="12" y="16">CREW ON SITE</text>
+</g>
+</g></svg>

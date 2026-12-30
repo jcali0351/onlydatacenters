@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Three rack-row parts lining up to alignment ticks: compute cabinet, row cooling unit and overhead busway tap</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M74 43L89.6 52V106L61 122.5L45.4 113.5V59.5zM105.2 61L120.8 70V124L92.2 140.5L76.6 131.5V77.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M47 109.9L59.4 117.1M47 105.4L59.4 112.6M47 100.9L59.4 108.1M47 96.4L59.4 103.6M47 91.9L59.4 99.1M47 87.4L59.4 94.6M47 82.9L59.4 90.1M47 78.4L59.4 85.6M47 73.9L59.4 81.1M47 69.4L59.4 76.6M47 64.9L59.4 72.1M78.2 103.9L90.6 111.1V90.1L78.2 82.9V103.9M78.2 127.9L90.6 135.1V115.6L78.2 108.4V127.9M81.1 127.4V112.4M84.4 129.2V114.2M87.6 131.1V116.1M75.3 112.8V61.8M106.5 130.8V79.8"/>
+<path pathLength="100" d="M45.4 59.5L74 43L89.6 52L61 68.5L45.4 59.5V113.5L61 122.5L76.5 113.5M89.6 69.9V52M61 122.5V68.5M76.6 77.5V131.5L92.2 140.5L120.8 124V70L105.2 61L76.6 77.5L92.2 86.5L120.8 70M92.2 140.5V86.5M48.7 14.9V20.1L114.9 58.4L119.5 55.8V50.5L53.2 12.2L48.7 14.9L114.9 53.1L119.5 50.5M114.9 58.4V53.1M68.8 43V32.5L61 28V38.5L68.8 43L74.6 39.6V35.1"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M67.8 39.1V55.6M48.7 17.5L114.9 55.8"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M66 55.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M71.1 35.9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM110.7 94.8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM62.6 113.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM41.5 115.8L36.3 118.8M57.1 124.8L51.9 127.8M72.7 133.8L67.5 136.8M88.3 142.8L83.1 145.8M72.1 35.9L172 21M111.7 94.8L172 59M63.6 113.5L66.6 142H166V97H172"/>
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M35 115L90.9 147.2M61 68.5L76.6 77.5M61 122.5L76.6 131.5"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="178" y="24">1 BUSWAY TAP</text>
+<text x="178" y="62">2 ROW CDU</text>
+<text x="178" y="100">3 CABINET</text>
+</g>
+</g></svg>

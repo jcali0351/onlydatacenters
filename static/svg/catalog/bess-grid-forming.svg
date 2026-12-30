@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>One-line diagram: battery container with a grid-forming inverter and a STATCOM, both tied to the point where the campus meets the grid</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M56 98h308v6h-308zM87 72h10v10h-10zM292 26h72v30h-72zM323 72h10v10h-10zM143 121a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM131.5 146h37a1.5 1.5 0 0 11.5 1.5v25a1.5 1.5 0 0 1-1.5 1.5h-37a1.5 1.5 0 0 1-1.5-1.5v-25a1.5 1.5 0 0 11.5-1.5zM94 184h112a2 2 0 0 12 2v32a2 2 0 0 1-2 2h-112a2 2 0 0 1-2-2v-32a2 2 0 0 12-2zM283 121a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM271.5 146h37a1.5 1.5 0 0 11.5 1.5v25a1.5 1.5 0 0 1-1.5 1.5h-37a1.5 1.5 0 0 1-1.5-1.5v-25a1.5 1.5 0 0 11.5-1.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M98 189h10v26h-10zM111.2 189h10v26h-10zM124.4 189h10v26h-10zM137.6 189h10v26h-10zM150.8 189h10v26h-10zM164 189h10v26h-10zM177.2 189h10v26h-10zM190.4 189h10v26h-10zM298 32V50M307 32V50M316 32V50M325 32V50M334 32V50M343 32V50M352 32V50M361 32V50M130 174L170 146M98 195.5H108M98 202H108M98 208.5H108M111.2 195.5H121.2M111.2 202H121.2M111.2 208.5H121.2M124.4 195.5H134.4M124.4 202H134.4M124.4 208.5H134.4M137.6 195.5H147.6M137.6 202H147.6M137.6 208.5H147.6M150.8 195.5H160.8M150.8 202H160.8M150.8 208.5H160.8M164 195.5H174M164 202H174M164 208.5H174M177.2 195.5H187.2M177.2 202H187.2M177.2 208.5H187.2M190.4 195.5H200.4M190.4 202H200.4M190.4 208.5H200.4M270 174L310 146M282 208H298M285 211H295M288 214H292"/>
+<path pathLength="100" d="M56 98h308v6h-308zM87 72h10v10h-10zM292 26h72v30h-72zM323 72h10v10h-10zM143 121a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM143 130a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM131.5 146h37a1.5 1.5 0 0 11.5 1.5v25a1.5 1.5 0 0 1-1.5 1.5h-37a1.5 1.5 0 0 1-1.5-1.5v-25a1.5 1.5 0 0 11.5-1.5zM136 154q3 -5 6 0t6 0M94 184h112a2 2 0 0 12 2v32a2 2 0 0 1-2 2h-112a2 2 0 0 1-2-2v-32a2 2 0 0 12-2zM283 121a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM283 130a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM271.5 146h37a1.5 1.5 0 0 11.5 1.5v25a1.5 1.5 0 0 1-1.5 1.5h-37a1.5 1.5 0 0 1-1.5-1.5v-25a1.5 1.5 0 0 11.5-1.5zM276 154q3 -5 6 0t6 0M92 58V98M82 58L90 16H94L102 58M80 26H104M82 34H102M84.5 46H99.5M85 46L98 34M99 46L86 34M298 26V20H312V26M318 26V20H332V26M328 56V98M150 104V114M150 137V146M154 164H164M154 168H164M150 174V184M290 104V114M290 137V146M294 164H304M294 168H304M290 174V190M279 190H301M279 196H301M290 196V208"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M60 101H360M330.3 70L328 66L325.7 70M120 152V168M122.3 156L120 152L117.7 156M117.7 164L120 168L122.3 164M320 152V168M322.3 156L320 152L317.7 156M317.7 164L320 168L322.3 164"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M90.2 101a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM326.2 101a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM148.2 101a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM288.2 101a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="112" y="30">UTILITY GRID</text>
+<text x="284" y="40" text-anchor="end">CAMPUS LOAD</text>
+<text x="210" y="92" text-anchor="middle">POINT OF COMMON COUPLING</text>
+<text x="112" y="157" text-anchor="end">GRID-</text>
+<text x="112" y="168" text-anchor="end">FORMING</text>
+<text x="150" y="234" text-anchor="middle">LI-ION BATTERY CONTAINER</text>
+<text x="330" y="157">STATCOM</text>
+<text x="330" y="168">± Mvar</text>
+<text x="310" y="204">DC CAPACITOR</text>
+</g>
+</g></svg>

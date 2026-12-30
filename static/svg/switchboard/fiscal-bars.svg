@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Thirty-year chart: a steady building value under server values that drop and jump back every five years</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M26 94h219v30h-219zM26.9 32h5.5v62h-5.5zM34.2 44.4h5.5v49.6h-5.5zM41.5 56.8h5.5v37.2h-5.5zM48.8 69.2h5.5v24.8h-5.5zM56.1 81.6h5.5v12.4h-5.5zM63.4 32h5.5v62h-5.5zM70.7 44.4h5.5v49.6h-5.5zM78 56.8h5.5v37.2h-5.5zM85.3 69.2h5.5v24.8h-5.5zM92.6 81.6h5.5v12.4h-5.5zM99.9 32h5.5v62h-5.5zM107.2 44.4h5.5v49.6h-5.5zM114.5 56.8h5.5v37.2h-5.5zM121.8 69.2h5.5v24.8h-5.5zM129.1 81.6h5.5v12.4h-5.5zM136.4 32h5.5v62h-5.5zM143.7 44.4h5.5v49.6h-5.5zM151 56.8h5.5v37.2h-5.5zM158.3 69.2h5.5v24.8h-5.5zM165.6 81.6h5.5v12.4h-5.5zM172.9 32h5.5v62h-5.5zM180.2 44.4h5.5v49.6h-5.5zM187.5 56.8h5.5v37.2h-5.5zM194.8 69.2h5.5v24.8h-5.5zM202.1 81.6h5.5v12.4h-5.5zM209.4 32h5.5v62h-5.5zM216.7 44.4h5.5v49.6h-5.5zM224 56.8h5.5v37.2h-5.5zM231.3 69.2h5.5v24.8h-5.5zM238.6 81.6h5.5v12.4h-5.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M26.9 32h5.5v62h-5.5zM34.2 44.4h5.5v49.6h-5.5zM41.5 56.8h5.5v37.2h-5.5zM48.8 69.2h5.5v24.8h-5.5zM56.1 81.6h5.5v12.4h-5.5zM63.4 32h5.5v62h-5.5zM70.7 44.4h5.5v49.6h-5.5zM78 56.8h5.5v37.2h-5.5zM85.3 69.2h5.5v24.8h-5.5zM92.6 81.6h5.5v12.4h-5.5zM99.9 32h5.5v62h-5.5zM107.2 44.4h5.5v49.6h-5.5zM114.5 56.8h5.5v37.2h-5.5zM121.8 69.2h5.5v24.8h-5.5zM129.1 81.6h5.5v12.4h-5.5zM136.4 32h5.5v62h-5.5zM143.7 44.4h5.5v49.6h-5.5zM151 56.8h5.5v37.2h-5.5zM158.3 69.2h5.5v24.8h-5.5zM165.6 81.6h5.5v12.4h-5.5zM172.9 32h5.5v62h-5.5zM180.2 44.4h5.5v49.6h-5.5zM187.5 56.8h5.5v37.2h-5.5zM194.8 69.2h5.5v24.8h-5.5zM202.1 81.6h5.5v12.4h-5.5zM209.4 32h5.5v62h-5.5zM216.7 44.4h5.5v49.6h-5.5zM224 56.8h5.5v37.2h-5.5zM231.3 69.2h5.5v24.8h-5.5zM238.6 81.6h5.5v12.4h-5.5z"/>
+<path pathLength="100" d="M26 94h219v30h-219zM26 20V124H249"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M26 32H33.3V44.4H40.6V56.8H47.9V69.2H55.2V81.6H62.5V32H69.8V44.4H77.1V56.8H84.4V69.2H91.7V81.6H99V32H106.3V44.4H113.6V56.8H120.9V69.2H128.2V81.6H135.5V32H142.8V44.4H150.1V56.8H157.4V69.2H164.7V81.6H172V32H179.3V44.4H186.6V56.8H193.9V69.2H201.2V81.6H208.5V32H215.8V44.4H223.1V56.8H230.4V69.2H237.7V81.6H245V94"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M62.5 124V128M99 124V128M135.5 124V128M172 124V128M208.5 124V128M245 124V128"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="26" y="142">YEAR 0</text>
+<text x="245" y="142" text-anchor="middle">30</text>
+<text x="36" y="112">BUILDING SHELL</text>
+<text x="30" y="16">SERVERS, 5-YEAR REFRESH</text>
+</g>
+</g></svg>

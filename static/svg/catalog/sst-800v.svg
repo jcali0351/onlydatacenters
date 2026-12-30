@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Solid-state transformer: stacked cells turn medium-voltage AC into 800 V DC through a high-frequency isolation stage</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M98 44h218a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-218a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM108 51h44v30h-44zM262 51h44v30h-44zM98 100h218a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-218a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM108 107h44v30h-44zM262 107h44v30h-44zM98 156h218a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-218a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM108 163h44v30h-44zM262 163h44v30h-44zM343.5 34h5v170h-5zM369.5 34h5v170h-5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M98 44h218a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-218a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM98 100h218a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-218a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM98 156h218a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-218a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM205.5 54V78M208.5 54V78M205.5 110V134M208.5 110V134M205.5 166V190M208.5 166V190"/>
+<path pathLength="100" d="M108 51h44v30h-44zM262 51h44v30h-44zM279 59V73L289 66zM194 56a3.3 3.3 0 0 1 0 6.7a3.3 3.3 0 0 1 0 6.7a3.3 3.3 0 0 1 0 6.7M220 56a3.3 3.3 0 0 0 0 6.7a3.3 3.3 0 0 0 0 6.7a3.3 3.3 0 0 0 0 6.7M108 107h44v30h-44zM262 107h44v30h-44zM279 115V129L289 122zM194 112a3.3 3.3 0 0 1 0 6.7a3.3 3.3 0 0 1 0 6.7a3.3 3.3 0 0 1 0 6.7M220 112a3.3 3.3 0 0 0 0 6.7a3.3 3.3 0 0 0 0 6.7a3.3 3.3 0 0 0 0 6.7M108 163h44v30h-44zM262 163h44v30h-44zM279 171V185L289 178zM194 168a3.3 3.3 0 0 1 0 6.7a3.3 3.3 0 0 1 0 6.7a3.3 3.3 0 0 1 0 6.7M220 168a3.3 3.3 0 0 0 0 6.7a3.3 3.3 0 0 0 0 6.7a3.3 3.3 0 0 0 0 6.7M343.5 34h5v170h-5zM369.5 34h5v170h-5zM124 57V75M127.5 57V75M117 66H124M127.5 60H136V54M127.5 72H136V78M133 70.3L130 72L133 73.7M270 66H298M289 59V73M152 56H194M194 76H152M262 56H220M220 76H262M124 113V131M127.5 113V131M117 122H124M127.5 116H136V110M127.5 128H136V134M133 126.3L130 128L133 129.7M270 122H298M289 115V129M152 112H194M194 132H152M262 112H220M220 132H262M124 169V187M127.5 169V187M117 178H124M127.5 172H136V166M127.5 184H136V190M133 182.3L130 184L133 185.7M270 178H298M289 171V185M152 168H194M194 188H152M262 168H220M220 188H262M36 52L42 62M40 52L46 62M44 52L50 62"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M306 57H346M306 75H372M306 113H346M306 131H372M306 169H346M306 187H372M20 57H108M62 59.3L66 57L62 54.7M108 75H84V113H108M108 131H84V169H108M108 187H20"/>
+<path stroke-width=".9" pathLength="100" d="M164 51q3 -6 6 0t6 0t6 0t6 0M164 107q3 -6 6 0t6 0t6 0t6 0M164 163q3 -6 6 0t6 0t6 0t6 0"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M344.2 57a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM370.2 75a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM344.2 113a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM370.2 131a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM344.2 169a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM370.2 187a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M207 36V40M207 90V98M207 146V154M207 202V212M130 193V214M284 193V214"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="16" y="40">13.8–34.5 kV AC</text>
+<text x="130" y="224" text-anchor="middle">SiC BRIDGE</text>
+<text x="207" y="224" text-anchor="middle">HIGH FREQUENCY</text>
+<text x="207" y="235" text-anchor="middle">ISOLATION</text>
+<text x="284" y="224" text-anchor="middle">RECTIFIER</text>
+<text x="346" y="28" text-anchor="middle">+</text>
+<text x="372" y="28" text-anchor="middle">−</text>
+<text x="359" y="224" text-anchor="middle">800 V DC</text>
+</g>
+</g></svg>

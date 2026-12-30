@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Rack shown from the front and cut open from the side: switches, compute sleds, liquid manifold and power shelf</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M61.5 10h37a1.5 1.5 0 0 11.5 1.5v123a1.5 1.5 0 0 1-1.5 1.5h-37a1.5 1.5 0 0 1-1.5-1.5v-123a1.5 1.5 0 0 11.5-1.5zM131.5 10h71a1.5 1.5 0 0 11.5 1.5v123a1.5 1.5 0 0 1-1.5 1.5h-71a1.5 1.5 0 0 1-1.5-1.5v-123a1.5 1.5 0 0 11.5-1.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M64 16h32v6h-32zM64 23h32v6h-32zM64 33h32v7.5h-32zM64 42h32v7.5h-32zM64 51h32v7.5h-32zM64 60h32v7.5h-32zM64 69h32v7.5h-32zM64 78h32v7.5h-32zM64 87h32v7.5h-32zM64 96h32v7.5h-32zM64 105h32v7.5h-32zM64 117h32v13h-32zM68 19H69M72 19H73M76 19H77M80 19H81M84 19H85M88 19H89M92 19H93M68 26H69M72 26H73M76 26H77M80 26H81M84 26H85M88 26H89M92 26H93M68 36.7H78M68 45.7H78M68 54.7H78M68 63.7H78M68 72.7H78M68 81.7H78M68 90.7H78M68 99.7H78M68 108.7H78M72 117V130M80 117V130M88 117V130M148.5 117V130M163 117V130M177.5 117V130"/>
+<path pathLength="100" d="M61.5 10h37a1.5 1.5 0 0 11.5 1.5v123a1.5 1.5 0 0 1-1.5 1.5h-37a1.5 1.5 0 0 1-1.5-1.5v-123a1.5 1.5 0 0 11.5-1.5zM131.5 10h71a1.5 1.5 0 0 11.5 1.5v123a1.5 1.5 0 0 1-1.5 1.5h-71a1.5 1.5 0 0 1-1.5-1.5v-123a1.5 1.5 0 0 11.5-1.5zM134 16h44v6h-44zM134 23h44v6h-44zM134 33h52v7.5h-52zM134 42h52v7.5h-52zM134 51h52v7.5h-52zM134 60h52v7.5h-52zM134 69h52v7.5h-52zM134 78h52v7.5h-52zM134 87h52v7.5h-52zM134 96h52v7.5h-52zM134 105h52v7.5h-52zM134 117h58v13h-58zM63 136V140M97 136V140M135 136V140M199 136V140"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M191 112V34M193 75.5L191 72L189 75.5"/>
+<path stroke-width=".9" pathLength="100" d="M186 35.2H191M186 44.2H191M186 53.2H191M186 62.2H191M186 71.2H191M186 80.2H191M186 89.2H191M186 98.2H191M186 107.2H191"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M180 38.4H197M180 47.4H197M180 56.4H197M180 65.4H197M180 74.4H197M180 83.4H197M180 92.4H197M180 101.4H197M180 110.4H197M197 112V34M195 56.5L197 60L199 56.5"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M199 75H209"/>
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M102 14H128M102 32H128M102 115H128M102 131H128"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="54" y="26" text-anchor="end">SWITCH</text>
+<text x="54" y="76" text-anchor="end">COMPUTE</text>
+<text x="54" y="126" text-anchor="end">POWER</text>
+<text x="212" y="70">LIQUID</text>
+<text x="212" y="81">MANIFOLD</text>
+</g>
+</g></svg>

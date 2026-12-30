@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit | Interactive 3D Data Center Builder | ODC Matrix</title>
+<link rel="canonical" href="@@URL@@"><link rel="icon" href="/favicon.svg">
+<meta name="description" content="Build a model campus, follow power to a GPU, inspect cooling and fiber, and test whether backup power can carry a server hall.">
+<meta property="og:title" content="Circuit · 3D Data Center Builder"><meta property="og:url" content="@@URL@@"><meta property="og:image" content="@@CARD@@">
+@@HEAD@@
+<link rel="stylesheet" href="/static/circuit/studio.css?v=1">
+<link rel="stylesheet" href="/static/css/odc-cutaway.css?v=1">
+<script defer src="/static/js/odc-cutaway-systems.js?v=1"></script>
+<script defer src="/static/js/odc-cutaway-plant.js?v=1"></script>
+<script defer src="/static/js/odc-cutaway-links.js?v=1"></script>
+<script defer src="/static/circuit/anatomy.js?v=1"></script>
+<script defer src="/static/circuit/thermal.js?v=1"></script>
+<script defer src="/static/js/odc-cutaway.js?v=14"></script>
+<script type="module" src="/static/circuit/studio.js"></script>
+</head><body>
+@@BAR@@
+<main id="circuit" data-studio="circuit">
+  <div class="ct-heading">
+    <div><div class="ct-kicker"><a href="/studio/">Studio</a><i>/</i> Circuit</div>
+      <h1>3D campus builder</h1></div>
+    <div class="ct-actions">
+      <button id="ct-undo" disabled>Undo</button><button id="ct-redo" disabled>Redo</button>
+      <button id="ct-project">Project</button><button class="ct-primary" id="ct-share">Share layout ↗</button>
+    </div>
+  </div>
+  <div class="ct-handoff" id="ct-handoff" hidden></div>
+  <noscript>Enable JavaScript to place equipment and calculate the campus load.</noscript>
+  <section id="ct-studio" aria-label="Campus design sandbox">
+    <div id="ct-yard">
+      <div class="ct-overlay">
+        <div id="ct-modes" role="group" aria-label="Trace a campus system"></div>
+        <button id="ct-motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button>
+      </div>
+      <div id="ct-orbit">
+        <canvas id="ct-scene" aria-label="Campus model. Drag to orbit or use the camera buttons. Select a station with its numbered label." tabindex="0"></canvas>
+        <div id="ct-labels" role="group" aria-label="Campus pads"></div>
+      </div>
+      <div id="ct-tools" role="group" aria-label="Camera controls">
+        <button data-view="in" title="Zoom in" aria-label="Zoom in">+</button>
+        <button data-view="out" title="Zoom out" aria-label="Zoom out">−</button>
+        <button data-view="left" title="Orbit left" aria-label="Orbit left">↶</button>
+        <button data-view="right" title="Orbit right" aria-label="Orbit right">↷</button>
+        <button data-view="plan" title="Top view" aria-label="Top view">⊞</button>
+        <button data-view="home" title="Reset view" aria-label="Reset view">◎</button>
+      </div>
+      <div class="ct-bottom"><span id="ct-hint" aria-live="polite">Preparing model…</span><button id="ct-wide" title="Expand view">Expand ⤢</button></div>
+      <div id="ct-route" role="group" aria-label="Trace steps"></div>
+    </div>
+    <aside id="ct-side" aria-label="Build and inspect">
+      <div id="ct-tabs" role="group" aria-label="Workspace"><button data-tab="learn">Explore</button><button data-tab="build">Build</button><button data-tab="test">Test load</button></div>
+      <div id="ct-learn" class="ct-pane">
+        <div class="ct-between"><span id="ct-chapter" class="ct-kicker"></span><button id="ct-closeup" aria-label="Inspect in 3D" title="Inspect in 3D">Zoom in ⤢</button></div>
+        <h2 id="ct-name">Power station</h2>
+        <p id="ct-story"></p>
+        <div id="ct-wave"><svg viewBox="0 0 310 62" aria-hidden="true"></svg><div id="ct-fact"></div></div>
+        <div class="ct-twins"><button class="ct-primary" id="ct-run">Follow the electron</button><button id="ct-next">Next →</button></div>
+        <a href="#ct-anatomy" id="ct-inside">Open exploded view ↓</a>
+      </div>
+      <div id="ct-build" class="ct-pane" hidden>
+        <div class="ct-between"><h2 id="ct-pad">Pad 01</h2><button id="ct-empty">Clear yard</button></div>
+        <p id="ct-build-help">Pick equipment, then select an empty pad.</p>
+        <div id="ct-parts"></div>
+        <div class="ct-twins"><button id="ct-move">Move</button><button id="ct-remove">Remove</button></div>
+        <button id="ct-cancel" hidden>Cancel placement</button>
+      </div>
+      <div id="ct-test" class="ct-pane" hidden>
+        <div id="ct-settings"></div>
+        <label class="ct-pair">Cooling<select id="ct-cooling"><option value="liquid">Direct liquid</option><option value="air">Air cooling</option><option value="rear">Rear door</option></select></label>
+        <label class="ct-outage"><input type="checkbox" id="ct-outage"> Simulate grid outage</label>
+        <div class="ct-twins"><button id="ct-pin">Set baseline</button><button id="ct-apply" title="Send rated IT capacity, utilization and PUE to Workbench">Pin to tools</button></div>
+      </div>
+    </aside>
+    <div id="ct-metrics" aria-label="Modeled campus demand"></div>
+  </section>
+  <p id="ct-summary"></p>
+  <div id="ct-flash" role="status"></div>
+  <div class="ct-row" id="ct-checks">
+    <section class="ct-panel">
+      <div class="ct-between"><div class="ct-kicker">Capacity checks</div><span id="ct-result"></span></div>
+      <div id="ct-balance"></div><div id="ct-issues"></div>
+    </section>
+    <section class="ct-panel">
+      <div class="ct-between"><div class="ct-kicker">Power breakdown</div><button id="ct-compare">Set baseline</button></div>
+      <div id="ct-sharebar"></div><div id="ct-loads"></div><p id="ct-delta"></p>
+    </section>
+  </div>
+  <section class="ct-labs">
+    <div class="ct-kicker">Hands-on labs</div>
+    <h2>Put the campus to the test</h2>
+    <div id="ct-labs"></div>
+    <div id="ct-objective" role="status" hidden></div>
+  </section>
+  <section id="ct-anatomy"><div class="ct-between"><h2>Inside the equipment</h2><a href="#ct-studio">Back to builder ↑</a></div>
+    <div data-odc-cutaway></div>
+  </section>
+  <details id="ct-notes"><summary>How this model works</summary>
+    <p>This digital twin models a hypothetical campus at steady load. Each pad represents a function. The drawing is schematic and uses different scales, particularly for the GPU. An additional GPU or fiber exhibit does not add rack load. Like units share a common bus or loop. Moving equipment changes the layout and traces, without modeling cable losses, pressure drop, redundancy or clearances.</p>
+    <p>IT demand equals halls × racks per hall × rack rating × load fraction. The model assumes 96.5% UPS efficiency. Support power is 35 kW per hall plus 2.5% of IT demand. Cooling draws 8.5% of IT power for direct liquid, 14% for rear door or 21% for air, plus 0.4 percentage points per degree Celsius above 18°C. Pin to tools transfers rated IT capacity and the selected utilization separately, together with the modeled PUE.</p>
+    <p>Each station supplies 6 MW and each substation passes up to 4 MW. The smaller total limits normal supply. Each standby unit supplies 2 MW after transfer and each UPS supports 2.4 MW of IT load. Each cooling module handles 2.2 MW of heat, reduced by 1.2% per degree above 30°C. The heat check includes IT, UPS losses and support power. Cooling equipment rejects its own energy outdoors in this model.</p>
+    <p>PUE is total demand divided by IT demand. The annual estimate holds the requested load and electricity rate constant for 8,760 hours, even when a capacity check fails. Demand charges, taxes, capital costs and backup fuel are excluded. An outage disables the annual estimate. These assumptions support learning and comparison. Real designs need verified equipment curves and a qualified engineering review.</p>
+    <p>For more detail on the equipment drawings, see the U.S. Department of Energy’s <a href="https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf#page=173">guide to chiller systems</a> and <a href="https://www.energy.gov/sites/default/files/2025-01/BESSIE_supply-chain-battery-report_111124_OPENRELEASE_SJ_1.pdf#page=87">battery storage component reference</a>. The sandbox uses illustrative values chosen for the exercises.</p>
+  </details>
+  <footer><span>Tenshi Systems</span><a href="/studio/engineer.html">Engineer Mode</a><a href="/tech/hardware">Hardware index</a><a id="ct-atlas" href="/manufacturing.html">Factory atlas</a><a href="/tools/bom-studio">BOM Studio</a></footer>
+  <dialog id="ct-files"><form method="dialog"><div class="ct-between"><h2>Project</h2><button aria-label="Close project dialog">×</button></div></form>
+    <p id="ct-save-info">Layouts are saved in this browser.</p>
+    <button id="ct-export">Download project (.json)</button><button id="ct-import">Open project…</button>
+    <input id="ct-file" type="file" accept=".json,application/json" hidden>
+    <button id="ct-csv">Download study (.csv)</button><button id="ct-print">Print study</button>
+    <button id="ct-reset">Restore example campus</button>
+    <div id="ct-copy" hidden><label for="ct-url">Copy this layout link</label><input id="ct-url" readonly></div>
+  </dialog>
+</main>
+</body></html>

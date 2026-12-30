@@ -521,6 +521,11 @@
     sample.append(root);
     addPicker();
     activate(0);
+    if(path==='/studio/circuit.html'){
+      const inspect=key=>{if(Object.hasOwn(id,key))show(id[key]);};
+      document.addEventListener('odc:inspect',e=>inspect(e.detail));
+      if(sample.dataset.equipment)inspect(sample.dataset.equipment);
+    }
   }else if(path==='/tech/stack'){
     const stack=document.querySelector('main .xray');
     if(!stack)return;
@@ -599,6 +604,9 @@
     new MutationObserver(refresh).observe(entries,{childList:true});
   }else{
     const pages={
+      '/learn-power.html':[1,id.transformer,0],'/learn-cloud.html':[1,2,2],
+      '/learn-data-centers.html':[1,id.rack,0],'/learn-training.html':[2,id.server,1],
+      '/learn-answering.html':[1,id.switch,0],'/learn-siting.html':[1,id.turbine,2],
       '/inside.html':[1,1,1],'/learn-cooling.html':[1,0,1],'/learn-chips.html':[4,0,3],'/field-guide.html':[2,2,2]
     };
     const [before,topic,layer]=pages[path]||[];
@@ -608,5 +616,13 @@
     if(next)next.before(root);else wrap.append(root);
     if(specs.length>3)addPicker();
     activate(topic,layer);
+    if(path.startsWith('/learn-')||path==='/inside.html'||path==='/field-guide.html'){
+      const entry=document.createElement('a');
+      const focus=path==='/learn-power.html'?'grid':path==='/learn-siting.html'?'plant':
+        [id.switch,2].includes(topic)?'fiber':path==='/learn-cooling.html'?'cool':topic===0?'gpu':'hall';
+      entry.href='/studio/circuit.html?focus='+focus;
+      entry.textContent='Explore this system in the 3D campus builder →';
+      const line=document.createElement('p');line.append(entry);root.after(line);
+    }
   }
 })();

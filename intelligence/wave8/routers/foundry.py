@@ -4,8 +4,8 @@ from pathlib import Path
 from html import escape
 import json,re
 from fastapi import APIRouter,HTTPException,Request,Query
-from fastapi.responses import HTMLResponse,FileResponse,RedirectResponse
-from ..services.hardware_compat import connection,offers,search,TITLES,evaluate
+from fastapi.responses import HTMLResponse,FileResponse,RedirectResponse,Response
+from ..services.hardware_compat import connection,offers,search,TITLES,evaluate,report_text
 
 ROOT=Path(__file__).resolve().parents[1]/'static'
 router=APIRouter()
@@ -35,6 +35,11 @@ def lookup(q:str=Query('',max_length=100),category:str='',offset:int=Query(0,ge=
             items=[dict(v) for v in db.execute(
                 'SELECT vendor_id, vendor_name FROM hardware_vendors ORDER BY vendor_name')]
             return {'total':len(items),'items':items}
+        if scope == 'pins':
+            items=[dict(row) for row in db.execute(
+                'SELECT s.sku_id,s.sku_name,v.vendor_name FROM hardware_skus s '
+                'JOIN hardware_vendors v USING(vendor_id) ORDER BY v.vendor_name,s.sku_name,s.sku_id')]
+            return {'total':len(items),'items':items}
         if scope != 'sku':raise HTTPException(400)
         return search(db,q,category,limit=24,offset=offset)
 
@@ -51,12 +56,15 @@ async def check(request:Request):
         from starlette.concurrency import run_in_threadpool
         def run():
             with closing(connection()) as db:return evaluate(db,**obj)
-        return await run_in_threadpool(run)
+        result=await run_in_threadpool(run)
+        return Response(report_text(result),media_type='application/json',headers={'Cache-Control':'no-store'})
     except (ValueError,TypeError,OverflowError,RecursionError):raise HTTPException(422,'Check quantities and units')
 
 def dataset(db):
+    from ..scripts import hardware_media_sync
     vendors=[dict(v) for v in db.execute('SELECT * FROM hardware_vendors ORDER BY vendor_name')]
     photos=[dict(r) for r in db.execute('SELECT * FROM hardware_media_assets ORDER BY sort_order,media_id')]
+    hardware_media_sync.credit_links(photos)
     rates=offers(db)
     skus=[dict(r) for r in db.execute("""SELECT s.*,v.vendor_name FROM hardware_skus s
         JOIN hardware_vendors v USING(vendor_id) ORDER BY s.power_kw DESC, s.sku_id""")]

@@ -6,6 +6,50 @@
   const toast = document.querySelector('.odc-status');
   if (!dock) return;
   const path = location.pathname;
+  // A BOM stamp is a file integrity check. It never goes through the corrections form.
+  if (path === '/verify') {
+    const mountVerifier = () => {
+      document.getElementById('odc-bom-check')?.remove();
+      const match = /^#bom-([a-f0-9]{64})$/.exec(location.hash);
+      const main = document.querySelector('main');
+      if (!main || !match) return;
+      const expected = match[1];
+      const panel = document.createElement('section');
+      panel.id = 'odc-bom-check';
+      panel.className = 'wb-fields wb-pad';
+      panel.innerHTML = '<h2>Check a bill of materials</h2>'+
+        '<p>Select the original RFP JSON. This check runs on your device. A match confirms the contents against the printed stamp, without checking current prices or supplier identity.</p>'+
+        '<label>Expected SHA-256 <code dir="ltr" style="overflow-wrap:anywhere"></code></label>'+
+        '<label>RFP JSON <input type="file" accept="application/json,.json"></label>'+
+        '<p role="status"></p>';
+      panel.querySelector('code').textContent = expected;
+      const input = panel.querySelector('input');
+      const status = panel.querySelector('[role=status]');
+      input.addEventListener('change',async () => {
+        const file = input.files[0];
+        if (!file) {status.textContent = ''; return;}
+        if (file.size>1024*1024) {status.textContent='Choose a report smaller than 1 MB.';return;}
+        input.disabled=true;
+        status.textContent='Checking the report…';
+        try {
+          const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+          const stamp=',"sha256":"'+expected+'"}';
+          if (!text.endsWith(stamp) || !Array.isArray(JSON.parse(text).lines)) throw Error();
+          const bytes=new TextEncoder().encode(text.slice(0,-stamp.length)+'}');
+          const digest=await crypto.subtle.digest('SHA-256',bytes);
+          const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+          if (actual!==expected) throw Error();
+          status.textContent='Match. The report contents agree with this stamp.';
+        } catch {
+          status.textContent='No match. Check that you selected the unedited RFP JSON for this stamp.';
+        } finally {input.disabled=false;}
+      });
+      main.prepend(panel);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',mountVerifier,{once:true});
+    else mountVerifier();
+    window.addEventListener('hashchange',mountVerifier);
+  }
   const root = document.documentElement;
   const code = v => typeof v === 'string' && /^[a-zA-Z0-9_.-]{1,100}$/.test(v) ? v : null;
   const clean = (v,n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n) : '';

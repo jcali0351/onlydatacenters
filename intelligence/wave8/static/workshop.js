@@ -13,8 +13,11 @@ const photo=r=>photos.find(x=>x.sku_id===r.sku_id);
 const price=r=>rates.find(x=>x.sku_id===r.sku_id&&x.comparable);
 const channel=q=>({OEM_DIRECT:'OEM direct',AUTHORIZED_DISTI:'Authorized distributor',GSA_PUBLIC_CONTRACT:'Public contract',
  SECONDARY_MARKET:'Secondary market',MW_BUDGETARY_BAND:'Budgetary band'})[q.channel_type]||'Unknown source';
-const quoteValue=(q,n=1)=>{
+const quoteValue=(q,n=1,raw=false)=>{
  if(!q||q.availability_status==='quote_only_oem'||q.price_low_usd<=0)return 'Quote required';
+ if(!raw&&q.comparable&&q.unit_low_cents!=null){
+  return cash(n*q.unit_low_cents/100)+(q.unit_high_cents>q.unit_low_cents?' – '+cash(n*q.unit_high_cents/100):'');
+ }
  const value=v=>q.currency_code==='USD'?cash(n*v):number(n*v)+' '+E(q.currency_code);
  if(q.price_high_usd!=null&&q.price_high_usd<q.price_low_usd)return 'Check price range';
  return value(q.price_low_usd)+(q.price_high_usd>q.price_low_usd?' – '+value(q.price_high_usd):'');
@@ -23,8 +26,9 @@ function pricing(rows){
  if(!rows.length)return '<p>Supplier quote required.</p><p>Lead time unconfirmed.</p>';
  return '<div class="offers8" tabindex="0" role="region" aria-label="Seller offers"><table><thead><tr><th>Seller &amp; channel</th><th>Price &amp; basis</th><th>Lead time</th><th>Checked</th></tr></thead><tbody>'+
  rows.map(q=>'<tr><th scope="row"><a href="'+E(q.outbound_url)+'">'+E(q.vendor_name)+' ↗</a><br><small>'+channel(q)+'</small></th><td>'+
- quoteValue(q)+'<br><small>'+({per_unit:'per unit',per_rack:'per rack',per_kw:'per kW',per_mva:'per MVA',per_meter:'per meter'})[q.price_unit_basis]+
- (q.comparable?'':' · excluded from subtotal')+'</small></td><td>'+(q.est_lead_time_weeks==null?'Unconfirmed':E(q.est_lead_time_weeks)+' wk')+
+ quoteValue(q,1,true)+'<br><small>'+({per_unit:'per unit',per_rack:'per rack',per_kw:'per kW',per_mva:'per MVA',per_meter:'per meter'})[q.price_unit_basis]+
+ (!q.comparable?' · excluded from subtotal':q.basis_quantity!=null&&['per_kw','per_mva'].includes(q.price_unit_basis)?
+   ' × '+number(q.basis_quantity)+' = '+quoteValue(q)+' per item':'')+'</small></td><td>'+(q.est_lead_time_weeks==null?'Unconfirmed':E(q.est_lead_time_weeks)+' wk')+
  '</td><td>'+E(q.verified_at_utc.slice(0,10))+'</td></tr>').join('')+'</tbody></table></div>';
 }
 const label=r=>r.part_number||r.sku_name;
@@ -62,7 +66,12 @@ function draw(r){
 }
 function values(r){
  const s=spec(r);
- return Object.entries({'Power':r.power_kw!=null?r.power_kw+' kW':null,'Cooling':s.cooling,'Input':r.voltage_bus,'Rack units':r.rack_u_height,
+ return Object.entries({'Power':r.power_kw!=null?r.power_kw+' kW':null,'Cooling':s.cooling,'Bus':r.voltage_bus,'Rack units':r.rack_u_height,
+ 'Supply input':s.input_voltage,'Supply output':s.output_voltage,'Rating basis':s.rating_basis,'EPA class':s.epa_class,
+ 'Rating':s.rating_kva&&number(s.rating_kva)+' kVA','Storage':s.energy_kwh&&number(s.energy_kwh)+' kWh',
+ 'Maximum rating':s.rating_mva_max&&number(s.rating_mva_max)+' MVA','Range':s.scope,
+ 'Efficiency':r.efficiency_pct&&number(r.efficiency_pct)+'%','Floor load':r.footprint_load_kg_m2&&number(r.footprint_load_kg_m2)+' kg/m²',
+ 'Current':s.rated_amps&&number(s.rated_amps)+' A','Approach':s.approach_c!=null?s.approach_c+' °C':null,
  'Height':r.height_mm&&r.height_mm+' mm','Width':r.width_mm&&r.width_mm+' mm','Depth':r.depth_mm&&r.depth_mm+' mm',
  'Rated cooling':r.cooling_capacity_kw&&r.cooling_capacity_kw+' kW','Mass':r.weight_kg&&r.weight_kg+' kg',
  'Form':s.form,'Rate':s.rate_gbps&&s.rate_gbps+' Gb/s','Reach':s.reach_m&&s.reach_m+' m','Length':s.length_m&&s.length_m+' m','Type':s.type,
@@ -125,12 +134,40 @@ function list(){
  show()
 }
 function directory(){
- let supplier=vendors.find(v=>v.vendor_id===tail);
+ const types={OEM:'Manufacturer',AUTHORIZED_DISTI:'Distributor',PUBLIC_CONTRACT:'Public contract',
+   SECONDARY_MARKET:'Secondary market',EPC_INTEGRATOR:'Systems integrator'};
+ const suppliers=vendors.map(v=>{
+  const ids=new Set(rates.filter(o=>o.seller_vendor_id===v.vendor_id).map(o=>o.sku_id));
+  const products=skus.filter(r=>r.vendor_id===v.vendor_id||ids.has(r.sku_id));
+  const lines=new Set([...JSON.parse(v.primary_categories_json),...products.map(r=>r.category_slug)]);
+  return {...v,products,lines,kind:types[v.vendor_type]};
+ });
+ const supplier=suppliers.find(v=>v.vendor_id===tail);
  if(supplier){
-  out('<small>Manufacturer · '+E(supplier.hq_country_iso2)+'</small><h1>'+E(supplier.vendor_name)+'</h1><p><a href="'+E(supplier.official_url)+'">Manufacturer website ↗</a></p><div class="list8">'+skus.filter(r=>r.vendor_id===tail).map(r=>'<a href="'+ref(r)+'">'+E(r.sku_name)+'</a>').join('')+'</div>');return
+  const v=supplier, products=v.products;
+  const details=v.summary_public!==v.vendor_name?'<p>'+E(v.summary_public)+'</p>':'';
+  out('<small>'+E(v.kind)+' · Headquarters '+E(v.hq_country_iso2)+'</small><h1>'+E(v.vendor_name)+'</h1>'+details+
+    '<p>'+[...v.lines].map(k=>'<a href="/tech/hardware?category='+encodeURIComponent(k)+'">'+E(cat(k))+'</a>').join(' · ')+'</p>'+
+    '<p><a href="'+E(v.official_url)+'">Official website ↗</a> · Checked '+E(v.verified_at_utc.slice(0,10))+'</p>'+
+    (v.gsa_contract_numbers?'<p>Contract references · '+E(v.gsa_contract_numbers)+'</p>':'')+
+    '<h2>Catalog equipment</h2><div class="list8">'+(products.map(r=>'<a href="'+ref(r)+'">'+E(r.sku_name)+
+    '<br><small>'+E(cat(r.category_slug))+'</small></a>').join('')||'<p>No individual equipment records are linked to this supplier yet.</p>')+'</div>');
+  return
  }
- out('<h1>Vendor directory</h1><p>Manufacturers with documented parts in this catalog. Filter by headquarters or product line.</p><div class="filter8"><input placeholder="Find supplier" aria-label="Find supplier" id="supplier8"><select aria-label="Category" id="line8"><option value="">All categories</option>'+Object.entries(categories).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><select aria-label="Headquarters" id="hq8"><option value="">All countries</option>'+[...new Set(vendors.map(v=>v.hq_country_iso2))].sort().map(k=>'<option>'+k+'</option>').join('')+'</select></div><div class="list8"></div>');
- const filter=()=>$('.list8').innerHTML=vendors.filter(v=>v.vendor_name.toLowerCase().includes($('#supplier8').value.toLowerCase())&&(!$('#hq8').value||v.hq_country_iso2===$('#hq8').value)&&(!$('#line8').value||JSON.parse(v.primary_categories_json).includes($('#line8').value))).map(v=>'<a href="/tech/vendors/'+v.vendor_id+'">'+E(v.vendor_name)+' · '+v.hq_country_iso2+'<br><small>'+skus.filter(r=>r.vendor_id===v.vendor_id).length+' items</small></a>').join('')||'No matching suppliers.';
+ const options=items=>Object.entries(items).map(([k,v])=>'<option value="'+E(k)+'">'+E(v)+'</option>').join('');
+ out('<h1>Vendor directory</h1><p>Browse equipment makers, distributors and public purchasing programs. Country codes identify headquarters.</p>'+
+   '<div class="filter8"><input type="search" placeholder="Find supplier" aria-label="Find supplier" id="supplier8">'+
+   '<select aria-label="Category" id="line8"><option value="">All categories</option>'+options(categories)+'</select>'+
+   '<select aria-label="Supplier type" id="type8"><option value="">All supplier types</option>'+options(types)+'</select>'+
+   '<select aria-label="Headquarters" id="hq8"><option value="">All countries</option>'+
+   [...new Set(vendors.map(v=>v.hq_country_iso2))].sort().map(k=>'<option>'+E(k)+'</option>').join('')+'</select></div><div class="list8"></div>');
+ const filter=()=>$('.list8').innerHTML=suppliers.filter(v=>
+   v.vendor_name.toLowerCase().includes($('#supplier8').value.toLowerCase().trim())&&
+   (!$('#type8').value||v.vendor_type===$('#type8').value)&&
+   (!$('#hq8').value||v.hq_country_iso2===$('#hq8').value)&&
+   (!$('#line8').value||v.lines.has($('#line8').value))).map(v=>
+   '<a href="/tech/vendors/'+v.vendor_id+'">'+E(v.vendor_name)+' · '+E(v.hq_country_iso2)+'<br><small>'+E(v.kind)+' · '+
+   (v.products.length?v.products.length+' linked':'Directory only')+'</small></a>').join('')||'No matching suppliers.';
  $('.filter8').oninput=filter;filter()
 }
 function drawing(r){
@@ -150,11 +187,15 @@ function drawing(r){
 }
 function detail(r){
  const s=spec(r),image=photo(r),cad=drawing(r);
- const stageHTML=image?'<div id="lens8" tabindex="0"><img src="'+image.local_webp_stage+'" alt="'+E(r.sku_name)+'"></div><p>Hold or point to magnify · <a href="'+E(image.source_url)+'">'+E(image.attribution_text)+'</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">License</a></p>':stage(r);
+ const license=image?.license_url?' · <a href="'+E(image.license_url)+'">License</a>':'';
+ const stageHTML=image?'<div id="lens8" tabindex="0"><img src="'+image.local_webp_stage+'" alt="'+E(r.sku_name)+'"></div><p>Hold or point to magnify · <a href="'+E(image.source_url)+'">'+E(image.attribution_text)+'</a> · '+E(image.license_code)+license+'</p>':stage(r);
  const ports=s.groups?'<div class="tools8">'+s.groups.map((g,i)=>'<button data-port="'+i+'">'+g+'</button>').join('')+'</div><p id="port8"></p>':'';
  const drawings=cad?'<h2>Envelope · mm</h2>'+cad.svg+'<p>Exterior only. Confirm service access, fittings and clearances with the manufacturer.</p><button id="svg8">Save SVG</button> <button id="dxf8">DXF · mm</button>':'';
  const prices=rates.filter(x=>x.sku_id===tail);
  out('<p><a href="/tech/vendors/'+r.vendor_id+'">'+E(r.vendor_name)+'</a> / '+cat(r.category_slug)+'</p><h1>'+E(r.sku_name)+'</h1><div class="duo8"><div class="diagram8"><div data-sku-transition="'+r.sku_id+'" id="odc-product">'+stageHTML+'</div>'+ports+drawings+'</div><article><h2>Specifications</h2><dl>'+facts(r)+'</dl><p>'+E(s.basis||s.assumptions||'')+'</p><p><a href="'+E(r.datasheet_url)+'">Manufacturer reference ↗</a></p><h2>Price &amp; delivery</h2>'+pricing(prices)+actions(r)+'<p><button id="json8">Download JSON</button></p></article></div>');
+ if(r.summary_public!==r.sku_name){
+   $('#workshop h1').insertAdjacentHTML('afterend','<p class="pub">'+E(r.summary_public)+'</p><p class="eng">'+E(r.summary_engineer)+'</p>');
+ }
  $('#json8').onclick=()=>saveFile(tail+'.json','application/json',JSON.stringify({sku:r,prices,image},null,2));
  if(cad)for(const k of ['svg','dxf'])$('#'+k+'8').onclick=()=>saveFile(tail+'.'+k,k==='svg'?'image/svg+xml':'application/dxf',cad[k]);
  if(image){
@@ -199,6 +240,30 @@ async function dockPart(id,button){
  }catch{bench.notice('Unable to check this part. The pinned bill is unchanged.')}
  finally{button.disabled=false}
 }
+function leadChart(bill){
+ const known=bill.lines.filter(line=>line.weeks!=null).sort((a,b)=>b.weeks-a.weeks);
+ const outstanding=bill.lines.length-known.length;
+ if(!known.length)return '<h2>Delivery schedule</h2><p>Awaiting lead times for all '+outstanding+' lines. No delivery date is estimated.</p>';
+ const longest=bill.known_lead_weeks;
+ return '<h2>Longest known lead · '+longest+' weeks</h2><p>Assumes parallel orders. '+
+   (outstanding?outstanding+' lines still need lead times.':'Installation time is excluded.')+'</p>'+
+   '<div class="lead11">'+known.map(line=>'<div><span>'+E(line.name)+'</span><b>'+line.weeks+' wk</b>'+
+     '<div class="rail11"><i style="width:'+(longest?100*line.weeks/longest:0)+'%" class="'+(line.weeks===longest?'critical11':'')+'"></i></div></div>').join('')+'</div>';
+}
+function handoffs(items,bill){
+ const links=[],mw=bill.rack_kw/1000;
+ if(mw>=.01&&mw<=100000){
+  links.push(['Fiscal ledger','/tools/fiscal-ledger#it_mw='+mw],['Permit study','/tools/permit-physics#it_mw='+mw]);
+ }
+ const racks=items.map(i=>byId.get(i.sku_id)).filter(r=>r.category_slug==='compute_rack');
+ const kw=racks.length===1?racks[0].power_kw:null;
+ if(Number.isInteger(kw)&&kw>=40&&kw<=650)links.push(['800 V lab','/sim/800v-sst?kw='+kw]);
+ if(!links.length)return '';
+ return '<h2>Study this load</h2><p>Use '+number(mw)+' MW of IT load in the site tools.'+
+   (links.some(([,url])=>url.startsWith('/sim/'))?' The power lab uses one '+number(kw)+' kW rack.':'')+
+   ' Review the other assumptions in each tool.</p><div class="tools8">'+links.map(([title,url])=>
+   '<a data-study11 href="'+url+'">'+title+' ↗</a>').join('')+'</div>';
+}
 function bom(){
  out('<small>Procurement worksheet</small><h1>Bill of materials</h1><div class="filter8"><label>Link length · m<input id="length8" min="0" type="number" value="0"></label><label>Floor screen · kg/m²<input id="floor8" min="1" type="number" value="1000"></label><label>USD / kWh<input id="rate8" min="0" max="10" type="number" step=".01" placeholder="Optional"></label></div><div class="duo8"><div id="items8"></div><div id="result8" aria-live="polite"></div></div>');
  let latest=null;
@@ -231,20 +296,24 @@ function bom(){
   if(!items.length){result.textContent='Select a part from the catalog to see costs and compatibility checks.';return}
   const args={items,link_m:Number($('#length8').value),floor:Number($('#floor8').value),rate:$('#rate8').value===''?null:Number($('#rate8').value)};
   result.textContent='Checking equipment…';
-  fetch('/api/v1/foundry/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)}).then(res=>{if(!res.ok)throw Error();return res.json()}).then(x=>{
+  fetch('/api/v1/foundry/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)}).then(res=>{if(!res.ok)throw Error();return res.text()}).then(raw=>{
    if(ticket!==serial)return;
+   const x=JSON.parse(raw);
    const span=(l,h)=>cash(l/100)+(h>l?' – '+cash(h/100):'');
    result.innerHTML='<article><small>'+(x.complete_price?'Equipment total':'Partial subtotal · quotes outstanding')+'</small><h2 class="cost8">'+(x.lines.some(r=>r.offer)?span(x.low_cents,x.high_cents):'Awaiting quotes')+'</h2>'+
     Object.entries(x.category_cents).map(([k,v])=>'<p>'+cat(k)+' · '+(v.low?span(v.low,v.high):'')+(v.unpriced?' '+v.unpriced+' unpriced':'')+'</p>').join('')+
     '<p>Rack load '+number(x.rack_kw)+' kW · CDU capacity '+number(x.cooling_kw)+' kW</p>'+
-    (x.required_cdus_n1?'<p>XDU 1350 units for N+1 at rated capacity · '+x.required_cdus_n1+'</p>':'')+
+    (x.required_cdus_n1?'<p>Matching CDU units for N+1 at rated capacity · '+x.required_cdus_n1+'</p>':'')+
     (x.annual_rack_energy_usd!=null?'<p>Annual rack electricity at full load · '+cash(x.annual_rack_energy_usd)+'</p>':'')+
+    leadChart(x)+handoffs(items,x)+
     '<h2>Compatibility</h2>'+x.issues.map(i=>'<p class="'+i.severity+'">'+E(i.message)+'</p>').join('')+
     '<p>Preliminary checks only. Confirm fit, protection and permitted loads with the project engineer.</p><div class="tools8"><button class="odc-pin" id="pin-bom8">+ Pin to Workbench</button><button id="csv8">CSV</button><button id="rfp8">RFP JSON</button><button id="print8">Print</button><button id="share8">Share</button></div><p id="copied8"></p><small>SHA-256 · '+x.sha256+'</small></article>';
+   result.querySelector('article').insertAdjacentHTML('beforeend','<a class="stamp11" href="/verify#bom-'+x.sha256+'">Check RFP JSON against this stamp ↗</a>');
+   for(const link of result.querySelectorAll('[data-study11]'))link.onclick=()=>{if(window.odcWorkbench)dockItems(items,x)};
    latest=x;
    $('#pin-bom8').onclick=()=>dockItems(items,x);
    $('#print8').onclick=()=>print();
-   $('#rfp8').onclick=()=>saveFile('equipment.json','application/json',JSON.stringify(x,null,2));
+   $('#rfp8').onclick=()=>saveFile('equipment.json','application/json',raw);
    $('#csv8').onclick=()=>{
     const quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
     const rows=x.lines.map(r=>[r.sku_id,r.name,r.quantity,r.low_cents==null?'':r.low_cents/100,r.high_cents==null?'':r.high_cents/100,r.weeks,r.offer?.verified_at_utc,r.offer?.outbound_url||r.source].map(quote).join(','));
@@ -261,17 +330,93 @@ function bom(){
  render()
 }
 
+const metrics11={
+ depth:['Depth · mm',r=>r.depth_mm],
+ height:['Height · mm',r=>r.height_mm],
+ mass:['Mass · kg',r=>r.weight_kg],
+ floor:['Floor load · kg/m²',r=>r.footprint_load_kg_m2],
+ cost:['Purchase · USD, low',r=>price(r)?.unit_low_cents==null?null:price(r).unit_low_cents/100],
+ lead:['Lead time · weeks',r=>price(r)?.est_lead_time_weeks],
+ efficiency:['Efficiency · %',r=>r.efficiency_pct,true],
+ cooling:['CDU rating · kW',r=>r.cooling_capacity_kw,true],
+ output:['Output ceiling · kW',r=>spec(r).output_kw_max,true],
+ power:['Rated draw · kW',r=>r.power_kw],
+ perkw:['USD / kW of rated draw',r=>r.power_kw&&price(r)?.unit_low_cents?price(r).unit_low_cents/100/r.power_kw:null]
+};
+function pareto(rows){
+ const options=Object.entries(metrics11).map(([key,[name]])=>'<option value="'+key+'">'+name+'</option>').join('');
+ const stage=$('#trade11');
+ stage.innerHTML='<h2>Trade-offs</h2><div class="filter8"><label>Horizontal axis<select id="x11">'+options+'</select></label>'+
+  '<label>Vertical axis<select id="y11">'+options+'</select></label></div><div id="plot11" aria-live="polite"></div>';
+ const axisX=$('#x11'),axisY=$('#y11'),plot=$('#plot11');
+ const pairs=[['power','cooling'],['depth','height'],['mass','output'],['mass','efficiency'],['cost','lead'],['power','mass']];
+ const [xDefault,yDefault]=pairs.find(([x,y])=>rows.filter(r=>[x,y].every(k=>Number.isFinite(metrics11[k][1](r)))).length>=2)||pairs[1];
+ axisX.value=xDefault;axisY.value=yDefault;
+ function paint(){
+  const [xLabel,x,getMoreX]=metrics11[axisX.value],[yLabel,y,getMoreY]=metrics11[axisY.value];
+  if(axisX.value===axisY.value){plot.textContent='Choose two different measures.';return}
+  const data=rows.map((r,i)=>({name:r.sku_name,x:x(r),y:y(r),index:'ABCD'[i]})).filter(d=>Number.isFinite(d.x)&&Number.isFinite(d.y));
+  if(data.length<2){
+   plot.textContent='These measures are available together for '+data.length+' of '+rows.length+' selections. Choose two measures with at least two documented pairs.';
+   return
+  }
+  const scoreX=d=>getMoreX?-d.x:d.x,scoreY=d=>getMoreY?-d.y:d.y;
+  for(const a of data)a.front=!data.some(b=>scoreX(b)<=scoreX(a)&&scoreY(b)<=scoreY(a)&&(b.x!==a.x||b.y!==a.y));
+  function axis(k,span){
+   const values=data.map(d=>d[k]),lo=Math.min(...values),hi=Math.max(...values);
+   return {min:lo,max:hi,scale:v=>lo===hi?span/2:span*(v-lo)/(hi-lo)};
+  }
+  const X=axis('x',304),Y=axis('y',138),px=d=>72+X.scale(d.x),py=d=>164-Y.scale(d.y);
+  const front=data.filter(d=>d.front).sort((a,b)=>a.x-b.x);
+  const direction=(name,more)=>name+' · '+(more?'higher':'lower')+' preferred';
+  const points=data.filter((d,i)=>data.findIndex(a=>a.x===d.x&&a.y===d.y)===i);
+  const tick=v=>v.toLocaleString('en-US',{notation:'compact',maximumSignificantDigits:4});
+  plot.innerHTML='<div class="scatter11"><svg viewBox="0 0 420 206" aria-hidden="true">'+
+    '<path class="axes11" d="M56 10V177H401M72 26H376M72 95H376M72 164H376M72 26V164M224 26V164M376 26V164"/>'+
+    '<text x="50" y="30" text-anchor="end">'+tick(Y.max)+'</text><text x="50" y="169" text-anchor="end">'+tick(Y.min)+'</text>'+
+    '<text x="72" y="197" text-anchor="middle">'+tick(X.min)+'</text><text x="376" y="197" text-anchor="middle">'+tick(X.max)+'</text>'+
+    '<polyline class="front11" points="'+front.map(d=>px(d)+','+py(d)).join(' ')+'"/>'+
+    points.map(d=>'<circle class="'+(d.front?'best11':'')+'" cx="'+px(d)+'" cy="'+py(d)+'" r="6"><title>'+E(d.name)+'</title></circle>').join('')+
+    '</svg><div><small>'+E(direction(xLabel,getMoreX))+'<br>'+E(direction(yLabel,getMoreY))+'</small>'+
+    data.map(d=>'<p><b class="'+(d.front?'best11':'')+'">'+d.index+' · '+E(d.name)+'</b><br>'+number(d.x)+' / '+number(d.y)+(d.front?' · Frontier':'')+'</p>').join('')+
+    '</div></div><p>On the frontier, no other selection improves one measure without worsening the other. '+
+    (rows.length>data.length?(rows.length-data.length)+' omitted for missing data. ':'')+'Compare equipment with the same purpose and rating conditions.</p>';
+ }
+ stage.onchange=paint;paint()
+}
 function compare(){
  const rows=pins.map(k=>byId.get(k));
- out('<h1>Hardware comparison</h1><p>Pin two to four items in the <a href="/tech/hardware">catalog</a>. Known dimensions use the same scale. Missing dimensions and costs stay blank.</p><div class="filter8"><label>USD / kWh<input id="power8" type="number" min="0" step=".01" value="0.1"></label><label>PUE<input id="pue8" min="1" step=".05" type="number" value="1.2"></label><label>Resale share · %<input id="residual8" min="0" max="100" type="number" value="0"></label></div><div class="grid8">'+rows.map(r=>'<article><a href="'+ref(r)+'">'+E(r.sku_name)+'</a>'+ (r.height_mm&&r.depth_mm?'<svg viewBox="0 0 1520 2600"><rect x="10" y="'+(2560-r.height_mm)+'" width="'+r.depth_mm+'" height="'+r.height_mm+'" stroke="currentColor" stroke-width="10" fill="var(--hover)"/></svg>':'')+'<dl>'+facts(r)+'</dl><div id="cost-'+r.sku_id+'"></div><button data-pin="'+r.sku_id+'">Remove</button></article>').join('')+'</div>');
+ const visible=rows.filter(r=>r.height_mm&&r.depth_mm);
+ const depth=Math.max(1,...visible.map(r=>r.depth_mm)),height=Math.max(1,...visible.map(r=>r.height_mm));
+ const pad=Math.max(depth,height)*.06;
+ function elevation(r){
+  if(!r.height_mm||!r.depth_mm)return '<p class="elevation11">Side dimensions unavailable</p>';
+  const width=depth+2*pad,top=height+pad-r.height_mm;
+  return '<svg class="elevation11" role="img" aria-label="Side view · '+r.depth_mm+' mm deep × '+r.height_mm+' mm high" viewBox="0 0 '+width+' '+(height+2*pad)+'">'+
+   '<path d="M0 '+(height+pad)+'H'+width+'" stroke="currentColor" vector-effect="non-scaling-stroke"/>'+
+   '<rect x="'+pad+'" y="'+top+'" width="'+r.depth_mm+'" height="'+r.height_mm+'" stroke="currentColor" vector-effect="non-scaling-stroke" fill="currentColor" fill-opacity=".16"/></svg>';
+ }
+ out('<h1>Hardware comparison</h1><p>Pin two to four items in the <a href="/tech/hardware">catalog</a>. Side views use one scale for depth and height.</p>'+
+   (rows.length>=2?'<section id="trade11"></section>':'')+
+   '<h2>Five-year ownership costs</h2><p>Assumes 43,800 hours at rated draw. PUE applies to IT equipment. The purchase range includes only comparable offers.</p>'+
+   '<div class="filter8"><label>USD / kWh<input id="power8" type="number" min="0" step="any" required value="0.1"></label>'+
+   '<label>PUE<input id="pue8" type="number" min="1" step="any" required value="1.2"></label>'+
+   '<label>Resale share · %<input id="residual8" type="number" min="0" max="100" step="any" required value="0"></label></div>'+
+   '<div class="grid8">'+rows.map((r,i)=>'<article><a href="'+ref(r)+'">'+'ABCD'[i]+' · '+E(r.sku_name)+'</a>'+elevation(r)+
+    '<dl>'+facts(r)+'</dl><div id="cost-'+r.sku_id+'"></div><button data-pin="'+r.sku_id+'">Remove</button></article>').join('')+'</div>');
+ if(rows.length>=2)pareto(rows);
  const calc=()=>{
+  const valid=all('#workshop .filter8 input').every(el=>el.checkValidity());
+  const unit=+$('#power8').value,pue=+$('#pue8').value,res=+$('#residual8').value;
   for(const r of rows){
-   const amt=price(r)?.price_low_usd,unit=+$('#power8').value,pue=+$('#pue8').value,res=+$('#residual8').value;
-   const kwh=r.power_kw==null?null:r.power_kw*43800*pue*unit;
-   $('#cost-'+r.sku_id).textContent=unit<0||pue<1||res<0||res>100?'Check inputs':('Purchase · '+cash(amt)+' / Five-year power · '+(kwh===null?'Unknown':cash(kwh))+' / Net · '+(kwh===null||amt==null?'Incomplete':cash(amt*(1-res/100)+kwh)))
+   const offer=price(r),it=['compute_rack','network_optics'].includes(r.category_slug);
+   const energy=r.power_kw==null?null:r.power_kw*43800*(it?pue:1)*unit;
+   const net=cents=>cash(cents/100*(1-res/100)+energy);
+   const total=offer&&energy!=null?net(offer.unit_low_cents)+(offer.unit_high_cents>offer.unit_low_cents?' – '+net(offer.unit_high_cents):''):'Incomplete';
+   $('#cost-'+r.sku_id).textContent=valid?'Purchase · '+quoteValue(offer)+' / Five-year electricity · '+(energy==null?'Unknown':cash(energy))+' / Net · '+total:'Check inputs';
   }
  };
- $('.filter8').oninput=calc;calc()
+ $('#power8').closest('.filter8').oninput=calc;calc()
 }
 main.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;

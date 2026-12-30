@@ -50,6 +50,7 @@ def define():
         ('reach',O,O,2,'The link exceeds a selected optic’s catalog reach. Review fiber type and the loss budget.',lambda d:d.length and d.reaches and d.length>min(d.reaches)),
         ('cable',O,O,1,'A fixed-length cable is shorter than the route.',lambda d:d.length and d.cables and d.length>min(d.cables)),
         ('floor',R,E,1,'The published footprint load exceeds the planning threshold. Obtain a structural review.',lambda d:d.loads and max(d.loads)>d.floor),
+        ('power-scope',P,R,0,'Bus voltages alone do not establish conversion or backup capacity. Only Galaxy frames and modules are sized here.',lambda d:d.other_power),
         ('floor-gap',R,E,0,'Rack mass or footprint is missing. The floor screen cannot establish suitability.',lambda d:d.missing_load),
         ('depth',R,E,2,'At least one chassis exceeds every selected cabinet’s usable depth.',lambda d:d.depths and d.limits and max(d.depths)>max(d.limits)),
         ('u',O,E,2,'Switch rack units exceed the total enclosure space.',lambda d:d.units and d.used>d.units),
@@ -74,19 +75,40 @@ def connection():
     db.row_factory=sqlite3.Row
     db.execute('PRAGMA query_only=ON')
     return db
-# Keep the browser subtotal, FTS sort and BOM on the same dimensional basis.
+# Only scale rates by a documented, fixed rating. A family maximum, input
+# draw of a pump, or MVA inferred from a power factor is not a billable basis.
+MULTIPLIER="""CASE
+    WHEN l.price_unit_basis='per_unit' THEN 1
+    WHEN l.price_unit_basis='per_rack' AND
+        ((s.category_slug='enclosure_floor' AND s.rack_u_height>0)
+         OR (s.category_slug='compute_rack' AND json_extract(s.specs_json,'$.scope') IN ('Rack','Cabinet'))) THEN 1
+    WHEN json_extract(s.specs_json,'$.scope') IN ('product range','made to order') THEN NULL
+    WHEN l.price_unit_basis='per_kw' AND s.category_slug='compute_rack'
+         AND json_extract(s.specs_json,'$.scope') IN ('Rack','Cabinet') THEN s.power_kw
+    WHEN l.price_unit_basis='per_kw' AND s.category_slug='power_800v_ups'
+         AND json_type(s.specs_json,'$.nameplate_kw') IN ('real','integer') THEN json_extract(s.specs_json,'$.nameplate_kw')
+    WHEN l.price_unit_basis='per_mva' AND s.category_slug='transformer_substation'
+         AND json_type(s.specs_json,'$.rating_mva') IN ('real','integer') THEN json_extract(s.specs_json,'$.rating_mva')
+    WHEN l.price_unit_basis='per_mva' AND s.category_slug='transformer_substation'
+         AND json_type(s.specs_json,'$.rating_kva') IN ('real','integer') THEN json_extract(s.specs_json,'$.rating_kva')/1000.0
+    END"""
 ELIGIBLE="""l.currency_code='USD' AND l.price_low_usd>0
-    AND l.availability_status!='quote_only_oem' AND (l.price_high_usd IS NULL OR l.price_high_usd>=l.price_low_usd)
-    AND (l.price_unit_basis='per_unit' OR (l.price_unit_basis='per_rack'
-         AND (s.category_slug='enclosure_floor' AND s.rack_u_height>0
-         OR s.category_slug='compute_rack' AND json_extract(s.specs_json,'$.scope') IN ('Rack','Cabinet'))))"""
+    AND l.availability_status!='quote_only_oem' AND (l.price_high_usd IS NULL OR l.price_high_usd>=l.price_low_usd)"""
 def offers(db,key=None):
-    query="""SELECT l.*,v.vendor_name,CASE WHEN """+ELIGIBLE+""" THEN 1 ELSE 0 END AS comparable
+    query="""SELECT l.*,v.vendor_name,CASE WHEN """+ELIGIBLE+""" THEN """+MULTIPLIER+""" END AS basis_quantity
         FROM hardware_vendor_listings l JOIN hardware_vendors v ON l.seller_vendor_id=v.vendor_id
         JOIN hardware_skus s ON s.sku_id=l.sku_id"""
     if key is not None:query+=' WHERE l.sku_id=?'
-    query+=' ORDER BY comparable DESC,l.price_low_usd,l.listing_id'
-    return [dict(x) for x in db.execute(query,() if key is None else (key,))]
+    results=[]
+    for row in db.execute(query,() if key is None else (key,)):
+        factor=row['basis_quantity']
+        low=high=None
+        if factor and factor>0:
+            scale=Decimal(str(factor))*100
+            low=round(Decimal(str(row['price_low_usd']))*scale)
+            high=round(Decimal(str(row['price_high_usd'] or row['price_low_usd']))*scale)
+        results.append(dict(row,comparable=int(bool(low)),unit_low_cents=low,unit_high_cents=high))
+    return sorted(results,key=lambda r:(not r['comparable'],r['unit_low_cents'] or 0,r['listing_id']))
 def search(db,query='',category='',max_lead_weeks=None,voltage_bus='',limit=48,offset=0):
     where=[];args=[]
     terms=re.findall(r'[A-Za-z0-9]+',query[:100])[:10]
@@ -103,17 +125,23 @@ def search(db,query='',category='',max_lead_weeks=None,voltage_bus='',limit=48,o
     q=""" FROM hardware_skus s JOIN hardware_vendors v USING(vendor_id) """+('WHERE '+' AND '.join(where) if where else '')
     total=db.execute('SELECT count(*)'+q,args).fetchone()[0]
     rows=db.execute("""SELECT s.*,v.vendor_name,
-        (SELECT min(price_low_usd) FROM hardware_vendor_listings l WHERE l.sku_id=s.sku_id
-         AND """+ELIGIBLE+""") AS price"""+q+
+        (SELECT round(min(l.price_low_usd*("""+MULTIPLIER+""")),2) FROM hardware_vendor_listings l WHERE l.sku_id=s.sku_id
+         AND """+ELIGIBLE+""" AND ("""+MULTIPLIER+""")>0) AS price"""+q+
          ' ORDER BY price IS NULL,price,s.power_kw DESC,s.sku_id LIMIT ? OFFSET ?',args+[limit,offset])
-    return dict(total=total,items=[dict(row,offers=offers(db,row['sku_id'])) for row in rows])
+    items=[]
+    for row in rows:
+        listings=offers(db,row['sku_id'])
+        first=next((x for x in listings if x['comparable']),None)
+        items.append(dict(row,offers=listings,price=first['unit_low_cents']/100 if first else None))
+    return dict(total=total,items=items)
 class Totals:
     def __init__(self):
         self.buses=set();self.supplies=set();self.cages=set();self.optics=set()
         self.reaches=[];self.cables=[];self.depths=[];self.limits=[];self.loads=[]
         self.kw=self.liquid=self.cdu=self.cdu_max=self.gen=self.gen_max=self.transceivers=0
         self.ports=self.rate=self.speed=self.units=self.used=self.frames=self.modules=0
-        self.missing_load=self.missing_bus=self.unknown_lead=self.unpriced=self.xdu=False
+        self.missing_load=self.missing_bus=self.unknown_lead=self.unpriced=self.xdu=self.other_power=False
+        self.cdu_models=set()
     def add(self,row,n):
         category=row['category_slug'];part=row['part_number'];s=json.loads(row['specs_json'])
         bus=row['voltage_bus'];kw=row['power_kw']
@@ -122,11 +150,16 @@ class Totals:
             else:self.missing_bus=True
             self.kw+=n*(kw or 0)
             if s.get('cooling')=='Liquid':self.liquid+=n*(kw or 0)
-            if row['footprint_load_kg_m2']:self.loads.append(row['footprint_load_kg_m2'])
-            else:self.missing_load=True
-        if category==P and bus:self.supplies.add(bus)
+            if not row['footprint_load_kg_m2']:self.missing_load=True
+        if row['footprint_load_kg_m2']:self.loads.append(row['footprint_load_kg_m2'])
+        if category==P:
+            if part not in ('GVXL0K1250HS','GVPM125KH'):self.other_power=True
+            if s.get('type') not in ('Battery cabinet','Track busway'):
+                output=s.get('output_voltage') or bus
+                if output:self.supplies.add(output)
         if category==C:
             rating=row['cooling_capacity_kw'] or 0
+            if rating:self.cdu_models.add(row['sku_id'])
             self.cdu+=n*rating;self.cdu_max=max(self.cdu_max,rating)
             if part=='XDU 1350':self.xdu=True
         if category==G:
@@ -165,32 +198,42 @@ def evaluate(db,items,*,link_m=0,floor=1000,rate=None):
         r=db.execute('SELECT * FROM hardware_skus WHERE sku_id=?',(key,)).fetchone()
         if not r:raise ValueError('Unknown part')
         d.add(r,n)
-        group=groups.setdefault(r['category_slug'],dict(low=0,high=0,unpriced=0))
+        group=groups.setdefault(r['category_slug'],dict(low=None,high=None,unpriced=0))
         prices=[x for x in offers(db,key) if x['comparable']]
-        offer=min(prices,key=lambda x:(x['price_low_usd'],x['listing_id'])) if prices else None
+        offer=prices[0] if prices else None
         weeks=offer['est_lead_time_weeks'] if offer else None
         if weeks is None:d.unknown_lead=True
         else:longest=max(longest or 0,weeks)
         low=high=None
         if offer:
-            low=round(Decimal(str(offer['price_low_usd']))*100)*n
-            high=round(Decimal(str(offer['price_high_usd'] or offer['price_low_usd']))*100)*n
+            low=offer['unit_low_cents']*n
+            high=offer['unit_high_cents']*n
             if high<low:raise ValueError('Reversed price band')
-            group['low']+=low;group['high']+=high
+            group['low']=(group['low'] or 0)+low
+            group['high']=(group['high'] or 0)+high
         else:d.unpriced=True;group['unpriced']+=1
         lines.append(dict(sku_id=key,quantity=n,name=r['sku_name'],category=r['category_slug'],source=r['datasheet_url'],
                           offer=offer,low_cents=low,high_cents=high,weeks=weeks))
     d.ups_kw=min(d.modules,d.frames*10)*125
     flags=[]
     checks(d,lambda k:flags.append(dict(rule=k,severity=RULES[k][2],message=RULES[k][3])))
-    result=dict(lines=lines,category_cents=groups,low_cents=sum(g['low'] for g in groups.values()),
-                high_cents=sum(g['high'] for g in groups.values()),complete_price=not d.unpriced,
+    priced=[g for g in groups.values() if g['low'] is not None]
+    result=dict(lines=lines,category_cents=groups,low_cents=sum(g['low'] for g in priced) if priced else None,
+                high_cents=sum(g['high'] for g in priced) if priced else None,complete_price=not d.unpriced,
                 known_lead_weeks=longest,complete_lead=not d.unknown_lead,issues=flags,link_m=link_m,
                 floor_kg_m2=floor,rack_kw=round(d.kw,3),liquid_kw=round(d.liquid,3),cooling_kw=d.cdu,
-                required_cdus_n1=(math.ceil(d.liquid/d.cdu_max)+1 if d.liquid and d.cdu_max and d.cdu_max==2912 else None),
+                required_cdus_n1=(math.ceil(d.liquid/d.cdu_max)+1 if d.liquid and len(d.cdu_models)==1 else None),
                 rate_usd_kwh=rate,annual_rack_energy_usd=round(d.kw*8760*rate,2) if rate!=None else None)
-    payload=json.dumps(result,allow_nan=False,sort_keys=True,separators=(',',':')).encode()
-    return dict(result,sha256=sha256(payload).hexdigest())
+    return dict(result,sha256=sha256(canonical(result).encode()).hexdigest())
+
+def canonical(payload):
+    return json.dumps(payload,allow_nan=False,sort_keys=True,separators=(',',':'))
+
+def report_text(report):
+    # Preserve exact number spellings in the download and allow offline verification.
+    payload=dict(report)
+    digest=payload.pop('sha256')
+    return canonical(payload)[:-1]+',"sha256":"'+digest+'"}'
 
 NAMES=('search_hardware_skus_and_prices','validate_and_price_bom')
 def tools(spec,string,enum):

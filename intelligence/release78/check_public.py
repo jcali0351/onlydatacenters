@@ -1,7 +1,7 @@
 from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError
 from concurrent.futures import ThreadPoolExecutor
-import json, time
+import hashlib, json, time
 base='https://odcmatrix.com'
 holds=['/legal/tariffs','/sim/grid-cascade','/legal/dockets','/legal/foia','/api/v1/stream?channel=forum:radar']
 redirects={'/vendor':'/tech/vendors','/vendors':'/tech/vendors','/rack':'/tools/bom-studio','/gear':'/tech/hardware','/hardware':'/tech/hardware'}
@@ -51,7 +51,14 @@ def check(path):
             assert not keys.intersection({'pdb','nets','ix'}),(path,'forbidden key')
             info=(len(data),'bytes',len(keys),'keys checked')
         if path=='/tools.html':
-            assert b'tools.js?v=a09a381526' in data,'stale tools shell'
+            expected='85299a5271fea83ece24c0af6ec51dda94b96b8653018e66f5fa5613a34ff38d'
+            asset='/brand/tools/tools.js?v='+expected[:10]
+            assert asset[1:].encode() in data,'stale tools shell'
+            with urlopen(base+asset,timeout=20) as js:
+                assert hashlib.sha256(js.read()).hexdigest()==expected,'stale tools script'
+        if path in ('/jobs','/forum','/tools.html','/twin','/tech/hardware','/tech/vendors','/tools/bom-studio'):
+            assert data.count(b'id="odc-busbar"')==1 and b'@@BUSBAR@@' not in data,path
+            assert data.count(b'class="odc-switchboard odc-ui"')==5,path
         return path,r.status,info
 paths=['/health','/api/v1/twin/pack.bin','/api/v1/stream','/jobs','/forum','/mcp','/api/v1/intelligence/globe/points','/api/v1/foundry/check','/tools.html','/api/v1/twin/observations','/twin','/tech/hardware','/tech/vendors','/tools/bom-studio'] + holds + list(redirects)
 with ThreadPoolExecutor(4) as pool:

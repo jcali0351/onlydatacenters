@@ -5,18 +5,25 @@ from pathlib import Path
 
 # Digest of index.html, style.css, site.js and sitemap.xml in this order.
 # This matches the release check. SHA-256 below also guards each edited page and stylesheet.
-HOME = '940cfc94494a2742c1bc7db743cd0940'
+HOME = 'f6dd947dc3c1ccd55c208deb0d494d0f'
 CHECKS = {
-    'index.html': '807259d0c8c997d6a0a98cfca02aabcb55a8bbec445c8446e8916943e78ead18',
-    'style.css': '35c29561fbd540a21d30e554f13292557904fb25d74a7050b3fb65e8a36258a7',
-    'site.js': '75ce48d1e7aaf6dfb7f3a1de8f6d6f4bfa4a3519a8ca66fb3ee27a2eade8c83f',
-    'sitemap.xml': 'c46b9a2248eb5e6cf7203839a51c78c7bdd1e87dcd1827669138f6fd543fe806',
+    'index.html': '60ab51d9df3b5b53c7fd83f360e8fc9bc7dd12d43ec460880d13012757b9c8f4',
+    'style.css': '7793a0b007887a5c66d7850f9f29698eab9921cb15322ff6eecea3bb8fe9a759',
+    'site.js': '0775dfa48f1970ed249e34bca85909bae9d5027c839d27f18f82fb697a9a1b65',
+    'sitemap.xml': '25664e1b0b69681f70a9693b09ceb41c35fd76e9d53aea4b165479962e784470',
     'brand/tools/tools.css': '3a7997371de7578349b25fb2f910f5fd566c62f66435cdc0df7663f0e13ee290',
     'brand/jobs/jobs.css': '1c8e5ba7e6cf83076b58aac5413860a42f4ac1293d18061a9e7d9017a6b7b3e9',
     'brand/films/player.css': 'f80bd9f6f2a12e464d1f90323202632f4edaa7b301239b48b7c7cda050533dce',
-    'pipeline.html': '8333e60fbf5d6058fd85fb8922060223074e655cefd4be26e7c6ee09e0488b84',
-    'ai-hub.html': '4cae19725ab50708026ed30fcf614cb60228591e415473994b824d580efb1ab9',
-    'tools.html': '832ad1b2825d8b8c44c9faf2c2790e848fd73ad011efd7110e5f872437347965',
+    'pipeline.html': 'c754a441706cab70fea465f65f33fbdc872e292c78e200eb55be57c0ca213260',
+    'ai-hub.html': '9d21b678b8f1d401eae81edd23d8478e1ec665f4a525e68d7e40e2afc7d9b97b',
+    'tools.html': '1dfdb1fee7ba491fe0ef7e15f7e51646efe4ff42c1d6c49574ee59ccde21a8bf',
+    'brand/tools/tools.js': '85299a5271fea83ece24c0af6ec51dda94b96b8653018e66f5fa5613a34ff38d',
+    'static/js/odc-busbar.js': '91e08bd8486ec8924102a869f83a447a20dce81b41039095851ef2d4a14ec8ec',
+    'static/css/odc-busbar.css': '37149d1e3053846686aa004b1e6bc14f64c88d7f110061051bd069d6687534f6',
+    'static/js/odc-workbench.js': 'df78a4fda118126c54c8cae94ab9ed4ef7f5374d370ad14c99dcdf2340cc62d2',
+    'static/js/odc-preferences.js': '74a4a48715b56082af5d70ac9d5b13028eabdb74ca0ba58f3ca88070a14c919a',
+    'static/odc-assets.json': '90a15ef4b5c4884e4ef5da142af989bbc03d780c047a13d68196818338c4e192',
+    'sitemap-intelligence.xml': 'd8e9a0887a2b731db43a41d8edef5ecdce486bca2be4590d3b09f6e1d70bd39d',
 }
 
 

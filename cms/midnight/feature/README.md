@@ -1,6 +1,6 @@
 # Homepage and interior films
 
-ODC-HOME-FILM-01 was completed on December 30, 2026. The owner approved only the new film sections on four public pages. The site navigation remains on the Wave 10 branch.
+ODC-HOME-FILM-01 shipped on December 30, 2026. The later Conduit release `f0f66ae` retained the four films and published the new navigation.
 
 | Page | First shot | Length | Primary action |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ The theme builder calls `add_feature` only on these pages. It retains the openin
 
 ## Publication checks
 
-The previous digest was `00a4a9ed45f16bddc29abb7386013d52`. The live digest after the films is `940cfc94494a2742c1bc7db743cd0940`. The four inputs in order are `index.html`, `style.css`, `site.js` and `sitemap.xml`. The read-only check also verifies SHA-256 for each page, the shared files and the Tools, Jobs and Films stylesheets. It compares all 14 film assets with their source bytes.
+The film-only digest was `940cfc94494a2742c1bc7db743cd0940`. The Conduit digest is `f6dd947dc3c1ccd55c208deb0d494d0f`. The four inputs in order are `index.html`, `style.css`, `site.js` and `sitemap.xml`. The release check also verifies individual files, shared navigation assets and all 14 approved film files. Use a checkout with LF endings for the original film scripts and styles when verifying the exact release bytes.
 
 Run `python cms/midnight/feature/check_home.py PATH_TO_VERIFIED_STATIC_SITE` before a later release. Stop and reconcile any drift. Run `python -m pytest cms/midnight/feature/test_film.py intelligence/conduit/test_catalog.py intelligence/conduit/test_credits.py` with the project dependencies and ffprobe available.
 

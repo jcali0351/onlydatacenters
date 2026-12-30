@@ -1,6 +1,6 @@
 # ODC-10-CONDUIT
 
-Codex prepared the changes on `wave10/conduit-navigation` from `f509279c009e30c21dcfbe849cbc93bae361ebfd`. The owner approved the organization credit and the homepage and interior films for production. The navigation, engineering drawings and remaining Wave 10 work stay on this branch. The default branch was left unchanged.
+Conduit shipped on 30 December 2026 at `f0f66ae`. This revision includes the current static header, shared engine and forum navigation, the organization credit, homepage and interior films, illustrated catalog and interactive equipment tours. The previous main revision was `2822a42`.
 
 ## What to retain
 
@@ -11,15 +11,15 @@ Codex prepared the changes on `wave10/conduit-navigation` from `f509279c009e30c2
 
 ## Film and cutover preparation
 
-ODC-HOME-FILM-01 is complete. The [film notes](../../cms/midnight/feature/README.md) cover the approved four-page publication, current file checks and rollback. Check the live digest against `940cfc94494a2742c1bc7db743cd0940` before any further release. The previous pre-film digest has been superseded.
+The [film notes](../../cms/midnight/feature/README.md) cover the four-page publication. The subsequent Conduit build has digest `f6dd947dc3c1ccd55c208deb0d494d0f`. Use `cms/midnight/feature/check_home.py` against a verified website copy before another release.
 
-The feature branch includes the logo alignment fix and the cumulative Batch 3 drawings. All 35 overlapping drafts were retired. The technical pages and the header share the same content width. Internet exchanges and autonomous systems use separate RFC Editor sources in both the seed and the read-only catalog response. These changes remain in preview.
+The feature branch includes the logo alignment fix and the cumulative Batch 3 drawings. All 35 overlapping drafts were retired. The technical pages and the header share the same content width. Internet exchanges and autonomous systems use separate RFC Editor sources in both the seed and the read-only catalog response. These changes are live.
 
 ## Verified on the public site
 
 On December 30, 2026, the two services received the credit change in both templates. The four private backups were verified before the edits. The direct application checks and the 24 public release checks passed. Of 72 public pages checked after the fix, none retained the old footer. All 39 previously affected samples now show the organization alone. Five public pages also passed in a browser at each of 1440, 1280 and 390 pixels wide. The frozen regression passed all four tests without a checksum change.
 
-The default branch still predates this fix. Check both templates before any later publish, including a rollback. Applying a whole previous template from another release can undo this privacy change.
+The navigation release passed 207 preview checks across 69 routes and three viewport sizes. On the public domain, all 69 destinations served the shared header and all four shared header assets passed. In fresh desktop, laptop and emulated phone sessions, Foundry opened the hardware index, Studio & Field opened the forum and the search returned a vendor. The old static header script remains available for cached pages. Keep the organization credit during any rollback.
 
 ## Recheck before a release
 
@@ -32,4 +32,4 @@ The default branch still predates this fix. Check both templates before any late
 
 No further public release without owner approval. Before any approved cutover, check active jobs and capture consistent database, configuration and file backups with hashes. Follow the release procedure in [PRODUCTION.md](../release78/PRODUCTION.md). Bring up the engine before the site. Revert the site before the engine using the actual backups. A source commit is not a server backup.
 
-Keep production accounts, enrollment, private files and moderator storage outside this job. Wave 11 activation depends on the verified live Wave 10 shell and separate data, rights and route checks. Leave it on hold.
+Keep production accounts, enrollment, private files and moderator storage outside this job. The Wave 10 shell is live. Wave 11 still requires separate data, rights, route checks and approval. Leave it on hold.

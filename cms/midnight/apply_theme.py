@@ -84,6 +84,8 @@ def update_js(js,word_hash):
     js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
         raise ValueError("Check logo fallback in export")
+    # What was typed in the search box stands apart, so the words before it can be translated.
+    js=exact(js,"""'<p class="dc-qsearch-hint">No matches for "' + esc(""","""'<p class="dc-qsearch-hint"><span>No matches for</span> "' + esc(""")
     # The headline numbers count up from zero, one after another.
     js=exact(js,"const t0 = performance.now(), dur = 600;","const t0 = performance.now(), dur = 1500, gap = 130;")
     js=exact(js,"""        const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
@@ -181,6 +183,22 @@ def why_matter(page, archive):
     style=(HERE/"why.css").read_text(encoding="utf8").strip()
     page=page[:m.start()]+section+page[m.end():]
     return exact(page,"</head>",'<style id="mx-why-css">\n'+style+'\n</style>\n</head>')
+
+def top_words(name, data, words):
+    """Adds the translations of the header, its menu and the top of the homepage (top.i18n.json) to one of the site's dictionaries."""
+    code=name.split("/")[-1][:-5]
+    if code not in words:
+        print("Not translated: top.i18n.json has no",code)
+        return data
+    if len(words[code])!=len(words["en"]) or any(a.count("#")!=b.count("#") for a,b in zip(words["en"],words[code])):
+        raise ValueError("top.i18n.json: the "+code+" lines do not match the English ones")
+    known=json.loads(data)
+    # "same": words the site already knows in other capitals
+    same={new:known["t"][old] for new,old in words["same"].items() if old in known["t"]}
+    if len(same)<len(words["same"]):
+        print("Not translated ("+code+"):",sorted(set(words["same"])-set(same)))
+    known["t"]={**dict(zip(words["en"],words[code])),**same,**known["t"]}
+    return json.dumps(known,ensure_ascii=False,separators=(",",":")).encode()
 
 def why_words(name, data, words, page):
     """Adds the translations of why.html (why.i18n.json: the same lines in every language) to one of the site's dictionaries."""
@@ -310,6 +328,7 @@ def build(src,output,qa):
         output.parent.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED,compresslevel=6) as out:
             words=json.loads((HERE/"why.i18n.json").read_text(encoding="utf8"))
+            top=json.loads((HERE/"top.i18n.json").read_text(encoding="utf8"))
             why_page=why_matter(z.read("index.html").decode("utf8"),z)
             for name in z.namelist():
                 if name in art or name.endswith("/"):
@@ -355,7 +374,7 @@ def build(src,output,qa):
                         counts[2]+=1
                     data=page.encode("utf8")
                 elif name.startswith("dc/i18n/") and name.endswith(".json"):
-                    data=why_words(name,data,words,why_page)
+                    data=top_words(name,why_words(name,data,words,why_page),top)
                 write(name,data)
             for name,data in art.items():
                 write(name,data)

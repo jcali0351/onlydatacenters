@@ -43,7 +43,8 @@
     content:"";position:absolute;top:100%;right:0;width:var(--drawer);height:64px;box-sizing:border-box;
     background:#0b192b;border:1px solid #28425d;border-bottom:0;z-index:2
   }
-  .top .top-in:has(#menu.open) .dc-qsearch-btn::after {content:"Search";font:500 15px/1 Inter,system-ui,sans-serif;margin-inline-start:7px}
+  .top .mx-find {display:none;font:500 15px/1 Inter,system-ui,sans-serif;margin-inline-start:7px}
+  .top .top-in:has(#menu.open) .mx-find {display:inline}
   html body .top .top-in .dc-qsearch-btn {width:auto;padding:0 12px;display:flex;align-items:center}
   html body .top.tc-header .menu-btn::before {flex:none}
   html body .top.tc-header .menu-btn {letter-spacing:0;line-height:0}
@@ -71,6 +72,11 @@
     html body .top.tc-header .menu-btn {position:static;flex:none}
     html body .top.tc-header {--drawer:min(364px,100vw - 48px)}
   }
+  /* other languages have longer words: on tablets their links move into the menu, as on phones */
+  @media(max-width:960px){
+    html:not([lang="en"]) body .top .mx-links a:not(.mx-build) {display:none}
+    html:not([lang="en"]) .top .mx-mobile-links {display:contents}
+  }
   @media(max-width:740px){
     html body .top .mx-links a:not(.mx-build) {display:none}
     .top .mx-mobile-links {display:contents}
@@ -91,3 +97,13 @@
 /* The hidden "Skip to content" link waits off the left edge. In Arabic that side can be scrolled to, and phones opened there, on an empty screen. */
 html[dir="rtl"] .skip {left:auto;right:-999px}
 html[dir="rtl"] .skip:focus {right:12px}
+/* Arabic: the menu button is on the left, so the menu opens there too */
+@media screen {
+  html[dir="rtl"] body .top .top-in #menu {right:auto;left:0}
+  html[dir="rtl"] .top .top-in:has(#menu.open)::after {right:auto;left:0}
+  html[dir="rtl"] body .top .top-in .dc-lang {right:auto;left:18px}
+  html[dir="rtl"] body .top .top-in .dc-qsearch {left:auto;right:calc(100% - var(--drawer) + 18px)}
+  html[dir="rtl"] body .top .top-in .dc-qsearch-pop {left:auto;right:-16px}
+  html[dir="rtl"] body .top .top-in .dc-lang-list {right:auto;left:0}
+  html[dir="rtl"] .dc-qsearch-sec {letter-spacing:0;font-size:.82rem} /* spaced letters break Arabic words apart */
+}

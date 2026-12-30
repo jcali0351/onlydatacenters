@@ -18,6 +18,9 @@
       menu.classList.remove("open");
       toggle.setAttribute("aria-expanded","false");
     };
+    // The word beside the glass in the open menu: real text, so it is translated like the rest.
+    const find = bar.querySelector(".dc-qsearch-btn");
+    if (find) find.insertAdjacentHTML("beforeend",'<span class="mx-find">Search</span>');
     // Keep the tab order identical to the open drawer's visual order.
     for (const box of bar.querySelectorAll(".dc-qsearch,.dc-lang")) bar.insertBefore(box, menu);
     const extra = document.createElement("div");

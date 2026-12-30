@@ -68,7 +68,12 @@
     return "place.html?cc=" + cc + (st ? "&st=" + encodeURIComponent(st) : "") + (county ? "&county=" + encodeURIComponent(county) : "");
   };
   const companyUrl = (op) => PAGES && PAGES.company[op];
-  const area = (m2) => m2 ? fmt(Math.round(m2 * SQFT / 1000) * 1000) + " sq ft" : "";
+  const area = (m2) => {
+    if (!m2) return "";
+    const feet = m2 * SQFT;
+    const step = feet < 10000 ? 100 : 1000;
+    return fmt(Math.round(feet / step) * step) + " sq ft";
+  };
   const mw = (v) => !v ? "" : v >= 1000 ? fmt(v / 1000, 2) + " GW" : fmt(v) + " MW";
 
   // ------------------------------------------------------------------ filters shared by the map and the directory

@@ -32,7 +32,15 @@ def replace_between(text, start, end, replacement):
     return text[:i] + replacement + text[j:]
 
 
+def footprint_format(js):
+    """Keep the summary, KPI tile and specifications consistent in older CMS bundles."""
+    dc = (ROOT / 'cms/dc.js').read_text(encoding='utf8')
+    start, end = '  const area = (m2) =>', '  const mw = (v) =>'
+    return replace_between(js, start, end, dc[dc.index(start):dc.index(end, dc.index(start))])
+
+
 def scripts(js):
+    js = footprint_format(js)
     # Refresh this one renderer even if the transferred CMS JS predates the chip audit.
     a = '  function chipsPage(host)'
     b = '  // ------------------------------------------------------------------ who owns the compute'

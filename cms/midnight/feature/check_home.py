@@ -5,12 +5,12 @@ from pathlib import Path
 
 # Digest of index.html, style.css, site.js and sitemap.xml in this order.
 # This matches the release check. SHA-256 below also guards each edited page and stylesheet.
-HOME = '5fee4a2172f91b61e87e610390d10c93'
+HOME = '427a0610e4ed7e3f535e840d12579b1e'
 CHECKS = {
     'index.html': 'dd53a4b82bf03c07044ccf016729f84d5cd43a5abbda6334a2756c06f8c306f7',
     'brand/clips.js': 'c5dc17b886d73e8eba03a5dc9a12953fc80aed2d543e9b03eadb7a25c27de66a',
     'style.css': '7793a0b007887a5c66d7850f9f29698eab9921cb15322ff6eecea3bb8fe9a759',
-    'site.js': '06b9620ce03c6af82c8529fad3cc4317c39158e07a6d0d4bd8511bfcf713bebe',
+    'site.js': 'b487fb90528b735095f1c64834895f7489dd3f36d6a05868a7055f9bfd9cb638',
     'sitemap.xml': '25664e1b0b69681f70a9693b09ceb41c35fd76e9d53aea4b165479962e784470',
     'brand/tools/tools.css': '3a7997371de7578349b25fb2f910f5fd566c62f66435cdc0df7663f0e13ee290',
     'brand/jobs/jobs.css': '1c8e5ba7e6cf83076b58aac5413860a42f4ac1293d18061a9e7d9017a6b7b3e9',

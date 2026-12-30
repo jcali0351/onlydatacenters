@@ -6,7 +6,7 @@ import json,os
 
 router=APIRouter()
 ROOT=Path(__file__).resolve().parents[1]
-FILES={'observations.css':'css','observations.js':'js','twin.css':'css','wave8-twin-gl.js':'js','wave8-twin.js':'js'}
+FILES={'labs.css':'css','labs.js':'js','grid-rk4-worker.js':'js/workers','observations.css':'css','observations.js':'js','twin.css':'css','wave8-twin-gl.js':'js','wave8-twin.js':'js'}
 
 def directory():
     path=os.environ.get('ODC_TWIN_RELEASE')
@@ -44,3 +44,6 @@ def twin():
 
 from .observations import router as study_router
 router.include_router(study_router)
+
+from .labs import router as lab_router
+router.include_router(lab_router)

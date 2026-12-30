@@ -141,7 +141,7 @@ def rk4(step,a,b,dt):
     return a+dt*(p+2*r+2*u+x)/6,b+dt*(q+2*s+2*v+y)/6
 
 def cooling(chips=72,watts=1500,litres=20,die_j_k=120,thermal_k_w=.025,
-            inlet_c=45,flow_kg_s=0,seconds=30,threshold_c=95):
+            inlet_c=45,flow_kg_s=0,seconds=30,threshold_c=95,trace=False):
     count(chips)
     positive(watts,litres,die_j_k,thermal_k_w)
     check(inlet_c,threshold_c,hi=200)
@@ -155,11 +155,15 @@ def cooling(chips=72,watts=1500,litres=20,die_j_k=120,thermal_k_w=.025,
         return ((watts-heat)/die_j_k,(chips*heat-flow_kg_s*4180*(fluid-inlet_c))/(4180*litres))
     tj,fluid=inlet_c+watts*thermal_k_w,inlet_c
     hit=0 if tj>=threshold_c else None
+    rows=[[0,tj,fluid]]
     for i in range(round(seconds/dt)):
         tj,fluid=rk4(slope,tj,fluid,dt)
         if hit is None and tj>=threshold_c:
             hit=(i+1)*dt
-    return dict(threshold_seconds=hit,junction_c=tj,coolant_c=fluid)
+        if trace and ((i+1)%10==0 or i+1==round(seconds/dt)):rows.append([(i+1)*dt,tj,fluid])
+    out=dict(threshold_seconds=hit,junction_c=tj,coolant_c=fluid)
+    if trace:out['profiles']=rows
+    return out
 
 def swing(events,*,duration_ms=10000,system_mva=100000,inertia_s=5,hz=60,damping=1000,
           droop=.05,governor_s=.5,ffr=0,synthetic=0,pf=.95,short_mva=15000):

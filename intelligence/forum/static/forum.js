@@ -13,15 +13,97 @@ for(const topic of document.querySelectorAll('article')){
     try{localStorage.removeItem(key);box.value='';note.textContent='Draft cleared.'}catch{note.textContent=blocked}
   };
 }
-const counter=document.querySelector('.bar b'),n=Number(counter.textContent);
-if(n&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const t0=performance.now();
-  counter.textContent='0';
-  requestAnimationFrame(function tick(t){
-    const phase=Math.max(0,Math.min((t-t0)/520,1));
-    counter.textContent=String(Math.round(n*phase));
-    if(phase<1)requestAnimationFrame(tick);
-  });
+// FORUM-001: enhance server-rendered topics; never substitute fictional activity.
+const feed=document.querySelector('.feed');
+if(feed){
+  document.body.classList.add('forum-signal-deck');
+  feed.id='forum-topic-feed';
+  feed.tabIndex=-1;
+  const make=(tag,cls,label)=>{
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(label)el.textContent=label;
+    return el;
+  };
+  const topics=[...feed.querySelectorAll('article.topic')];
+  const counter=feed.querySelector('.bar b');
+  if(counter){
+    // The server supplies the completed query result, so counting up from zero is misleading.
+    counter.textContent=String(topics.length);
+    counter.setAttribute('aria-label',topics.length+' topics in view');
+  }
+  const skip=make('a','forum-skip','Skip to discussions');
+  skip.href='#forum-topic-feed';
+  document.body.prepend(skip);
+  const navLinks=[...document.querySelectorAll('.side nav a[href]')];
+  const hero=document.querySelector('.lead .width');
+  if(hero){
+    const actions=make('div','forum-hero-actions');
+    const join=hero.querySelector('.join');
+    if(join)actions.append(join);
+    const browse=make('a','forum-browse','Browse discussions');
+    browse.href='#forum-topic-feed';
+    actions.append(browse);
+    hero.append(actions);
+    const kicker=hero.querySelector('small');
+    if(kicker)kicker.textContent='ODC MATRIX / SIGNAL DECK';
+  }
+  const query=new URLSearchParams(location.search).get('q');
+  const activeNav=navLinks.find(link=>link.getAttribute('aria-current')==='page');
+  const allTopics=activeNav?.getAttribute('href')==='/forum'&&!query;
+  if(allTopics){
+    for(const link of navLinks){
+      const channel=link.getAttribute('href').split('/').pop();
+      const count=channel==='forum'?topics.length:topics.filter(t=>t.classList.contains(channel)).length;
+      const badge=make('span','forum-channel-count',String(count));
+      badge.setAttribute('aria-label',count+' topics');
+      link.append(badge);
+    }
+  }
+  let publishedTotal=0;
+  for(const topic of topics){
+    const summary=topic.querySelector('.discussion > summary');
+    const thread=topic.querySelector('.thread');
+    if(!summary||!thread)continue;
+    // Only direct blockquotes are server-rendered accepted posts. Samples use .exchange.
+    const published=[...thread.querySelectorAll(':scope > blockquote')];
+    publishedTotal+=published.length;
+    const count=published.length;
+    const view=summary.querySelector('.view');
+    if(view){
+      view.textContent=count+' published '+(count===1?'reply':'replies');
+      view.classList.add('forum-reply-count');
+    }
+    const latest=published.map(reply=>{
+      const raw=reply.querySelector('small')?.textContent.trim().split(' · ').pop()||'';
+      return {raw,time:Date.parse(raw)};
+    }).filter(x=>Number.isFinite(x.time)).sort((a,b)=>b.time-a.time)[0];
+    if(latest&&view){
+      const activity=make('time','forum-reply-date','Latest '+new Date(latest.time).toISOString().slice(0,10));
+      activity.dateTime=new Date(latest.time).toISOString();
+      activity.title=latest.raw;
+      view.append(activity);
+    }
+    const evidence=thread.querySelector('footer');
+    if(evidence){
+      evidence.classList.add('forum-evidence');
+      evidence.setAttribute('aria-label','Source evidence and related ODC study');
+      evidence.prepend(make('span','forum-evidence-label','SOURCE / EXPLORE'));
+    }
+    // Every topic uses an actual server slug. Prefer its unfiltered channel URL.
+    const channelLink=navLinks.find(link=>link.getAttribute('href').split('/').some(c=>c&&topic.classList.contains(c)));
+    const permalink=make('a','forum-permalink','Link to this discussion');
+    const canonical=channelLink?.getAttribute('href')||'/forum';
+    permalink.href=canonical+'#'+encodeURIComponent(topic.id);
+    const discussionActions=make('div','forum-discussion-actions');
+    discussionActions.append(permalink);
+    if(evidence)evidence.after(discussionActions);else thread.prepend(discussionActions);
+  }
+  const bar=feed.querySelector('.bar');
+  if(bar){
+    const status=make('p','forum-feed-status',publishedTotal+' published '+(publishedTotal===1?'reply':'replies')+' across '+topics.length+' '+(topics.length===1?'topic':'topics')+' in view');
+    bar.after(status);
+  }
 }
 
 async function send(action,data){

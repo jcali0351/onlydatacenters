@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>ERCOT Batch Zero: large loads are sorted, studied together, given megawatts by year, then commit before the final grid plan</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M21 58h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM41 58h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM21 84h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM41 84h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM21 110h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM41 110h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM78 94L96 72L114 94L96 116zM132 42h60a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM132 82h60a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM224 36h74a2 2 0 0 12 2v80a2 2 0 0 1-2 2h-74a2 2 0 0 1-2-2v-80a2 2 0 0 12-2zM233.4 54a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM259.4 46a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM283.4 60a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM241.4 78a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM269.4 82a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM255.4 64a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM318 36h80a2 2 0 0 12 2v80a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-80a2 2 0 0 12-2zM324 96h9v6h-9zM335.6 88.6h9v13.4h-9zM347.2 81.2h9v20.8h-9zM358.8 73.8h9v28.2h-9zM370.4 66.4h9v35.6h-9zM382 59h9v43h-9zM318 138h80a2 2 0 0 12 2v32a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-32a2 2 0 0 12-2zM224 138h74a2 2 0 0 12 2v32a2 2 0 0 1-2 2h-74a2 2 0 0 1-2-2v-32a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M23 64H33M23 68H33M23 72H30M43 64H53M43 68H53M43 72H50M23 90H33M23 94H33M23 98H30M43 90H53M43 94H53M43 98H50M23 116H33M23 120H33M23 124H30M43 116H53M43 120H53M43 124H50M272 82L244 78L236 54L262 46L286 60L272 82L258 64L236 54M244 78L258 64L262 46M258 64L286 60"/>
+<path pathLength="100" d="M21 58h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM41 58h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM21 84h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM41 84h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM21 110h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM41 110h14a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM78 94L96 72L114 94L96 116zM132 42h60a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM132 82h60a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM224 36h74a2 2 0 0 12 2v80a2 2 0 0 1-2 2h-74a2 2 0 0 1-2-2v-80a2 2 0 0 12-2zM233.4 54a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM259.4 46a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM283.4 60a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM241.4 78a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM269.4 82a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM255.4 64a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM318 36h80a2 2 0 0 12 2v80a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-80a2 2 0 0 12-2zM324 96h9v6h-9zM335.6 88.6h9v13.4h-9zM347.2 81.2h9v20.8h-9zM358.8 73.8h9v28.2h-9zM370.4 66.4h9v35.6h-9zM382 59h9v43h-9zM318 138h80a2 2 0 0 12 2v32a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-32a2 2 0 0 12-2zM224 138h74a2 2 0 0 12 2v32a2 2 0 0 1-2 2h-74a2 2 0 0 1-2-2v-32a2 2 0 0 12-2zM322 102H394"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M60 94H76M73 96.3L77 94L73 91.7M96 72V54H128M125 56.3L129 54L125 51.7M114 94H128M125 96.3L129 94L125 91.7M194 54H210V74H220M217 76.3L221 74L217 71.7M194 94H210V80H220M217 82.3L221 80L217 77.7M300 78H314M311 80.3L315 78L311 75.7M358 120V136M355.7 133L358 137L360.3 133M316 156H302M305 153.7L301 156L305 158.3"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M132 138h60a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM96 116V150H128M125 152.3L129 150L125 147.7"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="46">REQUESTS</text>
+<text x="96" y="97" text-anchor="middle">SORT</text>
+<text x="162" y="57" text-anchor="middle">BASE LOAD</text>
+<text x="162" y="97" text-anchor="middle">STUDIED</text>
+<text x="162" y="153" text-anchor="middle">NEXT BATCH</text>
+<text x="261" y="102" text-anchor="middle">ROUND 1</text>
+<text x="261" y="113" text-anchor="middle">GRID STUDY</text>
+<text x="358" y="48" text-anchor="middle">MEGAWATTS</text>
+<text x="358" y="113" text-anchor="middle">BY YEAR</text>
+<text x="358" y="153" text-anchor="middle">COMMIT</text>
+<text x="358" y="165" text-anchor="middle">MONEY AND SITE</text>
+<text x="261" y="153" text-anchor="middle">ROUND 2</text>
+<text x="261" y="165" text-anchor="middle">FINAL PLAN</text>
+<text x="210" y="204" text-anchor="middle">A PLACE IN THE BATCH IS NOT A START DATE.</text>
+<text x="210" y="217" text-anchor="middle">POWER-ON NEEDS ITS OWN APPROVAL.</text>
+</g>
+</g></svg>

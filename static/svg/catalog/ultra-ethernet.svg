@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Ultra Ethernet: one message is sprayed over four spine paths, arrives out of order and is written straight to the right place</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M72 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM148 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM224 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM300 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM86 116h64a2 2 0 0 12 2v18a2 2 0 0 1-2 2h-64a2 2 0 0 1-2-2v-18a2 2 0 0 12-2zM270 116h64a2 2 0 0 12 2v18a2 2 0 0 1-2 2h-64a2 2 0 0 1-2-2v-18a2 2 0 0 12-2zM86.3 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM151.8 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM217.3 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM282.8 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM67 172h102a1 1 0 0 11 1v16a1 1 0 0 1-1 1h-102a1 1 0 0 1-1-1v-16a1 1 0 0 11-1zM251 172h102a1 1 0 0 11 1v16a1 1 0 0 1-1 1h-102a1 1 0 0 1-1-1v-16a1 1 0 0 11-1z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M92 172V190M118 172V190M144 172V190M276 172V190M302 172V190M328 172V190"/>
+<path pathLength="100" d="M72 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM148 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM224 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM300 36h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM86 116h64a2 2 0 0 12 2v18a2 2 0 0 1-2 2h-64a2 2 0 0 1-2-2v-18a2 2 0 0 12-2zM270 116h64a2 2 0 0 12 2v18a2 2 0 0 1-2 2h-64a2 2 0 0 1-2-2v-18a2 2 0 0 12-2zM86.3 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM151.8 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM217.3 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM282.8 60h10a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM67 172h102a1 1 0 0 11 1v16a1 1 0 0 1-1 1h-102a1 1 0 0 1-1-1v-16a1 1 0 0 11-1zM251 172h102a1 1 0 0 11 1v16a1 1 0 0 1-1 1h-102a1 1 0 0 1-1-1v-16a1 1 0 0 11-1z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M98 116L92.1 72M90.5 60L90 56M102 56L283 116M111 116L151.3 72M162.3 60L166 56M178 56L296 116M124 116L216.3 69.1M228.3 62.9L242 56M254 56L309 116M137 116L281.8 68M293.8 64L318 56M330 56L322 116M118 170V138M120.3 146L118 142L115.7 146M302 138V170M299.7 164L302 168L304.3 164"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke="var(--svg-aqua,#5edfff)" stroke-dasharray="3 3" d="M268 127H152M158 124.7L154 127L158 129.3"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="210" y="26" text-anchor="middle">SPINE SWITCHES</text>
+<text x="118" y="130.5" text-anchor="middle">LEAF</text>
+<text x="302" y="130.5" text-anchor="middle">LEAF</text>
+<text x="91.3" y="69.5" text-anchor="middle">1</text>
+<text x="156.8" y="69.5" text-anchor="middle">2</text>
+<text x="222.3" y="69.5" text-anchor="middle">3</text>
+<text x="287.8" y="69.5" text-anchor="middle">4</text>
+<text x="79" y="184.5" text-anchor="middle">1</text>
+<text x="263" y="184.5" text-anchor="middle">1</text>
+<text x="105" y="184.5" text-anchor="middle">2</text>
+<text x="289" y="184.5" text-anchor="middle">2</text>
+<text x="131" y="184.5" text-anchor="middle">3</text>
+<text x="315" y="184.5" text-anchor="middle">3</text>
+<text x="157" y="184.5" text-anchor="middle">4</text>
+<text x="341" y="184.5" text-anchor="middle">4</text>
+<text x="118" y="204" text-anchor="middle">SENDER MEMORY</text>
+<text x="302" y="204" text-anchor="middle">RECEIVER MEMORY</text>
+<text x="312" y="154">ARRIVES 3 1 4 2</text>
+<text x="210" y="140" text-anchor="middle">CONGESTION SIGNAL</text>
+<text x="210" y="228" text-anchor="middle">EVERY PACKET CARRIES ITS OWN ADDRESS</text>
+</g>
+</g></svg>

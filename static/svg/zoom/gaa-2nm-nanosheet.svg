@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Gate-all-around transistor cut two ways: current runs through three stacked silicon sheets and the gate wraps all four sides of each</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M34 66H86V152H34zM164 66H216V152H164zM86 78h78v9h-78zM86 104h78v9h-78zM86 130h78v9h-78zM100 40h50v34h-50zM100 90h50v11h-50zM100 116h50v11h-50zM100 142h50v8h-50zM179 34h22v32h-22zM34 152h16v8h-16zM70 152h146v8h-146zM50 152h20v30h-20zM20 182h212v18h-212zM274 44h112a2 2 0 0 12 2v108a2 2 0 0 1-2 2h-112a2 2 0 0 1-2-2v-108a2 2 0 0 12-2zM294 76h72a2 2 0 0 12 2v7a2 2 0 0 1-2 2h-72a2 2 0 0 1-2-2v-7a2 2 0 0 12-2zM294 102h72a2 2 0 0 12 2v7a2 2 0 0 1-2 2h-72a2 2 0 0 1-2-2v-7a2 2 0 0 12-2zM294 128h72a2 2 0 0 12 2v7a2 2 0 0 1-2 2h-72a2 2 0 0 1-2-2v-7a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M87 88h10v15h-10zM87 114h10v15h-10zM153 88h10v15h-10zM153 114h10v15h-10zM87 40h10v36h-10zM153 40h10v36h-10z"/>
+<path pathLength="100" d="M34 66H86V152H34zM164 66H216V152H164zM86 78h78v9h-78zM86 104h78v9h-78zM86 130h78v9h-78zM100 40h50v34h-50zM100 90h50v11h-50zM100 116h50v11h-50zM100 142h50v8h-50zM179 34h22v32h-22zM34 152h16v8h-16zM70 152h146v8h-146zM50 152h20v30h-20zM20 182h212v18h-212zM274 44h112a2 2 0 0 12 2v108a2 2 0 0 1-2 2h-112a2 2 0 0 1-2-2v-108a2 2 0 0 12-2zM294 76h72a2 2 0 0 12 2v7a2 2 0 0 1-2 2h-72a2 2 0 0 1-2-2v-7a2 2 0 0 12-2zM294 102h72a2 2 0 0 12 2v7a2 2 0 0 1-2 2h-72a2 2 0 0 1-2-2v-7a2 2 0 0 12-2zM294 128h72a2 2 0 0 12 2v7a2 2 0 0 1-2 2h-72a2 2 0 0 1-2-2v-7a2 2 0 0 12-2z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M292 72h76a4 4 0 0 14 4v11a4 4 0 0 1-4 4h-76a4 4 0 0 1-4-4v-11a4 4 0 0 14-4zM292 98h76a4 4 0 0 14 4v11a4 4 0 0 1-4 4h-76a4 4 0 0 1-4-4v-11a4 4 0 0 14-4zM292 124h76a4 4 0 0 14 4v11a4 4 0 0 1-4 4h-76a4 4 0 0 1-4-4v-11a4 4 0 0 14-4zM60 82.5H186M184.5 84.5L188 82.5L184.5 80.5M60 108.5H186M184.5 110.5L188 108.5L184.5 106.5M60 134.5H186M184.5 136.5L188 134.5L184.5 132.5M60 182V160M62.3 162L60 158L57.7 162"/>
+<path stroke-width=".9" pathLength="100" d="M98 38h54v38h-54zM98 88h54v15h-54zM98 114h54v15h-54zM98 140h54v11h-54z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M349 134a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM295 143a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM350 134V166M296 143L274 164V182"/>
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M248 12V226"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="125" y="18" text-anchor="middle">ALONG THE CURRENT</text>
+<text x="330" y="18" text-anchor="middle">ACROSS THE GATE</text>
+<text x="125" y="60" text-anchor="middle">GATE</text>
+<text x="126" y="194.5" text-anchor="middle">BACKSIDE POWER (SOME CHIPS)</text>
+<text x="57" y="60" text-anchor="middle">SOURCE</text>
+<text x="190" y="28" text-anchor="middle">DRAIN</text>
+<text x="330" y="58" text-anchor="middle">METAL GATE</text>
+<text x="330" y="174" text-anchor="middle">SILICON SHEET</text>
+<text x="330" y="190" text-anchor="middle">INSULATING HIGH-K LAYER</text>
+<text x="330" y="212" text-anchor="middle">THE GATE GRIPS ALL</text>
+<text x="330" y="223" text-anchor="middle">FOUR SIDES OF A SHEET</text>
+<text x="126" y="216" text-anchor="middle">POWER FROM BELOW LEAVES</text>
+<text x="126" y="227" text-anchor="middle">ROOM FOR SIGNALS ABOVE</text>
+</g>
+</g></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Online double-conversion UPS: AC to DC to AC, a battery on the DC bus and a static bypass around both converters</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M94 92h44a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM234 92h44a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM358 92h42a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-42a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM149 146h74a3 3 0 0 13 3v40a3 3 0 0 1-3 3h-74a3 3 0 0 1-3-3v-40a3 3 0 0 13-3zM186 31V43L198 37zM198 49V61L186 55z"/>
+<path pathLength="100" d="M94 92h44a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM234 92h44a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM358 92h42a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-42a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM149 146h74a3 3 0 0 13 3v40a3 3 0 0 1-3 3h-74a3 3 0 0 1-3-3v-40a3 3 0 0 13-3zM186 31V43L198 37zM198 49V61L186 55zM16 112H44V46H170H178V37H186M92 132L140 92M232 132L280 92M172 156H200M179 162H193M172 168H200M179 174H193M186 174V184M198 37H206V46H214H340V112M178 46V55H186M198 55H206V46M198 31V43M186 49V61M198 34L203 30M186 58L181 62"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M44 112H92M76 114.3L80 112L76 109.7M140 112H232M164 114.3L168 112L164 109.7M218 114.3L222 112L218 109.7M280 112H356M308 114.3L312 112L308 109.7M186 112V156M183.7 146L186 150L188.3 146M188.3 128L186 124L183.7 128"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M42.2 112a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM338.2 112a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM184.2 112a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M30 112V224H346V112"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="16" y="102">AC IN</text>
+<text x="98" y="106">AC</text>
+<text x="134" y="126" text-anchor="end">DC</text>
+<text x="238" y="106">DC</text>
+<text x="274" y="126" text-anchor="end">AC</text>
+<text x="379" y="115" text-anchor="middle">LOAD</text>
+<text x="116" y="82" text-anchor="middle">RECTIFIER</text>
+<text x="256" y="82" text-anchor="middle">INVERTER</text>
+<text x="186" y="102" text-anchor="middle">DC BUS</text>
+<text x="186" y="206" text-anchor="middle">LITHIUM BATTERY</text>
+<text x="186" y="217" text-anchor="middle">CARRIES THE GAP</text>
+<text x="192" y="24" text-anchor="middle">STATIC BYPASS</text>
+<text x="290" y="216" text-anchor="middle">SERVICE BYPASS</text>
+</g>
+</g></svg>

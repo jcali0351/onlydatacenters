@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Static transfer switch: two AC sources, two thyristor switches and one load, moved from A to B in about a quarter cycle</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M22 52a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM166 37V49L178 43zM178 55V67L166 61zM22 116a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM166 101V113L178 107zM178 119V131L166 125zM302 64h88a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM148 74h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M20 192H400"/>
+<path pathLength="100" d="M22 52a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM28 52q3 -7 6 0t6 0M84 52q10 -13 20 0M166 37V49L178 43zM178 55V67L166 61zM22 116a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM28 116q3 -7 6 0t6 0M166 101V113L178 107zM178 119V131L166 125zM302 64h88a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM148 74h48a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM46 52H84M104 52H150H158V43H166M158 52V61H166M178 43H186V52H194H240V84M178 61H186V52M178 37V49M166 55V67M178 40L183 36M166 64L161 68M178 101V113M166 119V131M178 104L183 100M166 128L161 132M20 192L24 186.2L28 180.9L32 176.5L36 173.5L40 172.1L44 172.4L48 174.4L52 178L56 182.8L60 188.3L64 194.2L68 199.9L72 204.9L76 208.8L80 211.2L84 212L88 211L92 208.4L96 204.3L100 199.2L104 193.5L108 187.6L112 182.1L116 177.5L120 174.1L124 172.3L128 172.2L132 173.8L136 177L140 181.5L144 186.9L148 192.7L152 198.5L156 203.8L160 208L164 210.8L168 212L172 211.4L176 209.2L180 205.5L184 200.6L188 194.9L190 192"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M84 116q10 -13 20 0M46 116H84M104 116H150H158V107H166M158 116V125H166M178 107H186V116H194H240V84H300M178 125H186V116M272 86.3L276 84L272 81.7M211.2 172L215.2 172.9L219.2 175.4L223.2 179.4L227.2 184.4L231.2 190.2L235.2 196L239.2 201.6L243.2 206.3L247.2 209.7L251.2 211.7L255.2 211.9L259.2 210.4L263.2 207.3L267.2 202.8L271.2 197.5L275.2 191.6L279.2 185.8L283.2 180.5L287.2 176.3L291.2 173.4L295.2 172.1L299.2 172.5L303.2 174.6L307.2 178.3L311.2 183.1L315.2 188.7L319.2 194.6L323.2 200.2L327.2 205.2L331.2 209L335.2 211.3L339.2 212L343.2 210.9L347.2 208.2L351.2 204.1L355.2 198.9L359.2 193.1L363.2 187.2L367.2 181.8L371.2 177.2L375.2 173.9L379.2 172.2H383.2L387.2 173.9L391.2 177.2L395.2 181.8L399.2 187.2L400 188.3"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M82.2 52a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM102.2 52a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM82.2 116a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM102.2 116a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M72 52V84H146M72 116V84M172 74V68M172 94V100M190 164V222M211.2 164V222"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="38">SOURCE A</text>
+<text x="20" y="102">SOURCE B</text>
+<text x="346" y="87" text-anchor="middle">CRITICAL LOAD</text>
+<text x="172" y="30" text-anchor="middle">SWITCH A OPENS</text>
+<text x="172" y="145" text-anchor="middle">THEN B CLOSES</text>
+<text x="172" y="87" text-anchor="middle">LOGIC</text>
+<text x="105" y="166" text-anchor="middle">FED BY A</text>
+<text x="306" y="166" text-anchor="middle">FED BY B</text>
+<text x="200.6" y="233" text-anchor="middle">ABOUT 4 ms</text>
+</g>
+</g></svg>

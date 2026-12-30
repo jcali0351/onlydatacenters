@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Moving 1 MW of heat with water: doubling the temperature rise from 5 to 10 K halves the flow and cuts ideal pump power to one eighth</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M114 40h52a2 2 0 0 12 2v56a2 2 0 0 1-2 2h-52a2 2 0 0 1-2-2v-56a2 2 0 0 12-2zM290 40h100v14h-100zM290 78h100v14h-100zM290 40h100v14h-100zM290 78h100v14h-100zM114 140h52a2 2 0 0 12 2v56a2 2 0 0 1-2 2h-52a2 2 0 0 1-2-2v-56a2 2 0 0 12-2zM290 140h100v14h-100zM290 178h100v14h-100zM290 140h50v14h-50zM290 178h12.5v14h-12.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M290 40h100v14h-100zM290 78h100v14h-100zM290 140h100v14h-100zM290 178h100v14h-100zM20 50H112M20 90H112M168 50H262M168 90H262M20 160H112M20 180H112M168 160H262M168 180H262"/>
+<path pathLength="100" d="M114 40h52a2 2 0 0 12 2v56a2 2 0 0 1-2 2h-52a2 2 0 0 1-2-2v-56a2 2 0 0 12-2zM114 140h52a2 2 0 0 12 2v56a2 2 0 0 1-2 2h-52a2 2 0 0 1-2-2v-56a2 2 0 0 12-2z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M290 40h100v14h-100zM290 78h100v14h-100zM290 140h50v14h-50zM290 178h12.5v14h-12.5zM26 55H102M100 57.3L104 55L100 52.7M26 65H102M100 67.3L104 65L100 62.7M26 75H102M100 77.3L104 75L100 72.7M26 85H102M100 87.3L104 85L100 82.7M26 165H102M100 167.3L104 165L100 162.7M26 175H102M100 177.3L104 175L100 172.7"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M176 55H250M248 57.3L252 55L248 52.7M176 65H250M248 67.3L252 65L248 62.7M176 75H250M248 77.3L252 75L248 72.7M176 85H250M248 87.3L252 85L248 82.7M176 165H250M248 167.3L252 165L248 162.7M176 175H250M248 177.3L252 175L248 172.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M20 120H400"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="24">Q = m × cp × ΔT</text>
+<text x="290" y="24">FLOW</text>
+<text x="140" y="73" text-anchor="middle">1 MW</text>
+<text x="20" y="108">2,867 L/min</text>
+<text x="262" y="108" text-anchor="end">5 K RISE</text>
+<text x="290" y="72">PUMP POWER</text>
+<text x="340" y="50" text-anchor="middle">100%</text>
+<text x="340" y="88" text-anchor="middle">100%</text>
+<text x="140" y="173" text-anchor="middle">1 MW</text>
+<text x="20" y="208">1,433 L/min</text>
+<text x="262" y="208" text-anchor="end">10 K RISE</text>
+<text x="290" y="172">PUMP POWER</text>
+<text x="315" y="150" text-anchor="middle">50%</text>
+<text x="308" y="188">ABOUT 1/8</text>
+<text x="290" y="134">FLOW</text>
+<text x="20" y="232">SAME HEAT, SAME PIPES</text>
+</g>
+</g></svg>

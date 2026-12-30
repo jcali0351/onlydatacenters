@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>UALink: accelerators in one pod read and write each other's memory through a layer of switches</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M62 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM142 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM222 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM302 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM37 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM89 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM141 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM193 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM245 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM297 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM349 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM22 38h146a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-146a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM252 38h146a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-146a2 2 0 0 1-2-2v-30a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M40 184h28v11h-28zM92 184h28v11h-28zM144 184h28v11h-28zM196 184h28v11h-28zM248 184h28v11h-28zM300 184h28v11h-28zM352 184h28v11h-28zM66 112V108M74 112V108M82 112V108M201 166L90 112V108M98 112V108M106 112V108M114 112V108M146 112V108M154 112V108M162 112V108M207 166L170 112V108M178 112V108M186 112V108M194 112V108M226 112V108M234 112V108M242 112V108M213 166L250 112V108M258 112V108M266 112V108M274 112V108M306 112V108M314 112V108M322 112V108M219 166L330 112V108M338 112V108M346 112V108M354 112V108M45 166L69 112M51 166L149 112M57 166L229 112M63 166L309 112M97 166L76 112M109 166L236 112M115 166L316 112M149 166L83 112M155 166L163 112M161 166L243 112M167 166L323 112M253 166L97 112M259 166L177 112M265 166L257 112M271 166L337 112M305 166L104 112M317 166L264 112M323 166L344 112M357 166L111 112M363 166L191 112M369 166L271 112M375 166L351 112"/>
+<path pathLength="100" d="M62 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM142 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM222 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM302 92h56a2 2 0 0 12 2v16a2 2 0 0 1-2 2h-56a2 2 0 0 1-2-2v-16a2 2 0 0 12-2zM37 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM89 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM141 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM193 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM245 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM297 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM349 166h34a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM22 38h146a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-146a2 2 0 0 1-2-2v-30a2 2 0 0 12-2zM252 38h146a2 2 0 0 12 2v30a2 2 0 0 1-2 2h-146a2 2 0 0 1-2-2v-30a2 2 0 0 12-2z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M103 166L156 112M311 166L184 112"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="210" y="24" text-anchor="middle">UP TO 1,024 ACCELERATORS IN ONE POD</text>
+<text x="54" y="179" text-anchor="middle">XPU</text>
+<text x="106" y="179" text-anchor="middle">XPU</text>
+<text x="158" y="179" text-anchor="middle">XPU</text>
+<text x="210" y="179" text-anchor="middle">XPU</text>
+<text x="262" y="179" text-anchor="middle">XPU</text>
+<text x="314" y="179" text-anchor="middle">XPU</text>
+<text x="366" y="179" text-anchor="middle">XPU</text>
+<text x="28" y="52">LOAD: READ FAR MEMORY</text>
+<text x="28" y="64">STORE: WRITE TO IT</text>
+<text x="258" y="52">200 Gb/s PER LANE</text>
+<text x="258" y="64">800 Gb/s WITH 4 LANES</text>
+<text x="366" y="105">SWITCHES</text>
+<text x="210" y="216" text-anchor="middle">EACH XPU HAS ITS OWN MEMORY</text>
+<text x="210" y="228" text-anchor="middle">ALL OF IT CAN BE REACHED</text>
+</g>
+</g></svg>

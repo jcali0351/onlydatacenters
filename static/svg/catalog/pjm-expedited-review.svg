@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>PJM's fast track for new power plants: entry checks, one study, a 30-day decision and an agreement in about ten months</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M25 64h44a1 1 0 0 11 1v30a1 1 0 0 1-1 1h-44a1 1 0 0 1-1-1v-30a1 1 0 0 11-1zM30 64L32 38H40L42 64zM50 64L52 38H60L62 64zM109 50h6v46h-6zM108.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM173 50h6v46h-6zM172.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM237 50h6v46h-6zM236.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM301 50h6v46h-6zM300.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M24 96L19 101M34 96L29 101M44 96L39 101M54 96L49 101M64 96L59 101M74 96L69 101M84 96L79 101M94 96L89 101M104 96L99 101M114 96L109 101M124 96L119 101M134 96L129 101M144 96L139 101M154 96L149 101M164 96L159 101M174 96L169 101M184 96L179 101M194 96L189 101M204 96L199 101M214 96L209 101M224 96L219 101M234 96L229 101M244 96L239 101M254 96L249 101M264 96L259 101M274 96L269 101M284 96L279 101M294 96L289 101M304 96L299 101M314 96L309 101M324 96L319 101M334 96L329 101M344 96L339 101M354 96L349 101M364 96L359 101M374 96L369 101M384 96L379 101M394 96L389 101M404 96L399 101M28 74H66M28 84H66M363.6 88L378 71.6L368 60M380.4 88L366 71.6L376 60"/>
+<path pathLength="100" d="M25 64h44a1 1 0 0 11 1v30a1 1 0 0 1-1 1h-44a1 1 0 0 1-1-1v-30a1 1 0 0 11-1zM30 64L32 38H40L42 64zM50 64L52 38H60L62 64zM109 50h6v46h-6zM108.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM173 50h6v46h-6zM172.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM237 50h6v46h-6zM236.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM301 50h6v46h-6zM300.5 54a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM16 96H404M362 96L369 52V38H375V52L382 96M358 50H386M361 42H383M112 54L138 38M176 54L202 38M240 54L266 38M304 54L330 38M80 160V166H304V160"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M70 80H352M350 82.3L354 80L350 77.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="210" y="20" text-anchor="middle">FOR NEW POWER PLANTS, NOT FOR NEW LOADS</text>
+<text x="112" y="118" text-anchor="middle">CHECK</text>
+<text x="112" y="136" text-anchor="middle">250 MW UP,</text>
+<text x="112" y="147" text-anchor="middle">SITE, STATE OK</text>
+<text x="176" y="118" text-anchor="middle">STUDY</text>
+<text x="176" y="136" text-anchor="middle">GRID</text>
+<text x="176" y="147" text-anchor="middle">IMPACT</text>
+<text x="240" y="118" text-anchor="middle">DECIDE</text>
+<text x="240" y="136" text-anchor="middle">30 DAYS,</text>
+<text x="240" y="147" text-anchor="middle">POST MONEY</text>
+<text x="304" y="118" text-anchor="middle">SIGN</text>
+<text x="304" y="136" text-anchor="middle">GRID</text>
+<text x="304" y="147" text-anchor="middle">AGREEMENT</text>
+<text x="47" y="118" text-anchor="middle">PLANT</text>
+<text x="372" y="118" text-anchor="middle">ONLINE</text>
+<text x="372" y="136" text-anchor="middle">WITHIN</text>
+<text x="372" y="147" text-anchor="middle">3 YEARS</text>
+<text x="192" y="181" text-anchor="middle">ABOUT 10 MONTHS IS THE GOAL</text>
+<text x="210" y="206" text-anchor="middle">UP TO 10 REQUESTS A YEAR, ENDS AFTER 2027</text>
+<text x="210" y="224" text-anchor="middle">A FAST REVIEW IS NOT A GUARANTEE</text>
+</g>
+</g></svg>

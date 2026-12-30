@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Voltage regulator: 800 V is stepped down in stages, then many small phases feed the chip from directly underneath</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M58 40h26a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-26a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM138 40h26a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-26a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM264 34h126a2 2 0 0 12 2v10a2 2 0 0 1-2 2h-126a2 2 0 0 1-2-2v-10a2 2 0 0 12-2zM252 62h150v8h-150zM263 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM285 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM307 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM329 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM351 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM373 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM41 134h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM41 154h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM41 174h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM41 194h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M269.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM279.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM289.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM299.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM309.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM319.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM329.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM339.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM349.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM359.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM369.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM379.5 59a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM252 66H402M262 78H280M284 78H302M306 78H324M328 78H346M350 78H368M372 78H390"/>
+<path pathLength="100" d="M58 40h26a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-26a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM138 40h26a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-26a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM264 34h126a2 2 0 0 12 2v10a2 2 0 0 1-2 2h-126a2 2 0 0 1-2-2v-10a2 2 0 0 12-2zM252 62h150v8h-150zM263 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM285 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM307 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM329 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM351 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM373 72h16a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM41 134h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM41 154h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM41 174h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM41 194h24a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM56 64L86 40M136 64L166 40M40 200H24V140H40M24 160H40M24 180H40"/>
+<path stroke-width=".9" pathLength="100" d="M268 48h118v8h-118z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M74 140q4 -9 8 0q4 -9 8 0q4 -9 8 0q4 -9 8 0M74 160q4 -9 8 0q4 -9 8 0q4 -9 8 0q4 -9 8 0M74 180q4 -9 8 0q4 -9 8 0q4 -9 8 0q4 -9 8 0M74 200q4 -9 8 0q4 -9 8 0q4 -9 8 0q4 -9 8 0M20 52H54M52 54.3L56 52L52 49.7M86 52H100H134M132 54.3L136 52L132 49.7M166 52H180H214M212 54.3L216 52L212 49.7M216 52H240V80H258M256 82.3L260 80L256 77.7M283 70V50M285.3 52L283 48L280.7 52M327 70V50M329.3 52L327 48L324.7 52M371 70V50M373.3 52L371 48L368.7 52M66 140H74M106 140H122V214H142M66 160H74M106 160H122M66 180H74M106 180H122M66 200H74M106 200H122M140 216.3L144 214L140 211.7"/>
+<path stroke-width=".9" pathLength="100" d="M160 144h0v-9h8v9h20v-9h8v9h20v-9h8v9h20v-9h8v9H270M160 164h7v-9h8v9h20v-9h8v9h20v-9h8v9h20v-9h8v9H270M160 184h14v-9h8v9h20v-9h8v9h20v-9h8v9h20v-9h8v9H270M160 204h21v-9h8v9h20v-9h8v9h20v-9h8v9H270"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M120.2 140a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM120.2 160a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM120.2 180a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM120.2 200a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M16 122H404"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="44">800 V</text>
+<text x="100" y="44">48 V</text>
+<text x="180" y="44">12 V</text>
+<text x="327" y="26" text-anchor="middle">GPU</text>
+<text x="327" y="104" text-anchor="middle">REGULATORS UNDER THE CHIP</text>
+<text x="20" y="92">EACH STAGE LOWERS</text>
+<text x="20" y="103">VOLTAGE, RAISES CURRENT</text>
+<text x="150" y="217">0.8 V TO THE CHIP</text>
+<text x="20" y="220">4 PHASES</text>
+<text x="284" y="150">PHASES TAKE TURNS</text>
+<text x="284" y="161">SO RIPPLE CANCELS</text>
+<text x="284" y="186">1,000 W AT 0.8 V</text>
+<text x="284" y="197">= 1,250 A</text>
+</g>
+</g></svg>

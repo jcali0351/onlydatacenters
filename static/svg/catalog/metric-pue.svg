@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Power usage effectiveness as a flow: 120 units enter, 100 reach the IT equipment, and cooling and electrical losses take the rest</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M30 70H120V190H30zM120 90h200v100h-200zM120 70C185 70 185 24 250 24V38C185 38 185 84 120 84zM120 84C185 84 185 50 250 50V55C185 55 185 89 120 89zM120 89C185 89 185 69 250 69V70C185 70 185 90 120 90z"/>
+<path pathLength="100" d="M120 70C185 70 185 24 250 24V38C185 38 185 84 120 84zM120 84C185 84 185 50 250 50V55C185 55 185 89 120 89zM120 89.5C185 89.5 185 69.5 250 69.5M120 70H30V190H320"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M120 90H320V190M345 144L352 140L345 136M330 140H351"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="258" y="34">COOLING 14</text>
+<text x="258" y="55.5">POWER LOSSES 5</text>
+<text x="258" y="72.5">LIGHTS AND OTHER 1</text>
+<text x="75" y="126" text-anchor="middle">FACILITY</text>
+<text x="75" y="138" text-anchor="middle">120</text>
+<text x="220" y="136" text-anchor="middle">IT EQUIPMENT</text>
+<text x="220" y="148" text-anchor="middle">100</text>
+<text x="364" y="143">COMPUTE</text>
+<text x="30" y="40">EXAMPLE</text>
+<text x="30" y="216">PUE = 120 / 100 = 1.2</text>
+<text x="390" y="216" text-anchor="end">1.0 WOULD MEAN NO OVERHEAD</text>
+</g>
+</g></svg>

@@ -494,3 +494,11 @@ que comprueban qué opera o se propone cerca
 Estudiantes y creadores
 que aprenden cómo funciona un centro de datos desde la subestación al rack
 Gratis, abierto y citado con fuentes públicas.
+Comparar sitios
+Guías y herramientas
+Instalaciones
+Comparaciones rápidas
+Copiar enlace de comparación
+Descargar CSV
+Guardar en mi comparación
+Viendo una comparación compartida.

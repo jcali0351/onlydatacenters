@@ -494,3 +494,11 @@ memeriksa fasilitas yang beroperasi atau diusulkan di dekatnya
 Pelajar & pembangun
 mempelajari cara kerja pusat data dari gardu induk ke rak
 Gratis, terbuka, dan merujuk pada sumber publik.
+Bandingkan lokasi
+Panduan & alat
+Fasilitas
+Perbandingan cepat
+Salin tautan perbandingan
+Unduh CSV
+Simpan ke perbandingan saya
+Menampilkan perbandingan yang dibagikan.

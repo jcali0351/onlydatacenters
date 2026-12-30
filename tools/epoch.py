@@ -12,7 +12,7 @@ import csv, datetime, json, os, re, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
 EP = os.path.join(RAW, "epoch", "data_centers")
-UA = "OnlyDataCentersBuilder/1.0 (https://onlydatacenters.tenshisystems.com)"
+UA = "OnlyDataCentersBuilder/1.0 (https://odcmatrix.com)"
 TODAY = datetime.date.today().isoformat()
 
 def rows(name):

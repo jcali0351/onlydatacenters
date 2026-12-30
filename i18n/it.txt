@@ -494,3 +494,11 @@ che controllano cosa opera o è previsto nelle vicinanze
 Studenti e costruttori
 che imparano il funzionamento dalla sottostazione al rack
 Gratuito, aperto e documentato con fonti pubbliche.
+Confronta i siti
+Guide e strumenti
+Strutture
+Confronti rapidi
+Copia link di confronto
+Scarica CSV
+Salva nel mio confronto
+Visualizzazione di un confronto condiviso.

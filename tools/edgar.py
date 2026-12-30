@@ -11,7 +11,7 @@ Run: python tools/edgar.py
 import collections, datetime, json, os, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = "OnlyDataCenters research bot (https://onlydatacenters.tenshisystems.com/contact.html)"
+UA = "OnlyDataCenters research bot (https://odcmatrix.com/contact.html)"
 # site operator name -> (CIK, ticker, what the filer is to that name)
 COMPANIES = {
     "Amazon Web Services": (1018724, "AMZN", "Amazon.com, Inc., the parent of Amazon Web Services"),

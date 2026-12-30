@@ -1,6 +1,6 @@
 /* Only linked by articles with field films. No homepage or global video styles. */
 .odc-film,.odc-theater{--ice:#72d9ff;--white:#f8fcff;color:var(--white);font:500 16px/1.4 Inter,system-ui,sans-serif}
-figure.odc-film{display:block;width:min(100%,1140px);margin:clamp(24px,3vw,42px) auto;isolation:isolate;text-align:start}
+figure.odc-film{display:block;width:100%;margin:clamp(24px,3vw,42px) auto;isolation:isolate;text-align:start}
 @supports (width:1cqi){
   .wrap:has(>.ai-read>figure.odc-film){container-type:inline-size}
   .wrap>.ai-read>figure.odc-film{width:100cqi;max-width:none}

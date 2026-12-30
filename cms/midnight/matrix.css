@@ -237,10 +237,11 @@
   html body main .dc-globe-head{width:min(100%,calc((100% - var(--mx-col))/2 + 44rem));padding-left:calc((100% - var(--mx-col))/2)}
   html body main .dc-globe-head :is(h2,p:not(.dc-globe-links)){text-shadow:0 0 3px #04060c,0 0 9px #04060c,0 0 18px #04060ce6}
   @media(max-width:760px){html body main .dc-globe-head{width:auto;padding-right:calc((100% - var(--mx-col))/2)}}
-  /* the rest of the homepage (the page with the globe) and its footer use that column too; paragraphs keep their reading width */
-  html body:has(.dc-globe-sec) main>.band:not(:has(.dc-globe-sec))>.wrap,html body:has(.dc-globe-sec) footer .wrap:not(.made){width:var(--mx-col);max-width:none}
-  html body:has(.dc-globe-sec) footer .made{padding-inline:calc((100% - var(--mx-col))/2)}
-  html body:has(.dc-globe-sec) main>.band>.wrap>p{max-width:1160px}
+  /* every page and footer uses that column too, so content starts at the logo; paragraphs keep their reading width */
+  html body main>.wrap:not(.narrow),html body main>.band:not(:has(.dc-globe-sec))>.wrap:not(.narrow),html body footer .wrap:not(.made){width:var(--mx-col);max-width:none}
+  html body main .wrap.narrow{margin-inline:calc((100% - var(--mx-col))/2) auto}
+  html body footer .made{padding-inline:calc((100% - var(--mx-col))/2)}
+  html body main>.wrap>p,html body main>.band>.wrap>p{max-width:1160px}
   .mx-intro .dc-hero-who{display:block;background:#122c48;color:#d3e5f6}
   @media(min-width:930px){.mx-intro .lead:has(.dc-hero-who){grid-template-columns:1.3fr 1fr}}
   @media(max-width:700px){html body .hero .hero-text p.lead{font-size:17px}}

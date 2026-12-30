@@ -9,8 +9,11 @@ from conduit.registry import ROUTES
 PUBLIC = json.loads(Path(__file__).with_name('public_entities.json').read_bytes())
 PUBLIC['sim'] = {route[5:]: entry.name for route, entry in ROUTES.items()
                  if route.startswith('/sim/')}
-PREFIX = {'sku': '/tech/hardware/', 'facility': '/intel/globe?id=', 'sim': '/sim/'}
-TOKEN = re.compile(r'(?<!\[)\[\[(sku|facility|sim):([a-z0-9][a-z0-9-]{0,99})\]\](?!\])')
+# Only the released index may supply utility names. Held study rows stay out.
+PUBLIC['tariff'] = PUBLIC.get('tariff', {}) if '/legal/tariffs' in ROUTES else {}
+PREFIX = {'sku': '/tech/hardware/', 'facility': '/intel/globe?id=', 'sim': '/sim/',
+          'tariff': '/legal/tariffs#utility='}
+TOKEN = re.compile(r'(?<!\[)\[\[(sku|facility|sim|tariff):([a-z0-9][a-z0-9-]{0,99})\]\](?!\])')
 
 
 def contact_text(text):

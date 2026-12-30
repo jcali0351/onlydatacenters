@@ -59,6 +59,15 @@ def test_index_contains_only_released_sources():
     assert set(entities.PUBLIC['sim']) == {'800v-sst','scale-across','frontier-arbitrage'}
 
 
+def test_tariff_labels_require_a_released_entry(monkeypatch):
+    assert not entities.PUBLIC['tariff']
+    assert entities.render('[[tariff:va]]') == '[[tariff:va]]'
+    monkeypatch.setitem(entities.PUBLIC, 'tariff', {'example': 'Test A & B'})
+    assert entities.render('[[tariff:example]]') == (
+        '<a class="forum-entity" href="/legal/tariffs#utility=example">Test A &amp; B</a>')
+    assert entities.render('[[tariff:example&it_mw=1]]') == '[[tariff:example&amp;it_mw=1]]'
+
+
 def test_editorial_and_public_only(client, monkeypatch):
     page = client.get('/forum')
     assert page.status_code == 200

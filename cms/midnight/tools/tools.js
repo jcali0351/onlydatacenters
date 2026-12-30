@@ -326,6 +326,7 @@ const quick=[
 ];
 /* Each trace follows one feature of the tool. All measurements are SVG viewBox units. */
 const odcDrawings={
+ '/forum':["Discussion","M19 8h77v28H54L42 47V36H19zM100 21h41v26h-15v9l-11-9H77v-7","M32 18h49M32 26h30M105 32h23M105 39h14"],
  '/policy/moratoriums':["Policy","M25 50h108M37 43h86M42 19v23M53 19v23M80 19v23M107 19v23M118 19v23M29 16l51-13 51 13Z","M59 35l13 8 26-21"],
  '/power/nuclear-btm':["Power","M43 6l-19 50M43 6l19 50M32 34h22M20 22h45M31 41h25M95 11a22 22 0 1 1 0 42a22 22 0 1 1 0-42","M14 22h29l24 13h24l6-22 9 35 8-16h32"],
  '/tools/site-finder':["Siting","M80 3l30 15v26L80 59 50 44V18zM50 18l60 26M80 3v56M50 44l60-26","M80 9l24 12-4 17-20 8-12-8-15-18z"],
@@ -359,6 +360,7 @@ function odcDrawing(key){
 }
 
 const destinations=[
+ ["/forum","Evidence forum","Explore sourced questions, draft a response and join a moderated discussion with a passkey."],
  ["/policy/moratoriums","Policy tracker","Check the exact scope of a proposed bill, land use vote or permit delay."],
  ["/power/nuclear-btm","Power atlas","Find nearby sites and explore power projects, regional prices and distance rings."],
  ["/tools/site-finder","Site finder","Weight power, water and network factors across 120 locations."],

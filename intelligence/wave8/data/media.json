@@ -10,5 +10,17 @@
     "attribution_text": "Cisco Nexus N9K · Antonio Kless · CC BY-SA 4.0 · resized, metadata removed and encoded as WebP under the same license.",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "sha256": "798c287d11cc90dd519fc70988b21161d5ada80b460ef09a3f10cd24fc82e6e1"
+  },
+  {
+    "file": "usw-aggregation.jpg",
+    "media_id": "usw-aggregation-20220608",
+    "sku_id": "ubiquiti-usw-aggregation",
+    "view_angle": "hero_front",
+    "license_code": "CC_BY_SA",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ubiquiti_USW_Aggregation_2022-06-08_1.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Ubiquiti_USW_Aggregation_2022-06-08_1.jpg",
+    "attribution_text": "Ubiquiti USW Aggregation · Yelderberry · CC BY-SA 4.0 · Resized, stripped of metadata and converted to WebP under the same license.",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "4f7c3cb330feed8fba3eb5578c5fd797871e498114f915a62bfcc17495159f15"
   }
 ]

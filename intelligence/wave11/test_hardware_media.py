@@ -79,7 +79,8 @@ def test_reviewed_local_sources_and_exif(tmp_path, candidate, code):
 
 def test_commons_requires_approved_url_and_license(tmp_path, candidate, monkeypatch):
     media.MANIFEST.write_text(json.dumps([candidate]))
-    metadata = {'url':candidate['original_url'], 'width':2400, 'height':100,
+    metadata = {'url':candidate['original_url']+'?utm_source=commons.wikimedia.org&utm_content=original',
+                'width':2400, 'height':100,
                 'extmetadata':{'LicenseUrl':{'value':candidate['license_url']}}}
     seen = []
 
@@ -97,10 +98,15 @@ def test_commons_requires_approved_url_and_license(tmp_path, candidate, monkeypa
     monkeypatch.setattr(media, 'urlopen', request)
     media.convert(tmp_path, tmp_path / 'out', commons_api=True)
     assert len(seen) == 2
+    for unapproved in ('?rendition=other', '/different-file.jpg'):
+        metadata['url'] = candidate['original_url'] + unapproved
+        with pytest.raises(ValueError, match='Review changed'):
+            media.convert(tmp_path, tmp_path / 'out', commons_api=True)
+    metadata['url'] = candidate['original_url']
     metadata['extmetadata']['LicenseUrl']['value'] = 'https://example.com/new-terms'
     with pytest.raises(ValueError, match='Review changed'):
         media.convert(tmp_path, tmp_path / 'out', commons_api=True)
-    assert len(seen) == 3
+    assert len(seen) == 5
 
 
 def test_credit_links_hide_unverified_images(tmp_path, monkeypatch):
@@ -115,3 +121,14 @@ def test_credit_links_hide_unverified_images(tmp_path, monkeypatch):
     rows = [photo]
     media.credit_links(rows)
     assert rows == []
+
+
+def test_import_does_not_imply_gallery_permission(tmp_path, candidate):
+    candidate.update(license_code='CC_BY', license_url='https://creativecommons.org/licenses/by/2.0/')
+    media.MANIFEST.write_text(json.dumps([candidate]))
+    media.convert(tmp_path, tmp_path / 'review')
+    with closing(live_catalog()) as db:
+        with pytest.raises(ValueError, match='Outside the approved'):
+            media.register(db)
+        assert db.execute('SELECT count(*) FROM hardware_media_assets').fetchone()[0] == 0
+    assert not media.gallery_allowed(dict(candidate, license_code='OCP_SPEC', view_angle='cad_ortho'))

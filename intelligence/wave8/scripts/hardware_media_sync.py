@@ -12,7 +12,7 @@ import json
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import unquote, urlencode, urlsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +77,7 @@ def credit_links(photos):
     approved = []
     for photo in photos:
         source = assets.get(photo['media_id'])
-        if (not source or any(source[k] != photo.get(k) for k in FIELDS)
+        if (not source or not gallery_allowed(source) or any(source[k] != photo.get(k) for k in FIELDS)
                 or photo.get('exif_scrubbed') != 1):
             continue
         if any(photo.get(col) != f"/static/img/hardware/{source['media_id']}-{w}.webp"
@@ -86,6 +86,12 @@ def credit_links(photos):
         photo['license_url'] = source['license_url']
         approved.append(photo)
     photos[:] = approved
+
+
+def gallery_allowed(asset):
+    """Separate formats eligible for ingestion from the narrower SKU photo gallery."""
+    return (asset['license_code'] in LOCAL | {'CC0', 'CC_BY_SA'} and
+            asset['view_angle'] not in {'cad_ortho', 'exploded_svg'})
 
 
 def commons_source(asset):
@@ -107,7 +113,11 @@ def commons_source(asset):
     page, = payload['query']['pages']
     info, = page.get('imageinfo', [])
     terms = info['extmetadata'].get('LicenseUrl', {}).get('value', '')
-    if (info['url'] != asset['original_url'] or
+    # Commons imageinfo adds campaign parameters to its canonical upload URL.
+    # Never fetch a different host, file, or rendition supplied by the response.
+    actual = link(info['url'])
+    if (actual._replace(query='').geturl() != asset['original_url'] or
+            any(not k.startswith('utm_') for k, _ in parse_qsl(actual.query, keep_blank_values=True)) or
             terms.rstrip('/') != asset['license_url'].rstrip('/') or
             info['width'] < max(SIZES) or info['width'] * info['height'] > 40_000_000):
         raise ValueError('Review changed Commons attribution, file or license')
@@ -175,6 +185,8 @@ def register(db):
     fingerprints = []
     with db:
         for item in records():
+            if not gallery_allowed(item):
+                raise ValueError('Outside the approved SKU photo gallery')
             rec = {k:item[k] for k in FIELDS}
             for width, col in SIZES.items():
                 name = f"{item['media_id']}-{width}.webp"

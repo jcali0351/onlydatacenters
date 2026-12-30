@@ -3,9 +3,9 @@ if(document.querySelector('odc-dot'))return;
 const host=document.createElement('odc-dot'),root=host.attachShadow({mode:'open'}),$=q=>root.querySelector(q);
 document.documentElement.append(host);
 root.innerHTML=`
-<link rel="stylesheet" href="${new URL('odc-dot.css',document.currentScript?.src||location.origin+'/').href}">
-<button id="launch" aria-label="Open Dot command center" aria-haspopup="dialog"><i class="orb"></i><b>Ask Dot</b></button>
-<dialog aria-label="Dot command center"><header><i class="orb"></i><strong>DOT</strong><small>ODC Matrix</small><nav><button id="chat">Chat</button><button id="design">Hall studio</button><button id="find">Research</button></nav><button id="close" aria-label="Close">×</button></header>
+<link rel="stylesheet" href="${new URL('odc-dot.css?v=005',document.currentScript?.src||location.origin+'/').href}">
+<button id="launch" aria-label="Open Dot command center" aria-haspopup="dialog"><canvas class="companion" aria-hidden="true" width="80" height="80"></canvas><b>Ask Dot</b></button>
+<dialog aria-label="Dot command center"><header><canvas class="companion" aria-hidden="true" width="80" height="80"></canvas><strong>DOT</strong><small>ODC Matrix</small><nav><button id="chat">Chat</button><button id="design">Hall studio</button><button id="find">Research</button></nav><button id="close" aria-label="Close">×</button></header>
 <article><section><canvas tabindex="0" aria-label="3D scene. Drag or use arrow keys to rotate."></canvas>
 <div class="bar"><small id="phase"></small><button id="play">Skip build</button></div>
 <footer><button id="view">Plan view</button><small>Drag to orbit</small><button id="reset">Reset</button></footer></section>
@@ -16,7 +16,7 @@ root.innerHTML=`
 <div class="metrics"><div><small>IT load</small><b id="it"></b></div><div><small>Site estimate</small><b id="total"></b></div></div>
 <p id="notes">Concept only. Assumes full rack load, uniform density and the PUE shown. Aisles and overhead paths are illustrative. Dimensions, redundancy and cooling capacity are unverified.</p>
 </div><div id="results"></div></aside></article></dialog>`;
-const dialog=$('dialog'),scene=$('canvas'),prompt=$('#prompt'),reply=$('#reply'),media=matchMedia('(prefers-reduced-motion: reduce)');
+const dialog=$('dialog'),scene=$('section canvas'),prompt=$('#prompt'),reply=$('#reply'),media=matchMedia('(prefers-reduced-motion: reduce)');
 let studio=true,plan=false,yaw=0,pitch=0,zoom=1,dirty=true,paused=false,mode=0,speed=1,burst=0,orbits=true,progress=1,start=0,raf=0;
 const reduced=()=>media.matches||document.documentElement.dataset.motion==='off';
 function preference(){paused=reduced();host.toggleAttribute('moving',!paused);if(paused)progress=1;dirty=true;update()}
@@ -336,5 +336,58 @@ function frame(now){
  }
  raf=requestAnimationFrame(frame)
 }
-})();
 
+// A small independent particle sphere stays visible when the large scene changes.
+const companionContexts=Array.from(root.querySelectorAll('.companion'),el=>el.getContext('2d'));
+function drawCompanion(ctx,time,active){
+ const {sin,cos}=Math;
+ ctx.clearRect(0,0,80,80);ctx.save();ctx.translate(40,40);
+ const radius=25+sin(time*2)*1.2+(active?2:0);
+ const glow=ctx.createRadialGradient(-6,-5,1,0,0,39);
+ glow.addColorStop(0,'#263e93');glow.addColorStop(.57,'#0b1556');
+ glow.addColorStop(.68,active?'#9f55ff99':'#197ee579');glow.addColorStop(1,'#06134200');
+ ctx.fillStyle=glow;ctx.fillRect(-40,-40,80,80);
+ ctx.globalCompositeOperation='lighter';
+ for(let band=0;band<12;band++){
+  const tilt=band*.49+time*.23,ct=cos(tilt),st=sin(tilt);
+  ctx.fillStyle=['#47dfff','#7380ff','#af62ff','#65ffef'][band%4];
+  for(let j=0;j<64;j++){
+   let q=j*Math.PI/32+time*.47,y=.38*sin(3*q+band+time)+.14*cos(2*q+band);
+   let x=cos(y)*cos(q),z=cos(y)*sin(q),h=sin(y);
+   let size=z>.55?2.25:1.6;
+   ctx.globalAlpha=.46+.36*z;
+   ctx.fillRect(Math.round(radius*(x*ct-h*st)),Math.round(radius*(x*st+h*ct)),size,size)
+  }
+ }
+ ctx.rotate(-.48);ctx.globalAlpha=.65;ctx.lineWidth=1;ctx.strokeStyle='#66daff';
+ ctx.beginPath();ctx.ellipse(0,0,37,11,0,0,Math.PI*2);ctx.stroke();
+ for(let i=0;i<3;i++){
+  let a=time*1.45+i*2.094;
+  ctx.fillStyle='#ccfdff';ctx.shadowBlur=5;ctx.shadowColor='#39eaff';
+  ctx.fillRect(Math.round(37*cos(a))-2,Math.round(11*sin(a))-2,4,4)
+ }
+ ctx.restore()
+}
+let avatarTime=0,avatarLast=0,avatarFrame=0;
+function animateCompanion(now){
+ const open=dialog.open,still=reduced()||(open&&paused);
+ if(!avatarLast||now-avatarLast>=50||still){
+  const active=open&&(pending||prompt.value.length>0||(studio&&progress<1));
+  if(!still)avatarTime+=Math.min(100,now-avatarLast)*(active?.002:.001);
+  avatarLast=now;
+  drawCompanion(companionContexts[Number(open)],avatarTime,active)
+ }
+ if(!still&&!document.hidden)avatarFrame=requestAnimationFrame(animateCompanion)
+}
+function syncCompanion(){
+ cancelAnimationFrame(avatarFrame);avatarLast=0;
+ if(!document.hidden)animateCompanion(performance.now())
+}
+document.addEventListener('visibilitychange',syncCompanion);
+dialog.addEventListener('close',syncCompanion);
+$('#launch').addEventListener('click',syncCompanion);
+$('#play').addEventListener('click',syncCompanion);
+media.addEventListener('change',syncCompanion);
+new MutationObserver(syncCompanion).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
+syncCompanion();
+})();

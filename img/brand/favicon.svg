@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>ODC Matrix</title><defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#19C2FF"/><stop offset=".5" stop-color="#0A78FF"/><stop offset="1" stop-color="#0030C8"/></linearGradient><linearGradient id="s" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#D5DBE4"/><stop offset="1" stop-color="#AEB8C6"/></linearGradient></defs><rect width="64" height="64" rx="9" fill="#000B24"/><path d="M4 4H60V60H4Z" fill="url(#b)"/><path d="M4 22.5H60M4 41.5H60M22.5 4V60M41.5 4V60" stroke="#001A5C" stroke-width="1.6"/><path d="M6 6H17L32 25 47 6H58V58H45V31L32 47 19 31V58H6Z" fill="url(#s)" stroke="#00123F" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 275 275" role="img" aria-label="ODC Matrix">
+  <rect width="275" height="275" rx="52" fill="#080f1c"/>
+  <g transform="translate(30 61.5)">
+  <g fill="#0af">
+    <path d="M0 21h35v131H0zm180 0h35v131h-35zM81.5 62l26 19.5 26-19.5v90h-52z"/>
+    <path fill="#005dc9" d="M35 21L61 0h6v6L42 25zm145 0L154 0h-6v6l25 19zM44 34l26 19.5V117l-26 33zm127 0l-26 19.5V117l26 33z"/>
+    <path fill="#55cbff" d="M0 21L42 0h19L35 21zm215 0L173 0h-19l26 21zM42 24L66 5l41.5 31.5L149 5l24 19-65.5 49z"/>
+  </g>
+  </g>
+</svg>

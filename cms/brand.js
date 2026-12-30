@@ -344,7 +344,7 @@
     const h1 = page(location.pathname) === "index" && document.querySelector("main > .hero h1");
     if (!h1 || h1.textContent.trim() !== "ODC Matrix") return;
     const pic = new Image(); let done = false;
-    pic.alt = "ODC Matrix"; pic.width = 1280; pic.height = 177;
+    pic.alt = "ODC Matrix"; pic.width = 652; pic.height = 87;
     const show = (ok) => { if (done) return; done = true; if (ok) { const s = document.createElement("span"); s.className = "odcm-word"; s.append(pic); h1.replaceChildren(s); } h1.style.opacity = ""; h1.classList.add("odcm-in"); };
     h1.style.opacity = "0"; setTimeout(() => show(false), 1500);
     pic.onload = () => show(true); pic.onerror = () => show(false);
@@ -374,8 +374,8 @@
     if (!img) return;
     img.alt = "ODC Matrix";
     const sharp = new Image();
-    sharp.onload = () => { img.removeAttribute("srcset"); img.width = 524; img.height = 100; img.src = sharp.src; };
-    sharp.src = root() + "brand/logo.svg?v=matrix-rack-1";
+    sharp.onload = () => { img.removeAttribute("srcset"); img.width = 806; img.height = 94; img.src = sharp.src; };
+    sharp.src = root() + "brand/logo.svg?v=matrix-fold-2";
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

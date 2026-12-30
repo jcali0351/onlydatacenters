@@ -8,8 +8,8 @@
     --mx-input:#081a2f;
     --mx-hover:#163456;
     --mx-edge:#253e58;
-    --mx-white:#f6faff;
-    --mx-text:#d1e0ef;
+    --mx-white:#fff;
+    --mx-text:#fff;
     --mx-muted:#a3bad1;
     --mx-sky:#5ab4ff;
     --mx-link:#77c1ff;
@@ -51,7 +51,9 @@
     box-shadow:0 6px 32px #0209161a;backdrop-filter:blur(16px);
   }
   .top .top-in{width:min(1440px,100% - clamp(36px,7.2vw,140px));gap:clamp(8px,1.15vw,21px);min-height:76px}
-  .top.tc-header .brand img{height:auto;width:clamp(158px,13.8vw,196px);aspect-ratio:524/100}
+  .top.tc-header .brand img{height:auto;width:clamp(158px,13.8vw,196px);aspect-ratio:806/94}
+  body .fp-nav{background:rgba(8,23,42,.97);backdrop-filter:blur(14px);border-color:#294661}
+  body .fp-nav a{color:#f4f9ff}
   .top .brand::after,.odcm-word::after{content:none;display:none}
   .top.tc-header .menu{gap:2px}
   .style-bold .top .menu a:not(.btn){color:#d0dff0;font-size:.966rem;font-weight:600}
@@ -131,7 +133,7 @@
   .bottom.tc-footer{background:#051323;color:#b3c8dc;border-top:1px solid var(--mx-edge)}
   .bottom.tc-footer .made{background:#04101f;color:#aac1d9}
   .bottom a:hover{color:var(--mx-sky)}
-  .bottom-name img{width:184px;max-width:100%;height:auto;display:block;margin-bottom:16px}
+  .bottom-name img{width:166px;max-width:100%;height:auto;display:block;margin-bottom:16px}
   .dc-campus3d{--ink:#daebff;--navy:#e2f1ff;--gray:#adc6de;--line:#30506c}
   .dc-campus3d .studio{background-color:#0a1e36}
   .dc-campus3d .studio .files button[data-do="engineer"]{background:#096bdf;color:white}

@@ -1,6 +1,10 @@
 # ODC Matrix Midnight
 
-This is a review build for the static ODC Matrix export. It contains the navy theme, custom vector logo and icons, and a silent 24-second data center tour with three selectable chapters. The site serves a single landscape or portrait MP4 per visit. Visitors with reduced motion or data saving enabled start on a still and can press Play.
+This is the dark-blue presentation layer for the static ODC Matrix export. It contains the shared header, vector logo, icons and silent 24-second tour. Visitors with reduced motion or data saving enabled start on a still and can press Play.
+
+## Publishing
+
+After refreshing the plain CMS export, run the build below before uploading. The generated ZIP is the release input. Uploading the plain export directly would remove the header, theme and movie. The build does not edit the CMS or publish anything itself. Preserve a rollback copy on the web server and check the public homepage, builder, facility pages, navigation and both movie orientations after switching releases.
 
 ## Build a local copy
 

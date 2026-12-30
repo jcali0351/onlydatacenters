@@ -21,7 +21,7 @@ body, button, input, select, textarea { font-family: var(--font-body); }
 .style-bold .menu a:hover, .style-bold .menu a[aria-current="page"], .top .menu a:hover, .top .menu a[aria-current="page"] { color: #5CB8FF; border-bottom-color: #1E8CFF; background: none; }
 .top :is(a, button):focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
 .top .brand { position: relative; display: flex; align-items: center; flex: none; }
-.top .brand img { height: 36px; width: auto; aspect-ratio: 524/100; object-fit: contain; display: block; }
+.top .brand img { height: 22px; width: auto; aspect-ratio: 806/94; object-fit: contain; display: block; }
 /* a glint of light crosses the logo now and then (only over the artwork: the logo is its own mask) */
 .odcm-word::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .75;
   background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, #fff 50%, rgba(255, 255, 255, 0) 56%) 130% 0 / 300% 100% no-repeat;
@@ -66,13 +66,13 @@ main button[type="submit"]:hover, main .btn:not(.dc-more):hover { background: #0
   .style-bold .top .menu a.btn.tc-cta, .style-bold .menu a.tc-cta, .menu a.tc-cta { margin: 8px 0 0; text-align: center; }
 }
 @media (max-width: 760px) {
-  .top .brand img { height: 32px; }
+  .top .brand img { height: 20px; }
 }
 @media (max-width: 480px) {
-  .top .top-in { gap: 10px; } .top .brand img { height: 28px; } .top .menu-btn { padding: 8px 12px; } .top .dc-lang { margin-left: 0; }
+  .top .top-in { gap: 10px; } .top .brand img { height: 17px; } .top .menu-btn { padding: 8px 12px; } .top .dc-lang { margin-left: 0; }
 }
 @media (max-width: 350px) {
-  .top .brand img { height: 24px; } .top .top-in { gap: 7px; }
+  .top .brand img { height: 15px; } .top .top-in { gap: 7px; }
 }
 /* the homepage hero picture: a light shade so the campus shows, the text kept readable */
 .hero.hero-background { background-image: linear-gradient(180deg, rgba(6, 13, 24, .68) 0%, rgba(6, 13, 24, .46) 42%, rgba(6, 13, 24, .52) 64%, rgba(6, 13, 24, .84) 100%), var(--hero-img);

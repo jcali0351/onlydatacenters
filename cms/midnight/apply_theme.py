@@ -77,13 +77,13 @@ def update_styles(css):
     return css.rstrip()+"\n\n"+(HERE/"matrix.css").read_text(encoding="utf8").rstrip()+"\n"
 
 def update_js(js,word_hash):
-    js=exact(js, "pic.width = 1280; pic.height = 177;", "pic.width = 742; pic.height = 108;")
+    js=re.sub(r"pic.width = (?:1280|652); pic.height = (?:177|87);","pic.width = 652; pic.height = 87;",js)
     js=exact(js, 'root() + "brand/word.svg"', 'root() + "brand/word.svg?v='+word_hash+'"')
     # The header ships as a native SVG even if JavaScript is disabled.
     js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
         raise ValueError("Check logo fallback in export")
-    return js
+    return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")
 
 def build(src,output,qa):
     additions={
@@ -94,6 +94,7 @@ def build(src,output,qa):
     }
     art={dest:(ART/f).read_bytes() for dest,f in additions.items()}
     film=(HERE/'hero.html').read_text(encoding='utf8').strip()
+    links=(HERE/'header.html').read_text(encoding='utf8').strip()
     controls=(HERE/'controls.html').read_text(encoding='utf8').strip()
     for f in ["hero.js","hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg"]:
         art["brand/"+f]=(HERE/f).read_bytes()
@@ -110,13 +111,18 @@ def build(src,output,qa):
         oldjs=z.read('site.js').decode()
         if 'ODC Matrix | Midnight' in oldcss:
             raise ValueError("Use the original, unstyled export")
-        art["style.css"]=(update_styles(oldcss)+"\n"+maps).encode()
+        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")).encode()
         sample.add("embed/map.html")
+        # All primary pages plus one representative of each catalogue template.
+        for prefix in ("data-center-", "data-centers-in-"):
+            sample.update([n for n in z.namelist() if n.startswith(prefix) and n.endswith(".html")][:1])
+        sample.update([n for n in z.namelist() if n.endswith("-data-centers.html")][:1])
+        sample.update(n for n in z.namelist() if n.endswith(".html") and not n.startswith("data-center") and not n.endswith("-data-centers.html"))
         art["site.js"]=update_js(oldjs,key(art["brand/word.svg"])).encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
         pat=re.compile(r'(<a class="brand tc-brand"[^>]*>\s*)<img [^>]*>')
         logo='brand/logo.svg?v='+key(art["brand/logo.svg"])
-        new_logo='<img src="'+logo+'" alt="ODC Matrix" width="524" height="100" decoding="async">'
+        new_logo='<img src="'+logo+'" alt="ODC Matrix" width="806" height="94" decoding="async">'
         head='<link rel="icon" href="favicon.svg?v='+key(art["favicon.svg"])+'" type="image/svg+xml">\n  <link rel="alternate icon" type="image/png" href="brand/favicon.png">\n  <link rel="apple-touch-icon" href="brand/icon-180.png">'
         counts=[0,0,0]
         if qa:
@@ -146,7 +152,17 @@ def build(src,output,qa):
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
+                    if name=="campus-3d.html":
+                        guide="""<details id="quick-start"><summary>Quick start</summary>
+  <ol><li>Choose a campus preset. Change the capacity or hall count to see the site take shape.</li>
+  <li>Switch cooling systems and compare the grid draw and daily water use.</li>
+  <li>Select a hall to inspect the racks. Drag to orbit and scroll to zoom.</li></ol></details>
+  <div id="builder" class="dc-campus3d"></div>"""
+                        page=exact(page,'<div class="dc-campus3d"></div>',guide)
                     if 'class="brand tc-brand"' in page:
+                        page=exact(page,'<button class="menu-btn"',links+'<button class="menu-btn"')
+                        # Paint the background before the first stylesheet request finishes.
+                        page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#080f1c">\n  <style>html{color-scheme:dark;background:#071729;color:#fff}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page
                         page,n=pat.subn(lambda m:m[1]+new_logo,page)
                         if n!=1:

@@ -37,4 +37,12 @@ The site uses the rendered video and poster only. It never runs the studio rende
 
 ## The homepage cards
 
-`cards/` holds the four looping clips on the homepage cards ("Inside ODC Matrix"), their stills, `cards.css` and `cards.js`. `cards()` in `apply_theme.py` puts each clip on the card whose button opens the matching page, and stops the build if those cards change. The figures drawn into the clips (site counts, campus names and megawatts) come from the catalogue of 29 December 2026; re-render the clips when they fall out of date.
+`cards/` holds the four looping clips on the homepage cards ("Inside ODC Matrix"), their stills and `cards.css`; `clips.js` plays them. `cards()` in `apply_theme.py` puts each clip on the card whose button opens the matching page, and stops the build if those cards change. The figures drawn into the clips (site counts, campus names and megawatts) come from the catalogue of 29 December 2026; re-render the clips when they fall out of date.
+
+## The headline numbers
+
+`numbers/` holds the picture under each headline number (sites, countries, campuses, power today, power when finished), cut without any figures so they stay true when the catalogue grows, and `numbers.css`. `clips.js` hangs them under the numbers once the data script has written those, brings them in one after another, and plays every homepage clip only while it is on screen.
+
+## Text in motion
+
+`motion.css` and `motion.js` run on every page: headings wipe in, text and cards rise as the visitor reaches them, once. Put `data-no-motion` on anything that should stay still. Reduced motion turns all of it off, and print always shows everything.

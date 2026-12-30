@@ -43,16 +43,16 @@
   }
   .mx-cards-head{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;margin-bottom:clamp(16px,1.7vw,26px)}
   html body main .mx-cards-head h2{margin:0}
-  .mx-cards-toggle{
+  .mx-clips-toggle{
     flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#dcefff;
     background:#0f2a47;border:1px solid #34536f;transition:border-color .2s ease,background .2s ease
   }
-  .mx-cards-toggle:is(:hover,:focus-visible){background:#173a61;border-color:#6bb8ff}
-  .mx-cards-toggle svg{width:16px;height:16px;fill:currentColor}
-  .mx-cards-toggle.running path:first-child,.mx-cards-toggle:not(.running) path:last-child{display:none}
+  .mx-clips-toggle:is(:hover,:focus-visible){background:#173a61;border-color:#6bb8ff}
+  .mx-clips-toggle svg{width:16px;height:16px;fill:currentColor}
+  .mx-clips-toggle.running path:first-child,.mx-clips-toggle:not(.running) path:last-child{display:none}
   @media(max-width:700px){html body main .mx-cards{grid-template-columns:minmax(0,1fr)!important}}
   @media(prefers-reduced-motion:reduce){
     html body main .mx-cards>.tw-col,.mx-clip img,.mx-clip video,html body main .mx-cards .tw-btn::before{transition:none;transform:none!important}
   }
 }
-@media print{.mx-clip,.mx-cards-toggle{display:none}}
+@media print{.mx-clip,.mx-clips-toggle{display:none}}

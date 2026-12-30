@@ -83,7 +83,20 @@ def update_js(js,word_hash):
     js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
         raise ValueError("Check logo fallback in export")
-    return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")
+    # The headline numbers count up from zero, one after another.
+    js=exact(js,"const t0 = performance.now(), dur = 600;","const t0 = performance.now(), dur = 1500, gap = 130;")
+    js=exact(js,"""        const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        els.forEach((e) => (e.b.textContent = k >= 1 ? e.text : fmt(e.to * (0.85 + 0.15 * ease), e.dec) + e.tail));
+        if (k < 1) requestAnimationFrame(step);
+""","""        let busy = false;
+        els.forEach((e, i) => {
+          const k = Math.max(0, Math.min(1, (t - t0 - i * gap) / dur));
+          if (k < 1) busy = true;
+          e.b.textContent = k >= 1 ? e.text : fmt(e.to * (1 - Math.pow(1 - k, 3)), e.dec) + e.tail;
+        });
+        if (busy) requestAnimationFrame(step);
+""")
+    return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")+"\n"+(HERE/"motion.js").read_text(encoding="utf8")
 
 def intro_below(page):
     """The long introduction goes under the numbers in the page itself, so nothing moves while the page loads.
@@ -115,6 +128,18 @@ CARDS={  # the page a homepage card opens: its clip, and what the picture shows
     "ai-hub.html":("hub","An AI chip beside a timeline of AI models from Turing in 1950 to frontier AI in 2026"),
 }
 
+NUMBERS=["sites","countries","campuses","today","finished"]  # the pictures under the headline numbers, in their order
+
+def film(art,name,size):
+    still,clip=("brand/"+name+end for end in (".webp",".mp4"))
+    return ('<img src="'+still+'?v='+key(art[still])+'" alt="%s" '+size+' loading="lazy" decoding="async">'
+            '<video data-src="'+clip+'?v='+key(art[clip])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>')
+
+def numbers(page,art):
+    """Leaves the pictures beside the headline numbers; clips.js hangs them under the numbers once those are written."""
+    pics="".join('<i class="mx-kpi" aria-hidden="true"><span>'+film(art,"kpi-"+n,'width="640" height="400"')%""+'</span></i>' for n in NUMBERS)
+    return exact(page,'<div class="dc-stats"></div>','<div class="dc-stats"></div><template id="mx-numbers">'+pics+'</template>')
+
 def cards(page,art):
     """Puts each clip on top of its homepage card, found by the page the card's button opens."""
     m=re.search(r'(<h2 [^>]*>[^<]*</h2>)\s*<div class="(tw-cols tw-cols-4 tw-cols-cards[^"]*)">(.*?)</section>',page,re.S)
@@ -125,16 +150,14 @@ def cards(page,art):
             return part
         found.append(link[1])
         name,alt=CARDS[link[1]]
-        still,film=("brand/card-"+name+end for end in (".webp",".mp4"))
-        return ('<div class="mx-clip"><img src="'+still+'?v='+key(art[still])+'" alt="'+alt+'" width="1120" height="630" loading="lazy" decoding="async">'
-                '<video data-src="'+film+'?v='+key(art[film])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>'+part)
+        return '<div class="mx-clip">'+film(art,"card-"+name,'width="1120" height="630"')%alt+'</div>'+part
     if m:
         first,*parts=m[3].split('<div class="tw-col">')
         inner='<div class="tw-col">'.join([first]+[clip(x) for x in parts])
         page=page[:m.start()]+'<div class="mx-cards-head">'+m[1]+'</div><div class="'+m[2]+' mx-cards">'+inner+'</section>'+page[m.end():]
     if sorted(found)!=sorted(CARDS):
         raise ValueError("The homepage cards changed: review cards()")
-    return exact(page,'</head>','  <script defer src="brand/cards.js?v='+key(art['brand/cards.js'])+'"></script>\n</head>')
+    return exact(page,'</head>','  <script defer src="brand/clips.js?v='+key(art['brand/clips.js'])+'"></script>\n</head>')
 
 def build(src,output,qa):
     additions={
@@ -144,13 +167,15 @@ def build(src,output,qa):
         "media/odc-matrix-card-f76409.png":"og.png",
     }
     art={dest:(ART/f).read_bytes() for dest,f in additions.items()}
-    film=(HERE/'hero.html').read_text(encoding='utf8').strip()
+    tour=(HERE/'hero.html').read_text(encoding='utf8').strip()
     links=(HERE/'header.html').read_text(encoding='utf8').strip()
     controls=(HERE/'controls.html').read_text(encoding='utf8').strip()
     for f in ["hero.js","hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg"]:
         art["brand/"+f]=(HERE/f).read_bytes()
-    for f in ["cards.js"]+["card-"+name+end for name,_ in CARDS.values() for end in (".webp",".mp4")]:
-        art["brand/"+f]=(HERE/"cards"/f).read_bytes()
+    art["brand/clips.js"]=(HERE/"clips.js").read_bytes()
+    for folder,names in (("cards",["card-"+n for n,_ in CARDS.values()]),("numbers",["kpi-"+n for n in NUMBERS])):
+        for f in [n+end for n in names for end in (".webp",".mp4")]:
+            art["brand/"+f]=(HERE/folder/f).read_bytes()
     maps=(HERE/"maps.css").read_text(encoding="utf8")
     sample={"index.html","ai.html","about.html","contact.html","directory.html","map.html","news.html","places.html",
             "data.html","learn.html","campus-3d.html","command.html","calculators.html","near.html","ai-hub.html",
@@ -164,7 +189,7 @@ def build(src,output,qa):
         oldjs=z.read('site.js').decode()
         if 'ODC Matrix | Midnight' in oldcss:
             raise ValueError("Use the original, unstyled export")
-        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"\n"+(HERE/"cards"/"cards.css").read_text(encoding="utf8")).encode()
+        art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"".join("\n"+(HERE/f).read_text(encoding="utf8") for f in ("cards/cards.css","numbers/numbers.css","motion.css"))).encode()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
@@ -200,13 +225,13 @@ def build(src,output,qa):
                     if name=="embed/map.html":
                         page=exact(page,"</style>",maps+"\nhtml,body,.bar{color-scheme:dark;background:#071729;color:#d5e6fa}.bar a,.msg{color:#9ed1ff}.bar{border-color:#2c4565}</style>")
                     if name=="index.html":
-                        page=exact(page,'<div class="wrap hero-in">',film+'\n  <div class="wrap hero-in">')
+                        page=exact(page,'<div class="wrap hero-in">',tour+'\n  <div class="wrap hero-in">')
                         hero_at=page.index('<div class="wrap hero-in">')
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
                         page=intro_below(page)
-                        page=cards(page,art)
+                        page=numbers(cards(page,art),art)
                     if name=="campus-3d.html":
                         guide="""<details id="quick-start"><summary>Quick start</summary>
   <ol><li>Choose a campus preset. Change the capacity or hall count to see the site take shape.</li>

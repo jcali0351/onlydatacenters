@@ -1,4 +1,6 @@
 @media screen {
+  /* the column that starts at the logo: the header, the hero, the figures, the intro and the globe all use it */
+  :root {--mx-col:min(1440px,88.334%)}
   html body .top.tc-header {
     --bar:clamp(76px,8.5vw,102px);
     --drawer:min(364px,100vw);
@@ -7,7 +9,7 @@
   }
   html body .top.tc-header .top-in {
     display:flex; align-items:center; justify-content:space-between; gap:12px;
-    width:min(1440px,88.334%); min-height:calc(var(--bar) - 1px); padding:0; position:relative;
+    width:var(--mx-col); min-height:calc(var(--bar) - 1px); padding:0; position:relative;
   }
   html body .top.tc-header .brand {margin:0;padding:0}
   html body .top.tc-header .brand img {width:clamp(161px,17.7vw,212.35px); height:auto;aspect-ratio:806/94}
@@ -65,7 +67,7 @@
   #quick-start summary {color:#55cbff;font:600 17px/1.6 Inter,system-ui,sans-serif;cursor:pointer}
   #quick-start li {margin:6px 0}
   @media(max-width:960px){
-    html body .top.tc-header .top-in {width:calc(100% - 48px)}
+    :root {--mx-col:calc(100% - 48px)}
     html body .top.tc-header .menu-btn {position:static;flex:none}
     html body .top.tc-header {--drawer:min(364px,100vw - 48px)}
   }
@@ -73,7 +75,8 @@
     html body .top .mx-links a:not(.mx-build) {display:none}
     .top .mx-mobile-links {display:contents}
     html body .top.tc-header {--bar:70px;--drawer:min(364px,100vw - 28px)}
-    html body .top.tc-header .top-in {width:calc(100% - 28px);gap:6px}
+    :root {--mx-col:calc(100% - 28px)}
+    html body .top.tc-header .top-in {gap:6px}
     html body .top.tc-header .brand img {width:clamp(104px,37.05vw,170px)}
     html body .top .mx-links .mx-build {font-size:14px;min-height:44px;padding:0 11px;gap:6px}
     .mx-build svg {width:15px}

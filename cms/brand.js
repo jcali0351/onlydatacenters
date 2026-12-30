@@ -338,6 +338,12 @@
         f.src = GLOBE; f.title = "Interactive 3D globe of every data center in the catalogue"; f.loading = "lazy";
         f.allow = "fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
         box.prepend(f);
+        // the globe's info panel starts at the logo's left edge: tell the globe where the header's column begins
+        const align = () => {
+          const col = document.querySelector(".top .top-in");
+          if (col && f.contentWindow) f.contentWindow.postMessage({ type: "odc-align", left: col.getBoundingClientRect().left - f.getBoundingClientRect().left }, new URL(GLOBE).origin);
+        };
+        f.addEventListener("load", align); window.addEventListener("resize", align);
       };
       if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "400px" }); io.observe(box); }
       else load();

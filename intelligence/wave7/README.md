@@ -1,4 +1,4 @@
-# Wave 7C | Statute, tariff and covenant
+# Wave 7D | Statute, tariff and covenant
 
 This review branch contains the data layer and deterministic calculators. Its case studies are restricted to private preview until the source and compatibility review is complete. Run from this directory with Python 3.12, SQLite with JSON support and pytest.
 
@@ -35,3 +35,11 @@ Run python -m pytest -q tests for the model checks. With the staging instance co
 The new private routes are /tools/permit-physics, /legal/covenants, /legal/dockets and /legal/foia. The illustrative generator factors can be overridden. The model includes per-unit test and outage hours, other annual emissions and the selected engine count. Reported thresholds compare a scenario with a reference and cannot authorize operation. The lot-line chart is a simplified two-band screen. The EPA page is linked from the output.
 
 Docket links certify no affiliation on their own. The editor sends the jurisdiction and authority category only. Recipient, project and date range are added locally in the browser. The download includes the primary reference and study notice. No drafts are sent or stored on the server. Run python tests/browser_records.py against private staging for interaction, network, theme, print and privacy coverage.
+
+## Efficiency review and read-only developer preview
+
+Set ODC_WAVE7=1 before importing the application to add the four legal functions to the six earlier public lookups in this review branch. Off by default. The Wave 5 integration files under intelligence/wave5 are required. Leave the public correction switch off. Override ODC_LEGAL_STUDY_DB only in a nonpublic preview with ODC_PREVIEW=1.
+
+The annual worksheet under /legal/global-compliance calculates energy, water, reuse and renewable indicators from user-entered totals. It links to the relevant instruments. A size comparison is not a compliance determination. Regime rows remain illustrative. The eight XML scopes under /legal/rss use geographic filters on existing docket entries. They are not operator membership lists or live docket crawlers. The verification route and /verify?hash= accept the digest of a previously recorded exhibit. There is no automatic server storage of visitors' work, private requests, or submissions.
+
+Run python tests/browser_efficiency.py with the earlier browser checks. Its dedicated verification fixture uses m.record_exhibit on the isolated examples database with the exact inputs in browser_efficiency.py. The signed-off source set, site-wide navigation review, the missing intermediate roadmap, authenticated delivery and additional publication workflows are still pending. Never cut over from the sample database.

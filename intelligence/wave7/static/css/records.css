@@ -48,3 +48,19 @@
  .records .clause-grid{display:block;margin:0}
  .clause-grid article{break-inside:avoid;padding:7px 0}
 }
+
+.meter7{display:grid;grid-template-columns:135px 1fr 75px;align-items:center;gap:10px;font-size:14px}
+.meter7 span{text-align:right}
+.meter7:nth-child(3) .loadbar i{background:var(--cool)}
+.meter7:nth-child(4) .loadbar i{background:var(--accent)}
+#indicators h3,#case-output .row{margin-block:20px}
+#indicators a,.statutes a{color:var(--accent)}
+.statutes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.statutes section{border-top:1px solid var(--rule);padding-top:12px}
+.statutes small{display:block;color:var(--accent)}
+@media print{
+  #case-output .row,.statutes,.statutes~p,#indicators~h2,#indicators~p{display:none}
+  .records #indicators{font-size:10pt}
+  .records .meter7{font-size:10pt}
+  .records .meter7 .loadbar{margin:6px 0}
+}

@@ -51,10 +51,16 @@ TOOLS=[
       ['system_slug','racks','cooling','power_bus']),
  spec('get_live_grid_pulse','Read one US grid region and its freshness flag. Cached readings can be stale.',
       dict(region_code=enum('PJM','ERCO','MISO','CISO','SWPP','AZPS','SOCO')),['region_code'])]
+legal=None
+if os.getenv('ODC_WAVE7')=='1':
+    from wave7.services import public_tools as legal
+    TOOLS.extend(legal.tools(spec,string,enum))
 CATALOG={r['name']:r for r in TOOLS}
 
 def valid(value,schema):
+    if 'anyOf' in schema:return any(valid(value,s) for s in schema['anyOf'])
     kind=schema['type']
+    if kind=='boolean':return type(value) is bool
     if kind=='object':
         return (type(value) is dict and set(schema['required'])<=value.keys()<=schema['properties'].keys()
                 and all(valid(v,schema['properties'][k]) for k,v in value.items()))
@@ -76,6 +82,7 @@ def measures(state=None):
 
 def execute(name,args):
     if name not in CATALOG or not valid(args,CATALOG[name]['inputSchema']):raise ValueError('Invalid arguments')
+    if legal and name in legal.NAMES:return legal.execute(name,args)
     if name=='search_facilities':
         sql="""SELECT f.id,f.name,f.town,f.cc,f.state,f.power_mw,f.status,g.balancing_authority_code AS iso_rto
                 FROM facilities f LEFT JOIN facility_grid_metrics g ON f.id=g.facility_id WHERE 1=1"""

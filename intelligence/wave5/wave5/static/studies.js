@@ -370,9 +370,12 @@ function careers(){
  if(query.has('id'))$('role-'+query.get('id'))?.scrollIntoView({block:'center'})
 }
 function developer(){
- title('Try six public data tools from your browser. Inspect the request, the returned records and the assumptions before integrating.');
+ title('Try '+d.tools.length+' public data tools from your browser. Inspect the request, the returned records and the assumptions before integrating.');
  const examples=[{metro:'Ashburn',limit:3},{slug:'ashburn-va-us'},{system_slugs:['vr200-nvl72','gb300']},{state_code:'OR'},
-   {system_slug:'vr200-nvl72',racks:4,cooling:'dry',power_bus:'415V AC'},{region_code:'PJM'}];
+   {system_slug:'vr200-nvl72',racks:4,cooling:'dry',power_bus:'415V AC'},{region_code:'PJM'},
+   {utility_or_iso:'oh',it_mw:100,pue:1.25},{posture_or_pillar_map:'balanced',it_mw:100},
+   {state:'VA',shell_musd:1200,silicon_musd:3000,refresh_years:5,abatement_pct:30},
+   {query:'Evest',confirmed_only:true}];
  html('view',`<div class="wb-bar">${select('method','Public tool',d.tools.map(r=>[r.name,r.name]))}<button id="run" class="primary">Run query</button><a href="/llms.txt">Directory ↗</a></div>
     <p id="description" class="wb-stamp"></p><div class="w5-editor"><label>Request · JSON-RPC 2.0<textarea id="payload" spellcheck="false" rows="16"></textarea></label>
     <div><span class="wb-caption">Response</span><pre id="response" role="status">Run a query to view its response.</pre></div></div>
@@ -425,6 +428,26 @@ function verify(){
  }
  $('record').onchange=lookup;$('search').oninput=lookup;lookup();ledger();
  if(!d.accepting)text('send','Download correction');
+ if(d.exhibits){
+   const box=document.createElement('section');
+   box.className='wb-pad';
+   box.innerHTML='<h2>Check an exhibit</h2><p>Compare the digest of a published study with its saved record. A match verifies the recorded content only.</p><label>SHA-256<input id="digest" maxlength="64" autocomplete="off"></label><button id="check-digest">Check record</button><p id="exhibit" role="status"></p>';
+   $('view').prepend(box);
+   $('digest').value=query.get('hash')||'';
+   $('check-digest').onclick=async()=>{
+     const h=$('digest').value.trim().toLowerCase();
+     if(!/^[a-f0-9]{64}$/.test(h)){text('exhibit','Enter all 64 characters.');return}
+     text('exhibit','Checking…');
+     try{
+       const r=await fetch('/api/v1/legal/verify/'+h);
+       if(!r.ok)throw Error();
+       const v=await r.json();
+       if(h!==$('digest').value.trim().toLowerCase())return;
+       text('exhibit',v.valid?'Match · '+v.summary_text+' · '+v.citation_line+' · '+v.source_url+' · '+v.notice:'No matching verified record.');
+     }catch{text('exhibit','Check unavailable. Retry later.')}
+   };
+   if($('digest').value)$('check-digest').click()
+ }
  $('review').onsubmit=async e=>{
    e.preventDefault();$('send').disabled=true;
    const data={entity_type:$('record').value,entity_slug:$('entity').value,proposed_field:$('field').value,proposed_value:$('value').value.trim(),primary_source_url:$('url').value.trim(),submitter_role:$('role').value};

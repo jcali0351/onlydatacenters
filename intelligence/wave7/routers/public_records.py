@@ -5,12 +5,13 @@ from html import escape
 import json
 from ..services import legal_math as m
 
+from .global_studies import PAGE as EFFICIENCY, matrix, METRICS, evaluate
 public_router=APIRouter()
 PERMIT='/tools/permit-physics'
 TERMS='/legal/covenants'
 FILES='/legal/dockets'
 LETTERS='/legal/foia'
-ROUTES={PERMIT:('Air and sound','Model testing hours and move the receiver to compare sound levels.'),
+ROUTES={EFFICIENCY:('Efficiency review','Check an annual energy and water balance against reporting indicators.'),PERMIT:('Air and sound','Model testing hours and move the receiver to compare sound levels.'),
         TERMS:('Development terms','Set ten draft conditions and compare their costs with a balanced case.'),
         FILES:('Project filings','Trace each application to a public record. A filing by itself does not establish ownership.'),
         LETTERS:('Records request','Prepare a letter for a specific office. Your project description and dates stay in this browser.')}
@@ -33,10 +34,15 @@ def index():
     out=[[v,k] for k,v in PAGES.items()]+[[v[0],k] for k,v in ROUTES.items()]
     out.extend([[x['project']+' · '+x['docket_id'],FILES+'#id='+x['slug']] for x in read('entity_docket_links')])
     out.extend([[label+' · condition '+str(i),TERMS+'#pillar='+str(i)] for i,label in enumerate(TITLE,1)])
+    from .wave7_legal import catalog
+    out.extend([[r['utility']+' · '+r['schedule'],'/legal/tariffs#utility='+k] for k,r in catalog().items()])
+    out.extend([[r['code']+' · '+r['reference'],EFFICIENCY] for r in matrix()])
+    out.extend([[r['plain_english_brief']+' · '+r['posture'],TERMS+'#pillar='+str(r['pillar'])] for r in read('ordinance_covenant_clauses')])
     return out
 
 def documents(page):
     from .wave7_legal import preview
+    if page==EFFICIENCY:return dict(metrics=METRICS,indicators=evaluate(METRICS),matrix=matrix())
     if page==FILES:return dict(rows=read('entity_docket_links'))
     if page==TERMS:return dict(rows=read('ordinance_covenant_clauses'),titles=TITLE)
     if page==LETTERS:
@@ -109,7 +115,7 @@ def render(page):
         <p role="status" id="status"></p><p class="notice">{m.NOTICE}</p>"""
     layout=layout.replace('id="view"></div>',f'id="view">{body}</div>')
     assets=''.join(f'<link rel="stylesheet" href="/wave7/{n}.css">' for n in ('odc-legal','odc-legal-print','records'))
-    scripts=''.join(f'<script src="/wave7/{n}.js"></script>' for n in ('wave7-setback-canvas','records'))
+    scripts=''.join(f'<script src="/wave7/{n}.js"></script>' for n in ('wave7-setback-canvas','efficiency','records'))
     layout=layout.replace('</head>',assets+'</head>').replace('<script src="/wave4/command.js',scripts+'<script src="/wave4/command.js')
     encoded=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\\u003c')
     return HTMLResponse(layout.replace('@@DATA@@',encoded),headers=HEADERS)

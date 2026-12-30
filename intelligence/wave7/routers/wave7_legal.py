@@ -17,7 +17,7 @@ API='/api/v1/legal/tariffs'
 LEDGER='/api/v1/legal/fiscal-ledger'
 PAGES={TARIFF:'Tariff lab',FISCAL:'Fiscal ledger'}
 ASSETS={'odc-legal.css':'css','odc-legal-print.css':'css','wave7-tariff-canvas.js':'js',
-        'wave7-fiscal-canvas.js':'js','cases.js':'js','records.js':'js','wave7-setback-canvas.js':'js','records.css':'css'}
+        'wave7-fiscal-canvas.js':'js','cases.js':'js','records.js':'js','efficiency.js':'js','wave7-setback-canvas.js':'js','records.css':'css'}
 # Native units at the HTTP boundary match the math library. No freeform input is forwarded.
 LOAD={'it_mw':100, 'pue':1.25, 'power_factor':.95,'utilization':.9,
       'ramp_years':3,'term_years':20,'credit':'IG','stall':False,
@@ -145,7 +145,6 @@ def render(fiscal):
     initial=model(items,{},fiscal)
     from .public_records import index
     entries=index()
-    entries.extend([[r['utility']+' · '+r['schedule'],TARIFF+'#utility='+r['slug']] for r in items.values()])
     if not preview():entries+=wave4.search_entries()
     else:entries.extend([['Atlas','/intel/globe'],['Tools','/tools.html#library'],['Policy tracker','/policy/moratoriums']])
     payload=dict(index=entries,page=path,items=items,case=initial,
@@ -222,3 +221,5 @@ def fiscal_page():
 
 from .public_records import public_router
 router.include_router(public_router)
+from .global_studies import router as indicators
+router.include_router(indicators)

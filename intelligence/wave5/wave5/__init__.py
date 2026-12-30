@@ -54,6 +54,9 @@ def markets():
 
 def discovery():
     items=[[v,k] for k,v in PAGES.items()]
+    if os.getenv('ODC_WAVE7')=='1':
+        from wave7.routers.public_records import index
+        items.extend(index())
     items+=[[r['state_name']+' · '+r['bill_or_order_ref'],'/policy/moratoriums?state='+r['state_code']]
             for r in rows('SELECT state_name,state_code,bill_or_order_ref FROM policy_moratoriums ORDER BY state_name')]
     for table,key,title,path in [('power_generation_nodes','id','name','/power/nuclear-btm'),
@@ -95,7 +98,7 @@ def content(page):
             training,study_path,source_url,scope FROM career_roles_and_pivots ORDER BY role"""))
     if page=='/developers/mcp':return dict(tools=TOOLS)
     if page=='/verify':
-        return dict(accepting=os.environ.get('ODC_EVIDENCE_POST')=='1',entities=rows("""SELECT id,name,'facility' kind FROM facilities UNION ALL
+        return dict(exhibits=os.getenv('ODC_WAVE7')=='1',accepting=os.environ.get('ODC_EVIDENCE_POST')=='1',entities=rows("""SELECT id,name,'facility' kind FROM facilities UNION ALL
              SELECT id,bill_or_order_ref,'policy' FROM policy_moratoriums ORDER BY 2"""),
              ledger=rows("""SELECT entity_type AS kind,proposed_field AS field,status,date(submitted_utc) AS day,count(*) n
                  FROM community_evidence_submissions WHERE status IN ('pending','verified')

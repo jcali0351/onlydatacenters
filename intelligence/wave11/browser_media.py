@@ -1,6 +1,7 @@
 """Check cutaways and local-only field photo pins using the public in-memory projection.
 
 Run from the repository root with the Playwright, Pillow, pytest and FastAPI dependencies.
+Pass --films to exercise all twelve orbits and both catalog category headers instead.
 All browser requests are served by the test harness without touching a running deployment.
 """
 import io
@@ -21,7 +22,7 @@ import wave3
 from conduit import engine
 from wave8.routers import foundry
 from wave8.scripts import hardware_media_sync as media
-from wave8.services.hardware_compat import evaluate, report_text
+from wave8.services.hardware_compat import TITLES, evaluate, report_text
 from wave11 import load_foundry
 from wave11.test_wave11_seed import live_catalog
 
@@ -42,6 +43,107 @@ SAMPLES = {
 }
 
 
+def check_films(page, requests, errors):
+    """Run the actual catalog and directory movie player, including link restoration."""
+    caption = 'Studio Engineering Reference Footage — Equipment Class Overview'
+    movie = page.locator('.odc-video video')
+    toggle = page.locator('.odc-video .odc-play')
+    picker = page.locator('.odc-video .odc-film-name')
+
+    def poster(key):
+        expect(page.locator('.odc-video')).to_have_count(1)
+        expect(page.locator('.odc-film-label')).to_have_text(caption)
+        expect(picker).to_have_value(key)
+        assert movie.evaluate("""async(v,key)=>{
+          const img = new Image(); img.src = v.poster; await img.decode();
+          return v.poster.endsWith('/categories/'+key+'.webp') && img.naturalWidth===1280 &&
+                 v.muted && v.loop && v.playsInline && v.preload==='none';
+        }""", key)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert not errors, errors
+
+    def playing(key):
+        poster(key)
+        movie.evaluate("v=>v.scrollIntoView({block:'center',behavior:'instant'})")
+        page.wait_for_function("""key=>{
+            const v=document.querySelector('.odc-video video');
+            return v.currentSrc.endsWith('/categories/'+key+'.mp4') && v.duration===8 &&
+                   !v.paused && v.readyState>=2 && v.currentTime>0;
+        }""", arg=key)
+        expect(toggle).to_have_text('Pause')
+
+    def fallback():
+        page.wait_for_function("""()=>{
+            const v=document.querySelector('.odc-video video');
+            return v.paused && !v.hasAttribute('src');
+        }""")
+        assert not errors, errors
+
+    for path, select in [('/tech/hardware','#category8'),('/tech/vendors','#line8')]:
+        url = ORIGIN + path + '?category=liquid_cooling'
+        page.goto(url)
+        expect(page.locator(select)).to_have_value('liquid_cooling')
+        expect(page.locator('main h1')).to_contain_text(TITLES['liquid_cooling'])
+        playing('liquid_cooling')
+        page.locator(select).select_option('')
+        assert 'category=' not in page.url
+        playing('compute_rack')
+        keys = picker.locator('option').evaluate_all("options=>options.map(o=>o.value).filter(v=>!v.startsWith('tour-'))")
+        assert set(keys) == set(SAMPLES) and len(keys) == 12
+        for key in keys:
+            picker.select_option(key)
+            playing(key)
+        for key, title in TITLES.items():
+            page.locator(select).select_option(key)
+            expect(page.locator('main h1')).to_contain_text(title)
+            assert parse_qs(urlsplit(page.url).query)['category'] == [key]
+            playing(key)
+        page.locator(select).select_option('')
+        playing('compute_rack')
+        toggle.click()
+        expect(toggle).to_have_text('Play')
+        assert movie.evaluate('v=>v.paused')
+        toggle.click()
+        playing('compute_rack')
+        page.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+        page.wait_for_function("""()=>{
+            const v=document.querySelector('.odc-video video');
+            return v.getBoundingClientRect().bottom<0 && v.paused;
+        }""")
+        playing('compute_rack')
+        page.evaluate("odcPreferences.set('motion','off')")
+        fallback()
+        page.evaluate("odcPreferences.set('motion','on')")
+        playing('compute_rack')
+        page.emulate_media(media='print')
+        expect(movie).to_be_hidden()
+        page.emulate_media(media='screen')
+        page.emulate_media(reduced_motion='reduce')
+        requests.clear()
+        page.goto(url)
+        poster('liquid_cooling')
+        fallback()
+        expect(toggle).to_be_disabled()
+        assert not any(p.endswith('.mp4') for p in requests)
+        page.emulate_media(reduced_motion='no-preference')
+        playing('liquid_cooling')
+        page.evaluate("""()=>{Object.defineProperty(navigator.connection,'saveData',{value:true,configurable:true});
+                         navigator.connection.dispatchEvent(new Event('change'))}""")
+        fallback()
+        expect(toggle).to_be_enabled()
+        toggle.click()
+        playing('liquid_cooling')
+        assert not errors, errors
+        print(page.viewport_size['width'], path, '12 orbits, 8 filters, visibility, print and motion passed', flush=True)
+    page.add_init_script("Object.defineProperty(navigator.connection,'saveData',{value:true})")
+    for path in ['/tech/hardware','/tech/vendors']:
+        requests.clear()
+        page.goto(ORIGIN+path+'?category=power_800v_ups')
+        poster('power_800v_ups')
+        fallback()
+        assert not any(p.endswith('.mp4') for p in requests)
+
+
 def main():
     db = live_catalog()
     load_foundry.load(db)
@@ -56,6 +158,9 @@ def main():
 
     foundry.connection = copy
     models = {path.stem: path for path in (ROOT / 'static/models/glb').glob('*.glb')}
+    categories = sorted(p.stem for p in (ROOT/'static/media/categories').glob('*.mp4'))
+    assert set(categories) == set(SAMPLES)
+    tours = {p.stem: json.loads(p.read_bytes())['chapters'] for p in (ROOT/'static/media/tours').glob('*.json')}
     assert set(models) == set(SAMPLES)
     assert all(path.stat().st_size < 650000 for path in models.values())
     requests, errors = [], []
@@ -68,8 +173,8 @@ def main():
             errors.append('External request')
             return handler.abort()
         requests.append(path)
-        if path.startswith('/tech/hardware/') or path == '/tools/bom-studio':
-            slug = path.rsplit('/', 1)[1] if path.startswith('/tech/') else ''
+        if path.startswith('/tech/hardware/') or path in ('/tools/bom-studio','/tech/hardware','/tech/vendors'):
+            slug = path.rsplit('/', 1)[1] if path.startswith('/tech/hardware/') else ''
             response = foundry.page(SimpleNamespace(url=u), sku=slug)
             html = engine(response.body.decode(), path)
             return handler.fulfill(content_type='text/html', body=html)
@@ -78,8 +183,12 @@ def main():
         if path == '/api/v1/intelligence/pulse':
             return handler.fulfill(json={'facilities': 1})
         if path == '/static/odc-assets.json':
-            return handler.fulfill(json={'models': sorted(models)})
+            return handler.fulfill(json={'models':sorted(models), 'categories':categories, 'tours':tours})
         if path == '/api/v1/foundry/search':
+            if u.query != 'scope=pins':
+                query = parse_qs(u.query)
+                return handler.fulfill(json=foundry.lookup(q=query.get('q',[''])[0],
+                    category=query.get('category',[''])[0], offset=int(query['offset'][0])))
             assert u.query == 'scope=pins' and req.method == 'GET'
             result = foundry.lookup(scope='pins')
             assert all(set(r) == {'sku_id', 'sku_name', 'vendor_name'} for r in result['items'])
@@ -111,6 +220,10 @@ def main():
             page.on('pageerror', lambda err: errors.append(str(err)))
             page.on('console', lambda msg: errors.append(msg.text[:160]) if msg.type == 'error' else None)
             page.on('response', lambda res: errors.append(res.url) if res.status >= 400 else None)
+            if '--films' in sys.argv:
+                check_films(page, requests, errors)
+                context.close()
+                continue
             for model, slug in SAMPLES.items():
                 requests.clear()
                 page.goto(ORIGIN+'/tech/hardware/'+slug)

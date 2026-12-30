@@ -52,6 +52,14 @@
     function sync() {
       if (!key || document.hidden || !visible || failed || !allowed()) {
         video.pause();
+        // Returning to reduced motion or Save-Data should restore the actual
+        // category poster. Ordinary pauses and scrolling keep the playhead.
+        if (!responsive && video.hasAttribute('src') &&
+            (motion.matches || (saver?.saveData && requested !== true))) {
+          video.classList.remove('visible');
+          video.removeAttribute('src');
+          video.load();
+        }
         state();
         return;
       }
@@ -235,10 +243,12 @@
       }
       title.addEventListener('change',() => select(title.value));
       const filter = document.querySelector('#category8,#line8');
-      filter?.addEventListener('change',() => select(filter.value || initial));
-      if (filter?.value && names.has(filter.value)) initial = filter.value;
+      const matchFilter = () => select(names.has(filter?.value) ? filter.value : initial);
+      filter?.addEventListener('change',matchFilter);
+      matchFilter();
+    } else {
+      select(initial);
     }
-    select(initial);
     return figure;
   }
   function mount(assets) {

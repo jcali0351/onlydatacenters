@@ -108,10 +108,26 @@ const out=s=>area.innerHTML=s;
 const stage=r=>'<div class="figure8">'+draw(r)+'<small>'+(photo(r)?'Field photograph':'Category illustration')+'</small></div>';
 const facts=r=>values(r).map(([k,v])=>'<div><dt>'+E(k)+'</dt><dd>'+E(v)+'</dd></div>').join('');
 let offset=0,serial=0;
+// Both category headers deep-link to the same eight public equipment families.
+function categoryHeader(filter) {
+ const heading=$('main h1'), title=heading?.textContent;
+ if(Object.hasOwn(categories,p.get('category')))filter.value=p.get('category');
+ function headingText(){
+  if(heading)heading.textContent=filter.value?title+' · '+cat(filter.value):title;
+ }
+ filter.addEventListener('change',()=>{
+  headingText();
+  const next=new URL(location.href);
+  if(filter.value)next.searchParams.set('category',filter.value);
+  else next.searchParams.delete('category');
+  history.replaceState(history.state,'',next);
+ });
+ headingText();
+}
 function list(){
  out('<div class="filter8"><input id="lookup8" aria-label="Search part numbers" placeholder="Search a manufacturer or part number" type="search" maxlength="100"><select id="category8" aria-label="Equipment category"><option value="">All equipment</option>'+Object.entries(categories).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button id="layout8">Spec table</button></div><div class="status8" aria-live="polite" id="count8"></div><div id="rows8"></div><div class="tools8"><button id="prev8">← Previous</button><button id="next8">Next →</button></div>');
  const box=$('#lookup8');box.value=p.get('q')||'';
- if(Object.hasOwn(categories,p.get('category')))$('#category8').value=p.get('category');
+ categoryHeader($('#category8'));
  async function show(){
   const seq=++serial;
   try{
@@ -162,6 +178,7 @@ function directory(){
    '<select aria-label="Supplier type" id="type8"><option value="">All supplier types</option>'+options(types)+'</select>'+
    '<select aria-label="Headquarters" id="hq8"><option value="">All countries</option>'+
    [...new Set(vendors.map(v=>v.hq_country_iso2))].sort().map(k=>'<option>'+E(k)+'</option>').join('')+'</select></div><div class="list8"></div>');
+ categoryHeader($('#line8'));
  const filter=()=>$('.list8').innerHTML=suppliers.filter(v=>
    v.vendor_name.toLowerCase().includes($('#supplier8').value.toLowerCase().trim())&&
    (!$('#type8').value||v.vendor_type===$('#type8').value)&&

@@ -75,6 +75,11 @@ def drive(size):
             with p.expect_download() as dl:loc('export').click()
             raw=dl.value.path().read_bytes()
             assert raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw[16:24])==(1200,630) and len(raw)>9000
+        def rendered(expression):
+            for _ in range(50):
+                if p.evaluate(expression):return
+                p.wait_for_timeout(180)
+            raise AssertionError((route,'render timeout',errors))
         def clean():
             assert not errors,(route,w,errors)
             assert p.evaluate('document.documentElement.scrollWidth')<=w,(route,w,'overflow')
@@ -84,7 +89,7 @@ def drive(size):
             res=p.goto(base+route,timeout=35000)
             assert res.status==200 and p.url==base+route
             if route in R['GET'][:8]:
-                p.wait_for_function('document.querySelector("#view").children.length>0')
+                rendered('document.querySelector("#view").children.length>0')
                 p.evaluate('document.fonts.ready')
             timing[route]=[res.status,round((perf_counter()-t)*1000)]
             p.wait_for_timeout(200)
@@ -122,7 +127,7 @@ def drive(size):
                 p.goto(shared)
                 near(values('numbers')[1],118)
             elif route.endswith('network-xray'):
-                p.wait_for_function("""()=>{const c=document.getElementById('cables').getContext('2d');const p=c.getImageData(0,0,1800,960).data;let n=0;for(let i=0;i<p.length;i+=16)if(p[i]===39&&p[i+1]===71&&p[i+2]===100)n++;return p[2]>25&&n>1500}""")
+                rendered("""()=>{const c=document.getElementById('cables').getContext('2d');const p=c.getImageData(0,0,1800,960).data;let n=0;for(let i=0;i<p.length;i+=16)if(p[i]===39&&p[i+1]===71&&p[i+2]===100)n++;return p[2]>25&&n>1500}""")
                 base_ms=float(loc('latency').get_attribute('data-ms'))
                 loc('cut').click()
                 assert 'SEVERED' in loc('affected').inner_text()
@@ -182,7 +187,7 @@ def drive(size):
                 loc('widget').select_option('hardware/vr200-nvl72')
                 assert '227 kW' in p.frame_locator('#preview iframe').locator('body').inner_text()
                 loc('widget').select_option('pulse.svg')
-                p.wait_for_function('document.querySelector("#preview img").naturalWidth>0')
+                rendered('document.querySelector("#preview img").naturalWidth>0')
             p.wait_for_timeout(180)
             clean()
             print(tag,w,route,timing[route],flush=True)

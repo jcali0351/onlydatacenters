@@ -47,6 +47,10 @@ The site uses the rendered video and poster only. It never runs the studio rende
 
 `why.html` and `why.css` make the homepage's three story cards; `why_matter()` fills in the live numbers. `why.i18n.json` holds the text in every site language, line by line in the same order, with # for a live number. The build adds it to `dc/i18n/`. After changing any wording in `why.html`, change the same line in every language: the build prints "Not translated" for each piece it can't find. Every figure that doesn't come from our own data needs a source link in the section.
 
+## The homepage intro
+
+`overview.html` is the text under the headline numbers. `intro.i18n.json` holds it in every site language: the three paragraphs, then the lines of the "Built for" list. In the paragraphs `<1>…</1>` marks the first link or bold piece, `<2>…</2>` the second and so on; a translation may put them in another order. `{sites}` and the like are the live figures. After changing `overview.html`, change the same line in every language: the build prints "Not translated" until the English lines match.
+
 ## The words at the top
 
 `top.i18n.json` holds the header, its menu, the search box and the film's labels in every site language, line by line in the same order, with # for a number. `same` lists words the site already translates in other capitals. After changing a word in `header.html`, `controls.html` or the menu, change the same line in every language. "Only Data Centers" and "ODC Matrix" stay as they are.

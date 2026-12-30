@@ -84,6 +84,14 @@ def update_js(js,word_hash):
     js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
         raise ValueError("Check logo fallback in export")
+    # The homepage intro's paragraphs are put in place whole (mxIntro in header.js), before the rest of the page is translated.
+    js=exact(js,"lang = l; D = J.t || {};","lang = l; D = J.t || {}; if (window.mxIntro) window.mxIntro(J.intro || []);")
+    js=exact(js,"    if (document.__enTitle) document.title = document.__enTitle;\n  }","    if (document.__enTitle) document.title = document.__enTitle;\n    if (window.mxIntro) window.mxIntro(null);\n  }")
+    # Glossary buttons would cut translated paragraphs into pieces: the intro has them in English only.
+    js=exact(js,'if (SKIP_TAGS.has(p.tagName) || p.classList.contains("dc-gl")','if (SKIP_TAGS.has(p.tagName) || (document.documentElement.lang !== "en" && p.classList.contains("mx-intro")) || p.classList.contains("dc-gl")')
+    # ... and marks its terms again when a visitor goes back to English.
+    js=exact(js,'html.dir = "ltr"; note(false); label(); return Promise.resolve();','html.dir = "ltr"; note(false); label(); document.dispatchEvent(new Event("dc:english")); return Promise.resolve();')
+    js=exact(js,'["dc:record", "dc:place"].forEach((ev) => document.addEventListener(ev, run));','["dc:record", "dc:place", "dc:english"].forEach((ev) => document.addEventListener(ev, run));')
     # What was typed in the search box stands apart, so the words before it can be translated.
     js=exact(js,"""'<p class="dc-qsearch-hint">No matches for "' + esc(""","""'<p class="dc-qsearch-hint"><span>No matches for</span> "' + esc(""")
     # The headline numbers count up from zero, one after another.
@@ -101,26 +109,29 @@ def update_js(js,word_hash):
 """)
     return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")+"\n"+(HERE/"motion.js").read_text(encoding="utf8")
 
-def intro_below(page, archive):
-    """Render the homepage overview immediately below its catalogue totals."""
-    import json
-    m=re.search(r'\n[ \t]*<p class="lead" data-edit="text">([^<]*)</p>',page)
-    if not m or len(m[1])<390:
-        return page
-    if not m[1].startswith("An open intelligence platform and 3D engineering studio"):
-        raise ValueError("Review the changed homepage introduction before replacing it")
+def intro_figures(archive):
+    """The live figures inside the homepage overview and its translations."""
     totals=json.loads(archive.read("dc/summary.json"))
     layers=json.loads(archive.read("dc/layers.json"))
     def count(n):
         return f"{n:,}"
     def gigawatts(mw):
         return f"{mw/1000:,.1f}".removesuffix(".0")
-    overview=(HERE/"overview.html").read_text(encoding="utf8").strip().format(
+    return dict(
         sites=count(totals["total"]), countries=count(len(totals["countries"])),
         campuses=count(totals["ai"]), running=gigawatts(totals["ai_power_mw"]),
         planned=gigawatts(totals["ai_power_mw_planned"]),
         substations=count(len(layers["subs"])), plants=count(len(layers["plants"])),
         water=count(len(layers["water"])))
+
+def intro_below(page, archive):
+    """Render the homepage overview immediately below its catalogue totals."""
+    m=re.search(r'\n[ \t]*<p class="lead" data-edit="text">([^<]*)</p>',page)
+    if not m or len(m[1])<390:
+        return page
+    if not m[1].startswith("An open intelligence platform and 3D engineering studio"):
+        raise ValueError("Review the changed homepage introduction before replacing it")
+    overview=(HERE/"overview.html").read_text(encoding="utf8").strip().format(**intro_figures(archive))
     style=(HERE/"overview.css").read_text(encoding="utf8").strip()
     page=page[:m.start()]+page[m.end():]
     page=exact(page,"</head>",'<style id="mx-overview-css">\n'+style+'\n</style>\n</head>')
@@ -183,6 +194,42 @@ def why_matter(page, archive):
     style=(HERE/"why.css").read_text(encoding="utf8").strip()
     page=page[:m.start()]+section+page[m.end():]
     return exact(page,"</head>",'<style id="mx-why-css">\n'+style+'\n</style>\n</head>')
+
+def intro_lines():
+    """The words of overview.html: its three paragraphs with numbered places for their links and bold words, then the "Built for" list."""
+    import html as html_mod
+    source=(HERE/"overview.html").read_text(encoding="utf8")
+    def text(part):
+        return " ".join(html_mod.unescape(re.sub(r"<svg.*?</svg>","",part,flags=re.S)).split())
+    def numbered(part):
+        n=0
+        def place(m):
+            nonlocal n
+            n+=1
+            return f"<{n}>{m[2]}</{n}>"
+        return text(re.sub(r"<(strong|a)\b[^>]*>(.*?)</\1>",place,part,flags=re.S))
+    return [numbered(p) for p in re.findall(r"<p>(.*?)</p>",source,re.S)],[text(t) for t in re.findall(r"<d[td]>(.*?)</d[td]>",source,re.S)]
+
+def intro_words(name, data, words, figures):
+    """Adds the translations of overview.html (intro.i18n.json) to one of the site's dictionaries. header.js puts the paragraphs in place."""
+    code=name.split("/")[-1][:-5]
+    paragraphs,listed=intro_lines()
+    known=json.loads(data)
+    listed=[t for t in listed if t not in known["t"]]
+    if words["en"]!=paragraphs+listed:
+        print("Not translated: overview.html has changed, update intro.i18n.json")
+        return data
+    if code not in words:
+        print("Not translated: intro.i18n.json has no",code)
+        return data
+    def parts(line):
+        return sorted(re.findall(r"</?\d+>|\{\w+\}",line))
+    if len(words[code])!=len(words["en"]) or any(parts(a)!=parts(b) for a,b in zip(words["en"],words[code])):
+        raise ValueError("intro.i18n.json: the "+code+" lines do not match the English ones")
+    n=len(paragraphs)
+    known["intro"]=[line.format(**figures) for line in words[code][:n]]
+    known["t"]={**dict(zip(words["en"][n:],words[code][n:])),**known["t"]}
+    return json.dumps(known,ensure_ascii=False,separators=(",",":")).encode()
 
 def top_words(name, data, words):
     """Adds the translations of the header, its menu and the top of the homepage (top.i18n.json) to one of the site's dictionaries."""
@@ -329,6 +376,8 @@ def build(src,output,qa):
         with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED,compresslevel=6) as out:
             words=json.loads((HERE/"why.i18n.json").read_text(encoding="utf8"))
             top=json.loads((HERE/"top.i18n.json").read_text(encoding="utf8"))
+            intro=json.loads((HERE/"intro.i18n.json").read_text(encoding="utf8"))
+            figures=intro_figures(z)
             why_page=why_matter(z.read("index.html").decode("utf8"),z)
             for name in z.namelist():
                 if name in art or name.endswith("/"):
@@ -374,7 +423,7 @@ def build(src,output,qa):
                         counts[2]+=1
                     data=page.encode("utf8")
                 elif name.startswith("dc/i18n/") and name.endswith(".json"):
-                    data=top_words(name,why_words(name,data,words,why_page),top)
+                    data=intro_words(name,top_words(name,why_words(name,data,words,why_page),top),intro,figures)
                 write(name,data)
             for name,data in art.items():
                 write(name,data)

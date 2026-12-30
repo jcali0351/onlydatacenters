@@ -1,6 +1,7 @@
 """Build a separate navy ODC Matrix site from a transferred static export."""
 import argparse
 import hashlib
+import json
 import re
 import zipfile
 from pathlib import Path
@@ -129,7 +130,7 @@ def intro_below(page, archive):
 
 def why_matter(page, archive):
     """Upgrade the 'Why data centers matter now' homepage band into a three-pillar Midnight story feature."""
-    import html as html_mod, json
+    import html as html_mod
     m=re.search(r'<section class="band html-block"><div class="wrap"><h2>Why data centers matter now</h2><p>.*?</p></div></section>',page,re.S)
     if not m:
         raise ValueError("The 'Why data centers matter now' section changed: review why_matter()")
@@ -167,7 +168,7 @@ def why_matter(page, archive):
         campuses=count(totals["ai"]),
         gw_campuses=count(gw_campuses),
         peak_gw=f"{peak_gw:,.2f}",
-        reactors={2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine"}.get(round(peak_gw),str(round(peak_gw))),  # about 1 GW each
+        reactors=str(round(peak_gw)),  # about 1 GW each; a digit, so the translations can carry it
         capex_t=f"{capex_t:,.2f}",
         loudoun_sites=count(loudoun_sites),
         va_sites=count(len(va_rows)),
@@ -180,6 +181,26 @@ def why_matter(page, archive):
     style=(HERE/"why.css").read_text(encoding="utf8").strip()
     page=page[:m.start()]+section+page[m.end():]
     return exact(page,"</head>",'<style id="mx-why-css">\n'+style+'\n</style>\n</head>')
+
+def why_words(name, data, words, page):
+    """Adds the translations of why.html (why.i18n.json: the same lines in every language) to one of the site's dictionaries."""
+    import html as html_mod
+    code=name.split("/")[-1][:-5]
+    if code not in words:
+        print("Not translated: why.html has no",code)
+        return data
+    known=json.loads(data)
+    if len(words[code])!=len(words["en"]) or any(a.count("#")!=b.count("#") for a,b in zip(words["en"],words[code])):
+        raise ValueError("why.i18n.json: the "+code+" lines do not match the English ones")
+    known["t"]={**dict(zip(words["en"],words[code])),**known["t"]}
+    # every piece of text in the section should be found, the way cms/i18n.js looks it up
+    section=re.search(r'<section class="band html-block mx-why".*?</section>',page,re.S)[0]
+    section=re.sub(r'<p class="mx-why-credit">.*?</p>|<small class="mx-why-src">(.*?)</small>',lambda m:'<i>'+re.sub(r'·|<a .*?</a>','',m[1] or '')+'</i>',section,flags=re.S)
+    for text in re.split(r'<[^>]+>',section):
+        text=" ".join(html_mod.unescape(text).split())
+        if re.search(r'[^\W\d_]',text) and text not in known["t"] and re.sub(r'\d[\d,.]*\d|\d','#',text) not in known["t"]:
+            print("Not translated ("+code+"):",text[:90])
+    return json.dumps(known,ensure_ascii=False,separators=(",",":")).encode()
 
 CARDS={  # the page a homepage card opens: its clip, and what the picture shows
     "ai.html":("campuses","Animated drawing of an AI campus: data halls and substations, 21.0 GW of AI campus power running and 53.9 GW when finished"),
@@ -287,6 +308,8 @@ def build(src,output,qa):
                 file.write_bytes(data)
         output.parent.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(output,"w",zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+            words=json.loads((HERE/"why.i18n.json").read_text(encoding="utf8"))
+            why_page=why_matter(z.read("index.html").decode("utf8"),z)
             for name in z.namelist():
                 if name in art or name.endswith("/"):
                     continue
@@ -329,6 +352,8 @@ def build(src,output,qa):
                     if '"style.css?v=' in page:
                         counts[2]+=1
                     data=page.encode("utf8")
+                elif name.startswith("dc/i18n/") and name.endswith(".json"):
+                    data=why_words(name,data,words,why_page)
                 write(name,data)
             for name,data in art.items():
                 write(name,data)

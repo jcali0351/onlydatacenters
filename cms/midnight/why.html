@@ -4,20 +4,21 @@
       <div class="mx-why-copy">
         <p class="dc-kicker mx-why-kicker">The physical inflection point</p>
         <h2 id="mx-why-title">Why data centers matter now</h2>
-        <p class="mx-why-lead">For twenty years, digital growth hid behind efficiency gains: faster chips and server virtualization let internet traffic multiply while total data-center electricity climbed slowly. Frontier AI broke that curve. Training and serving large reasoning models has turned software scaling into a heavy-industry race for <strong>high-voltage substations, multi-year transformer queues, municipal water rights, and rural acreage</strong>—making physical infrastructure the primary bottleneck of computing.</p>
+        <p class="mx-why-lead">From about 2010 to 2016, digital growth hid behind efficiency gains: faster chips and server virtualization let internet traffic multiply while U.S. data-center electricity use barely rose. Then AI servers broke that curve. Training and serving large AI models has turned software scaling into a heavy-industry race for <strong>high-voltage substations, transformers with multi-year waits, municipal water rights, and rural land</strong>—making physical infrastructure the primary bottleneck of computing.</p>
+        <small class="mx-why-src">Source: <a href="https://eta-publications.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report" target="_blank" rel="noopener">Berkeley Lab, 2024</a></small>
       </div>
       <dl class="mx-why-proof" aria-label="Scale of the AI buildout">
         <div class="mx-why-stat">
           <dt><span class="mx-why-num">{gw_campuses}</span> campuses ≥ 1 GW</dt>
-          <dd>Planned AI complexes crossing one gigawatt each, topping <strong class="mx-why-nowrap">{peak_gw} GW</strong> on a single site—about the output of {reactors} large nuclear reactors.</dd>
+          <dd>Planned AI complexes of a gigawatt or more each, up to {peak_gw} GW on a single site—about the output of {reactors} large nuclear reactors. <small class="mx-why-src">Source: <a href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">Epoch AI</a></small></dd>
         </div>
         <div class="mx-why-stat">
-          <dt><span class="mx-why-num">10×–15×</span> power per rack</dt>
-          <dd>Jump from <strong class="mx-why-nowrap">5–10 kW</strong> air-cooled cloud cabinets to <strong class="mx-why-nowrap">80–130+ kW</strong> liquid-cooled AI racks in the same floor footprint.</dd>
+          <dt><span class="mx-why-num" dir="ltr">≈15×</span> power per rack</dt>
+          <dd>From about 8 kW in a typical rack to about 120 kW in a liquid-cooled AI rack such as NVIDIA’s DGX GB200. <small class="mx-why-src">Sources: <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf" target="_blank" rel="noopener">Uptime Institute, 2026</a> · <a href="https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html" target="_blank" rel="noopener">NVIDIA</a></small></dd>
         </div>
         <div class="mx-why-stat">
           <dt><span class="mx-why-num">${capex_t}T</span> tracked AI capex</dt>
-          <dd>Estimated capital buildout across the <strong>{campuses}</strong> frontier AI campuses, from electrical yards and shells to accelerators.</dd>
+          <dd>Estimated capital buildout across the {campuses} frontier AI campuses, from electrical yards and shells to accelerators. <small class="mx-why-src">Source: <a href="https://epoch.ai/data/ai-data-centers" target="_blank" rel="noopener">Epoch AI</a></small></dd>
         </div>
       </dl>
     </div>
@@ -27,7 +28,7 @@
         <div class="mx-why-body">
           <p class="mx-why-step"><span>01</span> Metro concentration &amp; grid limits</p>
           <h3>Where the internet’s original hubs hit transmission ceilings</h3>
-          <p>Dense metro markets like <strong>Loudoun County, Virginia ({loudoun_sites} mapped sites; {va_sites} statewide)</strong> grew around fiber intersections where networks, clouds, and enterprises exchange traffic in microseconds. As multi-hundred-megawatt campuses saturated urban substations, grid interconnection queues stretched to <strong>3–7 years</strong>, forcing operators to hunt for bulk power far beyond traditional tech corridors.</p>
+          <p>Dense metro markets like <strong>Loudoun County, Virginia ({loudoun_sites} mapped sites; {va_sites} statewide)</strong> grew around fiber intersections where networks, clouds, and enterprises exchange traffic in microseconds. As campuses of 100 MW and more strained the local grid, Dominion Energy, the region’s utility, said in 2024 that new ones could wait <strong>up to seven years</strong> for power, pushing operators to look for bulk power far beyond traditional tech corridors. <small class="mx-why-src">Source: <a href="https://energyconnects.com/news/utilities/2024/august/data-centers-face-seven-year-wait-for-dominion-power-hookups" target="_blank" rel="noopener">Bloomberg, 2024</a></small></p>
           <div class="mx-why-links">
             <a href="{loudoun_href}">Loudoun County ({loudoun_sites} sites) →</a>
             <a href="learn-power.html">Power &amp; the grid →</a>
@@ -39,8 +40,8 @@
         <div class="mx-why-media">{photo_cern}</div>
         <div class="mx-why-body">
           <p class="mx-why-step"><span>02</span> Inside the hall: air to liquid</p>
-          <h3>Ten times the electricity and heat inside the same steel cabinet</h3>
-          <p>From the aisle, a standard 42U server cabinet looks almost unchanged—yet what slides onto its rails has reengineered the building around it. Synchronized AI clusters wire thousands of accelerators together over short optical links so they act as one computer, pushing halls past room-air cooling into <strong>direct-to-chip cold plates, coolant distribution units (CDUs), and closed-loop water or dry coolers</strong>.</p>
+          <h3>Fifteen times the power and heat inside one steel cabinet</h3>
+          <p>From the aisle, a standard 42U server cabinet looks almost unchanged—yet what slides onto its rails has reengineered the building around it. Synchronized AI clusters wire thousands of accelerators together over short optical links so they act as one computer, pushing halls past room-air cooling into <strong>direct-to-chip cold plates, coolant distribution units (CDUs), and closed-loop water or dry coolers.</strong></p>
           <div class="mx-why-links">
             <a href="inside.html">Inside a data center →</a>
             <a href="learn-cooling.html">Cooling &amp; water →</a>
@@ -53,7 +54,7 @@
         <div class="mx-why-body">
           <p class="mx-why-step"><span>03</span> Gigawatt frontiers &amp; local stakes</p>
           <h3>City-scale industrial campuses arrive in rural counties</h3>
-          <p>Chasing contiguous land and gigawatt generation, builders are expanding across <strong>Oklahoma, Wisconsin, Louisiana, Texas, Indiana, and Ohio</strong>. Each megacampus brings billions in local tax base and multi-year construction trades alongside concrete community tradeoffs over <strong>ratepayer grid upgrades, backup diesel yards, watershed draw, and agricultural rezoning</strong>.</p>
+          <p>Chasing contiguous land and gigawatt generation, builders are expanding across <strong>Oklahoma, Wisconsin, Louisiana, Texas, Indiana, and Ohio</strong>. A megacampus can add billions to the local tax base and years of construction work, alongside real community tradeoffs over <strong>ratepayer grid upgrades, backup diesel yards, watershed draw, and agricultural rezoning.</strong></p>
           <div class="mx-why-links">
             <a href="{pryor_href}">Google Pryor campus →</a>
             <a href="debate.html">The debate →</a>

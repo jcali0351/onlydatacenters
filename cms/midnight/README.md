@@ -43,6 +43,10 @@ The site uses the rendered video and poster only. It never runs the studio rende
 
 `cards/` holds the four looping clips on the homepage cards ("Inside ODC Matrix"), their stills and `cards.css`; `clips.js` plays them. `cards()` in `apply_theme.py` puts each clip on the card whose button opens the matching page, and stops the build if those cards change. The figures drawn into the clips (site counts, campus names and megawatts) come from the catalogue of 29 December 2026; re-render the clips when they fall out of date.
 
+## Why data centers matter now
+
+`why.html` and `why.css` make the homepage's three story cards; `why_matter()` fills in the live numbers. `why.i18n.json` holds the text in every site language, line by line in the same order, with # for a live number. The build adds it to `dc/i18n/`. After changing any wording in `why.html`, change the same line in every language: the build prints "Not translated" for each piece it can't find. Every figure that doesn't come from our own data needs a source link in the section.
+
 ## The headline numbers
 
 `numbers/` holds the picture under each headline number (sites, countries, campuses, power today, power when finished), cut without any figures so they stay true when the catalogue grows, and `numbers.css`. `clips.js` hangs them under the numbers once the data script has written those, brings them in one after another, and plays every homepage clip only while it is on screen.

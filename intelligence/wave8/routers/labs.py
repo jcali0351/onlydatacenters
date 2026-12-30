@@ -15,7 +15,7 @@ STUDIES={
  'scale-across':('Optical links','Connect two campuses. See how route length changes latency, buffer demand and time spent moving gradients.'),
  '800v-sst':('800 V power lab','Compare conversion losses, then vary the coolant flow to see how quickly a rack heats up.'),
  'frontier-arbitrage':('Where to build','Compare five hypothetical ways to bring compute online. Explore how waiting for grid access changes their relative cost.')}
-PAGES=[[row[0],'/sim/'+key] for key,row in STUDIES.items()]+[['Capacity atlas','/twin']]
+PAGES=[[row[0],'/sim/'+key] for key,row in STUDIES.items()]+[['Job explorer','/jobs/radar']]
 
 @lru_cache(maxsize=2)
 def locations(root):
@@ -40,7 +40,7 @@ def lab(key:str):
     import wave4
     if key not in STUDIES:raise HTTPException(404)
     title,sub=STUDIES[key]
-    data=dict(page='/sim/'+key,key=key,index=PAGES,fields=FIELDS[key])
+    data=dict(page='/sim/'+key,key=key,index=PAGES+[['Capacity atlas','/twin']],fields=FIELDS[key])
     layout=(wave4.ROOT/'template.html').read_text(encoding='utf8')
     nav=''.join(f'<a href="{href}">{name}</a>' for name,href in PAGES)
     layout=layout.replace('@@TITLE@@',title).replace('@@LINKS@@',nav)

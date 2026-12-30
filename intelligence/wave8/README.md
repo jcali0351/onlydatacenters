@@ -48,3 +48,9 @@ The same private router includes four stateless study pages. From this folder ru
 - /sim/frontier-arbitrage compares five hypothetical paths. Solar panels, compute and two-sided radiator mass enter the orbital crossover. Costs are examples and the model omits additional hardware. No investment advice.
 
 The browser test prints one A4 and one Letter sheet for each scenario, exercises the desktop and narrow layouts, checks SVG labels, adjusts input presets, rejects bad submissions and verifies search and display modes. Keep this private until system-level and source checks are complete.
+
+## Private job explorer
+
+The /jobs/radar study indexes an approved snapshot from the existing public /api/v1/jobs feed. From the package parent run `python -m wave8.scripts.index_openings /path/to/openings.json /path/to/review8.search`, set ODC_REVIEW_OPENINGS to the resulting path and restart the private preview. Use `python tests/browser_openings.py` to exercise it. The existing /jobs/ board and its production timer stay independent. The study has no application intake, no direct employer posting and no link to the disabled feed candidates.
+
+The builder checks every link against the 18 approved sources, uses atomic replacement and rejects records older than 72 hours. The read path checks freshness again. Counts and midpoint bands are for the current filters. Only an explicitly disclosed annual USD salary is included. Buttons point to related learning exercises by role family. Counts do not imply geographic scarcity. Do not combine unreviewed employers with this public source.

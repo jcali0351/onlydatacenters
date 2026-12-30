@@ -78,7 +78,7 @@
 
       host.innerHTML =
         '<header class="cc-top"><div><p class="cc-kick"><span class="cc-live"></span>Command Center</p><h1>The data center industry, live</h1>' +
-        "<p>Every site we can find, the AI campuses being built, the power coming online and today's news, on one screen. Click anything to go deeper.</p></div>" +
+        "<p>Live global data center &amp; AI infrastructure telemetry: mapped colocation and cloud facilities, power-scaled frontier AI megacampuses, forward GW energizations, grid carbon intensity, and daily siting news on one screen.</p></div>" +
         '<p class="cc-asof">' + (asof ? "<span>Catalogue as of</span> <time>" + esc(asof) + "</time>" : "") + '<span class="cc-newsasof"></span></p></header>' +
         '<div class="cc-kpis">' + kpis.map(([v, l, u]) => '<a href="' + u + '"><b>' + v + "</b><span>" + l + "</span></a>").join("") + "</div>" +
         '<div class="dc-ticker cc-ticker"></div>' +

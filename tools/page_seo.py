@@ -205,7 +205,8 @@ def site_texts(rows, recs, ctx, ai, US, cn, mw):
             tag = f"Location: {coord(r)}."
             d = fill([cut(first, D_MAX - len(tag) - 1), tag] + more)
         seen.add(d.casefold())
-        out[i] = (t, d, " ".join([first] + more[:3]))
+        tail = "Profile pairs mapped data center geometry with nearby high-voltage substations, power-plant capacity, regional grid carbon mix, and river-basin water stress."
+        out[i] = (t, d, " ".join([first] + more + [tail]))
     return out
 
 
@@ -243,7 +244,8 @@ def place_texts(name, rows, mw, extra=(), full=""):
     w = f"Most are in or near {join(w)}." if n > 3 and len(w) > 1 else f"{'It is' if n == 1 else 'They are'} in or near {join(w)}." if w else ""
     more = [x for x in extra if x]
     d = fill([a, o] + ([w] if n < 40 else []) + more, ["See each one on a map, with its size, power and the local grid."])
-    return title, d, " ".join(x for x in [a, o, l, w] + more if x)
+    scope = "Records span colocation facilities, cloud regions, carrier hotels, enterprise halls, and AI compute clusters paired with local grid and watershed data."
+    return title, d, " ".join(x for x in [a, o, l, w] + more + [scope] if x)
 
 
 def company_texts(op, rows, countries, mw, extra=""):
@@ -259,4 +261,5 @@ def company_texts(op, rows, countries, mw, extra=""):
     l = f"The largest mapped site is {b['name']}, at about {sqft(b['area_m2'])}." if b else ""
     w = f"Sites are in or near {join(w)}." if len(w) > 1 else f"They are in or near {w[0]}." if w else ""
     d = fill([a, g, w], ["See every site on a map, with its size and power."])
-    return title, d, " ".join(x for x in [a, g, l, w, extra] if x)
+    scope = "Explore the interactive fleet map and directory below to inspect each facility's building footprint, AI compute capacity, nearby substations, and regional electricity grid."
+    return title, d, " ".join(x for x in [a, g, l, w, extra, scope] if x)

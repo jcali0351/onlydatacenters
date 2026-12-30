@@ -2,10 +2,15 @@
 import argparse
 import hashlib
 import re
+import sys
 import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+from content import upgrade_js, upgrade_page
+
 ART = HERE / "art"
 
 def key(data):
@@ -96,6 +101,7 @@ def update_js(js,word_hash):
         });
         if (busy) requestAnimationFrame(step);
 """)
+    js=upgrade_js(js)
     return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")+"\n"+(HERE/"motion.js").read_text(encoding="utf8")
 
 def intro_below(page, archive):
@@ -252,7 +258,7 @@ def build(src,output,qa):
         if 'ODC Matrix | Midnight' in oldcss:
             raise ValueError("Use the original, unstyled export")
         art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"".join("\n"+(HERE/f).read_text(encoding="utf8") for f in ("cards/cards.css","numbers/numbers.css","motion.css"))).encode()
-        art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()
+        art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()+b"\n"+(HERE/"content.css").read_bytes()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
@@ -314,6 +320,7 @@ def build(src,output,qa):
   <li>Select a hall to inspect the racks. Drag to orbit and scroll to zoom.</li></ol></details>
   <div id="builder" class="dc-campus3d"></div>"""
                         page=exact(page,'<div class="dc-campus3d"></div>',guide)
+                    page=upgrade_page(name,page,z)
                     if 'class="brand tc-brand"' in page:
                         page=exact(page,'<button class="menu-btn"',links+'<button class="menu-btn"')
                         # Paint the background before the first stylesheet request finishes.

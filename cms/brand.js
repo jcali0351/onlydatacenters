@@ -1,7 +1,5 @@
 /* ===================== ODC MATRIX: THE BRAND (styles: cms/brand.css) =====================
-   1. The CMS writes the header logo as its 320 px copy. Swap in the sharp one from the template (brand/logo.svg: an 800 px
-      image inside an SVG, since the template only holds text files), but only once it has loaded, so a miss never leaves a
-      broken image.
+   1. The CMS provides a PNG fallback. Replace it with the local vector after it loads.
    2. Submenus. The CMS menu is a flat list of links, so the dropdowns are built here: a menu link whose page is a key of SUB
       gets an arrow button and a submenu (hover or click on wide screens; tap to expand inside the phone menu). */
 (function () {
@@ -376,8 +374,8 @@
     if (!img) return;
     img.alt = "ODC Matrix";
     const sharp = new Image();
-    sharp.onload = () => { img.removeAttribute("srcset"); img.src = sharp.src; };
-    sharp.src = root() + "brand/logo.svg";
+    sharp.onload = () => { img.removeAttribute("srcset"); img.width = 524; img.height = 100; img.src = sharp.src; };
+    sharp.src = root() + "brand/logo.svg?v=matrix-rack-1";
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

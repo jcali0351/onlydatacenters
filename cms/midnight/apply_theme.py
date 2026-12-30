@@ -80,7 +80,7 @@ def update_js(js,word_hash):
     js=exact(js, "pic.width = 1280; pic.height = 177;", "pic.width = 742; pic.height = 108;")
     js=exact(js, 'root() + "brand/word.svg"', 'root() + "brand/word.svg?v='+word_hash+'"')
     # The header ships as a native SVG even if JavaScript is disabled.
-    js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg";', "", js)
+    js,n=re.subn(r'    const sharp = new Image\(\);\s*sharp\.onload = .*?;\s*sharp\.src = root\(\) \+ "brand/logo\.svg(?:\?v=[\w-]+)?";', "", js)
     if n!=1:
         raise ValueError("Check logo fallback in export")
     return js

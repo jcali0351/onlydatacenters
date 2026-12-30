@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Retimed and linear pluggable optics compared: the linear module drops its signal processor and relies on the switch chip</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M22 42h60a2 2 0 0 12 2v44a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-44a2 2 0 0 12-2zM170 46h38a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-38a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM232 48V64L248 56zM248 68V84L232 76zM277 47h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1zM277 68h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1zM22 146h60a2 2 0 0 12 2v44a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-44a2 2 0 0 12-2zM27 177h50a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM232 152V168L248 160zM248 172V188L232 180zM277 151h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1zM277 172h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M154 98V94M162 98V94M170 98V94M178 98V94M186 98V94M194 98V94M202 98V94M210 98V94M218 98V94M226 98V94M234 98V94M242 98V94M250 98V94M258 98V94M266 98V94M274 98V94M282 98V94M290 98V94M298 98V94M306 98V94M314 98V94M322 98V94M330 98V94M338 98V94M154 202V198M162 202V198M170 202V198M178 202V198M186 202V198M194 202V198M202 202V198M210 202V198M218 202V198M226 202V198M234 202V198M242 202V198M250 202V198M258 202V198M266 202V198M274 202V198M282 202V198M290 202V198M298 202V198M306 202V198M314 202V198M322 202V198M330 202V198M338 202V198"/>
+<path pathLength="100" d="M22 42h60a2 2 0 0 12 2v44a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-44a2 2 0 0 12-2zM154 34h188a4 4 0 0 14 4v56a4 4 0 0 1-4 4h-188a4 4 0 0 1-4-4v-56a4 4 0 0 14-4zM347 54h12a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM170 46h38a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-38a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM232 48V64L248 56zM248 68V84L232 76zM277 47h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1zM277 68h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1zM22 146h60a2 2 0 0 12 2v44a2 2 0 0 1-2 2h-60a2 2 0 0 1-2-2v-44a2 2 0 0 12-2zM154 138h188a4 4 0 0 14 4v56a4 4 0 0 1-4 4h-188a4 4 0 0 1-4-4v-56a4 4 0 0 14-4zM347 158h12a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM27 177h50a1 1 0 0 11 1v10a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-10a1 1 0 0 11-1zM232 152V168L248 160zM248 172V188L232 180zM277 151h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1zM277 172h50a1 1 0 0 11 1v15a1 1 0 0 1-1 1h-50a1 1 0 0 1-1-1v-15a1 1 0 0 11-1z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M84 56H168M116 58.3L120 56L116 53.7M168 76H84M114 73.7L110 76L114 78.3M210 56H232M210 76H232M248 56H276M248 76H276M328 56H336V62H404M396 64.3L400 62L396 59.7M404 70H336V76H328M378 67.7L374 70L378 72.3M84 160H168H232M116 162.3L120 160L116 157.7M232 180H168H84M114 177.7L110 180L114 182.3M248 160H276M248 180H276M328 160H336V166H404M396 168.3L400 166L396 163.7M404 174H336V180H328M378 171.7L374 174L378 176.3"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M170 150h38a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-38a2 2 0 0 1-2-2v-36a2 2 0 0 12-2z"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="52" y="60" text-anchor="middle">SWITCH</text>
+<text x="52" y="71" text-anchor="middle">CHIP</text>
+<text x="189" y="69" text-anchor="middle">DSP</text>
+<text x="302" y="58.5" text-anchor="middle">LASER</text>
+<text x="302" y="79.5" text-anchor="middle">DETECTOR</text>
+<text x="52" y="158" text-anchor="middle">SWITCH</text>
+<text x="52" y="169" text-anchor="middle">CHIP</text>
+<text x="189" y="214" text-anchor="middle">NO DSP</text>
+<text x="52" y="186.5" text-anchor="middle">MORE DSP</text>
+<text x="302" y="162.5" text-anchor="middle">LASER</text>
+<text x="302" y="183.5" text-anchor="middle">DETECTOR</text>
+<text x="150" y="24">RETIMED MODULE</text>
+<text x="150" y="128">LINEAR MODULE</text>
+<text x="404" y="54" text-anchor="end">FIBER</text>
+<text x="404" y="158" text-anchor="end">FIBER</text>
+<text x="20" y="232">LESS POWER AND DELAY, TIGHTER ELECTRICAL LIMITS</text>
+</g>
+</g></svg>

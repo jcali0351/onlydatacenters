@@ -1,6 +1,6 @@
 {
  "version": "2026-12-30",
- "count": 28,
+ "count": 48,
  "usage": "Place the SVG markup inside the page so it picks up the theme colors. Loaded through an img tag, a file keeps its dark-theme colors and is hard to see on white.",
  "theme": {
   "dark": {
@@ -241,6 +241,178 @@
    "standard": "NERC CLO-003-1 (proposed); IEEE C37.111 COMTRADE",
    "catalog_id": null,
    "note": "CLO-003-1 was still a proposed standard on December 30, 2026. It covers protection and recording. Ride-through rules are a separate NERC project, 2026-03."
+  },
+  {
+   "file": "static/svg/catalog/pg25-coolant.svg",
+   "category": "catalog",
+   "title": "PG-25 coolant: one part propylene glycol to three parts treated water, pumped past cold plates and through a strainer and side filter",
+   "bytes": 3234,
+   "standard": "OCP PG25 Guidelines v1.0.0",
+   "catalog_id": "pg25",
+   "note": "Percentages are by volume. Published freezing points for PG-25 products run from about -10 to -11 °C."
+  },
+  {
+   "file": "static/svg/catalog/dielectric-fluid.svg",
+   "category": "catalog",
+   "title": "Insulating fluids around live electronics: oil that carries heat by flowing, fluorocarbon that carries it by boiling, and a voltage breakdown test",
+   "bytes": 3454,
+   "standard": "IEC 60156 (breakdown voltage); OCP immersion requirements",
+   "catalog_id": "dielectric",
+   "note": "The test cell shows the standard 2.5 mm electrode gap."
+  },
+  {
+   "file": "static/svg/catalog/warm-water-45c.svg",
+   "category": "catalog",
+   "title": "A 45 °C water loop from racks to a dry cooler, with the chiller switched off while outdoor air stays cool enough",
+   "bytes": 3688,
+   "standard": "ASHRAE TC 9.9 water class W45",
+   "catalog_id": "warm",
+   "note": "Example temperatures with a 10 K approach. In hotter climates or on hotter days a dry cooler alone cannot reach 45 °C."
+  },
+  {
+   "file": "static/svg/catalog/cooling-tower-evap.svg",
+   "category": "catalog",
+   "title": "Cut through an induced-draft cooling tower: spray, fill, drift eliminators, basin, make-up water and blowdown",
+   "bytes": 3842,
+   "standard": "CTI ATC-105; ANSI/ASHRAE Standard 188",
+   "catalog_id": "tower"
+  },
+  {
+   "file": "static/svg/catalog/adiabatic-assist.svg",
+   "category": "catalog",
+   "title": "Adiabatic cooler in dry mode and with wet pads, above a year of temperatures showing pads used only in the hottest months",
+   "bytes": 4603,
+   "standard": "ASHRAE Handbook, HVAC Systems and Equipment (evaporative air cooling)",
+   "catalog_id": "adiabatic",
+   "note": "Illustrative year for a northern site. Real switch-over temperatures depend on the design."
+  },
+  {
+   "file": "static/svg/catalog/immersion-tank.svg",
+   "category": "catalog",
+   "title": "Two immersion tanks: pumped oil cooled in an outside heat exchanger, and boiling fluid that condenses on a coil under the lid",
+   "bytes": 4634,
+   "standard": "OCP Immersion Requirements; ASHRAE TC 9.9 liquid cooling",
+   "catalog_id": "immersion"
+  },
+  {
+   "file": "static/svg/catalog/perimeter-air.svg",
+   "category": "catalog",
+   "title": "Side cut of a raised-floor room: a perimeter unit pushes cool air under the floor to the cold aisles, and hot air returns overhead",
+   "bytes": 4132,
+   "standard": "ASHRAE TC 9.9 thermal guidelines, 18–27 °C recommended",
+   "catalog_id": "air"
+  },
+  {
+   "file": "static/svg/catalog/water-flow-deltat.svg",
+   "category": "catalog",
+   "title": "Moving 1 MW of heat with water: doubling the temperature rise from 5 to 10 K halves the flow and cuts ideal pump power to one eighth",
+   "bytes": 2847,
+   "standard": "ASHRAE Handbook, Fundamentals; pump affinity laws",
+   "catalog_id": "powerloop",
+   "note": "Flow uses L/min = 60 × kW / (4.186 × K), the same formula as the catalog. One eighth assumes the same pipes and ideal pump laws."
+  },
+  {
+   "file": "static/svg/catalog/static-transfer-switch.svg",
+   "category": "catalog",
+   "title": "Static transfer switch: two AC sources, two thyristor switches and one load, moved from A to B in about a quarter cycle",
+   "bytes": 3686,
+   "standard": "IEC 62310 (static transfer systems)",
+   "catalog_id": "sts",
+   "note": "About 4 ms is a quarter cycle at 60 Hz: a typical product figure, not a limit set by the standard. The two sources must be in step."
+  },
+  {
+   "file": "static/svg/catalog/aeroderivative-turbine.svg",
+   "category": "catalog",
+   "title": "Cut through an aeroderivative gas turbine: compressor, combustor, turbines and generator, with exhaust cleaned before the stack",
+   "bytes": 3762,
+   "standard": "ISO 3977; ISO 2314 (gas turbine acceptance tests)",
+   "catalog_id": "turbine"
+  },
+  {
+   "file": "static/svg/catalog/solid-oxide-fuel-cell.svg",
+   "category": "catalog",
+   "title": "Solid oxide fuel cell: gas is reformed to hydrogen, oxygen ions cross a ceramic layer, and a converter feeds an 800 V DC bus",
+   "bytes": 3042,
+   "standard": "IEC 62282 (fuel cell technologies)",
+   "catalog_id": "sofc",
+   "note": "The output stage is a DC/DC converter. An inverter is needed only when the site takes AC."
+  },
+  {
+   "file": "static/svg/catalog/small-modular-reactor.svg",
+   "category": "catalog",
+   "title": "Concept for a small reactor beside a campus: containment, steam generator, turbine hall and a dedicated switchyard",
+   "bytes": 3994,
+   "standard": "US NRC 10 CFR Part 52 (licensing)",
+   "catalog_id": "smr",
+   "note": "Generic concept. It shows no real site or design, and leaves out safety and security systems."
+  },
+  {
+   "file": "static/svg/catalog/double-conversion-ups.svg",
+   "category": "catalog",
+   "title": "Online double-conversion UPS: AC to DC to AC, a battery on the DC bus and a static bypass around both converters",
+   "bytes": 2791,
+   "standard": "IEC 62040-3 (class VFI); IEEE 1184",
+   "catalog_id": "ups"
+  },
+  {
+   "file": "static/svg/catalog/voltage-regulator-vrm.svg",
+   "category": "catalog",
+   "title": "Voltage regulator: 800 V is stepped down in stages, then many small phases feed the chip from directly underneath",
+   "bytes": 5295,
+   "standard": "OCP Open Rack V3 (48 V busbar); PMBus with AVSBus",
+   "catalog_id": "vrm",
+   "note": "1,250 A is simple arithmetic: 1,000 W at 0.8 V. Stage voltages vary by design."
+  },
+  {
+   "file": "static/svg/catalog/linear-pluggable-optics.svg",
+   "category": "catalog",
+   "title": "Retimed and linear pluggable optics compared: the linear module drops its signal processor and relies on the switch chip",
+   "bytes": 4438,
+   "standard": "OIF CEI-112G-Linear; LPO MSA",
+   "catalog_id": "lpo",
+   "note": "Published module power savings range from about 35 to 50 percent and are maker figures, so the drawing gives none."
+  },
+  {
+   "file": "static/svg/catalog/ultra-ethernet.svg",
+   "category": "catalog",
+   "title": "Ultra Ethernet: one message is sprayed over four spine paths, arrives out of order and is written straight to the right place",
+   "bytes": 4259,
+   "standard": "Ultra Ethernet Specification 1.0 and later; IEEE 802.3",
+   "catalog_id": "uec"
+  },
+  {
+   "file": "static/svg/catalog/infiniband-xdr.svg",
+   "category": "catalog",
+   "title": "InfiniBand XDR: the sender spends credits so buffers never overflow, and switches add up results on the way to the root",
+   "bytes": 4017,
+   "standard": "InfiniBand Architecture Specification (IBTA), XDR 4x 800 Gb/s",
+   "catalog_id": "xdr"
+  },
+  {
+   "file": "static/svg/catalog/ualink-scaleup.svg",
+   "category": "catalog",
+   "title": "UALink: accelerators in one pod read and write each other's memory through a layer of switches",
+   "bytes": 4473,
+   "standard": "UALink 200G 1.0 Specification",
+   "catalog_id": "ualink"
+  },
+  {
+   "file": "static/svg/catalog/nvlink6-spine.svg",
+   "category": "catalog",
+   "title": "NVLink 6 rack: 18 compute trays and 9 switch trays plug into a rear copper spine that joins 72 GPUs in one domain",
+   "bytes": 3324,
+   "standard": "Vendor interface, no open standard",
+   "catalog_id": "nvlink",
+   "note": "Tray order is schematic. The maker publishes two rack totals (216 and 260 TB/s), so the drawing gives none."
+  },
+  {
+   "file": "static/svg/catalog/internet-exchange-mmr.svg",
+   "category": "catalog",
+   "title": "Carrier-neutral meet-me room: fiber enters by two separate vaults and patch frames join any network to any other",
+   "bytes": 4008,
+   "standard": "ANSI/TIA-942-C; ANSI/BICSI 002",
+   "catalog_id": "exchange",
+   "note": "Generic layout. Sharing a room does not prove that two networks exchange traffic."
   }
  ]
 }

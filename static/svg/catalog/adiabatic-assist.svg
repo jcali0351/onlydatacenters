@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Adiabatic cooler in dry mode and with wet pads, above a year of temperatures showing pads used only in the hottest months</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M65 40h12a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM105 40h14a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM265 40h12a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM305 40h14a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-64a1 1 0 0 11-1z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M142 73q-5 -11 0 -22q5 11 0 22q-5 11 0 22q5 -11 0 -22M342 73q-5 -11 0 -22q5 11 0 22q-5 11 0 22q5 -11 0 -22M64 42L78 49M64 50L78 57M64 58L78 65M64 66L78 73M64 74L78 81M64 82L78 89M64 90L78 97M64 98L78 105M106 44H118M106 48H118M106 52H118M106 56H118M106 60H118M106 64H118M106 68H118M106 72H118M106 76H118M106 80H118M106 84H118M106 88H118M106 92H118M106 96H118M106 100H118M106 104H118M264 42L278 49M264 50L278 57M264 58L278 65M264 66L278 73M264 74L278 81M264 82L278 89M264 90L278 97M264 98L278 105M306 44H318M306 48H318M306 52H318M306 56H318M306 60H318M306 64H318M306 68H318M306 72H318M306 76H318M306 80H318M306 84H318M306 88H318M306 92H318M306 96H318M306 100H318M306 104H318"/>
+<path pathLength="100" d="M65 40h12a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM105 40h14a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM120 46h34v54h-34zM265 40h12a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM305 40h14a1 1 0 0 11 1v64a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-64a1 1 0 0 11-1zM320 46h34v54h-34zM142 73H154M342 73H354M40 142V210H400"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M194 186h22v24h-22zM224 186h22v24h-22zM254 186h22v24h-22zM26 56H56M53 58.3L57 56L53 53.7M26 73H56M53 75.3L57 73L53 70.7M26 90H56M53 92.3L57 90L53 87.7M226 56H256M253 58.3L257 56L253 53.7M226 73H256M253 75.3L257 73L253 70.7M226 90H256M253 92.3L257 90L253 87.7M256 32H282M266 32V37M271 32V37M276 32V37M267 46V51M267 66V71M267 86V91M271 49V54M271 69V74M271 89V94M275 52V57M275 72V77M275 92V97M271 106V114M284 60H298M296 61.7L299 60L296 58.3M284 86H298M296 87.7L299 86L296 84.3M198 190V206M205 190V206M212 190V206M228 190V206M235 190V206M242 190V206M258 190V206M265 190V206M272 190V206"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M55 206.2C70 206.2 70 202.4 85 202.4C100 202.4 100 192.9 115 192.9C130 192.9 130 183.4 145 183.4C160 183.4 160 172 175 172C190 172 190 160.6 205 160.6C220 160.6 220 153 235 153C250 153 250 154.9 265 154.9C280 154.9 280 164.4 295 164.4C310 164.4 310 179.6 325 179.6C340 179.6 340 192.9 355 192.9C370 192.9 370 202.4 385 202.4M162 56H188M185 58.3L189 56L185 53.7M162 73H188M185 75.3L189 73L185 70.7M162 90H188M185 92.3L189 90L185 87.7M362 56H388M385 58.3L389 56L385 53.7M362 73H388M385 75.3L389 73L385 70.7M362 90H388M385 92.3L389 90L385 87.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M40 162.5H400"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="26">DRY MODE</text>
+<text x="220" y="26">WET PADS ON</text>
+<text x="71" y="124" text-anchor="middle">PAD</text>
+<text x="112" y="124" text-anchor="middle">COIL</text>
+<text x="140" y="124" text-anchor="middle">FAN</text>
+<text x="271" y="124" text-anchor="middle">PAD</text>
+<text x="312" y="124" text-anchor="middle">COIL</text>
+<text x="340" y="124" text-anchor="middle">FAN</text>
+<text x="55" y="221" text-anchor="middle">J</text>
+<text x="85" y="221" text-anchor="middle">F</text>
+<text x="115" y="221" text-anchor="middle">M</text>
+<text x="145" y="221" text-anchor="middle">A</text>
+<text x="175" y="221" text-anchor="middle">M</text>
+<text x="205" y="221" text-anchor="middle">J</text>
+<text x="235" y="221" text-anchor="middle">J</text>
+<text x="265" y="221" text-anchor="middle">A</text>
+<text x="295" y="221" text-anchor="middle">S</text>
+<text x="325" y="221" text-anchor="middle">O</text>
+<text x="355" y="221" text-anchor="middle">N</text>
+<text x="385" y="221" text-anchor="middle">D</text>
+<text x="46" y="150">OUTDOOR HIGH</text>
+<text x="396" y="158" text-anchor="end">PADS START</text>
+<text x="235" y="236" text-anchor="middle">WATER USED ONLY IN HOT MONTHS</text>
+</g>
+</g></svg>

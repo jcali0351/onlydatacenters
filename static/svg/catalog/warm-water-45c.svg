@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>A 45 °C water loop from racks to a dry cooler, with the chiller switched off while outdoor air stays cool enough</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M21.5 66h17a1.5 1.5 0 0 11.5 1.5v79a1.5 1.5 0 0 1-1.5 1.5h-17a1.5 1.5 0 0 1-1.5-1.5v-79a1.5 1.5 0 0 11.5-1.5zM45.5 66h17a1.5 1.5 0 0 11.5 1.5v79a1.5 1.5 0 0 1-1.5 1.5h-17a1.5 1.5 0 0 1-1.5-1.5v-79a1.5 1.5 0 0 11.5-1.5zM94 76h32a2 2 0 0 12 2v58a2 2 0 0 1-2 2h-32a2 2 0 0 1-2-2v-58a2 2 0 0 12-2zM267 126a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM302 72h88a2 2 0 0 12 2v64a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-64a2 2 0 0 12-2zM306 60h36v12h-36zM350 60h36v12h-36z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M310 66q7 -5 14 0q7 5 14 0M354 66q7 -5 14 0q7 5 14 0M24 73H36M24 80H36M24 87H36M24 94H36M24 101H36M24 108H36M24 115H36M24 122H36M24 129H36M24 136H36M24 143H36M48 73H60M48 80H60M48 87H60M48 94H60M48 101H60M48 108H60M48 115H60M48 122H60M48 129H60M48 136H60M48 143H60M95 82L110 87L125 82M95 89L110 94L125 89M95 96L110 101L125 96M95 103L110 108L125 103M95 110L110 115L125 110M95 117L110 122L125 117M95 124L110 129L125 124M95 131L110 136L125 131M306 78V134M311 78V134M316 78V134M321 78V134M326 78V134M331 78V134M336 78V134M341 78V134M346 78V134M351 78V134M356 78V134M361 78V134M366 78V134M371 78V134M376 78V134M381 78V134M386 78V134"/>
+<path pathLength="100" d="M21.5 66h17a1.5 1.5 0 0 11.5 1.5v79a1.5 1.5 0 0 1-1.5 1.5h-17a1.5 1.5 0 0 1-1.5-1.5v-79a1.5 1.5 0 0 11.5-1.5zM45.5 66h17a1.5 1.5 0 0 11.5 1.5v79a1.5 1.5 0 0 1-1.5 1.5h-17a1.5 1.5 0 0 1-1.5-1.5v-79a1.5 1.5 0 0 11.5-1.5zM94 76h32a2 2 0 0 12 2v58a2 2 0 0 1-2 2h-32a2 2 0 0 1-2-2v-58a2 2 0 0 12-2zM267 126a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM280.5 118.8V133.2L267 126zM302 72h88a2 2 0 0 12 2v64a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-64a2 2 0 0 12-2zM306 60h36v12h-36zM350 60h36v12h-36zM110 76V138M60 196H360M90 190V202M210 190V202M330 190V202"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M92 126H64M80 123.7L76 126L80 128.3M300 126H128M256 123.7L252 126L256 128.3M156 123.7L152 126L156 128.3M346 164V146M348.3 148L346 144L343.7 148M94 196H206M202 198.3L206 196L202 193.7M98 193.7L94 196L98 198.3"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M64 88H92M78 90.3L82 88L78 85.7M128 88H300M160 90.3L164 88L160 85.7M268 90.3L272 88L268 85.7M324 54V40M326.3 42L324 38L321.7 42M368 54V40M370.3 42L368 38L365.7 42M214 196H326M322 198.3L326 196L322 193.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M190 72h42a2 2 0 0 12 2v64a2 2 0 0 1-2 2h-42a2 2 0 0 1-2-2v-64a2 2 0 0 12-2zM194 82L228 132M228 82L194 132M150 201V218"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="58">RACKS</text>
+<text x="110" y="58" text-anchor="middle">CDU</text>
+<text x="211" y="58" text-anchor="middle">CHILLER OFF</text>
+<text x="346" y="28" text-anchor="middle">DRY COOLER</text>
+<text x="354" y="162">OUTDOOR AIR</text>
+<text x="90" y="184" text-anchor="middle">35°C</text>
+<text x="210" y="184" text-anchor="middle">45°C</text>
+<text x="330" y="184" text-anchor="middle">55°C</text>
+<text x="90" y="215" text-anchor="middle">AIR</text>
+<text x="210" y="215" text-anchor="middle">SUPPLY</text>
+<text x="330" y="215" text-anchor="middle">RETURN</text>
+<text x="150" y="228" text-anchor="middle">10 K TO COOL ACROSS</text>
+</g>
+</g></svg>

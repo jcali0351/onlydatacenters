@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>NVLink 6 rack: 18 compute trays and 9 switch trays plug into a rear copper spine that joins 72 GPUs in one domain</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M41 30h82v5h-82zM41 36.6h82v5h-82zM41 43.2h82v5h-82zM41 49.8h82v5h-82zM41 56.4h82v5h-82zM41 63h82v5h-82zM41 69.6h82v5h-82zM41 76.2h82v5h-82zM41 82.8h82v5h-82zM41 89.4h82v5h-82zM41 96h82v5h-82zM41 102.6h82v5h-82zM41 109.2h82v5h-82zM41 115.8h82v5h-82zM41 122.4h82v5h-82zM41 129h82v5h-82zM41 135.6h82v5h-82zM41 142.2h82v5h-82zM41 148.8h82v5h-82zM41 155.4h82v5h-82zM41 162h82v5h-82zM41 168.6h82v5h-82zM41 175.2h82v5h-82zM41 181.8h82v5h-82zM41 188.4h82v5h-82zM41 195h82v5h-82zM41 201.6h82v5h-82zM248 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM269 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM290 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM311 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M41 30h82v5h-82zM41 36.6h82v5h-82zM41 43.2h82v5h-82zM41 49.8h82v5h-82zM41 56.4h82v5h-82zM41 63h82v5h-82zM41 69.6h82v5h-82zM41 76.2h82v5h-82zM41 82.8h82v5h-82zM41 89.4h82v5h-82zM41 155.4h82v5h-82zM41 162h82v5h-82zM41 168.6h82v5h-82zM41 175.2h82v5h-82zM41 181.8h82v5h-82zM41 188.4h82v5h-82zM41 195h82v5h-82zM41 201.6h82v5h-82z"/>
+<path pathLength="100" d="M38 24h88a2 2 0 0 12 2v182a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-182a2 2 0 0 12-2zM238 24h92a2 2 0 0 12 2v182a2 2 0 0 1-2 2h-92a2 2 0 0 1-2-2v-182a2 2 0 0 12-2zM248 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM269 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM290 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM311 30h10a2 2 0 0 12 2v170a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-170a2 2 0 0 12-2zM132 30H138V94H132M132 96H138V153H132M132 156H138V207H132"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M41 96h82v5h-82zM41 102.6h82v5h-82zM41 109.2h82v5h-82zM41 115.8h82v5h-82zM41 122.4h82v5h-82zM41 129h82v5h-82zM41 135.6h82v5h-82zM41 142.2h82v5h-82zM41 148.8h82v5h-82zM250 34V200M253 34V200M256 34V200M271 34V200M274 34V200M277 34V200M292 34V200M295 34V200M298 34V200M313 34V200M316 34V200M319 34V200"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M218 16V222"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="82" y="16" text-anchor="middle">RACK FRONT</text>
+<text x="144" y="64">COMPUTE</text>
+<text x="144" y="127">9 SWITCH</text>
+<text x="144" y="184">COMPUTE</text>
+<text x="284" y="16" text-anchor="middle">RACK REAR</text>
+<text x="342" y="60">4 COPPER</text>
+<text x="342" y="71">CARTRIDGES</text>
+<text x="342" y="120">18 TRAYS</text>
+<text x="342" y="131">× 4 GPUs</text>
+<text x="342" y="142">= 72 GPUs</text>
+<text x="210" y="232" text-anchor="middle">EVERY GPU REACHES EVERY OTHER THROUGH ONE SWITCH</text>
+</g>
+</g></svg>

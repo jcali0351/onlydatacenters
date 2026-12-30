@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Carrier-neutral meet-me room: fiber enters by two separate vaults and patch frames join any network to any other</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M142 56h136a2 2 0 0 12 2v92a2 2 0 0 1-2 2h-136a2 2 0 0 1-2-2v-92a2 2 0 0 12-2zM16 64h30a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM374 64h30a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM153 64h24a1 1 0 0 11 1v78a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-78a1 1 0 0 11-1zM243 64h24a1 1 0 0 11 1v78a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-78a1 1 0 0 11-1zM83 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM155 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM227 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM299 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M18 70H44M376 70H402M156 70H174M156 77H174M156 84H174M156 91H174M156 98H174M156 105H174M156 112H174M156 119H174M156 126H174M156 133H174M156 140H174M246 70H264M246 77H264M246 84H264M246 91H264M246 98H264M246 105H264M246 112H264M246 119H264M246 126H264M246 133H264M246 140H264M86 174H106M86 179H106M86 184H106M158 174H178M158 179H178M158 184H178M230 174H250M230 179H250M230 184H250M302 174H322M302 179H322M302 184H322"/>
+<path pathLength="100" d="M76 32h268a2 2 0 0 12 2v162a2 2 0 0 1-2 2h-268a2 2 0 0 1-2-2v-162a2 2 0 0 12-2zM142 56h136a2 2 0 0 12 2v92a2 2 0 0 1-2 2h-136a2 2 0 0 1-2-2v-92a2 2 0 0 12-2zM16 64h30a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM374 64h30a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM86 64h22a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-22a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM312 64h22a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-22a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM153 64h24a1 1 0 0 11 1v78a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-78a1 1 0 0 11-1zM243 64h24a1 1 0 0 11 1v78a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-78a1 1 0 0 11-1zM83 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM155 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM227 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM299 168h26a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM165 144V158H96V168M165 158H168V168M255 144V158H312V168M255 158H240V168"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M178 84C206 84 214 124 242 124M178 100C206 100 214 84 242 84M178 126C206 126 214 104 242 104M4 72H152M416 72H268M4 76H152M416 76H268M4 80H152M416 80H268"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M176.2 84a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM176.2 100a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM176.2 126a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM240.2 124a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM240.2 84a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM240.2 104a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="210" y="24" text-anchor="middle">DATA CENTER</text>
+<text x="210" y="48" text-anchor="middle">MEET-ME ROOM</text>
+<text x="31" y="56" text-anchor="middle">VAULT A</text>
+<text x="389" y="56" text-anchor="middle">VAULT B</text>
+<text x="97" y="102" text-anchor="middle">ENTRY 1</text>
+<text x="323" y="102" text-anchor="middle">ENTRY 2</text>
+<text x="210" y="138" text-anchor="middle">PATCH</text>
+<text x="210" y="148" text-anchor="middle">FRAMES</text>
+<text x="210" y="212" text-anchor="middle">CUSTOMER CAGES</text>
+<text x="210" y="232" text-anchor="middle">TWO SEPARATE FIBER ROUTES IN</text>
+</g>
+</g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Solid oxide fuel cell: gas is reformed to hydrogen, oxygen ions cross a ceramic layer, and a converter feeds an 800 V DC bus</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M68 58h54a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM154 44h30v104h-30zM184 44h14v104h-14zM198 44h30v104h-30zM252 164h52a2 2 0 0 12 2v34a2 2 0 0 1-2 2h-52a2 2 0 0 1-2-2v-34a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M72 66H118M72 72H118M72 78H118M72 84H118M72 90H118M157 50H181M157 56H181M157 62H181M157 68H181M157 74H181M157 80H181M157 86H181M157 92H181M157 98H181M157 104H181M157 110H181M157 116H181M157 122H181M157 128H181M157 134H181M157 140H181M201 50H225M201 56H225M201 62H225M201 68H225M201 74H225M201 80H225M201 86H225M201 92H225M201 98H225M201 104H225M201 110H225M201 116H225M201 122H225M201 128H225M201 134H225M201 140H225"/>
+<path pathLength="100" d="M68 58h54a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM154 44h30v104h-30zM184 44h14v104h-14zM198 44h30v104h-30zM252 164h52a2 2 0 0 12 2v34a2 2 0 0 1-2 2h-52a2 2 0 0 1-2-2v-34a2 2 0 0 12-2zM169 148V190H250M213 148V176H250M250 202L306 164M342 160V206M346 160V206"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M16 78H60M58 80.3L62 78L58 75.7M124 78H150M148 80.3L152 78L148 75.7M206 66H176M178 63.7L174 66L178 68.3M206 96H176M178 93.7L174 96L178 98.3M206 126H176M178 123.7L174 126L178 128.3M270 112H234M235 109.7L231 112L235 114.3M306 183H340M328 185.3L332 183L328 180.7"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M228 132H264M262 134.3L266 132L262 129.7M154 132H130M132 129.7L128 132L132 134.3"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M190 52a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM191 52V25"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="95" y="48" text-anchor="middle">REFORMER</text>
+<text x="16" y="62">GAS IN</text>
+<text x="16" y="112">BIOGAS OR</text>
+<text x="16" y="123">NATURAL GAS</text>
+<text x="182" y="37" text-anchor="end">ANODE</text>
+<text x="200" y="37">CATHODE</text>
+<text x="191" y="20" text-anchor="middle">CERAMIC ELECTROLYTE</text>
+<text x="240" y="64">RUNS HOT, UP TO</text>
+<text x="240" y="75">1,000°C</text>
+<text x="276" y="115">AIR IN</text>
+<text x="276" y="135">HOT AIR OUT</text>
+<text x="122" y="135" text-anchor="end">STEAM, CO2</text>
+<text x="258" y="177">DC</text>
+<text x="298" y="197" text-anchor="end">DC</text>
+<text x="354" y="180">800 V</text>
+<text x="354" y="191">DC BUS</text>
+<text x="278" y="216" text-anchor="middle">CONVERTER</text>
+<text x="20" y="206">OXYGEN IONS CROSS,</text>
+<text x="20" y="217">ELECTRONS TAKE THE WIRE</text>
+</g>
+</g></svg>

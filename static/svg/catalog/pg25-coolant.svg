@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>PG-25 coolant: one part propylene glycol to three parts treated water, pumped past cold plates and through a strainer and side filter</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M26 44h30a2 2 0 0 12 2v132a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-132a2 2 0 0 12-2zM177 96h24a5 5 0 0 15 5v52a5 5 0 0 1-5 5h-24a5 5 0 0 1-5-5v-52a5 5 0 0 15-5zM227 182a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM278 170h26a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-26a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM232 48h136a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-136a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM302 112h22a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-22a2 2 0 0 1-2-2v-24a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M174 110q5-3.2 10 0t10 0M239 54h23a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-23a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM272 54h23a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-23a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM305 54h23a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-23a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM338 54h23a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-23a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM31 90H51M31 98H51M31 106H51M31 114H51M31 122H51M31 130H51M31 138H51M31 146H51M31 154H51M31 162H51M31 170H51M280 173V191M286 173V191M292 173V191M298 173V191M279 176H303M279 182H303M279 188H303M304 117H322M304 122H322M304 127H322M304 132H322"/>
+<path pathLength="100" d="M26 44h30a2 2 0 0 12 2v132a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-132a2 2 0 0 12-2zM27 47h28v31h-28zM177 96h24a5 5 0 0 15 5v52a5 5 0 0 1-5 5h-24a5 5 0 0 1-5-5v-52a5 5 0 0 15-5zM227 182a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM232.5 173.2V190.8L249 182zM278 170h26a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-26a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM232 48h136a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-136a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM302 112h22a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-22a2 2 0 0 1-2-2v-24a2 2 0 0 12-2z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M27 82h28v95h-28zM189 158V182H227M249 182H276M306 182H384V76V62H370M386.3 132L384 128L381.7 132M262 184.3L266 182L262 179.7M340 182V126H326M300 126H206M240 123.7L236 126L240 128.3"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M230 62H189V96M186.7 80L189 84L191.3 80"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M338.2 182a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="66" y="60">25% PROPYLENE</text>
+<text x="66" y="71">GLYCOL</text>
+<text x="66" y="122">75% PURIFIED</text>
+<text x="66" y="133">WATER</text>
+<text x="24" y="200">PLUS RUST AND</text>
+<text x="24" y="211">GERM INHIBITORS</text>
+<text x="24" y="232">FREEZES NEAR −10°C</text>
+<text x="300" y="42" text-anchor="middle">COPPER COLD PLATES</text>
+<text x="214" y="106">TANK</text>
+<text x="238" y="208" text-anchor="middle">PUMP</text>
+<text x="291" y="208" text-anchor="middle">STRAINER</text>
+<text x="313" y="106" text-anchor="middle">SIDE FILTER</text>
+</g>
+</g></svg>

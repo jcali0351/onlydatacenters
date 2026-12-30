@@ -52,7 +52,7 @@ async def check(request:Request):
         buf.extend(b)
     try:
         obj=json.loads(buf)
-        if not isinstance(obj,dict) or not obj.keys()<={'items','link_m','floor','rate'}:raise ValueError()
+        if not isinstance(obj,dict) or 'items' not in obj or not obj.keys()<={'items','link_m','floor','rate','schedule'}:raise ValueError()
         from starlette.concurrency import run_in_threadpool
         def run():
             with closing(connection()) as db:return evaluate(db,**obj)
@@ -68,7 +68,9 @@ def dataset(db):
     rates=offers(db)
     skus=[dict(r) for r in db.execute("""SELECT s.*,v.vendor_name FROM hardware_skus s
         JOIN hardware_vendors v USING(vendor_id) ORDER BY s.power_kw DESC, s.sku_id""")]
-    return dict(vendors=vendors,photos=photos,rates=rates,skus=skus,categories=TITLES)
+    reference=json.loads((ROOT.parent/'data/transformer_bids.json').read_bytes())
+    return dict(vendors=vendors,photos=photos,rates=rates,skus=skus,categories=TITLES,
+                transformerBids=reference)
 
 @router.get('/tech/hardware')
 @router.get('/tech/hardware/compare')

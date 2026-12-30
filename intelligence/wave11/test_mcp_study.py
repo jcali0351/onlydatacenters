@@ -42,16 +42,14 @@ ARGS = {
 @pytest.fixture(scope='module')
 def study(tmp_path_factory):
     from wave11.test_wave11_seed import live_catalog
-    from wave11.load_foundry import load as seed
-    from wave8.scripts.gsa_and_disti_price_verifier import load
+    from wave11.load_foundry import load_reviewed
     from wave7.scripts import seed_wave7
     target = tmp_path_factory.mktemp('mcp-preview')
     stamp = datetime.now(timezone.utc).isoformat()
     with closing(sqlite3.connect(target/'legal.db')) as db, db:
         seed_wave7.prepare(db, study=True)
     with closing(live_catalog()) as db, closing(sqlite3.connect(target/'atlas.db')) as out:
-        seed(db)
-        load(db)
+        load_reviewed(db)
         db.executescript("""
         ALTER TABLE hardware_systems ADD COLUMN rack_lb REAL;
         INSERT INTO hardware_systems SELECT 'other',vendor,name,scope,cooling,rack_kw,bus,source,model_note,rack_lb

@@ -48,10 +48,14 @@ def insert(db, table, key, rows):
     return added
 
 
-def load(db):
+def load(db, *, extensions=()):
     """One transaction. Populate the existing search projection through its triggers."""
     vendors = read('seed_vendors_expanded.json', 'vendors')
     skus = read('seed_balance_of_plant_skus.json', 'skus')
+    for name in extensions:
+        if name not in {'ups','cooling_grid','generation_metering'}:
+            raise ValueError('Unreviewed equipment file')
+        skus.extend(read('extensions/'+name+'.json', 'skus'))
     db.execute('PRAGMA foreign_keys=ON')
     if not db.execute('PRAGMA foreign_keys').fetchone()[0]:
         raise ValueError('Enable foreign keys before opening a transaction')
@@ -73,6 +77,28 @@ def load(db):
         raise
     finally:
         db.execute('RELEASE wave11_foundry')
+    return counts
+
+
+EXTENSIONS = ('ups','cooling_grid','generation_metering')
+
+
+def load_reviewed(db):
+    """Assemble one fresh public projection. A mismatch invalidates the whole import."""
+    from wave8.scripts import gsa_and_disti_price_verifier as texas, apc_prices, ny_ogs, cdw_prices
+    db.execute('PRAGMA foreign_keys=ON')
+    db.execute('SAVEPOINT wave11_review')
+    try:
+        counts = load(db, extensions=EXTENSIONS)
+        for name, module in (('texas',texas),('apc',apc_prices),('ny',ny_ogs),('cdw',cdw_prices)):
+            counts[name] = module.load(db)
+        if db.execute('PRAGMA foreign_key_check').fetchone():
+            raise ValueError('Unresolved price or seller')
+    except BaseException:
+        db.execute('ROLLBACK TO wave11_review')
+        raise
+    finally:
+        db.execute('RELEASE wave11_review')
     return counts
 
 

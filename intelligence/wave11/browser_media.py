@@ -146,7 +146,7 @@ def check_films(page, requests, errors):
 
 def main():
     db = live_catalog()
-    load_foundry.load(db)
+    load_foundry.load_reviewed(db)
     media.register(db)
     wave3.hardware = wave3.catalog = lambda: []
 
@@ -224,6 +224,11 @@ def main():
                 check_films(page, requests, errors)
                 context.close()
                 continue
+            page.goto(ORIGIN+'/tech/hardware/caterpillar-3516c-2500ekw')
+            expect(page.locator('#workshop article')).to_contain_text('79 dB(A)')
+            expect(page.locator('#workshop article')).to_contain_text('74 dB(A)')
+            expect(page.locator('#workshop article a[href="/tools/permit-physics"]')).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             for model, slug in SAMPLES.items():
                 requests.clear()
                 page.goto(ORIGIN+'/tech/hardware/'+slug)

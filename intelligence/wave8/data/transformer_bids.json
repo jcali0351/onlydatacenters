@@ -1,0 +1,18 @@
+{
+  "channel_type": "MW_BUDGETARY_BAND",
+  "price_unit_basis": "per_mva",
+  "currency_code": "USD",
+  "scope": "Historical class benchmark only",
+  "source": "Fayetteville Public Works Commission 2324061",
+  "outbound_url": "https://www.faypwc.com/wp-content/uploads/2024/04/PWC2324061-Bid-Tab.pdf",
+  "source_sha256": "f855e3ca7bb0ea63e4a327ae03f5063dd878c4669e0a5ec262e8adaaa727d7ab",
+  "verified_at_utc": "2026-12-30T18:43:00Z",
+  "observed": "2024-03-19",
+  "item": "1-295-786",
+  "basis": "Four three-phase pad-mount units, 2,500 kVA each, 12,470 GrdY/7,200 to 480/277 V. Unit bids only. No installation costs or inflation adjustment.",
+  "mva_per_unit": 2.5,
+  "price_low_usd": 25714,
+  "price_high_usd": 87600,
+  "unit_bids_usd": [65530.5, 100612, 81000, 148650, 71600, 219000, 126410, 99869.28, 106884, 118000, 64285, 82620],
+  "lead_time_note": "Nine bids gave delivery estimates in weeks, ranging from 18 to 64. One quoted 10–15 months. Two left delivery open."
+}

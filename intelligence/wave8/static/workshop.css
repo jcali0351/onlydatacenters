@@ -56,6 +56,43 @@
 .lead11 .critical11{background:var(--cool)}
 #workshop a[data-study11]{border:1px solid var(--rule);border-radius:7px;padding:9px 12px}
 .stamp11{overflow-wrap:anywhere}
+#workshop .cost8{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#workshop .coverage11{border-block:1px solid var(--rule);display:flex;align-items:center;gap:15px;padding-block:14px;margin-block:16px 20px}
+#workshop .coverage11 svg{flex:0 0 50px;width:50px;height:50px;margin:0}
+#workshop .coverage11 small{display:block;letter-spacing:normal;text-transform:none;margin-top:4px}
+#workshop .shares11>div{grid-template-columns:1fr minmax(0,1fr)}
+#workshop .shares11 b{text-align:end;font-variant-numeric:tabular-nums}
+#workshop .shares11 small{grid-column:1/-1}
+@media screen{
+ .cost8 .exact11{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media print{.cost8 [aria-hidden]{display:none}.shares11 .rail11{print-color-adjust:exact}}
+@media screen and (prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]) .arc11{animation:arc11 .6s ease-out}
+ @keyframes arc11{from{stroke-dasharray:0 100}}
+}
+.offers8 thead th{white-space:nowrap}
+.offers8 td{font-variant-numeric:tabular-nums}
+.offers8 tbody th a{overflow-wrap:anywhere}
+.offers8 tbody th small{display:block}
+.offers8 tbody td:not(:first-child){min-width:6.4em}
+.offers8 tbody td:last-child{white-space:nowrap}
+#bidStudy11:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;margin:18px 0;align-items:center;break-inside:avoid}
+#bidStudy11 figure{margin:0;min-width:0}
+#bidStudy11 small,#bidStudy11 figcaption{letter-spacing:.08em;text-transform:uppercase;font:600 12px ui-monospace,monospace;color:var(--accent)}
+#bidStudy11 output{display:block;margin-top:12px;font-size:clamp(1rem,1.6vw,1.4rem);font-weight:650;font-variant-numeric:tabular-nums}
+#bidStudy11 details{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:14px;overflow-wrap:anywhere}
+#bidStudy11 summary{cursor:pointer;color:var(--accent)}
+#bidStudy11 select{max-width:100%}
+#bidBars11{height:132px;display:flex;align-items:flex-end;gap:clamp(3px,.45vw,8px);border-bottom:1px solid var(--rule);background:repeating-linear-gradient(0deg,transparent 0 32px,var(--rule) 32px 33px)}
+#bidBars11 i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(var(--accent),#1265bb);transform-origin:bottom;print-color-adjust:exact}
+#bidBars11 i:first-child,#bidBars11 i:last-child{background:var(--cool)}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=off]) #bidBars11 i{animation:bid11 .5s ease-out backwards;animation-delay:calc(var(--i)*32ms)}
+  @keyframes bid11{from{transform:scaleY(.03)}}
+}
+@media(max-width:740px){#bidStudy11:not([hidden]){grid-template-columns:1fr}}
+@media print{.offers8 th,.offers8 td{min-width:0!important;white-space:normal!important}}
 @media screen and (prefers-reduced-motion:no-preference){
   html:not([data-motion=off]) .lead11 i{transform-origin:left;animation:lead11 .45s ease-out}
   html:not([data-motion=off]) .scatter11 circle{transform-box:fill-box;transform-origin:center;animation:dot11 .32s ease-out}

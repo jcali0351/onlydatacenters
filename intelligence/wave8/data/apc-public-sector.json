@@ -1,0 +1,488 @@
+{
+  "landing_url": "https://www.se.com/us/en/download/document/998-21937800_GMA-US/",
+  "prices": {
+    "ACRC301S": {
+      "page": 2,
+      "usd_cents": 2073000
+    },
+    "AR2400": {
+      "page": 97,
+      "usd_cents": 199500
+    },
+    "AR2400FP1": {
+      "page": 97,
+      "usd_cents": 167000
+    },
+    "AR2401": {
+      "page": 97,
+      "usd_cents": 174500
+    },
+    "AR2407": {
+      "page": 97,
+      "usd_cents": 229500
+    },
+    "AR2480": {
+      "page": 97,
+      "usd_cents": 241500
+    },
+    "AR2487": {
+      "page": 97,
+      "usd_cents": 286500
+    },
+    "AR2500": {
+      "page": 97,
+      "usd_cents": 249000
+    },
+    "AR2507": {
+      "page": 97,
+      "usd_cents": 291500
+    },
+    "AR2580": {
+      "page": 97,
+      "usd_cents": 311500
+    },
+    "AR2587": {
+      "page": 97,
+      "usd_cents": 361500
+    },
+    "AR3100B2": {
+      "page": 97,
+      "usd_cents": 350500
+    },
+    "AR3100B2X609": {
+      "page": 97,
+      "usd_cents": 316000
+    },
+    "AR3100B2X610": {
+      "page": 97,
+      "usd_cents": 291000
+    },
+    "AR3100B2X617": {
+      "page": 97,
+      "usd_cents": 234500
+    },
+    "AR3100SPB2": {
+      "page": 97,
+      "usd_cents": 617000
+    },
+    "AR3100W2": {
+      "page": 98,
+      "usd_cents": 361000
+    },
+    "AR3105B2": {
+      "page": 98,
+      "usd_cents": 392500
+    },
+    "AR3105SPB2": {
+      "page": 98,
+      "usd_cents": 678500
+    },
+    "AR3105W2": {
+      "page": 98,
+      "usd_cents": 412000
+    },
+    "AR3107B2": {
+      "page": 98,
+      "usd_cents": 427500
+    },
+    "AR3107B2X609": {
+      "page": 98,
+      "usd_cents": 368500
+    },
+    "AR3107B2X610": {
+      "page": 98,
+      "usd_cents": 332500
+    },
+    "AR3107B2X617": {
+      "page": 98,
+      "usd_cents": 262500
+    },
+    "AR3107SPB2": {
+      "page": 98,
+      "usd_cents": 709500
+    },
+    "AR3140B2": {
+      "page": 98,
+      "usd_cents": 596500
+    },
+    "AR3150B2": {
+      "page": 99,
+      "usd_cents": 441500
+    },
+    "AR3150B2X609": {
+      "page": 99,
+      "usd_cents": 413500
+    },
+    "AR3150B2X610": {
+      "page": 99,
+      "usd_cents": 374500
+    },
+    "AR3150B2X617": {
+      "page": 99,
+      "usd_cents": 318000
+    },
+    "AR3150SPB2": {
+      "page": 99,
+      "usd_cents": 685500
+    },
+    "AR3150W2": {
+      "page": 99,
+      "usd_cents": 441500
+    },
+    "AR3155B2": {
+      "page": 99,
+      "usd_cents": 476500
+    },
+    "AR3155SPB2": {
+      "page": 99,
+      "usd_cents": 754000
+    },
+    "AR3155W2": {
+      "page": 99,
+      "usd_cents": 504500
+    },
+    "AR3157B2": {
+      "page": 99,
+      "usd_cents": 525000
+    },
+    "AR3157B2X609": {
+      "page": 99,
+      "usd_cents": 462000
+    },
+    "AR3157B2X610": {
+      "page": 99,
+      "usd_cents": 423000
+    },
+    "AR3157B2X617": {
+      "page": 99,
+      "usd_cents": 352500
+    },
+    "AR3157SPB2": {
+      "page": 99,
+      "usd_cents": 788000
+    },
+    "AR3180B2": {
+      "page": 99,
+      "usd_cents": 508000
+    },
+    "AR3180SPB2": {
+      "page": 99,
+      "usd_cents": 754000
+    },
+    "AR3187B2": {
+      "page": 100,
+      "usd_cents": 588500
+    },
+    "AR3187SPB2": {
+      "page": 100,
+      "usd_cents": 867000
+    },
+    "AR3300B2": {
+      "page": 100,
+      "usd_cents": 457000
+    },
+    "AR3300B2X609": {
+      "page": 100,
+      "usd_cents": 441000
+    },
+    "AR3300B2X610": {
+      "page": 100,
+      "usd_cents": 429000
+    },
+    "AR3300B2X617": {
+      "page": 100,
+      "usd_cents": 355500
+    },
+    "AR3300SPB2": {
+      "page": 100,
+      "usd_cents": 685500
+    },
+    "AR3300W2": {
+      "page": 100,
+      "usd_cents": 479500
+    },
+    "AR3305B2": {
+      "page": 100,
+      "usd_cents": 491000
+    },
+    "AR3305SPB2": {
+      "page": 100,
+      "usd_cents": 754000
+    },
+    "AR3305W2": {
+      "page": 100,
+      "usd_cents": 526000
+    },
+    "AR3307B2": {
+      "page": 100,
+      "usd_cents": 542500
+    },
+    "AR3307B2X609": {
+      "page": 100,
+      "usd_cents": 509000
+    },
+    "AR3307B2X610": {
+      "page": 100,
+      "usd_cents": 487500
+    },
+    "AR3307B2X617": {
+      "page": 100,
+      "usd_cents": 401000
+    },
+    "AR3307SPB2": {
+      "page": 100,
+      "usd_cents": 788000
+    },
+    "AR3307W2": {
+      "page": 101,
+      "usd_cents": 569500
+    },
+    "AR3308B2": {
+      "page": 101,
+      "usd_cents": 615500
+    },
+    "AR3308SPB2": {
+      "page": 101,
+      "usd_cents": 822500
+    },
+    "AR3308W2": {
+      "page": 101,
+      "usd_cents": 656500
+    },
+    "AR3340B2": {
+      "page": 101,
+      "usd_cents": 631000
+    },
+    "AR3340W2": {
+      "page": 101,
+      "usd_cents": 672500
+    },
+    "AR3347B2": {
+      "page": 101,
+      "usd_cents": 703500
+    },
+    "AR3350B2": {
+      "page": 101,
+      "usd_cents": 580500
+    },
+    "AR3350B2X609": {
+      "page": 101,
+      "usd_cents": 549000
+    },
+    "AR3350B2X610": {
+      "page": 101,
+      "usd_cents": 523500
+    },
+    "AR3350B2X617": {
+      "page": 101,
+      "usd_cents": 453000
+    },
+    "AR3350SPB2": {
+      "page": 101,
+      "usd_cents": 761500
+    },
+    "AR3350W2": {
+      "page": 101,
+      "usd_cents": 609500
+    },
+    "AR3355B2": {
+      "page": 101,
+      "usd_cents": 615000
+    },
+    "AR3355SPB2": {
+      "page": 102,
+      "usd_cents": 837500
+    },
+    "AR3355W2": {
+      "page": 102,
+      "usd_cents": 658500
+    },
+    "AR3357B2": {
+      "page": 102,
+      "usd_cents": 666500
+    },
+    "AR3357B2X609": {
+      "page": 102,
+      "usd_cents": 633500
+    },
+    "AR3357B2X610": {
+      "page": 102,
+      "usd_cents": 609000
+    },
+    "AR3357B2X617": {
+      "page": 102,
+      "usd_cents": 503000
+    },
+    "AR3357SPB2": {
+      "page": 102,
+      "usd_cents": 875500
+    },
+    "AR3357W2": {
+      "page": 102,
+      "usd_cents": 699500
+    },
+    "AR3358B2": {
+      "page": 102,
+      "usd_cents": 709500
+    },
+    "AR3358SPB2": {
+      "page": 102,
+      "usd_cents": 913500
+    },
+    "AR3358W2": {
+      "page": 102,
+      "usd_cents": 794500
+    },
+    "AR3380B2": {
+      "page": 102,
+      "usd_cents": 611000
+    },
+    "AR3380SPB2": {
+      "page": 102,
+      "usd_cents": 837500
+    },
+    "AR3387B2": {
+      "page": 102,
+      "usd_cents": 706500
+    },
+    "AR3387SPB2": {
+      "page": 102,
+      "usd_cents": 963000
+    },
+    "AR3388B2": {
+      "page": 102,
+      "usd_cents": 745000
+    },
+    "AR3388SPB2": {
+      "page": 103,
+      "usd_cents": 1005000
+    },
+    "AR3388W2": {
+      "page": 103,
+      "usd_cents": 794000
+    },
+    "AR4012A": {
+      "page": 103,
+      "usd_cents": 621000
+    },
+    "AR4017A": {
+      "page": 103,
+      "usd_cents": 673500
+    },
+    "AR4032A": {
+      "page": 103,
+      "usd_cents": 925500
+    },
+    "AR4038LA": {
+      "page": 103,
+      "usd_cents": 1030500
+    },
+    "AR9550SPB2": {
+      "page": 103,
+      "usd_cents": 1011500
+    },
+    "AR9557SPB2": {
+      "page": 103,
+      "usd_cents": 1153000
+    },
+    "AR9558SPB2": {
+      "page": 104,
+      "usd_cents": 1363000
+    },
+    "AR9580SPB2": {
+      "page": 104,
+      "usd_cents": 1131000
+    },
+    "AR9587SPB2": {
+      "page": 104,
+      "usd_cents": 1185500
+    },
+    "AR9588SPB2": {
+      "page": 104,
+      "usd_cents": 1397000
+    },
+    "AR9657SPB2": {
+      "page": 104,
+      "usd_cents": 1302500
+    },
+    "AR9658SPB2": {
+      "page": 104,
+      "usd_cents": 1465000
+    },
+    "GVSUPS100KGS": {
+      "page": 205,
+      "usd_cents": 5848500
+    },
+    "GVSUPS10KFS": {
+      "page": 201,
+      "usd_cents": 2288500
+    },
+    "GVSUPS150KGS": {
+      "page": 205,
+      "usd_cents": 8006000
+    },
+    "GVSUPS15KFS": {
+      "page": 201,
+      "usd_cents": 2574500
+    },
+    "GVSUPS20KFS": {
+      "page": 202,
+      "usd_cents": 2717500
+    },
+    "GVSUPS20KGS": {
+      "page": 202,
+      "usd_cents": 3283000
+    },
+    "GVSUPS25KFS": {
+      "page": 202,
+      "usd_cents": 2860500
+    },
+    "GVSUPS30KFS": {
+      "page": 203,
+      "usd_cents": 3755000
+    },
+    "GVSUPS30KGS": {
+      "page": 203,
+      "usd_cents": 3502000
+    },
+    "GVSUPS40KFS": {
+      "page": 203,
+      "usd_cents": 4172500
+    },
+    "GVSUPS40KGS": {
+      "page": 203,
+      "usd_cents": 3853000
+    },
+    "GVSUPS50KFS": {
+      "page": 204,
+      "usd_cents": 4742500
+    },
+    "GVSUPS50KGS": {
+      "page": 204,
+      "usd_cents": 4377500
+    },
+    "GVSUPS60KFS": {
+      "page": 204,
+      "usd_cents": 5525000
+    },
+    "GVSUPS60KGS": {
+      "page": 204,
+      "usd_cents": 4983000
+    },
+    "GVSUPS75KFS": {
+      "page": 205,
+      "usd_cents": 6492000
+    },
+    "GVSUPS80KGS": {
+      "page": 205,
+      "usd_cents": 5395000
+    },
+    "GVX1500K1500GS": {
+      "page": 206,
+      "usd_cents": 70212500
+    }
+  },
+  "sha256": "1af9ec72ffb71ab3a19a770b1732ba69dbbbb2b138831f1303baa8c5b9e49fa1",
+  "source_url": "https://download.se.com/files?p_Doc_Ref=998-21937800_GMA-US&p_enDocType=Brochure",
+  "verified_at_utc": "2026-12-30T18:38:17Z"
+}

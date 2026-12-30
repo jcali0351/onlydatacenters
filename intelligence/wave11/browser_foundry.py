@@ -11,8 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from wave11.test_wave11_seed import live_catalog
-from wave11.load_foundry import load
-from wave8.scripts.gsa_and_disti_price_verifier import load as load_contract
+from wave11.load_foundry import load_reviewed
 from wave8.routers.foundry import dataset
 from wave8.services.hardware_compat import evaluate, report_text, search
 
@@ -72,9 +71,41 @@ def sweep(browser, db, width, height):
     p.locator('a[href="/tech/vendors/gsa-advantage"]').click()
     expect(p.locator('#workshop')).to_contain_text('No individual equipment')
     check()
+    p.goto(BASE+'/tech/hardware?category=transformer_substation')
+    expect(p.locator('#bidBars11 i')).to_have_count(12)
+    expect(p.locator('#bidRange11')).to_contain_text('$25,714.00 – $87,600.00 per MVA')
+    p.locator('#bidBasis11').select_option('unit')
+    expect(p.locator('#bidRange11')).to_contain_text('$64,285.00 – $219,000.00 per transformer')
+    p.locator('#bidStudy11 summary').click()
+    check()
+    p.locator('#category8').select_option('network_optics')
+    expect(p.locator('#bidStudy11')).to_be_hidden()
+    p.goto(BASE+'/tech/hardware/schneider-electric-ar3100b2')
+    expect(p.locator('.offers8')).to_contain_text('Verified APC reseller')
+    expect(p.locator('.offers8')).to_contain_text('Item Backordered')
+    check()
     p.goto(BASE+'/tech/hardware/arista-qdd-400g-zr-ee')
     for label in ('Texas DIR-CPO-6121','Eligible buyers only','$40,295.97','excluded from subtotal'):
         expect(p.locator('.offers8')).to_contain_text(label)
+    expect(p.locator('.offers8')).to_contain_text('$33,996.60')
+    check()
+    p.goto(BASE+'/tools/bom-studio?bom=arista-qdd-400g-zr-ee:1,schneider-electric-gvsups50kgs:1')
+    expect(p.locator('.cost8')).to_have_text('Awaiting quotes')
+    for key,price in (('dir-6121','$40,295.97'),('ny-ogs-21040','$33,996.60'),('apc-list','$43,775.00')):
+        p.locator('#basis8').select_option(key)
+        expect(p.locator('.cost8')).to_have_text(price)
+        expect(p.locator('#result8')).to_contain_text('Partial subtotal')
+        expect(p.locator('#result8')).to_contain_text('Confirm eligibility')
+        with p.expect_download() as download:
+            p.locator('#rfp8').click()
+        packet=json.loads(Path(download.value.path()).read_bytes())
+        assert packet['price_scenario']==key and not packet['complete_price']
+        row=next(line for line in packet['lines'] if line['offer'])
+        assert row['offer']['scenario_only'] and row['offer']['contract_ref']
+        with p.expect_download() as csv:
+            p.locator('#csv8').click()
+        assert row['offer']['contract_ref'] in Path(csv.value.path()).read_text(encoding='utf-8')
+        check()
     check()
     p.goto(BASE+'/tech/vendors')
     p.locator('#line8').select_option('power_800v_ups')
@@ -97,7 +128,10 @@ def sweep(browser, db, width, height):
     p.goto(BASE+'/tools/bom-studio?bom=ubiquiti-usp-pdu-pro:1,vertiv-xdu-1350:1,rack:2')
     expect(p.locator('.cost8')).to_have_text('$279.00')
     expect(p.locator('#result8')).to_contain_text('Partial subtotal')
-    expect(p.locator('.lead11')).to_contain_text('8 wk')
+    expect(p.locator('.lead11:not(.shares11)')).to_contain_text('8 wk')
+    expect(p.locator('.coverage11')).to_contain_text('1 of 3 lines priced')
+    expect(p.locator('.shares11')).to_contain_text('1 unpriced')
+    expect(p.locator('.shares11 i')).to_have_count(1)
     assert [x.get_attribute('href') for x in p.locator('[data-study11]').all()]==[
         '/tools/fiscal-ledger#it_mw=0.4','/tools/permit-physics#it_mw=0.4','/sim/800v-sst?kw=200']
     with p.expect_download() as download:
@@ -124,8 +158,7 @@ def sweep(browser, db, width, height):
 
 if __name__=='__main__':
     with closing(live_catalog()) as db, sync_playwright() as pw:
-        load(db)
-        load_contract(db)
+        load_reviewed(db)
         # A duration solely for this test of the schedule bar.
         db.execute("UPDATE hardware_vendor_listings SET est_lead_time_weeks=8 WHERE sku_id='ubiquiti-usp-pdu-pro'")
         browser=pw.chromium.launch(channel=os.environ.get('ODC_BROWSER_CHANNEL','msedge'))

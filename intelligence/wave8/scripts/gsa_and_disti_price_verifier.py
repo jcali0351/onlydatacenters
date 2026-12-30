@@ -21,6 +21,7 @@ SELLER = 'https://www.ingramt.com/dir-cpo-6121'
 DIGEST = 'e9ec56cf756640ced84f65016e2e320f9568221a4d86fdb6f2d57ade914745c5'
 REF = 'Texas DIR-CPO-6121 · Eligible buyers only · Scope of work required'
 COUNT = 116
+FACTS = 'a9e7ab9e478a0a6588e5a504deb2efdd1cd327091a393c0a24e52c879d4413e9'
 AMOUNTS = re.compile(r'\$([\d,]+)\s*\$([\d,]+\.\d\d)\s*$')
 
 
@@ -66,7 +67,7 @@ def refresh():
         raise ValueError('Recheck revised schedule before import')
     parts = {row[0] for row in json.loads((DATA / 'arista.json').read_bytes())}
     prices = extract((p.extract_text() for p in PdfReader(BytesIO(pdf)).pages), parts)
-    if len(prices) != COUNT:
+    if len(prices) != COUNT or sha256(json.dumps(prices,sort_keys=True,separators=(',',':')).encode()).hexdigest() != FACTS:
         raise ValueError('Match count changed')
     snapshot = dict(source_url=SOURCE, sha256=DIGEST, contract=CONTRACT, seller=SELLER,
                     verified_at_utc=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -80,6 +81,8 @@ def refresh():
 def load(db):
     """Add exact matches on a clean projection. Schedule prices never become street offers."""
     data = json.loads(OUT.read_bytes())
+    if sha256(json.dumps(data['prices'],sort_keys=True,separators=(',',':')).encode()).hexdigest() != FACTS:
+        raise ValueError('Review changed contract amounts or locators')
     if (data['source_url'], data['sha256'], data['contract'], data['seller'], len(data['prices'])) != (
             SOURCE, DIGEST, CONTRACT, SELLER, COUNT):
         raise ValueError('Unreviewed schedule')

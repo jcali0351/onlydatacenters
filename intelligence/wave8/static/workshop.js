@@ -11,10 +11,10 @@ const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 const spec=r=>JSON.parse(r.specs_json);
 const photo=r=>photos.find(x=>x.sku_id===r.sku_id);
 const price=r=>rates.find(x=>x.sku_id===r.sku_id&&x.comparable);
-const channel=q=>({OEM_DIRECT:'OEM direct',AUTHORIZED_DISTI:'Authorized distributor',GSA_PUBLIC_CONTRACT:'Public contract',
+const channel=q=>q.seller_vendor_id==='cdw'?'Verified APC reseller':q.listing_id.startsWith('apc-list-')?'OEM list':({OEM_DIRECT:'OEM direct',AUTHORIZED_DISTI:'Authorized distributor',GSA_PUBLIC_CONTRACT:'Public contract',
  SECONDARY_MARKET:'Secondary market',MW_BUDGETARY_BAND:'Budgetary band'})[q.channel_type]||'Unknown source';
 const quoteValue=(q,n=1,raw=false)=>{
- const schedule=raw&&q?.channel_type==='GSA_PUBLIC_CONTRACT'&&q.contract_ref;
+ const schedule=raw&&['GSA_PUBLIC_CONTRACT','OEM_DIRECT','AUTHORIZED_DISTI'].includes(q?.channel_type)&&q.contract_ref;
  if(!q||(!schedule&&q.availability_status==='quote_only_oem')||q.price_low_usd<=0)return 'Quote required';
  if(!raw&&q.comparable&&q.unit_low_cents!=null){
   return cash(n*q.unit_low_cents/100)+(q.unit_high_cents>q.unit_low_cents?' – '+cash(n*q.unit_high_cents/100):'');
@@ -69,6 +69,9 @@ function values(r){
  const s=spec(r);
  return Object.entries({'Power':r.power_kw!=null?r.power_kw+' kW':null,'Cooling':s.cooling,'Bus':r.voltage_bus,'Rack units':r.rack_u_height,
  'Supply input':s.input_voltage,'Supply output':s.output_voltage,'Rating basis':s.rating_basis,'EPA class':s.epa_class,
+ 'Max. input':s.maximum_input_a&&number(s.maximum_input_a)+' A','Phases':s.phases,
+ 'NOₓ rate':s.nox_g_hp_hr!=null?number(s.nox_g_hp_hr)+' g/hp·h':null,
+ 'NOₓ concentration':s.nox_mg_nm3!=null?number(s.nox_mg_nm3)+' mg/Nm³':null,
  'Rating':s.rating_kva&&number(s.rating_kva)+' kVA','Storage':s.energy_kwh&&number(s.energy_kwh)+' kWh',
  'Maximum rating':s.rating_mva_max&&number(s.rating_mva_max)+' MVA','Range':s.scope,
  'Efficiency':r.efficiency_pct&&number(r.efficiency_pct)+'%','Floor load':r.footprint_load_kg_m2&&number(r.footprint_load_kg_m2)+' kg/m²',
@@ -124,11 +127,35 @@ function categoryHeader(filter) {
  });
  headingText();
 }
+function historicalBids(){
+ const ref=data.transformerBids,box=$('#bidStudy11');
+ if(!box||!ref)return;
+ box.hidden=$('#category8').value!=='transformer_substation';
+ if(box.hidden||box.childElementCount)return;
+ const values=[...ref.unit_bids_usd].sort((a,b)=>a-b);
+ box.innerHTML='<div><small>Historical bids · March 2024</small><h2>What did a 2.5 MVA transformer cost?</h2>'+
+  '<p>Fayetteville received 12 unit bids for the same transformer specification. These historical prices stay outside your bill.</p>'+
+  '<label>Display prices <select id="bidBasis11"><option value="mva">Per MVA</option><option value="unit">Per transformer</option></select></label></div>'+
+  '<figure><figcaption>Low to high · USD</figcaption><div id="bidBars11"></div><output id="bidRange11" aria-live="polite"></output></figure>'+
+  '<details><summary>View the bids and delivery estimates</summary><p>'+E(ref.basis)+'</p><p>'+E(ref.lead_time_note)+'</p>'+
+  '<p id="bidList11"></p><a href="'+E(ref.outbound_url)+'">'+E(ref.source)+' · item '+E(ref.item)+' ↗</a></details>';
+ const drawBids=()=>{
+  const unit=$('#bidBasis11').value==='unit',factor=unit?1:ref.mva_per_unit;
+  const prices=values.map(n=>cash(n/factor));
+  $('#bidBars11').innerHTML=values.map((n,i)=>'<i aria-hidden="true" style="height:'+100*n/values.at(-1)+'%;--i:'+i+'" title="'+prices[i]+'"></i>').join('');
+  $('#bidRange11').textContent=prices[0]+' – '+prices.at(-1)+(unit?' per transformer':' per MVA');
+  $('#bidList11').textContent=prices.join(' · ');
+ };
+ $('#bidBasis11').onchange=drawBids;
+ drawBids();
+}
 function list(){
  out('<div class="filter8"><input id="lookup8" aria-label="Search part numbers" placeholder="Search a manufacturer or part number" type="search" maxlength="100"><select id="category8" aria-label="Equipment category"><option value="">All equipment</option>'+Object.entries(categories).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button id="layout8">Spec table</button></div><div class="status8" aria-live="polite" id="count8"></div><div id="rows8"></div><div class="tools8"><button id="prev8">← Previous</button><button id="next8">Next →</button></div>');
  const box=$('#lookup8');box.value=p.get('q')||'';
+ $('#count8').insertAdjacentHTML('afterend','<article id="bidStudy11" hidden></article>');
  categoryHeader($('#category8'));
  async function show(){
+  historicalBids();
   const seq=++serial;
   try{
    const response=await fetch('/api/v1/foundry/search?'+new URLSearchParams({q:box.value,category:$('#category8').value,offset}));
@@ -139,7 +166,12 @@ function list(){
    $('#prev8').disabled=offset===0;$('#next8').disabled=offset+24>=total;
    $('#layout8').textContent=mode==='grid'?'Spec table':'Visual cards';
    $('#rows8').className=mode==='grid'?'grid8':'table8';
-   $('#rows8').innerHTML=items.map(r=>'<article><a class="product8" data-sku-transition="'+r.sku_id+'" href="'+ref(r)+'">'+(mode==='grid'?stage(r):'')+'<small>'+E(r.vendor_name)+' · '+cat(r.category_slug)+'</small><h2>'+E(r.sku_name)+'</h2></a><dl>'+facts(r)+'</dl><p>'+quoteValue(price(r))+(price(r)?' · '+channel(price(r)):'')+'</p>'+actions(r)+'</article>').join('');
+   $('#rows8').innerHTML=items.map(r=>{
+     const offer=price(r),refs=rates.filter(q=>q.sku_id===r.sku_id&&q.contract_ref&&q.channel_type!=='AUTHORIZED_DISTI');
+     const legend=offer?quoteValue(offer)+' · '+channel(offer):refs.length?
+       '<a href="'+ref(r)+'">'+refs.length+' public-sector '+(refs.length===1?'price':'prices')+' ↗</a>':quoteValue();
+     return '<article><a class="product8" data-sku-transition="'+r.sku_id+'" href="'+ref(r)+'">'+(mode==='grid'?stage(r):'')+'<small>'+E(r.vendor_name)+' · '+cat(r.category_slug)+'</small><h2>'+E(r.sku_name)+'</h2></a><dl>'+facts(r)+'</dl><p>'+legend+'</p>'+actions(r)+'</article>'
+   }).join('');
    update()
   }catch{$('#count8').textContent='Search is unavailable. Reload to try again.'}
  }
@@ -214,6 +246,12 @@ function detail(r){
  if(r.summary_public!==r.sku_name){
    $('#workshop h1').insertAdjacentHTML('afterend','<p class="pub">'+E(r.summary_public)+'</p><p class="eng">'+E(r.summary_engineer)+'</p>');
  }
+ if(r.category_slug==='generation_backup'&&s.nox_basis){
+   const sound=Object.entries(s.noise_dba_at_7m_by_enclosure||{}).map(([k,v])=>E(k)+' · '+E(v)+' dB(A)').join(' / ');
+   $('#workshop article dl').insertAdjacentHTML('afterend','<p>'+E(s.nox_basis)+'</p>'+
+     (sound?'<p>Optional enclosures at 7 m, full load · '+sound+'. <a href="'+E(s.enclosure_source_url)+'">Enclosure data ↗</a></p>':'')+
+     '<p><a href="/tools/permit-physics">Model air and sound ↗</a> Check the duty cycle and units before entering a factor.</p>');
+ }
  $('#json8').onclick=()=>saveFile(tail+'.json','application/json',JSON.stringify({sku:r,prices,image},null,2));
  if(cad)for(const k of ['svg','dxf'])$('#'+k+'8').onclick=()=>saveFile(tail+'.'+k,k==='svg'?'image/svg+xml':'application/dxf',cad[k]);
  if(image){
@@ -258,6 +296,45 @@ async function dockPart(id,button){
  }catch{bench.notice('Unable to check this part. The pinned bill is unchanged.')}
  finally{button.disabled=false}
 }
+function coverage(bill,span){
+ const count=bill.lines.filter(line=>line.offer).length,total=bill.lines.length;
+ const title=count+' of '+total+' lines priced';
+ const palette=['#48dfcd','#5db7ff','#ac9bff','#efbf6a','#eb91b0','#88d086','#afc6e8','#6cd4f3'];
+ const entries=Object.entries(bill.category_cents).sort((a,b)=>(b[1].low||0)-(a[1].low||0)||a[0].localeCompare(b[0]));
+ const legend=entries.map(([key,v],i)=>{
+   const width=v.low?100*v.low/bill.low_cents:0;
+   const unpriced=v.unpriced?'<small>'+v.unpriced+' unpriced</small>':'';
+   return '<div><span>'+E(cat(key))+'</span><b>'+(v.low?span(v.low,v.high):'Quote required')+'</b>'+unpriced+
+     (width?'<div class="rail11"><i style="width:'+width+'%;background:'+palette[i]+'"></i></div>':'')+'</div>';
+ }).join('');
+ const progress=(100*count/total).toFixed(3);
+ return '<div class="coverage11"><svg width="50" height="50" viewBox="0 0 50 50" fill="none" stroke-width="4" aria-hidden="true">'+
+   '<circle cx="25" cy="25" r="21" stroke="var(--rule)"/><circle class="arc11" cx="25" cy="25" r="21" pathLength="100" transform="rotate(-90 25 25)" stroke="var(--cool)" stroke-dasharray="'+progress+' 100"/>'+
+   '<text x="25" y="29" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">'+Math.round(+progress)+'%</text></svg>'+
+   '<div><strong>'+title+'</strong><small>'+(count?'Category shares use the low subtotal.':'No price is assumed for missing quotes.')+'</small></div></div>'+
+   '<div class="lead11 shares11">'+legend+'</div>';
+}
+function animateSubtotal(node,bill,span){
+ const reduce=()=>document.documentElement.dataset.motion==='off'||window.odcMotion?.matches||
+   matchMedia('(prefers-reduced-motion:reduce), print').matches||navigator.connection?.saveData;
+ if(!bill.low_cents||reduce())return;
+ const final=node.textContent;
+ const visual=document.createElement('span');
+ visual.setAttribute('aria-hidden','true');
+ const exact=document.createElement('span');
+ exact.className='exact11';exact.textContent=final;
+ node.replaceChildren(exact,visual);
+ const begin=performance.now();
+ function step(now){
+   if(!node.isConnected)return;
+   const t=Math.min(1,Math.max(0,(now-begin)/550));
+   if(t===1||reduce()){node.textContent=final;return}
+   const f=1-(1-t)**3;
+   visual.textContent=span(Math.round(bill.low_cents*f),Math.round(bill.high_cents*f));
+   requestAnimationFrame(step);
+ }
+ step(begin);
+}
 function leadChart(bill){
  const known=bill.lines.filter(line=>line.weeks!=null).sort((a,b)=>b.weeks-a.weeks);
  const outstanding=bill.lines.length-known.length;
@@ -298,14 +375,16 @@ function bom(){
    return 'Loaded pinned quantities. Other items were preserved.';
   });
  });
- const options=['length8','floor8','rate8'];
+ $('.filter8').insertAdjacentHTML('beforeend','<label>Price basis<select id="basis8"><option value="">General offers only</option><option value="dir-6121">Include Texas DIR-CPO-6121</option><option value="ny-ogs-21040">Include NY OGS PM21040</option><option value="apc-list">Include APC public-sector list</option></select></label>');
+ const options=['length8','floor8','rate8','basis8'];
  for(const k of options){const el=$('#'+k);if(p.has(k))el.value=p.get(k);el.onchange=render}
  function render(){
   const items=Object.entries(basket).map(([sku_id,quantity])=>({sku_id,quantity}));
   const ticket=++serial;latest=null;
   $('#items8').innerHTML=items.map(({sku_id:k,quantity:n})=>{
-    const r=byId.get(k),offer=price(r);
-    return '<article class="item8"><div><a href="'+ref(r)+'">'+E(r.sku_name)+'</a><br><a href="'+E(r.datasheet_url)+'">'+E(r.vendor_name)+' ↗</a> · '+quoteValue(offer,n)+'</div><input type="number" value="'+n+'" min="1" max="10000" aria-label="Quantity for '+E(label(r))+'" data-qty="'+k+'"><button data-remove="'+k+'">Remove</button></article>'
+    const r=byId.get(k),basis=$('#basis8').value,offer=price(r)||rates.find(q=>basis&&q.sku_id===k&&q.contract_ref&&q.listing_id.startsWith(basis+'-'));
+    const source=offer?'<br><a href="'+E(offer.outbound_url)+'">'+E(offer.contract_ref||'Seller price')+' ↗</a>':'';
+    return '<article class="item8"><div><a href="'+ref(r)+'">'+E(r.sku_name)+'</a><br><a href="'+E(r.datasheet_url)+'">'+E(r.vendor_name)+' ↗</a> · '+quoteValue(offer,n,!!offer?.contract_ref)+source+'</div><input type="number" value="'+n+'" min="1" max="10000" aria-label="Quantity for '+E(label(r))+'" data-qty="'+k+'"><button data-remove="'+k+'">Remove</button></article>'
   }).join('')+'<a href="/tech/hardware">＋ Choose equipment</a>';
   for(const b of all('[data-qty]'))b.onchange=()=>{basket[b.dataset.qty]=clamp(b.value);sync()};
   for(const b of all('[data-remove]'))b.onclick=()=>{delete basket[b.dataset.remove];sync()};
@@ -313,13 +392,15 @@ function bom(){
   function sync(){persist('parts',basket);update();render()}
   if(!items.length){result.textContent='Select a part from the catalog to see costs and compatibility checks.';return}
   const args={items,link_m:Number($('#length8').value),floor:Number($('#floor8').value),rate:$('#rate8').value===''?null:Number($('#rate8').value)};
+  if($('#basis8').value)args.schedule=$('#basis8').value;
   result.textContent='Checking equipment…';
   fetch('/api/v1/foundry/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)}).then(res=>{if(!res.ok)throw Error();return res.text()}).then(raw=>{
    if(ticket!==serial)return;
    const x=JSON.parse(raw);
    const span=(l,h)=>cash(l/100)+(h>l?' – '+cash(h/100):'');
    result.innerHTML='<article><small>'+(x.complete_price?'Equipment total':'Partial subtotal · quotes outstanding')+'</small><h2 class="cost8">'+(x.lines.some(r=>r.offer)?span(x.low_cents,x.high_cents):'Awaiting quotes')+'</h2>'+
-    Object.entries(x.category_cents).map(([k,v])=>'<p>'+cat(k)+' · '+(v.low?span(v.low,v.high):'')+(v.unpriced?' '+v.unpriced+' unpriced':'')+'</p>').join('')+
+    (x.notice?'<p>'+E(x.notice)+'</p>':'')+
+    coverage(x,span)+
     '<p>Rack load '+number(x.rack_kw)+' kW · CDU capacity '+number(x.cooling_kw)+' kW</p>'+
     (x.required_cdus_n1?'<p>Matching CDU units for N+1 at rated capacity · '+x.required_cdus_n1+'</p>':'')+
     (x.annual_rack_energy_usd!=null?'<p>Annual rack electricity at full load · '+cash(x.annual_rack_energy_usd)+'</p>':'')+
@@ -329,13 +410,14 @@ function bom(){
    result.querySelector('article').insertAdjacentHTML('beforeend','<a class="stamp11" href="/verify#bom-'+x.sha256+'">Check RFP JSON against this stamp ↗</a>');
    for(const link of result.querySelectorAll('[data-study11]'))link.onclick=()=>{if(window.odcWorkbench)dockItems(items,x)};
    latest=x;
+   animateSubtotal(result.querySelector('.cost8'),x,span);
    $('#pin-bom8').onclick=()=>dockItems(items,x);
    $('#print8').onclick=()=>print();
    $('#rfp8').onclick=()=>saveFile('equipment.json','application/json',raw);
    $('#csv8').onclick=()=>{
     const quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
-    const rows=x.lines.map(r=>[r.sku_id,r.name,r.quantity,r.low_cents==null?'':r.low_cents/100,r.high_cents==null?'':r.high_cents/100,r.weeks,r.offer?.verified_at_utc,r.offer?.outbound_url||r.source].map(quote).join(','));
-    saveFile('equipment.csv','text/csv','ID,Name,Quantity,Low USD,High USD,Lead weeks,Price checked,Source\r\n'+rows.join('\r\n'))
+    const rows=x.lines.map(r=>[r.sku_id,r.name,r.quantity,r.low_cents==null?'':r.low_cents/100,r.high_cents==null?'':r.high_cents/100,r.weeks,r.offer?.verified_at_utc,r.offer?.outbound_url||r.source,r.offer?.contract_ref].map(quote).join(','));
+    saveFile('equipment.csv','text/csv','ID,Name,Quantity,Low USD,High USD,Lead weeks,Price checked,Source,Price restrictions\r\n'+rows.join('\r\n'))
    };
    $('#share8').onclick=async()=>{
     const q=new URLSearchParams({bom:items.map(i=>i.sku_id+':'+i.quantity).join(',')});

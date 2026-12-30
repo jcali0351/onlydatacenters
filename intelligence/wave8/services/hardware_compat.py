@@ -182,7 +182,23 @@ class Totals:
 def number(x,lo,hi):
     if type(x) not in (float,int) or not lo<=x<=hi or not math.isfinite(x):raise ValueError('Invalid numeric input')
     return x
-def evaluate(db,items,*,link_m=0,floor=1000,rate=None):
+def scenario_offer(rows, schedule):
+    """Opt-in planning references. Never combine two states' contracts."""
+    for offer in rows:
+        if offer['comparable']:
+            return offer
+    if not schedule:
+        return None
+    for q in rows:
+        if (q['contract_ref'] and q['currency_code']=='USD' and q['price_unit_basis']=='per_unit'
+                and q['price_low_usd']>0 and q['price_high_usd'] is None
+                and q['listing_id'].startswith(schedule+'-')):
+            cents=round(Decimal(str(q['price_low_usd']))*100)
+            return dict(q,unit_low_cents=cents,unit_high_cents=cents,scenario_only=True)
+    return None
+
+def evaluate(db,items,*,link_m=0,floor=1000,rate=None,schedule=''):
+    if schedule not in ('','apc-list','dir-6121','ny-ogs-21040'):raise ValueError('Unknown price scenario')
     if not isinstance(items,list) or not 1<=len(items)<=64:raise ValueError('Choose 1–64 different items')
     d=Totals();d.floor=number(floor,1,100000);d.length=number(link_m,0,10000000)
     if rate is not None:number(rate,0,10)
@@ -199,8 +215,7 @@ def evaluate(db,items,*,link_m=0,floor=1000,rate=None):
         if not r:raise ValueError('Unknown part')
         d.add(r,n)
         group=groups.setdefault(r['category_slug'],dict(low=None,high=None,unpriced=0))
-        prices=[x for x in offers(db,key) if x['comparable']]
-        offer=prices[0] if prices else None
+        offer=scenario_offer(offers(db,key),schedule)
         weeks=offer['est_lead_time_weeks'] if offer else None
         if weeks is None:d.unknown_lead=True
         else:longest=max(longest or 0,weeks)
@@ -224,6 +239,8 @@ def evaluate(db,items,*,link_m=0,floor=1000,rate=None):
                 floor_kg_m2=floor,rack_kw=round(d.kw,3),liquid_kw=round(d.liquid,3),cooling_kw=d.cdu,
                 required_cdus_n1=(math.ceil(d.liquid/d.cdu_max)+1 if d.liquid and len(d.cdu_models)==1 else None),
                 rate_usd_kwh=rate,annual_rack_energy_usd=round(d.kw*8760*rate,2) if rate!=None else None)
+    if schedule:
+        result.update(price_scenario=schedule,notice='Planning references only. Confirm eligibility and request a current quote.')
     return dict(result,sha256=sha256(canonical(result).encode()).hexdigest())
 
 def canonical(payload):

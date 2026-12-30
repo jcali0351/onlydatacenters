@@ -1,0 +1,1113 @@
+{
+  "schema": "008_hardware_vendor_foundry.hardware_vendors",
+  "as_of_utc": "2026-12-30T17:43:30Z",
+  "count": 56,
+  "notes": [
+    "Field names match hardware_vendors. Fields ending in _json are native JSON here; serialize them when loading.",
+    "hq_country_iso2 is the head office only. Factory countries are not recorded, so mfg_countries_json stays empty.",
+    "Load these rows before the product file. Vertiv, Schneider Electric, SEL and Caterpillar are already live and are not repeated."
+  ],
+  "vendors": [
+    {
+      "vendor_id": "abb",
+      "vendor_name": "ABB",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "CH",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "power_800v_ups",
+        "transformer_substation"
+      ],
+      "official_url": "https://www.abb.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes UPS systems, switchgear and electrical distribution equipment.",
+      "summary_engineer": "MegaFlex UPS, low- and medium-voltage switchgear and breakers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "alfa-laval",
+      "vendor_name": "Alfa Laval",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "SE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.alfalaval.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes heat exchangers used between cooling loops.",
+      "summary_engineer": "Gasketed and brazed plate heat exchangers and dry coolers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "arrow",
+      "vendor_name": "Arrow Electronics",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.arrow.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes electronic components and enterprise IT.",
+      "summary_engineer": "Component distribution and enterprise computing distribution.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "avnet",
+      "vendor_name": "Avnet",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.avnet.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes electronic components.",
+      "summary_engineer": "Component distribution and design support.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "baltimore-aircoil",
+      "vendor_name": "Baltimore Aircoil Company",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://baltimoreaircoil.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes cooling towers and heat rejection equipment.",
+      "summary_engineer": "Cooling towers, closed-circuit coolers and adiabatic coolers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "bloom-energy",
+      "vendor_name": "Bloom Energy",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.bloomenergy.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes fuel cell systems that generate power on site.",
+      "summary_engineer": "Solid oxide fuel cell Energy Server systems for natural gas, biogas and hydrogen blends.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "carahsoft",
+      "vendor_name": "Carahsoft",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics"
+      ],
+      "official_url": "https://www.carahsoft.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Sells IT products to government agencies through public contracts.",
+      "summary_engineer": "Public sector distributor and contract holder. Contract numbers are not listed here; look them up per purchase.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "cdw",
+      "vendor_name": "CDW",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.cdw.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Resells IT hardware, software and services.",
+      "summary_engineer": "Multi-brand reseller for servers, networking and rack power. Check authorization by brand before quoting.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "coolit",
+      "vendor_name": "CoolIT Systems",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "CA",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.coolitsystems.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes liquid cooling units and cold plates for servers.",
+      "summary_engineer": "Row and in-rack liquid-to-liquid CDUs, manifolds and cold plates. Owned by Ecolab since July 2026; head office remains in Calgary.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "cummins",
+      "vendor_name": "Cummins",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.cummins.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes diesel and gas generator sets for backup power.",
+      "summary_engineer": "QSK95 and Centum QSK78 generator sets, transfer switches and paralleling controls.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "danfoss",
+      "vendor_name": "Danfoss",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DK",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.danfoss.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes valves, couplings, drives and compressors for cooling systems.",
+      "summary_engineer": "UQD couplings, hose, control valves, variable-speed drives and oil-free compressors.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "delta-electronics",
+      "vendor_name": "Delta Electronics",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "TW",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.deltaww.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes server power supplies, UPS systems and cooling equipment.",
+      "summary_engineer": "800 V DC in-row power racks, power shelves, UPS systems and CDUs.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "digikey",
+      "vendor_name": "DigiKey",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.digikey.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes electronic components with online stock and prices.",
+      "summary_engineer": "Connectors, power modules, sensors and protection parts in small quantities.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "eaton",
+      "vendor_name": "Eaton",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "IE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling",
+        "power_800v_ups",
+        "transformer_substation"
+      ],
+      "official_url": "https://www.eaton.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes UPS systems, switchgear, transformers and liquid cooling units.",
+      "summary_engineer": "9395 and 93PM UPS families, Cooper Power transformers, NeoCore solid-state transformer and the ROL and RAL CDUs that came with the Boyd thermal business.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "evapco",
+      "vendor_name": "EVAPCO",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.evapco.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes cooling towers and heat rejection equipment.",
+      "summary_engineer": "Cooling towers, closed-circuit coolers and dry and adiabatic coolers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "exxact",
+      "vendor_name": "Exxact",
+      "vendor_type": "EPC_INTEGRATOR",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack"
+      ],
+      "official_url": "https://www.exxactcorp.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Builds custom servers, clusters and racks.",
+      "summary_engineer": "System builder and rack integrator. Listed as an integrator because it builds complete systems.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "fluence",
+      "vendor_name": "Fluence",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://fluenceenergy.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes large battery storage systems.",
+      "summary_engineer": "Gridstack Pro and Smartstack battery systems with controls.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "fluke",
+      "vendor_name": "Fluke",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics"
+      ],
+      "official_url": "https://www.fluke.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes electrical test tools and power quality instruments.",
+      "summary_engineer": "1748 loggers, 1770 series analyzers and thermal imagers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "fs",
+      "vendor_name": "FS",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "CN",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "network_optics"
+      ],
+      "official_url": "https://www.fs.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Sells its own brand of optics, cables and switches online.",
+      "summary_engineer": "FS-branded transceivers, cable assemblies and switches. Listed as a maker because it sells its own brand. Registered office in Shenzhen.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "ge-vernova",
+      "vendor_name": "GE Vernova",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup",
+        "transformer_substation"
+      ],
+      "official_url": "https://www.gevernova.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes gas turbines, transformers and grid protection equipment.",
+      "summary_engineer": "LM2500 and LM6000 aeroderivative turbines, Multilin relays and high-voltage equipment.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "generac",
+      "vendor_name": "Generac",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.generac.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes backup generators and transfer switches.",
+      "summary_engineer": "Industrial diesel and gas generator sets, transfer switches and battery storage.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "graybar",
+      "vendor_name": "Graybar",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.graybar.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes electrical and network supplies.",
+      "summary_engineer": "Electrical distribution, cabling, busway and power equipment through local branches.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "gsa-advantage",
+      "vendor_name": "GSA Advantage!",
+      "vendor_type": "PUBLIC_CONTRACT",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "metering_acoustics",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.gsaadvantage.gov/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "The US government’s online catalog of contract prices.",
+      "summary_engineer": "Federal ordering site for GSA schedule items, useful as a public price source.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "hd-hyundai-electric",
+      "vendor_name": "HD Hyundai Electric",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "KR",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "transformer_substation"
+      ],
+      "official_url": "https://www.hd-hyundaielectric.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes large power transformers and switchgear.",
+      "summary_engineer": "Power transformers, shunt reactors, distribution transformers and gas-insulated switchgear.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "hitachi-energy",
+      "vendor_name": "Hitachi Energy",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "CH",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "transformer_substation"
+      ],
+      "official_url": "https://www.hitachienergy.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes power transformers and high-voltage grid equipment.",
+      "summary_engineer": "Substation, intertie and dry-type transformers, switchgear and grid automation.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "insight",
+      "vendor_name": "Insight Enterprises",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.insight.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Resells IT hardware, software and services.",
+      "summary_engineer": "Multi-brand reseller and integrator for servers and networking. Check authorization by brand before quoting.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "janitza",
+      "vendor_name": "Janitza",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics"
+      ],
+      "official_url": "https://www.janitza.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes power quality analyzers and energy meters.",
+      "summary_engineer": "UMG series power quality analyzers and energy meters.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "johnson-controls",
+      "vendor_name": "Johnson Controls",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "IE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.johnsoncontrols.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes chillers, air handlers and building controls.",
+      "summary_engineer": "YORK chillers, Silent-Aire cooling units and building automation. Registered in Ireland with its head office in Cork.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "kinetics-noise-control",
+      "vendor_name": "Kinetics Noise Control",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics"
+      ],
+      "official_url": "https://kineticsnoise.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes noise barriers, acoustic louvers and vibration isolators.",
+      "summary_engineer": "NOISEBLOCK barrier walls and enclosures, KCAC, KCPL and KCAL louvers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "motivair",
+      "vendor_name": "Motivair",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.motivaircorp.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes coolant distribution units and chillers for data centers.",
+      "summary_engineer": "MCDU in-rack and floor-mounted CDUs, chilled doors and chillers. Part of Schneider Electric.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "mouser",
+      "vendor_name": "Mouser Electronics",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.mouser.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes electronic components with online stock and prices.",
+      "summary_engineer": "Connectors, power modules, sensors and protection parts in small quantities.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "munters",
+      "vendor_name": "Munters",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "SE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.munters.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes data center cooling, evaporative cooling and humidity control equipment.",
+      "summary_engineer": "LCX liquid-to-liquid CDUs and Oasis indirect evaporative units.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "naspo-valuepoint",
+      "vendor_name": "NASPO ValuePoint",
+      "vendor_type": "PUBLIC_CONTRACT",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics"
+      ],
+      "official_url": "https://www.naspovaluepoint.org/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Cooperative contracts that US states can buy from.",
+      "summary_engineer": "Lead-state cooperative contracts; buying terms come from each state’s participating addendum.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "nvent",
+      "vendor_name": "nVent",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "GB",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "enclosure_floor",
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.nvent.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes enclosures, liquid cooling units and electrical protection products.",
+      "summary_engineer": "RackChiller CDUs, manifolds, HOFFMAN enclosures and leak detection. Principal executive office in London; registered in Ireland.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "omnia-partners",
+      "vendor_name": "OMNIA Partners",
+      "vendor_type": "PUBLIC_CONTRACT",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.omniapartners.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Cooperative purchasing contracts for public and private buyers.",
+      "summary_engineer": "Competitively bid cooperative contracts held by a lead public agency.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "omterra",
+      "vendor_name": "Omterra (formerly Siemens Energy)",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup",
+        "transformer_substation"
+      ],
+      "official_url": "https://www.omterra.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes transformers, gas turbines and high-voltage grid equipment.",
+      "summary_engineer": "GEAFOL dry-type and power transformers, gas turbines and high-voltage switchgear. Named Siemens Energy until December 2026.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "parker-hannifin",
+      "vendor_name": "Parker Hannifin",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.parker.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes couplings, hoses and fluid control parts used in liquid cooling loops.",
+      "summary_engineer": "OCP UQD and UQDB quick disconnects, hose, manifolds and valves.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "prolec-ge",
+      "vendor_name": "Prolec GE",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "MX",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "transformer_substation"
+      ],
+      "official_url": "https://www.prolec.energy/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes pad-mounted, substation and large power transformers.",
+      "summary_engineer": "Three-phase pad-mount, secondary substation and power transformers. Wholly owned by GE Vernova since February 2026; head office in Apodaca, Mexico.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "raritan",
+      "vendor_name": "Raritan",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics"
+      ],
+      "official_url": "https://www.raritan.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes metered and switched rack power strips.",
+      "summary_engineer": "PX4 intelligent rack PDUs, transfer switches and environmental sensors. A Legrand brand.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "rehlko",
+      "vendor_name": "Rehlko (formerly Kohler Energy)",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.rehlko.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes diesel generator sets for backup power.",
+      "summary_engineer": "KD Series diesel generator sets, transfer switches and paralleling controls.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "rolls-royce-mtu",
+      "vendor_name": "mtu (Rolls-Royce Power Systems)",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.mtu-solutions.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes diesel and gas generator sets for backup power.",
+      "summary_engineer": "Series 4000 generator sets and controls, sold under the mtu brand.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "server-technology",
+      "vendor_name": "Server Technology",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics"
+      ],
+      "official_url": "https://www.servertech.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes metered and switched rack power strips.",
+      "summary_engineer": "PRO4X rack PDUs with HDOT Cx outlets. A Legrand brand.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "serversupply",
+      "vendor_name": "ServerSupply",
+      "vendor_type": "SECONDARY_MARKET",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics"
+      ],
+      "official_url": "https://www.serversupply.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Sells new, used and refurbished server parts.",
+      "summary_engineer": "Independent reseller; its own site says it is not an authorized reseller for any maker. Check warranty and condition per item.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "shi",
+      "vendor_name": "SHI International",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.shi.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Resells IT hardware, software and services.",
+      "summary_engineer": "Multi-brand reseller and rack integrator. Check authorization by brand before quoting.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "siemens",
+      "vendor_name": "Siemens",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics",
+        "power_800v_ups",
+        "transformer_substation"
+      ],
+      "official_url": "https://www.siemens.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes switchgear, protection, metering and building controls.",
+      "summary_engineer": "Low- and medium-voltage switchgear, protection relays, power meters and building automation. Separate company from Omterra, the former Siemens Energy.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "solar-turbines",
+      "vendor_name": "Solar Turbines",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.solarturbines.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes mid-size gas turbines for on-site power.",
+      "summary_engineer": "Titan 130, 250 and 350 generator packages. A Caterpillar company.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "sourcewell",
+      "vendor_name": "Sourcewell",
+      "vendor_type": "PUBLIC_CONTRACT",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.sourcewell-mn.gov/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "A Minnesota public agency that runs cooperative contracts.",
+      "summary_engineer": "Competitively bid cooperative contracts for government and education buyers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "starline",
+      "vendor_name": "Starline",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://starlinepower.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes overhead track busway that feeds server racks.",
+      "summary_engineer": "Track Busway to 1,250 A in the published UL 857 table, plug-in units and circuit meters. A Legrand brand.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "staubli",
+      "vendor_name": "Stäubli",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "CH",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.staubli.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes dripless quick connectors used in server liquid cooling.",
+      "summary_engineer": "OCP UQD and UQDB couplings, plus electrical connectors.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "stulz",
+      "vendor_name": "STULZ",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.stulz.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes precision air conditioning and liquid cooling for data centers.",
+      "summary_engineer": "CyberCool CDU, CRAH and CRAC units, chillers and air handlers.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "td-synnex",
+      "vendor_name": "TD SYNNEX",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack",
+        "network_optics"
+      ],
+      "official_url": "https://www.tdsynnex.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes IT hardware and software to resellers.",
+      "summary_engineer": "Two-tier distribution; sells through resellers and not to end users.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "tesla-energy",
+      "vendor_name": "Tesla Energy",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "generation_backup"
+      ],
+      "official_url": "https://www.tesla.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes large battery storage systems.",
+      "summary_engineer": "Megapack battery storage. No product rows here: the maker’s page could not be read for checking.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "thinkmate",
+      "vendor_name": "Thinkmate",
+      "vendor_type": "EPC_INTEGRATOR",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "compute_rack"
+      ],
+      "official_url": "https://www.thinkmate.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Builds custom servers, storage and workstations to order.",
+      "summary_engineer": "System builder with an online configurator. Listed as an integrator because it builds complete systems.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "trane-technologies",
+      "vendor_name": "Trane Technologies",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "IE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "liquid_cooling"
+      ],
+      "official_url": "https://www.tranetechnologies.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes chillers, air handlers and liquid cooling for large buildings and data centers.",
+      "summary_engineer": "Trane chillers and LiquidStack CDUs. Global head office in Swords, Ireland.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "virginia-transformer",
+      "vendor_name": "Virginia Transformer",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "transformer_substation"
+      ],
+      "official_url": "https://www.vatransformer.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes made-to-order power transformers.",
+      "summary_engineer": "Liquid-filled and dry-type units for data center substations and unit substations.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    },
+    {
+      "vendor_id": "wesco",
+      "vendor_name": "Wesco",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "metering_acoustics",
+        "network_optics",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.wesco.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Distributes electrical, network and utility supplies.",
+      "summary_engineer": "Electrical, communications and utility product distribution.",
+      "verified_at_utc": "2026-12-30T17:43:30Z"
+    }
+  ]
+}

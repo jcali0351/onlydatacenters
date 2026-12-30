@@ -720,7 +720,7 @@
     if(!Array.isArray(sequence)||answer.length!==sequence.length||answer.some((a,i)=>a!==sequence[i]))return study.clue;
     s.research++;s.cash=roundM(s.cash-study.cost);s.xp+=100;
     s.news=study.done+" +"+study.gain+" EP.";
-    if(s.research===3){s.age="abundance";s.hold=0;s.suspended=false;s.heat=0;}
+    if(s.research===3){s.age="abundance";s.hold=0;s.suspended=false;s.heat=0;finishRace(s,s.region);}
     return "";
   }
   function milestones(s){
@@ -739,8 +739,70 @@
     s.news="Commissioning bonus. +"+funds(delta*2)+", +"+delta*100+" XP and +"+delta*10+" EP. Open R&D.";
     return true;
   }
+  // One independent race per playable save. Competitor scores are fictional.
+  function newRace(id){
+    return {rivals:Object.fromEntries(Object.keys(REGIONS).filter(n=>n!==id).map(n=>[n,0])),winner:"",finish:-1,finalEP:0};
+  }
+  function finishRace(s,id){
+    if(s.race.winner)return;
+    s.race.winner=id;s.race.finish=s.quarter;s.race.finalEP=engineering(s);
+  }
+  function raceStep(s){
+    if(s.race.winner)return;
+    const rivals=s.race.rivals;
+    let best=0,first="";
+    for(const id of Object.keys(rivals)){
+      // Stagger each research cycle. The bid changes the opposition's opening.
+      const n=REGIONS[id].seed+s.quarter*31+s.plan*5+REGIONS[s.region].seed;
+      const gain=(n%7===0?3:7+n%5);
+      const before=rivals[id];
+      rivals[id]=Math.min(100,before+gain);
+      if(rivals[id]===100&&gain/(100-before)>best){best=gain/(100-before);first=id;}
+    }
+    if(first){
+      for(const id of Object.keys(rivals))if(id!==first)rivals[id]=Math.min(99,rivals[id]);
+      finishRace(s,first);
+    }
+  }
+  function raceRows(s){
+    return Object.entries({...s.race.rivals,[s.region]:s.race.winner?s.race.finalEP:engineering(s)})
+      .sort(([a,x],[b,y])=>y-x||Number(b===s.region)-Number(a===s.region));
+  }
   function newDistrict(region="us"){
-    return {region,night:false,age:"growth",gridBuilt:false,hallBuilt:false,research:0,seenEnd:false,phase:"plan",plan:0,sites:[5,6],lots:Array(12).fill("home"),cash:0,heat:0,offers:[],quarter:0,crew:0,won:false,xp:0,guards:0,hold:0,hearings:0,parks:0,suspended:false,wagesPaid:0,incidents:0,events:[],news:"No bulldozers yet. Property values remain suspiciously high."};
+    return {region,race:newRace(region),night:false,age:"growth",gridBuilt:false,hallBuilt:false,research:0,seenEnd:false,phase:"plan",plan:0,sites:[5,6],lots:Array(12).fill("home"),cash:0,heat:0,offers:[],quarter:0,crew:0,won:false,xp:0,guards:0,hold:0,hearings:0,parks:0,suspended:false,wagesPaid:0,incidents:0,injuries:0,broken:[],events:[],news:"No bulldozers yet. Property values remain suspiciously high."};
+  }
+  // Quotes are for the first powered hall. Keep construction money separate
+  // from operating income and don't assume a particular council decision.
+  function campusQuote(s){
+    const {bids,sources,finance,region}=DISTRICTS[s.region],hall=bids[s.plan];
+    const defaultSource=sources[region.source].mw>=hall.mw?region.source:"gas";
+    const source=Object.hasOwn(sources,s.generation)?s.generation:defaultSource;
+    const plant=sources[source],reserve=plant.mw-hall.mw;
+    // The first two purchases predate all heat from demolition and hearings.
+    const land=roundM(s.sites.reduce((a,i)=>a+permitCost({region:s.region,heat:0},i),0));
+    const capital=roundM(land+plant.cost+hall.cost);
+    const offers=finance.slice(0,2).map(deal=>{
+      const balance=roundM(deal.cash-capital);
+      const net=roundM(hall.income*(100-deal.equity)/100-plant.op-deal.interest);
+      return {balance,net};
+    });
+    return {source,plant,hall,reserve,land,capital,offers};
+  }
+  function firstBuild(s){
+    const [a,b]=s.sites;
+    if(s.phase!=="town"||s.hallBuilt||s.gridBuilt||s.lots[a]!=="land"||s.lots[b]!=="land")return null;
+    const plan=campusQuote(s),amount=roundM(plan.plant.cost+plan.hall.cost);
+    const draft={...s,lots:[...s.lots]};
+    const reason=s.events.length?"Resolve the council hearing first.":boardMove(draft,plan.source,a)||boardMove(draft,"hall",b);
+    return {amount,reason,plan,draft:reason?null:draft};
+  }
+  // Simulate a single generator outage against the same pooled dispatch
+  // rule as the campaign. Never sell a parcel or change the player's save.
+  function gridTrial(s,source,trip){
+    const isolated=trip&&Object.hasOwn(DISTRICTS[s.region].sources,s.lots[source]);
+    const b=cityBook(isolated?{...s,lots:s.lots.map((k,i)=>i===source?"land":k)}:s);
+    const lost=cityBook(s).online-b.online;
+    return {supply:b.supply,live:b.live,dark:b.halls-b.online,lost,short:Math.max(0,b.used-b.supply)};
   }
   function cityBook(s){
     const {bids:BIDS,sources:SOURCES,finance:FINANCE}=DISTRICTS[s.region];
@@ -755,6 +817,33 @@
     const net=roundM(income-cost-due-wages);
     return {wages,bid,supply,used:halls*bid.mw,live:online*bid.mw,net,stake,due,cost:roundM(cost),income,
       cleared:12-count("home")-count("owned"),acquired:12-count("home"),halls,online};
+  }
+  // These stable slots are part of the save format, independent of graphics quality.
+  function streetscape(){
+    const sites=[];
+    for(const z of [-27,-9,9,27]){
+      for(const x of [-25.91,2.09])sites.push({x,z:z===-27?z+1.84:z-2.27,kind:"lamp"});
+      for(const x of [-23.74,-15.04,-3.22,3.94,15.14,23.68]){
+        const side=z===-27?1:z===27?-1:x>0?1:-1;
+        sites.push({x,z:z+side*1.79,kind:Math.abs(x)>22?"tree":Math.abs(x)>10?"rail":"hydrant"});
+      }
+    }
+    return sites;
+  }
+  const streetAssets=streetscape();
+  function damageStreet(s,index){
+    if(s.phase!=="town"||!streetAssets[index]||s.broken.includes(index)||s.events.length)return false;
+    s.broken.push(index);s.heat=Math.min(100,s.heat+2);
+    s.news=({lamp:"Streetlight down",tree:"Street tree uprooted",hydrant:"Hydrant broken",rail:"Roadside fence down"})[streetAssets[index].kind]+" · +2 heat. Repair in the town menu.";
+    return true;
+  }
+  function streetIncident(s){
+    if(s.phase!=="town"||s.events.length||s.hold||s.heat<5||s.age==="abundance")return false;
+    const cost=Math.min(s.cash,3);
+    s.cash=roundM(s.cash-cost);s.heat=Math.min(100,s.heat+31);s.xp-=350;
+    s.injuries++;s.hold=1;s.events.push("injury");
+    s.news="Work stopped after a bulldozer collision. −350 XP. "+funds(cost)+" paid in compensation.";
+    return true;
   }
   function cityResume(text,id="us"){
     const blank=newDistrict(id);
@@ -772,7 +861,22 @@
       if(typeof s.suspended!=="boolean"||!Number.isInteger(s.xp)||![0,2,4].includes(s.guards)||![0,1].includes(s.hold)||!Number.isInteger(s.hearings)||s.hearings<0||s.hearings>4||
         !Number.isInteger(s.parks)||s.parks<0||s.parks>s.hearings||!Number.isFinite(s.wagesPaid)||s.wagesPaid<0||
         !Number.isInteger(s.incidents)||s.incidents<0||typeof s.news!=="string"||!Array.isArray(s.events)||
-        s.events.length>1||s.events.includes("council")&&s.hearings===0||!s.events.every(k=>["council","loss","deescalate","assault","fatal"].includes(k)))return blank;
+        s.events.length>1||s.events.includes("council")&&s.hearings===0||!s.events.every(k=>["council","loss","deescalate","assault","fatal","injury"].includes(k)))return blank;
+      s.broken??=[];s.injuries??=0;
+      if(!s.race){
+        s.race=newRace(id);
+        if(s.age==="abundance")finishRace(s,id);
+      }
+      const race=s.race;
+      if(!race.rivals||Object.keys(race.rivals).length!==2||
+        Object.keys(REGIONS).filter(k=>k!==id).some(k=>!Number.isInteger(race.rivals[k])||race.rivals[k]<0||race.rivals[k]>100)||
+        !["",...Object.keys(REGIONS)].includes(race.winner)||!Number.isInteger(race.finish)||race.finish>s.quarter||
+        !Number.isInteger(race.finalEP)||race.finalEP<0||race.finalEP>engineering(s)||
+        (race.winner?race.finish<0||raceRows(s)[0][0]!==race.winner||raceRows(s)[0][1]!==100:race.finish!==-1||raceRows(s)[0][1]>=100))return blank;
+      if(!Array.isArray(s.broken)||s.broken.length>streetAssets.length||new Set(s.broken).size!==s.broken.length||
+         !s.broken.every(i=>Number.isInteger(i)&&i>=0&&i<streetAssets.length)||!Number.isSafeInteger(s.injuries)||s.injuries<0||
+         s.events.includes("injury")&&(!s.injuries||!s.hold))return blank;
+      if(!Object.hasOwn(DISTRICTS[id].sources,s.generation))delete s.generation;
       for(const [i,n] of [3,2,1].entries())if(s.offers.filter(o=>o.id===i).length>n)return blank;
       if(s.phase==="town"?!s.offers.length:s.offers.length||s.lots.some(l=>l!=="home"))return blank;
       return s;
@@ -797,6 +901,13 @@
       return "";
     }
     if(s.phase!=="town")return "Close the funding round first.";
+    if(action==="repair"){
+      if(!s.broken.length)return "No repairs needed.";
+      const cost=roundM(s.broken.length*.08);
+      if(!free&&s.cash<cost)return "Raise capital before repairing the streets.";
+      charge(cost);s.heat=Math.max(0,s.heat-s.broken.length);s.broken=[];
+      s.news="Street repairs completed.";return "";
+    }
     if(action==="hire"){
       if(s.suspended&&i)return "The investigation ends next quarter.";
       if(![0,2,4].includes(i))return "Choose a patrol size.";
@@ -811,7 +922,7 @@
       if(free){s.quarter++;s.wagesPaid=roundM(s.wagesPaid+book.wages);return "";}
       if(book.net<0&&s.cash+book.net<0)return "Raise capital or sell a building to cover this quarter.";
       s.cash=roundM(s.cash+book.net);s.quarter++;s.wagesPaid=roundM(s.wagesPaid+book.wages);
-      s.hold=0;s.suspended=false;s.xp+=book.online*5;return "";
+      s.hold=0;s.suspended=false;s.xp+=book.online*5;raceStep(s);return "";
     }
     if(!valid)return "Select a parcel in the district.";
     if(action==="buy"){
@@ -821,10 +932,16 @@
       charge(price);s.lots[i]="owned";s.xp+=15;return "";
     }
     if(action==="doze"){
+      if(s.hold)return "Demolition suspended until next quarter.";
       if(lot!=="owned")return lot==="home"?"Buy this parcel before demolition.":"There is no house to demolish here.";
       s.lots[i]="land";charge(0,9);s.xp+=35;
       if(!free&&book.cleared+1>=[2,5,8,11][s.hearings]){s.hearings++;s.events.push("council");}
       return "";
+    }
+    if(action==="dismantle"){
+      if(!SOURCES[lot]&&lot!=="hall")return "Select a building you operate.";
+      if(s.hold)return "Wait until permits resume.";
+      s.lots[i]="land";charge(0,6);return "";
     }
     if(action==="sell"){
       const cost=lot==="hall"?book.bid.cost:SOURCES[lot]?.cost;
@@ -953,6 +1070,13 @@
       THREE = await import(root() + "vendor/three.module.min.js");
       renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
     } catch { unavailable(); return; }
+    // All model requests are deferred until a scene actually needs an actor.
+    // The original local geometry stays visible while a model is loading.
+    let castReady;
+    async function castMember(id,seed=0){
+      castReady??=import(root()+"cast/actors.js").then(lib=>lib.company(THREE,id=>root()+"cast/"+id+".glb"));
+      return (await castReady).spawn(id,seed);
+    }
     if(!document.querySelector("#odc-campus-records")) {
       const browse=document.createElement("select");
       browse.setAttribute("aria-label","Load a catalogued AI campus");
@@ -3333,6 +3457,7 @@
     function stopInspect(){
       if(!benchView)return;
       cancelAnimationFrame(benchView.frame);
+      if(benchView.reference)bench.stage.remove(benchView.reference.body);
       benchView.resize.disconnect();bench.stage.remove(benchView.model.body);
       release(benchView.model.body);
       benchView=null;dirty=true;
@@ -3344,6 +3469,8 @@
       const bay=shift.stats.bays[shift.bay],issue=placementIssue(shift.stats,shift.bay,id,careerBudget(career));
       const dims=spec?spec.uHeight+"U · "+spec.kw+" kW":page[1];
       const cost=PARTS[id].cost;
+      const referenceNames={rack:"Populated rack",switch:"Network switch",psu:"Hot-swap power supply",server:"2U server",mainboard:"Dual-socket board",dimm:"ECC memory",ai_server:"Accelerator tray",gpu:"Passive accelerator",cdu:"Coolant distribution unit"};
+      const related={rack42:["rack"],rack48liq:["rack","cdu"],busway:["psu"],srv1u:["switch"],srv2u:["server","mainboard","dimm","psu"],srv4u:["server","psu"],srv8u:["ai_server","gpu","dimm"],cdu:["cdu"]};
       const outcome=issue||(spec?fmt(shift.stats.kw+spec.kw,1)+" / 40 kW in the hall · "+(bay.max-bay.used-spec.uHeight)+"U left in this rack.":fmt(careerBudget(career)-shift.stats.spent-cost)+" credits left after installation.");
       dialogCard(`<div class="lab">
         <div class="lab-bar">
@@ -3354,6 +3481,10 @@
         </div>
         <div class="lab-main">
           <div class="lab-plate">
+            <select class="lab-reference" aria-label="Equipment view">
+              <option value="">Exploded diagram</option>
+              ${related[id].map(key=>'<option value="'+key+'">Reference · '+referenceNames[key]+'</option>').join("")}
+            </select>
             <div class="lab-model" role="group" aria-label="3D model of ${page[0]}. Drag to turn it, or use the rotation buttons."></div>
             <div class="lab-tools">
               <button data-spin="-1" aria-label="Turn left">↶</button>
@@ -3389,6 +3520,10 @@
         if(benchView!==v)return;
         const size=host.getBoundingClientRect(),d=Math.max(1,Math.min(2,devicePixelRatio||1,1400/size.width));
         if(size.width<1||size.height<1)return;
+        if(v.reference){
+          fitPart(v.reference,v.spin,v.tilt,0,Math.round(size.width*d),Math.round(size.height*d),false);
+          return;
+        }
         fitPart(m,v.spin,v.tilt,v.open,Math.round(size.width*d),Math.round(size.height*d),false);
         const pts=[];
         m.anchors.forEach((p,i)=>{
@@ -3422,11 +3557,39 @@
         v.tilt=THREE.MathUtils.clamp(drag.b+(e.clientY-drag.y)*.008,-1.24,1.41);draw();
       };
       surface.onlostpointercapture=()=>drag=null;
+      const selector=eg(".lab-reference");
+      const swapReference=ref=>{
+        if(v.reference)bench.stage.remove(v.reference.body);
+        v.reference=ref;m.body.visible=!ref;
+        pins.forEach(p=>p.hidden=!!ref);range.disabled=!!ref;
+        host.setAttribute("aria-label","Rotate "+(ref?referenceNames[selector.value]:page[0])+" in 3D");
+        draw();
+      };
+      selector.onchange=async()=>{
+        const key=selector.value;
+        if(!key){swapReference(null);return;}
+        host.setAttribute("aria-busy","true");
+        try{
+          const ref=await castMember(key);
+          if(benchView!==v||selector.value!==key){ref.dispose();return;}
+          const mesh=ref.body.getObjectByProperty("isMesh",true);
+          const box=new THREE.Box3().setFromObject(mesh),size=box.getSize(new THREE.Vector3());
+          const scale=1.52/Math.max(size.x,size.y,size.z);
+          mesh.position.sub(box.getCenter(new THREE.Vector3())).multiplyScalar(scale);mesh.scale.multiplyScalar(scale);
+          const section=new THREE.Group(),body=new THREE.Group();
+          section.add(mesh);body.add(section);
+          v.tilt=key==="rack"||key==="cdu"?.21:key==="gpu"||key==="dimm"?.32:.81;
+          swapReference({body,sections:[section],axes:[new THREE.Vector3()]});
+        }catch{
+          if(benchView===v&&selector.value===key){selector.value="";swapReference(null);}
+        }finally{host.removeAttribute("aria-busy");}
+      };
       range.oninput=()=>move(+range.value/100);
       eg(".lab").addEventListener("click",event=>{
         const btn=event.target.closest("button");if(!btn)return;
         if(btn.dataset.spin){v.spin+=+btn.dataset.spin*Math.PI/6;draw();}
         if(btn.dataset.section!==undefined){
+          if(selector.value){selector.value="";swapReference(null);}
           v.part=+btn.dataset.section;
           rig.querySelectorAll("[data-section]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.section===v.part)));
           if(v.goal<.65){range.value=100;move(1);}
@@ -4027,6 +4190,19 @@
       return {root,head,torso,hips,legs,arms,textures,rankTag};
     }
     let operator=null;
+    let suit="morgan";
+    try{if(localStorage.getItem("odc.suit")==="leena")suit="leena";}catch{}
+    async function dressOperator(op,id){
+      const photo=root()+"cast/"+id+".jpg";
+      rig.style.setProperty("--portrait",'url("'+photo+'")');
+      try{
+        const actor=await castMember(id);
+        if(operator!==op||suit!==id){actor.dispose();return;}
+        op.actor?.dispose();
+        for(const part of op.root.children)if(!part.isMesh||!part.material.transparent)part.visible=false;
+        op.actor=actor;op.root.add(actor.body);renderer.shadowMap.needsUpdate=true;
+      }catch{ /* Keep the locally drawn engineer available offline. */ }
+    }
     function animateOperator(dt,moving){
       const s=shift,op=operator;
       op.root.visible=s.third;
@@ -4059,6 +4235,7 @@
       const wave=STILL?0:s.step?Math.abs(turn)*Math.sin((elapsed-s.step.start)*13):moving?Math.sin(s.walkCycle):Math.sin(phase*6*Math.PI)*step*.7;
       const bend=lower?.4*reach:0;
       const breath=STILL?0:Math.sin(elapsed*2.5);
+      op.actor?.pose(STILL?0:elapsed,!STILL&&(moving||s.step)?(held.has("ShiftLeft")||held.has("ShiftRight")?3.9:1.6):0,reach,-pitch);
       op.hips.position.y=.92+.026*Math.abs(wave)+.003*breath-bend*.18;
       op.torso.rotation.set(.047+.15*reach+bend,-.09*wave-.1*reach,.023*wave);
       op.head.rotation.set(-pitch*.58+.16*reach,.06*wave-.13*reach,.024*breath);
@@ -4205,6 +4382,7 @@
             <div class="eg-name"><h2></h2><button data-eng="rename" aria-label="Rename engineer">${careerIcon("pencil")}</button></div>
             <div class="eg-edit" hidden><input maxlength="22" aria-label="Engineer name" autocomplete="off" spellcheck="false"><button data-eng="applyName">Save</button></div>
             <strong>${st.title}</strong>
+            <button type="button" class="eg-suit" data-eng="suit">Switch to ${suit==="morgan"?"Leena · Commissioning":"Morgan · Site engineer"}</button>
             <div class="eg-level-line"><span>${xpText(st)}</span><span>${st.next?"Level "+(st.level+1):"Max level"}</span></div>
             <div class="eg-xp-track"><i style="width:${st.progress*100}%"></i></div>
           </div>
@@ -4517,10 +4695,12 @@
       if(!career.medals.includes(k)||!PATCHES[k])return;
       const required=PATCHES[k],n=required.length,links=Array(n).fill(-1);
       const order=required.map((_,i)=>i);
+      // Allow a straight-through link, but never give away the entire board.
       for(let j=n-1;j>0;j--){
-        const pick=Math.floor(Math.random()*j);
+        const pick=Math.floor(Math.random()*(j+1));
         [order[j],order[pick]]=[order[pick],order[j]];
       }
+      if(order.every((v,i)=>v===i))order.push(order.shift());
       const colors=["#ffb65c","#52e1ff","#91eda2","#fc8863","#e0edff"];
       const exit=fromCut?"viewCut":"patches";
       const socket=(left,id,port)=>{
@@ -4603,13 +4783,14 @@
       let drag=null,ignoreClick=false;
       box.addEventListener("pointerdown",e=>{
         const b=e.target.closest("button");
-        if(!b||b.disabled||done||e.button!==0)return;
-        ignoreClick=false;drag={b,x:e.clientX,y:e.clientY};
+        if(!b||b.disabled||done||drag||e.button!==0)return;
+        ignoreClick=false;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};
         box.setPointerCapture(e.pointerId);
       });
       box.addEventListener("pointermove",e=>{
-        if(!drag)return;
-        if(!wire&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+        if(!drag||drag.id!==e.pointerId)return;
+        if(!wire&&(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7||
+           drag.b.contains(document.elementFromPoint(e.clientX,e.clientY))))return;
         if(!wire){
           if(start)start.setAttribute("aria-pressed","false");
           start=null;select(drag.b);
@@ -4617,14 +4798,19 @@
         wire={x:e.clientX,y:e.clientY};draw();
       });
       box.addEventListener("pointerup",e=>{
-        if(!drag)return;
+        if(!drag||drag.id!==e.pointerId)return;
         const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-jack]");
         ignoreClick=true;
         if(!wire)select(drag.b);
         else if(target&&box.contains(target)&&target!==drag.b)select(target);
         wire=drag=null;draw();
       });
-      box.addEventListener("pointercancel",()=>{drag=wire=null;draw();});
+      const drop=e=>{
+        if(!drag||drag.id!==e.pointerId)return;
+        drag=wire=null;ignoreClick=true;draw();
+      };
+      box.addEventListener("pointercancel",drop);
+      box.addEventListener("lostpointercapture",drop);
       box.addEventListener("click",e=>{
         if(!ignoreClick||!e.detail)select(e.target.closest("[data-jack]"));
         ignoreClick=false;
@@ -4698,8 +4884,11 @@
       const view=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.45,480);
       const html=document.createElement("div");html.className="ee-hud";ui.append(html);
       const q=x=>html.querySelector(x);
+      const touchGPU=compactGPU||matchMedia("(pointer:coarse) and (max-width:1280px)").matches;
+      let needsDistrictFrame=true,lastDraw=-Infinity;
       let game=loadRegion(regionId),stored=true;
       let selected=game.sites[0],tool="doze",panel="",slot=0,paused=false,marked=-1;
+      let survey=false,streetTurn=0,streetDistance=1,streetBlend=0,blueprint=true;
       const saveCity=()=>{
         sessions.set(regionId,game);
         try{
@@ -4711,14 +4900,16 @@
       const sky=new THREE.Color(india?0xffe8bf:china?0xd9e7ec:0xd1eafa);
       view.background=sky;view.fog=new THREE.FogExp2(0xb3cfe6,.00108);
       const key=new THREE.DirectionalLight(india?0xffd39b:china?0xffe8c9:0xffe0ae,3.87);
-      key.position.set(-71,48,-33);view.add(key,key.target);key.castShadow=true;
-      key.shadow.mapSize.set(compactGPU?1536:3072,compactGPU?1536:3072);
+      key.position.set(-67,41,42);view.add(key,key.target);key.castShadow=true;
+      key.shadow.mapSize.setScalar(touchGPU?1024:2560);
       Object.assign(key.shadow.camera,{left:-61,right:61,bottom:-60,top:60,near:1,far:187});
       key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.035;key.shadow.bias=-.00027;
       view.add(new THREE.HemisphereLight(0xd1e2ff,0xe3d5bd,1.29));
       const rim=new THREE.DirectionalLight(0xb7e0ff,.616);rim.position.set(16,19,-30);view.add(rim);
       renderer.toneMappingExposure=1.02;shadow.needsUpdate=true;
-      const common=new THREE.MeshStandardMaterial({roughness:.84,metalness:.022,flatShading:true});
+      const common=new THREE.MeshStandardMaterial({roughness:.84,metalness:.022,flatShading:false});
+      // Reuse the studio's filtered sky for indirect light and glossy surfaces.
+      view.environment=envRT.texture;
       const kitGeo={B:new THREE.BoxGeometry(),T:new THREE.CylinderGeometry(.5,.5,1,10),
         C:new THREE.CylinderGeometry(.04,.5,1,9),S:new THREE.DodecahedronGeometry(.5,0),
         H:new THREE.CylinderGeometry(.37,.5,1,18)};
@@ -4740,7 +4931,11 @@
         function finish(cast=true){
           for(const [id,parts] of Object.entries(items)){
             const mesh=new THREE.InstancedMesh(kitGeo[id],foliageMats[id]||common,parts.length);
-            parts.forEach(([matrix,color],k)=>{mesh.setMatrixAt(k,matrix);tint.set(color);if(!foliageMats[id])tint.r+=2*finishType(color);mesh.setColorAt(k,tint);});
+            parts.forEach(([matrix,color],k)=>{
+              mesh.setMatrixAt(k,matrix);tint.set(color);
+              if(!foliageMats[id])tint.r+=2*(id==="K"||id==="U"?15:id==="V"?16:finishType(color));
+              mesh.setColorAt(k,tint);
+            });
             mesh.castShadow=cast&&id!=="D";mesh.receiveShadow=id!=="D";root.add(mesh);
           }
           return root;
@@ -4750,6 +4945,7 @@
       function discard(g){
         if(!g)return;
         g.traverse(m=>{
+          if(m.userData.castAsset){if(m.isSkinnedMesh)m.skeleton.dispose();return;}
           if(m.isInstancedMesh)m.dispose();
           if(m.material&&m.material!==common&&!Object.values(foliageMats).includes(m.material)){
             if(m.userData.ownsMap)m.material.map?.dispose();
@@ -4782,6 +4978,10 @@
       const turf=new Set([...lawn,0x779658,0xaf9c6a,0x6a9856,0xbf9a5d,0xb49d5d,0x91ac62,0x578e55,0x597f4b,0x609655,0x7eab64,0xb28858]);
       const shingles=new Set([...roof,0x38424a,0x596777,0x304f5b,0x835246,0xdcd0b4,0x43566a]);
       function finishType(c){
+        if(c===0x37576b)return 11; // paired windows
+        if(c===0x466373)return 12;
+        if(c===0x263b55)return 13; // front door
+        if(c===0xd7d2cd)return 14; // garage panels
         if(c===0xffe5af||c===0xffefba||c===0xffde95||c===0xffefbd||c===0xfff2b0)return 7;
         if(c===0xc33c2e||c===0xff6513)return 8;
         if(c===0x516a7e)return 9;
@@ -4803,11 +5003,59 @@
         return tex;
       })();
       const tide={value:0},sunset={value:0};
+      // XZ map position of the isolated generator, plus an active flag.
+      const isolatedSite={value:new THREE.Vector3(0,0,0)},lostHall={value:new THREE.Vector3(0,0,0)};
+      // The surface sheet is one optional download, shared by every block.
+      // Fall back to the procedural materials during loading or offline.
+      const hasSurface={value:0},atlas={value:surfaceMap},joinery={value:surfaceMap},hasTrim={value:0};
+      let released=false;
+      const trimSheet=new THREE.TextureLoader().load(root()+"district-joinery.webp",texture=>{
+        if(released){texture.dispose();return;}
+        texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+        texture.colorSpace=THREE.SRGBColorSpace;joinery.value=texture;hasTrim.value=1;
+        needsDistrictFrame=true;
+      },undefined,()=>{});
+      const sheet=new THREE.TextureLoader().load(root()+"district-surfaces.webp",texture=>{
+        if(released){texture.dispose();return;}
+        texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+        atlas.value=texture;hasSurface.value=1;needsDistrictFrame=true;
+      },undefined,()=>{});
+      const skyShell=new THREE.Mesh(new THREE.SphereGeometry(370,32,16),new THREE.ShaderMaterial({
+        side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{noiseMap:{value:surfaceMap},tide,sunset},
+        vertexShader:`varying vec3 ray;
+          void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader:`varying vec3 ray;uniform sampler2D noiseMap;uniform float tide,sunset;
+          float pattern(vec2 p){
+            float n=0.;float weight=.52;
+            for(int i=0;i<5;i++){
+              n+=texture2D(noiseMap,p/512.).r*weight;
+              p=mat2(1.64,-1.23,1.23,1.64)*p;weight*=.5;
+            }
+            return n;
+          }
+          void main(){
+            vec3 v=normalize(ray);
+            float h=max(0.,v.y),lobe=max(0.,dot(normalize(vec3(-.71,.48,-.33)),v));
+            vec2 uv=v.xz/(h+.072)*1.51+vec2(tide*.004,0.);
+            float clouds=smoothstep(.433,.688,pattern(uv))*smoothstep(0.,.18,h);
+            vec3 c=mix(vec3(1.19,1.12,1.01),vec3(.101,.342,.765),smoothstep(0.,.68,h));
+            c=mix(c,vec3(1.2,1.27,1.35),clouds*.74);
+            c+=vec3(1.,.76,.43)*(pow(lobe,7.)*.83+pow(lobe,390.)*3.);
+            c=mix(c,mix(vec3(.12,.135,.242),vec3(.004,.018,.054),smoothstep(.0,.55,h))+clouds*.022,sunset);
+            float mountain=pattern(vec2(10.*v.x,12.*v.z))*.17;
+            c=mix(c,vec3(.233,.333,.397)*(1.-.84*sunset),1.-smoothstep(mountain-.012,mountain+.004,v.y));
+            gl_FragColor=vec4(c,1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`
+      }));
+      skyShell.renderOrder=8;view.add(skyShell);
       const ambient=view.children.find(o=>o.isHemisphereLight);
       function lighting(dark){
         sunset.value=dark?1:0;
-        key.intensity=dark?.315:3.87;rim.intensity=dark?.144:.616;
-        ambient.intensity=dark?.26:1.29;
+        key.intensity=dark?.395:4.16;rim.intensity=dark?.151:.261;
+        common.envMapIntensity=dark?.045:.245;view.environmentIntensity=common.envMapIntensity;
+        ambient.intensity=dark?.24:.79;
         ambient.color.set(dark?0x799cd7:0xd1e2ff);
         ambient.groundColor.set(dark?0x516286:0xe3d5bd);
         key.color.set(dark?0x829cca:india?0xffd39b:china?0xffe8c9:0xffe0ae);
@@ -4818,18 +5066,29 @@
         for(const m of Object.values(foliageMats))if(m.emissive)m.emissiveIntensity=dark?.082:.661;
       }
       common.onBeforeCompile=shader=>{
+        shader.uniforms.isolatedSite=isolatedSite;shader.uniforms.lostHall=lostHall;
+        shader.uniforms.districtAtlas=atlas;shader.uniforms.hasSurface=hasSurface;
+        shader.uniforms.joinery=joinery;shader.uniforms.hasTrim=hasTrim;
         shader.uniforms.districtNoise={value:surfaceMap};shader.uniforms.tide=tide;shader.uniforms.sunset=sunset;
-        const vary="varying vec3 townP; varying vec3 townN; varying float townType;\n";
+        const vary="varying vec3 townP; varying vec3 townN; varying float townType; varying vec2 houseUV;\n";
         shader.vertexShader=vary+shader.vertexShader.replace("#include <color_vertex>",`
           #include <color_vertex>
           townType=floor(instanceColor.r*.5+.001);
+          houseUV=uv;
           vColor.r-=townType*2.;
           townP=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
           townN=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
         `);
         shader.fragmentShader=vary+`
-          uniform sampler2D districtNoise;
+          uniform sampler2D districtNoise,districtAtlas,joinery;
+          uniform float hasSurface,hasTrim;
+          vec3 districtSample(vec2 cell,vec2 uv){
+            vec2 repeatUV=fract(uv);
+            vec2 pos=.5*cell+.008+repeatUV*.484;
+            return textureGrad(districtAtlas,pos,dFdx(uv)*.484,dFdy(uv)*.484).rgb;
+          }
           uniform float tide,sunset;
+          uniform vec3 isolatedSite,lostHall;
           float grit(vec2 v){return texture2D(districtNoise,v/512.).r-.5;}
         `+shader.fragmentShader.replace("#include <color_fragment>",`
           #include <color_fragment>
@@ -4841,17 +5100,37 @@
           float mottled=grit(xy*1.48)*.5+grit(xy*.296)*.69+grit(xy*4.41)*.35;
           vec3 albedo=diffuseColor.rgb;vec3 townGlow=vec3(0.);
           albedo*=1.+fine*.155+mottled*.088;
+          if(townType>10.5&&townType<14.5&&hasTrim>.5){
+            bool windowPane=townType<12.5;
+            vec2 cell=vec2(mod(floor(townType+.5)-11.,2.),windowPane?1.:0.);
+            vec3 surface=texture2D(joinery,cell*.5+houseUV*.492+.004).rgb;
+            float inside=step(.045,min(min(houseUV.x,1.-houseUV.x),min(houseUV.y,1.-houseUV.y)));
+            float glassArea=inside*(windowPane?1.:townType<13.5?step(.7,houseUV.y):0.);
+            float keyLight=smoothstep(.13,.6,surface.r-surface.b)*glassArea;
+            vec3 reflection=reflect(normalize(p-cameraPosition),normalize(townN));
+            float canopy=grit(reflection.xz*11.)+.42*grit(reflection.xz*44.);
+            float cloud=smoothstep(-.09,.34,reflection.y+.33*canopy);
+            float fresnel=pow(1.-abs(dot(normalize(cameraPosition-p),normalize(townN))),3.);
+            vec3 reflections=mix(vec3(.017,.027,.028),vec3(.067,.144,.221),cloud);
+            townGlow=mix(reflections*(.495+.9*fresnel),surface*vec3(1.97,1.33,.63),sunset)*glassArea;
+            townGlow+=surface*(mix(.29,.022,sunset)+keyLight*sunset*2.3);
+            albedo=surface*mix(.93,.48,glassArea);
+          }
           if(townType>.5&&townType<1.5){
             float mow=sin((p.x+p.z*.095)*3.242);
             float moss=grit(xy*.43)+grit(xy*2.57)*.6;
             albedo*=vec3(.648,.604,.496)*(.89+fine*.68+mottled*.49+mow*.054);
             albedo+=vec3(.067,.031,.005)*moss;
+            vec3 lawnTile=districtSample(vec2(0.),p.xz*.63);
+            albedo*=mix(vec3(1.),clamp(vec3(dot(lawnTile,vec3(.8,1.64,.34))),.39,1.59),hasSurface);
           }else if(townType>1.5&&townType<2.5){
             vec2 lane=abs(mod(p.xz+vec2(14.,0.),vec2(28.,18.))-vec2(14.,9.));
             float streak=smoothstep(.0,.15,abs(abs(min(lane.x,lane.y)-.86)-.476));
             albedo=vec3(.056,.059,.061)*(.72+.28*streak+fine*.56+mottled*.24);
             float seam=abs(fract((p.x+p.z)*.155+grit(xy*2.41)*.009)-.5);
             albedo*=.68+.32*smoothstep(.0,.005,seam);
+            vec3 pitch=districtSample(vec2(1.),p.xz*.204);
+            albedo*=mix(vec3(1.),clamp(pitch*3.2,.45,1.76),hasSurface);
           }else if(townType>2.5&&townType<3.5){
             float row=p.y*7.62;
             vec2 tile=vec2((n.z>n.x?p.x:p.z)*2.98+floor(row)*.516,row);
@@ -4859,16 +5138,39 @@
             float wear=grit(floor(tile))*.31+fine*.29+mottled*.16;
             albedo*=.53+pattern+wear;
             albedo=mix(albedo,vec3(dot(albedo,vec3(.25,.65,.10))),.36);
+            vec2 course=vec2(n.z>n.x?p.x:p.z,p.y*1.75);
+            if(n.y>.99)course=p.xz;
+            albedo*=mix(vec3(1.),districtSample(vec2(0.,1.),course*vec2(.31,.429))*2.87,hasSurface);
           }else if(townType>3.5&&townType<4.5){
-            float sky=smoothstep(.34,.87,reflect(normalize(p-cameraPosition),townN).y);
-            albedo=vec3(.012,.022,.026)+vec3(.18,.223,.251)*(sky+.044+grit(facade*.756)*.11);
+            vec3 beam=reflect(normalize(p-cameraPosition),normalize(townN));
+            float sky=smoothstep(-.12,.31,beam.y);
+            float branches=smoothstep(-.21,.31,grit(beam.xz*21.)+.23*grit(beam.xz*58.));
+            float blinds=.68+.32*smoothstep(.03,.24,fract(p.y*15.));
+            albedo=vec3(.015,.027,.032)*blinds;
+            townGlow=(1.-sunset)*mix(vec3(.043,.078,.083)*branches,vec3(.15,.261,.357),sky)*.69;
           }else if(townType>4.5&&townType<5.5){
             float grooves=fract(facade.y*5.83);
             albedo*=.72+.245*smoothstep(.005,.16,grooves)+fine*.045;
             albedo=mix(albedo,vec3(dot(albedo,vec3(.245,.68,.075))),.38);
+            if(diffuseColor.r>diffuseColor.g*1.42){
+              vec3 brick=districtSample(vec2(1.,0.),facade*vec2(.64,.638));
+              albedo=mix(albedo,brick*brick*vec3(.97,.86,.81),hasSurface*.82);
+            }
+            albedo*=.72+.28*smoothstep(.2,1.26,p.y);
           }else if(townType>5.5&&townType<6.5){
             float waves=grit(p.xz*vec2(1.86,7.88)+tide*.33)+grit(p.xz*vec2(.64,3.03)-tide*.19);
             albedo=vec3(.023,.095,.109)+vec3(.032,.075,.094)*waves+vec3(.08,.071,.046)*smoothstep(.59,.73,waves);
+          }
+          // Automotive glass reflects the sky even when the houses are lit.
+          if(abs(townType-16.)<.2){
+            vec3 face=normalize(townN),eye=normalize(p-cameraPosition);
+            vec3 ray=reflect(eye,face);
+            float edge=pow(1.-min(1.,abs(dot(face,eye))),3.);
+            float copse=.24*grit(ray.xz*15.)+.13*grit(ray.xz*49.);
+            float sky=smoothstep(.27,.83,ray.y+copse);
+            vec3 tint=mix(vec3(.018,.03,.034),vec3(.143,.217,.275),sky);
+            townGlow=tint*(.48+edge*.92)*(1.-sunset*.91);
+            albedo=vec3(.009,.019,.024);
           }
           if(sunset>.5){
             if(abs(townType-4.)<.2){
@@ -4883,12 +5185,33 @@
             if(p.y<2.56){
               vec2 lights=mod(p.xz-vec2(2.09,7.45)+vec2(14.,9.),vec2(28.,18.))-vec2(14.,9.);
               float dist=dot(lights,lights);
-              townGlow+=albedo*vec3(3.75,1.76,.724)*exp(-dist*.121);
+              float receiver=max(0.,townN.y*.67+.33)*(1.-smoothstep(.65,2.56,p.y));
+              townGlow+=albedo*vec3(3.75,1.76,.724)*exp(-dist*.121)*receiver;
               vec2 porch=mod(p.xz-vec2(6.4,2.99)+vec2(7.,9.),vec2(14.,18.))-vec2(7.,9.);
-              townGlow+=albedo*vec3(1.31,.564,.189)*exp(-dot(porch,porch)*.296);
+              townGlow+=albedo*vec3(1.31,.564,.189)*exp(-dot(porch,porch)*.296)*receiver;
+            }
+          }
+          if(isolatedSite.z>.5){
+            vec2 site=abs(p.xz-isolatedSite.xy),hall=abs(p.xz-lostHall.xy);
+            bool isolated=site.x<5.91&&site.y<6.64;
+            if(isolated||(lostHall.z>.5&&hall.x<5.91&&hall.y<6.64)){
+              albedo=mix(albedo,vec3(dot(albedo,vec3(.21,.72,.07))),.72)*.4;
+              townGlow=vec3(0.);
+              if(isolated&&min(5.91-site.x,6.64-site.y)<.169)townGlow=vec3(.84,.099,.021);
             }
           }
           diffuseColor.rgb=max(albedo,vec3(.002));
+        `).replace("#include <roughnessmap_fragment>",`
+          #include <roughnessmap_fragment>
+          if(abs(townType-4.)<.25||townType>10.5)roughnessFactor=.21;
+          if(abs(townType-3.)<.25)roughnessFactor=.77;
+          if(abs(townType-6.)<.25)roughnessFactor=.25;
+          if(abs(townType-15.)<.25)roughnessFactor=.29;
+        `).replace("#include <aomap_fragment>",`
+          #include <aomap_fragment>
+          float bounce=.595+.405*smoothstep(.04,2.25,townP.y);
+          reflectedLight.indirectDiffuse*=bounce;
+          reflectedLight.indirectSpecular*=bounce;
         `).replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n totalEmissiveRadiance+=townGlow;");
       };
       // Each crown is a group of individually tilted, irregular sprays of
@@ -4997,7 +5320,7 @@
       }
       // Depth-aware contact shadows in screen space, with a filmic shoulder
       // to hold the bright roof edges and the shaded side of each street.
-      const grade=canGrade&&!compactGPU?new THREE.WebGLRenderTarget(1,1,{
+      const grade=canGrade&&!touchGPU?new THREE.WebGLRenderTarget(1,1,{
         type:THREE.HalfFloatType,samples:Math.min(2,renderer.capabilities.maxSamples),
         depthTexture:new THREE.DepthTexture(1,1,THREE.UnsignedIntType)
       }):null;
@@ -5046,6 +5369,8 @@
       });
       const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),filter);board.add(quad);
       function drawDistrict(){
+        skyShell.position.copy(cam.position);skyShell.visible=!film;
+        filter.uniforms.sense.value=game.night&&!film?1.27:1.;
         if(!grade){renderer.render(view,cam);return;}
         const w=canvas.width,h=canvas.height;
         if(grade.width!==w||grade.height!==h){
@@ -5054,16 +5379,71 @@
         renderer.setRenderTarget(grade);renderer.render(view,cam);renderer.setRenderTarget(null);
         renderer.render(board,frameCamera);
       }
-      function sedan(m,x,z,color,scale=1){
-        const b=(c,a,y,d,w,h,l)=>m.box(c,x+a*scale,y*scale,z+d*scale,w*scale,h*scale,l*scale);
-        b(color,0,.46,0,1.52,.51,3.03);b(0x243d50,0,.82,.13,1.31,.41,1.77);
-        b(color,0,1.043,.145,1.29,.12,1.51);
+      // Sweep bevelled transverse sections into a hood, cabin and trunk.
+      // The topology is shared by all parked cars and moving traffic.
+      function coachwork(rows){
+        const xyz=[],indices=[];
+        for(const [z,w,lo,hi,top] of rows){
+          const h=hi-lo;
+          for(const [x,y] of [[-.82,0],[.82,0],[.965,.081],[1,.28],[1,.56],[.978,.78],[top,.94],[top*.72,.99],[0,1],[-top*.72,.99],[-top,.94],[-.978,.78],[-1,.56],[-1,.28],[-.965,.081]])xyz.push(x*w,lo+h*y,z);
+        }
+        const end=(rows.length-1)*15;
+        for(let i=0;i<15;i++){
+          const j=(i+1)%15;
+          for(let ring=0;ring<end;ring+=15)indices.push(ring+i,ring+j,ring+j+15,ring+i,ring+j+15,ring+i+15);
+          if(i>0&&i<14)indices.push(0,j,i,end,end+i,end+j);
+        }
+        const geo=new THREE.BufferGeometry();
+        geo.setAttribute("position",new THREE.Float32BufferAttribute(xyz,3));geo.setIndex(indices);geo.computeVertexNormals();return geo;
+      }
+      kitGeo.K=coachwork([[-2.024,.49,.26,.644,.77],[-1.981,.717,.216,.701,.74],[-1.856,.819,.2,.744,.82],[-1.389,.85,.194,.841,.821],
+        [-.991,.849,.191,.872,.834],[.158,.858,.186,.902,.79],[.966,.86,.193,.932,.74],[1.565,.849,.203,.944,.821],
+        [1.852,.795,.199,.927,.778],[1.936,.677,.235,.883,.84],[1.964,.51,.265,.799,.84]]);
+      kitGeo.V=coachwork([[-1.104,.672,.798,.84,.89],[-.902,.734,.799,.962,.91],[-.423,.713,.795,1.297,.866],
+        [-.23,.704,.799,1.372,.844],[.28,.705,.825,1.411,.85],[.631,.719,.873,1.384,.846],
+        [.77,.721,.875,1.326,.82],[1.44,.681,.875,.917,.88]]);
+      kitGeo.U=coachwork([[-.47,.551,1.26,1.304,.85],[-.297,.615,1.315,1.389,.922],[.04,.634,1.363,1.431,.9],
+        [.46,.636,1.35,1.427,.891],[.69,.61,1.317,1.399,.885],[.846,.552,1.259,1.31,.88]]);
+      kitGeo.W=new THREE.CylinderGeometry(.5,.5,1,24);
+      function sedan(m,x,z,color,scale=1,base=0){
+        const part=(id,c,u,y,v,w,h,d,r=0,a=0)=>m.shape(id,c,x+u*scale,base+y*scale,z+v*scale,w*scale,h*scale,d*scale,0,r,a);
+        const b=(...args)=>part("B",...args);
+        const carbon=0x151c24,chrome=0xa9b0b4;
+        part("D",0xffffff,0,.018,0,2.84,1,5.23);
+        part("K",color,0,0,0,1,1,1);
+        part("V",0x182b37,0,0,0,1,1,1);
+        part("U",color,0,0,0,1,1,1);
+        b(carbon,0,.424,-2.017,.918,.244,.052);
+        b(carbon,0,.33,1.948,1.251,.11,.035);
+        b(carbon,0,.572,1.965,.587,.179,.027);
+        b(0xe9e6d7,0,.572,1.985,.415,.114,.018);
+        for(let j=0;j<6;j++)b(0x333e4f,(j-2.5)*.053,.571,1.997,.026,.062,.009);
+        b(chrome,0,.697,1.972,1.111,.018,.032);
+        b(carbon,0,.772,1.96,1.193,.018,.023);
+        b(chrome,0,.745,1.984,.09,.033,.015);
+        b(0x770c12,0,.957,1.387,.4,.035,.07);
+        b(carbon,0,1.289,.825,1.147,.024,.066);
+        b(0x35373e,0,1.44,.491,.038,.097,.112);
         for(const d of [-1,1]){
-          b(color,.66*d,.868,.17,.07,.46,.094);
-          b(0xffefba,.482*d,.5,-1.524,.34,.155,.066);b(0xc33c2e,.505*d,.51,1.519,.29,.149,.056);
+          b(carbon,.717*d,1.106,.112,.034,.483,.081,d*.14);
+          b(color,.662*d,1.109,-.702,.046,.063,.87,0,-.619);
+          b(color,.673*d,1.135,1.087,.085,.136,.866,0,.604);
+          b(chrome,.752*d,.881,.09,.026,.018,2.18);
+          b(color,.812*d,.957,-.771,.245,.089,.159);
+          b(0xffefba,.573*d,.567,-1.981,.346,.084,.068);
+          b(0x481821,.558*d,.662,1.921,.423,.128,.084);
+          b(0xad1215,.553*d,.676,1.967,.404,.085,.022);
+          b(0xff7564,.553*d,.704,1.98,.389,.013,.01);
+          b(0xd3d9dd,.426*d,.658,1.98,.101,.021,.01);
+          b(0x891819,.659*d,.429,1.931,.157,.024,.034);
+          b(0x344051,.577*d,.273,1.919,.204,.049,.061);
           for(const t of [-1,1]){
-            m.shape("T",0x1b242b,x+d*.719*scale,.293*scale,z+t*.955*scale,.557*scale,.168*scale,.557*scale,0,Math.PI/2);
-            m.shape("T",0xb9b9ab,x+d*.81*scale,.294*scale,z+t*.955*scale,.297*scale,.04*scale,.297*scale,0,Math.PI/2);
+            const v=t*1.242;
+            part("W",0x121419,.794*d,.333,v,.666,.188,.666,Math.PI/2);
+            part("W",0x444951,.894*d,.333,v,.435,.017,.435,Math.PI/2);
+            part("W",chrome,.905*d,.333,v,.24,.006,.24,Math.PI/2);
+            b(chrome,.855*d,.735,t*.443+.341,.022,.024,.185);
+            if(base>.12)for(let j=0;j<5;j++)b(chrome,.911*d,.333,v,.012,.386,.032,0,Math.PI*j/5);
           }
         }
       }
@@ -5187,6 +5567,7 @@
               b(0xe6e6cf,x+sign*2.32,.054,z+a,.742,.012,.216);
               b(0xe6e6cf,x+a,.054,z+sign*2.35,.222,.012,.719);
             }
+            if((x===-28||x===0)&&Math.abs(z)<=27)continue;
             t("T",0x2a3b4c,x+2.09,1.38,z-2.27,.069,2.7,.069);
             b(0x495361,x+2.09,2.76,z-1.944,.118,.103,.79);
             b(0xffe5af,x+2.09,2.716,z-1.55,.209,.109,.38);
@@ -5276,7 +5657,7 @@
         const trim=china?0x8f392f:0xf6ebd7,cap=china?[0x38424a,0x596777,0x304f5b,0x835246][Math.floor(r()*4)]:0xdcd0b4;
         const floors=china?(r()>.24?2:1):1+Math.floor(2*r()),h=floors*2.51+.38;
         b(china?0x779658:0xaf9c6a,0,.158,0,11.84,.061,13.27);
-        t("D",0xffffff,0,.244,-.53,16.39,1,12.73);
+        t("D",0xffffff,0,.189,-.53,15.02,1,12.73);
         b(0xcabb9e,0,.202,3.911,10.812,.067,5.12);
         b(0x82786b,0,.256,-.96,9.229,.194,7.48);
         b(plaster,0,h*.5+.161,-.96,8.905,h,7.075);
@@ -5285,11 +5666,15 @@
           const y=1.681+2.51*k;
           for(let j=-2;j<=2;j++){
             const a=j*1.696;
-            b(trim,a,y,2.626,1.188,1.467,.149);
-            b(glass,a,y,2.704,.979,1.223,.084);
+            if(j===0&&k===0)continue;
+            b(j%2?0x37576b:0x466373,a,y,2.59,1.062,1.335,.024);
+            for(const side of [-1,1]){
+              b(trim,a+side*.563,y,2.629,.073,1.388,.128);
+              b(trim,a,y+side*.702,2.632,1.199,.085,.162);
+            }
             if(detail){
-              b(ivory,a,y,2.765,.064,1.245,.059);
-              b(ivory,a,y,2.779,.978,.072,.061);
+              b(ivory,a,y-.742,2.712,1.313,.067,.257);
+              b(trim,a,y+.762,2.786,1.455,.099,.461);
             }
           }
           for(const side of [-1,1]){
@@ -5306,7 +5691,8 @@
           }
         }
         b(trim,0,1.407,2.832,1.557,2.312,.256);
-        b(0x704234,0,1.407,2.989,1.268,2.077,.113);
+        b(0x263b55,0,1.407,2.977,1.268,2.077,.034);
+        for(const side of [-1,1])b(trim,side*.675,1.407,3.007,.086,2.173,.163);
         for(const d of [-1,1]){
           b(plaster,d*5.712,.738,-1.557,.18,1.054,10.173);
           b(plaster,d*3.65,.677,5.619,4.169,.815,.189);
@@ -5396,7 +5782,7 @@
         const style=Math.floor(rand()*5),tall=rand()>.54,h=tall?4.6:2.76,base=.23,x=-1.025;
         const plaster=0xf5eed7,green=0x325648;
         b(pick(lawn),0,.155,0,11.84,.06,13.27);
-        t("D",0xffffff,-.45,.224,-.23,15.782,1,11.672);
+        t("D",0xffffff,-.45,.186,-.23,13.852,1,11.672);
         b(0xc9c2af,3.32,.193,4,3.206,.035,5.23);
         b(0xd8cfbc,-1.12,.197,4.66,1.025,.049,4);
         b(0x8f9184,x,.351,-.435,6.487,.359,5.842);
@@ -5430,8 +5816,8 @@
             const at=x+d*1.511;
             b(color,at,top+.531,1.365,1.494,1.29,1.58);
             b(plaster,at,top+.565,2.181,.972,.962,.126);
-            b(glass,at,top+.565,2.263,.859,.839,.092);
-            b(plaster,at,top+.565,2.329,.054,.871,.064);
+            b(0x37576b,at,top+.565,2.263,.859,.839,.092);
+            b(plaster,at,top+.125,2.301,1.04,.052,.181);
             peak(at,top+1.152,1.423,1.526,1.566,.527,color);
           }
         }else{
@@ -5476,30 +5862,56 @@
         }
         b(color,3.49,1.478,-.137,3.129,2.578,5.018);
         peak(3.495,2.782,-.11,3.2,5.13,.965,color);
-        b(0xe9e4d5,3.48,1.327,2.406,2.716,2.27,.099);
-        for(let j=0;j<5;j++)b(0xbebbaa,3.48,.374+j*.38,2.469,2.652,.027,.044);
+        b(0x655f57,3.48,1.327,2.406,2.82,2.32,.099);
+        b(0xd7d2cd,3.48,1.327,2.458,2.716,2.27,.031);
+        b(0xf2eadc,3.48,2.551,2.466,2.934,.129,.128);
         for(const side of [-1,1]){
-          b(glass,3.48+side*.624,2.052,2.476,1.074,.286,.05);
-          b(0xe8ddbc,-1.05+side*.956,1.674,3.477,.156,2.682,.15);
+          b(0xf2eadc,3.48+side*1.392,1.334,2.466,.102,2.34,.12);
+          b(0xe8ddbc,-1.05+side*.956,1.49,3.477,.127,2.213,.127);
+          b(0xb3765b,-1.05+side*.956,.722,3.477,.292,.662,.29);
+          for(const y of [1.06,2.496])b(plaster,-1.05+side*.956,y,3.477,.302,.071,.3);
           b(plaster,x+side*3.096,h/2+base,2.454,.168,h,.16);
         }
         b(0xb9ad94,-1.042,.301,3.221,2.249,.35,1.458);
-        b(plaster,-1.034,1.448,2.486,1.356,2.226,.081);
-        b(pick([0xa53924,0x255249,0x234669,0x823628]),-1.034,1.384,2.558,1.087,2.128,.096);
-        b(0xffde95,-1.034,1.871,2.653,.73,.553,.05);
+        b(0xb1aca2,-1.042,.29,4.014,1.811,.191,.301);
+        b(0xccbfae,-1.042,.266,4.243,1.794,.09,.243);
+        b(plaster,-1.034,1.475,2.486,1.194,2.148,.081);
+        b(0x263b55,-1.034,1.475,2.554,.988,2.013,.072);
+        b(0x363228,-1.034,.485,2.892,.767,.021,.442);
+        b(0xbea376,-1.034,.497,2.892,.725,.012,.405);
+        for(const side of [-1,1]){
+          const sx=-1.034+side*.709;
+          b(coal,sx,1.965,2.511,.101,.256,.126);
+          t("T",game.night?0xffefba:0xf6e6c1,sx,1.952,2.61,.122,.195,.122);
+          for(const y of [1.839,2.064])b(0x383732,sx,y,2.61,.142,.043,.152);
+          t("C",0x332f2d,sx,2.116,2.61,.216,.116,.216);
+        }
         b(cap,-1.034,2.673,3.109,2.632,.214,1.843,0,0,.153);
+        if(detail){
+          b(plaster,-1.034,2.549,4.006,2.729,.119,.082);
+          for(let j=0;j<12;j++)b(0xd2c9b5,-2.29+j*.219,2.51,3.735,.072,.085,.506);
+          const eave=h+base;
+          for(const sx of [-4.04,2.012]){
+            t("T",0xaca79b,sx,eave*.5,2.559,.088,eave-.21,.088);
+            for(const dy of [.405,eave-.239])b(0x827d78,sx,dy,2.583,.099,.043,.093);
+          }
+          for(let j=0;j<10;j++)b(0x857964,4.576,.217,3.09+j*.337,.012,.006,.291);
+        }
         for(const dy of tall?[1.61,3.807]:[1.696]){
           for(const a of [-2.05,2.05]){
-            b(plaster,x+a,dy,2.469,1.563,1.286,.149);
-            b(glass,x+a,dy,2.566,1.29,1.043,.08);
-            b(plaster,x+a,dy,2.618,1.305,.063,.072);
-            b(plaster,x+a,dy,2.62,.065,1.045,.072);
-            if(detail)for(const side of [-1,1])b(green,x+a+side*.873,dy,2.522,.271,1.281,.127);
+            for(const j of [-1,1])b(plaster,x+a+j*.731,dy,2.509,.067,1.351,.15);
+            b(dy>2||a<0?0x466373:0x37576b,x+a,dy,2.467,1.428,1.284,.027);
+            b(0xdbd4c8,x+a,dy-.668,2.549,1.614,.087,.239);
+            b(0xf5f1e7,x+a,dy+.671,2.52,1.633,.069,.168);
+            if(detail)for(const side of [-1,1]){
+              const sx=x+a+side*.872;
+              b(green,sx,dy,2.512,.233,1.281,.082);
+              for(let j=-7;j<=7;j++)b(0x374a43,sx,dy+j*.073,2.56,.189,.025,.017,0,0,.34);
+            }
           }
           for(const dir of [-1,1])for(const z of [-1.816,.529]){
             b(plaster,x+dir*3.178,dy,z,.121,1.286,1.464);
-            b(glass,x+dir*3.26,dy,z,.076,1.046,1.263);
-            b(ivory,x+dir*3.31,dy,z,.065,1.068,.072);
+            b(0x37576b,x+dir*3.26,dy,z,.076,1.166,1.354);
           }
         }
         for(let j=0;j<4;j++)t("S",j%2?0x397141:0x55934f,-3.997+j*.664,.574,2.976,.895,.935,.75,rand());
@@ -5507,16 +5919,18 @@
         b(0xe8d8b4,0,.712,-6.418,11.79,1.069,.122);
         for(const sx of [-5.17,4.6])tree(m,cx+sx,cz-4.94,rand()*2.8+3.54,rand);
         if(rand()>.24)tree(m,cx-4.42,cz+4.91,3.737+rand()*1.645,rand);
-        if(rand()>.31)sedan(m,cx+3.36,cz+4.685,pick([0x339395,0xb74938,0x344c69,0x94a29e,ivory,0xeab848]),.885);
+        if(rand()>.31)sedan(m,cx+3.36,cz+4.685,pick([0x526873,0x87392f,0x344c69,0x94a29e,ivory,0x776c65]),.89,.217);
         if(detail){
           for(let j=0;j<12;j++)b(0xf2e8d7,-5.893,.734,-6.422+j*.703,.155,1.166,.137);
-          b(0x926942,.296,.625,6.136,.108,.947,.11);b(0x2b5362,.296,1.112,6.136,.504,.327,.481);b(0xe14724,.542,1.353,6.2,.05,.245,.12);
+          b(0x886950,.339,.625,6.136,.074,.882,.074);
+          b(0x373a3b,.339,1.093,6.136,.237,.174,.359);b(0xb34238,.462,1.166,6.2,.017,.127,.056);
+          t("T",0x414141,.339,1.148,6.136,.222,.359,.126,0,0,Math.PI/2);
           for(let j=0;j<5;j++)b(0xbfa88f,3.335,.23,2.793+j*.842,3.009,.019,.022);
           for(let j=0;j<10;j++)t("S",j%2?0xed915b:ivory,-3.829+rand()*1.848,.896+rand()*.184,3.298,.192,.205,.19);
         }
       }
-      function parcel(i,animate=false){
-        const {x,z}=lots[i],type=game.lots[i],r=seededRand(region.seed+288+i*101);
+      function parcel(i,animate=false,proposal=null){
+        const {x,z}=lots[i],type=proposal||game.lots[i],r=seededRand(region.seed+288+i*101);
         discard(lotObjects[i]);
         for(const arr of [turners,haze,rises])for(let j=arr.length-1;j>=0;j--)if(arr[j].i===i)arr.splice(j,1);
         const m=model(view,x,0,z),b=m.box;
@@ -5549,6 +5963,8 @@
         }
         lotObjects[i]=m.finish();shadow.needsUpdate=true;
       }
+      // Raised service walks, breaker cabinets and ringed condenser fans.
+      // Use the parcel's hardware instances so this adds no per-fan draw calls.
       function factory(m,i,type){
         const b=m.box,t=m.shape;
         const pad=0x949fa2,light=0xd9e3df,steel=0x647887;
@@ -5558,12 +5974,64 @@
           b(steel,side*5.716,.819,0,.075,.074,12.66);
           for(let k=0;k<18;k++)b(steel,side*5.706,.71,-6.06+k*.708,.06,.732,.065);
         }
+        const graphite=0x334655,alloy=0xaab7bd;
+        const hall=type==="hall";
+        function railing(x,y,z,w){
+          const n=Math.max(2,Math.ceil(w/.93));
+          for(let j=0;j<=n;j++)b(brass,x-w*.5+j*w/n,y+.248,z,.031,.5,.031);
+          for(const h of [.235,.479])b(brass,x,y+h,z,w,.032,.032);
+        }
+        function utilityBay(){
+          // Site incomer. The disconnect and its three bushings are visible from the street.
+          const x=4.15,z=4.92;
+          b(graphite,x,.47,z,2.17,.173,1.826);
+          b(steel,x,1.02,z,1.52,1,1.153);
+          for(let j=-5;j<=5;j++)b(alloy,x+.118*j,1.051,z+.56,.044,.698,.248);
+          for(let j=-1;j<=1;j++){
+            t("T",coal,x+j*.466,1.775,z,.114,.546,.114);
+            for(let k=0;k<4;k++)t("T",0x7f6254,x+j*.466,1.646+.097*k,z,.17,.045,.17);
+            b(brass,x+j*.466,2.023,z-.294,.041,.045,.62);
+          }
+          b(light,x+1.071,1.13,z,.489,1.307,1.079);
+          b(graphite,x+1.072,1.428,z+.554,.293,.264,.034);
+          b(brass,x+1.075,1.457,z+.586,.172,.075,.029);
+          railing(x+.058,.385,6.047,2.696);
+        }
+        if(hall||type==="gas")utilityBay();
         function shed(x,z,w,d,h,c){
           b(0xb8c8cd,x,.37+h*.5,z,w,h,d);b(light,x,.391+h,z,w+.19,.15,d+.2);
           b(c,x,h+.154,z,w+.07,.312,d+.09);
           for(let k=0;k<9;k++)b(steel,x-w*.472+k*w*.118,h*.5+.266,z+d*.504,.058,h-.38,.096);
           b(navy,x,.812,z+d*.52,w*.26,1.257,.132);
           for(let k=0;k<4;k++)b(glass,x-w*.389+k*w*.258,h-.535,z+d*.51,w*.145,.461,.132);
+          // Shadow gaps and external air intakes break up the metal facade.
+          b(graphite,x,.534,z+d*.5,w,.285,.096);
+          b(steel,x,h+.343,z+d*.5,w+.098,.068,.126);
+          b(alloy,x,1.605,z+d*.5+.242,w*.317,.096,.581);
+          for(let k=0;k<8;k++)b(steel,x,.676+k*.109,z+d*.52+.07,w*.224,.021,.017);
+          for(const s of [-1,1]){
+            const side=x+s*w*.5;
+            for(let k=0;k<7;k++){
+              const at=z-d*.439+d*k*.146;
+              b(alloy,side,h*.5+.205,at,.111,h-.418,.062);
+              if(!k||k===6)continue;
+              b(graphite,side+s*.043,h-.89,at-.493,.067,1.37,.794);
+              for(let u=0;u<7;u++)b(steel,side+s*.103,h-1.456+u*.178,at-.493,.108,.082,.778);
+            }
+            const corner=x+s*w*.449;
+            b(coal,corner,.989,z+d*.511,.179,1.186,.152);
+            b(0xffe5af,corner,1.877,z+d*.515,.314,.087,.183);
+            for(let k=0;k<3;k++){
+              const at=x+s*(w*.193+.233*k);
+              t("T",brass,at,.68,z+d*.5+.361,.071,.614,.071);
+              t("T",coal,at,.791,z+d*.5+.361,.074,.064,.074);
+            }
+          }
+          b(graphite,x,h+.487,z,w-.227,.098,d-.227);
+          for(const s of [-1,1]){
+            b(light,x+s*w*.496,h+.604,z,.097,.323,d);
+            b(alloy,x,h+.604,z+s*d*.496,w,.323,.097);
+          }
         }
         function exhaust(x,z,y,h,r){
           t("T",0x485964,x,y,z,r,h,r);
@@ -5574,15 +6042,31 @@
           shed(-.84,-.659,8.99,9.656,4.327,0x0068e8);
           for(let j=0;j<4;j++)for(const sign of [-1,1]){
             const x=-.93+sign*2.136,z=-4.04+j*2.206;
-            b(steel,x,4.932,z,2.968,.416,1.491);
+            b(graphite,x,4.972,z,2.968,.412,1.491);
+            for(const v of [-1,1]){
+              for(const y of [4.834,5.137])b(alloy,x,y,z+.74*v,2.992,.069,.1);
+              for(let j=-5;j<=5;j++)b(steel,x+j*.272,4.979,z+.75*v,.029,.355,.067);
+            }
             for(const d of [-1,1]){
-              t("T",navy,x+d*.68,5.15,z,1.219,.172,1.219);
-              t("T",0x68808f,x+d*.68,5.265,z,.743,.13,.743);
+              const center=x+d*.695;
+              t("W",alloy,center,5.173,z,1.273,.238,1.273);
+              t("W",navy,center,5.292,z,1.136,.028,1.136);
+              for(let k=0;k<4;k++)b(steel,center,5.31,z,1.025,.037,.105,k*Math.PI*.25,0,.11);
+              t("T",alloy,center,5.377,z,.251,.145,.251);
             }
           }
+          // Supply and return headers alongside the maintenance aisle.
+          for(const v of [-1,1]){
+            t("T",v>0?0x3569a7:0xb27543,-.92+.298*v,5.038,-.84,.188,8.73,.188,0,0,Math.PI*.5);
+            for(let k=0;k<4;k++)b(alloy,-.92+.298*v,5.031,-3.831+k*2.204,.22,.226,.107);
+          }
+          railing(-.876,4.868,3.799,8.253);
           for(let j=0;j<5;j++){
             b(light,4.569,1.234,-4.21+j*1.866,1.422,1.781,1.573);
-            b(coal,5.304,1.286,-4.21+j*1.866,.074,1.16,1.087);
+            const at=-4.21+j*1.866;
+            b(coal,5.304,1.286,at,.074,1.16,1.087);
+            for(let k=0;k<6;k++)b(steel,5.366,.843+k*.175,at,.104,.074,1.02);
+            t("T",coal,4.593,2.341,at,.349,.481,.349);
           }
           badge(m.root,"DC  /  "+String(i+1).padStart(2,"0"),-.742,3.034,4.287,3.865,.88,"#003f9b");
         }else if(type==="solar"){solarArray(m);
@@ -5605,11 +6089,32 @@
           shed(3.52,3.459,2.634,2.14,1.77,0x289184);
         }else if(type==="gas"){
           shed(-1.21,-1.236,7.281,7.735,3.982,0xe67231);
+          railing(-1.175,4.617,2.409,6.87);
+          for(let j=0;j<2;j++){
+            t("T",steel,2.841+j*.251,2.796,-1.143,.171,7.869,.171,0,0,Math.PI/2);
+            b(graphite,2.903,.978,1.797,.328,1.136,.244);
+          }
           for(let k=0;k<3;k++){
             const x=-3.56+k*2.367;
             exhaust(x,-3.075,6.753,5.226,.823);
             t("T",steel,x,4.688,.183,1.347,3.38,1.346,0,0,Math.PI/2);
-            t("T",light,4.139,2.49,-4.14+3.065*k,2.368,4.228,2.368);
+            const vat=-4.14+3.065*k;
+            for(let n=0;n<4;n++)t("T",alloy,x,4.688,-.979+n*.778,1.417,.103,1.417,0,0,Math.PI/2);
+            t("T",graphite,x,4.699,1.883,1.235,.096,1.235,0,0,Math.PI/2);
+            for(let n=0;n<5;n++)b(steel,x,4.556+n*.128,1.942,1.016,.051,.082);
+            for(let n=0;n<6;n++)t("T",light,x,4.758+n*.626,-3.075,.899,.061,.899);
+            t("W",steel,x,6.832,-3.075,1.582,.11,1.582);
+            for(let n=0;n<10;n++){
+              const a=n*Math.PI/5,dx=Math.sin(a),dz=Math.cos(a);
+              b(brass,x+dx*.735,7.091,-3.075+dz*.735,.036,.447,.036);
+              b(brass,x+Math.sin(a+.314)*.696,7.32,-3.075+Math.cos(a+.314)*.696,.47,.039,.041,a+.314);
+            }
+            t("W",alloy,4.139,2.49,vat,2.368,4.228,2.368);
+            for(let n=0;n<5;n++)t("W",steel,4.139,.501+n*.996,vat,2.418,.072,2.418);
+            t("W",steel,4.139,4.629,vat,.76,.112,.76);
+            t("T",coal,4.139,4.762,vat,.288,.238,.288);
+            for(const s of [-1,1])b(steel,4.139+.209*s,2.651,vat+1.207,.038,4.413,.044);
+            for(let n=0;n<15;n++)b(steel,4.139,.744+.28*n,vat+1.218,.473,.029,.044);
             b(brass,3.29,2.202,-4.14+3.065*k,3.184,.159,.176);
           }
           badge(m.root,"GAS  ·  48",-1.27,2.525,2.713,3.454,.844);
@@ -5631,9 +6136,41 @@
           }
           badge(m.root,"UNIT  01",0,2.652,4.061,3.2,.813);
         }
-        sedan(m,-3.464,5.309,0x3d6174,.641);
+        sedan(m,-3.464,5.309,0x3d6174,.641,.39);
       }
-      let pickets=null,security=null,guardCar=null,guards=[],signs=[];
+      let pickets=null,security=null,guardCar=null,guards=[],signs=[],hearing=null,gateClose=false;
+      async function castAt(host,id,index,scale=1){
+        try{
+          const actor=await castMember(id,index);
+          let ancestor=host;
+          while(ancestor.parent)ancestor=ancestor.parent;
+          if(released||ancestor!==view){actor.dispose();return;}
+          host.children.forEach(c=>c.visible=false);
+          host.actor=actor;host.add(actor.body);actor.body.scale.setScalar(scale);
+          actor.body.rotation.y=id==="security"?Math.PI/2:id==="crossover"?Math.PI:0;
+          // The district sun map is cached between building changes. A moving
+          // vehicle must not leave its shadow baked into the road behind it.
+          if(id==="crawler"||id==="crossover"){
+            actor.body.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+            const contact=new THREE.Mesh(new THREE.PlaneGeometry(id==="crawler"?5.5:3.8,7.4),foliageMats.D.clone());
+            contact.rotation.x=-Math.PI/2;contact.position.y=.012;
+            contact.material.opacity=.94;contact.renderOrder=1;actor.body.add(contact);
+          }
+          shadow.needsUpdate=true;needsDistrictFrame=true;
+        }catch{ /* Retain procedural geometry on an unavailable connection. */ }
+      }
+      function councilStage(){
+        const open=panel==="event"&&game.events[0]==="council";
+        ui.classList.toggle("at-hearing",open);
+        if(!open){discard(hearing);hearing=null;return;}
+        if(hearing)return;
+        hearing=group(view,-6,.126,27.4);
+        for(const [j,id] of ["planner","chair","councilor"].entries()){
+          const speaker=group(hearing,(j-1)*.99,0,j===1?.26:0);
+          speaker.rotation.y=(1-j)*.27;
+          castAt(speaker,id,j);
+        }
+      }
       function locals(){
         refreshCommons();skyline();
         discard(pickets);discard(security);discard(guardCar);
@@ -5653,14 +6190,17 @@
           return p.finish(false);
         }
         const n=Math.min(14,Math.floor(game.heat/5));
-        const slogans=["NO MORE","GO HOME","HONK!","SAVE OAKS","BOO","NO DEAL"];
+        const slogans=["NO AI","NO DATA CENTERS","WATER FOR HOMES","STOP AI","NO SERVER FARMS","SAVE OAKS"];
         for(let i=0;i<n;i++){
-          const p=person(pickets,-12+(i%7)*1.64,25.14-Math.floor(i/7)*.81,[0xc04a39,0x3685a8,0xec9544,0x6e7355][i%4],true);
+          const p=person(pickets,-11.15+(i%7)*1.51+Math.floor(i/7)*3.7,25.64-Math.floor(i/7)*.83,[0xc04a39,0x3685a8,0xec9544,0x6e7355][i%4],true);
           if(i%2===0){
             const pole=model(p);pole.box(0x8f582e,.34,1.543,.12,.05,1.491,.054);
             pole.box(ivory,.34,2.26,.12,1.532,.728,.085);pole.finish(false);
             badge(p,slogans[i/2%slogans.length],.34,2.27,.18,1.462,.543,"#fff6da","#b32e1b");
           }
+          const id=["activist","organizer","neighbor","activist","neighbor","organizer","neighbor"][i%7];
+          p.rotation.y=Math.sin(i*8.7)*.39;
+          castAt(p,id,i,.96+.067*(i%3));
           signs.push(p);
         }
         if(game.guards){
@@ -5668,10 +6208,13 @@
           hut.box(navy,0,1.04,0,2.755,1.856,2.03);hut.box(0x73b0c4,0,1.463,0,2.816,.66,2.116);
           hut.box(brass,0,2.04,0,3.05,.225,2.32);hut.finish();
           badge(security,"SECURITY",3.57,.785,26.271,2.414,.585);
-          for(let k=0;k<game.guards;k++)guards.push(person(security,5.48+k*1.8,25.01,0x26374a,false));
+          for(let k=0;k<game.guards;k++){
+            const patrol=person(security,5.6+k*2.22,25.01,0x26374a,false);
+            castAt(patrol,"security",k,1+.031*(k%2));guards.push(patrol);
+          }
           const car=model();sedan(car,0,0,navy,.964);
           car.box(ivory,0,.697,0,1.486,.245,1.629);
-          car.box(0xe96327,0,1.19,0,.983,.131,.24);guardCar=car.finish(false);
+          car.box(0xe96327,0,1.19,0,.983,.131,.24);guardCar=car.finish(false);guardCar.position.set(27.1,.11,17);
         }
       }
       function makeCat(){
@@ -5721,8 +6264,125 @@
       }
       const steel9=0xacb5bb,cat=makeCat(),keys=new Set();
       cat.scale.setScalar(.812);
+      let followBlade=false;
+      castAt(cat,"crawler",0,1.13);
+      // Road deck, crosswalk, sidewalk and sod all have different elevations.
+      // Sample the same grid used by the district builder for the track shoes.
+      function deckY(x,z){
+        const dx=Math.abs(x-28*Math.round(x/28)),dz=Math.abs(z-9-18*Math.round((z-9)/18));
+        if(dz<1.85)return dx<2.75?.061:.039;
+        if(dx<1.77)return .035;
+        return dx<1.94||dz<2.29?.111:.144;
+      }
+      // One bounded draw call for both tracks. Space imprints by distance
+      // instead of time so a slow turn never paints a solid black stripe.
+      const [trackCanvas,trackInk]=makeCanvas(256,64);
+      trackInk.fillStyle="rgba(22,16,9,.6)";
+      for(const left of [19,185]){
+        trackInk.fillRect(left,5,52,52);
+        for(let k=0;k<3;k++)trackInk.fillRect(left-2,8+k*17,56,6);
+        trackInk.clearRect(left+24,0,3,64);
+      }
+      const trackMap=new THREE.CanvasTexture(trackCanvas);
+      const tracks=new THREE.InstancedMesh(new THREE.PlaneGeometry(2.78,.51).rotateX(-Math.PI/2),
+        new THREE.MeshBasicMaterial({map:trackMap,transparent:true,opacity:.45,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),112);
+      tracks.userData.ownsMap=true;tracks.frustumCulled=false;tracks.count=0;view.add(tracks);
+      const stamp=new THREE.Matrix4();
+      let stampIndex=0,markX=0,markZ=9;
+      function groundCrawler(){
+        const p=cat.position;
+        p.y=deckY(p.x,p.z);
+        const distance=Math.hypot(p.x-markX,p.z-markZ);
+        if(distance<.46)return;
+        if(distance<2.6&&Math.abs(velocity)>.05){
+          const n=Math.round(distance/.46);
+          for(let i=1;i<=n;i++){
+            const x=markX+(p.x-markX)*i/n,z=markZ+(p.z-markZ)*i/n;
+            stamp.makeRotationY(cat.rotation.y).setPosition(x,deckY(x,z)+.003,z);
+            tracks.setMatrixAt(stampIndex++%112,stamp);
+          }
+          tracks.count=Math.min(112,stampIndex);tracks.instanceMatrix.needsUpdate=true;
+        }
+        markX=p.x;markZ=p.z;
+      }
       let route=[],targetLot=-1,velocity=0,jolt=0,lastTrack=0;
       const engineStop=()=>{route=[];targetLot=-1;keys.clear();velocity=0;};
+      let streets=null;
+      const falling=[];
+      function fixture(m,i,x,z){
+        const kind=streetAssets[i].kind,b=m.box,t=m.shape;
+        if(kind==="tree")tree(m,x,z,2.6,seededRand(91+i));
+        if(kind==="lamp"){
+          t("T",0x273849,x,1.44,z,.09,2.72,.09);
+          t("T",0x42505c,x,.35,z,.18,.62,.18);
+          b(0x495361,x,2.8,z+.32,.118,.103,.79);
+          b(0xffe5af,x,2.756,z+.72,.209,.109,.38);
+        }
+        if(kind==="rail"){
+          for(const dx of [-1,0,1])b(0x69472d,x+dx,.634,z,.118,1.13,.126);
+          for(const h of [.46,.94])b(0xaf875b,x,h,z,2.35,.127,.079);
+        }
+        if(kind==="hydrant"){
+          t("T",0x8d3020,x,.43,z,.27,.71,.27);
+          t("S",0xc34124,x,.8,z,.32,.24,.32);
+          t("T",0xd03017,x,.58,z,.49,.16,.16,0,Math.PI/2);
+          t("T",brass,x,.7,z,.31,.047,.31);
+        }
+      }
+      function refreshStreet(){
+        discard(streets);const m=model();
+        streetAssets.forEach(({x,z,kind},i)=>{
+          if(!game.broken.includes(i)){fixture(m,i,x,z);return;}
+          const r=seededRand(477+i);
+          m.shape("D",0xffffff,x,.18,z,2.8,1,1.36);
+          for(let k=0;k<10;k++)m.box(k%3?0x594b3f:0xa39078,x+1.72*(r()-.5),.155+r()*.122,z+.91*(r()-.5),.07+r()*.36,.053+r()*.122,.12,r()*4,r()*.45);
+          if(kind==="tree"||kind==="rail"){
+            for(let k=0;k<3;k++)m.box(0x92643f,x+.38*k,.23,z+.18*k,1.52,.16,.15,r()-.42);
+          }else if(kind==="lamp"){
+            m.box(0x313e4a,x+.91,.21,z,2.18,.105,.1,.28);
+            m.box(0x384653,x+2.08,.219,z-.3,.42,.15,.25,.19);
+          }else m.shape("S",0x436a79,x,.194,z,2.08,.026,1.26);
+        });
+        streets=m.finish();shadow.needsUpdate=needsDistrictFrame=true;
+      }
+      function strike(i,dx){
+        if(!damageStreet(game,i))return;
+        const {x,z}=streetAssets[i];
+        if(!STILL){
+          const m=model(view,x,0,z);fixture(m,i,0,0);
+          falling.push({node:m.finish(),age:0,dir:dx>=0?-1:1});
+          for(let j=0;j<5;j++)dust(x,z,false);
+          jolt=.37;
+        }
+        refreshStreet();saveCity();crash();renderUI();note(game.news);
+      }
+      function demolish(node){
+        const chunks=[],axis=new THREE.Vector3(),point=new THREE.Vector3(),mat=new THREE.Matrix4();
+        const r=seededRand(selected*708+39);
+        node.traverse(mesh=>{
+          if(!mesh.isInstancedMesh){if(mesh.isMesh)mesh.visible=false;return;}
+          for(let i=0;i<mesh.count;i++){
+            mesh.getMatrixAt(i,mat);point.setFromMatrixPosition(mat);
+            if(point.y<.21)continue;
+            const delta=point.clone().multiplyScalar(-1);
+            const pivot=new THREE.Matrix4().makeTranslation(delta.x,delta.y,delta.z).multiply(mat);
+            const n=axis.set(r()-.5,r()-.5,r()-.5).normalize().clone();
+            chunks.push({mesh,i,pivot,n,point:point.clone(),dx:r()*1.8-.9,dz:r()*1.5-1.38,spin:(r()-.5)*3.2,delay:.21*THREE.MathUtils.clamp((5-point.z)*.1,0,1)+r()*.112});
+          }
+          mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        });
+        return t=>{
+          for(const a of chunks){
+            const u=THREE.MathUtils.clamp((t-a.delay)/.67,0,1),drop=Math.min(1,u*u*1.64);
+            const damp=1-.9*drop;
+            mat.makeRotationAxis(a.n,a.spin*u);
+            mat.scale(axis.set(1-.26*drop,damp,1-.26*drop));
+            mat.setPosition(a.point.x+a.dx*u,a.point.y*damp+.15*drop+.14*Math.sin(u*3.14),a.point.z+a.dz*u);
+            a.mesh.setMatrixAt(a.i,mat.multiply(a.pivot));
+          }
+          for(const mesh of node.children)if(mesh.isInstancedMesh)mesh.instanceMatrix.needsUpdate=true;
+        };
+      }
       function dust(x,z,big){
         if(STILL)return;
         const amount=big?56:1;
@@ -5751,6 +6411,7 @@
         }catch{}
       }
       function sendDozer(i){
+        if(game.hold)return note("Work stopped. Advance a quarter first.");
         if(game.lots[i]!=="owned"){inspectLot(i);return;}
         const {x,z}=lots[i],here=cat.position,road=9+z;
         const current=THREE.MathUtils.clamp(9+18*Math.round((here.z-9)/18),-27,27);
@@ -5761,17 +6422,18 @@
         route.push([x,road],[x,z+1.6]);targetLot=i;selected=i;
         panel="";tool="doze";aimAt(i,true);renderUI();
       }
-      function collapse(i){
-        if(game.lots[i]!=="owned")return;
-        const error=boardMove(game,"doze",i);if(error)return;
+      function collapse(i,industrial=false){
+        const error=boardMove(game,industrial?"dismantle":"doze",i);
+        if(error){engineStop();note(error);return;}
         const {x,z}=lots[i];
         engineStop();selected=i;crash();jolt=STILL?0:1;dust(x,z,true);
-        game.news=[region.city+" loses a home. The shareholders send their warmest congratulations.",
+        game.news=industrial?"Building demolished. Output and operating costs updated. No resale proceeds.":[region.city+" loses a home. The shareholders send their warmest congratulations.",
           "The neighborhood watch has renamed itself the neighborhood witness.",
           "A lawn flamingo was recovered unharmed. The house was less fortunate."][i%3];
         saveCity();
         if(!STILL){
-          wreck={i,node:lotObjects[i],age:0};
+          wreck={i,step:demolish(lotObjects[i]),age:0};
+          panel="";renderUI();
         }else finishWreck(i);
       }
       let wreck=null;
@@ -5800,6 +6462,14 @@
         if(Math.abs(velocity)<.03)return;
         const x=pos.x+Math.sin(cat.rotation.y)*velocity*dt,z=pos.z+Math.cos(cat.rotation.y)*velocity*dt;
         if(!route.length&&(Math.abs(x)>28||Math.abs(z)>27)){velocity=0;return;}
+        if(targetLot<0&&tool==="doze"&&!game.hold){
+          const near=(px,pz)=>Math.hypot(px-x,pz-z)<1.02;
+          if(signs.some(p=>near(p.position.x,p.position.z))&&streetIncident(game)){
+            engineStop();gateClose=false;cat.position.set(0,.12,9);panel="event";saveCity();renderUI();return;
+          }
+          const hit=streetAssets.findIndex((a,i)=>!game.broken.includes(i)&&near(a.x,a.z));
+          if(hit>=0)strike(hit,x-pos.x);
+        }
         for(const lot of lots){
           const i=lot.i;
           if(game.lots[i]==="land")continue;
@@ -5813,7 +6483,7 @@
             velocity=0;return;
           }
         }
-        pos.set(x,.111+.034*Math.sin(now*.055),z);
+        pos.set(x,deckY(x,z),z);
         if(now-lastTrack>109&&Math.abs(velocity)>2&&!STILL){
           lastTrack=now;
           dust(x-Math.sin(cat.rotation.y)*1.81,z-Math.cos(cat.rotation.y)*1.81,false);
@@ -5841,17 +6511,20 @@
       const ico=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths9[k]+'"/></svg>';
       const button=(action,title,style="",disabled=false,extra="")=>'<button type="button" data-ee="'+action+'" class="'+style+'" '+(disabled?"disabled ":"")+extra+'>'+title+'</button>';
       const toolButton=(a,title,icon=a)=>button(a,ico(icon),'ee-square',false,'aria-label="'+title+'" title="'+title+'"');
-      const brand9='<div class="ee-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 2 47 14 24 26 1 14ZM2 21l22 11 22-11v6L24 38 2 27zM2 31l22 11 22-11v5L24 47 2 36z"/></svg><div>CAMPUS STUDIO<small>'+region.city.toUpperCase()+'</small></div></div>';
+      const brand9='<div class="ee-brand"><svg viewBox="0 0 215 152" aria-hidden="true">  <g fill="#0af">    <path d="M0 21h35v131H0zm180 0h35v131h-35zM81.5 62l26 19.5 26-19.5v90h-52z"/>    <path fill="#005dc9" d="M35 21L61 0h6v6L42 25zm145 0L154 0h-6v6l25 19zM44 34l26 19.5V117l-26 33zm127 0l-26 19.5V117l26 33z"/>    <path fill="#55cbff" d="M0 21L42 0h19L35 21zm215 0L173 0h-19l26 21zM42 24L66 5l41.5 31.5L149 5l24 19-65.5 49z"/>  </g></svg><div>ODC Matrix<small>'+region.city.toUpperCase()+'</small></div></div>';
       const nav9=()=>'<div class="ee-maptools">'+toolButton("plus","Zoom in","zoom")+toolButton("minus","Zoom out")+toolButton("rotate","Rotate district")+toolButton("fit","Center map","target")+toolButton("lighting",game.night?"Daylight":"Evening view",game.night?"day":"moon")+'</div>';
       const title9=(label,title)=>'<div class="ee-kicker">'+label+'</div><h2>'+title+'</h2>';
       const line9=(a,b)=>'<div class="ee-line"><span>'+a+'</span><b>'+b+'</b></div>';
       const cta9=(action,title,disabled=false)=>button(action,title+ico("arrow"),"ee-cta",disabled);
       function offerCards(first){
+        const quote=first?campusQuote(game):null;
         return FINANCE.map((o,i)=>{
           if(first&&i===2)return "";
           const locked=game.offers.filter(v=>v.id===i).length>=[3,2,1][i];
           const terms=["Give up "+region.stake+"% of gross revenue. No repayments.","Pay "+funds(region.rate)+" each quarter for 24 quarters. Keep your shares.","One deal only. The stadium becomes Server Stadium."][i];
-          return button("raise"+i,'<strong>'+o.name+'<b>+'+funds(o.cash)+'</b></strong><span>'+terms+'</span>',"ee-option",locked);
+          const forecast=quote?.offers[i];
+          const amounts=forecast?'<span class="ee-return"><span class="'+(forecast.balance<0?"red":"")+'">'+funds(Math.abs(forecast.balance))+(forecast.balance<0?" short":" left")+'</span><span class="'+(forecast.net<0?"red":"mint")+'">'+(forecast.net>=0?"+":"")+funds(forecast.net)+' / q</span></span>':"";
+          return button("raise"+i,'<strong>'+o.name+'<b>+'+funds(o.cash)+'</b></strong><span>'+terms+'</span>'+amounts,"ee-option",locked);
         }).join("");
       }
       function countries(){
@@ -5861,23 +6534,47 @@
           return button("country"+id,'<i class="ee-flag '+id+'"></i><span>'+r.name+progress+'</span>',"ee-country",false,'aria-pressed="'+current+'" title="'+r.city+progress+'"');
         }).join("")+'</div>';
       }
+      function showProposal(){
+        const plan=campusQuote(game);
+        game.sites.forEach((i,k)=>parcel(i,false,game.phase==="capital"&&blueprint?(k?"hall":plan.source):null));
+      }
+      function surveyBar(){
+        const s=game,capital=s.phase==="capital",quote=campusQuote(s);
+        if(survey){
+          const i=s.sites[slot];
+          return '<aside class="ee-survey"><div><small>Street survey &nbsp; / &nbsp; Lot '+(slot?"B":"A")+'</small><strong>'+street(i)+'</strong></div>'+
+            button("previous","‹","",false,'aria-label="Previous house"')+
+            button("next","›","",false,'aria-label="Next house"')+
+            button("overhead","Done","ee-confirm")+'</aside>';
+        }
+        if(capital)return '<div class="ee-lens ee-compare">'+["Today","Proposed"].map((name,i)=>button(i?"proposal":"before",name,"",false,'aria-pressed="'+(blueprint===!!i)+'"')).join("")+'</div>';
+        return '<div class="ee-lens">'+button("survey",ico("target")+"Street view","","", 'aria-label="Survey selected lot at street level"')+'</div>';
+      }
+      function generationPlan(quote){
+        return '<div class="ee-plants" role="group" aria-label="Choose the generator for lot A">'+Object.entries(SOURCES).map(([k,p])=>
+          button("supply-"+k,'<strong>'+p.name.replace(" plant","").replace(" farm","").replace(" + storage","")+'</strong><small>'+p.mw+' MW</small><span>'+funds(p.cost)+'</span>',"ee-plant",false,'aria-pressed="'+(quote.source===k)+'"')).join("")+
+          '</div><div class="ee-reserve '+(quote.reserve<0?"red":"")+'"><i><b style="width:'+Math.min(100,100*quote.hall.mw/quote.plant.mw)+'%"></b></i>'+
+          (quote.reserve<0?(-quote.reserve)+" MW short":quote.reserve+" MW spare")+'</div>';
+      }
       function opening(){
         const s=game,bid=BIDS[s.plan],early=s.phase==="plan";
-        const price=s.sites.reduce((sum,i)=>sum+permitCost(s,i),0);
-        const plant=SOURCES[region.source].mw>=bid.mw?SOURCES[region.source]:SOURCES.gas;
+        const quote=campusQuote(s);
         return '<div class="ee-film"></div><div class="ee-opening"><div class="ee-ophead">'+brand9+toolButton("exit","Return to studio","close")+'</div>'+
           '<section class="ee-brief">'+countries()+'<div class="ee-steps"><b class="'+(early?"hot":"")+'">01 &nbsp; Plan</b><b class="'+(!early?"hot":"")+'">02 &nbsp; Capital</b><b>03 &nbsp; Takeover</b></div>'+
-          (early?title9("Chapter one",region.title)+
-            '<p>'+region.intro+'</p>'+
+          (early?title9("01 &nbsp; / &nbsp; "+bid.client,region.title)+
+            '<p>Lead '+region.name+' to 100 engineering points before '+Object.keys(s.race.rivals).map(id=>REGIONS[id].name).join(" and ")+'. '+region.intro+'</p>'+
             '<div class="ee-pitches">'+BIDS.map((a,j)=>button("bid"+j,'<strong>'+a.name+'</strong><small>'+a.mw+' MW per hall</small><span>'+funds(a.income)+' / quarter</span>',"ee-bid",false,'aria-pressed="'+(s.plan===j)+'"')).join("")+'</div>'+
             line9("Hall construction",funds(bid.cost))+line9("Contract target",bid.target+" MW · "+region.bid+" halls")+
             '<div class="ee-sites">'+s.sites.map((i,j)=>button("site"+j,'<i>'+(j===0?"A":"B")+'</i><span>'+street(i)+'</span><b>'+funds(permitCost(s,i))+'</b>',"ee-site",false,'aria-pressed="'+(j===slot)+'"')).join("")+'</div>'+
-            '<div class="ee-sub">Select a house on the map to change lot '+(slot?"B":"A")+'.</div>'+cta9("terms","Raise capital"):
-            title9("First funding round","Make a deal.")+'<p>The sellers signed. Borrow from the bank or give investors a share of every hall you build.</p>'+
-            line9("Land · two buyouts",funds(price))+line9("Recommended plant",plant.name+" · "+funds(plant.cost))+line9("First hall",funds(bid.cost))+
-            line9("Opening budget",funds(price+bid.cost+plant.cost))+
-            '<div class="ee-deals">'+offerCards(true)+'</div><div class="ee-sub">Choose a deal to fund both buyouts and take control of the bulldozer. The homes will be vacant.</div>'+button("back","← Edit plan","ee-quiet"))+
-          '</section><div class="ee-opfoot">FICTIONAL SIM · USD &nbsp; '+button("trailer","▷ Preview ending","ee-preview")+'</div></div>'+nav9()+
+            '<div class="ee-sub">'+(survey?"Browse houses with the arrows. Your selection sets lot ":"Pick a house on the map to replace lot ")+(slot?"B":"A")+'.</div>'+cta9("terms","Plan power & financing"):
+            title9("First funding round","Power the first hall.")+
+            '<p>Lot A powers the '+bid.mw+' MW hall on lot B. Compare the sites on the map before you sign.</p>'+
+            generationPlan(quote)+
+            line9("Two properties + one hall",funds(quote.land+bid.cost))+
+            line9("Total with "+quote.plant.name.toLowerCase(),funds(quote.capital))+
+            '<div class="ee-sub">'+(quote.reserve<0?"Choose a larger plant or change the contract.":"Choose a deal to buy both lots. Figures show cash left after building and quarterly profit before guards and council costs.")+'</div>'+
+            '<div class="ee-deals">'+(quote.reserve<0?"":offerCards(true))+'</div>'+button("back","← Edit plan","ee-quiet"))+
+          '</section><div class="ee-opfoot">FICTIONAL SIM · USD &nbsp; '+button("trailer","▷ Preview ending","ee-preview")+'</div></div>'+nav9()+surveyBar()+
           '<div class="ee-place">'+region.city+' <span>'+region.name+' · 12 parcels</span></div>';
       }
       const metric=(title,value,cls="")=>'<div class="ee-metric '+cls+'"><small>'+title+'</small><b>'+value+'</b></div>';
@@ -5900,14 +6597,21 @@
           text='<p>Cleared parcel · choose what to build.</p><div class="ee-builds">'+
             button("hall",ico("hall")+"Data hall","",false,'aria-pressed="'+(tool==="hall")+'"')+
             button("power",ico("power")+"Power","",false,'aria-pressed="'+(tool!=="hall")+'"')+'</div>';
+          const ready=firstBuild(s);
+          if(ready&&s.sites.includes(i)){
+            text+='<div class="ee-order"><strong>Approved site plan</strong><span>A · '+ready.plan.plant.name+' &nbsp; B · '+b.bid.mw+' MW hall</span>'+
+              (ready.reason?'<span class="red">'+ready.reason+'</span>':cta9("pair","Build both · "+funds(ready.amount)))+'</div>';
+          }
           if(s.hold)text+='<p class="red">Permits frozen until next quarter.</p>';
           if(tool==="hall")text+=line9(b.bid.name,b.bid.mw+" MW")+line9("Gross / quarter",funds(b.bid.income))+cta9("buildhall","Build hall · "+funds(b.bid.cost),!!s.hold);
           else text+=Object.entries(SOURCES).map(([key,u])=>button("build"+key,'<strong>'+u.name+'<b>'+funds(u.cost)+'</b></strong><span>'+u.mw+' MW · '+funds(u.op)+'/q · +'+u.heat+' heat</span>',"ee-option",!!s.hold)).join("");
         }else{
           const hall=k==="hall",u=hall?b.bid:SOURCES[k];
           text=line9(hall?"IT demand":"Generating",u.mw+" MW")+line9(hall?"Gross revenue":"Operating cost",funds(hall?u.income:u.op)+" / q")+
+            (b.halls&&b.supply&&s.age!=="abundance"?cta9("trace","Trace power"):"")+
             (hall?cta9("engineer","Enter server hall"):"")+
-            button("sale","Sell building · "+funds(.75*u.cost),"ee-quiet");
+            button("sale","Sell building · "+funds(.75*u.cost),"ee-quiet")+
+            button("tear","Demolish building","ee-quiet",!!s.hold);
         }
         const name=({home:"House for sale",owned:"Vacant house",land:"Build site",hall:"Data hall"})[k]||SOURCES[k]?.name;
         return '<aside class="ee-lot">'+toolButton("dismiss","Close parcel","close")+title9(street(i),name)+(s.age==="abundance"?text.replace(/\$[0-9.]+M/g,"Free"):text)+'</aside>';
@@ -5968,6 +6672,7 @@
       // Four articulated legs plant their feet on opposite phases of a stride.
       function walker(root,x,z,scale,offset){
         const rig=group(root,x,0,z),hull=model(rig),b=hull.box,t=hull.shape;
+        castAt(rig,"stalker",0,6.4);
         rig.scale.setScalar(scale);
         const iron=0x283442,black=0x0b1520,clay=0xb94623,sand=0xffd193,alloy=0x728397;
         b(iron,0,.035,0,4.862,1.575,5.541);
@@ -6022,6 +6727,11 @@
         return time=>{
           const f=(time*.605+offset)%1,theta=f*Math.PI*2;
           rig.position.z=z+time*2.88*scale;
+          if(rig.actor){
+            rig.actor.pose(time+offset);
+            rig.actor.body.position.y=.064+.079*Math.sin(theta*2);
+            return;
+          }
           body.position.y=6.417+.207*Math.sin(theta*2);
           body.rotation.z=.055*Math.cos(theta);
           body.rotation.x=.036*Math.sin(theta*2);
@@ -6041,12 +6751,14 @@
       }
       function startFinale(preview=false){
         if(film||(!preview&&game.age!=="abundance"))return;
-        engineStop();cancel();lighting(false);panel="film";marked=-1;discard(marking);marking=null;
+        engineStop();cancel();lighting(false);skyShell.visible=false;panel="film";marked=-1;discard(marking);marking=null;
         ui.classList.remove("focus","briefing");screen=[];skyline(true);
         html.innerHTML='<div class="ee-movie"><div class="ee-filmbar">'+brand9+button("skip","Skip to ending","ee-quiet")+'</div><div class="ee-caption"><div class="ee-kicker"></div><h2></h2><p></p></div><div class="ee-running"></div></div>';
         q("[data-ee=skip]").focus({preventScroll:true});
         const root=group(),lens=new THREE.PerspectiveCamera(47,width/height,.38,460);
         const bots=[walker(root,0,-22,1.22,0),walker(root,-26,-22,1.036,.23),walker(root,27,-25,1.23,.48),walker(root,-11,-36,1,.89)];
+        const pursuit=group(root);
+        castAt(pursuit,"nightwatch",0,4.64);
         const fire=new THREE.PointLight(0xff4f08,0,48,1.5);fire.position.set(0,7,6);root.add(fire);
         const smoke=[],r=seededRand(55);
         for(let j=0;j<47;j++){
@@ -6054,7 +6766,7 @@
           root.add(mesh);smoke.push({i,mesh,x:(r()-.5)*7,z:(r()-.5)*6,f:r()});
         }
         const globe=orbitScene();
-        film={time:0,preview,chapter:-1,root,lens,bots,fire,smoke,globe,finished:false,lastSound:-1,
+        film={time:0,preview,chapter:-1,root,lens,bots,pursuit,fire,smoke,globe,finished:false,lastSound:-1,
           sun:key.color.clone(),fog:view.fog,hemi:view.children.find(o=>o.isHemisphereLight)};
         view.fog=new THREE.FogExp2(0xe9cebd,.009);
         cat.visible=false;pickets.visible=false;security.visible=false;if(guardCar)guardCar.visible=false;
@@ -6108,15 +6820,24 @@
         key.color.copy(f.sun).lerp(new THREE.Color(0xff6623),ramp);key.intensity=3.15-ramp*1.48;
         f.hemi.intensity=1.82-ramp*1.49;rim.intensity=1.08-ramp*.841;
         view.fog.color.set(0xeccdb1).lerp(new THREE.Color(0xa83d18),ramp);
+        if(index===1){
+          view.fog.color.set(0x25324a);key.color.set(0xb9d9ff);key.intensity=2.11;
+          f.hemi.intensity=.68;rim.intensity=2.47;
+        }
         view.background=view.fog.color;view.fog.density=.007+ramp*.009;
         const z=-22+t*2.88*1.22;
         f.bots.forEach(move=>move(t));
-        f.fire.intensity=ramp*(540+113*Math.cos(t*12));f.fire.position.z=z+4;
+        f.pursuit.position.set(0,.1,z+9.3);
+        f.pursuit.actor?.pose(t*.53,1.51);
+        f.fire.intensity=(index===1?1:ramp)*(540+113*Math.cos(t*12));f.fire.position.z=z+4;
         const lens=f.lens;lens.aspect=width/height;lens.updateProjectionMatrix();
         if(!index){
           lens.position.set(52-cut*6,portrait?63:44,54+cut*3);lens.lookAt(0,3,0);
         }else if(index===1){
-          lens.position.set(.15*Math.cos(t),7.625+t*.838,z+(portrait?31:23));lens.lookAt(0,6.57,z);
+          if(f.pursuit.actor){
+            lens.position.set(-1.18+1.1*Math.cos(t),3.4+t*.726,z+(portrait?23:20)-t*1.07);
+            lens.lookAt(0,6.14+.31*t,z+9.3);
+          }else{lens.position.set(.15*Math.cos(t),7.625+t*.838,z+(portrait?31:23));lens.lookAt(0,6.57,z);}
         }else if(index===2){
           lens.position.set(-5.47+t*.496,14.57-t*.41,z+(portrait?26:16.76));lens.lookAt(0,6.63,z);
         }else{
@@ -6265,8 +6986,20 @@
         }
         return out+"</div>";
       }
+      function standings(compact=false){
+        const s=game,r=s.race,rows=raceRows(s);
+        const caption=r.winner?REGIONS[r.winner].name+" wins":"AGI race · First to 100 EP";
+        if(compact)return button("race",'<small>'+caption+'</small><span>'+rows.map(([id,n])=>'<b class="'+(id===s.region?"mine":"")+'"><i class="ee-flag '+id+'"></i>'+REGIONS[id].code+' '+n+'</b>').join("")+'</span>',"ee-leaders",false,'aria-label="View AGI race standings"');
+        return '<div class="ee-standings">'+rows.map(([id,n],i)=>'<div class="'+(id===s.region?"mine":"")+'"><b>0'+(i+1)+'</b><i class="ee-flag '+id+'"></i><strong>'+REGIONS[id].name+(id===s.region?" · You":"")+'</strong><b>'+n+' EP</b><div><i style="width:'+n+'%"></i></div></div>').join("")+'</div>';
+      }
+      function raceBoard(){
+        const r=game.race;
+        return title9(r.winner?"Final standings · "+quarter({quarter:Math.max(0,r.finish-1)}):"Global standings · "+quarter(game),r.winner?REGIONS[r.winner].name+" wins the AGI race.":"First to 100 EP.")+
+          standings()+'<p>'+(r.winner?"The race result is locked. You can keep building, complete your research and play the finale.":"Your two simulated rivals advance each quarter. Earn engineering points by connecting power, delivering your contract, commissioning racks and completing three research studies.")+'</p>'+
+          cta9("lab","Open research")+button("dismiss","Back to district","ee-option");
+      }
       function prosperity(){
-        return title9("100 EP   /   AGI achieved","Unlimited abundance.")+
+        return title9("100 EP   /   AGI achieved",REGIONS[game.race.winner].name+" won the race.")+standings()+
           '<div class="ee-orbit"><b>∞</b><span>Energy · Compute · Capital</span></div><p>The lab built a model that designs its successor. By generation 42, electricity is free, every home has a fabrication unit and the board has scheduled a meeting to discuss the price of zero.</p>'+
           '<p>Build freely. When you’re ready, release the autonomous workforce for the final chapter. Your city stays saved at this moment.</p>'+
           cta9("dismiss","Explore the city")+button("release",game.seenEnd?"Replay the finale":"Release the machines","ee-option");
@@ -6298,6 +7031,7 @@
         return false;
       }
       function boardPanel(){
+        if(panel==="race")return raceBoard();
         if(panel==="lab")return lab();
         if(panel==="prosper")return prosperity();
         if(panel==="study")return afterStudy();
@@ -6308,6 +7042,7 @@
         if(panel==="guards")return title9("Security office","Hire a patrol")+'<p>Guards reduce theft. At 25% heat or higher, a confrontation can cost company XP, trigger a permit freeze and suspend the patrol.</p>'+
           line9("On duty",s.suspended?"Suspended until next quarter":s.guards+" guards")+line9("Quarterly payroll",funds(b.wages))+line9("Total wages paid",funds(s.wagesPaid))+line9("Misconduct cases",s.incidents)+
           [2,4,0].map(n=>button("hire"+n,'<strong>'+(n?n+" guards":"Stand down")+'<b>'+funds(n*.24)+'/q</b></strong><span>'+(s.guards===n?"Current roster":n?s.guards>n?"Reduce the patrol":"Signing cost "+funds(Math.max(0,n-s.guards)*.2):"End the security contract")+'</span>',"ee-option",s.guards===n||s.suspended)).join("")+button("gate","Inspect the gate","ee-quiet");
+        if(panel==="tear")return title9("Demolition",street(selected))+"<p>Demolishing this building removes its entire capacity immediately and raises opposition by 6. You receive no resale payment.</p>"+cta9("confirm-tear","Demolish building")+button("dismiss","Cancel","ee-option");
         if(panel==="event"){
           if(s.events[0]==="council"){
             const [name,story]=HEARINGS[s.hearings-1];
@@ -6315,6 +7050,7 @@
               [[s.parks?"Improve the park":"Fund a park","$1.5M · −24 heat · +40 XP"],["Accept a review","One quarter permit freeze · −10 heat · −25 XP"],["Dismiss the objections","+17 heat · −85 XP"+(s.heat>=43?" · Permits frozen for one quarter":"")]].map(([a,d],i)=>button("vote"+i,"<strong>"+a+"</strong><span>"+d+"</span>","ee-option",!i&&s.cash<1.5)).join("");
           }
           const [name,story]={
+            injury:["Serious injury at the protest","A protester struck by the bulldozer sustained a permanent leg injury. Work has stopped and the city has suspended construction and demolition permits for one quarter."],
             loss:["Where’s the copper?","A theft at the plant triggered repairs. A paid patrol reduces the chance of another theft."],
             deescalate:["The gate is calm","An aggressive protester confronted security. The guards de-escalated the situation and nobody was hurt."],
             assault:["Guard assault","A guard beat an aggressive protester at the gate. The patrol has been suspended pending investigation. Up to $1.5M went to compensation. Permits are frozen for a quarter."],
@@ -6327,16 +7063,98 @@
         if(panel==="reset")return title9("New campaign","Start over?")+'<p>This replaces your district and campaign score on this device. Your engineer career and studio designs stay intact.</p>'+cta9("new","Start a new campaign");
         return title9(region.city+" / "+region.name,b.bid.name)+'<p>Deliver '+b.bid.target+' MW to '+b.bid.client+'. Buy vacant properties, bulldoze the houses and build power plants and halls. Commission three racks in Engineer and complete the R&D program to reach 100 EP.</p>'+
           line9("Quarter",quarter(s))+line9("Cash flow",funds(b.net)+" / q")+line9("Payroll",funds(b.wages)+" / q")+
-          line9("Local save",stored?"Active":"Unavailable")+countries()+'<p>Tap houses to send the dozer or drive with WASD. Drag to pan and scroll to zoom. Construction and operating figures are game assumptions.</p>'+
+          line9("Street damage",s.broken.length+" / "+streetAssets.length)+line9("Serious injuries",s.injuries)+
+          (s.broken.length?button("repair","Repair streets · "+funds(s.broken.length*.08),"ee-option"):"")+
+          line9("Local save",stored?"Active":"Unavailable")+countries()+'<p>Drive with WASD or dispatch to an owned home. The blade breaks trees, streetlights, fencing and hydrants. Keep clear of the protest line. An injury stops work. Drag to pan and scroll to zoom.</p>'+
           button("lab",engineering(s)+" / 100 EP · Research","ee-option")+button("trailer","Preview the ending","ee-option")+button("sound","Sound "+(audioOn?"on":"off"),"ee-option")+button("reset","New campaign","ee-option")+button("exit","Return to Campus Studio","ee-option");
       }
+      // The overlay uses the real parcel positions. It's a schematic path
+      // across a shared grid, not an electrical routing or load-flow solver.
+      let trace=null;
+      function traceOpen(){
+        const k=game.lots[selected];
+        const source=SOURCES[k]?selected:game.lots.findIndex(kind=>SOURCES[kind]);
+        const hall=k==="hall"?selected:game.lots.indexOf("hall");
+        if(source<0||hall<0||game.age==="abundance")return;
+        cancel();marked=-1;panel="trace";trace={source,hall,stage:0,trip:false};
+        traceStage(0);
+      }
+      function traceStage(stage){
+        trace.stage=stage;trace.trip=false;
+        const a=lots[trace.source],b=lots[trace.hall],l=stage===0?a:b;
+        angle=stage===2?-.447:.394;
+        focusX=stage===1?(a.x+b.x)/2:l.x;
+        focusZ=stage===1?(a.z+b.z)/2:l.z;
+        zoom=stage===1?1.15:3.35;
+        renderUI();
+        q(".ee-tour h2")?.focus({preventScroll:true});
+      }
+      function traceCard(){
+        const {source,hall,stage,trip}=trace,k=game.lots[source],u=SOURCES[k];
+        const b=cityBook(game),r=gridTrial(game,source,trip),mw=b.bid.mw;
+        const lesson={
+          gas:"Burning gas spins a turbine coupled to a generator. Fuel keeps the plant available on demand, but it adds emissions and a running cost.",
+          atom:"Heat from fission makes steam that drives a turbine. The cooling towers remove waste heat. The plume is water vapor.",
+          solar:"Solar panels make direct current. Inverters convert it to AC. Batteries shift energy into the evening, until their stored energy runs out.",
+          wind:"Wind turns the blades and generator. Real output rises and falls with the weather. This campaign uses a fixed capacity for planning."
+        }[k];
+        let body="";
+        if(stage===0){
+          body=title9("01 / Generation · "+street(source),u.name)+'<p>'+lesson+'</p>'+
+            line9("Plant capacity",u.mw+" MW")+line9("Operating cost",funds(u.op)+" / quarter")+
+            line9("All plants",b.supply+" MW")+cta9("trace1","Test a power failure");
+        }else if(stage===1){
+          const impact=r.lost===1?"One more hall goes offline.":r.lost?r.lost+" more halls go offline.":"No additional halls go offline.";
+          body=title9("02 / Shared grid",trip?"Plant offline.":"Test an outage.")+
+            '<p>'+(trip?"Only the simulation is affected. Restore the plant to compare capacity with demand.":"Disconnect the "+u.name.toLowerCase()+" in this simulation. Can the remaining plants carry the load?")+'</p>'+
+            button("trip",ico("power")+(trip?"Restore "+u.mw+" MW":"Disconnect "+u.mw+" MW"),"ee-breaker",false,'aria-pressed="'+trip+'"')+
+            '<div role="status">'+line9("Available / required",r.supply+" / "+b.used+" MW")+
+            line9("Halls online",(b.halls-r.dark)+" of "+b.halls)+
+            '<p class="'+(r.dark?"red":"mint")+'">'+(trip?impact+" ":"")+(r.short?"Short by "+r.short+" MW.":"Spare capacity of "+(r.supply-b.used)+" MW.")+'</p></div>'+
+            cta9("trace2",trip?"Restore power and visit hall":"Follow power to the hall");
+        }else{
+          body=title9("03 / "+street(hall),"From grid to rack.")+
+            '<p>Switchgear isolates faults. A transformer lowers voltage. A UPS buys time for backup generators to start. Power distribution units feed the racks.</p>'+
+            line9("IT load per hall",mw+" MW")+line9("Example PUE","1.20")+line9("Cooling and other loads",roundM(mw*.2)+" MW")+
+            line9("Total facility load",roundM(mw*1.2)+" MW")+
+            '<p class="ee-sub">PUE is total facility energy divided by IT energy. The game budgets IT alone. A real site also needs the overhead shown here.</p>'+
+            (b.online?cta9("staff","Start an engineer shift"):cta9("dismiss","Back to the district"));
+        }
+        return '<div class="ee-film"></div><aside class="ee-opening ee-tour"><div class="ee-ophead">'+brand9+toolButton("dismiss","Close power tour","close")+'</div>'+
+          '<section class="ee-brief"><div class="ee-steps">'+["Plant","Grid","Hall"].map((t,j)=>'<b class="'+(j===stage?"hot":"")+'">0'+(j+1)+' &nbsp; '+t+'</b>').join("")+'</div>'+
+          body.replace("<h2>",'<h2 tabindex="-1">')+button(stage?"trace"+(stage-1):"dismiss",stage?"Previous stop":"Back to district","ee-quiet")+'</section>'+
+          '<div class="ee-opfoot">Simulation only · Campaign time is paused</div></aside>'+
+          (stage===1?'<svg class="ee-route '+(trip?"off":"")+'" aria-hidden="true"><path/><path/><path/><circle r="7"/><circle r="7"/></svg>':"");
+      }
+      function projectTrace(){
+        if(!trace?.line)return;
+        const {source,hall,line}=trace;
+        function anchor(i){
+          const l=lots[i],pt=v3(l.x,5,l.z).project(cam);
+          return [Math.round((1+pt.x)*width/2),Math.round((1-pt.y)*height/2)];
+        }
+        const [x,y]=anchor(source),[u,v]=anchor(hall);
+        const coords=[x,y,u,v].join(" ");
+        if(trace.last===coords)return;
+        trace.last=coords;
+        const peak=Math.min(y,v)-Math.min(height*.167,Math.hypot(x-u,y-v)*.466);
+        const d="M"+x+" "+y+" C"+x+" "+peak+" "+u+" "+peak+" "+u+" "+v;
+        for(const el of line.querySelectorAll("path"))el.setAttribute("d",d);
+        line.querySelectorAll("circle").forEach((el,j)=>{
+          el.setAttribute("cx",j?u:x);el.setAttribute("cy",j?v:y);
+        });
+      }
       function dashboard(){
+        if(panel==="trace")return traceCard();
         const s=game,b=cityBook(s),busy=targetLot>=0||wreck;
         const todo=s.age==="abundance"?"Abundance · Open R&D for the finale":s.hold?"Permit freeze · advance one quarter":busy?"Demolition in progress":s.lots.includes("owned")?"Bulldoze a vacant house":!s.lots.includes("land")&&b.live<b.bid.target?"Buy another house":b.live>=b.bid.target?"Open R&D · Reach 100 EP":b.supply-b.used<b.bid.mw?"Build more power":"Build a data hall";
         const modal=panel&&panel!=="lot";
         return '<div class="ee-edge"></div><div class="ee-top">'+brand9+'<div class="ee-stats">'+status9()+'</div><div class="ee-time">'+toolButton("pause",paused?"Resume time":"Pause time",paused?"play":"pause")+button("advance",quarter(s)+"  »","ee-next",!!busy,'title="Advance a quarter"')+toolButton("menu","Game menu")+'</div></div>'+
-          '<div class="ee-mission"><small>'+b.bid.client+' · '+b.live+' / '+b.bid.target+' MW</small><strong>'+todo+'</strong><div><i style="width:'+Math.min(100,b.live/b.bid.target*100)+'%"></i></div></div>'+
+          '<div class="ee-mission"><small>'+b.bid.client+' · '+b.live+' / '+b.bid.target+' MW</small><strong>'+todo+'</strong><div><i style="width:'+Math.min(100,b.live/b.bid.target*100)+'%"></i></div>'+
+            (!busy&&b.halls&&b.supply&&s.age!=="abundance"?button("trace",ico("power")+"Trace power","ee-trace"):"")+'</div>'+
           nav9()+
+          (!busy&&panel!=="lot"?standings(true):"")+
+          (tool==="doze"&&!panel&&!busy?button("follow",followBlade?"District view":"Follow dozer","ee-follow",false,'aria-pressed="'+followBlade+'"'):"")+
           '<div class="ee-news"><span>'+region.news+'</span><b>'+esc(s.news)+'</b></div>'+
           '<div class="ee-tools">'+[["buy","Buyouts"],["doze","Bulldoze"],["power","Power"],["hall","Halls"],["money","Capital"],["guard","Security"],["staff","Engineer"],["lab","R&D"]].map(([a,t])=>button(a,ico(a)+'<span>'+t+'</span>',"ee-tool",!!busy,'aria-pressed="'+(a===tool)+'"')).join("")+'</div>'+
           '<div class="ee-drive">'+["KeyW","KeyA","KeyS","KeyD"].map((code,j)=>'<button data-drive="'+code+'" aria-label="'+["Forward","Left","Reverse","Right"][j]+'">'+["↑","←","↓","→"][j]+'</button>').join("")+'</div>'+
@@ -6350,9 +7168,19 @@
       }
       function renderUI(){
         const opening9=game.phase!=="town";
-        ui.classList.toggle("focus",opening9);
+        councilStage();
+        ui.classList.toggle("surveying",survey);
+        ui.classList.toggle("financing",game.phase==="capital");
+        ui.classList.toggle("focus",opening9||panel==="trace");
         ui.classList.toggle("briefing",!!panel&&panel!=="lot");
         html.innerHTML=(opening9?opening():dashboard())+'<div class="ee-pins"></div><div class="ee-toast" role="status" hidden></div>';
+        if(panel==="trace"){trace.line=q(".ee-route");trace.last="";}else trace=null;
+        if(trace?.trip){
+          const plant=lots[trace.source],hall=lots[trace.hall];
+          isolatedSite.value.set(plant.x,plant.z,1);
+          // Show a dark hall only when none of the halls could stay online.
+          lostHall.value.set(hall.x,hall.z,gridTrial(game,trace.source,true).live?0:1);
+        }else isolatedSite.value.z=lostHall.value.z=0;
         const modal=q(".ee-shade");
         if(modal){
           for(const el of html.children)if(el!==modal&&!el.classList.contains("ee-toast"))el.inert=true;
@@ -6364,24 +7192,31 @@
       let marking=null,autoSeconds=0,screen=[];
       function resize(){
         width=ui.clientWidth||innerWidth;height=ui.clientHeight||innerHeight;
-        renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65,Math.sqrt(2800000/width/height)));
+        needsDistrictFrame=true;
+        renderer.setPixelRatio(Math.min(devicePixelRatio||1,touchGPU?1.25:1.65,Math.sqrt((touchGPU?1100000:2800000)/width/height)));
         renderer.setSize(width,height,false);
       }
       function aimAt(i,close){
         const l=lots[i];focusX=l.x;focusZ=l.z;zoom=close?2.37:1.5;
       }
-      function overview9(){focusX=focusZ=0;zoom=1;angle=.445;}
+      function overview9(){gateClose=false;focusX=focusZ=0;zoom=1;angle=.445;}
       function gateView(){
+        gateClose=true;
         focusX=-.4;focusZ=24.8;zoom=2.84;angle=.24;
       }
       function markLots(){
+        needsDistrictFrame=true;
         discard(marking);const layer=model();marking=layer.root;screen=[];
-        const active=game.phase==="town";
+        const active=game.phase==="town",future=game.phase==="capital"&&blueprint;
         const pins=q(".ee-pins");pins.replaceChildren();
+        if(survey||panel==="trace"){marking=null;discard(layer.root);return;}
         for(const {i,x,z} of lots){
           const type=game.lots[i],id=game.sites.indexOf(i);
           let label=null,color=0xffbe32,style="";
-          if(!active&&id>=0){label=id?"B":"A";if(id===1){color=0x77f4ed;style="blue";}}
+          if(!active&&id>=0){
+            label=id?"B":"A";if(id===1){color=0x77f4ed;style="blue";}
+            if(future){const quote=campusQuote(game);label+=id?" −"+quote.hall.mw+" MW":" +"+quote.plant.mw+" MW";style+=" forecast";}
+          }
           if(active){
             if(type==="owned")label=ico("doze");
             else if(type==="land"){label="+";style="blue";color=0x87f2e6;}
@@ -6397,13 +7232,13 @@
           if(label!==null){
             const p=document.createElement("button");p.className="ee-pin "+style;p.dataset.ee="lot"+i;
             p.setAttribute("aria-label",street(i)+" · "+(active?type:label));p.innerHTML=label;
-            pins.append(p);screen.push({p,v:v3(x,type==="land"?.55:6.6,z)});
+            pins.append(p);screen.push({p,v:v3(x,future&&!id?10.7:type==="land"?.55:6.6,z)});
           }
         }
         layer.finish(false);
       }
       function camera9(dt){
-        const planning=game.phase!=="town",narrow=width<=790||width<height*.96;
+        const planning=game.phase!=="town"||panel==="trace",narrow=width<=790||width<height*.96;
         const wide=planning&&!narrow;
         const snap=STILL||!prior,k=snap?1:1-Math.exp(-5.6*dt);
         spin+=(angle-spin)*k;
@@ -6412,20 +7247,60 @@
         let base=Math.max(59,74*height/(width-left));
         if(vertical)base=Math.max(64,67*height/width,54/.43);
         if(!planning&&narrow)base=Math.max(65,70*height/width);
+        if(trace){
+          const a=lots[trace.source],b=lots[trace.hall];
+          const fit=trace.stage===1?Math.hypot(a.x-b.x,a.z-b.z)+23:22;
+          base=zoom*fit*Math.max(vertical?2.34:.843,height/(width-left));
+        }
         span+=(base/zoom-span)*k;
-        aim.lerp(v3(focusX,1,focusZ),k);
+        aim.lerp(v3(focusX,trace?3.79:1,focusZ),k);
         const w=span*width/height,offset=wide?-w*(left/width)*.49:(!planning&&panel==="lot"&&!narrow?w*.113:0);
         const step=vertical?-span*.259:panel==="lot"&&narrow?-span*.14:span*.008;
-        const tilt=wide?.568:vertical?.68:.706;
+        const closeUp=THREE.MathUtils.smoothstep(zoom,1.38,3.8);
+        const tilt=trace?(trace.stage===1?.73:.418):(wide?.515:vertical?.68:.706)-closeUp*.284;
         const shake=jolt*(rng()-.5)*.46;
         const radius=span*1.556;
         // On portrait screens the camera backs up to frame the same parcels.
         // Keep the atmospheric falloff behind them as the framing changes.
         filter.uniforms.viewOffset.value=Math.max(0,radius-103);
-        cam.fov=2*Math.atan(.5*span/radius)*180/Math.PI;
-        cam.setViewOffset(width,height,(offset+shake)*height/span,-(step+shake)*height/span,width,height);
+        streetBlend+=((survey?1:0)-streetBlend)*k;
+        if(Math.abs(streetBlend-(survey?1:0))<.0005)streetBlend=survey?1:0;
+        const spot=lots[game.sites[slot]],p=streetBlend*streetBlend*(3-2*streetBlend);
+        const usableWidth=width-left,usableHeight=vertical?height*.44:height;
+        // Fit the street elevation into the visible map, excluding the planning sheet.
+        const streetFov=2*Math.atan(.5*Math.max(15.9*height/usableWidth,11.95*height/usableHeight)/9.65)*180/Math.PI;
+        cam.fov=THREE.MathUtils.lerp(2*Math.atan(.5*span/radius)*180/Math.PI,streetFov,p);
+        const dx=THREE.MathUtils.lerp((offset+shake)*height/span,-left*.5,p);
+        const dy=THREE.MathUtils.lerp(-(step+shake)*height/span,vertical?height*.285:0,p);
+        cam.setViewOffset(width,height,dx,dy,width,height);
         cam.position.set(Math.sin(spin)*Math.cos(tilt),Math.sin(tilt),Math.cos(spin)*Math.cos(tilt)).multiplyScalar(radius).add(aim);
-        cam.lookAt(aim);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+        const target=aim.clone();
+        if(p>0){
+          const streetHeight=india||china?3.75:2.42;
+          const eye=v3(spot.x+streetTurn,2.81+Math.sin(p*Math.PI)*5,spot.z+10.14*streetDistance);
+          cam.position.lerp(eye,p);target.lerp(v3(spot.x,streetHeight,spot.z+.25),p);
+          cam.position.y+=Math.sin(p*Math.PI)*6;
+        }
+        filter.uniforms.viewOffset.value*=1-p;
+        if(followBlade&&!panel&&game.phase==="town"&&tool==="doze"&&!gateClose){
+          const angle=cat.rotation.y,back=width<height?9.2:7.46,side=width<height?0:.76;
+          const x=Math.sin(angle),z=Math.cos(angle);
+          cam.clearViewOffset();cam.fov=width<height?63:53;
+          cam.position.set(cat.position.x-x*back+z*side,4.09+shake,cat.position.z-z*back-x*side);
+          target.set(cat.position.x+x*2.33,1.05,cat.position.z+z*2.33);
+          filter.uniforms.viewOffset.value=0;
+        }
+        if(hearing?.children.some(c=>c.actor)||gateClose&&!panel&&game.phase==="town"){
+          const hearingNow=!!hearing, portrait=width<800;
+          const x=hearingNow?-6:signs.length?-9.65:guards.length?7.64:3.57;
+          cam.fov=hearingNow?(portrait?52:31):37;
+          cam.setViewOffset(width,height,hearingNow&&!portrait?Math.min(239,width*.21):0,hearingNow&&portrait?height*.25:0,width,height);
+          cam.position.set(x+.31,1.61,hearingNow?(portrait?27.4+Math.max(5.9,3.75*height/width):27.4+Math.max(5.13,10.6*height/width)):portrait?33.81:31.38);
+          target.set(x,1.08,hearingNow?27.4:25.08);
+          filter.uniforms.viewOffset.value=0;
+        }
+        cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+        if(trace)projectTrace();
         for(const {p,v} of screen){
           const uv=v.clone().project(cam);
           p.style.transform="translate("+Math.round((uv.x+1)*width*.5)+"px,"+Math.round((1-uv.y)*height*.5)+"px) translate(-50%,-100%)";
@@ -6438,6 +7313,7 @@
           const idx=game.sites.indexOf(i);
           if(idx>=0)slot=idx;
           else {game.sites[slot]=i;slot=1-slot;}
+          if(survey)slot=game.sites.indexOf(i);
           saveCity();renderUI();return;
         }
         if(targetLot>=0||wreck||panel&&panel!=="lot")return;
@@ -6458,9 +7334,14 @@
       }
       function quarterTurn(){
         const s=game,b=cityBook(s);
+        const running=!s.race.winner;
         if(!change("quarter")){paused=true;panel="bank";renderUI();note("Cash shortfall. Raise funds or sell a building.");return;}
         autoSeconds=0;
         s.news=s.age==="abundance"?"Abundance continues. The quarterly budget is still infinite.":quarter({...s,quarter:s.quarter-1})+" closed at "+funds(b.net)+". "+(b.wages?"Guards paid "+funds(b.wages)+". ":"")+(b.due?"Loan payment "+funds(b.due)+". ":"")+(b.online?"+"+5*b.online+" XP.":"No halls online yet.");
+        if(running&&s.race.winner){
+          s.news=REGIONS[s.race.winner].name+" reached 100 EP first. The district remains playable.";
+          panel="race";saveCity();renderUI();return;
+        }
         incident(s,Math.random());
         if(!s.events.length)s.heat=Math.max(0,s.heat-3);
         nowTown();
@@ -6472,14 +7353,48 @@
           if(action==="replay"){const preview=film.preview;leaveFinale();startFinale(preview);}
           return;
         }
+        needsDistrictFrame=true;
         if(action==="trailer")return startFinale(true);
+        if(action==="trace")return traceOpen();
+        if(trace&&action.startsWith("trace"))return traceStage(+action.at(-1));
+        if(trace&&action==="trip"){
+          trace.trip=!trace.trip;renderUI();q('[data-ee="trip"]').focus({preventScroll:true});return;
+        }
         const s=game,b=cityBook(s),i=selected;
+        if(action==="tear"){panel="tear";renderUI();return;}
+        if(action==="race"){panel="race";renderUI();return;}
+        if(action==="confirm-tear"&&panel==="tear"){aimAt(i,true);return collapse(i,true);}
+        if(action==="repair"){if(change("repair")){refreshStreet();locals();renderUI();}return;}
         if(action.startsWith("country")){
           const to=action.slice(7);
           if(!Object.hasOwn(REGIONS,to)||to===regionId)return;
           stop(false);activeRegion=to;openCampaign();return;
         }
         if(action==="exit")return stop(false);
+        if(action==="survey"||action==="overhead"){
+          survey=action==="survey";streetTurn=-3.24;streetDistance=1;
+          overview9();renderUI();return;
+        }
+        if(survey&&(action==="next"||action==="previous")){
+          const step=action==="next"?1:-1;
+          let j=s.sites[slot];
+          do j=(j+step+12)%12;while(j===s.sites[1-slot]);
+          s.sites[slot]=j;streetTurn=-3.24;saveCity();renderUI();return;
+        }
+        if(survey&&["fit","rotate","plus","minus"].includes(action)){
+          if(action==="fit"){streetTurn=-1.75;streetDistance=1;}
+          else if(action==="rotate")streetTurn=streetTurn>0?-3.4:3.4;
+          else streetDistance=THREE.MathUtils.clamp(streetDistance*(action==="plus"?.94:1.06),.8,1.095);
+          return;
+        }
+        if(s.phase==="capital"&&(action==="before"||action==="proposal"||action.startsWith("supply-"))){
+          const key=action.slice(7);
+          if(Object.hasOwn(SOURCES,key))s.generation=key;
+          blueprint=action!=="before";showProposal();saveCity();renderUI();return;
+        }
+        if(action!=="gate")gateClose=false;
+        if(action==="follow"){followBlade=!followBlade;renderUI();return;}
+        if(["fit","plus","minus","rotate","gate","buy","hall","power","new"].includes(action))followBlade=false;
         if(action==="plus"||action==="minus"){zoom=THREE.MathUtils.clamp(zoom*(action==="plus"?1.28:.78125),.65,3.8);return;}
         if(action==="rotate"){angle+=Math.PI/2;return;}
         if(action==="lighting"){game.night=!game.night;lighting(game.night);saveCity();renderUI();return;}
@@ -6492,12 +7407,15 @@
           if(s.lots[j]==="owned")return sendDozer(j);
           return inspectLot(j);
         }
-        if(action.startsWith("bid")){s.plan=+action.at(-1);}
+        if(action.startsWith("bid")){s.plan=+action.at(-1);delete s.generation;}
         else if(action.startsWith("site")){slot=+action.at(-1);}
-        else if(action==="terms"){s.phase="capital";overview9();}
-        else if(action==="back"){s.phase="plan";}
+        else if(action==="terms"){
+          survey=false;s.phase="capital";blueprint=true;overview9();showProposal();
+        }
+        else if(action==="back"){s.phase="plan";showProposal();}
         else if(action.startsWith("raise")){
           const start=s.phase==="capital",id=+action.at(-1);
+          if(start&&campusQuote(s).reserve<0)return note("Select enough power to run the first hall.");
           if(!change("raise",id))return;
           if(start){
             selected=s.sites[0];tool="doze";overview9();s.sites.forEach(j=>parcel(j));panel="";
@@ -6508,6 +7426,8 @@
         else if(action==="menu"||action==="reset"||action==="sale"){panel=action;}
         else if(action==="new"){
           game=newDistrict(regionId);lighting(false);panel="";slot=0;selected=5;tool="doze";overview9();engineStop();paused=false;autoSeconds=0;
+          tracks.count=stampIndex=0;
+          falling.splice(0).forEach(o=>discard(o.node));refreshStreet();
           lots.forEach(l=>parcel(l.i));locals();saveCity();renderUI();return;
         }else if(action==="sound"){audioOn=!audioOn;tick("pick");}
         else if(action==="guard"||action==="money"){panel=action==="guard"?"guards":s.age==="abundance"?"prosper":"bank";}
@@ -6533,6 +7453,18 @@
             else if(action==="doze")s.news="No vacant houses left. Use Buyouts to acquire another property.";
             else s.news="You need an empty lot. Buy a home and bulldoze it first.";
           }
+        }else if(action==="pair"){
+          const order=firstBuild(s);
+          if(!order)return;
+          if(order.reason)return note(order.reason);
+          Object.assign(s,order.draft);
+          const [a,b]=s.sites;
+          parcel(a,true);parcel(b,true);selected=b;
+          cat.position.set(lots[b].x,.1,lots[b].z+9);cat.rotation.y=Math.PI/2;
+          s.news=order.plan.plant.name+" connected. "+order.plan.hall.mw+" MW online. +325 XP. Start an engineer shift to commission the racks.";
+          if(!career)loadCareer();
+          creditEngineer(s,career.medals.filter(j=>j<3).length);
+          tool="doze";overview9();tick("online");return nowTown();
         }else if(action.startsWith("build")||action==="sell"){
           const k=action==="sell"?"sell":action.slice(5);
           if(!change(k,i))return;
@@ -6576,18 +7508,20 @@
       }
       function onDown(e){
         if(panel&&panel!=="lot"||pointer)return;
-        pointer={id:e.pointerId,x:e.clientX,y:e.clientY,origin:mapPoint(e.clientX,e.clientY),moved:false};
+        pointer={id:e.pointerId,x:e.clientX,y:e.clientY,origin:mapPoint(e.clientX,e.clientY),turn:streetTurn,moved:false};
         canvas.setPointerCapture(e.pointerId);
       }
       function onMove(e){
         if(!pointer){
-          if(e.pointerType==="mouse"&&!panel&&!wreck&&targetLot<0){
+          if(!survey&&e.pointerType==="mouse"&&!panel&&!wreck&&targetLot<0){
             const i=hitLot(e.clientX,e.clientY);if(i!==marked){marked=i;markLots();}
           }
           return;
         }
         if(pointer.id!==e.pointerId)return;
         if(Math.hypot(pointer.x-e.clientX,pointer.y-e.clientY)>5)pointer.moved=true;
+        needsDistrictFrame=true;
+        if(survey){streetTurn=THREE.MathUtils.clamp(pointer.turn+(pointer.x-e.clientX)*.018,-4.7,4.7);return;}
         if(!pointer.moved||!pointer.origin)return;
         const v=mapPoint(e.clientX,e.clientY);
         if(v){
@@ -6599,13 +7533,19 @@
       function onUp(e){
         if(!pointer||e.pointerId!==pointer.id)return;
         const tap=!pointer.moved;pointer=null;
-        if(tap){
+        if(tap&&!survey){
           const i=hitLot(e.clientX,e.clientY);
           if(i>=0)inspectLot(i);else if(panel==="lot")act("dismiss");
         }
       }
       const cancel=()=>{pointer=null;keys.clear();};
-      const wheel=e=>{e.preventDefault();zoom=THREE.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.0014),.65,3.8);};
+      const wheel=e=>{
+        e.preventDefault();
+        needsDistrictFrame=true;
+        if(trace)return;
+        if(survey)streetDistance=THREE.MathUtils.clamp(streetDistance*Math.exp(e.deltaY*.001),.8,1.095);
+        else zoom=THREE.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.0014),.65,3.8);
+      };
       const controls=new AbortController(),listen=(obj,event,fn,opts={})=>obj.addEventListener(event,fn,{...opts,signal:controls.signal});
       listen(canvas,"pointerdown",onDown);listen(canvas,"pointermove",onMove);listen(canvas,"pointerup",onUp);
       listen(canvas,"pointercancel",cancel);listen(window,"blur",cancel);listen(canvas,"wheel",wheel,{passive:false});
@@ -6632,6 +7572,7 @@
         e.preventDefault();
         if(film)return film.finished?leaveFinale():endCard();
         if(panel==="event")return;
+        if(survey)return act("overhead");
         if(game.phase!=="town")return act(game.phase==="capital"?"back":"exit");
         act(panel?"dismiss":"menu");
       });
@@ -6639,6 +7580,7 @@
       function stop(shiftMode){
         saveCity();controls.abort();clearTimeout(toastId);campaign=null;
         for(const p of particles){view.remove(p.node);p.node.material.dispose();}
+        released=true;sheet.dispose();trimSheet.dispose();
         discard(view);key.shadow.dispose();common.dispose();Object.values(kitGeo).forEach(g=>g.dispose());
         surfaceMap.dispose();shadeMap.dispose();Object.values(foliageMats).forEach(m=>{if(m.map!==shadeMap)m.map.dispose();m.dispose();});
         grade?.dispose();filter.dispose();quad.geometry.dispose();
@@ -6653,6 +7595,16 @@
         if(document.hidden){prior=now;return;}
         const elapsed=prior?Math.min(1,(now-prior)/1000):0;
         if(film){prior=now;filmFrame(elapsed);return;}
+        const moving=keys.size||pointer||targetLot>=0||wreck||particles.length||rises.length||jolt>.001;
+        const idle=!moving&&!needsDistrictFrame;
+        if(idle&&now-lastDraw<31)return;
+        for(let i=falling.length-1;i>=0;i--){
+          const a=falling[i],u=Math.min(1,(a.age+=dt)/.83);
+          a.node.rotation.z=a.dir*Math.min(1.53,u*u*2.41);
+          a.node.position.y=-Math.max(0,u-.79)*6;
+          if(u===1){discard(a.node);falling.splice(i,1);}
+          shadow.needsUpdate=true;
+        }
         const sim=game.phase==="town"&&!panel&&!wreck&&targetLot<0&&!paused;
         if(sim){
           autoSeconds+=elapsed;
@@ -6660,11 +7612,11 @@
         }
         const time=now*.001;
         moveDozer(dt,now);
+        groundCrawler();
         if(wreck){
           wreck.age+=dt;
-          const k=Math.min(1,wreck.age/.72);
-          wreck.node.scale.y=1-k*k*.986;wreck.node.rotation.z=Math.sin(k*3)*.104;
-          wreck.node.position.z=lots[wreck.i].z-k*.545;
+          const k=Math.min(1,wreck.age/1.16);
+          wreck.step(k);
           shadow.needsUpdate=true;
           if(k===1)finishWreck(wreck.i);
         }
@@ -6682,25 +7634,41 @@
           a.scale.set(scale,p.smoke?scale:.44*scale,p.smoke?scale:1.45*scale);
           a.material.opacity=p.smoke?.71*(1-p.t/p.dur):Math.min(1,(p.dur-p.t)*5);
         }
+        // Place every vehicle on its lane even when motion is disabled.
+        for(const a of traffic){
+          a.root.visible=!hearing&&!gateClose;
+          const v=((a.off+a.speed*(STILL?0:time)+80)%160+160)%160-80;
+          a.root.position.set(a.x?v:a.lane,.064,a.x?a.lane:v);
+        }
         if(!STILL){
-          for(const a of traffic){
-            const v=((a.off+a.speed*time+80)%160+160)%160-80;
-            a.root.position.set(a.x?v:a.lane,.064,a.x?a.lane:v);
-          }
-          for(const a of turners)a.fan.rotation.z=time*.87;
+          for(const a of turners)if(!trace?.trip||trace.source!==a.i)a.fan.rotation.z=time*.87;
           fly(time);
           for(const p of haze){
             const u=(time*.211+p.offset)%1;
             p.puff.position.set(p.x+u*2,8.687+u*6.42,-2.696-u*.92);p.puff.scale.setScalar(.18+Math.sin(u*Math.PI)*1.76);
           }
-          signs.forEach((v,j)=>v.position.y=.179+.112*Math.abs(Math.sin(time*4.1+j)));
-          guards.forEach((v,j)=>v.position.x=5.54+j*1.87+.794*Math.sin(time+j));
+          signs.forEach(v=>v.actor?.pose(time));
+          hearing?.children.forEach(v=>v.actor?.pose(time));
+          guards.forEach((v,j)=>{
+            const phase=time*1.34+j*.61,dx=Math.cos(phase);
+            v.position.x=6.51+j*2.22+.96*Math.sin(phase);
+            if(v.actor){
+              v.actor.body.rotation.y=1.57*Math.tanh(6*dx);
+              v.actor.pose(time,1.29*Math.abs(dx));
+            }
+          });
           if(guardCar){guardCar.position.set(27.1,.11,22*Math.sin(.254*time));guardCar.rotation.y=Math.cos(.254*time)<0?Math.PI:0;}
         }
         jolt=Math.max(0,jolt-dt*2.26);
-        camera9(dt);prior=now;tide.value=STILL?0:time;drawDistrict();
+        const oldEye=cam.position.clone(),oldRotation=cam.quaternion.clone(),wasFov=cam.fov;
+        camera9(dt);prior=now;
+        const stationary=oldEye.distanceToSquared(cam.position)<1e-7&&1-Math.abs(oldRotation.dot(cam.quaternion))<1e-8&&Math.abs(wasFov-cam.fov)<.0001;
+        if(idle&&stationary&&(STILL||paused||!!panel&&!hearing)&&!shadow.needsUpdate)return;
+        needsDistrictFrame=false;lastDraw=now;tide.value=STILL?0:time;drawDistrict();
       }
-      cityscape();lots.forEach(l=>parcel(l.i));locals();lighting(game.night);
+      cityscape();refreshStreet();lots.forEach(l=>parcel(l.i));locals();lighting(game.night);
+      for(const [i,car] of traffic.entries())if(Math.abs(car.lane)<31&&i%2===0)castAt(car.root,"crossover",i,.8);
+      if(game.phase==="capital")showProposal();
       if(game.phase==="town"){
         try{
           const earned=readCareer(localStorage.getItem(shiftKey+".career")).medals.filter(n=>n<3).length;
@@ -6734,6 +7702,7 @@
       rig.hidden=false;cinema.classList.add("playing","on-foot");
       cinema.setAttribute("aria-label","Site engineer game");
       operator=makeOperator();
+      dressOperator(operator,suit);
       Object.assign(shift,{third:true,walkCycle:0,actionTime:-10});
       control("perspective").textContent="First person";
       prepareZone();gameHall();nextJob();
@@ -6748,12 +7717,17 @@
       rig.hidden=true;eg(".eg-shade").hidden=true;eg(".eg-toast").hidden=true;
       cinema.classList.remove("playing","on-foot");
       cinema.setAttribute("aria-label","Explore your campus");
+      operator.actor?.dispose();
       interiorRoot.remove(operator.root);operator.textures.forEach(tex=>tex.dispose());release(operator.root);operator=null;
       shift=null;endShow();
       if(backToTown){backToTown=false;openCampaign();}else el('[data-do="engineer"]').focus({preventScroll:true});
     }
     function gameAction(action){
       switch(action){
+        case "suit":
+          suit=suit==="leena"?"morgan":"leena";
+          try{localStorage.setItem("odc.suit",suit);}catch{}
+          dressOperator(operator,suit);characterSheet();break;
         case "inspect":inspectPart(shift.tool);break;
         case "character":case "attributes":characterSheet();break;
         case "medals":case "ranks":characterSheet(action);break;

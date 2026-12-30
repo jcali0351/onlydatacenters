@@ -5,7 +5,7 @@ const vm=require("node:vm");
 const assert=require("node:assert/strict");
 const source=fs.readFileSync(path.join(__dirname,"../cms/campus3d.js"),"utf8");
 const model=source.slice(source.indexOf("  const PRESETS"),source.indexOf("  async function builder"));
-const api=vm.runInNewContext(model+"\n({REGIONS,DISTRICTS,newDistrict,cityResume,cityBook,boardMove,incident,councilVote,creditEngineer,engineering,researchMove,milestones,saveSlot})");
+const api=vm.runInNewContext(model+"\n({REGIONS,DISTRICTS,newDistrict,cityResume,cityBook,boardMove,incident,councilVote,creditEngineer,engineering,researchMove,milestones,saveSlot,campusQuote,firstBuild,gridTrial})");
 const {REGIONS,DISTRICTS,newDistrict,cityResume,cityBook,boardMove,incident,councilVote,creditEngineer,engineering,researchMove,milestones,saveSlot}=api;
 function ok(s,a,i){assert.equal(boardMove(s,a,i),"",a+" "+i);milestones(s);}
 function start(id="us",deal=0,plan=0){
@@ -19,6 +19,46 @@ function start(id="us",deal=0,plan=0){
   return s;
 }
 const clone=s=>cityResume(JSON.stringify(s),s.region);
+// An opening quote never builds equipment or spends a player's money.
+// Compare the quoted balance and quarterly income to the existing ledger.
+for(const id of Object.keys(REGIONS))for(const plan of [0,1])for(const deal of [0,1]){
+  const state=start(id,deal,plan);
+  assert.match(api.firstBuild(state).reason,/hearing/);
+  assert.equal(councilVote(state,2),"");
+  const quote=api.campusQuote(state);
+  assert.ok(quote.reserve>=0);
+  const before=JSON.stringify(state),order=api.firstBuild(state);
+  assert.equal(JSON.stringify(state),before);
+  assert.equal(order.reason,"");
+  const built=order.draft;
+  assert.equal(built.cash,quote.offers[deal].balance);
+  assert.equal(cityBook(built).net,quote.offers[deal].net);
+  assert.equal(cityBook(built).online,1);
+  const stable=JSON.stringify(built),trip=api.gridTrial(built,5,true);
+  assert.equal(trip.live,0);
+  assert.equal(trip.lost,1);
+  assert.equal(trip.short,quote.hall.mw);
+  assert.equal(api.gridTrial(built,5,false).live,quote.hall.mw);
+  assert.equal(api.gridTrial(built,6,true).lost,0);
+  assert.equal(JSON.stringify(built),stable);
+  const backup=clone(built);
+  backup.lots[1]="gas";
+  assert.equal(api.gridTrial(backup,5,true).lost,0);
+  assert.equal(api.gridTrial(backup,5,true).supply,48);
+  assert.equal(built.xp-state.xp,325);
+  milestones(built);
+  assert.equal(api.firstBuild(built),null);
+  assert.deepEqual(clone(built),built);
+  state.generation="atom";state.cash=1;
+  const fail=api.firstBuild(state);
+  assert.equal(fail.draft,null);
+  assert.equal(state.cash,1);
+  assert.equal(state.lots[5],"land");
+  assert.equal(clone(state).generation,"atom");
+  state.generation="invalid";
+  assert.equal(clone(state).generation,undefined);
+}
+console.log("PASS: twelve opening budgets, financing, atomic construction and outage tests with and without backup generation");
 assert.equal(new Set(Object.keys(REGIONS).map(saveSlot)).size,3);
 assert.deepEqual(cityResume("null"),newDistrict());
 assert.deepEqual(cityResume("oops","cn"),newDistrict("cn"));
@@ -58,6 +98,12 @@ for(const id of Object.keys(REGIONS)){
   assert.equal(cityBook(s).supply,d.sources[d.region.source].mw);
   assert.equal(cityBook(s).stake,100);assert.equal(cityBook(s).due,d.region.rate);
   for(let i=0;i<24;i++)ok(s,"quarter");
+  assert.ok(s.race.winner&&s.race.winner!==id);
+  assert.equal(Object.values(s.race.rivals).filter(n=>n===100).length,1);
+  assert.equal(s.race.finalEP,engineering(s));
+  const result=JSON.stringify(s.race);ok(s,"quarter");assert.equal(JSON.stringify(s.race),result);
+  const corrupt=clone(s);corrupt.race.rivals[s.race.winner]=101;
+  assert.equal(clone(corrupt).phase,"plan");
   assert.equal(cityBook(s).due,0);assert.deepEqual(clone(s),s);
   const test=start(id);councilVote(test,2);ok(test,"hire",4);test.cash=0;
   const snapshot=JSON.stringify(test);
@@ -82,9 +128,40 @@ for(const id of Object.keys(REGIONS)){
     assert.ok(a.won);assert.equal(engineering(a),80);
     assert.ok(researchMove(a,[2,1,0]));assert.equal(researchMove(a,[2,0,1]),"");
     assert.equal(engineering(a),100);assert.equal(a.age,"abundance");
+    assert.equal(a.race.winner,id);
+    assert.equal(a.race.finalEP,100);
     a.cash=0;ok(a,"buy",11);ok(a,"doze",11);ok(a,"hall",11);
     assert.equal(a.cash,0);assert.equal(cityBook(a).online,d.region.bid+1);
     assert.deepEqual(clone(a),a);assert.ok(researchMove(a,[2,0,1]));
   }
 }
 console.log("PASS: all six contracts, financing, payroll, hearings, incident outcomes, R&D, 100 EP and regional saves");
+{
+  const {damageStreet,streetIncident,streetAssets}=vm.runInNewContext(model+"\n({damageStreet,streetIncident,streetAssets})");
+  assert.equal(streetAssets.length,32);
+  for(const id of ["us","in","cn"]){
+    const s=start(id);assert.equal(councilVote(s,2),"");
+    const old={...s};delete old.broken;delete old.injuries;delete old.race;
+    assert.deepEqual(clone(old),s);
+    assert.equal(damageStreet(s,0),true);
+    assert.equal(damageStreet(s,0),false);
+    assert.equal(damageStreet(s,32),false);
+    assert.deepEqual(clone(s),s);
+    assert.equal(clone({...s,broken:[1,1]}).phase,"plan");
+    const cash=s.cash;ok(s,"repair");
+    assert.equal(s.cash,Math.round((cash-.08)*100)/100);
+    assert.equal(s.broken.length,0);
+    const xp=s.xp,prior=s.cash;
+    assert.equal(streetIncident(s),true);assert.equal(streetIncident(s),false);
+    assert.equal(s.cash,Math.max(0,+(prior-3).toFixed(2)));assert.equal(s.xp,xp-350);
+    assert.deepEqual(clone(s),s);assert.equal(s.events.shift(),"injury");
+    assert.ok(boardMove(s,"doze",5));assert.ok(boardMove(s,"dismantle",5));
+    ok(s,"quarter");assert.equal(s.hold,0);assert.equal(s.injuries,1);
+    const lot=s.sites[0];s.lots[lot]="hall";
+    const before=s.cash;ok(s,"dismantle",lot);
+    assert.equal(s.lots[lot],"land");assert.equal(s.cash,before);assert.equal(cityBook(s).halls,0);
+    assert.ok(boardMove(s,"dismantle",lot));
+    assert.deepEqual(clone(s),s);
+  }
+  console.log("PASS: street damage, repairs, injuries, lost capacity and pre-damage saves in three regions");
+}

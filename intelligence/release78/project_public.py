@@ -5,6 +5,7 @@ from contextlib import closing
 from wave8.scripts import seed_hardware, hardware_media_sync
 from wave8.services.hardware_compat import seed_rules
 from wave11.load_foundry import load as load_foundry
+from wave8.scripts.gsa_and_disti_price_verifier import load as load_contract
 from wave9.scripts.build_twin import build
 
 root=Path(__file__).resolve().parents[1]
@@ -34,6 +35,7 @@ def project(source,output):
             db.executescript((root/name).read_text())
         seed_hardware.seed(db)
         load_foundry(db)
+        load_contract(db)
         hardware_media_sync.register(db)
         seed_rules(db)
         db.commit()

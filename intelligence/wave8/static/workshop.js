@@ -14,7 +14,8 @@ const price=r=>rates.find(x=>x.sku_id===r.sku_id&&x.comparable);
 const channel=q=>({OEM_DIRECT:'OEM direct',AUTHORIZED_DISTI:'Authorized distributor',GSA_PUBLIC_CONTRACT:'Public contract',
  SECONDARY_MARKET:'Secondary market',MW_BUDGETARY_BAND:'Budgetary band'})[q.channel_type]||'Unknown source';
 const quoteValue=(q,n=1,raw=false)=>{
- if(!q||q.availability_status==='quote_only_oem'||q.price_low_usd<=0)return 'Quote required';
+ const schedule=raw&&q?.channel_type==='GSA_PUBLIC_CONTRACT'&&q.contract_ref;
+ if(!q||(!schedule&&q.availability_status==='quote_only_oem')||q.price_low_usd<=0)return 'Quote required';
  if(!raw&&q.comparable&&q.unit_low_cents!=null){
   return cash(n*q.unit_low_cents/100)+(q.unit_high_cents>q.unit_low_cents?' – '+cash(n*q.unit_high_cents/100):'');
  }
@@ -25,7 +26,7 @@ const quoteValue=(q,n=1,raw=false)=>{
 function pricing(rows){
  if(!rows.length)return '<p>Supplier quote required.</p><p>Lead time unconfirmed.</p>';
  return '<div class="offers8" tabindex="0" role="region" aria-label="Seller offers"><table><thead><tr><th>Seller &amp; channel</th><th>Price &amp; basis</th><th>Lead time</th><th>Checked</th></tr></thead><tbody>'+
- rows.map(q=>'<tr><th scope="row"><a href="'+E(q.outbound_url)+'">'+E(q.vendor_name)+' ↗</a><br><small>'+channel(q)+'</small></th><td>'+
+ rows.map(q=>'<tr><th scope="row"><a href="'+E(q.outbound_url)+'">'+E(q.vendor_name)+' ↗</a><br><small>'+channel(q)+(q.contract_ref?' · '+E(q.contract_ref):'')+'</small></th><td>'+
  quoteValue(q,1,true)+'<br><small>'+({per_unit:'per unit',per_rack:'per rack',per_kw:'per kW',per_mva:'per MVA',per_meter:'per meter'})[q.price_unit_basis]+
  (!q.comparable?' · excluded from subtotal':q.basis_quantity!=null&&['per_kw','per_mva'].includes(q.price_unit_basis)?
    ' × '+number(q.basis_quantity)+' = '+quoteValue(q)+' per item':'')+'</small></td><td>'+(q.est_lead_time_weeks==null?'Unconfirmed':E(q.est_lead_time_weeks)+' wk')+

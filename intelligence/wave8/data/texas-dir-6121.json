@@ -1,0 +1,473 @@
+{
+  "contract": "https://dir.texas.gov/contracts/dir-cpo-6121",
+  "prices": {
+    "AOC-D-D-400G-10M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-D-D-400G-15M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-D-D-400G-1M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-D-D-400G-20M": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "AOC-D-D-400G-25M": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "AOC-D-D-400G-30M": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "AOC-D-D-400G-3M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-D-D-400G-5M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-D-D-400G-7M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-O-O-400G-10M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-O-O-400G-15M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-O-O-400G-1M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-O-O-400G-20M": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "AOC-O-O-400G-25M": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "AOC-O-O-400G-30M": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "AOC-O-O-400G-3M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-O-O-400G-5M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-O-O-400G-7M": {
+      "page": 19,
+      "usd_cents": 1087697
+    },
+    "AOC-Q-Q-100G-10M": {
+      "page": 28,
+      "usd_cents": 201097
+    },
+    "AOC-Q-Q-100G-15M": {
+      "page": 28,
+      "usd_cents": 217217
+    },
+    "AOC-Q-Q-100G-1M": {
+      "page": 28,
+      "usd_cents": 193037
+    },
+    "AOC-Q-Q-100G-20M": {
+      "page": 28,
+      "usd_cents": 217217
+    },
+    "AOC-Q-Q-100G-25M": {
+      "page": 28,
+      "usd_cents": 217217
+    },
+    "AOC-Q-Q-100G-30M": {
+      "page": 28,
+      "usd_cents": 217217
+    },
+    "AOC-Q-Q-100G-3M": {
+      "page": 28,
+      "usd_cents": 193037
+    },
+    "AOC-Q-Q-100G-5M": {
+      "page": 28,
+      "usd_cents": 193037
+    },
+    "AOC-Q-Q-100G-7M": {
+      "page": 28,
+      "usd_cents": 201097
+    },
+    "AOC-Q-Q-40G-100M": {
+      "page": 29,
+      "usd_cents": 160797
+    },
+    "AOC-Q-Q-40G-10M": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "AOC-Q-Q-40G-15M": {
+      "page": 32,
+      "usd_cents": 96317
+    },
+    "AOC-Q-Q-40G-20M": {
+      "page": 32,
+      "usd_cents": 96317
+    },
+    "AOC-Q-Q-40G-25M": {
+      "page": 31,
+      "usd_cents": 112437
+    },
+    "AOC-Q-Q-40G-30M": {
+      "page": 31,
+      "usd_cents": 112437
+    },
+    "AOC-Q-Q-40G-50M": {
+      "page": 30,
+      "usd_cents": 128557
+    },
+    "AOC-Q-Q-40G-5M": {
+      "page": 33,
+      "usd_cents": 80197
+    },
+    "AOC-Q-Q-40G-75M": {
+      "page": 29,
+      "usd_cents": 144677
+    },
+    "AOC-Q-Q-40G-7M": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "CAB-D-2Q-200G-2M": {
+      "page": 31,
+      "usd_cents": 104377
+    },
+    "CAB-D-2Q-400G-1M": {
+      "page": 32,
+      "usd_cents": 92287
+    },
+    "CAB-D-2Q-400G-2M": {
+      "page": 30,
+      "usd_cents": 120497
+    },
+    "CAB-D-2Q-400G-3M": {
+      "page": 29,
+      "usd_cents": 168857
+    },
+    "CAB-D-4Q-200G-1M": {
+      "page": 31,
+      "usd_cents": 104377
+    },
+    "CAB-D-4Q-200G-2M": {
+      "page": 30,
+      "usd_cents": 120497
+    },
+    "CAB-D-4Q-400G-1M": {
+      "page": 31,
+      "usd_cents": 104377
+    },
+    "CAB-D-4Q-400G-2M": {
+      "page": 30,
+      "usd_cents": 120497
+    },
+    "CAB-D-4Q-400G-3M": {
+      "page": 29,
+      "usd_cents": 184977
+    },
+    "CAB-D-8S-200G-1M": {
+      "page": 30,
+      "usd_cents": 128557
+    },
+    "CAB-D-8S-200G-2M": {
+      "page": 29,
+      "usd_cents": 168857
+    },
+    "CAB-D-8S-400G-1M": {
+      "page": 30,
+      "usd_cents": 128557
+    },
+    "CAB-D-8S-400G-2M": {
+      "page": 29,
+      "usd_cents": 156767
+    },
+    "CAB-D-D-400G-2M": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "CAB-D-D-400G-3M": {
+      "page": 31,
+      "usd_cents": 108407
+    },
+    "CAB-O-2Q-200G-3M": {
+      "page": 31,
+      "usd_cents": 120497
+    },
+    "CAB-O-2Q-400G-2M": {
+      "page": 32,
+      "usd_cents": 96317
+    },
+    "CAB-O-2Q-400G-3M": {
+      "page": 30,
+      "usd_cents": 136617
+    },
+    "CAB-O-4Q-200G-2M": {
+      "page": 32,
+      "usd_cents": 96317
+    },
+    "CAB-O-4Q-200G-3M": {
+      "page": 30,
+      "usd_cents": 128557
+    },
+    "CAB-O-4Q-400G-2M": {
+      "page": 31,
+      "usd_cents": 104377
+    },
+    "CAB-O-4Q-400G-3M": {
+      "page": 30,
+      "usd_cents": 136617
+    },
+    "CAB-O-O-400G-3M": {
+      "page": 31,
+      "usd_cents": 104377
+    },
+    "CAB-Q-4S-100G-5M": {
+      "page": 32,
+      "usd_cents": 92287
+    },
+    "QDD-400G-DR4": {
+      "page": 21,
+      "usd_cents": 886197
+    },
+    "QDD-400G-ER4": {
+      "page": 15,
+      "usd_cents": 2820597
+    },
+    "QDD-400G-FR4": {
+      "page": 18,
+      "usd_cents": 1208597
+    },
+    "QDD-400G-LR4": {
+      "page": 18,
+      "usd_cents": 1289197
+    },
+    "QDD-400G-LR8": {
+      "page": 15,
+      "usd_cents": 2538497
+    },
+    "QDD-400G-PLR4": {
+      "page": 19,
+      "usd_cents": 1127997
+    },
+    "QDD-400G-PLR4-S": {
+      "page": 19,
+      "usd_cents": 1160237
+    },
+    "QDD-400G-SR8": {
+      "page": 23,
+      "usd_cents": 644397
+    },
+    "QDD-400G-SR8-C": {
+      "page": 23,
+      "usd_cents": 644397
+    },
+    "QDD-400G-VSR4": {
+      "page": 25,
+      "usd_cents": 483197
+    },
+    "QDD-400G-XDR4": {
+      "page": 20,
+      "usd_cents": 1047397
+    },
+    "QDD-400G-XDR4-C": {
+      "page": 19,
+      "usd_cents": 1083667
+    },
+    "QDD-400G-XDR4-S": {
+      "page": 19,
+      "usd_cents": 1079637
+    },
+    "QDD-400G-ZR-EE": {
+      "page": 13,
+      "usd_cents": 4029597
+    },
+    "QDD-800G-2FR4": {
+      "page": 17,
+      "usd_cents": 1611597
+    },
+    "QDD-800G-2PLR4": {
+      "page": 18,
+      "usd_cents": 1450397
+    },
+    "QDD-800G-2XDR4": {
+      "page": 18,
+      "usd_cents": 1289197
+    },
+    "QDD-8X25-MR-SR-E": {
+      "page": 25,
+      "usd_cents": 402597
+    },
+    "QSFP-100G-CWDM4": {
+      "page": 25,
+      "usd_cents": 402597
+    },
+    "QSFP-100G-DR": {
+      "page": 27,
+      "usd_cents": 281697
+    },
+    "QSFP-100G-FR": {
+      "page": 26,
+      "usd_cents": 321997
+    },
+    "QSFP-100G-LR": {
+      "page": 26,
+      "usd_cents": 346177
+    },
+    "QSFP-100G-LR4": {
+      "page": 20,
+      "usd_cents": 966797
+    },
+    "QSFP-100G-LRL4": {
+      "page": 21,
+      "usd_cents": 886197
+    },
+    "QSFP-100G-PLRL4": {
+      "page": 27,
+      "usd_cents": 241397
+    },
+    "QSFP-100G-PSM4": {
+      "page": 26,
+      "usd_cents": 321997
+    },
+    "QSFP-100G-SR1.2": {
+      "page": 26,
+      "usd_cents": 321997
+    },
+    "QSFP-100G-SR4": {
+      "page": 28,
+      "usd_cents": 201097
+    },
+    "QSFP-100G-SR4-E": {
+      "page": 28,
+      "usd_cents": 225277
+    },
+    "QSFP-100G-SRBD": {
+      "page": 28,
+      "usd_cents": 225277
+    },
+    "QSFP-100G-SWDM4": {
+      "page": 27,
+      "usd_cents": 241397
+    },
+    "QSFP-100G-XCWDM4": {
+      "page": 25,
+      "usd_cents": 483197
+    },
+    "QSFP-100G-XSR4": {
+      "page": 28,
+      "usd_cents": 201097
+    },
+    "QSFP-40G-LR4": {
+      "page": 25,
+      "usd_cents": 402597
+    },
+    "QSFP-40G-LRL4": {
+      "page": 26,
+      "usd_cents": 362297
+    },
+    "QSFP-40G-PLR4": {
+      "page": 25,
+      "usd_cents": 483197
+    },
+    "QSFP-40G-PLRL4": {
+      "page": 27,
+      "usd_cents": 241316
+    },
+    "QSFP-40G-SRBD": {
+      "page": 29,
+      "usd_cents": 160797
+    },
+    "QSFP-40G-SRBD-R": {
+      "page": 29,
+      "usd_cents": 160797
+    },
+    "QSFP-40G-UNIV": {
+      "page": 27,
+      "usd_cents": 241397
+    },
+    "QSFP-40G-XSR4": {
+      "page": 32,
+      "usd_cents": 96317
+    },
+    "SFP-10G-DZ-T": {
+      "page": 22,
+      "usd_cents": 805597
+    },
+    "SFP-10G-ER": {
+      "page": 28,
+      "usd_cents": 201097
+    },
+    "SFP-10G-ERBD-D": {
+      "page": 28,
+      "usd_cents": 221247
+    },
+    "SFP-10G-ERBD-U": {
+      "page": 28,
+      "usd_cents": 221247
+    },
+    "SFP-10G-ERLBD-D": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "SFP-10G-ERLBD-U": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "SFP-10G-MRA-T": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "SFP-10G-RA-1G-LX": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "SFP-10G-T-RP": {
+      "page": 32,
+      "usd_cents": 88257
+    },
+    "SFP-10G-ZR": {
+      "page": 22,
+      "usd_cents": 805597
+    },
+    "SFP-25G-ER": {
+      "page": 27,
+      "usd_cents": 241397
+    },
+    "SFP-25G-LR": {
+      "page": 30,
+      "usd_cents": 128557
+    },
+    "SFP-25G-LR-E": {
+      "page": 29,
+      "usd_cents": 144677
+    },
+    "SFP-25G-MR-LR": {
+      "page": 30,
+      "usd_cents": 128557
+    }
+  },
+  "seller": "https://www.ingramt.com/dir-cpo-6121",
+  "sha256": "e9ec56cf756640ced84f65016e2e320f9568221a4d86fdb6f2d57ade914745c5",
+  "source_url": "https://www.ingramt.com/media/Arista_DIR_Pricing_March2026.pdf",
+  "verified_at_utc": "2026-12-30T18:30:00Z"
+}

@@ -12,7 +12,7 @@
     width:var(--mx-col); min-height:calc(var(--bar) - 1px); padding:0; position:relative;
   }
   html body .top.tc-header .brand {margin:0;padding:0}
-  html body .top.tc-header .brand img {width:clamp(161px,17.7vw,212.35px); height:auto;aspect-ratio:806/94}
+  html body .top.tc-header .brand img {width:clamp(161px,17.7vw,212.35px); height:auto;aspect-ratio:1224/189}
   .top .mx-links {display:flex; align-items:center; gap:clamp(30px,4.25vw,64px);margin-inline-start:auto}
   html body .top .mx-links a {
     display:inline-flex; align-items:center; min-height:44px; color:#dce8f5;

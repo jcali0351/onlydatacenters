@@ -1,0 +1,58 @@
+/* Homepage introduction, between the site totals and the globe. */
+html body .mx-intro .mx-overview.lead {
+  align-items: stretch;
+  gap: clamp(24px, 3.6vw, 64px);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.mx-intro .mx-overview .dc-hero-what { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; color: #e3effb; }
+.mx-overview .mx-power-value { white-space: nowrap; }
+html body .mx-overview .dc-hero-what p {
+  color: inherit; margin: 0; max-width: none; font-size: clamp(1.04rem, 1.06vw, 1.15rem);
+  line-height: 1.62; text-wrap: pretty;
+}
+html body .mx-overview .dc-hero-what p + p { margin-top: 1.15em; }
+.mx-overview .dc-hero-what strong { color: #fff; font-weight: 650; }
+html body .mx-overview .dc-hero-what a {
+  color: #90d8ff; font-weight: 600; text-decoration: underline;
+  text-decoration-color: #5499c655; text-decoration-thickness: 1px; text-underline-offset: .17em;
+}
+html body .mx-overview .dc-hero-what a:is(:hover,:focus-visible) { color: white; text-decoration-color: #65c7ff; }
+.mx-intro .mx-overview .dc-hero-who {
+  display: flex; flex-direction: column; align-items: stretch; min-width: 0; margin: 0;
+  padding: clamp(20px, 1.9vw, 32px); border: 1px solid #315576; border-radius: 14px;
+  background: linear-gradient(145deg, #142f4c, #0f2842);
+  box-shadow: inset 0 1px 0 #c0e6ff0d, 0 16px 36px #030e1d33; color: #cee0f0;
+}
+html body .mx-overview .dc-who-k {
+  align-self: flex-start; margin: 0; padding: .28em .85em;
+  font: 700 .75rem/1.45 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid #397eac; background: #153f65; border-radius: 99px; color: #9bdcff;
+}
+.mx-overview dl { display: grid; margin: 0; flex: 1; grid-template-rows: repeat(4, auto); }
+.mx-overview .dc-who-seg { padding-block: clamp(15px,1.05vw,22px); display: flex; flex-direction: column; justify-content: center; }
+.mx-overview .dc-who-seg + .dc-who-seg { border-top: 1px solid #36516d; }
+.mx-overview .dc-who-seg:last-child { padding-bottom: 0; }
+.mx-overview dt {
+  display: flex; gap: 12px; align-items: flex-start; color: #fff; margin: 0;
+  font-size: clamp(1.03rem,1vw,1.13rem); font-weight: 700; line-height: 1.34;
+}
+.mx-overview dt svg {
+  width: 21px; height: 21px; flex: none; margin-top: .05em; fill: none; stroke: #6ecbff;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.mx-overview dd {
+  margin: 6px 0 0; margin-inline-start: 33px; font-size: clamp(1rem,.98vw,1.05rem);
+  line-height: 1.5; text-wrap: pretty;
+}
+@media (min-width: 960px) {
+  html body .mx-intro .mx-overview.lead:has(.dc-hero-who) { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
+}
+@media (max-width: 959px) {
+  html body .mx-intro .mx-overview.lead:has(.dc-hero-who) { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .mx-intro .mx-overview .dc-hero-who { padding: 19px 17px 21px; }
+  .mx-overview dd { margin-inline-start: 0; margin-top: 9px; }
+  .mx-overview dt { gap: 9px; }
+}

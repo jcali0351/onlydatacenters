@@ -1,0 +1,46 @@
+/* ODC Matrix digital grid, shared by the site and Studio. */
+/* Also enforce the page preference in browsers that animate external SVGs independently. */
+@media (prefers-reduced-motion: reduce) {
+  img[src^="brand/logo.svg"], img[src^="brand/word.svg"] {content:url("brand/logo-still.png")}
+  img.ee-current[src^="brand/mark.svg"] {content:url("brand/mark-still.svg")}
+}
+.studio-a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);margin:0}
+@media screen {
+  html body .top.tc-header, body > header.odc-mast, body #arcade-nav {
+    background-color: #071729;
+    background-image:
+      radial-gradient(ellipse 255px 110px at 12% 54%, #008cc124, transparent),
+      linear-gradient(90deg, #06152448, #08172984 16%, #0817291f 38%, #08172925 50%, #081729cd 73%, #08172994 92%, #08172939),
+      url("brand/grid.svg"),
+      linear-gradient(175deg,#0b2137,#061323 78%);
+    background-size: auto,auto,504px 140px,auto;
+    background-position: center,center,left -4px center,center;
+    border-bottom: 1px solid #254664;
+    box-shadow: inset 0 -1px #00aff507;
+  }
+  html body .top.tc-header .brand img {width:clamp(175px,19.4vw,242px);height:auto;aspect-ratio:1224/189}
+  html body .bottom-name img {width:190px;max-width:100%;height:auto}
+  html body .top.tc-header .mx-build {background:#071a2c7d}
+  html body .top.tc-header .mx-build:hover {background:#0af}
+  html body .hero .odcm-word img {aspect-ratio:1224/189;height:auto}
+  html body .top .mx-links {gap:clamp(19px,3.15vw,54px)}
+  .mx-studio-entry {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border:1px solid #30516d;padding:14px 17px;border-radius:10px;
+    margin:0 0 13px;background:#102b46;color:#f4faff;font-weight:600;
+  }
+  .mx-studio-entry span{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  html body .mx-studio-entry a {display:inline-flex;align-items:center;min-height:38px;border-radius:6px;color:#8fdaff;border:1px solid #3d81ac;padding:7px 13px;text-decoration:none}
+  html body .mx-studio-entry a:hover {background:#2ab6ff;color:#071729}
+  @media(max-width:960px) {
+    html body .top .mx-links {gap:20px}
+    html body .top .mx-links a:not(.mx-build){font-size:15px}
+  }
+  @media(max-width:740px) {
+    html body .top.tc-header .brand img {width:clamp(108px,39vw,186px)}
+    html body .top.tc-header {background-size:auto,auto,389px 108px,auto}
+    .mx-studio-entry{padding:12px}
+    html body .mx-studio-entry span{width:100%}
+    html body .mx-studio-entry a{flex:1;justify-content:center;font-size:14px;padding:7px 6px}
+  }
+}

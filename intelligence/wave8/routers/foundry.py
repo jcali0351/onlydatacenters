@@ -90,5 +90,5 @@ def page(request:Request,sku:str='',vendor:str=''):
             heading+='<a href="'+escape(card['datasheet_url'])+'">Manufacturer reference</a>'
         html=html.split('<main>')[0]+'<main><div id="foundry-view">'+heading+'</div></main>'+html.split('</main>')[1]
     js=json.dumps(data,separators=(',',':'),ensure_ascii=False,allow_nan=False).replace('<','\\u003c')
-    html=html.replace('</body>',f'<script id="inventory" type="application/json">{js}</script><script src="/foundry-assets/workshop.js"></script></body>')
+    html=html.replace('</body>',f'<script id="inventory" type="application/json">{js}</script><script src="/foundry-assets/workshop.js?v=kinetic-1"></script></body>')
     return HTMLResponse(html,headers={'X-Robots-Tag':'noindex','Cache-Control':'no-store'})

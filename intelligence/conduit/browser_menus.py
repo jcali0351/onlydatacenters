@@ -7,7 +7,10 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE.parents[1] / 'static'
-ORIGIN = 'https://odcmatrix.com'
+import os
+ORIGIN = os.environ.get('ODC_KINETIC_BASE', 'https://odcmatrix.com').rstrip('/')
+if ORIGIN != 'https://odcmatrix.com' and urlsplit(ORIGIN).hostname not in ('localhost','127.0.0.1','::1'):
+    raise ValueError('Use the public site or a loopback preview')
 ROUTES = ('/', '/tech/hardware', '/tools/bom-studio', '/forum', '/studio/engineer.html')
 OPEN = '.odc-switchboard:popover-open'
 TOP = '#odc-busbar .odc-channels'

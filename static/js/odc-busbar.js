@@ -15,12 +15,13 @@
   // games and the existing homepage movie out of the loading path.
   if (one('.odc-bank a[aria-current="page"]') && !location.pathname.startsWith('/studio/') &&
       !['/twin','/intel/globe','/tools.html','/ai-hub.html','/forum'].includes(location.pathname)) {
-    const style=document.createElement('link');
-    style.rel='stylesheet';
-    style.href='/static/css/odc-heroes.css?v=1';
     const films=document.createElement('script');
-    films.src='/static/js/odc-heroes.js?v=1';
-    document.head.append(style,films);
+    films.src='/static/js/odc-heroes.js?v=kinetic-1';
+    document.head.append(films);
+  }
+  function dismiss(panel) {
+    const hide=()=>{ if (isOpen(panel)) panel.hidePopover(); };
+    if (window.odcClose) window.odcClose(panel,hide); else hide();
   }
   const dialog = one('#odc-console');
   const input = one('#odc-q');
@@ -40,7 +41,7 @@
       one('.odc-pref-target').append(controls);
       one('.odc-mobile-theme').append(theme);
     } else {
-      if (isOpen(one('#odc-settings'))) one('#odc-settings').hidePopover();
+      if (isOpen(one('#odc-settings'))) dismiss(one('#odc-settings'));
       one('#odc-controls').append(controls);
       one('.odc-pair',controls).after(theme);
     }
@@ -72,28 +73,12 @@
   motion.addEventListener('click',() => prefs.set('motion',prefs.get('motion') === 'on' ? 'off' : 'on'));
   document.addEventListener('odc:preferences',reflect);
   reflect();
-  let audio;
   function tick() {
-    if (prefs.get('audio') !== 'on' || !window.AudioContext) return;
-    try {
-      audio ||= new AudioContext();
-      if (audio.state === 'suspended') audio.resume().catch(()=>{});
-      const time = audio.currentTime;
-      const tone = audio.createOscillator();
-      const gain = audio.createGain();
-      tone.type = 'triangle';
-      tone.frequency.setValueAtTime(1570,time);
-      tone.frequency.exponentialRampToValueAtTime(340,time+.024);
-      gain.gain.setValueAtTime(.034,time);
-      gain.gain.exponentialRampToValueAtTime(.0001,time+.03);
-      tone.connect(gain).connect(audio.destination);
-      tone.start(time);
-      tone.stop(time+.032);
-    } catch { prefs.set('audio','off'); }
+    if (prefs.get('audio') === 'on') window.odcFoley?.('switch');
   }
   sound.addEventListener('click',() => {
     prefs.set('audio',prefs.get('audio') === 'on' ? 'off' : 'on');
-    tick();
+    if (prefs.get('audio') === 'on') window.odcEnableFoley?.();
   });
 
   // A short allowlist keeps counts and search records independent of future response fields.
@@ -382,7 +367,7 @@
   const cancelLeave=()=>clearTimeout(leaveTimer);
   function closeFloating() {
     cancelLeave();
-    if (floating && isOpen(floating) && !floating.contains(document.activeElement)) floating.hidePopover();
+    if (floating && isOpen(floating) && !floating.contains(document.activeElement)) dismiss(floating);
     floating=null;
   }
   function leave() {
@@ -394,7 +379,7 @@
     cancelEnter();
     cancelLeave();
     floating=null;
-    for (const board of boards) if (isOpen(board)) board.hidePopover();
+    for (const board of boards) if (isOpen(board)) dismiss(board);
   }
   mobile.addEventListener('change',closeBoards);
   window.addEventListener('blur',()=>{cancelEnter();closeFloating();});
@@ -471,7 +456,7 @@
     board.addEventListener('keydown',e=>{
       if (e.key==='Escape') {
         e.preventDefault();
-        board.hidePopover();
+        dismiss(board);
         opener?.focus({preventScroll:true});
       }
     });
@@ -483,7 +468,7 @@
     board.addEventListener('touchend',e=>{
       if (!start) return;
       const p=e.changedTouches[0];
-      if (p.clientY-start[1]>65 && Math.abs(p.clientX-start[0])<55 && isOpen(board)) board.hidePopover();
+      if (p.clientY-start[1]>65 && Math.abs(p.clientX-start[0])<55 && isOpen(board)) dismiss(board);
       start=null;
     },{passive:true});
   }
@@ -620,7 +605,7 @@
   dialog.addEventListener('close',()=>{sequence++;clearTimeout(timer);});
   dialog.addEventListener('click',e=>{
     const r=dialog.getBoundingClientRect();
-    if (e.target===dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) dialog.close();
+    if (e.target===dialog && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)) (window.odcClose || ((el,done)=>done()))(dialog,()=>dialog.close());
   });
   input.addEventListener('keydown',e=>{
     const results=all('a',resultBox);

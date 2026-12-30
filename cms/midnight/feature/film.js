@@ -14,7 +14,7 @@
   const widePoster = movie.getAttribute('poster');
   const page = root.dataset.filmPage;
   const home = page === 'home';
-  const segment = home ? 4 : 12;
+  const duration = () => Number.isFinite(movie.duration) && movie.duration > 0 ? movie.duration : home ? 24 : 36;
   let active = -1, frame = 0, visible = false, manualPause = false, explicitPlay = false;
   let selection = Number(root.dataset.start), userHidden = false, words;
 
@@ -86,7 +86,7 @@
   new MutationObserver(language).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
 
   function progress() {
-    const position = (movie.hasAttribute('src') ? movie.currentTime : selection) / segment;
+    const position = (movie.hasAttribute('src') ? movie.currentTime : selection) / duration() * scenes.length;
     const next = Math.min(scenes.length - 1, Math.floor(position));
     if (active !== next) {
       active = next;
@@ -96,7 +96,7 @@
         button.style.setProperty('--progress', i < active ? 1 : 0);
       });
     }
-    scenes[active].style.setProperty('--progress', Math.min(1, position - active));
+    scenes[active].style.setProperty('--progress', Math.min(1, position - active).toFixed(4));
   }
   function tick() {
     progress();
@@ -140,7 +140,8 @@
     if (movie.getAttribute('src') === source()) movie.currentTime = selection;
     playback();
   }
-  for (const event of ['play','playing','pause','seeked','error']) movie.addEventListener(event, refresh);
+  movie.addEventListener('playing', () => movie.dataset.settled = '', {once:true});
+  for (const event of ['play','playing','pause','seeked','durationchange','error']) movie.addEventListener(event, refresh);
   toggle.addEventListener('click', () => {
     if (movie.paused) playAt(movie.hasAttribute('src') ? movie.currentTime : selection);
     else {
@@ -149,7 +150,17 @@
       movie.pause();
     }
   });
-  scenes.forEach((button, i) => button.addEventListener('click', () => playAt(i * segment)));
+  scenes.forEach((button, i) => button.addEventListener('click', () => playAt(i * duration() / scenes.length)));
+  find('.mf-scenes').addEventListener('keydown', event => {
+    if (!movie.hasAttribute('src') || event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction = {ArrowLeft:-1, ArrowRight:1}[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const step = direction * (root.matches(':dir(rtl)') ? -1 : 1);
+    selection = Math.min(duration() - .01, Math.max(0, movie.currentTime + step));
+    movie.currentTime = selection;
+    progress();
+  });
   portrait.addEventListener('change', format);
   motion.addEventListener('change', preference);
   let savedData = !!connection?.saveData;

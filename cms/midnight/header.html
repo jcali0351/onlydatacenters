@@ -1,14 +1,25 @@
 <div class="odc-busbar odc-ui" id="odc-busbar" role="banner" data-bus="@@ACTIVE@@" data-chrome="@@CHROME@@">
   <div class="odc-rail">
     <div class="odc-row">
-      <a class="odc-brand" aria-label="ODC Matrix home" href="/"@@HOME@@>
-        <svg aria-hidden="true" width="38" height="32" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 32V3l19 15L40 3v29l-5-3V13L21 24 7 13v16Z" stroke-width="1.8"/>
-          <path d="M5 26V9l16 12.5L37 9v17M10 29V19l11 8.5L32 19v10M10 3l11 9 11-9M14 2l7 6 7-6"/>
-          <path d="M13 31v-6l8 6 8-6v6M5 17h2m-2 4h2m28-4h2m-2 4h2"/>
-          <g fill="currentColor"><circle cx="2" cy="32" r="1.5"/><circle cx="40" cy="32" r="1.5"/><circle cx="21" cy="12" r="1.5"/></g>
+      <a class="odc-brand" aria-label="ODC Matrix home" href="/" data-logo-draw@@HOME@@>
+        <svg class="odc-logo-mark" aria-hidden="true" width="38" height="32" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path class="odc-lm-stroke" style="--i:0" pathLength="100" stroke-width="1.8" d="M2 32V3l19 15L40 3v29l-5-3V13L21 24 7 13v16Z"/>
+          <path class="odc-lm-stroke" style="--i:1" pathLength="100" d="M5 26V9l16 12.5L37 9v17"/>
+          <path class="odc-lm-stroke" style="--i:2" pathLength="100" d="M10 29V19l11 8.5L32 19v10"/>
+          <path class="odc-lm-stroke" style="--i:3" pathLength="100" d="M10 3l11 9 11-9"/>
+          <path class="odc-lm-stroke" style="--i:4" pathLength="100" d="M14 2l7 6 7-6"/>
+          <path class="odc-lm-stroke" style="--i:5" pathLength="100" d="M13 31v-6l8 6 8-6v6"/>
+          <path class="odc-lm-stroke odc-lm-tick" style="--i:6" pathLength="100" d="M5 17h2"/>
+          <path class="odc-lm-stroke odc-lm-tick" style="--i:7" pathLength="100" d="M35 17h2"/>
+          <path class="odc-lm-stroke odc-lm-tick" style="--i:8" pathLength="100" d="M5 21h2"/>
+          <path class="odc-lm-stroke odc-lm-tick" style="--i:9" pathLength="100" d="M35 21h2"/>
+          <g class="odc-lm-nodes" fill="currentColor" stroke="none">
+            <circle class="odc-lm-node" style="--n:0" cx="2" cy="32" r="1.5"/>
+            <circle class="odc-lm-node" style="--n:1" cx="40" cy="32" r="1.5"/>
+            <circle class="odc-lm-node" style="--n:2" cx="21" cy="12" r="1.5"/>
+          </g>
         </svg>
-        <span dir="ltr">ODC <b>MATRIX</b></span>
+        <span class="odc-wordmark" dir="ltr">ODC <b>MATRIX</b></span>
       </a>
       <button class="odc-sector" popovertarget="odc-bay-@@ACTIVE@@" aria-controls="odc-bay-@@ACTIVE@@" data-sector>
         <i aria-hidden="true">// @@ACTIVE@@</i> <span>@@NAME@@</span> <span aria-hidden="true">⌄</span>

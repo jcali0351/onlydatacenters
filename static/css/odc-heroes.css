@@ -7,8 +7,8 @@
     gap:10px;min-height:clamp(172px,14vw,218px);
     border:1px solid #28455d;border-radius:10px;
     background:#061528;color:#f7fbff;text-align:start;
-    margin:0 0 clamp(18px,1.7vw,28px);
-    padding:clamp(20px,1.8vw,32px) clamp(24px,2.6vw,44px);
+    margin:0 0 clamp(28px,3vw,48px);
+    padding:clamp(28px,3vw,48px);
   }
   html body main .odc-cinema[data-layout=article] {
     min-height:clamp(186px,18vw,286px);gap:14px;
@@ -32,7 +32,7 @@
     padding:0;margin:0;border:none;
   }
   html body main .odc-cinema[data-hero] h1 {
-    color:#f7fbff!important;font:650 clamp(34px,3.55vw,56px)/1.065 var(--odc-sans);
+    color:#f7fbff!important;font:650 clamp(34px,3.55vw,56px)/1.12 var(--odc-sans);
     margin:0;padding:0;letter-spacing:-.045em;text-transform:none;
     overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 1px 9px #04111b61;
   }
@@ -48,7 +48,7 @@
   html body main .odc-cinema[data-hero] .w4-label:hover {text-decoration:underline;text-underline-offset:4px}
   html body main .odc-cinema[data-hero] div > h1 {margin-top:8px}
   html body main .odc-cinema[data-hero] > p:not(.dc-kicker) {
-    font:450 clamp(15px,1.15vw,17px)/1.47 var(--odc-sans);
+    font:450 clamp(15px,1.15vw,17px)/1.58 var(--odc-sans);
     color:#d6e6f5!important;max-width:65ch;text-wrap:pretty;
   }
   html body main .odc-cinema[data-hero] button.odc-cinema__toggle {
@@ -72,9 +72,60 @@
     margin:0;width:5px;height:14px;border:solid currentColor;border-width:0 3px;
   }
   html body main .odc-cinema[data-hero] button.odc-cinema__toggle[hidden] {display:none}
-  /* Trade some of the existing top gutter for the film on working tools. */
-  html body :is(main#study,main):has(> .odc-cinema[data-layout=tool]) {padding-top:clamp(14px,1.4vw,22px)}
-  html body main > .band:first-child:has(.odc-cinema) {padding-top:clamp(16px,2vw,32px)}
+  html body :is(main#study,main):has(> .odc-cinema[data-layout=tool]),
+  html body main > .band:first-child:has(.odc-cinema) {padding-top:clamp(24px,2.6vw,42px)}
+  html body .odc-video figcaption {padding:var(--odc-space-card,clamp(20px,2.2vw,32px))}
+  html body .mx-tour .mx-track button::after {transform:scaleX(var(--mx-time,0))}
+  html body .odc-chapters:dir(rtl) button::after {transform-origin:right}
+  html body .odc-lens {padding:var(--odc-space-card,clamp(20px,2.2vw,32px))}
+  html body .odc-model [data-heat][aria-pressed=true] {background:var(--odc-hover);border-color:var(--odc-on);color:var(--odc-on)}
+  html body .odc-model [data-heat-guide]::before {
+    content:"";display:block;height:6px;margin-bottom:8px;border-radius:3px;
+    background:linear-gradient(90deg,#271c5c,#953784 30%,#f4883b 75%,#fffbb8);
+  }
+  #visual .odc-hall-study {
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;
+    padding:8px 16px;color:#dcecff;font:500 12px/1.45 var(--odc-sans,sans-serif)
+  }
+  #visual:has(#hall[hidden]) .odc-hall-study {display:none}
+  .odc-hall-study span::before {
+    content:"";display:block;height:4px;border-radius:2px;margin-bottom:5px;
+    background:linear-gradient(90deg,#5172e8,#fb7942,#fffbb8);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Separate scale from translate so playback and scroll never fight for the transform. */
+  html:not([data-motion=off]) #from-grid-to-rack {overflow:clip}
+  html:not([data-motion=off]) main video:is(.odc-cinema__film,.mf-bg,.mx-film video,
+    .odc-forum-film video,.odc-film-viewport video):not([data-settled]) {scale:1.035}
+  html:not([data-motion=off]) main video[data-settled] {transition:scale 1.2s cubic-bezier(.22,1,.36,1)}
+  html:not([data-motion=off]) .odc-cinema__film {transform-origin:right center}
+  html:not([data-motion=off]) .odc-cinema__film:dir(rtl) {transform-origin:left center}
+  @supports ((animation-timeline:view()) and (animation-range:entry)) {
+    html:not([data-motion=off]) body main .odc-cinema[data-hero] {
+      view-timeline:--odc-film block;
+    }
+    html:not([data-motion=off]) body main .odc-cinema[data-hero] .odc-cinema__film {
+      /* Overscan covers both ends of the pan, even at tall mobile aspect ratios. */
+      inset-block:-6% auto;height:112%;
+      animation:odc-film-depth linear both;
+      animation-timeline:--odc-film;
+      animation-range:entry 0% exit 100%;
+    }
+  }
+  @keyframes odc-film-depth {
+    from {translate:0 -3%}
+    to {translate:0 5%}
+  }
+  html:not([data-motion=off]) .odc-lens-details:not([hidden]) .odc-thermal-scale::before,
+  html:not([data-motion=off]) .odc-model [data-heat-guide]:not([hidden])::before {
+    transform-origin:left;
+    animation:odc-thermal-rise 370ms cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes odc-thermal-rise {from {transform:scaleX(0)}}
+}
+@media (forced-colors:active) {
+  html body :is(.odc-chapters,.mx-track,.mf-scenes) button::after {background:CanvasText;forced-color-adjust:none}
 }
 @media screen and (max-width:840px) {
   html body main .odc-cinema[data-hero] {
@@ -87,7 +138,7 @@
 }
 @media screen and (max-width:600px) {
   html body main .odc-cinema[data-hero] {
-    padding:18px 16px;min-height:166px;gap:10px;border-radius:8px;
+    padding:20px;min-height:166px;gap:10px;border-radius:8px;
   }
   html body main .odc-cinema[data-layout=article] {min-height:190px;justify-content:flex-end}
   html body main .odc-cinema[data-hero] .odc-cinema__film {width:100%;object-position:65% center}
@@ -99,7 +150,7 @@
     text-shadow:0 1px 4px #031125;
   }
   html body main .odc-cinema[data-hero] > :is(div,h1,p.dc-kicker) {width:calc(100% - 42px)}
-  html body main .odc-cinema[data-hero] h1 {font-size:clamp(28px,7.3vw,36px);line-height:1.09}
+  html body main .odc-cinema[data-hero] h1 {font-size:clamp(28px,7.3vw,36px);line-height:1.12}
   html body main .odc-cinema[data-hero] :is(.dc-kicker,.w4-label,.eyebrow) {font-size:11px}
   html body main .odc-cinema[data-hero] > p:not(.dc-kicker) {width:100%;font-size:14px}
   html body main .odc-cinema[data-hero] button.odc-cinema__toggle {
@@ -107,6 +158,6 @@
   }
 }
 @media print {
-  .odc-cinema__film,.odc-cinema__toggle {display:none!important}
+  .odc-cinema__film,.odc-cinema__toggle,.odc-hall-study,.odc-model-bar {display:none!important}
   .odc-cinema[data-layout=article] {display:contents}
 }

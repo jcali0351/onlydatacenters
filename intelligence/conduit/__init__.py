@@ -18,11 +18,14 @@ if not HEADER.exists():
 
 ORIGIN = "https://odcmatrix.com"
 CARD = ORIGIN + "/media/odc-matrix-card-f76409.png"
-REV = "conduit-3"
+REV = "kinetic-1"
 
 # This small script runs before paint, including under the forum's self-only CSP.
 HEAD = f"""<script src="/static/js/odc-preferences.js?v={REV}"></script>
 <link rel="stylesheet" href="/static/css/odc-busbar.css?v={REV}">
+<link rel="stylesheet" href="/static/css/odc-heroes.css?v={REV}">
+<link rel="stylesheet" href="/static/css/odc-kinetic.css?v={REV}">
+<script defer src="/static/js/odc-kinetic.js?v={REV}"></script>
 <script defer src="/static/js/odc-busbar.js?v={REV}"></script>
 <script defer src="/static/js/odc-workbench.js?v={REV}"></script>"""
 
@@ -126,7 +129,12 @@ def bar(path, localized=False):
     if path.endswith('/index.html'):
         path = path[:-10]
     chrome = "compact" if path in {"/studio/engineer.html", "/studio/arcade.html"} else "full"
-    return _bar(path if path in ROUTES or path == '/' else '', normalized(path), chrome, localized)
+    html = _bar(path if path in ROUTES or path == '/' else '', normalized(path), chrome, localized)
+    # Forum CSP permits same-origin stylesheets only. Its SVG uses the identical
+    # stroke order from the stylesheet, without emitting inline declarations.
+    if path.startswith('/forum'):
+        html = re.sub(r' style="--[in]:[0-9]"', '', html)
+    return html
 
 
 def head(path):

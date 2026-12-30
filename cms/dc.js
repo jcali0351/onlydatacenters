@@ -267,6 +267,10 @@
         return "<b>" + esc(r.town) + "</b>" + (p ? ", " + esc(p) : "");
       }
       function draw() {
+        if (window.odcReorder) window.odcReorder(out, renderDirectory);
+        else renderDirectory();
+      }
+      function renderDirectory() {
         const f = read();
         list = D.rows.filter((r) => match(r, f));
         const k = key[sort.k];
@@ -344,7 +348,7 @@
     if (!id) return;
     // a data center's own page already has its title, description and opening text (tools/page_seo.py); site.html?id= gets them here
     const own = !params().get("id"), lead0 = own && $(".dc-lead", host) ? $(".dc-lead", host).textContent : "";
-    host.innerHTML = '<div class="dc-loading">Loading the record…</div>';
+    if (!own || !$('h1', host)) host.innerHTML = '<div class="dc-loading">Loading the record…</div>';
     load().then((D) => {
       const r = D.byId[id];
       if (!r) { host.innerHTML = '<h1>Site not found</h1><p>This site isn\'t in the catalogue (it may have been merged or renamed). Try the <a href="directory.html">directory</a>.</p>'; return; }

@@ -156,6 +156,16 @@
   }
   function render() {
     const active = Object.keys(state).length>0;
+    if (active) dock.removeAttribute('data-closing');
+    if (!active && !dock.hidden && window.odcClose) {
+      window.odcClose(dock, () => {
+        if (!Object.keys(state).length) {dock.hidden=true;dock.replaceChildren();}
+      });
+      root.style.setProperty('--odc-work','0px');
+      root.removeAttribute('data-workbench');
+      offer();
+      return;
+    }
     dock.hidden = !active;
     dock.replaceChildren();
     root.style.setProperty('--odc-work',active ? '40px' : '0px');

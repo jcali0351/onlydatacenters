@@ -161,7 +161,7 @@ html body .odc-ui:not(:popover-open)[popover],html body .odc-ui .odc-preferences
   #odc-busbar .odc-row{gap:12px}
   #odc-busbar .odc-channel{gap:4px;padding:0 6px}
   #odc-busbar .odc-sector{padding-inline-start:11px}
-  #odc-busbar .odc-search{gap:6px;padding-inline:10px}
+  #odc-busbar .odc-search{gap:9px;padding-inline:12px}
 }
 @media (max-width:1160px){
   #odc-busbar .odc-sector span:not(:last-child),#odc-busbar .odc-search span{display:none}
@@ -250,6 +250,13 @@ html[data-theme=light] [data-channel="02"]{--beam:#007360}
 html[data-theme=light] [data-channel="03"]{--beam:#6551a4}
 html[data-theme=light] [data-channel="04"]{--beam:#8c530f}
 html[data-theme=light] [data-channel="05"]{--beam:#1b5da5}
+@media (min-width:1161px){
+  html[lang=en] #odc-busbar[data-chrome=full] .odc-search{
+    gap:10px;padding-inline:15px;min-width:224px;justify-content:space-between
+  }
+  #odc-busbar .odc-search span{margin-inline-end:4px}
+  #odc-busbar .odc-search :is(kbd,span){flex:none}
+}
 #odc-busbar .odc-search kbd:first-of-type{
   display:inline-flex;align-items:center;padding:3px 6px;border-radius:5px;
   border:1px solid var(--odc-rule);background:var(--odc-bg);margin-inline-start:5px;letter-spacing:.03em
@@ -398,15 +405,7 @@ html body .odc-switchboard b[data-rolling]::after{content:attr(data-rolling);pos
 @keyframes odc-current{from{transform:translateX(-115%)}to{transform:translateX(355%)}}
 @keyframes odc-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes odc-marks{from{opacity:.55}to{opacity:1}}
-@keyframes odc-route-in{from{transform:translateX(var(--odc-direction,12px))}}
-@keyframes odc-route-out{to{transform:translateX(calc(-1 * var(--odc-direction,12px)))}}
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  html:not([data-motion=off]) #odc-busbar{view-transition-name:odc-busbar}
-  html[data-travel=back]{--odc-direction:-12px}
-  html[data-travel]::view-transition-old(root){animation:odc-route-out .17s ease-in both}
-  html[data-travel]::view-transition-new(root){animation:odc-route-in .22s ease-out both}
-  ::view-transition-group(odc-busbar){animation:none}
+@media screen and (prefers-reduced-motion:no-preference){
   /* Keep the current flowing while the rail is in use. Let the idle Atlas sleep. */
   html:not([data-motion=off]) #odc-busbar:is(:hover,:focus-within) .odc-channel[data-active]::after,
   html:not([data-motion=off]) #odc-busbar:not([data-idle-atlas]) .odc-channel[data-active]::after{animation:odc-current 4.8s linear infinite}
@@ -427,11 +426,7 @@ html body .odc-switchboard b[data-rolling]::after{content:attr(data-rolling);pos
     stroke-dasharray:100;animation:odc-draw .72s ease-out both
   }
   html:not([data-motion=off]) .odc-scope .bp-marks{animation:odc-marks .4s ease-out both}
-  @supports ((animation-timeline:scroll()) and (animation-range:0% 100%)){
-    html:not([data-motion=off]) .odc-blueprint :is(.bp-frame,.bp-flow) path:not([stroke=none]){
-      stroke-dasharray:100;animation:odc-draw linear both;animation-timeline:view();animation-range:entry 0% entry 75%
-    }
-  }
+
 }
 html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{
   transition:none!important;animation:none!important;scroll-behavior:auto!important

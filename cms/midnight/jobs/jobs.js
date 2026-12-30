@@ -52,6 +52,9 @@
     if(move)list.children[prior]?.focus();
   }
   function apply(){
+    if(window.odcReorder)window.odcReorder(list,renderJobs);else renderJobs();
+  }
+  function renderJobs(){
     const parts=fold(q.value.trim()).split(/\s+/);
     filtered=jobs.filter(j=>(!group.value||j.group===group.value)&&(!employer.value||j.employer===employer.value)&&parts.every(p=>j.search.includes(p)));
     if(sort.value!=='new') filtered.sort((a,b)=>a[sort.value].localeCompare(b[sort.value]));

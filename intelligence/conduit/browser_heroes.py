@@ -26,7 +26,10 @@ EXCLUDE = {
     # Their own visual headers or task-first worksheets
     '/jobs/', '/tools/bom-studio', '/tech/hardware/compare'
 }
-ORIGIN = 'https://odcmatrix.com'
+import os
+ORIGIN = os.environ.get('ODC_KINETIC_BASE', 'https://odcmatrix.com').rstrip('/')
+if ORIGIN != 'https://odcmatrix.com' and urlsplit(ORIGIN).hostname not in ('localhost','127.0.0.1','::1'):
+    raise ValueError('Use the public site or a loopback preview')
 SIZES = {1440:900, 1280:712, 1024:768, 390:844, 320:740}
 METRICS = """() => {
   const q = s=>document.querySelector(s);
@@ -67,7 +70,7 @@ async def main(args):
                   '/static/js/odc-heroes.js','/static/css/odc-heroes.css'}
         async def intercept(route):
             req, u = route.request, urlsplit(route.request.url)
-            if req.method not in {'GET','HEAD'} or u.netloc != 'odcmatrix.com':
+            if req.method not in {'GET','HEAD'} or u.netloc != urlsplit(ORIGIN).netloc:
                 return await route.abort()
             if not args.published and u.path in shared:
                 return await route.fulfill(path=SITE / u.path[1:], content_type='text/css; charset=utf-8' if u.path.endswith('.css') else 'application/javascript; charset=utf-8')

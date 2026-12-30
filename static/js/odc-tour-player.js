@@ -15,10 +15,12 @@
     let base, responsive, visible = false, key, scenes = [], current = -1;
     let requested = null, pending = null, frame = 0, failed = false;
     const allowed = () => !motion.matches && (requested ?? !saver?.saveData);
+    // Eight seconds per chapter is only the poster fallback, before metadata arrives.
+    const duration = () => Number.isFinite(video.duration) && video.duration > 0 ? video.duration : scenes.length * 8;
     function update() {
       if (!scenes.length) return;
-      const time = pending ?? video.currentTime;
-      const idx = Math.max(0,Math.min(Math.floor(time / 8), scenes.length - 1));
+      const position = (pending ?? video.currentTime) / duration() * scenes.length;
+      const idx = Math.max(0,Math.min(Math.floor(position), scenes.length - 1));
       if (idx !== current) {
         scenes.forEach((item,i) => {
           if (i === idx) item.setAttribute('aria-current','step');
@@ -28,11 +30,12 @@
         note.textContent = scenes[idx].dataset.note;
         current = idx;
       }
-      scenes[idx].style.setProperty('--mx-time',Math.min(1,(time-idx*8)/8).toFixed(4));
+      scenes[idx].style.setProperty('--mx-time',Math.min(1,position-idx).toFixed(4));
     }
     function tick() {
       update();
-      if (!video.paused && scenes.length && visible) frame = requestAnimationFrame(tick);
+      if (!video.paused && !motion.matches && scenes.length && visible && !document.hidden)
+        frame = requestAnimationFrame(tick);
     }
     function state() {
       const playing = !video.paused;
@@ -56,6 +59,7 @@
         return;
       }
       source();
+      seek();
       const attempt = key;
       video.play().catch(error => {
         if (error.name === 'AbortError' || attempt !== key) return;
@@ -64,7 +68,7 @@
       });
     }
     function seek() {
-      if (video.readyState < 1 || pending == null) return;
+      if (video.readyState < 1 || pending == null || motion.matches) return;
       video.currentTime = pending;
       pending = null;
     }
@@ -73,6 +77,7 @@
       if (key === next && resize) return;
       pending = resize && video.currentTime ? video.currentTime : null;
       video.pause();
+      delete video.dataset.settled;
       video.classList.remove('visible');
       if (video.hasAttribute('src')) {
         video.removeAttribute('src');
@@ -86,19 +91,30 @@
       sync();
     }
     button.addEventListener('click',() => {requested = video.paused; sync();});
-    track?.addEventListener('click',event => {
-      const idx = scenes.indexOf(event.target.closest('button'));
-      if (idx < 0) return;
-      pending = idx*8 + .08;
+    function scrub(time) {
+      pending = Math.max(0,Math.min(duration()-.01,time));
       if (!motion.matches && (!saver?.saveData || requested)) {
         source();
         if (video.readyState < 1 && video.paused) video.load();
         seek();
       }
       update();
+    }
+    track?.addEventListener('click',event => {
+      const idx = scenes.indexOf(event.target.closest('button'));
+      if (idx >= 0) scrub(idx * duration() / scenes.length + .08);
+    });
+    track?.addEventListener('keydown',event => {
+      if (!scenes.length || event.altKey || event.ctrlKey || event.metaKey) return;
+      const direction = {ArrowLeft:-1,ArrowRight:1}[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      scrub((pending ?? video.currentTime) + direction * (track.matches(':dir(rtl)') ? -1 : 1));
     });
     video.muted = true;
+    video.addEventListener('playing',() => video.dataset.settled = '');
     video.addEventListener('loadedmetadata',seek);
+    video.addEventListener('durationchange',update);
     video.addEventListener('loadeddata',() => video.classList.add('visible'));
     video.addEventListener('seeked',update);
     video.addEventListener('play',state);

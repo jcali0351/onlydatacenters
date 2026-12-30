@@ -1,0 +1,279 @@
+/* Kinetic · Geometry and type are independent of the motion preference. */
+:root {
+  --odc-space-section:clamp(48px,6vw,96px);
+  --odc-space-block:clamp(28px,3.4vw,52px);
+  --odc-space-card:clamp(20px,2.2vw,32px);
+  --odc-space-gap:clamp(18px,2vw,28px);
+  --odc-spring:cubic-bezier(.22,1,.36,1);
+  --odc-ease:cubic-bezier(.22,1,.36,1);
+}
+@supports (animation-timing-function:linear(0,1)){
+  :root{--odc-spring:linear(0,.17 8%,.57 19%,.89 33%,1.028 49%,1.018 66%,.999 86%,1)}
+}
+@media screen {
+  /* Full viewport workspaces and full bleed opening films own their insets. */
+  html body main:not(:has(>.hero, #rename, #arcade-nav, #mapStage, #globe, #earth, #atlas, #scene, #mapCanvas, #twin, #simstage)):not([data-studio]){
+    padding-block:clamp(24px,2.6vw,42px) clamp(56px,7vw,112px)
+  }
+  html body #main>.band:not(:empty){padding-block:var(--odc-space-section)}
+  html body main :is(.intro,.w4-head,.filter8,.odc-instruments,.cb-intro,.wb-bar,.twelve,.mx-why-top){margin-block-end:var(--odc-space-block)}
+  html body main > :is(.intro,.w4-head):first-child{margin-block-start:0}
+  html body main > section+section:not(.band),html body main #disciplines,html body #entries,html body .odc-addenda{margin-block-start:var(--odc-space-block)}
+  html body main #disciplines{margin-block-end:var(--odc-space-block)}
+  html body main :is(.dc-hero-what,.mx-why-body,.tw-col-text,.definition,.intro,.cb-intro,.lead,.w4-head,.prose,.article,.dc-lead,.explain,.notes) p,
+  html body main > p:not([class]),html body main p.dc-lead{max-width:65ch;line-height:1.61}
+  html body main :is(.prose,.article,.dc-body,.mx-why-copy,.explain) h2:not(:first-child),
+  html body main>h2:not(:first-child){margin-block:clamp(32px,3.8vw,56px) 14px;line-height:1.16}
+  html body main :is(.article,.prose,.dc-body,.definition) figure,html body main>figure{margin-block:clamp(24px,3vw,44px)}
+  html body main :is(.grid8,.list8,.metrics,.cb-counters,.wb-stats,.tw-cols-cards,.mx-why-grid){gap:var(--odc-space-gap)}
+  html body main :is(.grid8>article,.list8>a,.cb-row,.feed .topic,.cb-counters>div,.metric,.wb-stats>div,.controls,.block,.definition,.catalogCount,.tw-col-body,.mx-why-body,.dc-hero-who){
+    box-sizing:border-box;min-width:0;padding:var(--odc-space-card);overflow-wrap:anywhere
+  }
+  html body main .entry{margin-block:0 var(--odc-space-gap);padding:0}
+  html body main .entry>summary{padding:var(--odc-space-card);line-height:1.35}
+  html body main .entry .definition{padding-block-start:0}
+  html body main .odc-plate{min-width:0}
+  html body #workshop #rows8.grid8>article{padding:var(--odc-space-card)}
+  html body main .metric strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  html body main #disciplines{gap:clamp(10px,1.55vw,24px)}
+  html body main .catalogCount{padding-inline:clamp(12px,1.6vw,24px)}
+  html body .odc-banks{column-gap:var(--odc-space-gap)}
+  @media (max-width:720px) {
+    html body main #disciplines{grid-template-columns:repeat(2,minmax(0,1fr))}
+    html body main .catalogCount{padding-inline:14px}
+    html body main .definition{grid-template-columns:minmax(0,1fr)}
+    html body #workshop #rows8.grid8>article{padding:var(--odc-space-card)}
+  html body main .metric strong{font-size:clamp(17px,4.7vw,24px)}
+  }
+}
+.odc-lm-stroke:nth-child(1){--i:0}
+.odc-lm-stroke:nth-child(2){--i:1}
+.odc-lm-stroke:nth-child(3){--i:2}
+.odc-lm-stroke:nth-child(4){--i:3}
+.odc-lm-stroke:nth-child(5){--i:4}
+.odc-lm-stroke:nth-child(6){--i:5}
+.odc-lm-stroke:nth-child(7){--i:6}
+.odc-lm-stroke:nth-child(8){--i:7}
+.odc-lm-stroke:nth-child(9){--i:8}
+.odc-lm-stroke:nth-child(10){--i:9}
+.odc-lm-node:nth-child(1){--n:0}
+.odc-lm-node:nth-child(2){--n:1}
+.odc-lm-node:nth-child(3){--n:2}
+.odc-lm-stroke{stroke-dashoffset:0}
+.odc-lm-tick{--dur:68ms}
+.odc-lm-node{transform-box:fill-box;transform-origin:center}
+.odc-wordmark{display:inline-block}
+html body .odc-flow-pause{
+  display:block;position:relative;width:max-content;margin:10px 0 0 auto;min-height:32px;
+  padding:5px 11px;border:1px solid var(--odc-rule);background:var(--odc-pane);color:var(--odc-on);
+  border-radius:6px;font:600 12px/1.35 var(--odc-sans);cursor:pointer
+}
+@keyframes odc-logo-draw {
+  from{stroke-dashoffset:100;stroke:var(--odc-on,#5edfff)}
+  75%{stroke:var(--odc-on,#5edfff)}
+  to{stroke-dashoffset:0;stroke:currentColor}
+}
+@keyframes odc-seat{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes odc-lock{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes odc-trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes odc-entry{from{translate:0 14px;scale:.985}to{translate:0;scale:1}}
+@keyframes odc-edge{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes odc-stream{to{stroke-dashoffset:-10}}
+@keyframes odc-refresh{from{transform:scaleX(0)}55%{transform:scaleX(1);opacity:1}to{opacity:.05}}
+@keyframes odc-board-out{to{opacity:.08;transform:translateY(-6px)}}
+@keyframes odc-stamp{from{transform:scale(.9)}to{transform:scale(1)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=off]) {
+    & .odc-brand[data-logo-anim=play] {
+      & .odc-lm-stroke{stroke-dasharray:100;animation:odc-logo-draw var(--dur,320ms) cubic-bezier(.22,.68,.28,1) calc(var(--i)*65ms) both}
+      & .odc-lm-node{animation:odc-seat 110ms var(--odc-spring) calc(640ms + var(--n)*55ms) both}
+      & .odc-wordmark{animation:odc-lock 480ms ease-out 220ms both}
+    }
+    & :is(main .primary,main .key,main button,.odc-channel,.odc-search,.odc-pair button):not(:disabled){
+      transition:scale .26s var(--odc-spring)
+    }
+    & :is(main .primary,main .key,main button,.odc-channel,.odc-search,.odc-pair button):not(:disabled):active{scale:.97}
+    & .odc-plot :is(.bp-frame,.bp-flow) path:not([stroke=none]){
+      stroke-dasharray:100;animation:odc-draw .62s var(--odc-ease) var(--pen,0ms) both
+    }
+    & .odc-plot .bp-marks{animation:odc-marks .32s ease-out .52s both}
+    & details[open] .odc-running .bp-flow path:not([stroke=none]),
+    & .odc-running:is(:hover,:focus-within) .bp-flow path:not([stroke=none]) {
+      stroke-dasharray:8 2;animation:odc-stream var(--flow-time,2.5s) linear infinite
+    }
+    & .mx-overview .mx-scene.is-drawing:hover path.mx-flow{animation:mx-send 2.5s linear infinite}
+    & [data-rolling-value]{position:relative;display:inline-block;color:transparent!important;font-variant-numeric:tabular-nums}
+    & [data-rolling-value]::after{content:attr(data-rolling-value);position:absolute;inset:0;color:var(--ink);white-space:nowrap;text-align:inherit}
+    & .odc-updated{position:relative}
+    & .odc-updated::before{content:"";position:absolute;inset:auto 0 -2px;height:2px;background:var(--odc-on);animation:odc-refresh .54s ease-out both;transform-origin:left}
+    & [data-grow]:is(.odc-ratio,.gantt8 i){
+      animation:odc-meter .6s var(--odc-ease) both;transition:scale .24s var(--odc-ease)
+    }
+    & [data-grow]{animation:odc-trace .6s var(--odc-ease) both;transform-origin:left}
+    &:dir(rtl) [data-grow]{transform-origin:right}
+    & .odc-rise{animation:odc-entry .46s var(--odc-ease) both}
+    & .odc-reveal{position:relative}
+    & .odc-reveal::before{position:absolute;content:"";inset:14px auto 14px 0;width:2px;transform-origin:top;pointer-events:none;background:linear-gradient(var(--odc-on),transparent);opacity:.38}
+    & .odc-rise::before{animation:odc-edge .58s var(--odc-ease) both}
+    & #odc-dock.odc-hit b{animation:odc-stamp .28s var(--odc-spring)}
+    & body :is(#odc-console,#odc-settings,.odc-switchboard,#odc-dock) {
+      transition-property:opacity,transform,display,overlay;
+      transition-duration:.16s;transition-timing-function:ease;transition-behavior:allow-discrete
+    }
+    & body :is(#odc-settings:not(:popover-open),#odc-console:not([open]),#odc-dock[hidden]){opacity:.01;transform:translateY(-8px)}
+    & body #odc-dock[hidden]{transform:translateY(12px)}
+    & body #odc-console::backdrop{transition-property:opacity,display,overlay;transition-duration:.16s;transition-behavior:allow-discrete}
+    & body #odc-console:not([open])::backdrop{opacity:0}
+    & body [data-closing]{pointer-events:none;animation:odc-board-out .15s ease both}
+    @starting-style {
+      & body :is(#odc-console[open],#odc-settings:popover-open){opacity:.01;transform:translateY(-8px)}
+      & body #odc-console[open]::backdrop{opacity:0}
+      & body #odc-dock:not([hidden]){opacity:.01;transform:translateY(12px)}
+    }
+    @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+      interpolate-size:allow-keywords;
+      & main details::details-content{
+        block-size:0;overflow:clip;transition-property:block-size,content-visibility;
+        transition-duration:.34s;transition-timing-function:ease-out;transition-behavior:allow-discrete
+      }
+      & main details[open]::details-content{block-size:auto}
+    }
+    & main details>summary::marker{color:var(--odc-on)}
+    & .entry>summary::after{transition:rotate .32s var(--odc-spring)}
+    & .entry[open]>summary::after{rotate:180deg}
+    & main summary .chevron{transition:rotate .32s var(--odc-spring)}
+    & main details[open]>summary .chevron{rotate:90deg}
+  }
+  @supports ((animation-timeline:view()) and (animation-range:entry)){
+    html:not([data-motion=off]) #odc-busbar::after{
+      content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:var(--odc-on);
+      transform-origin:left;transform:scaleX(0);animation:odc-trace linear;animation-timeline:scroll(root block)
+    }
+    html:not([data-motion=off]) .odc-reveal{animation:odc-entry linear both;animation-timeline:view();animation-range:entry 0% entry 28%}
+    html:not([data-motion=off]) .odc-reveal::before{animation:odc-edge linear both;animation-timeline:view();animation-range:entry 0% entry 28%}
+  }
+  @media (hover:hover){
+    html:not([data-motion=off]) .odc-glass{position:relative;transition:translate .27s var(--odc-spring)}
+    html:not([data-motion=off]) .odc-glass:hover{translate:0 -2px}
+    html:not([data-motion=off]) .odc-glass:hover::after{
+      content:"";pointer-events:none;position:absolute;inset:0;border:1px solid transparent;border-radius:inherit;
+      background:radial-gradient(150px circle at var(--mx) var(--my),var(--odc-on),transparent) border-box;
+      mask:linear-gradient(white,white) padding-box exclude,linear-gradient(white,white)
+    }
+  }
+}
+@media print,(prefers-reduced-motion:reduce){.odc-flow-pause{display:none!important}}
+html[data-motion=off] .odc-flow-pause{display:none!important}
+@media print {
+  :root{--odc-space-section:12pt;--odc-space-block:8pt;--odc-space-card:6pt;--odc-space-gap:6pt}
+  body main :is(.band,.odc-plate,.entry,.grid8>article,.metric){padding-block:6pt;break-inside:avoid}
+  body main :is(.odc-plate,.entry,.metric,.catalogCount) {color:inherit}
+}
+
+.odc-balance,.odc-comparison,.gantt8{font:500 13px/1.5 var(--odc-sans);color:var(--odc-soft);font-variant-numeric:tabular-nums}
+.odc-balance,.gantt8{display:grid;gap:16px;margin-block:24px}
+.odc-balance{padding:20px;border:1px solid var(--odc-rule);border-radius:10px;background:var(--odc-pane)}
+.odc-balance b,.odc-comparison strong{float:inline-end;color:var(--odc-ink)}
+.odc-ratio,.gantt8 i{display:block;clear:both;height:5px;margin-top:9px;transform-origin:left;scale:var(--ratio,0) 1;background:var(--odc-on);border-radius:4px}
+.odc-balance div+div i{background:#47cfb2}
+:dir(rtl):is(.odc-ratio,.gantt8 i){transform-origin:right}
+@keyframes odc-meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Fixed instruments, moving workspace. The navigation direction comes from odc-preferences. */
+@media screen and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  html:not([data-motion=off]) #odc-busbar{view-transition-name:odc-busbar}
+  html:not([data-motion=off]) #odc-dock{view-transition-name:odc-dock}
+  html:not([data-motion=off])[data-travel] :is(#odc-product,#foundry-view>h1,#workshop>.odc-vendor-name,.dc-record>.dc-head){view-transition-name:odc-record}
+  html:not([data-motion=off])::view-transition-group(*){animation-duration:.28s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  html:not([data-motion=off])::view-transition-group(odc-busbar),
+  html:not([data-motion=off])::view-transition-group(odc-dock),
+  html:not([data-motion=off])::view-transition-new(odc-busbar),
+  html:not([data-motion=off])::view-transition-new(odc-dock){animation:none;mix-blend-mode:normal}
+  ::view-transition-old(odc-busbar),::view-transition-old(odc-dock){display:none}
+  html:active-view-transition-type(backward){--odc-direction:-10px}
+  html[data-travel=back]{--odc-direction:-10px}
+  html:not([data-motion=off])[data-travel]::view-transition-old(root){animation:odc-route-out .19s ease-in both}
+  html:not([data-motion=off])[data-travel]::view-transition-new(root){animation:odc-route-in .26s cubic-bezier(.22,1,.36,1) both}
+  @keyframes odc-route-in{from{opacity:.35;transform:translateX(var(--odc-direction,10px))}}
+  @keyframes odc-route-out{to{opacity:.3;transform:translateX(calc(-1 * var(--odc-direction,10px)))}}
+
+  /* Skip the cascade on a live query. The moving cards are already in view. */
+  html:not([data-motion=off]) :is(#rows8,#entries,#disciplines,#cb-jobs,#workshop .list8,.feed > section):not([data-reordered]) > :is(article,.entry,.catalogCount,.cb-row,.list8 > a){
+    animation:odc-cascade .38s cubic-bezier(.22,1,.36,1) backwards;
+    animation-delay:calc(var(--sibling-index,0) * 28ms)
+  }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)){
+    html:not([data-motion=off]) :is(#rows8,#entries,#disciplines,#cb-jobs,#workshop .list8,.feed > section):not([data-reordered]) > :is(article,.entry,.catalogCount,.cb-row,.list8 > a){
+      animation-delay:calc(min(sibling-index() - 1, 9) * 28ms)
+    }
+  }
+  @keyframes odc-cascade{from{transform:translateY(10px) scale(.994)}}
+}
+@media screen{
+  @supports (anchor-scope:--odc-active-tab) and (inset-inline-start:anchor(self-start)){
+    :is(.odc-pair,#disciplines,#tabs,#labs,.tl-filters,.mx-track,.mf-scenes,.odc-chapters,.odc-model-tabs,.odc-lens-tabs){
+      anchor-scope:--odc-active-tab;position:relative;
+      & > button:is([aria-current=step],[aria-pressed=true],[aria-selected=true]){anchor-name:--odc-active-tab}
+      &:has(> button:is([aria-current=step],[aria-pressed=true],[aria-selected=true]))::after{
+        content:"";position:absolute;position-anchor:--odc-active-tab;pointer-events:none;
+        inset-block-start:calc(anchor(bottom) - 2px);inset-inline-start:anchor(self-start);
+        inline-size:anchor-size(inline);block-size:2px;transform-origin:left;
+        background:var(--odc-on,#5edfff);clip-path:inset(0 12% round 1px)
+      }
+      &:is(.odc-chapters,#disciplines)::after{inset-block-start:anchor(top)}
+      @media(forced-colors:active){&::after{forced-color-adjust:none;background:CanvasText}}
+    }
+  }
+  @supports not ((anchor-scope:--odc-active-tab) and (inset-inline-start:anchor(self-start))){
+    :is(.odc-pair,#disciplines,#tabs,#labs,.tl-filters,.mx-track,.mf-scenes,.odc-chapters,.odc-model-tabs,.odc-lens-tabs) > button:is([aria-current=step],[aria-pressed=true],[aria-selected=true]){
+      border-block-end:2px solid var(--odc-on,#5edfff)
+    }
+  }
+}
+
+/* Rebuilt comparison strips retain their previous fractions. The printed values
+   and the width fallback remain the original financial model's own figures. */
+body.fiscal #contrast .strip i,body.fiscal #contrast .strip i::before{animation:none}
+#odc-scan-control{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes odc-compare{from{transform:scaleX(var(--prior,0))}}
+  @keyframes odc-scan{0%{transform:translateY(-101%)}82%,100%{transform:translateY(10%)}}
+  html:not([data-motion=off]){
+    & body.fiscal #contrast .strip i[data-grow]::before{
+      width:100%;transform:scaleX(var(--fraction));animation:odc-compare .46s var(--odc-ease,ease-out)
+    }
+    &:dir(rtl) body.fiscal #contrast .strip i::before{transform-origin:right}
+    & #odc-scan-control{display:inline-flex;min-inline-size:9em;justify-content:center;margin-inline-start:8px}
+    & #compare-images[data-sweep]::after{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(transparent 92%,#58e0ff14 calc(100% - 1px),#9deaff9e calc(100% - 1px));
+      animation:odc-scan 8s linear infinite paused
+    }
+    & #compare-images[data-sweep=running]:not(:active)::after{animation-play-state:running}
+  }
+}
+
+@media print {
+  /* Careers can inherit a locator's print-only mask. Keep dedicated reports isolated. */
+  html body main.careers-board,html body .careers-board *{visibility:visible}
+  html body .careers-board :is(.cb-intro,.cb-row,.cb-graphic,.cb-counters>div),
+  html body main>.odc-forum-film,html body .topic .discussion>summary{background:white!important}
+  html body .careers-board :is(h1,em,p,a,div,strong,time,span),
+  html body main>.odc-forum-film,html body .topic .discussion>summary{color:#10263a!important}
+  html body .careers-board .cb-intro .cb-wrap{padding-block:8pt}
+  html body .careers-board .cb-graphic{padding:0}
+  html body .careers-board .cb-graphic .cb-label{display:none}
+  html body main:has(#entries,#rackviz,#workshop){
+    color-scheme:light;--bg:white;--panel:white;--fg:#10263a;--dim:#364e62;--rule:#94aabc;
+    --link:#074e79;--accent:#00548c;--action:#00548c;--hover:#e1eef7;--cool:#005352;--warn:#8f3020
+  }
+  html body main :is(.catalogSearch,.screenbar button,.controls .key,.output .buttons){display:none}
+  html body main .screenbar small,html body #workshop .figure8 small{background:white;color:#10263a!important;padding:1pt 3pt}
+  html body main>.odc-forum-film .width{padding-bottom:10pt}
+  html body main #disciplines{margin-bottom:8pt}
+  html body main .odc-plate{background:white;--svg-fill:#e4eff8}
+  html body .entry .definition{display:block}
+  html body main .entry>summary{font-size:12pt}
+  html body main .entry p{font-size:10pt}
+}

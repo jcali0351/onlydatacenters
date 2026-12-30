@@ -39,6 +39,21 @@
   window.addEventListener('pageshow', e => {if (e.persisted) refresh();});
   sync();
 
+  // Stamp only an arrival or reload. This runs before the parser reaches the brand,
+  // including pages where the script policy forbids inline code.
+  const visit = performance.getEntriesByType('navigation')[0]?.type;
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (!motion.matches && (visit === 'reload' || (!internal && visit !== 'back_forward'))) {
+    const draw = new MutationObserver(() => {
+      const brand = document.querySelector('[data-logo-draw]');
+      if (!brand) return;
+      draw.disconnect();
+      if (!motion.matches) brand.dataset.logoAnim = 'play';
+    });
+    draw.observe(root,{childList:true, subtree:true});
+    document.addEventListener('DOMContentLoaded', () => draw.disconnect(), {once:true});
+  }
+
   let assets;
   window.odcAssets = () => assets ||= fetch('/static/odc-assets.json')
     .then(r => r.ok ? r.json() : {}).catch(() => ({}));

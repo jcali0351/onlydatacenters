@@ -85,6 +85,8 @@
       });
     }
     button.addEventListener('click',() => { userChoice = video.paused; sync(); });
+    // A resumed film stays at its final framing. Only the first decoded run settles.
+    video.addEventListener('playing',() => video.dataset.settled = '',{once:true});
     video.addEventListener('play',update);
     video.addEventListener('pause',update);
     video.addEventListener('error',() => {

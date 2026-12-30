@@ -86,6 +86,68 @@ async function buildHall(canvas,choose,fail){
   const gun=mat('gun',{color:0x172331}),trim=mat('trim',{color:0x536273}),silver=mat('silver',{color:0x98abba,metalness:.44});
   const water=mat('water',{color:0x008cfc,emissive:0x042b71}),copper=mat('copper',{color:0xe97227,emissive:0x451705}),graph=mat('graph',{color:0x071221});
   const edge=lit(0x60d9ff),accent=lit(0xffb468);
+  // Both tools are local views. Neither changes the saved design or its calculations.
+  const study=document.createElement('div');
+  study.className='odc-hall-study';
+  study.innerHTML='<div class="seg"><button type="button">Start orbit</button>'+
+    '<button type="button" aria-pressed="false">Air heat</button></div><span hidden></span>';
+  canvas.closest('#stage').after(study);
+  const [orbit,air]=study.querySelectorAll('button'),legend=study.querySelector('span');
+  const motion=window.odcMotion||matchMedia('(prefers-reduced-motion: reduce)');
+  const heatMat=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+  let heat,angleSpeed=0,spin=false,visible=false,requested=false,raf=0,last=0;
+  const cold=new T.Color(0x5172e8),warm=new T.Color(0xfb7942),hot=new T.Color(0xfffbb8);
+  function updateHeat(s){
+    const list=HallModel.layout(s);
+    const loads=list.map(r=>r.kw*(100-s.capture)/100);
+    // Keep the scale constant when the user adjusts liquid capture.
+    const ceiling=Math.max(s.density,...list.map(r=>r.kw)),ink=new T.Color();
+    for(let i=0;i<list.length;i++){
+      const t=loads[i]/ceiling;
+      heat.setColorAt(i,t<=.5 ? ink.lerpColors(cold,warm,2*t) : ink.lerpColors(warm,hot,2*t-1));
+    }
+    heat.instanceColor.needsUpdate=true;
+    const index=list.findIndex(r=>r.key===selected);
+    legend.textContent='0–'+ceiling+' kW · '+(index<0?'Peak '+Math.max(...loads):selected+' · '+loads[index])+' kW to air';
+  }
+  function cycle(now){
+    const dt=last ? Math.min(50,now-last) : 0;
+    last=now;
+    if(spin){
+      angleSpeed+=(.00014-angleSpeed)*(1-Math.exp(-dt/270));
+      yaw+=dt*angleSpeed;
+    }
+    const target=requested ? .63 : 0;
+    heatMat.opacity+=(target-heatMat.opacity)*(1-Math.exp(-dt/83));
+    if(Math.abs(heatMat.opacity-target)<.002)heatMat.opacity=target;
+    heat.visible=!!heatMat.opacity;
+    frame();
+    if(spin||heatMat.opacity!==target)raf=requestAnimationFrame(cycle);
+  }
+  function sync(){
+    cancelAnimationFrame(raf);last=0;
+    orbit.disabled=motion.matches;
+    if(motion.matches||!visible||document.hidden||canvas.hidden)spin=false;
+    if(!spin)angleSpeed=0;
+    orbit.textContent=spin?'Pause orbit':'Start orbit';
+    air.setAttribute('aria-pressed',String(requested));
+    legend.hidden=!requested;
+    if(!heat)return;
+    const target=requested ? .63 : 0;
+    if(!motion.matches&&visible&&!document.hidden&&!canvas.hidden&&(spin||heatMat.opacity!==target)){
+      raf=requestAnimationFrame(cycle);
+    }else{
+      heatMat.opacity=target;
+      heat.visible=requested;
+      frame();
+    }
+  }
+  function stop(){if(spin){spin=false;sync()}}
+  orbit.onclick=()=>{home=false;spin=!spin;sync()};
+  air.onclick=()=>{requested=!requested;sync()};
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
   const draw=()=>renderer.render(scene,camera);
   function frame(){
     if(!spanX||!canvas.clientWidth)return;
@@ -103,7 +165,7 @@ async function buildHall(canvas,choose,fail){
     camera.updateProjectionMatrix();camera.updateMatrixWorld();draw();
   }
   function reset(){
-    home=true;yaw=-.59;pitch=.50;zoom=1;frame();
+    stop();home=true;yaw=-.59;pitch=.50;zoom=1;frame();
   }
   function rebuild(s){
     if(group){scene.remove(group);group.children.forEach(o=>o.dispose?.())}
@@ -139,9 +201,16 @@ async function buildHall(canvas,choose,fail){
       for(let i=0;i<Math.floor(spanX*1.5);i++)box(lit(0xcef1ff),i*.64-spanX/2+.45,.004,dir*(spanZ/2-.2),.29,.006,.032);
     }
     const list=HallModel.layout(s);
+    heat=new T.InstancedMesh(cube,heatMat,list.length);
+    heat.visible=!!heatMat.opacity;
+    heat.frustumCulled=false;
+    group.add(heat);
     for(const {key,row:r,bay:b,kw} of list){
       const x=(b+.5-s.bays/2)*spacing,z=zs[r],dir=r%2?1:-1;
       const pos=new T.Vector3(x,kw?1.08:.04,z);
+      dummy.position.copy(pos);dummy.rotation.set(0,0,0);
+      if(kw)dummy.scale.set(.748,2.17,1.14);else dummy.scale.setScalar(0);
+      dummy.updateMatrix();heat.setMatrixAt(r*s.bays+b,dummy.matrix);
       targets.push({key,pos,hit:new T.Box3().setFromCenterAndSize(pos,new T.Vector3(.745,kw?2.16:.08,1.13))});
       if(!kw){flat(graph,x,.03,z,.71,1.06);flat(tile,x,.035,z,.65,.99);continue}
       flat(ao,x,.012,z,1.13,1.83);
@@ -205,6 +274,7 @@ async function buildHall(canvas,choose,fail){
     const hash=[s.rows,s.bays,s.capture>0,Object.entries(s.racks).map(([k,x])=>k+(x?'on':'off')).sort().join('/')].join('-');
     if(hash!==config){config=hash;rebuild(s)}
     selected=key;
+    updateHeat(s);
     const hit=targets.find(t=>t.key===selected);
     marker.visible=!!hit;
     if(hit){marker.position.copy(hit.pos);marker.scale.set(.77,hit.pos.y*2+.03,1.165)}
@@ -223,15 +293,15 @@ async function buildHall(canvas,choose,fail){
     return k;
   }
   let start;
-  canvas.onpointerdown=e=>{if(!e.isPrimary)return;canvas.setPointerCapture(e.pointerId);start={x:e.clientX,y:e.clientY,yaw,pitch}};
-  function move(y,p){home=false;yaw=y;pitch=Math.max(.12,Math.min(1.5,p));frame()}
+  canvas.onpointerdown=e=>{if(!e.isPrimary)return;stop();canvas.setPointerCapture(e.pointerId);start={x:e.clientX,y:e.clientY,yaw,pitch}};
+  function move(y,p){stop();home=false;yaw=y;pitch=Math.max(.12,Math.min(1.5,p));frame()}
   canvas.onpointermove=e=>{
     if(start&&e.isPrimary)move(start.yaw-(e.clientX-start.x)*.009,start.pitch+(e.clientY-start.y)*.008);
     else if(!start&&e.pointerType==='mouse'){const k=pick(e);canvas.style.cursor=k?'pointer':'grab';canvas.title=k?'Edit '+k:'Drag to orbit'}
   };
   canvas.onpointerup=e=>{if(!start||!e.isPrimary)return;const tap=Math.hypot(e.clientX-start.x,e.clientY-start.y)<5;start=null;if(tap)choose(pick(e))};
   canvas.onpointercancel=()=>{start=null};
-  function scale(n){home=false;zoom=Math.max(.5,Math.min(3.8,zoom*n));frame()}
+  function scale(n){stop();home=false;zoom=Math.max(.5,Math.min(3.8,zoom*n));frame()}
   canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(Math.max(-.3,Math.min(.3,-e.deltaY*.0015))))};
   canvas.onkeydown=e=>{
     const map={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]};
@@ -239,6 +309,6 @@ async function buildHall(canvas,choose,fail){
     else if(e.key==='+'||e.key==='=')scale(1.18);else if(e.key==='-')scale(1/1.18);else if(e.key==='Home')reset()
   };
   new ResizeObserver(frame).observe(canvas);
-  canvas.addEventListener('webglcontextlost',fail);
+  canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(raf);spin=false;study.remove();fail()});
   return {update,frame,control:k=>k==='reset'?reset():scale(k==='in'?1.25:.8)};
 }

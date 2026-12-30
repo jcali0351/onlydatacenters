@@ -149,7 +149,10 @@ function rack(){
  ${select('bus','Power bus',['415V AC','48V DC','800V DC'])}
  ${range('dt','Loop ΔT',3,25,10,'K')}
  <details><summary>Floor and weight</summary>${range('foot','Footprint per rack',4,30,18,'ft²',.5)}${range('weight','Loaded weight',100,8000,4000,'lb',10)}${range('limit','Floor rating',100,600,250,'lb/ft²',10)}</details></div>
- <div class="output"><div id="warning" role="status"></div>${frame('rackviz','Power / cooling circuit')}<div class="legend"><span>Power</span><span>Warm return</span><span>Cool supply</span></div><div id="results" class="metrics"></div>
+ <div class="output"><div id="warning" role="status"></div>${frame('rackviz','Power / cooling circuit')}<div class="legend"><span>Power</span><span>Warm return</span><span>Cool supply</span></div><div class="odc-balance">
+ <div>IT share of facility power <b id="it-share"></b><i class="odc-ratio" aria-hidden="true"></i></div>
+ <div>Heat captured by liquid <b id="heat-share"></b><i class="odc-ratio" aria-hidden="true"></i></div>
+ </div><div id="results" class="metrics"></div>
  <div class="buttons"><button class="odc-pin" id="pin-rack">+ Pin to Workbench</button><button class="key" id="share">Copy share link</button><button id="json">JSON spec ↓</button><button id="csv">CSV spec ↓</button></div>
  <details><summary>Model, units and sources</summary><p id="basis"></p><p>IT = design kW × racks × load fraction. Gross = IT × PUE. Annual energy assumes 8,760 hours. PUE starts at 1.32 / 1.19 / 1.10 / 1.06 for air, door, cold plate and immersion. Climate shifts this by −0.02 / 0 / +0.06. Dry rejection adds 0.02 and hybrid adds 0.01.</p><p>Heat capture is 0 / 65 / 90 / 98%. L/min = captured kW × 60 / (4.186 × ΔT). Duty CDUs are sized at 200 kW each at full load before redundancy. Direct WUE assumptions are 1.8 / 0.04 / 0.65 L per IT kWh for wet / dry / hybrid rejection, adjusted by climate. The 45°C dry case still allows for service water. ${equivalence}</p>
  <p>DC current = watts / volts. AC is three-phase at 0.95 PF. Copper is an illustrative equal-current-density comparison against 54V, scaled from up to 200 kg at 1 MW. The 800V estimate is 200 × rack MW × (1 − 54/800). No conductor, structural or cooling design is certified. Verify actual limits with the equipment supplier and site engineer. ${src('https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/','NVIDIA')} · <a href="/tech/catalog?id=ashrae">Water classes</a></p></details></div></div>`;
@@ -181,6 +184,11 @@ function rack(){
   const m=metric;
   put('#results',(eng()?m('IT load',fmt(it/1000,4)+' MW')+m('Facility',fmt(gross/1000,4)+' MW')+m('PUE / WUE',fmt(pue,2)+' / '+fmt(wue,3),'WUE in L/kWh IT')+m('Coolant flow',fmt(flow)+' L/min',fmt(flow/3.78541)+' US gpm')+m('CDU duty',model.cdu_count,'200 kW per CDU')+m('Floor load',fmt(load)+' lb/ft²',fmt(load*4.88243)+' kg/m²')+m('Design current',fmt(amps)+' A','per rack')+m('Copper avoided',fmt(save)+' kg','800V benchmark, total'):m('Homes equivalent',fmt(annual/10791,0),'annual electricity')+m('Water equivalent',fmt(water/1135.623),'households per day')+m('Power supply',fmt(gross/950,3)+' MVA','at 0.95 power factor')+m('Heat to liquid',fmt(it*cap)+' kW','at current utilization'))+
    m('Direct water',fmt(water,0)+' L/day',fmt(it*24*1.8*{cool:.85,temperate:1,hot:1.2}[cl],0)+' L/day tower case')+m('Annual draw',fmt(annual/1e6,3)+' GWh'));
+  for(const [id,share] of [['#it-share',it?it/gross:0],['#heat-share',it?cap:0]]){
+   const label=$(id);
+   label.textContent=it?fmt(share*100,1)+'%':'No load';
+   label.nextElementSibling.style.setProperty('--ratio',share);
+  }
   $('#rackviz').setAttribute('aria-label',n+' racks at '+p+' kW. '+(flow?fmt(flow)+' L/min, '+model.cdu_count+' duty CDUs.':'Air cooling, no rack coolant loop.')+' '+fmt(water,0)+' liters of direct water daily.');
   $('#rackviz').reveal?.();
  }
@@ -662,8 +670,11 @@ function catalog(){
   text('#termCount',rows.length+(rows.length===1?' term':' terms'));
   $$('.catalogCount').forEach(b=>b.setAttribute('aria-pressed',b.dataset.section===val('category')));
   if(selected&&rows.includes(selected))rows.unshift(...rows.splice(rows.indexOf(selected),1));
-  put('#entries',rows.map((c,i)=>`<details class="entry" ${!i?'open':''}><summary><small>${c.category}</small> ${c.name}</summary><div class="definition"><div><p>${lensText(c.public,c.engineer)}</p><div class="buttons"><a href="?id=${c.related}">${cat.find(x=>x.slug===c.related)?.name} →</a>${src(c.source,'Reference')}<a href="${schematic(c)}">See schematic ↗</a></div></div><div class="odc-plate" data-diagram="${esc(c.slug)}">${blueprint(c.slug)}</div></div></details>`).join('')||'<p>No matching terms.</p>');
-  visible();
+  const draw=()=>{
+   put('#entries',rows.map((c,i)=>`<details class="entry" ${!i?'open':''}><summary><small>${c.category}</small> ${c.name}</summary><div class="definition"><div><p>${lensText(c.public,c.engineer)}</p><div class="buttons"><a href="?id=${c.related}">${cat.find(x=>x.slug===c.related)?.name} →</a>${src(c.source,'Reference')}<a href="${schematic(c)}">See schematic ↗</a></div></div><div class="odc-plate" data-diagram="${esc(c.slug)}">${blueprint(c.slug)}</div></div></details>`).join('')||'<p>No matching terms.</p>');
+   visible();
+  };
+  if(window.odcReorder)window.odcReorder($('#entries'),draw);else draw();
  }
  on('#filter',show,'input');on('#category',show,'change');show();
  window.odcAssets?.().then(assets=>{

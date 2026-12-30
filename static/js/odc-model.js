@@ -4,19 +4,21 @@
   function equipmentClass(item,available) {
     const id = [item.sku_id,item.sku_name,item.part_number].join(' ').toLowerCase();
     let key;
-    if (/\b(?:switch|nexus|qfx\d+|arista|n9k)\b/.test(id)) key='network_switch';
-    else if (/power distribution|(?:^|\W)(?:pdu|px4|pro4x|rpdu)(?:\W|$)/.test(id)) key='power_distribution';
-    else if (/manifold|disconnect|uqd/.test(id)) key='cooling_manifold';
-    else if (/battery|bess|storage module/.test(id)) key='battery_storage';
-    else if (/monitor|meter |recorder|relay/.test(id)) key='metering_acoustics';
+    // A vendor can sell switches, optics and cables. Match the equipment itself.
+    if (item.category_slug==='network_optics' && /\b(?:switch|nexus|qfx\d+|n9k)\b/.test(id)) key='network_switch';
+    else if (/power distribution|track busway|\b(?:pdu|px4|pro4x|rpdu)\b/.test(id)) key='power_distribution';
+    else if (item.category_slug==='liquid_cooling' && /manifold|disconnect|coupling|uqd/.test(id)) key='cooling_manifold';
+    else if (/\b(?:battery|bess|storage module)\b/.test(id)) key='battery_storage';
+    else if (/\b(?:monitor|meter|recorder|relay)\b/.test(id)) key='metering_acoustics';
     return available.includes(key) ? key : item.category_slug;
   }
 
   async function decode(name) {
     const url = '/static/models/glb/'+name+'.glb';
     const response = await fetch(url,{credentials:'omit'});
-    if (!response.ok) throw Error('Missing reference mesh');
+    if (!response.ok || Number(response.headers.get('Content-Length'))>=650000) throw Error('Invalid reference mesh');
     const buffer = await response.arrayBuffer();
+    if (buffer.byteLength>=650000) throw Error('Oversized reference mesh');
     const worker = new Worker('/static/js/odc-draco-worker.js');
     try {
       return await new Promise((resolve,reject) => {
@@ -108,7 +110,7 @@
     shadow.rotation.x = -Math.PI/2;
     scene.add(shadow);
     let angle=.52, pitch=.35, zoom=1, visible=false, selected=true, raf=0, last=0, dragging;
-    const motion = window.odcMotion;
+    const motion = window.odcMotion || matchMedia('(prefers-reduced-motion: reduce)');
     const rotate = () => selected && !motion.matches && !navigator.connection?.saveData;
     function draw() {
       if (panel.hidden || !canvas.clientHeight || !canvas.clientWidth) return;
@@ -134,7 +136,8 @@
       cancelAnimationFrame(raf);
       last=0;
       spin.disabled = motion.matches || !!navigator.connection?.saveData;
-      spin.textContent = rotate()?'Pause orbit':'Start orbit';
+      spin.textContent = spin.disabled?'Orbit off':rotate()?'Pause orbit':'Start orbit';
+      spin.title = motion.matches?'Motion is off':navigator.connection?.saveData?'Data saver is on':'';
       if (!panel.hidden && !document.hidden && visible && rotate()) raf=requestAnimationFrame(tick);
       else draw();
     }
@@ -210,7 +213,7 @@
     panel.setAttribute('aria-labelledby','odc-model-tab');
     product.setAttribute('role','tabpanel');
     product.setAttribute('aria-labelledby','odc-photo-tab');
-    panel.innerHTML='<strong>3D Conceptual Model — Not a Product Photograph</strong>'+
+    panel.innerHTML='<strong>3D Conceptual Cutaway</strong>'+
       '<div class="odc-model-viewport"><canvas tabindex="0" aria-label="Equipment class model. Drag or use the arrow keys to turn the model."></canvas>'+
       '<div role="status">Loading the reference model…</div></div>'+
       '<div class="odc-model-bar"><button type="button" data-spin>Pause orbit</button><button type="button" data-zoom=".83" aria-label="Zoom out">−</button>'+
@@ -221,18 +224,26 @@
     product.after(panel);
     const [primary,cutaway] = tabs.children;
     if (product.querySelector('#lens8 img')) primary.textContent='Product photograph';
+    panel.dataset.model=name;
+    const controls=panel.querySelectorAll('button,input');
+    controls.forEach(control=>control.disabled=true);
     let job;
     async function setup() {
       const status=panel.querySelector('[role=status]');
       try {
         const [T,parts]=await Promise.all([import('/studio/vendor/three.module.min.js'),decode(name)]);
+        controls.forEach(control=>control.disabled=false);
         const stage=createStage(T,parts,panel);
         status.hidden=true;
         return stage;
       } catch (error) {
-        status.textContent='The interactive model could not open. Use the reference tab for the static view.';
+        status.textContent='3D is unavailable on this device. Return to '+primary.textContent+' for the static view.';
         panel.dataset.ready='false';
-        panel.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+        panel.querySelector('canvas').hidden=true;
+        panel.querySelector('.odc-model-viewport').style.minHeight='15rem';
+        panel.querySelector('.odc-model-bar').hidden=true;
+        panel.querySelector('label').hidden=true;
+        controls.forEach(control=>control.disabled=true);
       }
     }
     async function activate(target) {

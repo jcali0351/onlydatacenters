@@ -1,0 +1,14 @@
+#clean .spotter-photo{position:relative;isolation:isolate}
+#clean .spotter-pins{position:absolute;inset:1px;pointer-events:none;overflow:hidden}
+#clean .spotter-pins.placing{pointer-events:auto;cursor:crosshair}
+#clean .spotter-pins button{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;padding:0;border:2px solid white;border-radius:50%;box-shadow:0 1px 6px #0009;background:#00548a;color:white;font-weight:700;pointer-events:auto}
+#clean .spotter-pins.placing button{pointer-events:none}
+#clean .spotter-bom{padding-top:1rem;border-top:1px solid var(--rule);margin-top:1.25rem}
+#clean .spotter-bom h2{margin:0;font-size:1.35rem}
+#clean .spotter-bom p{font-size:.92rem;color:var(--dim)}
+#clean .spotter-bom label{margin-top:.75rem}
+#clean .spotter-bom select{max-width:100%;text-overflow:ellipsis}
+#clean .spotter-bom li{font-size:.9rem;padding:.55rem 0;border-top:1px solid var(--rule)}
+#clean .spotter-bom li button{padding:.4rem .6rem;margin-inline-start:.4rem}
+#clean .spotter-bom button:disabled{cursor:default;opacity:.6}
+@media print{#clean .spotter-photo,#clean .spotter-bom{display:none!important}}

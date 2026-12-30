@@ -134,7 +134,10 @@ def head(path):
     if path in ("/tech/teardown", "/sim/800v-sst"):
         extra += f'<script defer src="/static/js/odc-thermal.js?v={REV}"></script>'
     if path.startswith("/tech/hardware/") and path != "/tech/hardware/compare":
-        extra += f'<script defer src="/static/js/odc-model.js?v={REV}"></script>'
+        extra += '<script defer src="/static/js/odc-model.js?v=cutaway-1"></script>'
+    if path == "/spotter":
+        extra += ('<link rel="stylesheet" href="/static/css/odc-spotter.css?v=pins-1">'
+                  '<script defer src="/static/js/odc-spotter.js?v=pins-1"></script>')
     if path in ("/", "/tech/hardware", "/tech/vendors", "/tools/bom-studio", "/live/grid", "/tools.html",
                 "/ai-hub.html", "/tech/catalog", "/sim/scale-across", "/studio/", "/jobs/",
                 "/learn-cooling.html", "/chips.html", "/ai.html", "/learn-chips.html",

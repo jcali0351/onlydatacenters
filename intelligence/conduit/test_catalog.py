@@ -27,6 +27,20 @@ def test_catalog_artwork():
         assert ElementTree.parse(path).getroot().tag.endswith('svg')
 
 
+def test_manufacturing_link_in_shared_header(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / 'intelligence'))
+    import conduit
+    path = '/manufacturing.html'
+    atlas = conduit.ROUTES[path]
+    assert path not in conduit.ENGINE and conduit.bus(path)[1] == 'Foundry'
+    assert (ROOT / 'static/svg/switchboard' / (atlas.mode + '.svg')).is_file()
+    for page in ('/', '/tech/vendors', '/forum', path):
+        markup = conduit.bar(page)
+        assert markup.count(f'href="{path}"') == 1
+        assert conduit.destination(conduit.ROUTES['/tech/vendors'], page) + conduit.destination(atlas, page) in markup
+        assert (f'href="{path}" aria-current="page"' in markup) == (page == path)
+
+
 def test_public_network_references(monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT / 'intelligence'))
     monkeypatch.syspath_prepend(str(ENGINE.parent))

@@ -5,8 +5,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import json
 import re
+import runpy
 
 from playwright.sync_api import sync_playwright, expect
+
+DESTINATIONS = runpy.run_path(str(Path(__file__).with_name('registry.py')))['ROUTES']
 
 
 def audit(browser, origin, width, height):
@@ -59,7 +62,8 @@ def audit(browser, origin, width, height):
     assert requests['/api/v1/intelligence/pulse']==2
     page.keyboard.press("Control+k")
     expect(page.locator("#odc-console")).to_be_visible()
-    expect(page.locator("#odc-results a")).to_have_count(69)
+    expect(page.locator("#odc-results a")).to_have_count(1 + len(DESTINATIONS))  # Includes Home
+    expect(page.locator('#odc-results a[href="/manufacturing.html"]')).to_have_count(1)
     assert page.evaluate("document.getElementById('odc-console').matches(':modal')")
     for term, path in (("Fairwater","/intel/globe?id="),("Ubiquiti","/tech/vendors/"),
                        ("VR200","/tech/hardware/"),("from orbit","/forum#"),("800V","/tech/catalog?id="),

@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'intelligence'))
 import conduit
+from wave13 import atlas
 
 
 def lines(code):
@@ -99,6 +100,7 @@ def studio(art):
 
 
 def collect(art, source):
+    art[atlas.PAGE] = atlas.render()
     # Retain new export rows while applying audited fields to the known devices.
     original = json.loads(source.read('dc/ai/chips.json'))
     audited = json.loads((ROOT / 'data/site/ai/chips.json').read_bytes())

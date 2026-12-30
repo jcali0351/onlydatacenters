@@ -19,7 +19,7 @@ CHECKS = {
     'ai-hub.html': '7a0a5bb1dd09d025e308fe52901f3d8195ec699040eaab14a94a65e5e23946ce',
     'tools.html': '229b57404ede709eaa6d682c7206609a58a3cadd00fe9301003bda60d8038d5b',
     'brand/tools/tools.js': '85299a5271fea83ece24c0af6ec51dda94b96b8653018e66f5fa5613a34ff38d',
-    'static/js/odc-busbar.js': '6792de359431c90aeb87f569e2ddb9022f1f18a942df79b89f88551d2884d00f',
+    'static/js/odc-busbar.js': 'c5bda624c59ceb8e3fe13bbe4e702992c87dcbd4770533fc375d32dea27c1f93',
     'static/css/odc-busbar.css': '0506bfce412c7eee31a14a36a068787c5daadd06c630739b5c624969ec106330',
     'static/js/odc-workbench.js': 'a85bbd7f5d1884705c11843f76180168027f069fd73b2bfb027c504e33cd8490',
     'static/js/odc-preferences.js': '94d5c1dc81a030eea82efac39dbd174666a211a40cb23c2339fafb7b7b1ab0f8',
@@ -52,6 +52,11 @@ CHECKS = {
     'inside.html': '4932dab7a38da2d0851bf02c8d1455906577a53eda57808636d03361a254623e',
     'learn-chips.html': '5cccc759b830aa37217704943a37fead3d9d41de9702eeacb0293b3ad36db377',
     'learn-cooling.html': '5f9c4dd5539cf433f8237f508a9401e9415c9cf473bae4c052122c41e2106f50',
+    'manufacturing.html': '37f1f9e6625f04241c246625159a69ecfafcaaa51f7c23e780a4d4f243d3d98a',
+    'sitemap-pages.xml': '637f07f70e374ff018a4e0940105fa7f435fd54338305cb0735ed0728098a093',
+    'static/css/odc-convoy.css': '3fd503810c58af5dcf072bb54215e6f87b088a36cc80ca435996b65c83879cb8',
+    'static/js/odc-convoy-globe.js': 'b1463c5651bcb1f75e618d9020c8b8b9d995936536bf578cdd028afcfe46bdf4',
+    'static/js/odc-convoy.js': '4d6ba234f50a75b472adfb64d5e8fb7271e368e63139fe0641e89c4e9598ad11',
 }
 
 

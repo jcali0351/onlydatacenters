@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing Atlas | ODC Matrix</title>
+<meta name="description" content="Explore @@COUNT@@ factories behind data center equipment. Check the source for each plant and compare distances to mapped data centers.">
+<link rel="canonical" href="@@CANONICAL@@"><link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Manufacturing Atlas | ODC Matrix">
+<meta property="og:url" content="@@CANONICAL@@"><meta property="og:image" content="@@CARD@@">
+@@HEAD@@
+<link rel="stylesheet" href="/static/css/odc-convoy.css?v=1">
+<script defer src="/static/js/odc-convoy-globe.js?v=1"></script>
+<script defer src="/static/js/odc-convoy.js?v=1"></script>
+</head><body>
+@@BAR@@
+<main class="cv">
+  <header class="cv-heading">
+    <div><div class="cv-label cv-id">Foundry <span>/</span> Supply chain</div>
+    <h1>Manufacturing atlas</h1>
+    <p>Find out where data center equipment is made.</p></div>
+    <dl class="cv-totals">
+      <div><dt>Plants</dt><dd>@@COUNT@@</dd></div>
+      <div><dt>Manufacturers</dt><dd>@@MAKERS@@</dd></div>
+      <div><dt>Countries</dt><dd>@@COUNTRIES@@</dd></div>
+    </dl>
+  </header>
+  <div id="cv-app" hidden>
+    <section id="cv-atlas" aria-label="Explore the globe and selected factory">
+      <div class="cv-stage">
+        <div class="cv-panel">
+          <canvas id="cv-globe" tabindex="0">Choose any factory from the plant register below.</canvas>
+          <div class="cv-maplabel"><span class="cv-label">Scenario</span><strong id="cv-km"></strong><span id="cv-distance"></span></div>
+          <div class="cv-tools">
+            <button id="cv-pause" title="Pause globe motion" aria-label="Pause globe motion">Ⅱ</button>
+            <button id="cv-plus" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="cv-minus" title="Zoom out" aria-label="Zoom out">−</button>
+            <button id="cv-reset" title="Center selection" aria-label="Center selection">◎</button>
+          </div>
+          <div class="cv-rotate">
+            <button id="cv-left" aria-label="Rotate west" title="Rotate west">←</button>
+            <button id="cv-right" aria-label="Rotate east" title="Rotate east">→</button>
+          </div>
+          <a href="#cv-register" id="cv-jump">Browse plants ↓</a>
+        </div>
+        <div class="cv-legend">
+          <span data-phase="operating">Operating</span><span data-phase="under_construction">Construction</span>
+          <span data-phase="planned">Planned</span><span data-phase="unknown">Unconfirmed</span>
+        </div>
+      </div>
+      <aside class="cv-dossier" aria-label="Scenario details">
+        <div class="cv-step">
+          <span class="cv-label">01 &nbsp; Manufacturing plant</span>
+          <div><button id="cv-prev" title="Previous plant" aria-label="Previous plant">←</button>
+          <button id="cv-next" title="Next plant" aria-label="Next plant">→</button></div>
+        </div>
+        <div id="cv-card" aria-live="polite" aria-atomic="true">
+          <h2 id="cv-name" tabindex="-1"></h2>
+          <p id="cv-town"></p>
+          <p id="cv-phase"></p>
+          <p id="cv-product"></p>
+          <div class="cv-out"><a id="cv-proof" target="_blank" rel="noopener noreferrer"></a>
+          <a id="cv-vendor" hidden>Vendor profile →</a><a id="cv-place" target="_blank" rel="noopener noreferrer"></a></div>
+        </div>
+        <div class="cv-scenario">
+          <label class="cv-label" for="cv-dest">02 &nbsp; Data center</label>
+          <div class="cv-lookup">
+            <input type="search" id="cv-dest" placeholder="Search the directory" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cv-options" disabled>
+            <ul id="cv-options" role="listbox" aria-label="Matching data centers" hidden></ul>
+          </div>
+          <div class="cv-site"><span id="cv-city"></span><a id="cv-profile" hidden>Site record ↗</a></div>
+          <p id="cv-caveat">The arc shows straight-line distance on a globe. A supply agreement or shipment cannot be inferred.</p>
+        </div>
+        <div class="cv-actions"><button class="cv-solid" id="cv-near">Compare distances ↓</button><button id="cv-link">Copy link</button></div>
+        <span id="cv-feedback" role="status"></span>
+      </aside>
+    </section>
+    <section id="cv-register">
+      <div class="cv-row"><h2 tabindex="-1" id="cv-title">Plant register</h2>
+        <button id="cv-clear">Clear filters</button></div>
+      <div class="cv-fields">
+        <label>Search<input id="cv-q" type="search" placeholder="Plant, city or product"></label>
+        <label>Manufacturer<select id="cv-maker"><option value="">All manufacturers</option></select></label>
+        <label>Country<select id="cv-country"><option value="">All countries</option></select></label>
+        <label>Equipment<select id="cv-family"><option value="">All categories</option></select></label>
+        <label>Reported status<select id="cv-status"><option value="">Any status</option></select></label>
+      </div>
+      <div class="cv-row cv-choices">
+        <label><input type="checkbox" id="cv-strict"> Only plants with documented products</label>
+        <label>Sort by <select id="cv-sort"><option value="maker">Manufacturer</option>
+          <option value="country">Country</option><option value="distance" disabled>Distance to site</option></select></label>
+      </div>
+      <div class="cv-split">
+        <div><p id="cv-results" role="status"></p><p id="cv-hint"></p></div>
+        <div id="cv-mix" aria-label="Countries in these results"></div>
+      </div>
+      <div id="cv-table">
+        <table><thead><tr><th>Manufacturer / plant</th><th>Location</th><th>Equipment</th><th>Reported status</th><th>Distance</th></tr></thead>
+          <tbody></tbody></table>
+      </div>
+      <div class="cv-row cv-pages"><button id="cv-back">← Previous</button><span id="cv-page"></span><button id="cv-more">Next →</button></div>
+    </section>
+  </div>
+  <noscript><p>Turn on JavaScript for the interactive globe and distance comparison.</p>
+    <div class="cv-scroll"><table><caption>All manufacturing plants</caption><thead><tr>
+    <th>Maker</th><th>Plant</th><th>Place</th><th>Country</th><th>Product</th><th>Reported status</th><th>Evidence</th></tr></thead>
+    <tbody>@@TABLE@@</tbody></table></div></noscript>
+  <details class="cv-notes"><summary>Coverage, sources and distance estimates</summary>
+    <p>Register reviewed @@CHECKED@@. Sources identify products at @@DOCUMENTED@@ of @@COUNT@@ plants. Other entries can describe a group of plants or a manufacturer’s broader business. Operating status reflects the cited publication and can change. An undated status has no confirmed reporting date.</p>
+    <p>The register is a sample. Counts describe documented locations, not production volumes or market share. Several facilities can share a map point. Select individual plants from the register.</p>
+    <p>Distances use the great-circle formula from an approximate city center to a directory map point. Regional locations are shown without a distance. The illustration does not establish a commercial relationship, transport route, delivery time or equipment compatibility.</p>
+    <p>Data centers from the <a href="/directory.html">ODC Matrix directory</a> · <a href="/methodology.html">Mapping methodology</a>.</p>
+  </details>
+  <div class="cv-credits">@@CREDITS@@</div>
+  <footer><span>Tenshi Systems</span><a href="/tech/vendors">Vendor directory</a><a href="/tech/hardware">Hardware index</a><a href="/tools/bom-studio">BOM Studio</a></footer>
+</main>
+<script type="application/json" id="cv-data">@@DATA@@</script>
+</body></html>

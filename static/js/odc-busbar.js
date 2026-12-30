@@ -3,6 +3,11 @@
   'use strict';
   const one = (selector,root=document) => root.querySelector(selector);
   const all = (selector,root=document) => [...root.querySelectorAll(selector)];
+  const make = (name,value) => {
+    const el = document.createElement(name);
+    if (value != null) el.textContent = value;
+    return el;
+  };
   const top = one('#odc-busbar');
   if (!top) return;
   top.toggleAttribute('data-idle-atlas',location.pathname==='/twin');
@@ -11,10 +16,26 @@
   const mobile = matchMedia('(max-width: 920px)');
   const compact = top.dataset.chrome === 'compact';
   const boards = all('.odc-switchboard');
+  // Older static exports and engine templates still have the previous Foundry menu.
+  const atlasPath = '/manufacturing.html';
+  const vendors = one('.odc-bank a[href="/tech/vendors"]');
+  if (vendors && !one(`.odc-bank a[href="${atlasPath}"]`)) {
+    const link = make('a');
+    link.href = atlasPath;
+    link.dataset.previewMode = 'globe';
+    link.dataset.population = '';
+    link.dataset.public = 'Explore the factories behind data center equipment and see what their makers report.';
+    link.dataset.engineer = 'Filter plants by manufacturer, equipment category and status, then check each source and date.';
+    if (location.pathname === atlasPath) link.setAttribute('aria-current','page');
+    const arrow = make('i','↗');
+    arrow.setAttribute('aria-hidden','true');
+    link.append(make('span','Manufacturing Atlas'),arrow);
+    vendors.after(link);
+  }
   // Load the film treatment only for registered pages. Keep standalone maps,
   // games and the existing homepage movie out of the loading path.
   if (one('.odc-bank a[aria-current="page"]') && !location.pathname.startsWith('/studio/') &&
-      !['/twin','/intel/globe','/tools.html','/ai-hub.html','/forum'].includes(location.pathname)) {
+      !['/twin','/intel/globe',atlasPath,'/tools.html','/ai-hub.html','/forum'].includes(location.pathname)) {
     const films=document.createElement('script');
     films.src='/static/js/odc-heroes.js?v=kinetic-1';
     document.head.append(films);
@@ -31,11 +52,6 @@
   const sound = one('[data-audio-switch]');
   const motion = one('[data-motion-switch]');
   const isOpen = el => el.matches(':popover-open');
-  const make = (name,value) => {
-    const el = document.createElement(name);
-    if (value != null) el.textContent = value;
-    return el;
-  };
   function layout() {
     if (mobile.matches || compact) {
       one('.odc-pref-target').append(controls);
@@ -207,6 +223,7 @@
     '/what-runs-here.html': 'M4 3.5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2zM10 7l5.5 3.5L10 14zM12 17.5V21M8 21h8',
     '/tech/hardware': 'M3 4h18v6H3zM3 14h18v6H3zM6.5 7h.1M6.5 17h.1M13 7h4M13 17h4',
     '/tech/vendors': 'M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0zM4 12v9h16v-9M9 21v-6h6v6',
+    '/manufacturing.html': 'M2 21V11l7-4v5l7-4v4h5l-1-9h-3l-1 9M21 12v9H2M6 16h1m3 0h1m3 0h3',
     '/chips.html': 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3',
     '/tech/catalog': 'M3 3h7v7H3zM17.5 2.5l4 7h-8zM10 17.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0zM17.5 13.5l4 4-4 4-4-4z',
     '/tech/teardown': 'M7 9V3h10v6M7 15v6h10v-6M3 12h18M10 6h4M10 18h4M3 5v3M21 5v3M3 16v3M21 16v3',

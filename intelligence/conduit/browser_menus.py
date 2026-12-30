@@ -1,6 +1,7 @@
 """Read-only browser checks. Stage local navigation files by default, or use --live."""
 import argparse
 import json
+import runpy
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -11,7 +12,8 @@ import os
 ORIGIN = os.environ.get('ODC_KINETIC_BASE', 'https://odcmatrix.com').rstrip('/')
 if ORIGIN != 'https://odcmatrix.com' and urlsplit(ORIGIN).hostname not in ('localhost','127.0.0.1','::1'):
     raise ValueError('Use the public site or a loopback preview')
-ROUTES = ('/', '/tech/hardware', '/tools/bom-studio', '/forum', '/studio/engineer.html')
+ROUTES = ('/', '/tech/hardware', '/manufacturing.html', '/tools/bom-studio', '/forum', '/studio/engineer.html')
+DESTINATIONS = runpy.run_path(str(HERE / 'registry.py'))['ROUTES']
 OPEN = '.odc-switchboard:popover-open'
 TOP = '#odc-busbar .odc-channels'
 LOCAL = {f'/static/{f}': STATIC / f for f in (
@@ -122,7 +124,8 @@ def desktop(page, result, width, height, reduced):
         page.mouse.move(x, b['y']-3, steps=4)
         page.wait_for_timeout(45)
         page.mouse.move(x, b['y']+12, steps=3)
-        link = page.locator(board(i)+' .odc-bank a').nth(1)
+        link = (page.locator(board(i)+' .odc-bank a[href="/manufacturing.html"]') if i == 2
+                else page.locator(board(i)+' .odc-bank a').nth(1))
         link.hover()
         preview(page, i, link)
         page.wait_for_timeout(320)
@@ -231,10 +234,19 @@ def case(browser, args, path, width, height, reduced=False):
     try:
         page.goto(ORIGIN+path,wait_until='domcontentloaded',timeout=30000)
         page.locator('#odc-busbar').wait_for()
-        poll(page,"document.querySelectorAll('.odc-bank a svg').length>=68",timeout=3800)
+        poll(page,"n=>document.querySelectorAll('.odc-bank a svg').length>=n",len(DESTINATIONS),timeout=3800)
         result['icons'] = page.locator('.odc-bank a svg').count()
         result['links'] = page.locator('.odc-bank a').count()
-        check(result['icons']==result['links']==68, 'Expected one icon per destination, 68 total')
+        check(result['icons']==result['links']==len(DESTINATIONS), 'Expected one icon per registered destination')
+        atlas = DESTINATIONS['/manufacturing.html']
+        link = page.locator(board(2)+' .odc-bank a[href="/tech/vendors"] + a[href="/manufacturing.html"]')
+        check(link.count()==1 and link.locator('span').text_content()==atlas.name, 'Check Foundry atlas link')
+        for key,value in (('preview-mode',atlas.mode),('population',atlas.population),
+                          ('public',atlas.summary),('engineer',atlas.detail)):
+            check(link.get_attribute('data-'+key)==value, 'Atlas menu differs from registry for '+key)
+        if path==atlas.path:
+            check(link.get_attribute('aria-current')=='page','Atlas link should be current')
+            check(not page.locator('script[src*="odc-heroes.js"]').count(), 'Atlas should open directly on the map')
         if touch:
             mobile(page,result)
         else:
@@ -257,7 +269,7 @@ def case(browser, args, path, width, height, reduced=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live',action='store_true',help='Use published site assets without local overrides')
-    parser.add_argument('--path',action='append',choices=ROUTES,help='Repeat to select routes')
+    parser.add_argument('--path',action='append',choices=('/', *DESTINATIONS),help='Repeat to select routes')
     parser.add_argument('--no-film',action='store_true',help='Run the navigation checks only')
     parser.add_argument('--shots',action='store_true',help='Save local failure screenshots')
     parser.add_argument('--profile',choices=['desktop','mobile','reduced','laptop'],action='append')

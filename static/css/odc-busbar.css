@@ -41,7 +41,45 @@ html body .odc-ui :focus-visible,html body :is(.odc-pin,.odc-load,.odc-video but
 html body .odc-ui [hidden] {display:none!important}
 html body .odc-ui svg{display:block;flex:none}
 html body .odc-ui :is(i,kbd){font-family:var(--odc-mono);font-style:normal}
-html body #odc-busbar{position:sticky;top:0;z-index:1010;background:var(--odc-glass);border-bottom:1px solid var(--odc-rule);backdrop-filter:blur(15px);anchor-name:--odc-bar;isolation:isolate}
+html body #odc-busbar{
+  position:sticky;top:0;z-index:1010;anchor-name:--odc-bar;isolation:isolate;
+  background:var(--odc-glass);border-bottom:1px solid var(--odc-rule)
+}
+/* Keep the moving sky in the glass above the data strip. Clipping only this row
+   leaves language, search and display panels free to extend below the bar. */
+@media screen and (forced-colors:none){
+  html body #odc-busbar{
+    --rail-tint:rgba(4,18,37,.92);--rail-rim:#98dfff36;
+    --rail-haze:#2971ae38;--rail-sky:.20;
+    background:linear-gradient(180deg,var(--rail-haze),transparent 78%),var(--rail-tint);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    backdrop-filter:blur(22px) saturate(140%);
+    box-shadow:inset 0 1px var(--rail-rim),0 6px 20px #03132922
+  }
+  html[data-theme=light] body #odc-busbar{
+    --rail-tint:rgba(248,252,255,.94);--rail-rim:#fff;
+    --rail-haze:#85bbdc35;--rail-sky:.11
+  }
+  #odc-busbar .odc-rail{
+    position:relative;isolation:isolate;overflow:clip;
+    background:linear-gradient(115deg,transparent,var(--rail-haze) 44%,transparent 78%)
+  }
+  #odc-busbar .odc-rail::before{
+    content:"";position:absolute;inset:-3px -66px;z-index:-1;pointer-events:none;
+    background:url(../media/odc-clouds.webp) center / max(970px,100%) max(100%,3.5vw) no-repeat;
+    opacity:var(--rail-sky)
+  }
+  html[data-theme=light] #odc-busbar .odc-rail::before{filter:invert(1) hue-rotate(180deg)}
+  @media (prefers-reduced-motion:no-preference){
+    html[data-motion=on] #odc-busbar .odc-rail::before{
+      animation:odc-clouds 110s ease-in-out -42s infinite alternate
+    }
+  }
+}
+@keyframes odc-clouds{
+  from{transform:translate3d(-62px,2px,0)}
+  to{transform:translate3d(62px,-2px,0)}
+}
 #odc-busbar .odc-row{display:flex;align-items:center;gap:clamp(10px,1.45vw,28px);width:var(--mx-col);margin-inline:auto}
 #odc-busbar .odc-rail .odc-row{min-height:59px}
 #odc-busbar .odc-brand{display:inline-flex;align-items:center;gap:7px;font-weight:760;font-size:16px;white-space:nowrap;letter-spacing:.012em;flex-shrink:0}
@@ -63,7 +101,7 @@ html body #odc-busbar{position:sticky;top:0;z-index:1010;background:var(--odc-gl
 #odc-busbar .odc-search svg{color:var(--odc-on);width:16px;height:16px}
 #odc-busbar .odc-search kbd{font:600 12px/1 var(--odc-mono);color:var(--odc-ink)}
 #odc-busbar .odc-search kbd+ kbd{color:var(--odc-soft);font-size:11px}
-#odc-busbar .odc-strip{border-top:1px solid var(--odc-rule)}
+#odc-busbar .odc-strip{border-top:1px solid var(--rail-rim,var(--odc-rule))}
 #odc-busbar .odc-strip .odc-row{justify-content:space-between;min-height:32px}
 html body .odc-ui .odc-pulse{display:flex;align-items:center;gap:0 22px;color:var(--odc-soft);font:11.5px/1.35 var(--odc-mono);white-space:nowrap}
 html body .odc-ui .odc-pulse b{color:var(--odc-ink);font-weight:600}

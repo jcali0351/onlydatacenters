@@ -225,6 +225,10 @@ def interactions(page, row):
         expected = int(counts.first.locator('strong').text_content())
         counts.first.click()
         poll(page, "n=>document.querySelectorAll('#entries details').length===n", expected)
+        check(row, counts.first.evaluate("""b=>{
+          const digit=getComputedStyle(b.querySelector('strong')), face=getComputedStyle(b);
+          return digit.color===face.color && digit.color!==face.backgroundColor;
+        }"""), 'active catalog count must match its readable label')
         card = page.locator('#entries details').nth(1)
         card.locator('summary').click()
         card.locator('.odc-plate svg').first.wait_for()
@@ -281,6 +285,12 @@ def audit(browser, args, path, width, no_js=False):
         response = page.goto(args.base + path, wait_until='domcontentloaded', timeout=30000)
         row['status'] = response.status
         check(row, response.status == 200, 'failed navigation')
+        # With scripting disabled, DOMContentLoaded can precede all external CSS.
+        # A failed stylesheet must still fail this gate.
+        if no_js:
+            page.wait_for_load_state('load', timeout=25000)
+        check(row, page.evaluate("!!getComputedStyle(document.documentElement).getPropertyValue('--odc-space-block')"),
+              'missing Kinetic stylesheet')
         page.evaluate('document.fonts.ready')
         if not no_js:
             page.locator(PAGES[path]).first.wait_for(state='attached', timeout=14000)

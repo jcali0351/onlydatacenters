@@ -139,9 +139,23 @@ def bar(path, localized=False):
 
 def head(path):
     extra = ""
+    inspector = path.startswith("/tech/hardware/") and path != "/tech/hardware/compare"
+    illustrated = inspector or path in (
+        "/tech/catalog", "/tech/stack", "/inside.html", "/tech/hardware",
+        "/learn-chips.html", "/field-guide.html", "/tools/rack-lab",
+    )
+    if illustrated:
+        for group in ("systems", "plant", "links"):
+            extra += f'<script defer src="/static/js/odc-cutaway-{group}.js?v=1"></script>'
+    if illustrated or path == "/learn-cooling.html":
+        extra += ('<link rel="stylesheet" href="/static/css/odc-cutaway.css?v=1">'
+                  '<script defer src="/static/js/odc-cutaway.js?v=1"></script>')
+    if path == "/directory.html":
+        extra += ('<link rel="stylesheet" href="/static/css/odc-directory.css?v=1">'
+                  '<script defer src="/static/js/odc-directory.js?v=1"></script>')
     if path in ("/tech/teardown", "/sim/800v-sst"):
         extra += f'<script defer src="/static/js/odc-thermal.js?v={REV}"></script>'
-    if path.startswith("/tech/hardware/") and path != "/tech/hardware/compare":
+    if inspector:
         extra += f'<script defer src="/static/js/odc-model.js?v={REV}"></script>'
     if path in ("/", "/tech/hardware", "/tech/vendors", "/tools/bom-studio", "/live/grid", "/tools.html",
                 "/ai-hub.html", "/tech/catalog", "/sim/scale-across", "/studio/", "/jobs/",

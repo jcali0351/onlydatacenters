@@ -19,7 +19,7 @@ function restore(ids){
   }else if([...e.options].some(o=>o.value===v))e.value=v;
  }
 }
-function labels(){for(const e of $$('input[type=range]'))e.previousElementSibling.value=e.value+' '+(e.dataset.unit||'')}
+function labels(){for(const e of $$('label.range > output + input[type=range]'))e.previousElementSibling.value=e.value+' '+(e.dataset.unit||'')}
 const src=(link,t='Source')=>`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
 const setUrl=values=>{const u=new URL(location);u.search=new URLSearchParams(values);history.replaceState({},'',u)};
 const download=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -190,7 +190,11 @@ function rack(){
    label.nextElementSibling.style.setProperty('--ratio',share);
   }
   $('#rackviz').setAttribute('aria-label',n+' racks at '+p+' kW. '+(flow?fmt(flow)+' L/min, '+model.cdu_count+' duty CDUs.':'Air cooling, no rack coolant loop.')+' '+fmt(water,0)+' liters of direct water daily.');
-  $('#rackviz').reveal?.();
+  // Keep the companion drawing on the same calculation as the main circuit.
+  const circuit=$('#rackviz');
+  circuit.study={cooling:ct,racks:n,flow,heat:it*cap,load:it,cdus:model.cdu_count};
+  circuit.dispatchEvent(new Event('odc:rack-update'));
+  circuit.reveal?.();
  }
  on('.controls',e=>{if(e.target.id==='hw')load();if(e.target.id==='mode')$('#kw').value=preset.modes[e.target.value];if(e.target.id==='kw'){$('#hw').value='custom';load()}calc()},'input');
  on('#json',()=>download(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}),'rack-study.json'));

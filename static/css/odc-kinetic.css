@@ -37,6 +37,14 @@
   html body main .metric strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   html body main #disciplines{gap:clamp(10px,1.55vw,24px)}
   html body main .catalogCount{padding-inline:clamp(12px,1.6vw,24px)}
+  #disciplines .catalogCount[aria-pressed=true] strong {
+    color:inherit;--digit:currentColor
+  }
+  #disciplines .catalogCount[aria-pressed=true] strong[data-rolling-value]::after {
+    color:var(--odc-bg)
+  }
+  #disciplines .catalogCount[aria-pressed=true] i{background:currentColor}
+
   html body .odc-banks{column-gap:var(--odc-space-gap)}
   @media (max-width:720px) {
     html body main #disciplines{grid-template-columns:repeat(2,minmax(0,1fr))}

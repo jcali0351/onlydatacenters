@@ -93,6 +93,29 @@
 .wb-layer.chosen,.wb-layer:hover{color:var(--accent)}
 .wb-layer.chosen>g:first-of-type>path:first-child{fill:var(--action);fill-opacity:.44;stroke:var(--accent);stroke-width:2px}
 .wb-layer.chosen text{font-weight:750}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes wbUnfold{from{translate:0 var(--packed-y)}to{translate:0 0}}
+  @keyframes wbInk{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes wbTrace{from{stroke-dashoffset:20}to{stroke-dashoffset:-100}}
+  html:not([data-motion=off]) .wb-opening .wb-layer{
+    animation:wbUnfold .8s cubic-bezier(.3,0,.16,1) both
+  }
+  html:not([data-motion=off]) .wb-opening .wb-leader{
+    stroke-dasharray:100;
+    animation:wbInk .36s ease-out var(--ink-delay) both
+  }
+  html:not([data-motion=off]) .wb-opening:not(.wb-in-view) :is(.wb-layer,.wb-leader){
+    animation-play-state:paused
+  }
+  html:not([data-motion=off]) .wb-picked .chosen .wb-rim{
+    stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:18 105;
+    animation:wbTrace .44s ease-in-out both
+  }
+  html:not([data-motion=off]) .wb-picked .chosen .wb-leader{
+    stroke-dasharray:100;
+    animation:wbInk .26s ease-out .32s both
+  }
+}
 #cad,#cables{cursor:crosshair}
 #edit{display:grid;gap:9px}
 .wb-number{font-weight:inherit}

@@ -369,7 +369,8 @@ function rack(){
     <path d="M160 56v448M459 56v448M264 18v455M355 102v431" fill="none" stroke="var(--dim)" stroke-dasharray="3 7" opacity=".48"/>
     <text x="21" y="34" fill="var(--accent)" font-family="monospace" font-size="14">A / 07</text>
     ${repeat(7,k=>{const i=6-k;return `<g id="layer${i}" class="wb-layer"><title>${names[i]}</title>${layer(i)}
-      <path d="M299 -10h38l22 -14h30" fill="none" stroke="currentColor"/>
+      <path class="wb-rim" d="M0 0l195 31.2 104 -49.92" fill="none" pathLength="100" pointer-events="none"/>
+      <path class="wb-leader" d="M299 -10h38l22 -14h30" fill="none" stroke="currentColor" pathLength="100"/>
       <circle cx="299" cy="-10" r="3" fill="currentColor"/>
       <text x="399" y="-19" font-size="15" fill="currentColor">0${i+1}   ${['Fabric','Compute','Backplane','Manifold','Busbar','Battery','CDU'][i]}</text></g>`})}`;
   function move(){
@@ -386,8 +387,35 @@ function rack(){
     document.dispatchEvent(new Event('odc:thermal'));
     html('share',stats([['Rack scenario',x.kw,0,' kW'],['Layer power',x.kw*x.power_share_pct/100,2,' kW'],['Power share',x.power_share_pct,0,'%'],['Heat share',x.thermal_share_pct,0,'%'],...(x.weight_kg==null?[]:[['Layer mass',x.weight_kg,1,' kg'],['Layer mass (lb)',x.weight_kg*2.20462262185,1,' lb']])]))
   }
-  names.forEach((n,i)=>{const fn=()=>{focus=i;show()};click('pick'+i,fn);click('layer'+i,fn)});
-  $('explode').oninput=move;$('system').onchange=show;show();move()
+  show();move();
+  // The slider owns the final geometry. Only animate the offset from a packed rack.
+  const screen=matchMedia('screen and (prefers-reduced-motion:no-preference)');
+  let arrival;
+  function settle(){
+    arrival?.disconnect();
+    svg.classList.remove('wb-opening','wb-in-view','wb-picked')
+  }
+  const canMove=()=>screen.matches&&!reduced.matches;
+  reduced.addEventListener('change',settle);
+  screen.addEventListener('change',settle);
+  svg.addEventListener('animationend',event=>{
+    if(event.animationName==='wbInk'&&(svg.classList.contains('wb-picked')||event.target.parentNode.id==='layer6'))settle()
+  });
+  if(canMove()&&val('explode')>0){
+    centers.forEach((_,i)=>{
+      const style=$('layer'+i).style;
+      style.setProperty('--packed-y',(111-39*i)*val('explode')/100+'px');
+      style.setProperty('--ink-delay',170+54*i+'ms')
+    });
+    svg.classList.add('wb-opening');
+    arrival=new IntersectionObserver(([entry])=>svg.classList.toggle('wb-in-view',entry.isIntersecting));
+    arrival.observe(svg)
+  }
+  names.forEach((n,i)=>{
+    const fn=()=>{settle();if(canMove())svg.classList.add('wb-picked');focus=i;show()};
+    click('pick'+i,fn);click('layer'+i,fn)
+  });
+  $('explode').oninput=()=>{settle();move()};$('system').onchange=()=>{settle();show()}
 }
 function gridPulse(){
   title('Compare demand, generation and forecast error across seven US power regions. Each trace follows the last 24 available hourly readings.');

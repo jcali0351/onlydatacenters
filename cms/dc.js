@@ -273,6 +273,7 @@
       function renderDirectory() {
         const f = read();
         list = D.rows.filter((r) => match(r, f));
+        if (host.classList.contains('dc-dir')) host.dispatchEvent(new CustomEvent('odc:directory', {bubbles:true, detail:{rows:list}}));
         const k = key[sort.k];
         list.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * (sort.k === "size" ? sort.dir : -sort.dir); });
         if (!list.length) {

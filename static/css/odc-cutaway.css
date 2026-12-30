@@ -1,0 +1,172 @@
+/* The teaching diagrams carry their own drafting ground in either reading theme. */
+html #workshop .oc-sketch {width:100%;height:97%;overflow:visible}
+html #workshop .product8:is(:hover,:focus-visible) .oc-sketch {transform:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html[data-motion=on] .oc-sketch use {transform:translateY(var(--packed));transition:transform .56s cubic-bezier(.22,1,.36,1)}
+  html[data-motion=on] .product8:is(:hover,:focus-visible) .oc-sketch use {transform:none}
+}
+html :is(.odc-cut,#equipment-cutaway) {
+  --oc-cyan:#62d7ff;--oc-tint:#bad1e4;--oc-line:#284561;
+  container:oc / inline-size;
+  position:relative;isolation:isolate;clear:both;
+  max-width:1280px;width:100%;box-sizing:border-box;
+  margin:clamp(24px,4vw,56px) auto;
+  background:#081c31;color:#f4faff;overflow:hidden;
+  border:1px solid #325673;border-radius:16px;
+  font:400 16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;
+  text-align:left;
+  --oc-mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+}
+html :is(.odc-cut,#equipment-cutaway) * {box-sizing:border-box}
+html :is(.odc-cut,#equipment-cutaway) svg {display:block;margin:0;max-width:none;height:auto;overflow:visible}
+html :is(.odc-cut,#equipment-cutaway) button {
+  appearance:none;display:inline-flex;justify-content:center;align-items:center;gap:9px;
+  color:#c8dff0;background:none;box-shadow:none;transform:none;
+  font:600 14px/1.25 Inter,"Segoe UI",system-ui,sans-serif;
+  border:1px solid transparent;border-radius:7px;cursor:pointer;white-space:normal;
+  width:auto;margin:0;min-width:0;min-height:42px;padding:7px 13px;
+}
+html :is(.odc-cut,#equipment-cutaway) button svg {width:19px;height:19px;flex:none}
+html :is(.odc-cut,#equipment-cutaway) button:hover {color:white;background-color:#163a55}
+html :is(.odc-cut,#equipment-cutaway) :focus-visible {outline:2px solid #fff;outline-offset:-3px}
+html :is(.odc-cut,#equipment-cutaway) button:disabled {cursor:default;color:#9eb3c7;opacity:.88;background:none}
+.oc-bar,.oc-tabs,.oc-control,.oc-actions {display:flex;align-items:center;gap:6px}
+html #equipment-cutaway,html #equipment-reference {scroll-margin-top:112px}
+html :is(.odc-cut,#equipment-cutaway) .oc-picker,html :is(.odc-cut,#equipment-cutaway) .oc-facts {
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;
+  padding:10px 22px;margin:0;background:#0b2138;color:#c7e4f8;
+  font:500 13px/1.45 Inter,"Segoe UI",system-ui,sans-serif
+}
+html :is(.odc-cut,#equipment-cutaway) .oc-picker {border-bottom:1px solid var(--oc-line)}
+html :is(.odc-cut,#equipment-cutaway) .oc-picker select {
+  width:auto;flex:0 1 260px;margin:0;min-width:0;font-size:15px;
+  border:1px solid #416986;padding:7px 12px;border-radius:6px;
+  background-color:#071a2e;color:#eefaff
+}
+html :is(.odc-cut,#equipment-cutaway) .oc-facts {border-top:1px solid var(--oc-line);padding-block:16px}
+html :is(.odc-cut,#equipment-cutaway) .oc-facts>div:first-child {margin-right:auto}
+html :is(.odc-cut,#equipment-cutaway) .oc-facts>div {display:grid;gap:3px}
+html :is(.odc-cut,#equipment-cutaway) .oc-facts :is(b,small,a) {
+  margin:0;padding:0;font:inherit;text-transform:none;letter-spacing:normal;color:inherit;
+  line-height:1.4;overflow-wrap:anywhere
+}
+html :is(.odc-cut,#equipment-cutaway) .oc-facts a {color:var(--oc-cyan);text-decoration:underline}
+html :is(.odc-cut,#equipment-cutaway) .oc-facts b {font-size:16px;font-weight:650;color:white}
+html #workshop .odc-cut {margin-block:24px 38px}
+.oc-bar,.oc-control {justify-content:space-between;padding:12px 18px}
+.oc-bar {background:#0c2239;border-bottom:1px solid var(--oc-line)}
+html :is(.odc-cut,#equipment-cutaway) .oc-tabs button[aria-pressed=true] {
+  color:#d2f6ff;border-color:#3583aa;background:#114263;
+  box-shadow:inset 0 1px #8adfff29
+}
+html .oc-tabs button svg {color:var(--oc-cyan)}
+html :is(.odc-cut,#equipment-cutaway) .oc-pause,html :is(.odc-cut,#equipment-cutaway) .oc-replay {font-size:13px}
+.oc-body {display:grid;grid-template-columns:minmax(0,1.96fr) minmax(310px,1fr)}
+.oc-stage {
+  display:flex;flex-direction:column;justify-content:center;min-width:0;
+  background:linear-gradient(90deg,#17406069 1px,transparent 1px) center / 32px 32px,
+    linear-gradient(#17406069 1px,transparent 1px) center / 32px 32px,
+    radial-gradient(ellipse at 37% 48%,#0f3454,transparent 72%),#071a2e
+}
+.oc-drawing {position:relative;width:100%;margin:auto}
+html .oc-drawing .oc-art {width:100%;aspect-ratio:750/562}
+.oc-piece,.oc-lead {cursor:pointer;color:#8bb5d4}
+.oc-piece.oc-chosen .oc-part {filter:drop-shadow(0 0 6px #57cfff55)}
+.oc-piece:hover .oc-part {filter:brightness(1.22)}
+.oc-lead.oc-chosen {color:var(--oc-ink)}
+.oc-lead.oc-chosen path {stroke-width:2}
+html :is(.odc-cut,#equipment-cutaway) .oc-labels button {
+  position:absolute;top:calc(19.22% + var(--row) * 20.46%);left:74.8%;transform:translateY(-50%);
+  color:#cee3f3;padding:0 4px;gap:7px;font-weight:500;letter-spacing:-.025em;
+  font-size:clamp(13px,1.46cqw,18px);line-height:1.15;text-align:left;
+  max-width:25%;min-height:44px
+}
+html :is(.odc-cut,#equipment-cutaway) .oc-labels button span {font:500 .84em var(--oc-mono)}
+html :is(.odc-cut,#equipment-cutaway) .oc-labels button[aria-pressed=true] {font-weight:700;color:var(--oc-ink);background:none}
+html :is(.odc-cut,#equipment-cutaway) .oc-control {border-top:1px solid var(--oc-line);background:#081d32;gap:14px}
+html :is(.odc-cut,#equipment-cutaway) .oc-control label {
+  font:500 13px/1.4 Inter,"Segoe UI",system-ui,sans-serif;
+  color:var(--oc-tint);display:flex;align-items:center;gap:15px;flex:auto;margin:0
+}
+html :is(.odc-cut,#equipment-cutaway) input[type=range] {appearance:auto;min-width:0;width:min(100%,280px);flex:auto;max-width:65%;height:30px;padding:0;margin:0;border:0;background:none;accent-color:var(--oc-cyan);cursor:ew-resize}
+.oc-side {
+  min-width:0;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(20px,3cqw,40px);border-left:1px solid var(--oc-line);
+  background:linear-gradient(159deg,#11304a,#0b2138 44%,#0a1d31)
+}
+.oc-code {font:600 12px/1.4 var(--oc-mono);letter-spacing:.11em;color:var(--oc-cyan);white-space:pre}
+html :is(.odc-cut,#equipment-cutaway) .oc-side h2,html :is(.odc-cut,#equipment-cutaway) .oc-side h3 {
+  font:650 clamp(24px,2.7cqw,35px)/1.14 Inter,"Segoe UI",system-ui,sans-serif;
+  color:#f3faff;text-align:left;letter-spacing:-.045em;margin:13px 0 10px;border:none;padding:0
+}
+html :is(.odc-cut,#equipment-cutaway) .oc-side h3 {font-size:clamp(18px,1.65cqw,22px);letter-spacing:-.025em;margin:0 0 12px}
+html :is(.odc-cut,#equipment-cutaway) .oc-side h3 span {color:var(--oc-ink);font:500 .9em var(--oc-mono);margin-right:4px}
+html :is(.odc-cut,#equipment-cutaway) .oc-side p {
+  font:400 clamp(14px,1.32cqw,16px)/1.55 Inter,"Segoe UI",system-ui,sans-serif;
+  color:var(--oc-tint);text-align:left;margin:0;max-width:60ch;padding:0
+}
+.oc-mini {margin:clamp(15px,1.7cqw,27px) 0;padding:14px 8px;border-block:1px solid var(--oc-line)}
+html .oc-mini .oc-section {width:100%;max-height:94px}
+.oc-info {min-height:10.8em}
+.oc-actions {gap:10px;margin-top:16px}
+html :is(.odc-cut,#equipment-cutaway) .oc-trace {color:#061828;background:var(--oc-cyan);flex:auto;min-height:46px}
+html :is(.odc-cut,#equipment-cutaway) .oc-trace:hover {background:#a7ebff}
+html :is(.odc-cut,#equipment-cutaway) .oc-next {border:1px solid #50718c;min-height:46px}
+html :is(.odc-cut,#equipment-cutaway) .oc-trace:focus-visible {outline-color:#071b32}
+@keyframes oc-dash {to{stroke-dashoffset:-62}}
+@keyframes oc-heat {to{stroke-dashoffset:-24}}
+@keyframes oc-lamp {to{opacity:.38}}
+@keyframes oc-turn {to{transform:rotate(360deg)}}
+@keyframes oc-draft {from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.oc-stream {stroke-dasharray:10 52}
+.oc-heat {stroke-dasharray:5 19}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .oc-seen:not(.oc-still) .oc-lead path {stroke-dasharray:100;animation:oc-draft .5s .52s ease-out both}
+  .oc-seen:not(.oc-still) .oc-lead.oc-chosen path {animation:oc-draft .35s ease-out}
+  .odc-cut .oc-stream {animation:oc-dash calc(var(--sec,2.3s) / var(--oc-rate,1)) var(--delay,0s) linear infinite}
+  .odc-cut .oc-heat {animation:oc-heat 1.2s linear infinite}
+  .odc-cut .oc-lamp {animation:oc-lamp 1.75s ease-in-out infinite alternate}
+  .odc-cut .oc-spin {animation:oc-turn 3.4s linear infinite}
+  .odc-cut:not(.oc-running) :is(.oc-spin,.oc-stream,.oc-heat,.oc-lamp,.oc-lead path){animation-play-state:paused}
+  .odc-cut.oc-still * {animation:none}
+}
+@container oc (max-width:870px) {
+  .oc-body {grid-template-columns:minmax(0,1fr)}
+  .oc-side {border-left:0;border-top:1px solid var(--oc-line);display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .oc-mini {grid-area:1 / 2 / 4 / 3;align-self:center;margin:0}
+  .oc-info {min-height:0;grid-column:1/-1;margin-top:24px}
+  .oc-actions {grid-column:1/-1}
+  html :is(.odc-cut,#equipment-cutaway) .oc-labels button {font-size:clamp(13px,2.2cqw,18px)}
+}
+@container oc (max-width:630px) {
+  .oc-bar {padding:7px 8px;gap:4px}
+  .oc-tabs {flex:1;gap:2px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-tabs button {flex:1;flex-direction:column;padding:7px 3px;font-size:12px;gap:5px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-pause {font-size:0;padding:6px;gap:0;min-width:42px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-pause:disabled {font-size:12px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-drawing .oc-art {width:139%;margin-left:1%}
+  .oc-drawing {overflow:hidden}
+  .oc-lead {display:none}
+  .oc-labels {display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px 10px 14px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-labels button {position:static;transform:none;max-width:100%;min-height:44px;background:#0b2239;border:1px solid var(--oc-line);font-size:14px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-labels button[aria-pressed=true] {border-color:var(--oc-ink);background:#102e48}
+  html :is(.odc-cut,#equipment-cutaway) .oc-control {padding:6px 12px;gap:9px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-control label {min-width:0;gap:8px;font-size:12px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-replay {padding:4px;gap:5px}
+  html :is(.odc-cut,#equipment-cutaway) input[type=range] {width:70px;max-width:none}
+  .oc-side {display:block;padding:20px}
+  .oc-info {min-height:9em;margin:18px 0 0}
+  .oc-mini {margin-top:17px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-trace {font-size:13px;padding:6px}
+}
+@media print {
+  html :is(.odc-cut,#equipment-cutaway) {break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;border-radius:0}
+  .oc-bar,.oc-actions,.oc-control {display:none}
+  .oc-body {display:grid;grid-template-columns:60% 40%}
+  .oc-side {display:block;padding:15px}
+  html :is(.odc-cut,#equipment-cutaway) .oc-side :is(h2,h3,p,.oc-code) {color:#071b2e;background:#fff}
+  html :is(.odc-cut,#equipment-cutaway) .oc-side {background:#fff}
+  html :is(.odc-cut,#equipment-cutaway) .oc-stage {background:#081c31}
+  html :is(.odc-cut,#equipment-cutaway) .oc-labels button {font-size:11px}
+  html :is(.odc-cut,#equipment-cutaway) * {animation:none}
+}

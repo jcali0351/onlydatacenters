@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30 01:18 UTC",
+"updated": "2026-12-30 14:33 UTC",
 "projects": [
 {
 "id": "lea-county-nm",
@@ -37,9 +37,9 @@
 "kind": "Paused or cancelled"
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "title": "New Mexico Supreme Court allows NMDOJ to halt Lea County data center deal",
-"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeWtBaEFmd3puX0pSTWpERzQ1bFhJMHNqeE9PY2ZIZnpuTWdQSnJLSmZQV3cwSkZHUld5SkVwV1hKb0ZUZm1HNnRMOWlpVnlIUGlSTVh5MTZXUHQxbFV3RnN6eE92YVRjN0RfamRyYUE1bmJZRXVrUWxjOGU4VXlDNUZLdWpocFpqeXhaQnJDUEljZkNuN1RUNDU1dnVNcnZWcXF4TW1PX2pITmRIc2hpWQ?oc=5",
+"url": "https://www.koat.com/article/new-mexico-supreme-court-allows-nmdoj-to-halt-lea-county-data-center-deal/74813607",
 "source": "koat.com",
 "kind": "Paused or cancelled"
 },
@@ -132,6 +132,83 @@
 ]
 },
 {
+"id": "el-paso-county-co",
+"name": "Data center activity in El Paso County, Colorado",
+"county": "El Paso County",
+"state": "CO",
+"lat": 38.8311,
+"lon": -104.5277,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-11",
+"last": "2026-12-30",
+"n": 3,
+"sites": 4,
+"ai_campuses": 0,
+"page": "data-centers-in-el-paso-county-colorado.html",
+"headlines": [
+{
+"date": "2026-12-30",
+"title": "Do I have any regrets? No. Colorado Springs mayoral candidate addresses data center meeting arrest",
+"url": "https://krdo.com/news/2026/12/29/candidate-faces-assault-charges/",
+"source": "krdo.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-20",
+"title": "Colorado Springs mayor: Why I said no to a data center — and yes to responsible growth (Opinion)",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3IweDh1MnlxV1l4Q2s4aVJNMXp3bEtZMmV1SDdoaTJqNzJYMkh1TTRQWkRnd0ZQOTdQX0p5M2ZyUm04WHdsaXBlam9iTTlWckZSMWJnQWtiemVGdHl1b3Vydnhfakl6TEdEeklUUW53ZkFPaVYyXzE1RWVsRllEWDFpdFFtQUdBSkswQ0ZockJVQQ?oc=5",
+"source": "denverpost.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-11",
+"title": "Colorado Springs Launches Process to Develop Data Center Regulations With Resident Survey",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPczlNN2NRS3ZqTFBJVGxWVGk1VlI3T3JveUdWTHZPQkxScWtuSDF0czUxUVFNRW9TejR2TE5VTTNvRzRPbGpHT2Fka1BjT2NZXzdadFM0M2hJUXpZcS1hbFliY2tHZ0pZOTU0eW5TTGJOTXVrdjB1N1pVVi0zY194Z0Q1clpWM1VpQkxYSVZTSUkxRUEyblNEQ0lxWjhkUl9pdXl6dg?oc=5",
+"source": "wisevoter.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "leavenworth-county-ks",
+"name": "Data center activity in Leavenworth County, Kansas",
+"county": "Leavenworth County",
+"state": "KS",
+"lat": 39.1895,
+"lon": -95.039,
+"status": "Vote or hearing",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": 0.0,
+"first": "2026-12-29",
+"last": "2026-12-30",
+"n": 2,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-kansas.html",
+"headlines": [
+{
+"date": "2026-12-30",
+"title": "Leavenworth County to vote Wednesday on rezoning for 1,000-acre data center site",
+"url": "https://www.kshb.com/news/local-news/kansas/wyandotte-county/leavenworth-county-to-vote-wednesday-on-rezoning-for-project-bluestem-a-1-000-acre-data-center-site",
+"source": "kshb.com",
+"kind": "Votes and hearings"
+},
+{
+"date": "2026-12-29",
+"title": "Leavenworth County to vote Wednesday on rezoning for Project Bluestem, a 1,000-acre data center site",
+"url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNbjk2Q1JWcWJnQi1VWTNaWlR1U2R3cXR0bWp6ZGxWNVpYb3BQZnVxd1VZUUVIMm9EZGdfQ2RseXNTdURHdjJWaE1WLTZQNEtyazdTa2JXbThTX1FIWDJ5Y2VmNS03S1F2VVVIMVdVdEc2RkxjQ1FPTTQ3V2EyUFVkTmpGdmtnZ2NxUzRqaGVuQzN2M3dKZWgzeVNMTE5WUGNRb2VkT3k3eDhXV2dDS2FGdlVwRXhPOXVNTFlJbkhsRmE0eWRjSXhQWnA3YnQ4VXFSRnVYaUE3aV83dzh3NTAxTTd3bE1GTm1iS19XRG9xOW1jQQ?oc=5",
+"source": "kshb.com",
+"kind": "Votes and hearings"
+}
+]
+},
+{
 "id": "salem-city-va",
 "name": "Data center activity in Salem city, Virginia",
 "county": "Salem city",
@@ -156,6 +233,34 @@
 "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOFZFMjU1eTV1R0daNFByWHZIUk13MnBXMjlPQm90ODluZEN2SEZTN2dZQUVnczVQOV9ZdUU5dEx2VGxQcjh2VGtfVUlfYTlWdWZ3Y2RhLWUwekZEMEZyRHV0Zko0UXpid2FMNnhyYXZhYVJPMUlnV1lFaWZTejFJbzNFMGpVVDRweXRPUGFUWnRKUjlOTU9FX2RwRDRXMy1tTWlSOHZoaHpfekpYLXc?oc=5",
 "source": "salemreporter.com",
 "kind": "Other news"
+}
+]
+},
+{
+"id": "amherst-county-va",
+"name": "Data center activity in Amherst County, Virginia",
+"county": "Amherst County",
+"state": "VA",
+"lat": 37.6293,
+"lon": -79.1548,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": 25000000.0,
+"mw": null,
+"acres": null,
+"first": "2026-12-30",
+"last": "2026-12-30",
+"n": 1,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-virginia.html",
+"headlines": [
+{
+"date": "2026-12-30",
+"title": "Developer offers up to $25 million for Amherst County land amid data center concerns",
+"url": "https://wset.com/news/local/developer-offers-up-to-25-million-for-amherst-county-land-amid-data-center-concerns-dillard-tract-madison-heights-december-2026",
+"source": "wset.com",
+"kind": "Investment and plans"
 }
 ]
 },
@@ -865,6 +970,57 @@
 ]
 },
 {
+"id": "shelby-county-tn",
+"name": "SpaceX data center plans in Shelby County, Tennessee",
+"county": "Shelby County",
+"state": "TN",
+"lat": 35.1846,
+"lon": -89.8946,
+"status": "Vote or hearing",
+"companies": [
+"SpaceX"
+],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-21",
+"last": "2026-12-29",
+"n": 4,
+"sites": 3,
+"ai_campuses": 2,
+"page": "data-centers-in-shelby-county-tennessee.html",
+"headlines": [
+{
+"date": "2026-12-29",
+"title": "As SpaceX data centers multiply, Memphis fears the return of smog | News",
+"url": "https://www.lebanondemocrat.com/maconcounty/maconcounty/news/as-spacex-s-data-centers-multiply-memphis-fears-the-return-of-smog/article_5ea0029d-b594-5063-a15b-f1a6deea7675.html",
+"source": "lebanondemocrat.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-29",
+"title": "As SpaceX data centers multiply, Memphis fears the return of smog | Lebanon",
+"url": "https://www.lebanondemocrat.com/lebanon/as-spacex-s-data-centers-multiply-memphis-fears-the-return-of-smog/article_fc8a8a89-5fd9-51a5-9455-7650f0a9e183.html",
+"source": "lebanondemocrat.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-28",
+"title": "How will data center debate in Memphis take shape next year?",
+"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNQUxEa1VlSUMtZkhIZy1hOGlOVVNmV2lnMXVZczM2bFlpOTFHc25HUlZxcHMySXFkdkgtTE1GZ3paTzNNdl9RQ2MxRW5pQXFnNTdGNUhIMTdpWFJScGI4Z3VIVW95N3BVRjQzdW5jQ0JkRU16dDNYWTJZZVpwcXgydldMUWZCWnpBeURLa3dCTFpqYXN4UjBHa014VXl6WjBSWklyVUY5SHpzZnFVVHdlNEJudGRDSlA2Snp1dWpldVF4R3hjdDFPaEtxaUM?oc=5",
+"source": "commercialappeal.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-21",
+"title": "Memphis mayor weighs in on utility hikes; Tennesseans oppose data centers",
+"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSGthclVrM2Y4UFFUbHNOMEJJMW8yZHlfWEVWX0dyNFJya051ZVRuZHpzRFRHbjNHblk0LWc3NUNUNmpsUmM0eDZiaEs3cC03ZThDcTR4UjREUWt2WUJwNE90NWpSWHpHRmVTdXZhTE9mSGhiYW03SHpiMWFxNjdYNFZ4STB3QnJWODZ6WGN5VmhRekc3UzhiaEVIY0lNQ2dOT2pqOEhkbm1mU0FiaFA0NEtBTWk?oc=5",
+"source": "commercialappeal.com",
+"kind": "Opposition"
+}
+]
+},
+{
 "id": "grand-forks-county-nd",
 "name": "Data center activity in Grand Forks County, North Dakota",
 "county": "Grand Forks County",
@@ -1089,34 +1245,6 @@
 ]
 },
 {
-"id": "amherst-county-va",
-"name": "Data center activity in Amherst County, Virginia",
-"county": "Amherst County",
-"state": "VA",
-"lat": 37.6293,
-"lon": -79.1548,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": 25000000.0,
-"mw": null,
-"acres": null,
-"first": "2026-12-29",
-"last": "2026-12-29",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-virginia.html",
-"headlines": [
-{
-"date": "2026-12-29",
-"title": "Developer offers up to $25 million for Amherst County land amid data center concerns",
-"url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZkRSY0tHNWJWT3h1dWVyTGJLQkJsSWxOakkzclQydW40Y2FhUUstQkNtSER0UWNFQWdSRFVwcUt4VUFZVnlYVy1RekRrbnRxaGZUM08tVjc2ZHk0N3FaMGZnbTB0MENnOVhfdXVVSEFDNlNCakFLWDQ5UTR2MmFNTjlHVXE4MmI2NjRiNWg0c2QxcVNRR1JxdERucVN1Ui1ZZEhXV2xFZDNOOHI5ak9FZnRLUUFLbW91ZGF6UUVQdFl1eGVKbnBRV1VJSlRVN0U1cFVldEFJZ1A3VGlNOW5uNTRqaUtRdzlOMVNJ?oc=5",
-"source": "wset.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
 "id": "dupage-county-il",
 "name": "Data center activity in DuPage County, Illinois",
 "county": "DuPage County",
@@ -1171,34 +1299,6 @@
 "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPZ2pNVGNXWXlMdWtrNjByN1FkNWlmUWVXdTJySkVqdkhubDNNOXZtcmlIRTRFdXFkbkhaSXNqR0Y5UFRvN2FERHdmUVY5elN6eVR0czRvSkxLT0hockE1TU9VOEt2QXlva0Q5c2tTbmtRSVFVZHRvdWhOOEZtU3pGeDNYV2dKeUdfLW9BSmR2cXhNRGNJYzBJRFBCLXVBVnQxVS1DYndkblpsUTBkQ05fMlFvMlFTZERHaGI0NjdwZ1l2M2Q3TjVkcWJXOGhaQlBSUUhram5ZelpRX2hOQjkyNWZLR1NqZXU3NVptRnRYbXM2ZUV1WVlzUE5RTl9IaWhOM0c5S2FIakYzWXViQkNGTUlxNEdGc1k3RERqaw?oc=5",
 "source": "utahmoneywatch.com",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "leavenworth-county-ks",
-"name": "Data center activity in Leavenworth County, Kansas",
-"county": "Leavenworth County",
-"state": "KS",
-"lat": 39.1895,
-"lon": -95.039,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": 0.0,
-"first": "2026-12-29",
-"last": "2026-12-29",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-kansas.html",
-"headlines": [
-{
-"date": "2026-12-29",
-"title": "Leavenworth County to vote Wednesday on rezoning for Project Bluestem, a 1,000-acre data center site",
-"url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNbjk2Q1JWcWJnQi1VWTNaWlR1U2R3cXR0bWp6ZGxWNVpYb3BQZnVxd1VZUUVIMm9EZGdfQ2RseXNTdURHdjJWaE1WLTZQNEtyazdTa2JXbThTX1FIWDJ5Y2VmNS03S1F2VVVIMVdVdEc2RkxjQ1FPTTQ3V2EyUFVkTmpGdmtnZ2NxUzRqaGVuQzN2M3dKZWgzeVNMTE5WUGNRb2VkT3k3eDhXV2dDS2FGdlVwRXhPOXVNTFlJbkhsRmE0eWRjSXhQWnA3YnQ4VXFSRnVYaUE3aV83dzh3NTAxTTd3bE1GTm1iS19XRG9xOW1jQQ?oc=5",
-"source": "kshb.com",
-"kind": "Votes and hearings"
 }
 ]
 },
@@ -1320,41 +1420,6 @@
 "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQR1hqbTh0OGtIaHhnMHlYamZUNjhsbTB3dVhWVXJzN0VKSnM3OXVseUN4Nm0telExT2ZVRXA4aU1wRm9lY1d4cUtFc2w2Z2RPc3A2cXNOQU1JaEJqTnlQdVA5amxZTFhVcjk5WmlfVExsX3NnbDdWbUNVVnptNURBTzdtU3dwSVVTV3hYajRKcWdvRnBMb2FBT0RkaXFYcnM?oc=5",
 "source": "datacenterdynamics.com",
 "kind": "Investment and plans"
-}
-]
-},
-{
-"id": "shelby-county-tn",
-"name": "Data center activity in Shelby County, Tennessee",
-"county": "Shelby County",
-"state": "TN",
-"lat": 35.1846,
-"lon": -89.8946,
-"status": "Vote or hearing",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-21",
-"last": "2026-12-28",
-"n": 2,
-"sites": 3,
-"ai_campuses": 2,
-"page": "data-centers-in-shelby-county-tennessee.html",
-"headlines": [
-{
-"date": "2026-12-28",
-"title": "How will data center debate in Memphis take shape next year?",
-"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNQUxEa1VlSUMtZkhIZy1hOGlOVVNmV2lnMXVZczM2bFlpOTFHc25HUlZxcHMySXFkdkgtTE1GZ3paTzNNdl9RQ2MxRW5pQXFnNTdGNUhIMTdpWFJScGI4Z3VIVW95N3BVRjQzdW5jQ0JkRU16dDNYWTJZZVpwcXgydldMUWZCWnpBeURLa3dCTFpqYXN4UjBHa014VXl6WjBSWklyVUY5SHpzZnFVVHdlNEJudGRDSlA2Snp1dWpldVF4R3hjdDFPaEtxaUM?oc=5",
-"source": "commercialappeal.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-21",
-"title": "Memphis mayor weighs in on utility hikes; Tennesseans oppose data centers",
-"url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSGthclVrM2Y4UFFUbHNOMEJJMW8yZHlfWEVWX0dyNFJya051ZVRuZHpzRFRHbjNHblk0LWc3NUNUNmpsUmM0eDZiaEs3cC03ZThDcTR4UjREUWt2WUJwNE90NWpSWHpHRmVTdXZhTE9mSGhiYW03SHpiMWFxNjdYNFZ4STB3QnJWODZ6WGN5VmhRekc3UzhiaEVIY0lNQ2dOT2pqOEhkbm1mU0FiaFA0NEtBTWk?oc=5",
-"source": "commercialappeal.com",
-"kind": "Opposition"
 }
 ]
 },
@@ -3989,41 +4054,6 @@
 "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcXd6b0NHUGJLZFNqUFBKRXRsM0tNbTRSeGJMNHdObUROXzBJVkxZWkdnWmNiR3hSUnFBVzF3RGFFa0NuRGg3clZyblJSRG9TQm5ub1RsakVvbjZzREV6UHg4RTJoVkt5NU10ekpkUE0zM0tpUzFlVFNFUFc4aXJzVW96akUyYUJOQzFjSGs3bUhTbUJibVBQcTRmOFM4WF9xZEFVNHBIekVtc3pZby0zckRKU2ZkdWs?oc=5",
 "source": "wjla.com",
 "kind": "Water"
-}
-]
-},
-{
-"id": "el-paso-county-co",
-"name": "Data center activity in El Paso County, Colorado",
-"county": "El Paso County",
-"state": "CO",
-"lat": 38.8311,
-"lon": -104.5277,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-20",
-"n": 2,
-"sites": 4,
-"ai_campuses": 0,
-"page": "data-centers-in-el-paso-county-colorado.html",
-"headlines": [
-{
-"date": "2026-12-20",
-"title": "Colorado Springs mayor: Why I said no to a data center — and yes to responsible growth (Opinion)",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3IweDh1MnlxV1l4Q2s4aVJNMXp3bEtZMmV1SDdoaTJqNzJYMkh1TTRQWkRnd0ZQOTdQX0p5M2ZyUm04WHdsaXBlam9iTTlWckZSMWJnQWtiemVGdHl1b3Vydnhfakl6TEdEeklUUW53ZkFPaVYyXzE1RWVsRllEWDFpdFFtQUdBSkswQ0ZockJVQQ?oc=5",
-"source": "denverpost.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-11",
-"title": "Colorado Springs Launches Process to Develop Data Center Regulations With Resident Survey",
-"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPczlNN2NRS3ZqTFBJVGxWVGk1VlI3T3JveUdWTHZPQkxScWtuSDF0czUxUVFNRW9TejR2TE5VTTNvRzRPbGpHT2Fka1BjT2NZXzdadFM0M2hJUXpZcS1hbFliY2tHZ0pZOTU0eW5TTGJOTXVrdjB1N1pVVi0zY194Z0Q1clpWM1VpQkxYSVZTSUkxRUEyblNEQ0lxWjhkUl9pdXl6dg?oc=5",
-"source": "wisevoter.com",
-"kind": "Rules and moratoriums"
 }
 ]
 },

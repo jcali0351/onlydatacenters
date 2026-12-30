@@ -134,6 +134,23 @@
     siteMapLink.append(make('span','Site Map'),arrow);
     sourceLink.parentElement.querySelector('strong').after(siteMapLink);
   }
+  // CONTACT-002: fill Contact Us in older native menu shells.
+  const contactPath = '/contact.html';
+  const mapMenuLink = one('#odc-bay-05 .odc-bank a[href="/sitemap.html"]');
+  const contactBank = mapMenuLink?.closest('.odc-bank');
+  if (contactBank && !all('a[href]',contactBank).some(link => link.pathname === contactPath && link.origin === location.origin)) {
+    const contactLink = make('a');
+    contactLink.href = contactPath;
+    contactLink.dataset.previewMode = 'optics';
+    contactLink.dataset.population = '';
+    contactLink.dataset.public = 'Send feedback, corrections or partnership inquiries.';
+    contactLink.dataset.engineer = 'Include a public source and site page for data corrections.';
+    if (location.pathname === contactPath) contactLink.setAttribute('aria-current','page');
+    const arrow = make('i','\u2192');
+    arrow.setAttribute('aria-hidden','true');
+    contactLink.append(make('span','Contact Us'),arrow);
+    mapMenuLink.before(contactLink);
+  }
   const ownFooter = one('footer.tc-footer') || (all('footer').length === 1 ? one('footer') : null);
   if (ownFooter && !all('a[href]',ownFooter).some(link => link.pathname === siteMapPath)) {
     const terms = all('a[href]',ownFooter).find(link => link.pathname === '/terms.html');

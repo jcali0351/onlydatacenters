@@ -1,0 +1,109 @@
+{
+  "schema": "008_hardware_vendor_foundry.hardware_vendors",
+  "as_of_utc": "2026-12-30T18:32:47Z",
+  "count": 5,
+  "notes": [
+    "Field names match hardware_vendors. Fields ending in _json are native JSON here; serialize them when loading.",
+    "Load seed_vendors_expanded.json first. The new products also use Eaton and Delta Electronics from that file, and seven makers that are already live: Cisco, Dell, HPE, Lenovo, Schneider Electric, Supermicro and Vertiv.",
+    "hq_country_iso2 is the head office only. Factory countries are not recorded, so mfg_countries_json stays empty."
+  ],
+  "vendors": [
+    {
+      "vendor_id": "conteg",
+      "vendor_name": "Conteg",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "CZ",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "enclosure_floor"
+      ],
+      "official_url": "https://www.conteg.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes server cabinets and enclosures.",
+      "summary_engineer": "iSEVEN Ri7 free-standing cabinets from 42U to 48U.",
+      "verified_at_utc": "2026-12-30T18:32:47Z"
+    },
+    {
+      "vendor_id": "cyberpower",
+      "vendor_name": "CyberPower",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "TW",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "enclosure_floor",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.cyberpower.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes battery backup systems and open frame racks.",
+      "summary_engineer": "Rack and tower UPS systems, and a 45U open frame rack.",
+      "verified_at_utc": "2026-12-30T18:32:47Z"
+    },
+    {
+      "vendor_id": "grainger",
+      "vendor_name": "Grainger",
+      "vendor_type": "AUTHORIZED_DISTI",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "enclosure_floor",
+        "power_800v_ups"
+      ],
+      "official_url": "https://www.grainger.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Sells industrial supplies, including racks and battery backup systems.",
+      "summary_engineer": "Distributor. Linked by exact maker part number only.",
+      "verified_at_utc": "2026-12-30T18:32:47Z"
+    },
+    {
+      "vendor_id": "panduit",
+      "vendor_name": "Panduit",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "US",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "enclosure_floor"
+      ],
+      "official_url": "https://www.panduit.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes racks, cabinets and cabling equipment.",
+      "summary_engineer": "Four-post open frame racks, 45U and 52U.",
+      "verified_at_utc": "2026-12-30T18:32:47Z"
+    },
+    {
+      "vendor_id": "rittal",
+      "vendor_name": "Rittal",
+      "vendor_type": "OEM",
+      "hq_country_iso2": "DE",
+      "mfg_countries_json": [],
+      "primary_categories_json": [
+        "enclosure_floor"
+      ],
+      "official_url": "https://www.rittal.com/",
+      "datasheet_hub_url": null,
+      "gsa_contract_numbers": null,
+      "avg_lead_time_weeks": null,
+      "ocp_member_tier": null,
+      "logo_svg_path": null,
+      "summary_public": "Makes server racks and enclosures.",
+      "summary_engineer": "TS IT and VX IT enclosures, 42U and 47U.",
+      "verified_at_utc": "2026-12-30T18:32:47Z"
+    }
+  ]
+}

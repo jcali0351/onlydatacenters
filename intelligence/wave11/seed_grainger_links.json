@@ -1,0 +1,127 @@
+{
+  "purpose": "Outbound links from a product to the same maker part number at Grainger",
+  "as_of_utc": "2026-12-30T18:32:47Z",
+  "count": 11,
+  "browse": {
+    "racks": "https://www.grainger.com/category/electrical/electrical-boxes-enclosures/server-rack-enclosures-accessories/server-racks-network-cabinets",
+    "ups": "https://www.grainger.com/category/electrical/transformers-ups-power-supplies/ups-ups-batteries/ups-systems"
+  },
+  "notes": [
+    "These are links only. No Grainger price, stock level, text or picture is copied.",
+    "Do not load these rows into hardware_vendor_listings, because that table needs a price.",
+    "The maker part number and item number were read in Grainger’s listing titles. page_opened is false until someone opens the page and confirms it.",
+    "Load seed_vendors_expanded.json, seed_open_parts_vendors.json and seed_open_parts.json first."
+  ],
+  "links": [
+    {
+      "sku_id": "cyberpower-cp1500pfcrm2u",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "CP1500PFCRM2U",
+      "seller_sku_code": "832UP3",
+      "outbound_url": "https://www.grainger.com/product/CYBER-POWER-UPS-System-Single-Phase-832UP3",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "cyberpower-ol2k2rthd",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "OL2K2RTHD",
+      "seller_sku_code": "408ZZ2",
+      "outbound_url": "https://www.grainger.com/product/CYBER-POWER-2200VA-1800W-408ZZ2",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "eaton-5px3000rtg2",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "5PX3000RTG2",
+      "seller_sku_code": "907DN8",
+      "outbound_url": "https://www.grainger.com/product/EATON-TRIPP-LITE-UPS-Single-Phase-907DN8",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "eaton-9px3000glrt",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "9PX3000GLRT",
+      "seller_sku_code": "907DR5",
+      "outbound_url": "https://www.grainger.com/product/EATON-TRIPP-LITE-UPS-Single-Phase-907DR5",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "eaton-sr2post25",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "SR2POST25",
+      "seller_sku_code": "6HKP3",
+      "outbound_url": "https://www.grainger.com/product/TRIPP-LITE-Open-Frame-Rack-6HKP3",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "schneider-electric-ar2580",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "AR2580",
+      "seller_sku_code": "31XF59",
+      "outbound_url": "https://www.grainger.com/product/31XF59",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "schneider-electric-ar2587",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "AR2587",
+      "seller_sku_code": "31XF60",
+      "outbound_url": "https://www.grainger.com/product/APC-BY-SCHNEIDER-ELECTRIC-Rack-Enclosure-48-Rack-Units-31XF60",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "schneider-electric-smt1500rm2uc",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "SMT1500RM2UC",
+      "seller_sku_code": "43Y978",
+      "outbound_url": "https://www.grainger.com/product/APC-BY-SCHNEIDER-ELECTRIC-Smart-UPS-Single-Phase-43Y978",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "schneider-electric-smt2200rm2uc",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "SMT2200RM2UC",
+      "seller_sku_code": "426P13",
+      "outbound_url": "https://www.grainger.com/product/APC-BY-SCHNEIDER-ELECTRIC-UPS-System-Single-Phase-426P13",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "schneider-electric-smt3000rm2uc",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "SMT3000RM2UC",
+      "seller_sku_code": "426P14",
+      "outbound_url": "https://www.grainger.com/product/APC-BY-SCHNEIDER-ELECTRIC-UPS-System-Single-Phase-426P14",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    },
+    {
+      "sku_id": "schneider-electric-srt5kxlt",
+      "seller_vendor_id": "grainger",
+      "maker_part_number": "SRT5KXLT",
+      "seller_sku_code": "426P35",
+      "outbound_url": "https://www.grainger.com/product/APC-BY-SCHNEIDER-ELECTRIC-UPS-System-Single-Phase-426P35",
+      "match": "exact part number",
+      "page_opened": false,
+      "seen_on": "2026-12-30"
+    }
+  ]
+}

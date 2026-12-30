@@ -97,7 +97,7 @@ function instrumentReadings(){
   }
  },{threshold:0});
  function prep(el){
-   if(el.closest('.odcNumber')||el.matches('.metric strong')&&/PeeringDB ID|Coordinates|Operator|Grid reference|Location|Site 0/.test(el.previousElementSibling?.textContent||''))return;
+   if(el.closest('.odcNumber')||el.matches('.metric strong')&&/Coordinates|Operator|Grid reference|Location|Site 0/.test(el.previousElementSibling?.textContent||''))return;
    for(const node of Array.from(el.childNodes)){
     if(node.nodeType!==3)continue;
     const raw=node.textContent,parts=document.createDocumentFragment();
@@ -460,7 +460,7 @@ function globe(){
  function open(show){$('#panel').hidden=!show;$('#hud').setAttribute('aria-expanded',show);text('#hud',show?'Hide panel':'Find a site')}
  function render(){
   const f=chosen;
-  put('#lookup',!f?'<p>Search by name, operator or metro. Select a facility to view the record and open its impact model.</p>':`<small>${esc(where(f))}</small><h2>${esc(f.name)}</h2><p>${esc(f.operator||'Operator unavailable')} / ${esc(f.status)}</p>${capacityView(f)}${eng()?metric('Grid reference',esc(gridLabel(f)))+metric('Networks / IXs',esc(f.nets??'—')+' / '+esc(f.ix??'—')):metric('Location',esc(f.city||f.town||f.cc))}<div class="buttons"><a href="/tools/compare?ids=${enc(f.id)}">Compare →</a><a href="${scenarioUrl(f)}">Impact →</a></div>`);
+  put('#lookup',!f?'<p>Search by name, operator or metro. Select a facility to view the record and open its impact model.</p>':`<small>${esc(where(f))}</small><h2>${esc(f.name)}</h2><p>${esc(f.operator||'Operator unavailable')} / ${esc(f.status)}</p>${capacityView(f)}${eng()?metric('Grid reference',esc(gridLabel(f))):metric('Location',esc(f.city||f.town||f.cc))}<div class="buttons"><a href="/tools/compare?ids=${enc(f.id)}">Compare →</a><a href="${scenarioUrl(f)}">Impact →</a></div>`);
   text('#spin',still?'Rotate':'Pause');$('#sphere').setMotion?.(!still);$('#sphere').repaint?.()
  }
  function focus(f){chosen=f;lng=-f.lon*rad;lat=f.lat*rad;still=true;open(true);if(!qualifies(f)){mode='all';layer()}state();$('#hoverSite').hidden=true;render()}
@@ -623,7 +623,7 @@ const routes={'/intel/globe':globe,'/tech/hardware':hardware,'/tech/stack':stack
 async function init(){
  const dataPage=['/intel/globe','/tools/compare','/tools/latency','/tools/impact'].includes(page);
  reindex();
- const records=get(api+'globe/points').then(v=>{sites=v;reindex();if($('#palette').open)search()}).catch(()=>{notice('Facility search is temporarily unavailable.');return []});
+ const records=get(api+'globe/points?v=2').then(v=>{sites=v;reindex();if($('#palette').open)search()}).catch(()=>{notice('Facility search is temporarily unavailable.');return []});
  const pulse=get(api+'pulse').then(v=>put('#pulse',`<span>● Database pulse</span><span>${fmt(v.facilities)} sites</span><span>${v.countries} countries</span><span>${v.rated} with MW data</span><span>${v.hardware} systems</span><span>${v.topics} terms</span>`)).catch(()=>text('#pulse','Database counts temporarily unavailable'));
  if(dataPage){
   await records;
@@ -675,7 +675,7 @@ function stack(){
  ['The accelerator releases heat.','Coolant picks up heat at the chip.','A sealed coupling lets a tray disconnect.','The CDU exchanges heat between two loops.','Pumps deliver heat to one of three alternatives.','A compressor can lift heat to a higher rejection temperature.','Fans move outdoor air over dry coils.','Water evaporation rejects heat.'],
  ['NVLink or Infinity Fabric connects accelerators.','A network interface sends traffic out of the server.','A switch combines optical links.','Leaf switches use multiple spines for alternate paths.','Networks can exchange traffic at an internet exchange.','A customer lights leased strands with its own optics.','Shore equipment links terrestrial and submarine fiber.']
  ];
- const specs=[['345 kV line-to-line example','HV to MV transformation','Illustrative 34.5 kV distribution','Parallel backup, subject to transfer logic','Check bypass and autonomy','800V DC branch','DC-rated disconnects','Rack-level conversion','Low-voltage multiphase regulation'],['Illustrative 2.3 kW source','Microchannel cold plate','Blind-mate manifold','In-rack or row-mounted heat exchanger','Facility water loop','Mechanical cooling option','W45 supply target','Wet rejection option'],['NVLink 6 / Infinity Fabric','Up to 1.6 Tb/s per adapter','102.4 Tb/s class switch fabric','Spine uplink oversubscription','PeeringDB IX presence','Leased fiber pairs','Long-haul optical terminal']];
+ const specs=[['345 kV line-to-line example','HV to MV transformation','Illustrative 34.5 kV distribution','Parallel backup, subject to transfer logic','Check bypass and autonomy','800V DC branch','DC-rated disconnects','Rack-level conversion','Low-voltage multiphase regulation'],['Illustrative 2.3 kW source','Microchannel cold plate','Blind-mate manifold','In-rack or row-mounted heat exchanger','Facility water loop','Mechanical cooling option','W45 supply target','Wet rejection option'],['NVLink 6 / Infinity Fabric','Up to 1.6 Tb/s per adapter','102.4 Tb/s class switch fabric','Spine uplink oversubscription','Internet exchange connection','Leased fiber pairs','Long-haul optical terminal']];
  const tabNames=['Grid to silicon','Chip to atmosphere','Silicon to subsea'];
  let tab=clip(parseInt(params.get('tab'))||0,0,2),chosen=clip(parseInt(params.get('node'))||0,0,chains[tab].length-1);
  app.innerHTML=title('03 / Systems','Infrastructure X-ray','Select a component to trace its connections. Dashed branches represent alternatives or backup paths.')+
@@ -767,7 +767,7 @@ function compare(){
       <div><h2>${esc(f.name)}</h2><p class="siteLoc">${esc(where(f))}</p></div>
       <div class="phase">${esc(f.status||'Phase unknown')}</div>
       ${capacityView(f,peak)}
-      ${[['Operator',f.operator],['Grid reference',gridLabel(f)],['Networks / IXs',(f.nets??'—')+' / '+(f.ix??'—')],['Coordinates',f.lat.toFixed(4)+', '+f.lon.toFixed(4)],...(eng()?[['Operating IT',powerLabel(d?.it_mw)],['PeeringDB ID',f.pdb],['Nearby kV',f.kv]]:[])].map(([k,v])=>metric(k,esc(v??'—'))).join('')}
+      ${[['Operator',f.operator],['Grid reference',gridLabel(f)],['Coordinates',f.lat.toFixed(4)+', '+f.lon.toFixed(4)],...(eng()?[['Operating IT',powerLabel(d?.it_mw)],['Nearby kV',f.kv]]:[])].map(([k,v])=>metric(k,esc(v??'—'))).join('')}
       <div class="siteLinks"><a href="${scenarioUrl(f)}">Impact ↗</a><a href="/tools/latency?a=${enc(f.id)}&b=${enc(other?.id||'')}">Latency ↗</a><a href="/intel/globe?id=${enc(f.id)}">Globe ↗</a></div></article>`
   });
   $('#comparison').style.setProperty('--rows',eng()?12:9);
@@ -792,7 +792,7 @@ function compare(){
  on('#sample',()=>{chosen=examples.slice();demo=true;replace=-1;render()});
  on('#clear',()=>{chosen=[];demo=false;replace=-1;render();$('#finder').focus()});
  on('#copy',()=>{const u=new URL(location);u.searchParams.set('ids',chosen.map(f=>f.id).join(','));copy(u.href)});
- on('#siteCsv',()=>exportRows([['site','operator','metro','region','status','operating_site_mw','full_buildout_site_mw','operating_it_mw','as_of','networks','ix_count','record'],...chosen.map(f=>[f.name,f.operator,where(f),gridLabel(f),f.status,f.capacity?.operating_mw,f.capacity?.buildout_mw,f.capacity?.it_mw,f.capacity?.as_of,f.nets,f.ix,f.capacity?.path])],'site-comparison.csv'));
+ on('#siteCsv',()=>exportRows([['site','operator','metro','region','status','operating_site_mw','full_buildout_site_mw','operating_it_mw','as_of','record'],...chosen.map(f=>[f.name,f.operator,where(f),gridLabel(f),f.status,f.capacity?.operating_mw,f.capacity?.buildout_mw,f.capacity?.it_mw,f.capacity?.as_of,f.capacity?.path])],'site-comparison.csv'));
  refresh=render;render();
 }
 const rad=Math.PI/180;

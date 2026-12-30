@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh ODC radar data
+[Timer]
+OnCalendar=monthly
+Persistent=true
+RandomizedDelaySec=15
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Refresh ODC public routing observations
+After=network-online.target
+[Service]
+Type=oneshot
+User=odcobserv
+Group=odcobserv
+WorkingDirectory=@RELEASE@
+Environment=PYTHONPATH=@RELEASE@:@LIB@
+Environment=ODC_PUBLIC_STATE=/var/lib/odc-observations
+Environment=PYTHONDONTWRITEBYTECODE=1
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+UMask=0027
+MemoryMax=512M
+ReadWritePaths=/var/lib/odc-observations
+TimeoutStartSec=300
+ExecStart=/usr/bin/python3 -B -m wave9.scripts.bgp_sentinel_daemon /var/lib/odc-observations/ris.routing --seconds 12

@@ -46,10 +46,16 @@ def catalog():
     return rows("SELECT * FROM tech_components UNION ALL SELECT * FROM metrics_glossary")
 @router.get(api+'/pulse')
 def pulse():
-    return rows("""SELECT count(*) AS facilities,count(distinct cc) AS countries,
+    counts=rows("""SELECT count(*) AS facilities,count(distinct cc) AS countries,
         sum(case when power_mw>0 then 1 else 0 end) AS rated,
         (select count(*) from hardware_systems) AS hardware,
         (select count(*) from tech_components)+(select count(*) from metrics_glossary) AS topics FROM facilities""")[0]
+    if os.getenv("ODC_FOUNDRY")=="1":
+        counts.update(rows("""SELECT (SELECT count(*) FROM hardware_skus) AS skus,
+          (SELECT count(*) FROM hardware_vendors) AS vendors,
+          (SELECT count(*) FROM hardware_vendor_listings) AS quotes,
+          (SELECT count(*) FROM hardware_media_assets WHERE exif_scrubbed=1) AS photos""")[0])
+    return counts
 @router.get(api+'/globe/points')
 def points(response:Response=None):
     if response is not None:response.headers['Cache-Control']='public, max-age=120, stale-while-revalidate=300'
@@ -79,6 +85,8 @@ def html(page):
         from wave4 import search_entries
         links={url:title for title,url in search_entries() if url not in pages}
         studio='<script src="/wave4/odc-factcard.js?v=4"></script>'
+    if os.environ.get('ODC_FOUNDRY')=='1':
+        links.update({'/twin':'Capacity atlas','/forum':'Forum','/sim/scale-across':'Optical links','/sim/800v-sst':'Power lab','/live/nerve':'Earth monitor','/tools/bom-studio':'Bill of materials','/tech/vendors':'Vendors','/tech/hardware/compare':'Compare hardware'})
     data=json.dumps(dict(page=page,nav={**pages,**links},hw=hw,cat=catalog(),photos=photos),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if page==url else '')+f'>{name}</a>' for url,name in pages.items())
     library='<a href="/tools.html#library">All tools ↗</a>' if os.environ.get('ODC_TOOLS_LIBRARY')=='1' else '<a href="/tech/catalog">Reference index ↗</a>'

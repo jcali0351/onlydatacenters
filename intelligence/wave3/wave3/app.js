@@ -240,6 +240,13 @@ const coolingChoices=[['air','Perimeter air'],['door','Rear door / RDHx'],['dlc'
 const rejects=[['wet','Evaporative tower'],['dry','Closed-loop dry cooler'],['hybrid','Hybrid adiabatic']];
 const equivalence='Annual electricity divided by 10,791 kWh per U.S. residential customer (2022, '+homeRef+'). Water divided by a 300 U.S. gallon household day ('+waterRef+'). These are comparisons, not allocations.';
 function rack(){
+ if(D.nav['/tools/bom-studio'])queueMicrotask(()=>{
+  const send=document.createElement('a');
+  send.className='key';send.textContent='Send preset to BOM';
+  const update=()=>{send.hidden=['custom','orv3'].includes(val('hw'));send.href='/tools/bom-studio?add='+encodeURIComponent(val('hw'))+'&qty='+val('racks')};
+  $('#modes').after(send);update();
+  $('#hw').addEventListener('change',update);$('#racks').addEventListener('input',update)
+ });
  const item=hw.find(h=>h.slug===params.get('hw'))||hw[0];
  app.innerHTML=title('02 / Simulation','Rack & pod lab',lensText('Follow electricity and heat through a rack. Change the equipment or the cooling system and watch what happens.','Steady-state thermal balance • water at 4.186 kJ/kg·K • constant design PUE • 0.95 AC power factor.'))+`<div class="split"><div class="controls block">
  ${select('hw','Hardware preset',[...hw.map(h=>[h.slug,h.name]),['custom','Custom rack']],item.slug)}
@@ -599,7 +606,55 @@ function spotter(){
     const bmp=await createImageBitmap(new Blob([raw],{type:'image/'+kind}));
     if(bmp.width*bmp.height>24e6){bmp.close();reject()}
     const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0);bmp.close();
-    const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.94)),bytes=new Uint8Array(await blob.arrayBuffer());
+    if(token!==job)return;
+    put('#clean',`<p id="redactHelp">Drag a black box over each face, badge or serial number. Check the entire image before sharing.</p>
+      <canvas aria-label="Photo redaction area" aria-describedby="redactHelp"></canvas>
+      <div class="darkroom-tools"><button id="undo" disabled>Undo box</button><button id="makeSafe">Prepare JPEG</button></div>
+      <div id="photoInfo" class="photoFacts"></div><a id="photoSave" class="key" download="field-photo.jpg" hidden>Save clean JPEG ↓</a>`);
+    const view=$('#clean canvas'),draw=view.getContext('2d'),save=$('#photoSave'),boxes=[];
+    const ratio=Math.min(1,1400/Math.max(c.width,c.height));
+    view.width=Math.max(1,Math.round(c.width*ratio));view.height=Math.max(1,Math.round(c.height*ratio));
+    let start=null,version=0;
+    function paint(context,w,h,extra){
+      context.drawImage(c,0,0,w,h);context.fillStyle='#000';
+      for(const [l,t,r,b] of extra?[...boxes,extra]:boxes){
+        const x=Math.floor(l*w),y=Math.floor(t*h);
+        context.fillRect(x,y,Math.ceil(r*w)-x,Math.ceil(b*h)-y)
+      }
+    }
+    function invalidate(){
+      version++;save.hidden=true;save.removeAttribute('href');
+      if(url)URL.revokeObjectURL(url);url=null;
+      text('#photoInfo','');text('#feedback','Review the black boxes, then prepare a new JPEG.');
+    }
+    function point(e){
+      const r=view.getBoundingClientRect(),clip=x=>Math.max(0,Math.min(1,x));
+      return [clip((e.clientX-r.left-view.clientLeft)/view.clientWidth),clip((e.clientY-r.top-view.clientTop)/view.clientHeight)]
+    }
+    function box(e){
+      const [x,y]=point(e),[a,b]=start;
+      return [Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)]
+    }
+    function redraw(active){paint(draw,view.width,view.height,active);$('#undo').disabled=!boxes.length}
+    view.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      invalidate();start=point(e);view.setPointerCapture(e.pointerId)
+    };
+    view.onpointermove=e=>{if(e.isPrimary&&start)redraw(box(e))};
+    view.onpointerup=e=>{
+      if(!e.isPrimary||!start)return;
+      const b=box(e);start=null;
+      if(b[2]>b[0]&&b[3]>b[1])boxes.push(b);
+      redraw()
+    };
+    view.onpointercancel=()=>{start=null;redraw()};
+    $('#undo').onclick=()=>{if(!start){invalidate();boxes.pop();redraw()}};
+    async function prepare(){
+      if(start||token!==job)return;
+      const revision=++version;
+      const result=document.createElement('canvas');result.width=c.width;result.height=c.height;
+      paint(result.getContext('2d'),c.width,c.height);
+    const blob=await new Promise(resolve=>result.toBlob(resolve,'image/jpeg',.94)),bytes=new Uint8Array(await blob.arrayBuffer());
     // Strip all APPn and comment segments, including color profiles. Only a
     // fresh browser encoder stream reaches this stage, never the input bytes.
     let i=2,pieces=[bytes.slice(0,2)],scan=false;
@@ -611,10 +666,14 @@ function spotter(){
     }
     if(!scan)reject();
     const safe=new Blob(pieces,{type:'image/jpeg'}),check=await createImageBitmap(safe);check.close();
-    if(token!==job)return;
-    url=URL.createObjectURL(safe);
-    text('#feedback','EXIF Scrubbed — 0 GPS Bytes Retained');
-    put('#clean',`<img src="${url}" alt="Re-encoded preview"><div class="photoFacts"><span><strong>${fmt(c.width)}</strong> × <strong>${fmt(c.height)}</strong> px</span><span><strong>${fmt(safe.size)}</strong> bytes</span></div><a class="key" download="field-photo.jpg" href="${url}">Save clean JPEG ↓</a><p>Metadata removed. Inspect the image for faces, addresses and identifying details before sharing.</p>`);
+      if(token!==job||revision!==version)return;
+      if(url)URL.revokeObjectURL(url);
+      url=URL.createObjectURL(safe);save.href=url;save.hidden=false;
+      text('#feedback','New JPEG ready. Metadata removed.');
+      text('#photoInfo',fmt(c.width)+' × '+fmt(c.height)+' px · '+fmt(safe.size)+' bytes · Boxes applied: '+boxes.length);
+    }
+    $('#makeSafe').onclick=()=>prepare().catch(()=>{if(token===job)text('#feedback','Export failed. Try a smaller image.')});
+    redraw();await prepare();
    }catch{if(token===job)text('#feedback','Rejected. Choose a valid JPEG, PNG or WebP within the size limits.')}
  }
  on('#file',e=>scrub(e.target.files[0]),'change');on('#drop',e=>e.preventDefault(),'dragover');on('#drop',e=>{e.preventDefault();scrub(e.dataTransfer.files[0])},'drop')
@@ -624,13 +683,13 @@ async function init(){
  const dataPage=['/intel/globe','/tools/compare','/tools/latency','/tools/impact'].includes(page);
  reindex();
  const records=get(api+'globe/points?v=2').then(v=>{sites=v;reindex();if($('#palette').open)search()}).catch(()=>{notice('Facility search is temporarily unavailable.');return []});
- const pulse=get(api+'pulse').then(v=>put('#pulse',`<span>● Database pulse</span><span>${fmt(v.facilities)} sites</span><span>${v.countries} countries</span><span>${v.rated} with MW data</span><span>${v.hardware} systems</span><span>${v.topics} terms</span>`)).catch(()=>text('#pulse','Database counts temporarily unavailable'));
+ const pulse=get(api+'pulse').then(v=>put('#pulse',`<span>● Database pulse</span><span>${fmt(v.facilities)} sites</span><span>${v.countries} countries</span><span>${v.rated} with MW data</span>${v.skus?'<span>'+v.skus+' SKUs</span><span>'+v.vendors+' vendors</span><span>'+v.quotes+' prices</span><span>'+v.photos+' verified photo'+(v.photos===1?'':'s')+'</span>':'<span>'+v.hardware+' systems</span><span>'+v.topics+' terms</span>'}`)).catch(()=>text('#pulse','Database counts temporarily unavailable'));
  if(dataPage){
   await records;
   if(!sites.length)throw Error('Facility directory empty')
  }
  if(page==='/intel/globe'||page==='/tools/latency')land=await get('/wave3/land.json');
- routes[page]();
+ if(!document.getElementById('foundry-view'))routes[page]();
  await Promise.all([pulse,records]);
 }
 init().catch(e=>{

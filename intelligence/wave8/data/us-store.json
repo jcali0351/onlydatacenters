@@ -1,0 +1,35 @@
+{
+  "observed": "2026-12-30T10:05:59Z",
+  "offers": [
+    [
+      "USP-PDU-Pro",
+      "Power Distribution Pro",
+      "https://store.ui.com/us/en/products/usp-pdu-pro",
+      279
+    ],
+    [
+      "USW-Aggregation",
+      "Switch Aggregation",
+      "https://store.ui.com/us/en/products/usw-aggregation",
+      269
+    ],
+    [
+      "USW-EnterpriseXG-24",
+      "Switch EnterpriseXG 24 (Gen1)",
+      "https://store.ui.com/us/en/products/usw-enterprisexg-24",
+      999
+    ],
+    [
+      "USW-Pro-Max-48",
+      "Switch Pro Max 48",
+      "https://store.ui.com/us/en/products/usw-pro-max-48",
+      649
+    ],
+    [
+      "USW-Pro-XG-Aggregation",
+      "Switch Pro XG Aggregation",
+      "https://store.ui.com/us/en/products/usw-pro-xg-aggregation",
+      2499
+    ]
+  ]
+}

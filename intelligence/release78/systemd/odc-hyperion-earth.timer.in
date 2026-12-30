@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh ODC earth data
+[Timer]
+OnCalendar=*-*-* *:0/10:00
+Persistent=true
+RandomizedDelaySec=15
+[Install]
+WantedBy=timers.target

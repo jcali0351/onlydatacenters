@@ -244,7 +244,8 @@ button:disabled{cursor:default;opacity:.45}
  @keyframes transmit{from{stroke-dashoffset:56}to{stroke-dashoffset:-44}}
  @keyframes etch{from{stroke-dasharray:0 500}to{stroke-dasharray:500 0}}
 }
-.lightbox{min-width:0}.lightbox #plate{height:clamp(180px,28vw,420px);background:var(--plot);border-radius:9px}
+.lightbox{min-width:0}.lightbox{width:100%;max-width:min(100%,103vh);margin-inline:auto}
+.lightbox #plate{width:100%;height:auto;aspect-ratio:16/10;max-height:none;object-fit:cover;border:1px solid var(--line,#31506a);box-sizing:border-box;background:var(--plot);border-radius:9px}
 .lightbox figcaption{color:var(--dim);font-size:14px;padding:12px 0}
 .photoFacts{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
 .photoFacts small{font-size:10px;--digit:var(--dim)}
@@ -277,3 +278,7 @@ button:disabled{cursor:default;opacity:.45}
 #verdict{margin:18px 0 0;font-size:14px;border-top:1px solid var(--rule);padding-top:14px}
 @media(max-width:930px){.routeLayout{grid-template-columns:1fr;gap:0}.routeLayout #arc{height:clamp(195px,42vw,360px)}.routeTitle h3{width:100%}.routeTitle{justify-content:flex-start}}
 @media(prefers-reduced-motion:no-preference){.routeStrip.inView{animation:capacity-in .82s ease-out both}}
+
+#clean canvas{width:100%;height:auto;border:1px solid var(--line,#31506a);display:block;touch-action:none;cursor:crosshair}
+#clean .darkroom-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+#clean a[hidden]{display:none}

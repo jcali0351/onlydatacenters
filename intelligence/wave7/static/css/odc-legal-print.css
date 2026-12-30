@@ -1,0 +1,36 @@
+@media print{
+ @page{size:auto;margin:12mm}
+ :root,:root[data-theme=light]{color-scheme:light;--bg:white;--fg:#000;--dim:#262626;--rule:#bbb;--panel:#eee;--accent:#262626;--plot:#fff;--return:#444;--cool:#666;--hover:#ddd}
+ body.law{--band:#aaa;font-size:9pt;background:white;color:black;print-color-adjust:exact}
+ .law header,.law footer,.law form,.law .jump,.law .scrub,.law #notes,.law #outcomes,.law #evidence,.law #toast,.law .w4-head p,.law #detail,.law #contrast p,.law .w4-label{display:none!important}
+ .law #study{width:100%;max-width:none;margin:0;padding:0;min-height:0}
+ .law .w4-head,.law .scenario,.law #hardcopy{display:block;margin:0;padding:0}
+ .law h1,.law .w4-head h1{font-size:20pt;margin:0}
+ .law h2{font-size:14pt}
+ .law #numbers{display:flex;margin:8px 0;padding:6px 0}
+ .law #numbers strong{font-size:14pt}
+ .law #numbers span,.law .mono,.law #keys,.law .case-tag{font-size:8pt}
+ .law #plot-box{padding:3px}
+ .law #case-plot{height:60mm}
+ .law #annual{break-before:page;border:0;padding:0;margin:0}
+ .law #annual>summary{display:block;font-size:12pt;padding:0}
+ .law #annual::details-content{content-visibility:visible}
+ .law .scroll-table{max-height:none;overflow:visible}
+ #years th,#years td{font-size:8pt;padding:2px 5px}
+ #years thead th{position:static}
+ .law #hardcopy{margin-top:4mm}
+ .law #hardcopy p,.law .notice{margin:3px 0;font-size:8pt}
+ .law .notice{padding:5px}
+ .print-assumptions{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin:6px 0}
+ .print-assumptions div{font-size:8pt;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ccc}
+ .print-assumptions b{text-align:right}
+ .law .strip i:before{animation:none}
+}
+
+@media screen{.law #print-sources{display:none}}
+@media print{
+ .law #print-sources{display:block;font-size:8pt;margin-top:5mm;line-height:1.3}
+ .law #print-sources p{margin:5px 0}
+ .law #annual td,.law #annual th{line-height:1.3}
+ .print-assumptions div{line-height:1.35}
+}

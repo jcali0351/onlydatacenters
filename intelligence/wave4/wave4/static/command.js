@@ -377,9 +377,9 @@ function rack(){
   const systems=[...new Map(d.layers.map(x=>[x.linked_hardware_slug,x.hardware])).entries()];
   const names=['Switch trays','Compute trays','Passive backplane','Blind-mate liquid manifold','800V DC Busbar','Battery backup shelf','Coolant distribution unit'];
   html('view',`<div class="wb-bar">${select('system','Rack system',systems)}${range('explode','Exploded view',72,0,100,'%')}</div>`+
-   grid(`<svg id="machine" class="wb-drawing" viewBox="0 0 740 560" role="img" aria-label="Seven rack components separated vertically"></svg><div id="share"></div>`,
+   grid(`<svg id="machine" class="wb-drawing" viewBox="0 0 740 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Seven rack components separated vertically"></svg><div id="share"></div>`,
     '<div class="wb-caption">Layer inspector</div><div class="wb-list">'+names.map((n,i)=>`<button id="pick${i}">0${i+1}　${n}</button>`).join('')+'</div><div id="part"></div>')+
-    refs('<p>This diagram groups components by function. Supply voltage, layer sequence, power allocation and heat shares are study assumptions. The CDU and backup equipment can sit outside the rack. A missing mass is left unreported. See the linked manufacturer material for published specifications.</p>','About this schematic'));
+    refs('<p>This diagram groups components by function. Supply voltage, layer sequence, power allocation and heat shares are study assumptions. The CDU and backup equipment can sit outside the rack. Mass appears only for components with a published weight. See the linked manufacturer material for published specifications.</p>','About this schematic'));
   const svg=$('machine');
   let focus=1;
   const unit=(x,y,w,l,h,face='var(--panel)',edge='var(--dim)')=>`<g transform="translate(${x} ${y})" stroke="${edge}" stroke-width=".75" stroke-linejoin="round">
@@ -422,7 +422,7 @@ function rack(){
     names.forEach((n,i)=>{$('layer'+i).classList.toggle('chosen',i===focus);$('pick'+i).setAttribute('aria-pressed',i===focus)});
     html('part',`<h2>${names[focus]}</h2><p class="pub">${esc(x.public_summary)}</p><p class="eng">${esc(x.engineer_spec)}</p>
        <p>${link(x.source_url,'Manufacturer reference')}</p><p><a href="/tech/hardware?id=${key}">Hardware details</a> · <a href="/tools/rack-lab?hw=${key}">Rack lab</a></p>`);
-    html('share',stats([['Rack scenario',x.kw,0,' kW'],['Layer power',x.kw*x.power_share_pct/100,2,' kW'],['Power share',x.power_share_pct,0,'%'],['Heat share',x.thermal_share_pct,0,'%'],['Layer mass',x.weight_kg??'Unreported',1,' kg']]))
+    html('share',stats([['Rack scenario',x.kw,0,' kW'],['Layer power',x.kw*x.power_share_pct/100,2,' kW'],['Power share',x.power_share_pct,0,'%'],['Heat share',x.thermal_share_pct,0,'%'],...(x.weight_kg==null?[]:[['Layer mass',x.weight_kg,1,' kg'],['Layer mass (lb)',x.weight_kg*2.20462262185,1,' lb']])]))
   }
   names.forEach((n,i)=>{const fn=()=>{focus=i;show()};click('pick'+i,fn);click('layer'+i,fn)});
   $('explode').oninput=move;$('system').onchange=show;show();move()

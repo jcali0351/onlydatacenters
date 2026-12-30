@@ -1,0 +1,27 @@
+[Unit]
+Description=ODC public hardware and atlas tools
+After=network-online.target
+[Service]
+User=odcobserv
+Group=odcobserv
+WorkingDirectory=@RELEASE@
+Environment=PYTHONPATH=@RELEASE@:@LIB@
+Environment=ODC_PUBLIC_STATE=/var/lib/odc-observations
+Environment=PYTHONDONTWRITEBYTECODE=1
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+UMask=0027
+MemoryMax=512M
+ExecStart=/usr/bin/python3 -B -m uvicorn release78.public:app --host 127.0.0.1 --port 8108 --lifespan off --no-access-log --no-proxy-headers --limit-concurrency 128
+Restart=on-failure
+RestartSec=4
+[Install]
+WantedBy=multi-user.target

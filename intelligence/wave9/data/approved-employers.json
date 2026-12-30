@@ -1,0 +1,20 @@
+[
+  ["ashby-sfcompute","The San Francisco Compute Company","NEOCLOUD","ashby","sfcompute","https://api.ashbyhq.com/posting-api/job-board/sfcompute?includeCompensation=true"],
+  ["ashby-rowan","Rowan Digital Infrastructure","COLOCATION","ashby","rowan","https://api.ashbyhq.com/posting-api/job-board/rowan?includeCompensation=true"],
+  ["ashby-crusoe","Crusoe","NEOCLOUD","ashby","crusoe","https://api.ashbyhq.com/posting-api/job-board/crusoe?includeCompensation=true"],
+  ["ashby-fluidstack","Fluidstack","NEOCLOUD","ashby","fluidstack","https://api.ashbyhq.com/posting-api/job-board/fluidstack?includeCompensation=true"],
+  ["ashby-lambda","Lambda","NEOCLOUD","ashby","lambda","https://api.ashbyhq.com/posting-api/job-board/lambda?includeCompensation=true"],
+  ["ashby-vultr","Vultr","NEOCLOUD","ashby","vultr","https://api.ashbyhq.com/posting-api/job-board/vultr?includeCompensation=true"],
+  ["greenhouse-eolapower","EOLA Power","OEM_POWER_COOLING","greenhouse","eolapower","https://boards-api.greenhouse.io/v1/boards/eolapower/jobs"],
+  ["greenhouse-holderconstruction","Holder Construction","EPC_BUILDER","greenhouse","holderconstruction","https://boards-api.greenhouse.io/v1/boards/holderconstruction/jobs"],
+  ["greenhouse-edged_infrastructure","Edged Infrastructure","COLOCATION","greenhouse","edged_infrastructure","https://boards-api.greenhouse.io/v1/boards/edged_infrastructure/jobs"],
+  ["greenhouse-endeavourinspiredinfrastructure","Endeavour. Inspired Infrastructure.","COLOCATION","greenhouse","endeavourinspiredinfrastructure","https://boards-api.greenhouse.io/v1/boards/endeavourinspiredinfrastructure/jobs"],
+  ["greenhouse-anthropic","Anthropic","NEOCLOUD","greenhouse","anthropic","https://boards-api.greenhouse.io/v1/boards/anthropic/jobs"],
+  ["greenhouse-cloudflare","Cloudflare","NEOCLOUD","greenhouse","cloudflare","https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs"],
+  ["greenhouse-coreweave","CoreWeave","NEOCLOUD","greenhouse","coreweave","https://boards-api.greenhouse.io/v1/boards/coreweave/jobs"],
+  ["greenhouse-coreweaveu","CoreWeave Europe","NEOCLOUD","greenhouse","coreweaveu","https://boards-api.greenhouse.io/v1/boards/coreweaveu/jobs"],
+  ["greenhouse-nebius","Nebius","NEOCLOUD","greenhouse","nebius","https://boards-api.greenhouse.io/v1/boards/nebius/jobs"],
+  ["greenhouse-nscaleoperationsukltd","Nscale","NEOCLOUD","greenhouse","nscaleoperationsukltd","https://boards-api.greenhouse.io/v1/boards/nscaleoperationsukltd/jobs"],
+  ["greenhouse-togetherai","Together AI","NEOCLOUD","greenhouse","togetherai","https://boards-api.greenhouse.io/v1/boards/togetherai/jobs"],
+  ["workable-winthrop","Winthrop Technologies","EPC_BUILDER","workable","winthrop-technologies","https://apply.workable.com/api/v1/widget/accounts/winthrop-technologies"]
+]

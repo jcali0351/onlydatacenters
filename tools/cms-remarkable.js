@@ -50,7 +50,7 @@
     if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("remarkable", "Remarkable data centers",
-    '<p class="dc-kicker">Places · Collection</p><h1>Remarkable data centers</h1><p class="dc-lead">Most data centers are big grey boxes. These are not: servers in a nuclear bunker, in old mines and mountains, in an Art Deco telegraph building and a chapel, at the bottom of the sea, and in a paper mill cooled by the Baltic.</p><div class="dc-remarkable"></div>' +
+    '<p class="dc-kicker">Places · Collection</p><h1>Remarkable data centers</h1><p class="dc-lead">Most data centers are big gray boxes. These are not: servers in a nuclear bunker, in old mines and mountains, in an Art Deco telegraph building and a chapel, at the bottom of the sea, and in a paper mill cooled by the Baltic.</p><h2>The collection</h2><div class="dc-remarkable"></div>' +
     '<p class="dc-small">A curated collection, kept to well-documented facts. Know a remarkable data center we should add? <a href="contact.html">Tell us</a>.</p>',
     "Remarkable data centers: bunkers, mines, chapels and the sea bed", "Extraordinary data centers: a nuclear bunker under Stockholm, old mines in Norway and Pennsylvania, 60 Hudson Street, a chapel in Barcelona and Microsoft's sea-bed capsule.");
   say("page: remarkable");

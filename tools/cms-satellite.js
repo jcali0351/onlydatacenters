@@ -51,9 +51,9 @@
     if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("satellite", "From space",
-    '<p class="dc-kicker">Satellite time-lapses</p><h1>AI campuses from space</h1><p class="dc-lead">Watch the world\'s largest AI data centers rise out of farmland, forest and desert. Each campus is shown through the eyes of the European Sentinel-2 satellites: one clear day a year, then one every six months, all the way to the latest pass.</p>' +
-    '<p>Every picture covers the same patch of ground, about 4.4 km across, with the campus at the centre and a 1 km scale bar for size. At 10 metres to a pixel you will not see cars or cooling units, but you can watch land being cleared, halls going up, substations and solar fields appearing and car parks filling in. Press play on any card, or drag the slider through the years.</p>' +
-    '<div class="dc-satgallery"></div>',
+    '<p class="dc-kicker">Satellite time-lapses</p><h1>AI campuses from space</h1><p class="dc-lead">Watch the world\'s largest AI data centers rise out of farmland, forest and desert. Each campus is seen by Europe’s Sentinel-2 satellites on one clear day a year through 2023, then on one every six months up to the latest pass.</p>' +
+    '<p>Every picture covers the same patch of ground, about 4.4 km across, with the campus at the center and a 1 km scale bar for size. At 10 meters to a pixel you will not see cars or cooling units, but you can watch land being cleared, halls going up, substations and solar fields appearing and parking lots filling in. Press play on any card, or drag the slider through the years.</p>' +
+    '<h2>The AI campuses</h2><div class="dc-satgallery"></div>',
     "AI data centers from space: satellite time-lapses", "Satellite time-lapses of the world's largest AI data center campuses, from Sentinel-2 pictures taken every year since 2017 and every six months since 2024.");
   say("page: satellite");
 

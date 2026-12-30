@@ -41,6 +41,13 @@ def datasets(z):
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>\n"
 
 
+def scopes(t):
+    """Says which way each table heading reads, for screen readers (the CMS removes the attribute)."""
+    for part, way in (("thead", "col"), ("tbody", "row")):
+        t = re.sub(rf"<{part}>.*?</{part}>", lambda m: re.sub(r"<th(?=[\s>])(?![^>]*scope=)", f'<th scope="{way}"', m[0]), t, flags=re.S)
+    return t
+
+
 def finish(src, out):
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     with zipfile.ZipFile(src) as z, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as o:
@@ -74,6 +81,7 @@ def finish(src, out):
                     add += datasets(z)
                 t = t[:i] + add + t[i:]
                 t = re.sub(r'href="place\.html\?([^"#]+)"', direct, t).replace(BASE + 'index.html"', BASE + '"')
+                t = scopes(t)
                 p = read(t)
                 if p["open"] and p["main"] == [url(n)]:
                     day = (p["meta"]["og:updated_time"] or [old.get(url(n), today)])[0]

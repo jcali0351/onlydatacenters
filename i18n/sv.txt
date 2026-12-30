@@ -502,3 +502,7 @@ Kopiera jämförelselänk
 Ladda ner CSV
 Spara i min jämförelse
 Visar en delad jämförelse.
+Steg för steg
+Samlingen
+Välj något du använder
+Jobben

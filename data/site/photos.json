@@ -8,8 +8,8 @@
 "license": "CC BY-SA 3.0",
 "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
 "author": "Hugovanmeijeren",
-"alt": "Rows of server racks in CERN's computer centre",
-"caption": "The data hall at CERN's computer centre near Geneva"
+"alt": "Rows of server racks in CERN's computer center",
+"caption": "The data hall at CERN's computer center near Geneva"
 },
 "cern-aisle": {
 "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/CERN_Computer_Center_02.jpg/1280px-CERN_Computer_Center_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -20,7 +20,7 @@
 "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
 "author": "SimonWaldherr",
 "alt": "A long aisle between server racks at CERN",
-"caption": "An aisle in CERN's computer centre: each cabinet is a rack of servers"
+"caption": "An aisle in CERN's computer center: each cabinet is a rack of servers"
 },
 "cern-cold": {
 "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/CERN_Computer_Center_07.jpg/1280px-CERN_Computer_Center_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -217,7 +217,7 @@
 "license": "CC BY 4.0",
 "license_url": "https://creativecommons.org/licenses/by/4.0",
 "author": "Christopher Down",
-"alt": "A large grey data center building in northern Sweden",
+"alt": "A large gray data center building in northern Sweden",
 "caption": "Meta's data center at Luleå, Sweden, where the cold air does much of the cooling"
 },
 "ms-staffanstorp": {
@@ -382,7 +382,7 @@
 "license": "CC BY 4.0",
 "license_url": "https://creativecommons.org/licenses/by/4.0",
 "author": "Norman P. Jouppi, George Kurian, Sheng Li, Peter Ma, Rahul Nagarajan, Lifeng Nai, Nishant Patil, Suvinay Subramanian, An",
-"alt": "A Google TPU v4 board with coloured cooling tubes",
+"alt": "A Google TPU v4 board with colored cooling tubes",
 "caption": "A Google TPU v4 board with its liquid cooling loops"
 },
 "wafer": {
@@ -647,7 +647,7 @@
 "license_url": "",
 "author": "National Museum of the U.S. Navy",
 "alt": "A researcher adjusting the Mark I Perceptron's camera",
-"caption": "The Mark I Perceptron, a machine that learned to recognise letters, announced by the U.S. Navy in 1958"
+"caption": "The Mark I Perceptron, a machine that learned to recognize letters, announced by the U.S. Navy in 1958"
 },
 "deepblue": {
 "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Say_hello_to_Deep_Blue_%282586059148%29.jpg/1280px-Say_hello_to_Deep_Blue_%282586059148%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

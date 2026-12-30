@@ -415,64 +415,64 @@
   }
   const PAGE_GUIDES = {
     command: [".dc-cc", "How to read the Command Center", [
-      ["Open catalog baseline", "Combines 3,634 OpenStreetMap data center sites across 119 countries with 101 frontier AI megacampuses tracked by Epoch AI."],
-      ["Forward GW & grid context", "Tracks phased MW additions due online over the next 12 months alongside state (EIA) and national (Ember) grid carbon and power baselines."],
-      ["Live siting coverage", "Surfaces daily county hearings, approvals, moratoriums, power deals, and water reporting indexed through GDELT, each linking to its publisher."],
+      ["What is counted", "The map shows every data center site we can find, mapped by OpenStreetMap volunteers. The largest AI campuses come from Epoch AI, which follows them one by one through satellite images, permits and announcements."],
+      ["What comes next", "“Due in the next 12 months” adds up the power Epoch AI expects AI campuses to bring online in the coming year. The country table shows how clean each national grid is, from Ember’s yearly figures."],
+      ["Where the news comes from", "Headlines are found through the GDELT Project and sorted by topic: approvals, votes, opposition, pauses, power and water. Each one links to its publisher."],
     ], [["World map", "map.html"], ["Build pipeline", "pipeline.html"], ["Proposed projects", "projects.html"], ["Calculators", "calculators.html"], ["Open data", "data.html"]]],
     directory: [".dc-dir", "What is in the directory", [
-      ["Five facility types", "Covers colocation buildings, hyperscale cloud campuses, carrier hotels and internet exchanges, enterprise halls, and frontier AI training sites."],
-      ["What each record pairs", "Links reported power and mapped OpenStreetMap building footprints (m²) to the nearest transmission substations, power plants, grid mix, and WRI Aqueduct water stress."],
-      ["Verify or reuse the data", "Line up to four sites side by side in Compare, download CSV or GeoJSON bundles from Open data, or flag an update with a public source link."],
+      ["What counts as a site", "Anything OpenStreetMap volunteers have tagged as a data center, from a small telecom building to a cloud campus, plus the AI campuses Epoch AI tracks. Buildings on one campus count as one site."],
+      ["What each record shows", "Who runs it, its status and its mapped size. Each page also gives the nearest substation and power plants, the local electricity mix and the water stress. We have power figures only for the AI campuses."],
+      ["Use it or fix it", "Compare up to four sites side by side, or download the whole list as CSV or GeoJSON. If a record is wrong, send us a link that shows it."],
     ], [["Compare sites", "compare.html"], ["World map", "map.html"], ["Open data", "data.html"], ["Methodology", "methodology.html"], ["Submit a correction", "contact.html"]]],
-    map: [".dc-map", "Reading the map and infrastructure layers", [
-      ["Scaled AI campuses", "Ordinary OpenStreetMap sites render as uniform pins, while Epoch AI megacampuses scale by electrical capacity (MW/GW) so gigawatt hubs stand out."],
-      ["Grid & power overlays", "Toggle nearest transmission substations and power plants of 1 MW or more within 50 km of mapped data centers—covering site corridors, not every asset worldwide."],
-      ["Watershed stress", "WRI Aqueduct 4.0 scores indicate local baseline water stress around each site from low to extremely high, or arid / low-use where applicable."],
+    map: [".dc-map", "How to read the map", [
+      ["Small dots, big dots", "Ordinary sites are small dots, all the same size. AI campuses grow with their power, so the largest ones stand out."],
+      ["Substations and power plants", "Switch on these layers to see the high-voltage substations near mapped sites, and the power plants of 1 MW or more within 50 km. They cover the area around data centers, not the whole world."],
+      ["Water stress", "Color the sites by WRI’s Aqueduct 4.0 scores to see how much of the local water supply is already spoken for, from low stress to extremely high. Very dry places that use little water get their own label."],
     ], [["What's near me", "near.html"], ["AI campuses from space", "satellite.html"], ["What runs here?", "what-runs-here.html"], ["Open data", "data.html"]]],
-    ai: [".dc-ai", "Understanding frontier AI campuses", [
-      ["Why campuses reach gigawatts", "Large training clusters link tens or hundreds of thousands of accelerators in one campus, driving 100 MW to 2.8 GW loads, 345–500 kV substations, and direct-to-chip liquid cooling."],
-      ["Epoch AI confidence tiers", "Owner, user, power, and H100-equivalent figures carry confirmed, likely, or speculative labels based on satellite imagery, permits, and public disclosures."],
-      ["Shell vs. silicon capex", "Typical 2026 cost guides place the building, power, and cooling shell around $10–15M/MW, while high-density AI chips often add $25–35M/MW on top."],
+    ai: [".dc-ai", "Understanding the AI campuses", [
+      ["Why they get so big", "Training a large model ties tens of thousands of chips together, and they work best side by side. That puts a city’s worth of power demand on one site, often with its own substation and liquid cooling."],
+      ["How sure are the figures?", "Owners and users are marked confirmed, likely or speculative. Power, chips and costs are Epoch AI’s estimates from satellite images, permits and announcements."],
+      ["Where the money goes", "Cushman & Wakefield’s 2026 guide puts construction at $8.9 million to $23.3 million per megawatt in the U.S. and Canada, chips excluded. Add the AI chips and the total can more than double."],
     ], [["3D Campus Builder", "campus-3d.html"], ["AI campuses from space", "satellite.html"], ["Build pipeline", "pipeline.html"], ["How AI is trained", "learn-training.html"], ["Cooling and water", "learn-cooling.html"]]],
     places: [".dc-places", "Why data centers cluster where they do", [
-      ["Low-latency metro hubs", "Markets like Northern Virginia, Dallas, Silicon Valley, Frankfurt, London, Dublin, Singapore/Johor, and Tokyo anchor cloud regions and carrier exchanges near users."],
-      ["Gigawatt power corridors", "Frontier AI training sites increasingly expand into rural corridors across Wisconsin, Louisiana, Texas, Indiana, Ohio, and the Nordics where land and bulk power align."],
-      ["Local context per market", "Every country, U.S. state, and county page pairs its mapped sites and top operators with local grid mix, electricity prices, and county proposals."],
+      ["Close to people and networks", "Cloud regions and internet exchanges grow where many networks already meet. Northern Virginia, Dallas, Frankfurt, London, Singapore and Tokyo are well-known examples."],
+      ["Close to power", "Training AI does not have to happen near its users, so new campuses go where there is land and a utility can supply hundreds of megawatts. Texas, Wisconsin, Ohio, Indiana and Louisiana have the most planned AI power in our U.S. data."],
+      ["What each place page shows", "Pick a country, state or county to see its mapped sites and the companies that run the most of them, with local electricity figures where we have them."],
     ], [["Where data centers go", "learn-siting.html"], ["What's near me", "near.html"], ["Proposed projects", "projects.html"], ["Noise and heat", "neighbors.html"]]],
-    pipeline: [".dc-pipeline", "From proposal to energized megawatts", [
-      ["The physical critical path", "New capacity moves through land control and county rezoning, 3–7 year utility interconnection and transformer queues, shell construction, and phased rack bring-up."],
-      ["Committed vs. ceiling MW", "Reported planned totals reflect master-plan ceilings or multi-year builds; early phases often energize years before a campus reaches peak nameplate draw."],
-      ["Tracking schedule risk", "Cross-check projected energization dates against permitting votes, grid studies, moratoriums, and local reporting updated daily in News and Projects."],
+    pipeline: [".dc-pipeline", "How a campus gets built", [
+      ["The wait for power", "A campus needs land, zoning approval and a grid connection before it can run. The connection can take years, because the lines, substations and transformers often have to be built first."],
+      ["Planned is not built", "The planned figure is what a campus would draw with every phase finished. The first halls often switch on years before that, and some phases may never be built."],
+      ["How sure are the dates?", "They are Epoch AI’s estimates. Check them against the votes, permits and pauses in the news and on the projects page."],
     ], [["Proposed projects", "projects.html"], ["Data center news", "news.html"], ["Power and the grid", "learn-power.html"], ["Calculators", "calculators.html"]]],
-    projects: [".dc-projects", "How proposed U.S. projects are compiled", [
-      ["Local public record signals", "Daily updates aggregate county reporting on planning commission dockets, tax-abatement votes, water and sewer agreements, utility resource plans, and moratoriums."],
-      ["Reported vs. verified status", "Investment dollars, MW, and acreage reflect what local news stories name; projects frequently resize, split into phases, or pause before groundbreaking."],
-      ["Checking impact nearby", "Residents, planners, and reporters can inspect existing mapped sites near any U.S. ZIP code, review acoustic and heat basics, and compare policy arguments."],
+    projects: [".dc-projects", "How this list is put together", [
+      ["It comes from headlines", "We gather news about data center proposals every day and group it by county. The list shows what reporters have covered, so a project nobody has written about will be missing."],
+      ["Reported, not confirmed", "The investment, megawatts and acres are the ones the headlines give. Projects are often resized, split into phases or paused before any work begins."],
+      ["Is one planned near you?", "Search your ZIP code to see what already operates nearby, find out how far the noise carries, or read the arguments for and against."],
     ], [["What's near me", "near.html"], ["Noise and heat", "neighbors.html"], ["The debate", "debate.html"], ["Data center news", "news.html"]]],
-    news: [".dc-news", "How news coverage is organized", [
-      ["Topic classification", "Headlines collected through GDELT are tagged across approvals, votes and hearings, opposition, pauses or moratoriums, power deals, water use, and new builds."],
-      ["Filter by state or operator", "Narrow coverage to a U.S. state or major operator to follow regional permitting patterns, utility tariffs, and campus expansion milestones."],
-      ["Verify primary filings", "Headlines link straight to their publishers. Pair news items with Epoch AI timelines, county project logs, and official utility or zoning filings before citing figures."],
+    news: [".dc-news", "How the news is sorted", [
+      ["Every headline gets a topic", "Headlines are found through the GDELT Project and tagged automatically from the words in them. Now and then one ends up under the wrong topic."],
+      ["Pick a state or a company", "Use the filters to follow local decisions as they are reported, or to see what one company is building and where."],
+      ["Check before you quote", "Each headline links to its publisher. Before you use a figure, read the story and look for the permit, filing or vote behind it."],
     ], [["Proposed projects", "projects.html"], ["Build pipeline", "pipeline.html"], ["Command Center", "command.html"], ["The debate", "debate.html"]]],
-    compare: [".dc-compare", "Reading side-by-side comparisons fairly", [
-      ["Power basis matters", "IT equipment load excludes cooling and electrical losses (PUE). Power figures appear only for Epoch AI frontier campuses; blank or dash entries mean unstated, not zero."],
-      ["Footprint vs. parcel area", "OpenStreetMap building footprint (m²) measures mapped hall structures rather than total land acreage, setbacks, substation yards, or future expansion pads."],
-      ["Grid context is regional", "Low-carbon share, largest generation source, and industrial ¢/kWh prices come from U.S. state (EIA) or country (Ember) baselines rather than site-specific power contracts."],
+    compare: [".dc-compare", "How to compare sites fairly", [
+      ["A dash is not a zero", "Only the AI campuses have power figures, estimated by Epoch AI. A dash means we have no public figure for that site."],
+      ["Footprint is not land", "Footprint is the area outlined in OpenStreetMap, usually the buildings themselves. It is not the size of the whole property."],
+      ["Grid figures are regional", "The electricity mix and the industrial power price are averages for the state or country. A data center may have its own contract at a different price."],
     ], [["Methodology", "methodology.html"], ["Calculators", "calculators.html"], ["Power and the grid", "learn-power.html"], ["Open data", "data.html"]]],
-    models: [".ai-models", "What training compute means physically", [
-      ["Reading the FLOP curve", "Standard pretraining compute scales roughly as 6 × parameters × tokens, turning directly into GPU-months, rack power density, and megawatt-hours of electricity."],
-      ["Why campuses keep growing", "Since 2010, frontier training compute has grown roughly 4–5× per year, driving dedicated campuses built around liquid cooling and synchronous high-speed fabrics."],
-      ["Training vs. inference", "One-time training runs dominate headlines, while serving daily user prompts and reasoning models consumes a rapidly rising share of continuous fleet power."],
+    models: [".ai-models", "What training compute means", [
+      ["Why the curve climbs", "A FLOP is one calculation. As a rule of thumb, training takes about six of them for every parameter and every token of text, so larger models trained on more text need far more computing."],
+      ["What it means for buildings", "In Epoch AI’s data, the computing behind the largest models has grown nearly fivefold a year since 2018. That is why whole campuses are now built for AI."],
+      ["Training is only the start", "A model is trained once. Answering questions goes on every day, and it takes a growing share of the world’s AI chips."],
     ], [["How AI is trained", "learn-training.html"], ["Training vs. answering", "learn-answering.html"], ["Energy per answer", "learn-energy-per-answer.html"], ["Calculators", "calculators.html"]]],
-    chips: [".ai-chips", "Three specs that drive hall design", [
-      ["Tensor throughput (FP8/BF16)", "Higher matrix compute per watt dictates how many H100-equivalents fit inside a fixed utility interconnection and power envelope."],
-      ["HBM memory & bandwidth", "Model size and serving speed hinge on high-bandwidth memory capacity and TB/s transfer rates across chip-to-chip links inside each rack."],
-      ["Thermal envelope (TDP)", "Rising chip and rack power pushes operators past air cooling limits into direct-to-chip cold plates, coolant distribution units (CDUs), and rear-door exchangers."],
+    chips: [".ai-chips", "Three numbers to look for", [
+      ["Speed", "How many calculations a chip does each second. Chips run faster on shorter numbers (FP8) than on longer ones (BF16), so compare them at the same precision."],
+      ["Memory", "A model has to fit in the fast memory beside the chips. How much there is, and how quickly it can be read, often matters more than raw speed."],
+      ["Heat", "Nearly every watt a chip draws turns into heat. NVIDIA’s and AMD’s top chips draw 1,000 watts or more, too much for air alone in a full rack, so many are cooled with liquid."],
     ], [["AI chips, explained", "learn-chips.html"], ["Inside a data center", "inside.html"], ["Field guide", "field-guide.html"], ["3D Campus Builder", "campus-3d.html"]]],
-    compute: [".ai-compute", "How global AI compute is tracked", [
-      ["H100-equivalent yardstick", "Fleets spanning different chip generations are normalized into NVIDIA H100-equivalents so owners, clouds, and countries can be compared on one scale."],
-      ["Supply-chain constraints", "Realized capacity depends on leading-edge foundry wafers, advanced packaging (CoWoS), HBM stacks, high-voltage transformers, and grid interconnection queues."],
-      ["Owner vs. host location", "Companies owning compute often lease halls from colocation providers across jurisdictions, while trade and export-control rules shape where chips ship."],
+    compute: [".ai-compute", "How AI computing is counted", [
+      ["One yardstick", "Companies own many kinds of chips. Epoch AI converts them all into H100-equivalents, so one company’s total can be compared with another’s."],
+      ["What holds back supply", "Making the chip is only one step. Fast memory, chip packaging, transformers and grid connections can all limit how much computing comes online."],
+      ["Owning is not hosting", "Many owners rent space in someone else’s data center. The company that owns the chips may not own the building, or be in the same country."],
     ], [["AI campuses", "ai.html"], ["Companies", "companies.html"], ["AI chips", "chips.html"], ["AI models", "models.html"]]],
   };
   function editorialGuides() {

@@ -29,7 +29,7 @@
   const GEAR = [
     ["tower", "Evaporative cooling towers", "Boxy units with big fans on top, often in a row beside the building. In cold weather they can wear a white plume.",
       "Warm water from the building trickles over packing inside while fans pull air through; a little of it evaporates, which carries the heat away. They use far less electricity than chillers alone, but they use water.",
-      "That white plume is not smoke. It is water vapour condensing in cold air, the same thing as your breath on a winter morning, and it vanishes within a few metres."],
+      "That white plume is not smoke. It is water vapor condensing in cold air, the same thing as your breath on a winter morning, and it vanishes within a few meters."],
     ["dry", "Closed-loop dry coolers", "Long, low rows of large horizontal fans, on the roof or on pads beside the building, with no plume at all.",
       "Coolant runs in a sealed loop through finned coils, like a car radiator, and the fans blow outside air across them. They use little or no water, so they are the choice where water is scarce; on hot days they need more electricity or help from chillers.",
       "Quiet in winter, busiest in summer: they work hardest on the hottest afternoons."],
@@ -39,8 +39,8 @@
     ["sub", "A dedicated substation", "A fenced yard of steel frames, insulators and large transformers, with high-voltage lines (often 138 kV, 230 kV or 345 kV) coming in.",
       "It steps transmission-line voltage down to the medium voltage (such as 34.5 kV or 13.8 kV) that runs to the buildings. Big campuses get their own, sometimes several, and new transmission lines to reach them.",
       "The steady hum is the transformers' cores vibrating at twice the grid frequency (120 Hz in North America)."],
-    ["vault", "Carrier vaults and fibre manholes", "Small concrete lids and handholes along the road or at the edge of the site, sometimes stamped with a carrier's name, often with bright marker posts.",
-      "Underground ducts bring fibre from several network carriers into the building's meet-me room. Good sites have at least two entrances on opposite sides, so one backhoe cannot cut them off.",
+    ["vault", "Carrier vaults and fiber manholes", "Small concrete lids and handholes along the road or at the edge of the site, sometimes stamped with a carrier's name, often with bright marker posts.",
+      "Underground ducts bring fiber from several network carriers into the building's meet-me room. Good sites have at least two entrances on opposite sides, so one backhoe cannot cut them off.",
       "Orange or white posts saying “fiber optic cable” mark the route: call 811 before you dig."],
     ["fence", "The security perimeter", "Tall anti-climb fences, crash-rated barriers and bollards, a guard house, cameras and a long empty strip between the fence and the building.",
       "Inside, getting to a server usually means several layers: gate, lobby, badge and biometric doors, and a cage or locked rack.",
@@ -110,7 +110,7 @@
       host.querySelector('[data-o="db"]').textContent = level < 10 ? "under 10" : fmt(level);
       host.querySelector(".dc-nz-scale").innerHTML = EVERY.map(([v, t]) => '<div class="' + (Math.abs(level - v) < 5 ? "on" : "") + '"><b>' + v + "</b><span>" + esc(t) + "</span></div>").join("");
       host.querySelector(".dc-nz-low").innerHTML = "<b>Why the low hum carries:</b> the air absorbs high-pitched sound much faster than low rumble, so over this distance the air takes about <b>" + fmt(lowExtra, 1) +
-        " dB more</b> off the higher-pitched sound than off the low hum. dB(A) under-counts low sound, and low hum also passes through walls and windows more easily, which is why neighbours notice a drone even when the A-weighted number looks small.";
+        " dB more</b> off the higher-pitched sound than off the low hum. dB(A) under-counts low sound, and low hum also passes through walls and windows more easily, which is why neighbors notice a drone even when the A-weighted number looks small.";
     }
     host.querySelectorAll("[data-k]").forEach((i) => i.addEventListener("input", () => {
       S[i.dataset.k] = i.tagName === "SELECT" ? i.value : +i.value;
@@ -126,7 +126,7 @@
     ["Tallaght, Dublin, Ireland", "District heating", "Running", "Heat from an Amazon Web Services data center warms public buildings, a college campus and apartments through Heatworks, South Dublin County Council's district heating network, Ireland's first large one.", search("Heatworks Tallaght district heating Amazon data center")],
     ["Stockholm, Sweden", "District heating", "Running", "Stockholm Data Parks, run by the city's heating company Stockholm Exergi, buys waste heat from data centers and puts it into the city's district heating.", search("Stockholm Data Parks waste heat")],
     ["Mäntsälä, Finland", "District heating", "Running", "A data center built by Yandex and now run by Nebius sends its heat into the town's district heating network, covering a large share of local heating.", search("Mäntsälä data center district heating Nebius")],
-    ["Exmouth, England", "Swimming pool", "Running", "A small data center unit, about the size of a washing machine and immersed in oil, from the start-up Deep Green, heats a public swimming pool at a leisure centre.", search("Deep Green Exmouth swimming pool data center")],
+    ["Exmouth, England", "Swimming pool", "Running", "A small data center unit, about the size of a washing machine and immersed in oil, from the start-up Deep Green, heats a public swimming pool at a leisure center.", search("Deep Green Exmouth swimming pool data center")],
     ["Espoo region, Finland", "District heating", "Being built", "Fortum and Microsoft plan to heat homes and businesses in Espoo, Kauniainen and Kirkkonummi with waste heat from new Microsoft data centers; Fortum says it could cover around 40% of the area's district heating.", search("Fortum Microsoft data center waste heat Espoo")],
     ["Lévis, Québec, Canada", "Greenhouses", "Planned", "QScale designed its Q01 campus to pass waste heat to neighbouring greenhouses so they can grow food through Québec winters.", search("QScale Levis greenhouses waste heat")],
     ["Rjukan, Norway", "Fish farm", "Planned", "Green Mountain agreed to supply waste heat from its Rjukan data center to a land-based trout farm, which needs warm water all year.", search("Green Mountain Rjukan trout farm waste heat")]];
@@ -139,7 +139,7 @@
   const WALK = [
     ["phone", "Your phone", 0, "You tap Upload. The phone compresses the photo (a few megabytes), wraps it in encrypted packets and sends them over the radio."],
     ["tower", "The cell tower", 15, "The nearest base station receives the radio signal. Turning radio into packets on a wire takes most of the delay in the whole trip: around 10–30 ms on 4G, less on 5G."],
-    ["conduit", "Underground fibre", 2, "The tower's equipment sends the packets down fibre-optic cable buried in conduit along roads and rail lines, as pulses of light. Light in glass covers about 200 km every millisecond."],
+    ["conduit", "Underground fiber", 2, "The tower's equipment sends the packets down fiber-optic cable buried in conduit along roads and rail lines, as pulses of light. Light in glass covers about 200 km every millisecond."],
     ["ix", "The internet exchange", 1, "Your carrier hands the traffic to the cloud provider's network, at an internet exchange or a private connection inside a carrier hotel, where hundreds of networks meet in one building."],
     ["dc", "The data center", 3, "The packets cross the provider's own backbone to a cloud region. A load balancer picks a server, and the request crosses the hall's switches, a few microseconds each."],
     ["server", "A server blade", 2, "Software on a server checks who you are, picks a name for the photo and decides where it will live. If you asked an AI a question instead, this is where a GPU would work out the answer, word by word."],

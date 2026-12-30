@@ -42,17 +42,17 @@
     ["Transpacific: Los Angeles ↔ Japan, the Philippines and Southeast Asia", [[33.9, -118.4], [25.0, -180.0], [14.6, -239.0], [1.35, -256.2]], "as"],
     ["Europe ↔ Asia via the Red Sea: Marseille ↔ Mumbai ↔ Singapore", [[43.3, 5.37], [33.5, 30.0], [27.0, 34.5], [12.5, 43.5], [19.08, 72.88], [6.0, 80.0], [1.35, 103.82]], "as"],
     ["U.S. ↔ Brazil: Florida ↔ Fortaleza ↔ São Paulo", [[26.0, -80.1], [10.0, -55.0], [-3.73, -38.52], [-23.55, -46.63]], "s"],
-    ["Chicago ↔ New Jersey: the microwave and fibre race between futures and stocks", [[41.76, -88.32], [41.5, -82.0], [41.0, -77.5], [40.79, -74.06]], "t"],
+    ["Chicago ↔ New Jersey: the microwave and fiber race between futures and stocks", [[41.76, -88.32], [41.5, -82.0], [41.0, -77.5], [40.79, -74.06]], "t"],
     ["London ↔ Frankfurt trading route", [[51.51, -0.6], [51.0, 4.0], [50.11, 8.68]], "t"],
-    ["U.S. long-haul fibre: Virginia ↔ Chicago ↔ Dallas ↔ Los Angeles", [[39.04, -77.49], [41.88, -87.63], [32.78, -96.8], [33.45, -112.07], [34.05, -118.25]], "as"],
-    ["U.S. long-haul fibre: Chicago ↔ Minneapolis ↔ Seattle ↔ Oregon", [[41.88, -87.63], [44.98, -93.27], [46.8, -100.8], [47.61, -122.33], [45.6, -121.18]], "as"]];
+    ["U.S. long-haul fiber: Virginia ↔ Chicago ↔ Dallas ↔ Los Angeles", [[39.04, -77.49], [41.88, -87.63], [32.78, -96.8], [33.45, -112.07], [34.05, -118.25]], "as"],
+    ["U.S. long-haul fiber: Chicago ↔ Minneapolis ↔ Seattle ↔ Oregon", [[41.88, -87.63], [44.98, -93.27], [46.8, -100.8], [47.61, -122.33], [45.6, -121.18]], "as"]];
   const MODES = {
     train: { t: "Training a frontier AI model", c: "#0068E8",
-      need: [["Power", "hundreds of megawatts to gigawatts in one place"], ["Distance from people", "does not matter: 50–100 ms is fine"], ["Network", "a few very fat fibre links, mostly inside the campus"]],
+      need: [["Power", "hundreds of megawatts to gigawatts in one place"], ["Distance from people", "does not matter: 50–100 ms is fine"], ["Network", "a few very fat fiber links, mostly inside the campus"]],
       why: "Training is one enormous job that runs for weeks or months on tens or hundreds of thousands of chips that must talk to each other constantly, so they are packed into one campus. Nobody waits on the answer in real time, so the campus goes wherever there is a lot of power, land and water or air for cooling: often rural power corridors, near big substations, gas pipelines or hydro dams.",
       layers: ["ai"], cor: "" },
     infer: { t: "Asking an AI a question", c: "#0F766E",
-      need: [["Power", "spread across many sites"], ["Distance from people", "close: every 1,000 km of fibre adds about 10 ms there and back"], ["Network", "many connections to internet providers"]],
+      need: [["Power", "spread across many sites"], ["Distance from people", "close: every 1,000 km of fiber adds about 10 ms there and back"], ["Network", "many connections to internet providers"]],
       why: "When you type a prompt, a model that has already been trained runs on chips in a data center that is usually inside or near a big metro, close to the internet exchanges where networks meet, so the first words come back in a fraction of a second. These inference sites look like ordinary cloud and colocation buildings, and as AI use grows they are becoming a large share of the demand.",
       layers: ["metro:i", "region"], cor: "a" },
     game: { t: "Cloud gaming", c: "#B45309",
@@ -76,7 +76,7 @@
     host.innerHTML = '<div class="dc-wr-pick" role="tablist" aria-label="Pick something you use">' +
       Object.entries(MODES).map(([k, m], i) => '<button type="button" role="tab" data-m="' + k + '" aria-selected="' + (i === 0) + '">' + esc(m.t) + "</button>").join("") + "</div>" +
       '<div class="dc-wr-body"><div class="dc-wr-map" aria-label="World map of the places serving this"></div><div class="dc-wr-side"></div></div>' +
-      '<p class="dc-wr-legend">' + Object.values(TAGS).map(([t, c]) => '<span><i style="background:' + c + '"></i>' + t + "</span>").join("") + '<span><i class="ln"></i>Cable and fibre corridor (simplified)</span></p>';
+      '<p class="dc-wr-legend">' + Object.values(TAGS).map(([t, c]) => '<span><i style="background:' + c + '"></i>' + t + "</span>").join("") + '<span><i class="ln"></i>Cable and fiber corridor (simplified)</span></p>';
     const loadL = () => new Promise((ok) => {
       if (window.L && window.L.map) return ok(window.L);
       if (!document.querySelector("link[href*='vendor/leaflet.css']")) { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = root() + "vendor/leaflet.css"; document.head.appendChild(c); }

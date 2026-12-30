@@ -85,7 +85,7 @@
         (sites.length ? "<div><b>" + fmt(sites[0].d, 1) + " mi</b>to the nearest, " + esc(sites[0].name) + "</div>" : "") + "</div>" +
         '<div class="dc-nm-map" aria-label="Map of the data centers found"></div>' +
         (ops.length ? "<h3>Who runs them</h3><p class=\"dc-chips\">" + ops.map(([o, n]) => "<span>" + esc(o) + " <b>" + n + "</b></span>").join("") + "</p>" : "") +
-        (sites.length ? '<h3>Every site, nearest first</h3><table class="dc-table dc-nm-table"><thead><tr><th>Site</th><th>Operator</th><th>Where</th><th>Status</th><th>Power</th><th>Distance</th></tr></thead><tbody>' +
+        (sites.length ? '<h3>Every site, nearest first</h3><table class="dc-table dc-nm-table"><thead><tr><th scope="col">Site</th><th scope="col">Operator</th><th scope="col">Where</th><th scope="col">Status</th><th scope="col">Power</th><th scope="col">Distance</th></tr></thead><tbody>' +
           sites.slice(0, 150).map((s) => "<tr><td>" + (s.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + esc(url(s.id)) + '">' + esc(s.name) + "</a></td><td>" + esc(s.op || "—") +
             "</td><td>" + esc([s.town, s.county].filter(Boolean).join(", ")) + (s.approx ? " <small>(approximate)</small>" : "") + "</td><td>" + esc(s.status) + "</td><td>" + (mw(s.mw) || "—") +
             "</td><td>" + fmt(s.d, 1) + " mi</td></tr>").join("") + "</tbody></table>" + (sites.length > 150 ? '<p class="dc-small">The nearest 150 of ' + fmt(sites.length) + " are listed.</p>" : "")

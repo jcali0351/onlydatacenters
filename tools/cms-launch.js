@@ -166,19 +166,19 @@
   }
   await upsertPage("about", "About", [nb("html", { html:
     "<h1>About ODC Matrix</h1>" +
-    "<p class=\"dc-lead\">ODC Matrix is a free public guide to the buildings where the internet and artificial intelligence physically live. It puts every data center we can find on one map, follows the giant AI campuses being built, and explains what they are and what they need, in plain language and with a source for every fact.</p>" +
+    "<p class=\"dc-lead\">The searches, payments and AI answers you use every day run inside real buildings. ODC Matrix is a free public guide to them. It puts every data center we can find on one map, follows the giant AI campuses as they are built, and explains in plain language what they do and what they need, with links to the sources.</p>" +
     "<h2>What is in it</h2><ul><li><strong>" + fmt(S.total) + " data center sites</strong> in " + S.countries.length + " countries, from OpenStreetMap, where volunteers map data centers from aerial images, signs and public records. Buildings of one campus are joined into one site. Explore them on the <a href=\"map.html\">world map</a> or in the <a href=\"directory.html\">directory</a>.</li>" +
     "<li><strong>" + S.ai + " frontier AI campuses</strong> from Epoch AI's AI data centers database: power today and when finished, AI chips, owners and users with Epoch's confidence, capital cost and a dated history of construction. See <a href=\"ai.html\">all AI campuses</a> or try the <a href=\"campus-3d.html\">3D campus builder</a>.</li></ul>" +
-    "<h2>How to read a record</h2><p>Power is the facility's electrical capacity. An H100-equivalent is the computing power of one NVIDIA H100 chip, a common yardstick for AI computing. Confidence labels (confirmed, likely, speculative) are Epoch AI's. A footprint is the area mapped in OpenStreetMap. Where a campus has no public address it is placed at its town and marked approximate. Read our <a href=\"methodology.html\">methodology</a> and <a href=\"sources.html\">sources and licences</a>.</p>" +
-    "<h2>Our approach</h2><p>We report what is known and link to where it comes from. Data centers carry a great deal of the world's work and much of what comes next; they also need a great deal of power, water and land. We aim to show both clearly and fairly. Download raw datasets from <a href=\"data.html\">open data</a> or <a href=\"contact.html\">send a correction</a>.</p>" +
+    "<h2>How to read a record</h2><p>Power is the most electricity the facility is built to draw at once. An H100-equivalent is the computing power of one NVIDIA H100 chip, a common yardstick for AI computing. Confidence labels (confirmed, likely, speculative) are Epoch AI's. A footprint is the area mapped in OpenStreetMap. Where a campus has no public address it is placed at its town and marked approximate. Read our <a href=\"methodology.html\">methodology</a> and <a href=\"sources.html\">sources and licenses</a>.</p>" +
+    "<h2>Our approach</h2><p>We report what is known and link to where it comes from. Data centers run much of daily life. They also take power, water and land from the places that host them. We try to show both sides fairly. Download raw datasets from <a href=\"data.html\">open data</a> or <a href=\"contact.html\">send a correction</a>.</p>" +
     "<h2>Not affiliated</h2><p>ODC Matrix is a free public project from Tenshi Systems. It isn't connected with any data center operator, AI company, Epoch AI or OpenStreetMap.</p>" })],
     "About ODC Matrix: mission, scope and methodology",
     "Learn how ODC Matrix maps " + fmt(S.total) + " data center sites across " + S.countries.length + " countries and " + S.ai + " frontier AI campuses using open public data.");
 
   await upsertPage("sources", "Credits", [nb("html", { html:
-    "<h1>Credits and licences</h1>" +
-    "<p class=\"dc-lead\">Every number, map pin, and grid estimate on ODC Matrix traces back to an open public dataset. See our <a href=\"methodology.html\">methodology</a> or grab CSV/GeoJSON files on the <a href=\"data.html\">open data</a> page.</p>" +
-    "<ul><li><strong>Design:</strong> <a href=\"https://tenshisystems.com/\">Tenshi Systems</a>.</li><li><strong>Data center sites:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License (ODbL)</a>. Our catalogue of sites is a derived database under the same licence.</li>" +
+    "<h1>Credits and licenses</h1>" +
+    "<p class=\"dc-lead\">The map pins, power figures and grid estimates on ODC Matrix come from public sources. These are the main ones. The <a href=\"methodology.html\">methodology</a> explains how we combine them, and the <a href=\"data.html\">open data</a> page has the files to download.</p>" +
+    "<ul><li><strong>Design:</strong> <a href=\"https://tenshisystems.com/\">Tenshi Systems</a>.</li><li><strong>Data center sites:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License (ODbL)</a>. Our catalogue of sites is a derived database under the same license.</li>" +
     "<li><strong>AI campuses:</strong> <a href=\"https://epoch.ai/data/ai-data-centers\">Epoch AI, ‘AI data centers’</a>, published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.</li>" +
     "<li><strong>Places:</strong> countries and regions from <a href=\"https://www.naturalearthdata.com/\">Natural Earth</a> (public domain); U.S. counties from the U.S. Census Bureau (public domain).</li>" +
     "<li><strong>Power near each site:</strong> transmission substations and power plants as mapped in <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL); nearest towns from OpenStreetMap.</li>" +
@@ -188,18 +188,18 @@
     "<li><strong>People:</strong> U.S. Census Bureau, American Community Survey 2020–2024 five-year estimates (public domain).</li>" +
     "<li><strong>Live conditions:</strong> weather from <a href=\"https://open-meteo.com/\">Open-Meteo</a> (CC BY 4.0); Great Britain's grid carbon intensity from the <a href=\"https://carbonintensity.org.uk/\">Carbon Intensity API</a> (National Energy System Operator, CC BY 4.0).</li>" +
     "<li><strong>Geocoding:</strong> <a href=\"https://nominatim.org/\">Nominatim</a>, OpenStreetMap data.</li>" +
-    "<li><strong>Photographs:</strong> freely licensed photos from <a href=\"https://commons.wikimedia.org/\">Wikimedia Commons</a>, each credited under the picture with its author, licence and a link to its page. The homepage picture is our own.</li>" +
+    "<li><strong>Photographs:</strong> freely licensed photos from <a href=\"https://commons.wikimedia.org/\">Wikimedia Commons</a>, each credited under the picture with its author, license and a link to its page. The homepage picture is our own.</li>" +
     "<li><strong>Maps:</strong> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, drawn with <a href=\"https://leafletjs.com/\">Leaflet</a>.</li>" +
     "<li><strong>Household comparison:</strong> an average U.S. home uses about 10,800 kWh of electricity a year (U.S. Energy Information Administration), an average draw of about 1.23 kW.</li><li><strong>News:</strong> headlines found through <a href=\"https://www.gdeltproject.org/\">the GDELT Project</a>, each linking to its publisher.</li><li><strong>Fonts and software:</strong> <a href=\"https://rsms.me/inter/\">Inter</a> and <a href=\"https://github.com/adobe-fonts/source-sans\">Source Sans 3</a> (SIL Open Font License); 3D scenes drawn with <a href=\"https://threejs.org/\">three.js</a> (MIT License).</li></ul>" +
     "<p>Spotted a missing or outdated source? <a href=\"contact.html\">Let us know</a>.</p>" })],
-    "Credits and licences | ODC Matrix",
-    "Full attributions and open licences behind ODC Matrix: OpenStreetMap (ODbL), Epoch AI (CC BY 4.0), EIA, Ember, WRI Aqueduct, and U.S. Census.");
+    "Credits and licenses | ODC Matrix",
+    "Full attributions and open licenses behind ODC Matrix: OpenStreetMap (ODbL), Epoch AI (CC BY 4.0), EIA, Ember, WRI Aqueduct, and U.S. Census.");
 
   await upsertPage("contact", "Contact", [
-    nb("html", { html: "<h1>Contact and corrections</h1><p class=\"dc-lead\">Send a correction, report a missing data center, share a primary source, or ask a question about the dataset. If you are updating a specific site, include the link to its page in the <a href=\"directory.html\">directory</a>.</p><p class=\"dc-small\">Looking for licensing details or bulk downloads first? Check <a href=\"sources.html\">sources and licences</a>, <a href=\"methodology.html\">methodology</a>, and <a href=\"data.html\">open data</a>.</p>" }),
+    nb("html", { html: "<h1>Contact and corrections</h1><p class=\"dc-lead\">Found a mistake, or a data center we missed? Tell us. If it is about one site, find it in the <a href=\"directory.html\">directory</a> and include the link to its page. A link to a public source helps us check it.</p><p class=\"dc-small\">For licensing and downloads, see <a href=\"sources.html\">sources and licenses</a>, <a href=\"methodology.html\">methodology</a>, and <a href=\"data.html\">open data</a>.</p>" }),
     nb("contact_form", { preset: "contact", heading: "Send a message" })],
     "Contact and corrections | ODC Matrix",
-    "Report a missing data center, submit a record correction, or reach the ODC Matrix team.");
+    "Tell ODC Matrix about a missing data center or a mistake in a record, or ask a question about the data behind the map.");
 
   await upsertPage("privacy", "Privacy", [nb("html", { html:
     "<h1>Privacy</h1><p class=\"dc-lead\">ODC Matrix has no accounts and no advertising. It counts visits with Google Analytics and loads some maps and pictures from other services. This page says what that involves.</p><h2>Visitor statistics</h2><p>Google Analytics, loaded through Google Tag Manager, records the pages you open, how far you scroll, searches on the site, links you follow to other sites, file downloads, video plays and whether a form was started or sent. It also records your device, browser, approximate location and the site that sent you here. It sets cookies whose names start with <code>_ga</code>, which can last up to two years. <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\" target=\"_blank\">How Google uses this information</a>.</p><p>To opt out, block cookies for this site in your browser or install <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\" target=\"_blank\">Google's opt-out add-on</a>. Everything on the site works without them.</p><h2>Messages you send</h2><p>Messages sent through the <a href=\"contact.html\">contact form</a> reach the project inbox. Your email address is used only to reply.</p><h2>Saved in your own browser</h2><p>Your language, your list of sites to compare and your progress in the 3D campus builder stay in your browser. They are not sent to us. Clearing your browser's site data removes them.</p><h2>Services that load as you browse</h2><p>Some pages load content straight from other services, which see your IP address as any website does: map tiles from OpenStreetMap, aerial and satellite pictures from the U.S. Geological Survey and EOX, photographs from Wikimedia Commons, weather from Open-Meteo, British grid data from the Carbon Intensity API, news files from GitHub, and the homepage globe from tenshisystems.com.</p><h2>Questions</h2><p>Ask through the <a href=\"contact.html\">contact form</a>. How the site and its data are licensed is on the <a href=\"terms.html\">terms</a> and <a href=\"sources.html\">credits</a> pages.</p>" })],
@@ -214,7 +214,7 @@
     "Terms of use for ODC Matrix: how the map, data and downloads may be used, and how to credit the open-data sources behind them.");
 
   await upsertPage("campus-3d", "3D campus builder", [nb("html", { html:
-    '<p class="dc-kicker">AI campuses · 3D</p><h1>Build a data center campus in 3D</h1><p class="dc-lead">Set the power, the halls, the cooling and the weather, and a whole campus is generated in front of you: the halls, the rooftop cooling and its steam, the generator yard, the substation and the power line in. Click a hall to see inside.</p>' +
+    '<p class="dc-kicker">AI campuses · 3D</p><h1>Build a data center campus in 3D</h1><p class="dc-lead">Choose how much power the campus has, how many halls, how they are cooled and what the weather is doing. The campus takes shape in front of you: halls, rooftop cooling and its steam, a generator yard, a substation and the power line in. Click a hall to look inside.</p>' +
     '<div class="dc-campus3d"></div>' +
     '<p class="dc-small">Everything here is drawn by code from typical engineering figures (about 2.75 MW per backup generator, rooftop cooling sized to each hall’s load, PUE and water use by cooling method): an illustration of how the pieces scale, not the plan of any real site. On an AI campus page, <b>Build it in 3D</b> starts from that campus’s planned power.</p>' })],
     "Build a data center campus in 3D | ODC Matrix",
@@ -230,39 +230,39 @@
   await upsertPage("command", "Command Center", [nb("html", { html:
     '<div class="dc-cc"><header class="cc-top"><div><p class="cc-kick"><span class="cc-live"></span>Command Center</p><h1>The data center industry, live</h1><p>Every site we can find, the AI campuses being built, the power coming online and today&#39;s news, on one screen.</p></div></header></div>' +
     guideHtml("How to read the Command Center", [
-      ["Open catalog baseline", "Combines " + fmt(S.total) + " OpenStreetMap data center sites across " + S.countries.length + " countries with " + S.ai + " frontier AI megacampuses tracked by Epoch AI."],
-      ["Forward GW & grid context", "Tracks phased MW additions due online over the next 12 months alongside state (EIA) and national (Ember) grid carbon and power baselines."],
-      ["Live siting coverage", "Surfaces daily county hearings, approvals, moratoriums, power deals, and water reporting indexed through GDELT, each linking to its publisher."],
+      ["What is counted", "The map shows every data center site we can find, mapped by OpenStreetMap volunteers. The largest AI campuses come from Epoch AI, which follows them one by one through satellite images, permits and announcements."],
+      ["What comes next", "“Due in the next 12 months” adds up the power Epoch AI expects AI campuses to bring online in the coming year. The country table shows how clean each national grid is, from Ember’s yearly figures."],
+      ["Where the news comes from", "Headlines are found through the GDELT Project and sorted by topic: approvals, votes, opposition, pauses, power and water. Each one links to its publisher."],
     ], [["World map", "map.html"], ["Build pipeline", "pipeline.html"], ["Proposed projects", "projects.html"], ["Calculators", "calculators.html"], ["Open data", "data.html"]]) })],
     "Command Center: live data center dashboard | ODC Matrix",
-    "Live dashboard of " + fmt(S.total) + " data centers, " + S.ai + " AI campuses, upcoming GW additions, top operators, grid carbon baselines, and daily siting news.");
+    "Live dashboard of " + fmt(S.total) + " data centers, " + S.ai + " AI campuses, the power due online next, the biggest operators and the latest news.");
 
   await upsertPage("map", "Map", [nb("html", { html:
     '<h1>The data center map</h1><p>Every data center site in the catalogue. Filter by company, country or status, or show only the AI campuses. Click a site for its record.</p><div class="dc-map"></div>' +
-    guideHtml("Reading the map and infrastructure layers", [
-      ["Scaled AI campuses", "Ordinary OpenStreetMap sites render as uniform pins, while Epoch AI megacampuses scale by electrical capacity (MW/GW) so gigawatt hubs stand out."],
-      ["Grid & power overlays", "Toggle nearest transmission substations and power plants of 1 MW or more within 50 km of mapped data centers—covering site corridors, not every asset worldwide."],
-      ["Watershed stress", "WRI Aqueduct 4.0 scores indicate local baseline water stress around each site from low to extremely high, or arid / low-use where applicable."],
+    guideHtml("How to read the map", [
+      ["Small dots, big dots", "Ordinary sites are small dots, all the same size. AI campuses grow with their power, so the largest ones stand out."],
+      ["Substations and power plants", "Switch on these layers to see the high-voltage substations near mapped sites, and the power plants of 1 MW or more within 50 km. They cover the area around data centers, not the whole world."],
+      ["Water stress", "Color the sites by WRI’s Aqueduct 4.0 scores to see how much of the local water supply is already spoken for, from low stress to extremely high. Very dry places that use little water get their own label."],
     ], [["What's near me", "near.html"], ["AI campuses from space", "satellite.html"], ["What runs here?", "what-runs-here.html"], ["Open data", "data.html"]]) })],
     "World map of data centers and AI campuses | ODC Matrix",
-    "Interactive map of " + fmt(S.total) + " data centers in " + S.countries.length + " countries with power-scaled AI campuses, substations, power plants, and water stress.");
+    "Interactive map of " + fmt(S.total) + " data centers in " + S.countries.length + " countries with AI campuses sized by power, plus substations, power plants and water stress.");
 
   await upsertPage("directory", "Directory", [nb("html", { html:
     '<h1>The data center directory</h1><p>Search ' + fmt(S.total) + ' sites by name, company or place. Click a column to sort; every site opens its own record.</p><div class="dc-dir"></div>' +
     guideHtml("What is in the directory", [
-      ["Five facility types", "Covers colocation buildings, hyperscale cloud campuses, carrier hotels and internet exchanges, enterprise halls, and frontier AI training sites."],
-      ["What each record pairs", "Links reported power and mapped OpenStreetMap building footprints (m²) to the nearest transmission substations, power plants, grid mix, and WRI Aqueduct water stress."],
-      ["Verify or reuse the data", "Line up to four sites side by side in Compare, download CSV or GeoJSON bundles from Open data, or flag an update with a public source link."],
+      ["What counts as a site", "Anything OpenStreetMap volunteers have tagged as a data center, from a small telecom building to a cloud campus, plus the AI campuses Epoch AI tracks. Buildings on one campus count as one site."],
+      ["What each record shows", "Who runs it, its status and its mapped size. Each page also gives the nearest substation and power plants, the local electricity mix and the water stress. We have power figures only for the AI campuses."],
+      ["Use it or fix it", "Compare up to four sites side by side, or download the whole list as CSV or GeoJSON. If a record is wrong, send us a link that shows it."],
     ], [["Compare sites", "compare.html"], ["World map", "map.html"], ["Open data", "data.html"], ["Methodology", "methodology.html"], ["Submit a correction", "contact.html"]]) })],
     "Directory of data centers by company and country | ODC Matrix",
     "Search and sort " + fmt(S.total) + " data centers across " + S.countries.length + " countries by name, operator, status, state, county, footprint, and AI campus power.");
 
   await upsertPage("ai", "AI campuses", [nb("html", { html:
     '<h1>The AI campuses</h1><p>The largest data centers built for artificial intelligence, tracked by <a href="https://epoch.ai/data/ai-data-centers">Epoch AI</a> from satellite images, building permits and company announcements: how much power each draws today and when finished, how many AI chips it holds, who owns and uses it, and what it costs.</p><div class="dc-ai"></div>' +
-    guideHtml("Understanding frontier AI campuses", [
-      ["Why campuses reach gigawatts", "Large training clusters link tens or hundreds of thousands of accelerators in one campus, driving 100 MW to 2.8 GW loads, 345–500 kV substations, and direct-to-chip liquid cooling."],
-      ["Epoch AI confidence tiers", "Owner, user, power, and H100-equivalent figures carry confirmed, likely, or speculative labels based on satellite imagery, permits, and public disclosures."],
-      ["Shell vs. silicon capex", "Typical 2026 cost guides place the building, power, and cooling shell around $10–15M/MW, while high-density AI chips often add $25–35M/MW on top."],
+    guideHtml("Understanding the AI campuses", [
+      ["Why they get so big", "Training a large model ties tens of thousands of chips together, and they work best side by side. That puts a city’s worth of power demand on one site, often with its own substation and liquid cooling."],
+      ["How sure are the figures?", "Owners and users are marked confirmed, likely or speculative. Power, chips and costs are Epoch AI’s estimates from satellite images, permits and announcements."],
+      ["Where the money goes", "Cushman & Wakefield’s 2026 guide puts construction at $8.9 million to $23.3 million per megawatt in the U.S. and Canada, chips excluded. Add the AI chips and the total can more than double."],
     ], [["3D Campus Builder", "campus-3d.html"], ["AI campuses from space", "satellite.html"], ["Build pipeline", "pipeline.html"], ["How AI is trained", "learn-training.html"], ["Cooling and water", "learn-cooling.html"]]) })],
     "Largest AI data centers: power, chips and costs | ODC Matrix",
     "Explore the " + S.ai + " largest AI data center campuses: " + gw(S.ai_power_mw) + " running today and " + gw(S.ai_power_mw_planned) + " planned, with owners, chips, costs, and timelines.");
@@ -270,82 +270,82 @@
   await upsertPage("places", "Places", [nb("html", { html:
     '<h1>Data centers by place</h1><p>Choose a country, a U.S. state or a county to see its data centers, the companies that run them and the AI campuses being built there.</p><div class="dc-places"></div>' +
     guideHtml("Why data centers cluster where they do", [
-      ["Low-latency metro hubs", "Markets like Northern Virginia, Dallas, Silicon Valley, Frankfurt, London, Dublin, Singapore/Johor, and Tokyo anchor cloud regions and carrier exchanges near users."],
-      ["Gigawatt power corridors", "Frontier AI training sites increasingly expand into rural corridors across Wisconsin, Louisiana, Texas, Indiana, Ohio, and the Nordics where land and bulk power align."],
-      ["Local context per market", "Every country, U.S. state, and county page pairs its mapped sites and top operators with local grid mix, electricity prices, and county proposals."],
+      ["Close to people and networks", "Cloud regions and internet exchanges grow where many networks already meet. Northern Virginia, Dallas, Frankfurt, London, Singapore and Tokyo are well-known examples."],
+      ["Close to power", "Training AI does not have to happen near its users, so new campuses go where there is land and a utility can supply hundreds of megawatts. Texas, Wisconsin, Ohio, Indiana and Louisiana have the most planned AI power in our U.S. data."],
+      ["What each place page shows", "Pick a country, state or county to see its mapped sites and the companies that run the most of them, with local electricity figures where we have them."],
     ], [["Where data centers go", "learn-siting.html"], ["What's near me", "near.html"], ["Proposed projects", "projects.html"], ["Noise and heat", "neighbors.html"]]) })],
     "Data centers by country, state and county | ODC Matrix",
     "Browse mapped data centers across " + S.countries.length + " countries, every U.S. state, and 300 U.S. counties with operators, power grids, and local AI builds.");
 
   await upsertPage("pipeline", "Pipeline", [nb("html", { html:
     '<p class="dc-kicker">What is being built</p><h1>The data center pipeline</h1><p class="dc-lead">The AI campuses still under construction or expanding, when their power is due to come online, and how much. Follow the votes, approvals and pauses in <a href="news.html">the news</a>.</p><div class="dc-pipeline"></div>' +
-    guideHtml("From proposal to energized megawatts", [
-      ["The physical critical path", "New capacity moves through land control and county rezoning, 3–7 year utility interconnection and transformer queues, shell construction, and phased rack bring-up."],
-      ["Committed vs. ceiling MW", "Reported planned totals reflect master-plan ceilings or multi-year builds; early phases often energize years before a campus reaches peak nameplate draw."],
-      ["Tracking schedule risk", "Cross-check projected energization dates against permitting votes, grid studies, moratoriums, and local reporting updated daily in News and Projects."],
+    guideHtml("How a campus gets built", [
+      ["The wait for power", "A campus needs land, zoning approval and a grid connection before it can run. The connection can take years, because the lines, substations and transformers often have to be built first."],
+      ["Planned is not built", "The planned figure is what a campus would draw with every phase finished. The first halls often switch on years before that, and some phases may never be built."],
+      ["How sure are the dates?", "They are Epoch AI’s estimates. Check them against the votes, permits and pauses in the news and on the projects page."],
     ], [["Proposed projects", "projects.html"], ["Data center news", "news.html"], ["Power and the grid", "learn-power.html"], ["Calculators", "calculators.html"]]) })],
     "AI data center pipeline: what's being built | ODC Matrix",
-    "Track frontier AI data center campuses under construction or expanding, with phased megawatts due online by quarter and permitting risk context.");
+    "AI data center campuses under construction or expanding: how much power each one will add, quarter by quarter, and what could change the date.");
 
   await upsertPage("projects", "Proposed projects", [nb("html", { html:
-    '<p class="dc-kicker">Updated daily</p><h1>Proposed data center projects</h1><p class="dc-lead">Where data centers are being proposed, debated, approved or paused across the United States, county by county, gathered from the news. Each place shows the companies, investment, power and land the headlines name, and the headlines themselves.</p><div class="dc-projects"></div>' +
-    guideHtml("How proposed U.S. projects are compiled", [
-      ["Local public record signals", "Daily updates aggregate county reporting on planning commission dockets, tax-abatement votes, water and sewer agreements, utility resource plans, and moratoriums."],
-      ["Reported vs. verified status", "Investment dollars, MW, and acreage reflect what local news stories name; projects frequently resize, split into phases, or pause before groundbreaking."],
-      ["Checking impact nearby", "Residents, planners, and reporters can inspect existing mapped sites near any U.S. ZIP code, review acoustic and heat basics, and compare policy arguments."],
+    '<p class="dc-kicker">Updated daily</p><h1>Proposed data center projects</h1><p class="dc-lead">Where data centers are being proposed, debated, approved or paused across the United States, county by county, gathered from the news. Each place shows the companies, investment, power and land the headlines name, and the headlines themselves.</p><h2>By place</h2><div class="dc-projects"></div>' +
+    guideHtml("How this list is put together", [
+      ["It comes from headlines", "We gather news about data center proposals every day and group it by county. The list shows what reporters have covered, so a project nobody has written about will be missing."],
+      ["Reported, not confirmed", "The investment, megawatts and acres are the ones the headlines give. Projects are often resized, split into phases or paused before any work begins."],
+      ["Is one planned near you?", "Search your ZIP code to see what already operates nearby, find out how far the noise carries, or read the arguments for and against."],
     ], [["What's near me", "near.html"], ["Noise and heat", "neighbors.html"], ["The debate", "debate.html"], ["Data center news", "news.html"]]) })],
     "Proposed data centers in the U.S. by county | ODC Matrix",
-    "Daily U.S. tracker of proposed, approved, debated, and paused data center projects by county, with named operators, megawatts, investment, and acreage.");
+    "Proposed, approved, debated and paused data center projects across the U.S., county by county, with the companies, megawatts, investment and acres reported.");
 
   await upsertPage("news", "News", [nb("html", { html:
     '<p class="dc-kicker">Updated daily</p><h1>Data center news</h1><p class="dc-lead">Headlines about data centers from around the world, sorted by what they are about: approvals, votes and hearings, opposition, pauses, power, water and new projects. Filter by U.S. state or company.</p><div class="dc-news"></div>' +
-    guideHtml("How news coverage is organized", [
-      ["Topic classification", "Headlines collected through GDELT are tagged across approvals, votes and hearings, opposition, pauses or moratoriums, power deals, water use, and new builds."],
-      ["Filter by state or operator", "Narrow coverage to a U.S. state or major operator to follow regional permitting patterns, utility tariffs, and campus expansion milestones."],
-      ["Verify primary filings", "Headlines link straight to their publishers. Pair news items with Epoch AI timelines, county project logs, and official utility or zoning filings before citing figures."],
+    guideHtml("How the news is sorted", [
+      ["Every headline gets a topic", "Headlines are found through the GDELT Project and tagged automatically from the words in them. Now and then one ends up under the wrong topic."],
+      ["Pick a state or a company", "Use the filters to follow local decisions as they are reported, or to see what one company is building and where."],
+      ["Check before you quote", "Each headline links to its publisher. Before you use a figure, read the story and look for the permit, filing or vote behind it."],
     ], [["Proposed projects", "projects.html"], ["Build pipeline", "pipeline.html"], ["Command Center", "command.html"], ["The debate", "debate.html"]]) })],
     "Data center news: approvals, votes, power and water | ODC Matrix",
-    "Daily global data center headlines tagged by approvals, votes, opposition, moratoriums, power, water, and new builds—filterable by U.S. state or company.");
+    "Data center headlines from around the world, updated daily and sorted by topic: approvals, votes, opposition, pauses, power, water and new projects.");
 
   await upsertPage("compare", "Compare data centers", [nb("html", { html:
-    '<p class="dc-kicker">Compare</p><h1>Compare data centers side by side</h1><p class="dc-lead">Pick up to four sites with the <b>+ Compare</b> button on their pages, or load a preset matchup below to line up operator, status, power, AI compute, cost, water, footprint, and the local grid.</p><div class="dc-compare"></div>' +
-    guideHtml("Reading side-by-side comparisons fairly", [
-      ["Power basis matters", "IT equipment load excludes cooling and electrical losses (PUE). Power figures appear only for Epoch AI frontier campuses; blank or dash entries mean unstated, not zero."],
-      ["Footprint vs. parcel area", "OpenStreetMap building footprint (m²) measures mapped hall structures rather than total land acreage, setbacks, substation yards, or future expansion pads."],
-      ["Grid context is regional", "Low-carbon share, largest generation source, and industrial ¢/kWh prices come from U.S. state (EIA) or country (Ember) baselines rather than site-specific power contracts."],
+    '<p class="dc-kicker">Compare</p><h1>Compare data centers side by side</h1><p class="dc-lead">Pick up to four sites with the <b>+ Compare</b> button on their pages, or start with one of the matchups below. You will see who runs each one and where its electricity comes from, plus its power, cost and water use where the figures are public.</p><div class="dc-compare"></div>' +
+    guideHtml("How to compare sites fairly", [
+      ["A dash is not a zero", "Only the AI campuses have power figures, estimated by Epoch AI. A dash means we have no public figure for that site."],
+      ["Footprint is not land", "Footprint is the area outlined in OpenStreetMap, usually the buildings themselves. It is not the size of the whole property."],
+      ["Grid figures are regional", "The electricity mix and the industrial power price are averages for the state or country. A data center may have its own contract at a different price."],
     ], [["Methodology", "methodology.html"], ["Calculators", "calculators.html"], ["Power and the grid", "learn-power.html"], ["Open data", "data.html"]]) })],
     "Compare data centers side by side | ODC Matrix",
-    "Compare up to four data centers and AI campuses side by side—power, H100e compute, cost, water, footprint, operator, and grid mix—with shareable links and CSV.");
+    "Compare up to four data centers or AI campuses side by side: power, AI computing, cost, water, footprint and electricity mix. Share the link or save a CSV.");
 
   await upsertPage("models", "AI models", [nb("html", { html:
     '<p class="dc-kicker">The AI hub · Data</p><h1>AI models</h1><p class="dc-lead">Every notable AI model since 1950 that Epoch AI tracks, placed by how much computation it took to train. The upward sweep is why AI needs ever larger data centers.</p><div class="ai-models"></div>' +
-    guideHtml("What training compute means physically", [
-      ["Reading the FLOP curve", "Standard pretraining compute scales roughly as 6 × parameters × tokens, turning directly into GPU-months, rack power density, and megawatt-hours of electricity."],
-      ["Why campuses keep growing", "Since 2010, frontier training compute has grown roughly 4–5× per year, driving dedicated campuses built around liquid cooling and synchronous high-speed fabrics."],
-      ["Training vs. inference", "One-time training runs dominate headlines, while serving daily user prompts and reasoning models consumes a rapidly rising share of continuous fleet power."],
+    guideHtml("What training compute means", [
+      ["Why the curve climbs", "A FLOP is one calculation. As a rule of thumb, training takes about six of them for every parameter and every token of text, so larger models trained on more text need far more computing."],
+      ["What it means for buildings", "In Epoch AI’s data, the computing behind the largest models has grown nearly fivefold a year since 2018. That is why whole campuses are now built for AI."],
+      ["Training is only the start", "A model is trained once. Answering questions goes on every day, and it takes a growing share of the world’s AI chips."],
     ], [["How AI is trained", "learn-training.html"], ["Training vs. answering", "learn-answering.html"], ["Energy per answer", "learn-energy-per-answer.html"], ["Calculators", "calculators.html"]]) })],
     "AI models: training compute, chips and cost | ODC Matrix",
-    "Explore notable AI models since 1950 from Epoch AI with training FLOPs, parameter counts, chips, cost estimates, and the physical power behind frontier scaling.");
+    "Every notable AI model since 1950 on one chart, from Epoch AI: how much computing each took to train, its size, its chips and what it cost.");
 
   await upsertPage("chips", "AI chips", [nb("html", { html:
     '<p class="dc-kicker">The AI hub · Data</p><h1>AI chips</h1><p class="dc-lead">The accelerators that train and run AI, by speed, memory, power and launch price. Read <a href="learn-chips.html">AI chips, explained</a> for what the numbers mean.</p><div class="ai-chips"></div>' +
-    guideHtml("Three specs that drive hall design", [
-      ["Tensor throughput (FP8/BF16)", "Higher matrix compute per watt dictates how many H100-equivalents fit inside a fixed utility interconnection and power envelope."],
-      ["HBM memory & bandwidth", "Model size and serving speed hinge on high-bandwidth memory capacity and TB/s transfer rates across chip-to-chip links inside each rack."],
-      ["Thermal envelope (TDP)", "Rising chip and rack power pushes operators past air cooling limits into direct-to-chip cold plates, coolant distribution units (CDUs), and rear-door exchangers."],
+    guideHtml("Three numbers to look for", [
+      ["Speed", "How many calculations a chip does each second. Chips run faster on shorter numbers (FP8) than on longer ones (BF16), so compare them at the same precision."],
+      ["Memory", "A model has to fit in the fast memory beside the chips. How much there is, and how quickly it can be read, often matters more than raw speed."],
+      ["Heat", "Nearly every watt a chip draws turns into heat. NVIDIA’s and AMD’s top chips draw 1,000 watts or more, too much for air alone in a full rack, so many are cooled with liquid."],
     ], [["AI chips, explained", "learn-chips.html"], ["Inside a data center", "inside.html"], ["Field guide", "field-guide.html"], ["3D Campus Builder", "campus-3d.html"]]) })],
     "AI chips compared: speed, memory, power and price | ODC Matrix",
-    "Compare NVIDIA, Google, AMD, Amazon, and Huawei AI accelerators by FP8/BF16 throughput, HBM memory bandwidth, TDP thermal draw, and launch price.");
+    "Compare AI chips from NVIDIA, Google, AMD, Amazon and Huawei by speed, memory, power use and launch price, and see what each number means.");
 
   await upsertPage("compute", "Who owns the compute", [nb("html", { html:
     '<p class="dc-kicker">The AI hub · Data</p><h1>Who owns the AI compute</h1><p class="dc-lead">How much AI computing power the largest companies own, how many AI chips each designer has sold, and which countries import them.</p><div class="ai-compute"></div>' +
-    guideHtml("How global AI compute is tracked", [
-      ["H100-equivalent yardstick", "Fleets spanning different chip generations are normalized into NVIDIA H100-equivalents so owners, clouds, and countries can be compared on one scale."],
-      ["Supply-chain constraints", "Realized capacity depends on leading-edge foundry wafers, advanced packaging (CoWoS), HBM stacks, high-voltage transformers, and grid interconnection queues."],
-      ["Owner vs. host location", "Companies owning compute often lease halls from colocation providers across jurisdictions, while trade and export-control rules shape where chips ship."],
+    guideHtml("How AI computing is counted", [
+      ["One yardstick", "Companies own many kinds of chips. Epoch AI converts them all into H100-equivalents, so one company’s total can be compared with another’s."],
+      ["What holds back supply", "Making the chip is only one step. Fast memory, chip packaging, transformers and grid connections can all limit how much computing comes online."],
+      ["Owning is not hosting", "Many owners rent space in someone else’s data center. The company that owns the chips may not own the building, or be in the same country."],
     ], [["AI campuses", "ai.html"], ["Companies", "companies.html"], ["AI chips", "chips.html"], ["AI models", "models.html"]]) })],
     "Who owns the world's AI chips | ODC Matrix",
-    "Track H100-equivalent AI compute owned by major clouds and labs, global chip shipments by designer, and country-level AI accelerator imports.");
+    "Which companies own the most AI computing power, how many AI chips each designer has sold, and which countries import them, with data from Epoch AI.");
 
   // 5. Canonical 8-item header + CTA and 4-column (10+9+9+7) footer
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");

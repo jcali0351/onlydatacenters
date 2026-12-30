@@ -98,7 +98,7 @@
           bars(S.operators.slice(0, 10).map(([o, n]) => [o, n, coU(o)]), S.operators[0][1]) + '<p class="dc-small">By number of sites on the map (OpenStreetMap); campuses with many buildings count once.</p>') +
         panel("cc-topics", "The news by topic, last 30 days", ["news.html", "Filter the news"], '<div class="cc-topicbox"><p class="dc-small">Loading…</p></div>') +
         panel("cc-countries", "Compare countries", ["places.html", "All places"],
-          '<div class="dc-tablewrap"><table class="dc-table cc-ctab"><thead><tr><th data-k="name">Country</th><th data-k="n" class="on">Sites ▾</th><th data-k="ai">AI campuses</th><th data-k="plan">AI power planned</th><th data-k="low">Low-carbon power</th><th data-k="co2">Grid CO₂ (g/kWh)</th></tr></thead><tbody></tbody></table></div>' +
+          '<div class="dc-tablewrap"><table class="dc-table cc-ctab"><thead><tr><th scope="col" data-k="name">Country</th><th scope="col" data-k="n" class="on">Sites ▾</th><th scope="col" data-k="ai">AI campuses</th><th scope="col" data-k="plan">AI power planned</th><th scope="col" data-k="low">Low-carbon power</th><th scope="col" data-k="co2">Grid CO₂ (g/kWh)</th></tr></thead><tbody></tbody></table></div>' +
           '<p class="dc-small">The 30 countries with the most mapped sites. Electricity: Ember via Our World in Data, latest year; low-carbon means nuclear and renewables.</p>') +
         "</div>" +
         '<p class="dc-small cc-foot">Sites © OpenStreetMap contributors (ODbL), mapped by volunteers, not verified. AI campuses: Epoch AI (CC BY 4.0). News found through GDELT and tagged automatically. <a href="sources.html">All sources</a> · <a href="methodology.html">Methodology</a></p>';

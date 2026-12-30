@@ -167,7 +167,7 @@
     box.innerHTML = '<span class="dc-layers-t">Layers</span>' +
       '<label><input type="checkbox" name="subs"> <i class="sw" style="--c:#F59E0B"></i>Substations</label>' +
       '<label><input type="checkbox" name="plants"> <i class="sw" style="--c:#F97316"></i>Power plants</label>' +
-      '<label><input type="checkbox" name="water"> <i class="sw" style="--c:linear-gradient(90deg,#16A34A,#EAB308,#DC2626)"></i>Colour sites by water stress</label>' +
+      '<label><input type="checkbox" name="water"> <i class="sw" style="--c:linear-gradient(90deg,#16A34A,#EAB308,#DC2626)"></i>Color sites by water stress</label>' +
       '<div class="dc-layers-key" hidden></div>';
     host.insertBefore(box, host.querySelector(".dc-mapbox"));
     const groups = { subs: L.layerGroup(), plants: L.layerGroup() }, key = $(".dc-layers-key", box);
@@ -276,7 +276,7 @@
           return;
         }
         out.innerHTML = '<p class="dc-small">' + fmt(list.length) + (list.length === 1 ? " site" : " sites") + "</p>" +
-          '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (sort.k === c ? "on" : "") + '">' + t + (sort.k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
+          '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th scope="col" data-k="' + c + '" class="' + (sort.k === c ? "on" : "") + '">' + t + (sort.k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
           list.slice(0, shown).map((r) => "<tr><td>" + (r.ai ? '<i class="dc-tag ai">AI</i> ' : "") + '<a href="' + siteUrl(r.id) + '">' + esc(r.name) + "</a></td><td>" + esc(r.op || "—") + "</td><td>" + whereCell(r) +
             "</td><td>" + (mw(r.mw) || area(r.area) || "—") + "</td><td>" + esc(r.status) + "</td></tr>").join("") + "</tbody></table></div>" +
           (list.length > shown ? '<button type="button" class="dc-more">Show more (' + fmt(list.length - shown) + " left)</button>" : "");
@@ -307,7 +307,7 @@
     epochr: ["Epoch AI", "Reported by Epoch AI from company announcements, filings and news"], geo: ["Location data", "Worked out from the site's coordinates (Census, OpenStreetMap)"] };
   function row(label, value, note, src) {
     const b = src && SRCB[src] ? ' <span class="dc-src dc-src-' + src + '" title="' + SRCB[src][1] + '">' + SRCB[src][0] + "</span>" : "";
-    return value ? "<tr><th>" + label + "</th><td>" + value + b + (note ? '<small>' + note + "</small>" : "") + "</td></tr>" : "";
+    return value ? "<tr><th scope=row>" + label + "</th><td>" + value + b + (note ? '<small>' + note + "</small>" : "") + "</td></tr>" : "";
   }
   const who = (list) => (list || []).map((o) => esc(o.name) + (o.confidence ? ' <i class="dc-conf ' + esc(o.confidence) + '">' + (CONF[o.confidence] || esc(o.confidence)) + "</i>" : "")).join(", ");
   function chart(tl) {
@@ -364,7 +364,7 @@
         const homes = (v) => v ? "about " + fmt(Math.round(v * 1000 / HOME_KW / 1000) * 1000) + " U.S. homes' average use" : "";
         // ---- the specification table: the same fields for every site; what our sources don't report says so, never a guess
         const NIS = '<span class="fp-nis">Not in our sources</span>';
-        const spec = (label, value, note, src) => "<tr><th>" + label + "</th><td>" + (value || NIS) + (value && src && SRCB[src] ? ' <span class="dc-src dc-src-' + src + '" title="' + SRCB[src][1] + '">' + SRCB[src][0] + "</span>" : "") + (note ? "<small>" + note + "</small>" : "") + "</td></tr>";
+        const spec = (label, value, note, src) => "<tr><th scope=row>" + label + "</th><td>" + (value || NIS) + (value && src && SRCB[src] ? ' <span class="dc-src dc-src-' + src + '" title="' + SRCB[src][1] + '">' + SRCB[src][0] + "</span>" : "") + (note ? "<small>" + note + "</small>" : "") + "</td></tr>";
         const oid = (s.osm && s.osm[0]) || (/^[nwr]\d+$/.test(r.id) ? r.id : "");
         const fid = "ODC-" + String(oid || r.id).toUpperCase();
         const opHtml = r.op ? (companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op)) : "";
@@ -388,7 +388,7 @@
           spec("Buildings mapped", s.buildings ? fmt(s.buildings) : "", "", "osm") + spec("Floors", esc(s.levels || ""), "", "osm") +
           spec("Cooling technology", "") + spec("Power redundancy", "", "N, N+1, 2N: see the uptime tiers calculator.") + spec("Certifications", "", "Uptime Institute tiers, LEED and the like.") +
           spec("Water use", e && e.water_mgd ? fmt(e.water_mgd, 2) + " million gallons a day" : "", e && e.water_mgd ? "About " + fmt(e.water_mgd * 1e6 / 660000, 1) + " Olympic swimming pools a day." : "", "epoch") +
-          spec("Network connectivity", "", "Carriers and fibre routes into the site.") +
+          spec("Network connectivity", "", "Carriers and fiber routes into the site.") +
           spec("Address", s.address ? esc(s.address) + (s.city ? ", " + esc(s.city) : "") + (s.postcode ? " " + esc(s.postcode) : "") : "", "", "osm") +
           spec("Coordinates", '<span class="fp-ll">' + r.lat.toFixed(5) + ", " + r.lon.toFixed(5) + "</span>", esc(prec) + ".", "osm") +
           spec("Website", s.website ? '<a href="' + esc(s.website) + '" rel="nofollow noopener" target="_blank">' + esc(s.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : "", "", "osm");
@@ -419,7 +419,7 @@
         if (s.wikidata) srcs.push('<a href="https://www.wikidata.org/wiki/' + esc(s.wikidata) + '" target="_blank" rel="noopener">Wikidata ' + esc(s.wikidata) + "</a>");
         // ---- evidence: where each kind of fact comes from and how far to trust it
         const ev = (f, src, how, conf, c) => '<tr><th scope="row">' + f + '</th><td data-l="Source">' + src + '</td><td data-l="How it is known">' + how + '</td><td data-l="Confidence"><i class="fp-conf ' + c + '">' + conf + "</i></td></tr>";
-        const evid = '<div class="dc-tablewrap"><table class="dc-table fp-evid"><thead><tr><th>Facts</th><th>Source</th><th>How it is known</th><th>Confidence</th></tr></thead><tbody>' +
+        const evid = '<div class="dc-tablewrap"><table class="dc-table fp-evid"><thead><tr><th scope=\"col\">Facts</th><th scope=\"col\">Source</th><th scope=\"col\">How it is known</th><th scope=\"col\">Confidence</th></tr></thead><tbody>' +
           ev("Name, operator, address, outline", "OpenStreetMap", "Mapped by volunteers from aerial images, signs and public records", "As mapped", "mid") +
           ev("Location", "OpenStreetMap" + (r.approx ? " / Epoch AI" : ""), esc(prec), r.approx ? "Approximate" : "High", r.approx ? "low" : "high") +
           ev("Status", e ? "Epoch AI" : "OpenStreetMap", e ? "Reported from permits, filings and satellite images" : "As mapped; may lag what is on the ground", e ? "Reported" : "As mapped", "mid") +
@@ -447,7 +447,7 @@
           '<h2 id="specs">Specifications</h2><p class="dc-small">The same fields for every site. <span class="fp-nis">Not in our sources</span> means no public source we use reports it; it may be published elsewhere. IT power, facility power and the utility connection are different things and are kept apart.</p>' +
           '<table class="dc-facts fp-specs">' + specs + "</table>" +
           '<h2 id="location">Location and map</h2><div class="fp-mapwrap"><div class="dc-minimap fp-map"></div></div>' +
-          '<p class="fp-mapnote dc-small">' + esc(prec) + ". Blue: other data centers · amber: substations · coloured: power plants by source. " +
+          '<p class="fp-mapnote dc-small">' + esc(prec) + ". Blue: other data centers · amber: substations · colored: power plants by source. " +
           '<a href="https://www.openstreetmap.org/?mlat=' + r.lat + "&mlon=" + r.lon + '#map=16/' + r.lat + "/" + r.lon + '" target="_blank" rel="noopener">OpenStreetMap</a></p>' +
           infra(cx, near) +
           (near.length ? '<h3 id="nearby">Other data centers nearby</h3><ul class="dc-near">' + near.map(([x, d]) => '<li><a href="' + siteUrl(x.id) + '">' + esc(x.name) + "</a><span>" + esc(x.op || "") + " · " + fmt(d, d < 10 ? 1 : 0) + " km (" + fmt(d / 1.609, d < 16 ? 1 : 0) + " mi)</span></li>").join("") + "</ul>" : "") +
@@ -492,12 +492,12 @@
       sb ? c(fmt(sb.within_10km || 1), "substations of 60 kV+ within 10 km", "nearest " + fmt(sb.km, 1) + " km, " + sb.kv + " kV" + (sb.hv_10km ? " · " + fmt(sb.hv_10km) + " at high voltage" : "")) : c("—", "substations", "none mapped nearby"),
       pl ? c(fmt(pl.count), "power plants within 50 km", "about " + mw(pl.mw) + " in all") : c("—", "power plants", "none mapped within 50 km"),
       t ? c(fmt(t.km, 1) + " km", "to " + esc(t.name), t.pop ? "population " + fmt(t.pop) : "") : "",
-      c("—", "fibre routes", "no reliable open map of fibre")].join("");
+      c("—", "fiber routes", "no reliable open map of fiber")].join("");
     return '<h3 id="infrastructure">Nearby infrastructure</h3><div class="fp-infra">' + cells + '</div><p class="dc-small">From OpenStreetMap, as mapped. Being near a substation or power plant does not mean the site is connected to it.</p>';
   }
   function powerHtml(r, e, G) {
     const rows = [];
-    const rw = (k, v, tag) => rows.push("<tr><th>" + k + "</th><td>" + (v || '<span class="fp-nis">Not in our sources</span>') + (v && tag ? ' <span class="dc-src dc-src-' + tag + '">' + SRCB[tag][0] + "</span>" : "") + "</td></tr>");
+    const rw = (k, v, tag) => rows.push("<tr><th scope=row>" + k + "</th><td>" + (v || '<span class="fp-nis">Not in our sources</span>') + (v && tag ? ' <span class="dc-src dc-src-' + tag + '">' + SRCB[tag][0] + "</span>" : "") + "</td></tr>");
     rw("IT power today", e && e.it_power_mw ? mw(e.it_power_mw) : "", "epoch");
     rw("Facility power today", e && e.power_mw ? mw(e.power_mw) : "", "epoch");
     rw("Facility power when finished", e && e.power_mw_planned ? mw(e.power_mw_planned) : "", "epoch");
@@ -513,7 +513,7 @@
   }
   function ownHtml(r, e, sameOp, D) {
     const rows = [];
-    const rw = (k, v, tag) => rows.push("<tr><th>" + k + "</th><td>" + (v || '<span class="fp-nis">Not in our sources</span>') + (v && tag ? ' <span class="dc-src dc-src-' + tag + '">' + SRCB[tag][0] + "</span>" : "") + "</td></tr>");
+    const rw = (k, v, tag) => rows.push("<tr><th scope=row>" + k + "</th><td>" + (v || '<span class="fp-nis">Not in our sources</span>') + (v && tag ? ' <span class="dc-src dc-src-' + tag + '">' + SRCB[tag][0] + "</span>" : "") + "</td></tr>");
     rw("Operator", r.op ? (companyUrl(r.op) ? '<a href="' + companyUrl(r.op) + '">' + esc(r.op) + "</a>" : esc(r.op)) : "", "osm");
     rw("Owner", e ? who(e.owner) : "", "epochr"); rw("Used by", e ? who(e.users) : "", "epochr");
     rw("Investors", e && e.investors && e.investors.length ? who(e.investors) : "", "epochr");
@@ -648,7 +648,7 @@
       function draw() {
         const k = sort.k, val = (e) => k === "owner" ? owner(e).toLowerCase() : typeof e[k] === "string" ? e[k].toLowerCase() : e[k] || 0;
         const list = ai.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
-        tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
+        tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + COLS.map(([c, t]) => '<th scope="col" data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
           list.map((e) => "<tr><td>" + (idOf[e.name] ? '<a href="' + siteUrl(idOf[e.name]) + '">' + esc(e.name) + "</a>" : esc(e.name)) + "</td><td>" + esc(owner(e)) + "</td><td>" + esc(e.country) + "</td><td>" + esc(e.status) +
             "</td><td>" + (mw(e.power_mw) || "—") + "</td><td>" + (mw(e.power_mw_planned) || "—") + "</td><td>" + (e.h100e ? fmt(Math.round(e.h100e / 1000)) + "k" : "—") + "</td><td>" + (e.capex_busd_planned ? "$" + fmt(e.capex_busd_planned, 1) + "B" : "—") + "</td></tr>").join("") +
           "</tbody></table></div>";

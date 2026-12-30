@@ -50,7 +50,7 @@
     '<p class="dc-kicker">Updated daily</p><h1>Data center news</h1><p class="dc-lead">Headlines about data centers from around the world, sorted by what they are about: approvals, votes and hearings, opposition, pauses, power, water and new projects. Filter by U.S. state or company.</p><div class="dc-news"></div>',
     "Data center news: approvals, votes, power and water", "Daily data center headlines tagged by topic, state and company: approvals, local votes, moratoriums, power deals, water and new projects.");
   await page("projects", "Proposed projects",
-    '<p class="dc-kicker">Updated daily</p><h1>Proposed data center projects</h1><p class="dc-lead">Where data centers are being proposed, debated, approved or paused across the United States, county by county, gathered from the news. Each place shows the companies, investment, power and land the headlines name, and the headlines themselves.</p><div class="dc-projects"></div>',
+    '<p class="dc-kicker">Updated daily</p><h1>Proposed data center projects</h1><p class="dc-lead">Where data centers are being proposed, debated, approved or paused across the United States, county by county, gathered from the news. Each place shows the companies, investment, power and land the headlines name, and the headlines themselves.</p><h2>By place</h2><div class="dc-projects"></div>',
     "Proposed data center projects in the U.S., county by county", "A daily map of proposed U.S. data center projects: approvals, votes, moratoriums and opposition by county, with the investment, power and acreage named in the news.");
   say("pages: pipeline, news, projects");
 

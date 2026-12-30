@@ -107,7 +107,7 @@
       host.innerHTML = '<form class="dc-filters"><label class="dc-f-q"><span>Search</span><input type="search" name="q" placeholder="Campus, owner or place"></label>' +
         '<label><span>Country</span><select name="cc"><option value="">All</option>' + countries.map((c) => "<option>" + esc(c) + "</option>").join("") + "</select></label>" +
         '<label><span>Sort</span><select name="so"><option value="change">Most changed</option><option value="mw">Most power when finished</option><option value="new">Newest picture</option><option value="name">Name</option></select></label></form>' +
-        '<div class="dc-satgrid"></div><p class="dc-small">' + all.length + " campuses with an exact address. " + CREDIT + " Pictures are picked automatically: the clearest day of each year to 2023, then of each half year, checked for cloud over the campus itself; a few may still show haze or seasonal colour. New pictures are added every month" + (j.updated ? " (last " + esc(j.updated) + ")" : "") + ".</p>";
+        '<div class="dc-satgrid"></div><p class="dc-small">' + all.length + " campuses with an exact address. " + CREDIT + " Pictures are picked automatically: the clearest day of each year to 2023, then of each half year, checked for cloud over the campus itself; a few may still show haze or seasonal color. New pictures are added every month" + (j.updated ? " (last " + esc(j.updated) + ")" : "") + ".</p>";
       const f = $("form", host), grid = $(".dc-satgrid", host);
       function draw() {
         const q = f.q.value.trim().toLowerCase(), cc = f.cc.value, so = f.so.value;

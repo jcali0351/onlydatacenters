@@ -90,7 +90,7 @@
       }
       function open(m) {
         card.hidden = false;
-        const fact = (k, v) => v && v !== "—" ? "<tr><th>" + k + "</th><td>" + v + "</td></tr>" : "";
+        const fact = (k, v) => v && v !== "—" ? "<tr><th scope=row>" + k + "</th><td>" + v + "</td></tr>" : "";
         card.innerHTML = '<button type="button" class="ai-x" aria-label="Close">×</button><p class="dc-kicker">' + esc(m.domain || "AI model") + (m.frontier ? ' · <i class="dc-tag ai">Frontier</i>' : "") + "</p><h3>" + esc(m.name) + "</h3>" +
           '<table class="dc-facts">' + fact("Made by", esc(m.org) + (m.country ? " (" + esc(m.country) + ")" : "")) + fact("Published", esc(m.date)) + fact("Task", esc(m.task)) +
           fact("Training compute", m.compute ? sup(m.compute) + " FLOP" : "") + fact("Parameters", m.params ? big(m.params) : "") + fact("Training data", m.data ? big(m.data) + " data points (usually words or tokens)" : "") +
@@ -104,7 +104,7 @@
         const k = sort.k, val = (m) => m[k] == null || m[k] === "" ? (typeof m[k] === "string" ? "" : -1) : typeof m[k] === "string" ? m[k].toLowerCase() : m[k];
         const L2 = list.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
         const C = [["name", "Model"], ["org", "Organization"], ["date", "Date"], ["domain", "Kind"], ["compute", "Compute (FLOP)"], ["params", "Parameters"], ["cost", "Training cost"], ["access", "Access"]];
-        tbl.innerHTML = '<p class="dc-small">' + fmt(L2.length) + ' models</p><div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + C.map(([c, t]) => '<th data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
+        tbl.innerHTML = '<p class="dc-small">' + fmt(L2.length) + ' models</p><div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + C.map(([c, t]) => '<th scope="col" data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
           L2.slice(0, shown).map((m) => '<tr><td><a href="#" data-i="' + all.indexOf(m) + '">' + esc(m.name) + "</a>" + (m.frontier ? ' <i class="dc-tag ai">F</i>' : "") + "</td><td>" + esc(m.org) + "</td><td>" + esc(m.date) + "</td><td>" + esc(m.domain) +
             "</td><td>" + sup(m.compute) + "</td><td>" + (m.params ? big(m.params) : "—") + "</td><td>" + money(m.cost) + "</td><td>" + esc(m.access || "—") + "</td></tr>").join("") +
           "</tbody></table></div>" + (L2.length > shown ? '<button type="button" class="dc-more">Show more (' + fmt(L2.length - shown) + " left)</button>" : "");
@@ -161,7 +161,7 @@
       function drawT() {
         const k = sort.k, val = (c) => c[k] == null || c[k] === "" ? (sort.dir < 0 ? -1 : "~") : typeof c[k] === "string" ? c[k].toLowerCase() : c[k];
         const L2 = all.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
-        tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + C.map(([c, t]) => '<th data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
+        tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + C.map(([c, t]) => '<th scope="col" data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
           L2.map((c) => "<tr><td>" + (c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="nofollow noopener">' + esc(c.name) + "</a>" : esc(c.name)) + "</td><td>" + esc(c.maker) + "</td><td>" + esc(c.date) +
             "</td><td>" + (c.bf16 ? fmt(c.bf16 / 1e12) : "—") + "</td><td>" + (c.fp8 ? fmt(c.fp8 / 1e12) : "—") + "</td><td>" + (c.memory ? fmt(c.memory / 1e9) + " GB" : "—") +
             "</td><td>" + (c.bandwidth ? fmt(c.bandwidth / 1e12, 1) + " TB/s" : "—") + "</td><td>" + (c.tdp ? fmt(c.tdp) + " W" : "—") + "</td><td>" + (c.nm ? fmt(c.nm) + " nm" : "—") + "</td><td>" + money(c.price) + "</td></tr>").join("") +
@@ -206,7 +206,7 @@
         "<div><b>" + esc(latest[0][0]) + "</b><span>the largest owner, with about " + fmt(latest[0][1][1] / 1e6, 1) + " million H100e</span></div></div>" +
         "<h2>Who owns the AI chips</h2><p>Each company's AI computing power, counted in H100-equivalents (the computing power of one NVIDIA H100 chip), at the end of each quarter. Includes chips each company designed itself, such as Google's TPUs and Amazon's Trainium.</p>" +
         '<div class="ai-chart">' + lines(own, oColor, "H100-equivalents owned") + "</div>" +
-        '<div class="dc-tablewrap"><table class="dc-table"><thead><tr><th>Owner</th><th>H100e (median)</th><th>Likely range</th><th>Power at full load</th><th>Chips by designer</th></tr></thead><tbody>' +
+        '<div class="dc-tablewrap"><table class="dc-table"><thead><tr><th scope="col">Owner</th><th scope="col">H100e (median)</th><th scope="col">Likely range</th><th scope="col">Power at full load</th><th scope="col">Chips by designer</th></tr></thead><tbody>' +
         latest.map(([o, p]) => "<tr><td>" + esc(o) + "</td><td>" + fmt(p[1]) + "</td><td>" + (p[2] && p[3] ? fmt(p[2]) + " – " + fmt(p[3]) : "—") + "</td><td>" + fmt(p[4]) + " MW</td><td>" +
           Object.entries(c.designers_by_owner[o] || {}).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map(([d, v]) => esc(d) + " " + Math.round(v / p[1] * 100) + "%").join(", ") + "</td></tr>").join("") + "</tbody></table></div>" +
         "<h2>Chips sold, by designer</h2><p>All AI chips each designer has shipped since the start of 2022, in H100-equivalents.</p>" +
@@ -279,9 +279,9 @@
         [1, 2010, "Azure", -2, "Microsoft Azure opens; the big three public clouds take shape"],
         [2, 1950, "Turing test", -1, "Alan Turing asks whether machines can think and proposes the imitation game"],
         [2, 1956, "AI named", 1, "The Dartmouth workshop gives artificial intelligence its name"],
-        [2, 1958, "Perceptron", -2, "Frank Rosenblatt's Mark I Perceptron learns to recognise letters"],
+        [2, 1958, "Perceptron", -2, "Frank Rosenblatt's Mark I Perceptron learns to recognize letters"],
         [2, 1974, "AI winter", -1, "Funding dries up after early promises fail: the first AI winter"],
-        [2, 1986, "Backpropagation", 1, "Rumelhart, Hinton and Williams popularise backpropagation for training neural networks"],
+        [2, 1986, "Backpropagation", 1, "Rumelhart, Hinton and Williams popularize backpropagation for training neural networks"],
         [2, 1997, "Deep Blue", -1, "IBM's Deep Blue beats world chess champion Garry Kasparov"],
         [2, 2012, "AlexNet", 1, "AlexNet, trained on two gaming GPUs, wins ImageNet and starts the deep learning era"],
         [2, 2016, "AlphaGo", -1, "AlphaGo beats Lee Sedol at Go, 4 games to 1"],
@@ -302,12 +302,12 @@
     },
     // power drawn by landmark machines and campuses, on a log scale
     "fig-power-history": () => {
-      const rows = [["ENIAC (1946)", 0.15, "one room"], ["Cray-1 (1976)", 0.115, "one machine"], ["Frontier supercomputer (2022)", 21, "one machine"], ["Colossus 2 AI campus (2026)", 1680, "today (Epoch AI)"], ["Meta Hyperion AI campus (planned)", 2786, "when finished (Epoch AI)"]];
+      const rows = [["ENIAC (1946)", 0.15, "one room"], ["Cray-1 (1976)", 0.115, "one machine"], ["Roadrunner supercomputer (2008)", 2.3, "one machine"], ["Frontier supercomputer (2022)", 21, "one machine"], ["Colossus 2 AI campus (2026)", 1680, "today (Epoch AI)"], ["Meta Hyperion AI campus (planned)", 2786, "when finished (Epoch AI)"]];
       const W = (v) => Math.max(4, (Math.log10(v) + 1) / 5 * 470);
-      return '<svg viewBox="0 0 980 300" role="img" aria-label="Power drawn by landmark computers and campuses">' + rows.map(([n, v, note], i) => {
+      return '<svg viewBox="0 0 980 348" role="img" aria-label="Power drawn by landmark computers and campuses">' + rows.map(([n, v, note], i) => {
         const y = 30 + i * 48, w = W(v);
-        return '<text x="300" y="' + (y + 17) + '" class="rl">' + n + '</text><rect x="312" y="' + y + '" width="' + w.toFixed(0) + '" height="26" rx="4" class="' + (i >= 3 ? "rb hot" : "rb") + '"/><text x="' + (322 + w) + '" y="' + (y + 18) + '" class="rv">' + (v >= 1000 ? (v / 1000).toFixed(2).replace(/0$/, "") + " GW" : v >= 1 ? v + " MW" : Math.round(v * 1000) + " kW") + ' <tspan class="rn">' + note + "</tspan></text>";
-      }).join("") + '<text x="490" y="290" class="cap">Power on a log scale: each step is ten times more. From one room of vacuum tubes to campuses that draw as much as a city.</text></svg>';
+        return '<text x="300" y="' + (y + 17) + '" class="rl">' + n + '</text><rect x="312" y="' + y + '" width="' + w.toFixed(0) + '" height="26" rx="4" class="' + (i >= 4 ? "rb hot" : "rb") + '"/><text x="' + (322 + w) + '" y="' + (y + 18) + '" class="rv">' + (v >= 1000 ? (v / 1000).toFixed(2).replace(/0$/, "") + " GW" : v >= 1 ? v + " MW" : Math.round(v * 1000) + " kW") + ' <tspan class="rn">' + note + "</tspan></text>";
+      }).join("") + '<text x="490" y="338" class="cap">Power on a log scale: each step is ten times more. From one room of vacuum tubes to campuses that draw as much as a city.</text></svg>';
     },
   };
   function figs() { $$(".dc-fig").forEach((h) => { const k = [...h.classList].find((c) => FIG[c]); if (k && !h.firstChild) h.innerHTML = FIG[k](); }); }

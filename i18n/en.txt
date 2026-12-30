@@ -79,7 +79,7 @@ Inside ODC Matrix
 The # largest AI data centers on Earth: # GW running today and # GW when they are finished, with their chips, owners, costs and how they were built.
 See the AI campuses
 The directory
-Search every site by name, company or place, and filter by country, operator and status. Each site has its own record with its size, power, neighbours and sources.
+Search every site by name, company or place, and filter by country, operator and status. Each site has its own record with its size, power, neighbors and sources.
 Open the directory
 By place
 Data centers by country, by U.S. state and by county, with the biggest operators in each and every site on a map.
@@ -126,7 +126,7 @@ Location approximate (town)
 Layers
 Substations
 Power plants
-Colour sites by water stress
+Color sites by water stress
 Plants by source:
 Water stress (WRI Aqueduct):
 Low
@@ -194,7 +194,7 @@ Every site
 residents
 Why it's built here
 Climate and free cooling
-Fibre and the internet
+Fiber and the internet
 The power grid
 // ---- a site's record
 Also known as
@@ -429,9 +429,9 @@ Downtime a year
 Redundancy
 What it means
 The speed of light: how fast can data travel?
-Pick two internet hubs to see the hard physical limit on a round trip through fibre, and what real connections take.
+Pick two internet hubs to see the hard physical limit on a round trip through fiber, and what real connections take.
 round trip at the speed of light in a vacuum
-the physical limit through glass fibre, on a perfectly straight cable
+the physical limit through glass fiber, on a perfectly straight cable
 a typical real round trip (ping)
 What your AI use draws
 Electricity and water for everyday text prompts, using only the figures AI companies have published themselves.
@@ -445,7 +445,7 @@ A whole facility: power, water and carbon
 The yearly electricity, power bill, cooling water and CO₂ of a data center from its size, efficiency (PUE), water use (WUE) and the grid it runs on.
 IT capacity (MW)
 Average use of that capacity (%)
-Water (litres per IT kWh, WUE)
+Water (liters per IT kWh, WUE)
 Grid
 kg CO₂ per kWh
 average draw from the grid (IT × PUE)
@@ -498,7 +498,7 @@ $# million
 # days
 # hours
 Credits
-Credits and licences
+Credits and licenses
 // ---- hero deck (ODC Matrix)
 An open intelligence platform and #D engineering studio mapping where the internet, cloud, and AI physically run: # data centers across # countries and # frontier AI megacampuses (# GW operating, # GW planned), each linked to nearby substations, power plants, grid rates, water stress, satellite imagery, SEC capex filings, and daily county zoning news. Track the global buildout in the live Command Center and GW pipeline, run power and cooling calculators, or step inside our #D Campus Studio to generate a megawatt facility, rack liquid-cooled AI servers and power rails in the hall, and work live shifts in Play Engineer.
 Built for
@@ -520,3 +520,8 @@ Copy comparison link
 Download CSV
 Save to my comparison
 Viewing a shared comparison.
+// ---- headings on the guides
+Step by step
+The collection
+Pick something you use
+The jobs

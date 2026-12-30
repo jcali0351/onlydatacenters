@@ -2,13 +2,13 @@
  "photos": {
   "cern-hall": {
    "file": "Cern datacenter.jpg",
-   "alt": "Rows of server racks in CERN's computer centre",
-   "caption": "The data hall at CERN's computer centre near Geneva"
+   "alt": "Rows of server racks in CERN's computer center",
+   "caption": "The data hall at CERN's computer center near Geneva"
   },
   "cern-aisle": {
    "file": "CERN Computer Center 02.jpg",
    "alt": "A long aisle between server racks at CERN",
-   "caption": "An aisle in CERN's computer centre: each cabinet is a rack of servers"
+   "caption": "An aisle in CERN's computer center: each cabinet is a rack of servers"
   },
   "cern-cold": {
    "file": "CERN Computer Center 07.jpg",
@@ -97,7 +97,7 @@
   },
   "lulea": {
    "file": "Lulea Facebook datacenter building.jpg",
-   "alt": "A large grey data center building in northern Sweden",
+   "alt": "A large gray data center building in northern Sweden",
    "caption": "Meta's data center at Luleå, Sweden, where the cold air does much of the cooling"
   },
   "ms-staffanstorp": {
@@ -172,7 +172,7 @@
   },
   "tpu-v4": {
    "file": "TPU v4 (cropped).png",
-   "alt": "A Google TPU v4 board with coloured cooling tubes",
+   "alt": "A Google TPU v4 board with colored cooling tubes",
    "caption": "A Google TPU v4 board with its liquid cooling loops"
   },
   "wafer": {
@@ -293,7 +293,7 @@
   "perceptron": {
    "file": "330-PSA-80-60 (USN 710739) (20897323365).jpg",
    "alt": "A researcher adjusting the Mark I Perceptron's camera",
-   "caption": "The Mark I Perceptron, a machine that learned to recognise letters, announced by the U.S. Navy in 1958"
+   "caption": "The Mark I Perceptron, a machine that learned to recognize letters, announced by the U.S. Navy in 1958"
   },
   "deepblue": {
    "file": "Say hello to Deep Blue (2586059148).jpg",

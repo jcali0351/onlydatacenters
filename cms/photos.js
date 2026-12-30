@@ -3,7 +3,7 @@
    data/photo_picks.json): each page lists where its photos go, either "top" (under the title and lead) or after the first
    paragraph that follows a heading with that text; site records get theirs under the title (dc:record from dc.js).
    Site records without hand-picked photos get the ones tools/site_photos.py found for that site (dc/site_photos.json).
-   Every photo carries its author, licence and a link to its Commons page. */
+   Every photo carries its author, license and a link to its Commons page. */
 (function () {
   "use strict";
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];

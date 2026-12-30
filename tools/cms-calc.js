@@ -50,11 +50,11 @@
     if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("calculators", "Calculators",
-    '<p class="dc-kicker">The AI hub · Tools</p><h1>Data center calculators</h1><p class="dc-lead">Work out what a data center draws: the power bill for your racks, how many GPUs a model needs, what uptime tiers really promise, and what your own AI use adds up to. Every figure shows its assumption.</p>' +
+    '<p class="dc-kicker">The AI hub · Tools</p><h1>Data center calculators</h1><p class="dc-lead">What would a month of power cost for ten racks? How many GPUs does an AI model need? Pick a calculator, change the numbers and see the answer, with the assumptions behind it.</p>' +
     '<h2>Colocation power and cost</h2><p>Your racks, how hard they run, how efficient the building is (PUE) and the local price of power: the monthly and yearly bill, and how much of it goes to cooling rather than computing.</p><div class="dc-calc-colo"></div>' +
     '<h2>GPU cluster sizer</h2><p>How many GPUs, servers, racks and kilowatts it takes just to hold an AI model in memory, to run it or to train it.</p><div class="dc-calc-gpu"></div>' +
     '<h2>Uptime tiers and redundancy</h2><p>What Tier I to Tier IV mean, how much downtime each allows, and what N, N+1 and 2N redundancy look like.</p><div class="dc-calc-tiers"></div>' +
-    '<h2>The speed of light: how fast can data travel?</h2><p>Pick two internet hubs to see the hard physical limit on a round trip through fibre, and what real connections take.</p><div class="dc-calc-latency"></div>' +
+    '<h2>The speed of light: how fast can data travel?</h2><p>Pick two internet hubs to see the hard physical limit on a round trip through fiber, and what real connections take.</p><div class="dc-calc-latency"></div>' +
     '<h2>What your AI use draws</h2><p>Electricity and water for everyday text prompts, using only the figures AI companies have published themselves.</p><div class="dc-calc-prompt"></div>',
     "Data center calculators: power cost, GPU sizing, uptime tiers, AI energy", "Free calculators: colocation power and cost with state electricity prices, GPU cluster sizing, Uptime tiers and redundancy, and the energy of AI prompts.");
   say("page: calculators");

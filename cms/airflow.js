@@ -38,7 +38,7 @@
             .map(([k, l]) => '<button type="button" data-p="' + k + '">' + l + "</button>").join("") +
         "</div>" +
       "</div>" +
-      '<div class="dc-af-stage"><canvas width="800" height="480" aria-label="Top-down view of the data hall, coloured by air temperature"></canvas>' +
+      '<div class="dc-af-stage"><canvas width="800" height="480" aria-label="Top-down view of the data hall, colored by air temperature"></canvas>' +
         '<div class="dc-af-scale"><span>15 °C</span><i></i><span>45 °C</span></div></div>' +
       '<div class="dc-af-ctl">' +
         '<label>Load per rack <b data-o="kw"></b><input type="range" data-i="kw" min="4" max="40" step="1" value="10"></label>' +

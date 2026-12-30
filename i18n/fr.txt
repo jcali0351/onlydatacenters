@@ -502,3 +502,7 @@ Copier le lien de comparaison
 Télécharger en CSV
 Enregistrer dans ma comparaison
 Affichage d'une comparaison partagée.
+Étape par étape
+La collection
+Choisissez un service que vous utilisez
+Les métiers

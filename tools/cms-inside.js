@@ -50,7 +50,7 @@
     if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, { title, blocks: [nb("html", { html })], in_menu: false, seo_title: seoTitle + " | ODC Matrix", seo_description: seoDesc });
   }
   await page("inside", "Inside a data center",
-    '<p class="dc-kicker">The AI hub · How it works</p><h1>Inside a data center</h1><p class="dc-lead">Follow the power from the high-voltage grid to the AI chips and the heat back out to the sky, see how a well-built site survives failures without dropping a single server, and find out where every megawatt goes.</p>' +
+    '<p class="dc-kicker">The AI hub · How it works</p><h1>Inside a data center</h1><p class="dc-lead">Follow the power from the high-voltage grid to the AI chips, then the heat back out to the sky. Break a few things to see how a well-built site keeps its servers running, and find out where every megawatt goes.</p>' +
     '<h2>The anatomy of an AI data center</h2><p>Ten stages, in the order power and heat pass through them. Click any stage, and switch between a plain-English and an engineer’s view.</p><div class="dc-anatomy"></div>' +
     '<h2>Fail it yourself: how sites stay up</h2><p>Serious data centers feed every server from two independent sides, A and B. Knock out utility feeds, batteries, generators or power strips and see when the server stays up, and when it finally goes down.</p><div class="dc-failsim"></div>' +
     '<h2>Move the air: hot and cold aisles</h2><p>Every watt a chip uses ends up as heat in the air, and the racks only stay cool if they breathe cold air rather than each other’s exhaust. Paint a data hall, then try the three layouts and the sliders to see why data halls are built in aisles and why the hot aisle gets walled in.</p><div class="dc-airflow"></div>' +

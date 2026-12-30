@@ -94,8 +94,8 @@
       ["Tier III", "Concurrently maintainable", 99.982, "N+1, two paths", "Any part can be taken out for maintenance without stopping the IT load. The usual target for colocation."],
       ["Tier IV", "Fault tolerant", 99.995, "2N or 2N+1", "Two fully independent systems: any single failure, planned or not, is absorbed without downtime."]];
     const down = (p) => { const m = (1 - p / 100) * 525960; return m >= 120 ? fmt(m / 60, 1) + " hours" : fmt(m, 0) + " minutes"; };
-    host.innerHTML = '<table class="dc-table dc-c-tiers"><thead><tr><th>Tier</th><th>Design</th><th>Availability</th><th>Downtime a year</th><th>Redundancy</th><th>What it means</th></tr></thead><tbody>' +
-      T.map(([t, d, p, r, w]) => "<tr><th>" + t + "</th><td>" + d + "</td><td>" + p + "%</td><td>" + down(p) + "</td><td>" + r + "</td><td>" + w + "</td></tr>").join("") + "</tbody></table>" +
+    host.innerHTML = '<table class="dc-table dc-c-tiers"><thead><tr><th scope="col">Tier</th><th scope="col">Design</th><th scope="col">Availability</th><th scope="col">Downtime a year</th><th scope="col">Redundancy</th><th scope="col">What it means</th></tr></thead><tbody>' +
+      T.map(([t, d, p, r, w]) => "<tr><th scope=row>" + t + "</th><td>" + d + "</td><td>" + p + "%</td><td>" + down(p) + "</td><td>" + r + "</td><td>" + w + "</td></tr>").join("") + "</tbody></table>" +
       '<dl class="dc-c-red"><div><dt>N</dt><dd>Exactly enough equipment to carry the load. One failure is an outage.</dd></div><div><dt>N+1</dt><dd>One spare unit beyond what the load needs (5 chillers where 4 would do).</dd></div>' +
       '<div><dt>2N</dt><dd>A complete second system: two of everything, each able to carry the whole load.</dd></div><div><dt>2N+1</dt><dd>Two complete systems plus a spare: the highest level, for the most critical sites.</dd></div></dl>' +
       '<p class="dc-small">Tier names are the Uptime Institute’s; the availability percentages are the ones commonly quoted from its original tier paper, and the downtime is what each allows over a year. Uptime certifies designs and operations today rather than a percentage, and real sites usually do better.</p>';
@@ -141,8 +141,8 @@
       const vac = 2 * km / 299792.458 * 1000, fib = 2 * km / 204190 * 1000;   // light in fibre: c / ~1.468, about 204,000 km/s
       const lo = fib * 1.3 + 2, hi = fib * (km > 6000 ? 2.3 : 1.6) + 8;   // long routes often detour far more (London-Tokyo runs via other continents)
       res.innerHTML = out([[fmt(km, 0) + " km", "straight-line distance (" + fmt(km / 1.609, 0) + " miles)"], [fmt(vac, 1) + " ms", "round trip at the speed of light in a vacuum"],
-        [fmt(fib, 1) + " ms", "the physical limit through glass fibre, on a perfectly straight cable"], [fmt(lo, 0) + "–" + fmt(hi, 0) + " ms", "a typical real round trip (ping)"]]) +
-        '<p class="dc-small">Light in optical fibre travels about 204,000 km/s, about a third slower than in a vacuum, because glass slows it (refractive index ~1.47). Real cables follow coasts, roads and sea beds, so paths run roughly 1.3–1.6 times the straight line (often twice or more between continents, where traffic detours through other hubs), and routers and switches add a few milliseconds. No network can beat the fibre limit: it is why AI training stays inside one campus and why services keep copies near their users.</p>';
+        [fmt(fib, 1) + " ms", "the physical limit through glass fiber, on a perfectly straight cable"], [fmt(lo, 0) + "–" + fmt(hi, 0) + " ms", "a typical real round trip (ping)"]]) +
+        '<p class="dc-small">Light in optical fiber travels about 204,000 km/s, about a third slower than in a vacuum, because glass slows it (refractive index ~1.47). Real cables follow coasts, roads and sea beds, so paths run roughly 1.3–1.6 times the straight line (often twice or more between continents, where traffic detours through other hubs), and routers and switches add a few milliseconds. No network can beat the fiber limit: it is why AI training stays inside one campus and why services keep copies near their users.</p>';
     }
     wire(host, "latency", f, res, draw);
   }
@@ -187,7 +187,7 @@
       field("util", "Average use of that capacity (%)", num("util", 80, 5, 100, 1)) +
       field("pue", "PUE", num("pue", 1.3, 1.02, 3, 0.01), "1.1 hyperscale best, 1.5 typical, 2.0 older buildings") +
       field("price", "¢ per kWh", num("price", 8, 1, 60, 0.1), "U.S. industrial average about 8¢ (EIA)") +
-      field("wue", "Water (litres per IT kWh, WUE)", num("wue", 1.8, 0, 5, 0.05), "0 for dry or closed-loop cooling; about 1.8 an often-quoted industry average") +
+      field("wue", "Water (liters per IT kWh, WUE)", num("wue", 1.8, 0, 5, 0.05), "0 for dry or closed-loop cooling; about 1.8 an often-quoted industry average") +
       field("co2", "Grid", sel("co2", GRID_CO2, "0.37")) + field("co2x", "kg CO₂ per kWh", num("co2x", 0.37, 0, 1.5, 0.01)) + '</form><div class="dc-c-res"></div>';
     const f = $("form", host), res = $(".dc-c-res", host);
     function draw() {

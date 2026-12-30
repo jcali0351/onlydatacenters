@@ -20,14 +20,16 @@ PAGES=[[row[0],'/sim/'+key] for key,row in STUDIES.items() if key!='grid-cascade
 @lru_cache(maxsize=2)
 def locations(root):
     d=Path(root)
-    places=json.loads((d/'catalog.json').read_bytes())['places']
+    manifest=json.loads((d/'catalog.json').read_bytes())
+    places=manifest['places']
     current=json.loads((d/'2026/current.json').read_bytes())['file']
     buf=(d/'2026'/current).read_bytes()
     validate(buf)
     rows=[]
     for lat,lon,*_,node in NODE.iter_unpack(memoryview(buf)[32:]):
         name,town,cc=places[str(node)]
-        rows.append([node,' · '.join(x for x in [name,town,cc] if x),round(lat,5),round(lon,5)])
+        rows.append([node,' · '.join(x for x in [name,town,cc] if x),round(lat,5),round(lon,5),
+                     manifest.get('facility_ids',{}).get(str(node))])
     return sorted(rows,key=lambda r:r[1])
 
 @router.get('/api/v1/twin/sites')

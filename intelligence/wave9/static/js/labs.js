@@ -45,6 +45,7 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
    worker.onerror=()=>fail('The simulation could not start. Reload to try again.')
  }
  function fail(message){
+   if(rack){$('plot').odcThermal=null;document.dispatchEvent(new Event('odc:thermal'))}
    last=null;inspect=null;$('plot').setAttribute('aria-busy','false');$('scrub').hidden=true;
    for(const id of ['summary','plot','headline','inputs-print'])text(id,'');
    text('status',message);text('headline',message);
@@ -73,6 +74,11 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
    $('scrub').hidden=false;
    inspect=()=>{
       const pct=+$('cursor').value/1000,index=Math.round(pct*(series.length-1)),x=left+span*index/(series.length-1);
+      if(rack){
+        const [seconds,junction,coolant]=series[index];
+        $('plot').odcThermal={kw:+$('kw').value,inlet:+$('inlet').value,seconds,junction,coolant};
+        document.dispatchEvent(new Event('odc:thermal'));
+      }
       text('cursorVal',fmt(series[index][0]/(grid?1000:1),grid?3:1)+' s');
       html('probe',rows.map((_,i)=>line(x,top+i*h+25,x,top+(i+1)*h,'fg')).join('')+labels.map(([,,,color,values,scale])=>`<circle cx="${x}" cy="${scale(values[index])}" r="4" fill="var(--${color})" stroke="var(--plot)"/>`).join(''));
       html('reading',labels.map(([title,unit,n,color,values])=>`<span>${esc(title)} <b style="color:var(--${color})">${fmt(values[index],n)} ${unit}</b></span>`).join(''))
@@ -209,6 +215,7 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
    const bad=keys.find(k=>!$(k).checkValidity());
    if(bad){fail('Check '+d.fields[bad][0]+'.');return}
    const inputs=current();
+   if(rack){$('plot').odcThermal=null;document.dispatchEvent(new Event('odc:thermal'))}
    $('plot').setAttribute('aria-busy','true');text('status','Updating…');
    $('paper').disabled=$('share').disabled=true;
    timer=setTimeout(async()=>{
@@ -245,7 +252,7 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
    $('measure').disabled=true;
    try{
      const result=await fetch('/api/v1/twin/sites');if(!result.ok)throw Error();
-     siteRows=(await result.json()).map(([id,n,lat,lon])=>({label:n+' · #'+id,lat,lon}));
+     siteRows=(await result.json()).map(([id,n,lat,lon,facility])=>({facility,label:n+' · #'+id,lat,lon}));
      for(const id of ['from','to']){
        const show=()=>{
          const q=$(id).value.trim().toLowerCase();
@@ -284,5 +291,36 @@ window.ODCRegional=({$,d,field,fmt,text,html,stats,esc,link,click,copy,query,red
     html('basis-note','<a href="/tech/hardware/'+item.slug+'">Inspect part ↗</a> · '+(rack?'Rack scenario copied as a load estimate. Check chip count, power split, mass and dimensions.':'Rated reach '+fmt(item.reach)+' m. Only the rate is copied. An amplified route needs its own optical design.'));
   }
  }
- run();if(fiber)locations()
+ const ready=fiber?locations():Promise.resolve();
+ document.addEventListener('odc:workbench-load',event=>{
+   if(!fiber&&!rack)return;
+   const {gear,site,scenario}=event.detail.state;
+   event.detail.apply(async()=>{
+     const changes=[];
+     const match=d.parts?.find(item=>gear?.sku_ids?.includes(item.slug));
+     if(match&&$('reference')){
+       $('reference').value=match.slug;
+       $('reference').dispatchEvent(new Event('change'));
+       changes.push(rack?'rack estimate from '+match.name:'800 Gb/s from '+match.name);
+     }else if(rack){
+       const kw=scenario?.rack_kw??gear?.rack_kw;
+       if(kw>=40&&kw<=650){
+         if($('reference'))$('reference').value='';
+         apply({kw:Math.round(kw)});
+         changes.push('rack load '+Math.round(kw)+' kW'+(kw!==Math.round(kw)?' (rounded)':''));
+       }
+     }
+     if(fiber&&site){
+       await ready;
+       const start=siteRows.find(s=>s.facility===site.facility_id);
+       if(start){
+         $('from').value=start.label;
+         $('from').dispatchEvent(new Event('input',{bubbles:true}));
+         changes.push('start at '+site.name+' · choose a destination to calculate distance');
+       }
+     }
+     return changes.join(' · ')||(rack?'Pin one rack between 40 and 650 kW to set the load.':'Pin a site or an 800 Gb/s optical reference.');
+   });
+ });
+ run()
 };

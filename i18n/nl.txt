@@ -506,3 +506,24 @@ Stap voor stap
 De collectie
 Kies iets wat je gebruikt
 De banen
+Atlas
+Apparatuur
+Simulatoren
+Beleid
+Studio & praktijk
+Studio
+Sims
+Zoeken of rekenen
+Donker
+Licht
+Beweging: aan
+Beweging: uit
+Geluid: aan
+Geluid: uit
+Algemeen
+Techniek
+Waar het staat
+Waaruit het bestaat
+Hoe het werkt
+Wie betaalt en wie beslist
+Bouwen, werken, bespreken en citeren

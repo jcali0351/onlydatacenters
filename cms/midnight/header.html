@@ -1,8 +1,60 @@
-<div class="mx-links">
-  <a href="ai.html" title="Explore real AI campuses and their designs">Examples</a>
-  <a href="campus-3d.html#quick-start">Quick start</a>
-  <a href="tools.html">Tools</a>
-  <a href="/forum">Forum</a>
-  <a href="studio/index.html">Studio</a>
-  <a class="mx-build" href="campus-3d.html#builder">Open builder<svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+<div class="odc-busbar odc-ui" id="odc-busbar" role="banner" data-bus="@@ACTIVE@@" data-chrome="@@CHROME@@">
+  <div class="odc-rail">
+    <div class="odc-row">
+      <a class="odc-brand" aria-label="ODC Matrix home" href="/"@@HOME@@>
+        <svg aria-hidden="true" width="38" height="32" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 32V3l19 15L40 3v29l-5-3V13L21 24 7 13v16Z" stroke-width="1.8"/>
+          <path d="M5 26V9l16 12.5L37 9v17M10 29V19l11 8.5L32 19v10M10 3l11 9 11-9M14 2l7 6 7-6"/>
+          <path d="M13 31v-6l8 6 8-6v6M5 17h2m-2 4h2m28-4h2m-2 4h2"/>
+          <g fill="currentColor"><circle cx="2" cy="32" r="1.5"/><circle cx="40" cy="32" r="1.5"/><circle cx="21" cy="12" r="1.5"/></g>
+        </svg>
+        <span dir="ltr">ODC <b>MATRIX</b></span>
+      </a>
+      <button class="odc-sector" popovertarget="odc-bay-@@ACTIVE@@" aria-controls="odc-bay-@@ACTIVE@@" data-sector>
+        <i aria-hidden="true">// @@ACTIVE@@</i> <span>@@NAME@@</span> <span aria-hidden="true">⌄</span>
+      </button>
+      <nav class="odc-channels" aria-label="Switchboard">@@BUTTONS@@</nav>
+      <button class="odc-search" aria-label="Search or calculate" aria-keyshortcuts="Control+k Meta+k /" data-omni>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg>
+        <span>Search or calculate</span><kbd dir="ltr">⌘K</kbd><kbd>/</kbd>
+      </button>
+      <div class="odc-mobile-theme"></div>
+      <button class="odc-settings" popovertarget="odc-settings" aria-label="Display, language and sound" aria-controls="odc-settings">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="odc-strip">
+    <div class="odc-row">
+      <div class="odc-pulse" data-pulse="compact" aria-label="Data coverage"></div>
+      <div id="odc-controls">
+        <div class="odc-control-row">
+          <div class="odc-pair" role="group" aria-label="Reading level">
+            <button data-lens-value="public" aria-label="Public" title="Public">PUB</button>
+            <button data-lens-value="engineer" aria-label="Engineer" title="Engineer">ENG</button>
+          </div>
+          <button class="odc-theme" data-theme-switch><span>Dark</span><i aria-hidden="true"> / </i><span>Vellum</span></button>
+          @@LANGUAGE@@
+          <button data-motion-switch>Motion: On</button>
+          <button data-audio-switch>Audio: Off</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="odc-preferences" id="odc-settings" popover="auto"><div class="odc-pref-target"></div></div>
 </div>
+<nav class="odc-thumb odc-ui" aria-label="Channels">@@THUMB@@</nav>
+@@PANELS@@
+<dialog class="odc-console odc-ui" id="odc-console" aria-label="Search or calculate">
+  <form method="dialog">
+    <label for="odc-q">Omni</label>
+    <input id="odc-q" type="search" placeholder="Search or calculate" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="100" autofocus>
+    <button value="close" aria-label="Close search">Esc</button>
+  </form>
+  <div class="odc-summary" role="status"></div>
+  <div class="odc-results" id="odc-results"></div>
+  <div class="odc-console-tip"><span>Try 227 kW at 800 V</span><span>↑ ↓ &nbsp; Enter ↵</span></div>
+</dialog>
+<div class="odc-dock odc-ui" id="odc-dock" role="region" aria-label="Workbench" hidden></div>
+<div class="odc-status odc-ui" role="status" aria-live="polite"></div>

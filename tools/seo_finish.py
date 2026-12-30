@@ -7,6 +7,8 @@ The empty templates (site.html, place.html) stay out of search: each data center
 Sitemaps list exactly the pages that may be indexed and name themselves as the main address, with the day they changed.
 """
 import collections, datetime, html, json, re, sys, zipfile
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree as XML
 from pathlib import Path
 
 BASE = "https://odcmatrix.com/"
@@ -105,15 +107,30 @@ def check(path):
         names = set(z.namelist())
         listed = [u for g, _ in GROUPS for u in re.findall(r"<loc>([^<]+)</loc>", z.read(g).decode())]
         if len(listed) != len(set(listed)): bad["listed twice in the sitemaps"].append(path)
+        if "static/js/odc-busbar.js" in names:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "intelligence"))
+            from conduit import ENGINE
+            engine_map = "sitemap-intelligence.xml"
+            for index in ("sitemap.xml", "sitemap-index.xml"):
+                if BASE+engine_map not in [node.text for node in XML.fromstring(z.read(index)).iterfind(".//{*}loc")]:
+                    bad["missing intelligence index"].append(index)
+            urls = [node.text for node in XML.fromstring(z.read(engine_map)).iterfind(".//{*}loc")]
+            if sorted(urls) != sorted(BASE.rstrip("/") + p for p in ENGINE):
+                bad["intelligence sitemap mismatch"].append(engine_map)
         want, links = set(), set()
         for n in sorted(names):
             if not n.endswith(".html") or n.startswith("embed/"):
                 continue
             t = z.read(n).decode(); p = read(t); m = p["meta"]
-            # Resolve Studio's relative links against each document's folder.
-            import posixpath
-            links |= {posixpath.normpath(posixpath.join(posixpath.dirname(n),x)).lstrip("/")
-                      for x in re.findall(r'href="([\w./-]+\.html)', t)}
+            # Use the document URL and its base element, as the browser does for /jobs/.
+            base = urljoin(BASE, n)
+            root = re.search(r'<base\b[^>]*href="([^"]+)"', t, re.I)
+            if root:
+                base = urljoin(base, root[1])
+            for href in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', t):
+                target = urlsplit(urljoin(base, html.unescape(href)))
+                if target.netloc == urlsplit(BASE).netloc and target.path.endswith((".html", "/")):
+                    links.add(target.path.lstrip("/") + ("index.html" if target.path.endswith("/") else ""))
             if re.search(r'href="[^"]*(site|place)\.html\?', t): bad["links to a template address"].append(n)
             if "onlydatacenters.tenshisystems" in t: bad["names the old address"].append(n)
             if not p["open"]:
@@ -125,7 +142,7 @@ def check(path):
             T[t0.casefold()].append(n); D[d0.casefold()].append(n)
             if not 15 <= len(t0) <= 65: bad["title length"].append(n)
             if not 70 <= len(d0) <= 160: bad["description length"].append(n)
-            f = c0.replace(BASE, "", 1) or "index.html"
+            f = c0.replace(BASE, "", 1) + ("index.html" if c0.endswith("/") else "")
             if not c0.startswith(BASE) or f not in names: bad["main address leads nowhere"].append(n)
             elif f != n:
                 q = read(z.read(f).decode())
@@ -144,7 +161,7 @@ def check(path):
         if set(listed) != want: bad["sitemaps and pages differ"] += sorted(set(listed) ^ want)
         for f in sorted(links - names): bad["link leads nowhere"].append(f)
         for u in want:
-            f = u.replace(BASE, "", 1)
+            f = u.replace(BASE, "", 1) + ("index.html" if u.endswith("/") else "")
             if f and f not in links: bad["no page links to it"].append(f)
     for k, l in bad.items():
         print(f"  {k}: {len(l)}, e.g. {', '.join(l[:4])}")

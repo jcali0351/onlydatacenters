@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Two insulated conductors within a dielectric fluid</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M65 87h290v100h-290Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M84 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM124 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM164 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM204 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM244 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM284 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM324 175a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"/>
+<path pathLength="100" d="M64 69v119h292V69M51 69h26m266 0h26M121 54h18v105h-18ZM280 54h18v105h-18ZM192 34a17 17 0 1 0 34 0a17 17 0 1 0 -34 0ZM130 54V34h62m34 0h63v20"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M69 87q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0M151 100h116m-6 -4l6 4-6 4M151 112h116m-6 -4l6 4-6 4M151 124h116m-6 -4l6 4-6 4M151 136h116m-6 -4l6 4-6 4M151 148h116m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M125 63h9m-4 -4v8M285 63h9"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="209" y="38" fill="var(--svg-ink,#f1f8ff)" font-size="12">V</text>
+<text x="130" y="208" fill="var(--svg-ink,#f1f8ff)" font-size="12">ELECTRODE</text>
+<text x="290" y="208" fill="var(--svg-ink,#f1f8ff)" font-size="12">ELECTRODE</text>
+<text x="208" y="71" fill="var(--svg-aqua,#5edfff)" font-size="12">FLUID</text>
+</g>
+</svg>

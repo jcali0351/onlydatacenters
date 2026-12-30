@@ -506,3 +506,24 @@ Affichage d'une comparaison partagée.
 La collection
 Choisissez un service que vous utilisez
 Les métiers
+Atlas
+Matériel
+Simulateurs
+Charte
+Studio et terrain
+Studio
+Simul.
+Rechercher ou calculer
+Sombre
+Clair
+Animation : oui
+Animation : non
+Son : oui
+Son : non
+Public
+Ingénierie
+Où sont les sites
+Les composants
+Le fonctionnement
+Qui paie et qui décide
+Construire, travailler, discuter et citer

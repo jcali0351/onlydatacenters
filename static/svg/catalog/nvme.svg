@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Host submission queues reach remote flash drives through a storage fabric</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M176 79h70v76h-70Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M43 77h7v4h-7ZM64 77h7v4h-7ZM85 77h7v4h-7ZM106 77h7v4h-7ZM43 98h7v4h-7ZM64 98h7v4h-7ZM85 98h7v4h-7ZM106 98h7v4h-7ZM43 119h7v4h-7ZM64 119h7v4h-7ZM85 119h7v4h-7ZM106 119h7v4h-7ZM43 140h7v4h-7ZM64 140h7v4h-7ZM85 140h7v4h-7ZM106 140h7v4h-7Z"/>
+<path pathLength="100" d="M26 52h106v132h-106ZM39 73h16v13h-16ZM60 73h16v13h-16ZM81 73h16v13h-16ZM102 73h16v13h-16ZM39 94h16v13h-16ZM60 94h16v13h-16ZM81 94h16v13h-16ZM102 94h16v13h-16ZM39 115h16v13h-16ZM60 115h16v13h-16ZM81 115h16v13h-16ZM102 115h16v13h-16ZM39 136h16v13h-16ZM60 136h16v13h-16ZM81 136h16v13h-16ZM102 136h16v13h-16ZM176 79h70v76h-70ZM292 44h98v148h-98ZM298 50h86v19h-86ZM374.5 59a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM298 73h86v19h-86ZM374.5 82a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM298 96h86v19h-86ZM374.5 105a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM298 119h86v19h-86ZM374.5 129a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM298 142h86v19h-86ZM374.5 152a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM298 165h86v19h-86ZM374.5 175a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M132 97h44m-6 -4l6 4-6 4M246 97h46m-6 -4l6 4-6 4M188 104h46m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M292 138h-46m6 -4l-6 4 6 4M176 138h-44m6 -4l-6 4 6 4M234 132h-46m6 -4l-6 4 6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="80" y="37" fill="var(--svg-ink,#f1f8ff)" font-size="12">HOST QUEUES</text>
+<text x="210" y="64" fill="var(--svg-ink,#f1f8ff)" font-size="12">FABRIC</text>
+<text x="340" y="29" fill="var(--svg-ink,#f1f8ff)" font-size="12">TARGET</text>
+<text x="80" y="211" fill="var(--svg-aqua,#5edfff)" font-size="12">SUBMIT</text>
+<text x="338" y="211" fill="var(--svg-ink,#f1f8ff)" font-size="12">FLASH</text>
+<text x="210" y="180" fill="var(--svg-warm,#ffc578)" font-size="12">COMPLETE</text>
+</g>
+</svg>

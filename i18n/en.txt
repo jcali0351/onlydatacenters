@@ -525,3 +525,25 @@ Step by step
 The collection
 Pick something you use
 The jobs
+// Conduit navigation
+Atlas
+Foundry
+Simulators
+Charter
+Studio & Field
+Studio
+Sims
+Search or calculate
+Dark
+Vellum
+Motion: On
+Motion: Off
+Audio: On
+Audio: Off
+Public
+Engineer
+Where it lives
+What it’s built from
+How it behaves
+Who pays and who decides
+Build, work, discuss and cite

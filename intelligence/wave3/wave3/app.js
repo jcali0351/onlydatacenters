@@ -26,124 +26,19 @@ const download=(blob,name)=>{const a=document.createElement('a');a.href=URL.crea
 let toastTimer,refresh=()=>{};
 function notice(v){text('#toast',v);clearTimeout(toastTimer);toastTimer=setTimeout(()=>text('#toast',''),2600)}
 async function copy(value=location.href){try{await navigator.clipboard.writeText(value);notice('Copied')}catch(e){prompt('Copy this link',value)}}
-function controls(){$('#theme').setAttribute('aria-pressed',light());$('#lens').setAttribute('aria-pressed',eng());text('#theme',light()?'Light':'Dark');text('#lens',eng()?'Engineer':'Public');$('#theme').title=light()?'Use dark theme':'Invert to light';$('#lens').title=eng()?'Use public lens':'Use engineer lens'}
-on('#lens',()=>{root.lens=eng()?'public':'engineer';try{localStorage.odcLens=root.lens}catch{}controls();refresh()});
-on('#theme',()=>{root.theme=light()?'dark':'light';try{localStorage.odcTheme=root.theme}catch{}controls();refresh();$$('main canvas').forEach(c=>c.repaint?.())});
-on('#menu',()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open')));
-controls();
-const api='/api/v1/intelligence/', get=async url=>{let r=await fetch(url);if(!r.ok)throw Error('Data unavailable');return r.json()};
-let sites=[],land=[],index=[],extraSearch=[],matches=[],cursor=0;
-const where=f=>[f.city||f.town,f.state,f.cc].filter(x=>x&&x!=='Unknown').join(' · ');
-function reindex(){
- index=[...hw.map(h=>[h.name,'Hardware','/tech/hardware?id='+h.slug,h.vendor+' '+h.fabric]),
- ...cat.map(c=>[c.name,'Catalog','/tech/catalog?id='+c.slug,c.slug]),
- ...Object.entries(D.nav).map(([u,n])=>[n,'Tool',u,u]),...extraSearch,
- ...sites.map(f=>[f.name,'Facility · '+where(f),'/intel/globe?id='+enc(f.id),where(f)+' '+(f.town||'')+' '+(f.operator||'')]),
- ...Array.from(new Set(sites.map(f=>f.town).filter(Boolean))).map(t=>[t,'Metro','/tools/compare?metro='+enc(t),''])];
-}
-function search(){
- const s=val('query').toLowerCase().trim();cursor=0;
- const score=r=>r[0].toLowerCase().startsWith(s)?0:r[0].toLowerCase().includes(s)?1:2;
- matches=index.filter(r=>(!s?r[1]==='Tool':(r[0]+' '+r[3]).toLowerCase().includes(s))).sort((a,b)=>score(a)-score(b)).slice(0,30);
- put('#matches',matches.length?matches.map(([n,k,u],i)=>`<a class="${i?'':'active'}" href="${esc(u)}">${esc(n)}<small>${esc(k)}</small></a>`).join(''):'<p>No matching records</p>');
-}
-function spotlight(){$('#palette').showModal();$('#query').value='';search();$('#query').focus()}
-on('#find',spotlight);on('#query',search,'input');
-document.addEventListener('keydown',e=>{
- if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!e.target.matches('input,select,textarea'))){e.preventDefault();spotlight();return}
- if(!$('#palette').open||e.target!==$('#query')||!matches.length)return;
- if(e.key==='Enter'){e.preventDefault();location.assign(matches[cursor][2])}
- if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();cursor=(cursor+(e.key==='ArrowUp'?-1:1)+matches.length)%matches.length;$$('#matches a').forEach((a,i)=>a.classList.toggle('active',i===cursor));$('#matches .active').scrollIntoView({block:'nearest'})}
+document.addEventListener('odc:preferences',()=>{
+ refresh();
+ $$('main canvas').forEach(c=>c.repaint?.());
 });
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-
-// Count measured quantities only. The final value stays selectable and available to
-// screen readers. The transient display is aria-hidden and never drives the math.
-function instrumentReadings(){
- const selectors='.metric strong,.metric small:last-child,#pulse>span:not(:first-child),.powerPair strong,.loadLine strong,.progressCaption,#water b,#saved,.record>b,#found,#termCount,.pins .designPower,.globeTotals strong,.photoFacts strong,.photoFacts small,.catalogCount strong,.routeKey strong,.deltaValues strong,.deltaValues em,.rackQuick strong,.siteStrip strong,#energyFlow .legend>span,#frame,#pins .row small,.globeTotals .siteCount,#pathCount strong';
- const figures='.blueprint,.pairedTrack,.energyRail,.track,.histogram,.routeStrip,.catalogCount,.deltaTrack';
- const active=new Map(),formatters=new Map();
- let frame=0;
- function show(el){
-  el.classList.remove('rolling');active.delete(el)
- }
- function run(ms){
-  frame=0;
-  for(const [el,item] of active){
-   if(!el.isConnected||motion.matches||document.hidden){show(el);continue}
-   const x=Math.min(1,Math.max(0,(ms-item.time)/item.duration));
-   if(x>=1){show(el);continue}
-   const current=item.n*(1-(1-x)**3);
-   item.meter.dataset.shown=item.format.format(current);
-  }
-  if(active.size)frame=requestAnimationFrame(run)
- }
- function start(el){
-  const n=+el.dataset.reading.replaceAll(',','');
-  if(!n||!Number.isFinite(n)||motion.matches||document.hidden){show(el);return}
-  const decimals=el.dataset.reading.split('.')[1]?.length||0;
-  if(!formatters.has(decimals))formatters.set(decimals,new Intl.NumberFormat('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals}));
-  const format=formatters.get(decimals),meter=el.lastElementChild;
-  meter.dataset.shown=format.format(0);
-  el.classList.add('rolling');
-  active.set(el,{meter,format,n,time:performance.now()+35,duration:el.closest('#pulse,.record')?620:820});
-  if(!frame)frame=requestAnimationFrame(run)
- }
- const observed=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(!target.classList.contains('odcNumber')){
-    target.classList.toggle('inView',isIntersecting&&target.isConnected);
-   }else if(isIntersecting&&target.isConnected)start(target);else show(target)
-  }
- },{threshold:0});
- function prep(el){
-   if(el.closest('.odcNumber')||el.matches('.metric strong')&&/Coordinates|Operator|Grid reference|Location|Site 0/.test(el.previousElementSibling?.textContent||''))return;
-   for(const node of Array.from(el.childNodes)){
-    if(node.nodeType!==3)continue;
-    const raw=node.textContent,parts=document.createDocumentFragment();
-    let offset=0;
-    for(const m of raw.matchAll(/(?<![\w.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\dA-Za-z])/g)){
-      if(m.index>offset)parts.append(raw.slice(offset,m.index));
-      const n=document.createElement('span'),meter=document.createElement('span');
-      n.className='odcNumber';n.dataset.reading=m[0];meter.setAttribute('aria-hidden','true');
-      n.append(m[0],meter);parts.append(n);if(!motion.matches&&+m[0].replaceAll(',','')){n.classList.add('rolling');meter.dataset.shown='0'}
-      observed.observe(n);offset=m.index+m[0].length
-    }
-    if(offset){parts.append(raw.slice(offset));node.replaceWith(parts)}
-   }
- }
- function scan(el){
-  if(el.nodeType!==1||el.closest('.odcNumber'))return;
-  if(el.matches(figures))observed.observe(el);
-  el.querySelectorAll(figures).forEach(node=>observed.observe(node));
-  if(el.matches(selectors))prep(el);
-  el.querySelectorAll(selectors).forEach(prep)
- }
- function clean(el){
-  if(el.nodeType!==1||el.isConnected)return;
-  if(el.matches(figures))observed.unobserve(el);
-  el.querySelectorAll(figures).forEach(node=>observed.unobserve(node));
-  if(el.matches('.odcNumber')){observed.unobserve(el);active.delete(el)}
-  for(const n of el.querySelectorAll('.odcNumber')){observed.unobserve(n);active.delete(n)}
- }
- const updates=new MutationObserver(entries=>{
-   const groups=new Set();
-   for(const e of entries){
-    if(e.target.closest('.odcNumber'))continue;
-    for(const node of e.removedNodes)clean(node);
-    for(const node of e.addedNodes)if(node.nodeType===1)groups.add(node);else if(node.nodeType===3&&e.target.matches(selectors))groups.add(e.target)
-   }
-   for(const el of groups)if(el.isConnected)scan(el)
- });
- [$('#pulse'),app].forEach(el=>{scan(el);updates.observe(el,{childList:true,subtree:true})});
- motion.addEventListener('change',()=>{if(motion.matches)for(const el of active.keys())show(el)});
-}
-instrumentReadings();
+const api='/api/v1/intelligence/', get=async url=>{let r=await fetch(url);if(!r.ok)throw Error('Data unavailable');return r.json()};
+let sites=[],land=[];
+const where=f=>[f.city||f.town,f.state,f.cc].filter(x=>x&&x!=='Unknown').join(' · ');
+const motion=window.odcMotion || matchMedia('(prefers-reduced-motion: reduce)');
 
 function draw(el,render){
  const c=$(el),ctx=c.getContext('2d'),toggle=c.parentElement.querySelector('[data-motion]');
- let visible=false,paused=motion.matches,elapsed=0,previous=null,raf=0,begin=null;
- const update=()=>{if(toggle)toggle.textContent=paused?'Play':'Pause'};
+ let visible=false,paused=motion.matches,elapsed=0,previous=null,raf=0;
+ const update=()=>{if(toggle){toggle.textContent=paused?'Play':'Pause';toggle.disabled=motion.matches}};
  function schedule(){
    if(!raf&&visible&&!document.hidden&&c.isConnected)raf=requestAnimationFrame(paint)
  }
@@ -155,13 +50,10 @@ function draw(el,render){
      if(w&&h){
       if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
       if(!paused&&previous!=null)elapsed+=Math.min(80,ms-previous)/1000;
-      if(begin==null)begin=ms;
       previous=ms;
-      const k=motion.matches||paused?1:1-(1-Math.min(1,Math.max(0,(ms-begin)/950)))**3;
       ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle=ctx.strokeStyle=mono();
       ctx.lineWidth=1;ctx.globalAlpha=1;ctx.font='11px ui-monospace,monospace';
-      ctx.save();render(ctx,w,h,elapsed,k);ctx.restore();
-      if(k===1)c.removeAttribute('data-entering');else c.dataset.entering=''
+      ctx.save();render(ctx,w,h,elapsed,1);ctx.restore();
      }
    }
    if(!paused)schedule()
@@ -171,15 +63,15 @@ function draw(el,render){
    if(paused&&visible&&!document.hidden){if(raf)cancelAnimationFrame(raf);paint(performance.now())}
    else schedule()
  };
- c.reveal=()=>{begin=null;c.repaint()};
- c.setMotion=running=>{paused=!running;update();c.repaint()};
+ c.reveal=c.repaint;
+ c.setMotion=running=>{paused=motion.matches||!running;update();c.repaint()};
  new IntersectionObserver(([e])=>{
     visible=e.isIntersecting;
     if(visible)c.reveal()
  }).observe(c);
  document.addEventListener('visibilitychange',c.repaint);
  new ResizeObserver(c.repaint).observe(c);
- motion.addEventListener('change',e=>{if(e.matches)c.setMotion(false)});
+ motion.addEventListener('change',e=>c.setMotion(!e.matches));
  if(toggle){update();toggle.onclick=()=>c.setMotion(paused)}
 }
 function wire(c,pts,t,alpha=1,n=9,color=blue()){
@@ -190,7 +82,7 @@ function wire(c,pts,t,alpha=1,n=9,color=blue()){
  for(let i=1;i<pts.length;i++)lengths.push(lengths[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  const len=lengths.at(-1);
  if(len>0)for(let i=0;i<n;i++){
-  const d=(i*len/n+t*52)%len,j=Math.max(1,lengths.findIndex(a=>a>d));
+  const d=(i*len/n+t*len/(6*n))%len,j=Math.max(1,lengths.findIndex(a=>a>d));
   const a=pts[j-1],b=pts[j],u=(d-lengths[j-1])/(lengths[j]-lengths[j-1]||1);
   c.fillRect(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,1.8,1.8)
  }
@@ -258,7 +150,7 @@ function rack(){
  ${range('dt','Loop ΔT',3,25,10,'K')}
  <details><summary>Floor and weight</summary>${range('foot','Footprint per rack',4,30,18,'ft²',.5)}${range('weight','Loaded weight',100,8000,4000,'lb',10)}${range('limit','Floor rating',100,600,250,'lb/ft²',10)}</details></div>
  <div class="output"><div id="warning" role="status"></div>${frame('rackviz','Power / cooling circuit')}<div class="legend"><span>Power</span><span>Warm return</span><span>Cool supply</span></div><div id="results" class="metrics"></div>
- <div class="buttons"><button class="key" id="share">Copy share link</button><button id="json">JSON spec ↓</button><button id="csv">CSV spec ↓</button></div>
+ <div class="buttons"><button class="odc-pin" id="pin-rack">+ Pin to Workbench</button><button class="key" id="share">Copy share link</button><button id="json">JSON spec ↓</button><button id="csv">CSV spec ↓</button></div>
  <details><summary>Model, units and sources</summary><p id="basis"></p><p>IT = design kW × racks × load fraction. Gross = IT × PUE. Annual energy assumes 8,760 hours. PUE starts at 1.32 / 1.19 / 1.10 / 1.06 for air, door, cold plate and immersion. Climate shifts this by −0.02 / 0 / +0.06. Dry rejection adds 0.02 and hybrid adds 0.01.</p><p>Heat capture is 0 / 65 / 90 / 98%. L/min = captured kW × 60 / (4.186 × ΔT). Duty CDUs are sized at 200 kW each at full load before redundancy. Direct WUE assumptions are 1.8 / 0.04 / 0.65 L per IT kWh for wet / dry / hybrid rejection, adjusted by climate. The 45°C dry case still allows for service water. ${equivalence}</p>
  <p>DC current = watts / volts. AC is three-phase at 0.95 PF. Copper is an illustrative equal-current-density comparison against 54V, scaled from up to 200 kg at 1 MW. The 800V estimate is 200 × rack MW × (1 − 54/800). No conductor, structural or cooling design is certified. Verify actual limits with the equipment supplier and site engineer. ${src('https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory/','NVIDIA')} · <a href="/tech/catalog?id=ashrae">Water classes</a></p></details></div></div>`;
  let model={},preset;
@@ -295,6 +187,38 @@ function rack(){
  on('.controls',e=>{if(e.target.id==='hw')load();if(e.target.id==='mode')$('#kw').value=preset.modes[e.target.value];if(e.target.id==='kw'){$('#hw').value='custom';load()}calc()},'input');
  on('#json',()=>download(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}),'rack-study.json'));
  on('#csv',()=>download(new Blob(['field,value\n'+Object.entries(model).map(e=>e.join(',')).join('\n')],{type:'text/csv'}),'rack-study.csv'));
+ on('#pin-rack',()=>window.odcWorkbench?.pin('scenario',{
+  target_mw:+(num('kw')*num('racks')/1000).toFixed(6),pue:model.pue,cooling_mode:val('cool'),
+  rack_kw:num('kw'),racks:num('racks'),utilization:num('use'),climate:val('climate'),
+  rejection:val('reject'),bus:val('bus'),hw:val('hw')
+ }));
+ document.addEventListener('odc:workbench-load',event=>{
+  const {gear,scenario}=event.detail.state;
+  event.detail.apply(()=>{
+   const id=gear?.sku_ids?.find(k=>hw.some(r=>r.slug===k));
+   const n=id?gear.quantities[gear.sku_ids.indexOf(id)]:null;
+   if(id&&n>64)return 'The selected quantity exceeds 64 racks. Inputs are unchanged.';
+   if(id){
+    $('#hw').value=id;load();$('#racks').value=n;
+    if($('#mode'))$('#kw').value=preset.modes[val('mode')];
+   }else if(scenario?.rack_kw){
+    $('#hw').value=hw.some(r=>r.slug===scenario.hw)?scenario.hw:'custom';load();
+    for(const [field,value] of Object.entries({kw:scenario.rack_kw,racks:scenario.racks,use:scenario.utilization,
+          cool:scenario.cooling_mode,climate:scenario.climate,reject:scenario.rejection,bus:scenario.bus})){
+     if(value!=null)$('#'+field).value=value;
+    }
+    if($('#mode')){
+     const choice=Object.keys(preset.modes).find(k=>+preset.modes[k]===scenario.rack_kw);
+     if(choice)$('#mode').value=choice;
+     else{$('#hw').value='custom';load()}
+    }
+   }else if(gear?.rack_kw>=5&&gear.rack_kw<=1000){
+    $('#hw').value='custom';load();$('#kw').value=gear.rack_kw;$('#racks').value=1;
+   }else return 'Pin a rack or rack scenario to load a design. Site power alone cannot specify an individual rack.';
+   calc();$('#hw').dispatchEvent(new Event('change'));
+   return 'Loaded '+(preset?.name||'custom rack')+' · '+val('kw')+' kW per rack × '+val('racks');
+  });
+ });
  on('#share',()=>copy());refresh=calc;calc();
  draw('#rackviz',(c,w,h,t,k)=>{
    grid(c,w,h);
@@ -335,7 +259,7 @@ function rack(){
      c.fillStyle=blue();c.fillRect(rail,y,9,1);
      c.globalAlpha=.44;c.strokeStyle=mono();c.strokeRect(rack-half+4,y-slot*.36,half*2-8,slot*.72);c.globalAlpha=1;
      for(let j=0;j<10;j++){
-       c.globalAlpha=.18+.57*Math.pow(Math.sin(i+j*.4+t*speed),2);
+       c.globalAlpha=.18+.57*Math.pow(Math.sin(i+j*.4+t*speed*.6),2);
        c.fillRect(rack-half+7+j*(half*2-22)/10,y-1,1.5,1.5)
      }
      c.globalAlpha=1;c.fillStyle=aqua();c.fillRect(rack+half-10,y-1,2,2)
@@ -378,12 +302,13 @@ function impact(){
  <div id="customPower">${range('mw','IT design load',10,2000,300,'MW')}</div>
  ${range('util','Average utilization',1,100,80,'%')}
  ${select('type','Heat rejection',rejects)}
+ ${range('pue','Power usage effectiveness',1,5,1.18,'',.01)}
  ${select('fuel','Power source',[['grid','Grid supply'],['gas','On-site gas'],['clean','Contracted clean power']])}
  <div class="buttons"><button id="impactLink" class="key">Copy scenario</button><button id="impactCsv">CSV ↓</button></div>
  </section>
  <div class="impactOut"><div id="energyFlow" class="block"></div><div id="impact" class="metrics"></div>
  <section class="block waterBlock"><small>Cooling comparison</small><h2>Daily site water</h2><p id="waterBasis"></p><div id="water"></div><div class="waterDelta" id="saved"></div></section></div></div>
- <details class="modelMath"><summary>Show math &amp; sources</summary><p id="mathDetail"></p><p>For a fixed site rating, IT capacity equals the site rating divided by PUE. At a fixed IT load, multiply by PUE to estimate total site power. Average IT demand × 8,760 hours × PUE gives facility energy in MWh. Modeled PUE is 1.18 wet, 1.12 dry and 1.15 hybrid. The corresponding site water rates are 1.80, 0.04 and 0.65 L per kWh of IT energy. The dry model assumes a 45°C loop. Electricity generation and construction water are excluded. ${equivalence}</p>
+ <details class="modelMath"><summary>Show math &amp; sources</summary><p id="mathDetail"></p><p>For a fixed site rating, IT capacity equals the site rating divided by PUE. At a fixed IT load, multiply by PUE to estimate total site power. Average IT demand × 8,760 hours × PUE gives facility energy in MWh. Selecting a cooling option sets a default PUE of 1.18 wet, 1.12 dry or 1.15 hybrid. Adjust PUE to test other assumptions. The corresponding site water rates are 1.80, 0.04 and 0.65 L per kWh of IT energy. The dry model assumes a 45°C loop. Electricity generation and construction water are excluded. ${equivalence}</p>
  <p>Backup scale assumes 3 MW generator blocks plus one spare, with 100 m² per block before setbacks and fuel. Staffing estimates use IT capacity and the editable headcounts below. They do not predict local hiring. Grid and gas carbon factors are illustrative 400 and 500 g/kWh. Contracted clean power uses a zero contractual factor, separate from physical grid emissions.</p>
  <p>Ask the utility for a site-specific study. A grid region alone cannot tell you whether the site has a connection. ${src('https://emp.lbl.gov/queues','Berkeley Lab')} · ${src('https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers','DOE')}</p>
  ${range('jobs','Operating roles per 100 MW',0,250,40)}${range('build','Temporary construction roles per 100 MW',0,3000,500)}</details>`;
@@ -406,7 +331,7 @@ function impact(){
  function calc(){
   labels();
   const phase=val('phase'),d=facility?.capacity,custom=phase==='custom',siteBasis=phase==='buildout'||phase==='operating',factor=num('util')/100;
-  const pue={wet:1.18,dry:1.12,hybrid:1.15}[val('type')],rate={wet:1.8,dry:.04,hybrid:.65}[val('type')];
+  const pue=num('pue'),rate={wet:1.8,dry:.04,hybrid:.65}[val('type')];
   const selected=custom?num('mw'):phase==='it'?d.it_mw:phase==='operating'?d.operating_mw:d.buildout_mw;
   const v=siteBasis?selected/pue:selected,gross=siteBasis?selected:v*pue,avg=v*factor,daily=avg*24000,annual=gross*factor*8760,units=v>0?Math.ceil(gross/3)+1:0;
   $('#customPower').hidden=!custom;
@@ -423,7 +348,7 @@ function impact(){
   text('#saved',daily?fmt(daily*(1.8-.04),0)+' fewer liters per day with dry cooling than with a tower.':'No direct cooling water at zero load.');
   text('#mathDetail',powerLabel(v)+' IT × '+num('util')+'% utilization × '+pue+' PUE × 8,760 hours ≈ '+fmt(annual,0)+' MWh/year. Daily water = '+fmt(daily,0)+' IT kWh × '+rate+' L/kWh.');
   report={site:facility?.name||'Custom campus',phase,capacity_as_of:custom?'':d.as_of,site_mw:gross,it_mw:v,utilization_pct:num('util'),cooling:val('type'),pue,wue_L_kWh:rate,energy_mwh_year:annual,direct_water_l_day:water,power_supply:val('fuel'),modeled_co2_t_year:emissions,backup_units:units,temporary_jobs:Math.round(v*num('build')/100),operating_jobs:Math.round(v*num('jobs')/100)};
-  setUrl({...facility?{id:facility.id}:{},phase,...custom?{mw:num('mw')}:{},type:val('type'),fuel:val('fuel'),util:num('util'),jobs:num('jobs'),build:num('build')})
+  setUrl({...facility?{id:facility.id}:{},phase,...custom?{mw:num('mw')}:{},type:val('type'),pue,fuel:val('fuel'),util:num('util'),jobs:num('jobs'),build:num('build')})
  }
  function load(f,phase){
    facility=f;
@@ -432,9 +357,11 @@ function impact(){
  pick('nearby',f=>load(f));
  on('#custom',()=>load(null));
  on('main',e=>{if(e.target.matches('select,[type=range]'))calc()},'input');
- on('#water',e=>{const b=e.target.closest('button');if(b){$('#type').value=b.dataset.rejection;calc();$('#water [aria-pressed=true]').focus({preventScroll:true})}});
+ const defaultPue=()=>$('#pue').value={wet:1.18,dry:1.12,hybrid:1.15}[val('type')];
+ on('#type',defaultPue,'input');
+ on('#water',e=>{const b=e.target.closest('button');if(b){$('#type').value=b.dataset.rejection;defaultPue();calc();$('#water [aria-pressed=true]').focus({preventScroll:true})}});
  on('#impactLink',()=>copy());on('#impactCsv',()=>exportRows([Object.keys(report),Object.values(report)],'impact-model.csv'));
- restore(['mw','type','fuel','util','jobs','build']);
+ restore(['mw','type','fuel','util','jobs','build']);defaultPue();restore(['pue']);
  load(facility,params.get('phase')||(params.has('mw')?'custom':null));
  refresh=calc
 }
@@ -681,16 +608,13 @@ function spotter(){
 const routes={'/intel/globe':globe,'/tech/hardware':hardware,'/tech/stack':stack,'/tech/catalog':catalog,'/tools/rack-lab':rack,'/tools/compare':compare,'/tools/latency':latency,'/tools/impact':impact,'/spotter':spotter};
 async function init(){
  const dataPage=['/intel/globe','/tools/compare','/tools/latency','/tools/impact'].includes(page);
- reindex();
- const records=get(api+'globe/points?v=2').then(v=>{sites=v;reindex();if($('#palette').open)search()}).catch(()=>{notice('Facility search is temporarily unavailable.');return []});
- const pulse=get(api+'pulse').then(v=>put('#pulse',`<span>● Database pulse</span><span>${fmt(v.facilities)} sites</span><span>${v.countries} countries</span><span>${v.rated} with MW data</span>${v.skus?'<span>'+v.skus+' SKUs</span><span>'+v.vendors+' vendors</span><span>'+v.quotes+' prices</span><span>'+v.photos+' verified photo'+(v.photos===1?'':'s')+'</span>':'<span>'+v.hardware+' systems</span><span>'+v.topics+' terms</span>'}`)).catch(()=>text('#pulse','Database counts temporarily unavailable'));
  if(dataPage){
-  await records;
+  sites=await get(api+'globe/points?v=2');
   if(!sites.length)throw Error('Facility directory empty')
  }
  if(page==='/intel/globe'||page==='/tools/latency')land=await get('/wave3/land.json');
  if(!document.getElementById('foundry-view'))routes[page]();
- await Promise.all([pulse,records]);
+
 }
 init().catch(e=>{
  console.error(e);app.innerHTML='<h1>Data unavailable</h1><p>This view needs a current data feed. Try again or open the hardware index.</p><div class="buttons"><button id="retry">Reload view</button><a href="/tech/hardware">Hardware index</a></div>';on('#retry',()=>location.reload())

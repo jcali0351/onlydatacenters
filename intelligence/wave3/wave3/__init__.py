@@ -2,6 +2,7 @@
 import json,sqlite3,os
 from contextlib import closing
 from html import escape
+from conduit import engine
 from pathlib import Path
 from fastapi import APIRouter,Response
 from fastapi.responses import HTMLResponse, FileResponse
@@ -43,7 +44,13 @@ def hardware():
     return results
 @router.get(api+'/catalog')
 def catalog():
-    return rows("SELECT * FROM tech_components UNION ALL SELECT * FROM metrics_glossary")
+    result=rows("SELECT * FROM tech_components UNION ALL SELECT * FROM metrics_glossary")
+    for item in result:
+        if item['slug'] in ('peering','exchange'):
+            item['source']='https://www.rfc-editor.org/rfc/rfc4271.html'
+        if item['slug']=='peering':
+            item['engineer']='Confirm whether the networks exchange routes. Check their routing policies and measure latency separately.'
+    return result
 @router.get(api+'/pulse')
 def pulse():
     counts=rows("""SELECT count(*) AS facilities,count(distinct cc) AS countries,
@@ -71,6 +78,9 @@ def points(response:Response=None):
             f['city']=locality[2]
         f['grid']=grid_reference(f)
         if detail:f['capacity']=detail
+        # Expand the Moscow operator's abbreviation for a clear public identity.
+        if f['id']=='n8087158048' and f['name'].startswith('MSK-'):
+            f['name']='MSK Internet Exchange'
     return result
 files=['style.css','app.js','land.json','odc.svg','odc-still.png','grid.svg','inter.woff2','Inter-LICENSE.txt']+[x[0]+'.webp' for x in photos]
 def static_asset(name):
@@ -88,7 +98,6 @@ def html(page):
     if os.environ.get('ODC_FOUNDRY')=='1':
         links.update({'/twin':'Capacity atlas','/forum':'Forum','/sim/scale-across':'Optical links','/sim/800v-sst':'Power lab','/live/nerve':'Earth monitor','/tools/bom-studio':'Bill of materials','/tech/vendors':'Vendors','/tech/hardware/compare':'Compare hardware'})
     data=json.dumps(dict(page=page,nav={**pages,**links},hw=hw,cat=catalog(),photos=photos),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-    nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if page==url else '')+f'>{name}</a>' for url,name in pages.items())
     library='<a href="/tools.html#library">All tools ↗</a>' if os.environ.get('ODC_TOOLS_LIBRARY')=='1' else '<a href="/tech/catalog">Reference index ↗</a>'
     ssr=''
     if page=='/tech/hardware':
@@ -97,17 +106,12 @@ def html(page):
           <a href="{escape(s['source'])}">Documentation</a></article>""" for s in hw)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{pages[page]} | ODC Matrix</title><meta name="description" content="Explore {pages[page]} with public data, engineering assumptions and sources from ODC Matrix."><link rel="icon" href="data:,">
-<script>try{{let a=document.documentElement.dataset;a.theme=localStorage.odcTheme||'dark';a.lens=localStorage.odcLens||'public'}}catch(e){{}}</script>
-<link rel="stylesheet" href="/wave3/style.css?v=38"></head><body>
-<header><a class="brand" href="/index.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/wave3/odc-still.png"><img src="/wave3/odc.svg" width="1224" height="189" alt="ODC Matrix"></picture></a>
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav">{nav}</nav>
-<div class="actions"><button id="lens" aria-label="Engineering detail">Public</button><button id="theme" aria-label="Light theme">Dark</button><button id="find" aria-label="Search everything"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button></div></header>
-<div id="pulse" class="ticker" aria-label="Database pulse"></div>
+<link rel="stylesheet" href="/wave3/style.css?v=39"></head><body>
+@@BUSBAR@@
 <main>{ssr}</main>
 <footer><a href="/index.html">ODC Matrix ↗</a><span>John / Tenshi Systems</span>{library}</footer>
-<dialog id="palette" aria-label="Search ODC Matrix"><div class="row"><input type="search" id="query" aria-label="Search" placeholder="Facility, metro, hardware, topic or tool" autofocus><button onclick="this.closest('dialog').close()">Esc</button></div><div id="matches"></div></dialog>
-<div id="toast" role="status"></div><script id="data" type="application/json">{data}</script>{studio}<script src="/wave3/app.js?v=40"></script></body></html>"""
+<div id="toast" role="status"></div><script id="data" type="application/json">{data}</script>{studio}<script src="/wave3/app.js?v=41"></script></body></html>"""
 def page_handler(path):
-    def show():return HTMLResponse(html(path))
+    def show():return HTMLResponse(engine(html(path),path))
     return show
 for route in pages:router.add_api_route(route,page_handler(route),include_in_schema=False)

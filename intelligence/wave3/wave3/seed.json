@@ -756,7 +756,7 @@
    "Networks meet and exchange traffic at shared interconnects.",
    "An ASN identifies a network. Shared facility presence alone does not establish an active peering session.",
    "peering",
-   "https://www.peeringdb.com/advanced_search"
+   "https://www.rfc-editor.org/rfc/rfc4271.html"
   ],
   [
    "pcie",
@@ -880,9 +880,9 @@
    "Metrics",
    "Peering and ASN",
    "Networks can exchange traffic directly at an agreed point.",
-   "Check PeeringDB network and IX presence independently from route policy and measured latency.",
+   "Confirm whether the networks exchange routes. Check their routing policies and measure latency separately.",
    "exchange",
-   "https://www.peeringdb.com/advanced_search"
+   "https://www.rfc-editor.org/rfc/rfc4271.html"
   ],
   [
    "queue",

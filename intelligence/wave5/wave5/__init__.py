@@ -6,6 +6,7 @@ import os
 from contextlib import asynccontextmanager,suppress
 from datetime import datetime,timezone
 from html import escape
+from conduit import engine
 from pathlib import Path
 from urllib.parse import quote
 from fastapi import APIRouter
@@ -108,13 +109,12 @@ def build(page):
         if os.getenv('ODC_WAVE5')!='1':index+=discovery()
         data=json.dumps(dict(page=page,index=index,**content(page)),ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\\u003c')
         layout=(wave4.ROOT/'template.html').read_text(encoding='utf8')
-        nav=''.join(f'<a href="{p}">{escape(title)}</a>' for p,title in PAGES.items())
-        html=layout.replace('@@TITLE@@',PAGES[page]).replace('@@LINKS@@',nav)
+        html=layout.replace('@@TITLE@@',PAGES[page])
         html=html.replace('</head>','<link rel="stylesheet" href="/wave5/studies.css?v=1"></head>')
         html=html.replace('<script src="/wave4/command.js','<script src="/wave5/studies.js?v=1"></script><script src="/wave4/command.js')
         if page in ('/policy/moratoriums','/power/nuclear-btm'):
             html=html.replace('</head>','<script src="/wave5/borders.js?v=1"></script></head>')
-        return HTMLResponse(html.replace('@@DATA@@',data))
+        return HTMLResponse(engine(html.replace('@@DATA@@',data),page))
     return render
 
 for p in PAGES:

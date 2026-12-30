@@ -7,13 +7,6 @@ CTA='<a class="btn dc-hero-secondary mx-careers" href="/jobs/">Careers</a>'
 MENU='<a href="/jobs/">Careers</a>'
 
 def navigation(page,name):
-    if 'class="mx-links"' not in page:
-        return page
-    menu=MENU if name!='jobs/index.html' else MENU.replace('href=', 'aria-current="page" href=')
-    page,n=re.subn(r'(<nav id="menu"[^>]*>\s*<a [^>]*href="index.html"[^>]*>.*?</a>)',
-                   lambda m:m[1]+menu,page,count=1,flags=re.S)
-    if n!=1:
-        raise ValueError('Review menu in '+name)
     if name=='index.html':
         page,n=re.subn(r'(<div class="actions">(?:(?!</div>).)*?<a [^>]*href="studio/index.html"[^>]*>.*?</a>)',
                        lambda m:m[1]+' '+CTA,page,count=1,flags=re.S)

@@ -506,3 +506,24 @@ Passo a passo
 A coleção
 Escolha algo que você usa
 Os empregos
+Atlas
+Equipamentos
+Simuladores
+Normas
+Estúdio e campo
+Estúdio
+Simul.
+Pesquisar ou calcular
+Escuro
+Claro
+Movimento: sim
+Movimento: não
+Áudio: sim
+Áudio: não
+Público
+Engenharia
+Onde fica
+De que é feito
+Como funciona
+Quem paga e quem decide
+Construir, trabalhar, discutir e citar

@@ -506,3 +506,24 @@ Steg för steg
 Samlingen
 Välj något du använder
 Jobben
+Atlas
+Utrustning
+Simulatorer
+Regelverk
+Studio och fält
+Studio
+Sim.
+Sök eller beräkna
+Mörk
+Ljus
+Rörelse: på
+Rörelse: av
+Ljud: på
+Ljud: av
+Allmänt
+Teknik
+Var det finns
+Vad det består av
+Hur det fungerar
+Vem betalar och vem bestämmer
+Bygg, arbeta, diskutera och hänvisa

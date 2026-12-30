@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>A network adapter offloads storage, packet processing and isolation from the host</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M26 49h253v135h-253Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M47 168v15M56 168v15M65 168v15M74 168v15M83 168v15M92 168v15M101 168v15M110 168v15M119 168v15M128 168v15M137 168v15M146 168v15M155 168v15M164 168v15M173 168v15M182 168v15M191 168v15M200 168v15M209 168v15M218 168v15M227 168v15M236 168v15M245 168v15M254 168v15"/>
+<path pathLength="100" d="M26 49h253v135h-253ZM111 76h72v72h-72ZM118 83h58v58h-58ZM118 72v4m0 72v4M107 83h4m72 0h4M124 72v4m0 72v4M107 89h4m72 0h4M130 72v4m0 72v4M107 95h4m72 0h4M136 72v4m0 72v4M107 101h4m72 0h4M142 72v4m0 72v4M107 107h4m72 0h4M148 72v4m0 72v4M107 113h4m72 0h4M154 72v4m0 72v4M107 119h4m72 0h4M160 72v4m0 72v4M107 125h4m72 0h4M166 72v4m0 72v4M107 131h4m72 0h4M172 72v4m0 72v4M107 137h4m72 0h4M38 70h48v34h-48ZM38 118h48v34h-48ZM211 73h50v16h-50ZM211 103h50v16h-50ZM211 133h50v16h-50ZM324 59h68v115h-68ZM338 94h40v40h-40ZM345 101h26v26h-26ZM345 90v4m0 40v4M334 101h4m40 0h4M351 90v4m0 40v4M334 107h4m40 0h4M357 90v4m0 40v4M334 113h4m40 0h4M363 90v4m0 40v4M334 119h4m40 0h4M369 90v4m0 40v4M334 125h4m40 0h4"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M14 87h23m-6 -4l6 4-6 4M86 87h21m-6 -4l6 4-6 4M86 135h21m-6 -4l6 4-6 4M187 87h24m-6 -4l6 4-6 4M261 81h18m-18 30h18m-18 30h18"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M279 101h45M279 108h45M279 115h45M279 122h45M279 129h45"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="147" y="116" fill="var(--svg-ink,#f1f8ff)" font-size="12">DPU</text>
+<text x="147" y="32" fill="var(--svg-ink,#f1f8ff)" font-size="12">NETWORK ADAPTER</text>
+<text x="62" y="91" fill="var(--svg-ink,#f1f8ff)" font-size="12">PORT</text>
+<text x="62" y="139" fill="var(--svg-ink,#f1f8ff)" font-size="12">PORT</text>
+<text x="359" y="118" fill="var(--svg-ink,#f1f8ff)" font-size="12">CPU</text>
+<text x="356" y="199" fill="var(--svg-ink,#f1f8ff)" font-size="12">HOST</text>
+<text x="300" y="93" fill="var(--svg-warm,#ffc578)" font-size="12">PCIe</text>
+</g>
+</svg>

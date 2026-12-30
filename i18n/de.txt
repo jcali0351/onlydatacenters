@@ -506,3 +506,24 @@ Schritt für Schritt
 Die Sammlung
 Wählen Sie etwas, das Sie nutzen
 Die Berufe
+Atlas
+Technik
+Simulatoren
+Regelwerk
+Studio & Praxis
+Studio
+Sim.
+Suchen oder rechnen
+Dunkel
+Hell
+Bewegung: an
+Bewegung: aus
+Ton: an
+Ton: aus
+Allgemein
+Technisch
+Standorte
+Aufbau und Bauteile
+Funktionsweise
+Wer zahlt und wer entscheidet
+Bauen, arbeiten, diskutieren und zitieren

@@ -29,8 +29,13 @@ def asset(name:str):
     return FileResponse(ROOT/name)
 
 @router.get('/api/v1/foundry/search')
-def lookup(q:str=Query('',max_length=100),category:str='',offset:int=Query(0,ge=0,le=10000)):
+def lookup(q:str=Query('',max_length=100),category:str='',offset:int=Query(0,ge=0,le=10000),scope:str='sku'):
     with closing(connection()) as db:
+        if scope == 'vendors':
+            items=[dict(v) for v in db.execute(
+                'SELECT vendor_id, vendor_name FROM hardware_vendors ORDER BY vendor_name')]
+            return {'total':len(items),'items':items}
+        if scope != 'sku':raise HTTPException(400)
         return search(db,q,category,limit=24,offset=offset)
 
 @router.post('/api/v1/foundry/check')

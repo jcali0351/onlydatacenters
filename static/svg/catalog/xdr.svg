@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>InfiniBand hosts linked to a central switch through separate host channel adapters</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M165 77h90v82h-90Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M111 106h46M111 112h46M111 118h46M111 124h46M111 130h46M263 106h46M263 112h46M263 118h46M263 124h46M263 130h46"/>
+<path pathLength="100" d="M28 42h77v151h-77ZM34 48h65v24h-65ZM89.5 60a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM34 76h65v24h-65ZM89.5 88a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM34 104h65v24h-65ZM89.5 117a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM34 133h65v24h-65ZM89.5 145a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM34 161h65v24h-65ZM89.5 173a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM315 42h77v151h-77ZM321 48h65v24h-65ZM376.5 60a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 76h65v24h-65ZM376.5 88a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 104h65v24h-65ZM376.5 117a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 133h65v24h-65ZM376.5 145a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 161h65v24h-65ZM376.5 173a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM165 77h90v82h-90ZM173 88h12v16h-12ZM189 88h12v16h-12ZM205 88h12v16h-12ZM221 88h12v16h-12ZM237 88h12v16h-12ZM173 129h12v16h-12ZM189 129h12v16h-12ZM205 129h12v16h-12ZM221 129h12v16h-12ZM237 129h12v16h-12Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M105 92h60m-6 -4l6 4-6 4M255 92h60m-6 -4l6 4-6 4M184 117h49m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M315 142h-60m6 -4l-6 4 6 4M165 142h-60m6 -4l-6 4 6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="67" y="218" fill="var(--svg-ink,#f1f8ff)" font-size="12">HOST A</text>
+<text x="354" y="218" fill="var(--svg-ink,#f1f8ff)" font-size="12">HOST B</text>
+<text x="210" y="56" fill="var(--svg-ink,#f1f8ff)" font-size="12">XDR SWITCH</text>
+<text x="135" y="80" fill="var(--svg-aqua,#5edfff)" font-size="12">HCA</text>
+<text x="286" y="80" fill="var(--svg-aqua,#5edfff)" font-size="12">HCA</text>
+</g>
+</svg>

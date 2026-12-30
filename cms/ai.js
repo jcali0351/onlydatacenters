@@ -131,6 +131,17 @@
   function chipsPage(host) {
     host.innerHTML = '<div class="dc-loading">Loading the chips…</div>';
     getJSON("ai/chips.json").then((j) => {
+      const systems = {
+        "NVIDIA H100 SXM5 80GB": "h100", "NVIDIA H200 SXM": "h200",
+        "NVIDIA GB200": "gb200", "NVIDIA GB300 (Blackwell Ultra)": "gb300",
+        "NVIDIA B300 (Blackwell Ultra)": "dlc2", "NVIDIA VR200 (Vera Rubin)": "vr200-nvl72",
+        "AMD Instinct MI300X": "mi300", "AMD Instinct MI325X": "mi325",
+        "AMD Instinct MI355X": "mi355x-128-dlc", "AMD Instinct MI455X": "helios",
+        "Google TPU v6e Trillium": "v6e", "Google TPU v7 Ironwood": "v7",
+        "Amazon Trainium2": "trn2", "Amazon Trainium3": "trn3"
+      };
+      const systemLink = c => Object.hasOwn(systems, c.name) ?
+        '<br><a class="odc-system-link" href="/tech/hardware/' + systems[c.name] + '">View system ↗</a>' : "";
       const all = table(j).filter((c) => c.date);
       const pts = all.filter((c) => c.bf16);
       const W = 980, H = 400, L = 62, R = 16, T = 16, B = 40;
@@ -151,7 +162,7 @@
         pts.map((c) => '<circle cx="' + X(yearOf(c.date)).toFixed(1) + '" cy="' + Y(Math.log10(c.bf16)).toFixed(1) + '" r="5" fill="' + mColor(c.maker) + '" fill-opacity=".85" data-i="' + all.indexOf(c) + '"/>').join("") +
         '<text x="14" y="' + (H / 2) + '" class="ylb" transform="rotate(-90 14 ' + (H / 2) + ')" text-anchor="middle">16-bit performance (FLOP/s, log scale)</text></svg></div>' +
         '<div class="ai-legend">' + makers.map((m) => '<span><i style="background:' + mColor(m) + '"></i>' + esc(m) + "</span>").join("") + "</div>" +
-        '<h2>Every chip</h2><div class="ai-ctable"></div>' + CREDIT;
+        '<h2>Every chip</h2><p>MTIA capacity and bandwidth refer to the off-chip LPDDR5 configurations in <a href="https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/">Meta’s 2024 comparison</a>. A system link opens equipment that uses that chip.</p><div class="ai-ctable"></div>' + CREDIT;
       $(".ai-chart", host).addEventListener("mousemove", (e) => { const c = e.target.closest("circle"); if (!c) return hideTip(); const x = all[+c.getAttribute("data-i")];
         showTip("<b>" + esc(x.name) + "</b><br>" + esc(x.maker) + " · " + esc(x.date) + "<br>" + fmt(x.bf16 / 1e12) + " TFLOP/s (16-bit)" + (x.tdp ? "<br>" + fmt(x.tdp) + " W" : "") + (x.memory ? "<br>" + fmt(x.memory / 1e9) + " GB memory" : ""), e); });
       $(".ai-chart", host).addEventListener("mouseleave", hideTip);
@@ -162,7 +173,7 @@
         const k = sort.k, val = (c) => c[k] == null || c[k] === "" ? (sort.dir < 0 ? -1 : "~") : typeof c[k] === "string" ? c[k].toLowerCase() : c[k];
         const L2 = all.slice().sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * sort.dir; });
         tbl.innerHTML = '<div class="dc-tablewrap"><table class="dc-table"><thead><tr>' + C.map(([c, t]) => '<th scope="col" data-k="' + c + '" class="' + (k === c ? "on" : "") + '">' + t + (k === c ? (sort.dir < 0 ? " ▾" : " ▴") : "") + "</th>").join("") + "</tr></thead><tbody>" +
-          L2.map((c) => "<tr><td>" + (c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="nofollow noopener">' + esc(c.name) + "</a>" : esc(c.name)) + "</td><td>" + esc(c.maker) + "</td><td>" + esc(c.date) +
+          L2.map((c) => "<tr><td>" + (c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="nofollow noopener">' + esc(c.name) + "</a>" : esc(c.name)) + systemLink(c) + "</td><td>" + esc(c.maker) + "</td><td>" + esc(c.date) +
             "</td><td>" + (c.bf16 ? fmt(c.bf16 / 1e12) : "—") + "</td><td>" + (c.fp8 ? fmt(c.fp8 / 1e12) : "—") + "</td><td>" + (c.memory ? fmt(c.memory / 1e9) + " GB" + (/^Meta MTIA v[12] /.test(c.name) ? " LPDDR5" : "") : "—") +
             "</td><td>" + (c.bandwidth ? (c.bandwidth < 1e12 ? fmt(c.bandwidth / 1e9, 1) + " GB/s" : fmt(c.bandwidth / 1e12, 1) + " TB/s") : "—") + "</td><td>" + (c.tdp ? fmt(c.tdp) + " W" : "—") + "</td><td>" + (c.nm ? fmt(c.nm) + " nm" : "—") + "</td><td>" + money(c.price) + "</td></tr>").join("") +
           "</tbody></table></div>";

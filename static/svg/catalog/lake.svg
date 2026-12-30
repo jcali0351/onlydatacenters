@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Distributed storage sends training batches to compute workers and receives periodic checkpoints</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M32 56a38.5 10 0 1 0 77 0a38.5 10 0 1 0 -77 0v119a38.5 10 0 0 0 77 0v-119"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M266 87v31M272 87v31M278 87v31M284 87v31M290 87v31"/>
+<path pathLength="100" d="M32 56a38.5 10 0 1 0 77 0a38.5 10 0 1 0 -77 0v119a38.5 10 0 0 0 77 0v-119M33 76h75M33 92h75M33 108h75M33 124h75M33 140h75M33 156h75M160 85h87v72h-87ZM315 42h78v155h-78ZM321 48h66v25h-66ZM377.5 60a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 77h66v25h-66ZM377.5 89a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 106h66v25h-66ZM377.5 119a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 135h66v25h-66ZM377.5 148a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM321 164h66v25h-66ZM377.5 177a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M109 103h51m-6 -4l6 4-6 4M247 103h68m-6 -4l6 4-6 4M174 103h57M174 111h57M174 119h57M174 127h57"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M315 180h-28v17H126v-37h-17M275 197h-133m6 -4l-6 4 6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="71" y="28" fill="var(--svg-ink,#f1f8ff)" font-size="12">DATA LAKE</text>
+<text x="204" y="73" fill="var(--svg-ink,#f1f8ff)" font-size="12">READERS</text>
+<text x="352" y="28" fill="var(--svg-ink,#f1f8ff)" font-size="12">WORKERS</text>
+<text x="213" y="35" fill="var(--svg-aqua,#5edfff)" font-size="12">BATCHES</text>
+<text x="213" y="221" fill="var(--svg-warm,#ffc578)" font-size="12">CHECKPOINTS</text>
+</g>
+</svg>

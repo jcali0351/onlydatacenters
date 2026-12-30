@@ -59,7 +59,10 @@ def models():
 
 def normalize_chip(row):
     """Use the off-chip memory pair in Meta's April 2024 comparison, separate from local SRAM."""
-    row[0] = row[0].replace(" PCle", " PCIe")
+    row[0] = row[0].replace("PCle", "PCIe")
+    # Strip the obsolete text fragment from the product URL as well as fixing the name.
+    if "PCle" in row[14]:
+        row[14] = row[14].partition("#:~:text=")[0]
     reference = {"Meta MTIA v1 (MTIA 100)": (64, 176), "Meta MTIA v2 (MTIA 200)": (128, 204.8)}
     if row[0] in reference:
         size, rate = reference[row[0]]

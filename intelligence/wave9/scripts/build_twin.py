@@ -38,7 +38,8 @@ def build(db,target,epoch):
         if validate((batch/info['file']).read_bytes())!=len(keys):raise ValueError('Mismatched site count')
         timeline[y]=dict(coverage=len(series),basis=status,mw=sum(i['active_mw'] for i in series.values()),
               plans=sum(i['planned_mw'] for i in series.values()),sha256=info['sha256'])
-    meta=dict(places=keys,timeline=timeline,layers=extra,epoch=epoch)
+    from conduit.atlas_ids import with_ids
+    meta=with_ids(db,dict(places=keys,timeline=timeline,layers=extra,epoch=epoch))
     atomic(target/'catalog.json',json.dumps(meta,allow_nan=False,ensure_ascii=False,separators=(',',':')).encode())
     return len(keys),sum(len(v) for v in years.values())
 

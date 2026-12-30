@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Cooling tower showing evaporation, makeup water and blowdown</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M94 181h232v13h-232Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M132 103h155M132 109h155M132 115h155M132 121h155M132 127h155M117 151h185M117 157h185M117 163h185"/>
+<path pathLength="100" d="M139 50h142q-10 73 44 120H95q54-47 44-120ZM91 170v25h238v-25M143 83h134M150 54h120M210 48v10m-57 0l57-6 57 6"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M97 184q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0q7 -5 14 0t14 0M34 186h57M36 186h46m-6 -4l6 4-6 4M151 84l-7 12m7-12 7 12M174 84l-7 12m7-12 7 12M197 84l-7 12m7-12 7 12M220 84l-7 12m7-12 7 12M243 84l-7 12m7-12 7 12M266 84l-7 12m7-12 7 12M54 140h56m-6 -4l6 4-6 4M367 140h-56m6 -4l-6 4 6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M143 83H44V58M329 186h59m-7-4 7 4-7 4M176 46V15m-4 6 4-6 4 6M243 46V15m-4 6 4-6 4 6"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="62" y="211" fill="var(--svg-aqua,#5edfff)" font-size="12">MAKEUP</text>
+<text x="210" y="28" fill="var(--svg-warm,#ffc578)" font-size="12">VAPOR</text>
+<text x="359" y="211" fill="var(--svg-warm,#ffc578)" font-size="12">BLOWDOWN</text>
+<text x="210" y="143" fill="var(--svg-ink,#f1f8ff)" font-size="12">FILL</text>
+</g>
+</svg>

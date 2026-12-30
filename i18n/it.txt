@@ -506,3 +506,24 @@ Passo dopo passo
 La collezione
 Scegli qualcosa che usi
 I lavori
+Atlante
+Componenti
+Simulatori
+Norme
+Studio e campo
+Studio
+Sim.
+Cerca o calcola
+Scuro
+Chiaro
+Movimento: sì
+Movimento: no
+Audio: sì
+Audio: no
+Pubblico
+Ingegneria
+Dove si trova
+Com’è fatto
+Come funziona
+Chi paga e chi decide
+Costruire, lavorare, discutere e citare

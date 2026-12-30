@@ -8,18 +8,7 @@
   const date=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
   const money=new Intl.NumberFormat('en-US',{maximumFractionDigits:0,style:'currency',currency:'USD'});
   let jobs=[],filtered=[],limit=0;
-  function count(el,n){
-    if(motion.matches){el.textContent=n;return}
-    el.setAttribute('aria-label',String(n));
-    el.textContent='0';
-    const start=performance.now();
-    function render(t){
-      const f=Math.max(0,Math.min(1,(t-start)/850));
-      el.textContent=Math.round(n*(1-(1-f)**3));
-      if(f<1)requestAnimationFrame(render);
-    }
-    requestAnimationFrame(render);
-  }
+  function count(el,n){el.textContent=String(n)}
   function plot(checked){
     const end=Date.parse(checked.slice(0,10));
     const days=Array(42).fill(0);
@@ -109,6 +98,7 @@
     $('fresh').textContent='Checked '+date.format(Date.parse(data.checked))+' · '+data.checked.slice(11,16)+' UTC'+(data.unavailable?.length?' · Some feeds delayed':'');
     $('filters').addEventListener('submit',e=>{e.preventDefault();apply()});
     $('filters').addEventListener('reset',()=>{sort.value='new';requestAnimationFrame(apply)});
+    q.value=(new URLSearchParams(location.search).get('q')||'').slice(0,150);
     q.addEventListener('input',apply);
     for(const el of [group,employer,sort])el.addEventListener('change',apply);
     $('more').addEventListener('click',()=>showMore(true));

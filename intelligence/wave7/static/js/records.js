@@ -182,12 +182,6 @@ function letter(){
  });
  fill('code',hash.get('code')||'FED');$('code').onchange=offices;$('agency').onchange=request;offices();
 }
-document.addEventListener('keydown',e=>{
- if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
-    e.preventDefault();$('find').click()
- }
-});
-$('find').insertAdjacentHTML('beforeend','<span>⌘ K /</span>');
 publish('');
 const go={'/legal/global-compliance':()=>window.efficiencyStudy({$,d,pair,select,esc,html,text,count,stats,copy,click}),'/tools/permit-physics':permit,'/legal/covenants':terms,'/legal/dockets':dockets,'/legal/foia':letter};
 go[d.page]();

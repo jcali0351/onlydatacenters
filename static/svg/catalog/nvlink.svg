@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Accelerator links crossing two switch planes for scale-up communication</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M39 50h48v25h-48ZM137 50h48v25h-48ZM235 50h48v25h-48ZM333 50h48v25h-48ZM39 165h48v25h-48ZM137 165h48v25h-48ZM235 165h48v25h-48ZM333 165h48v25h-48Z"/>
+<path pathLength="100" d="M33 44h60v37h-60ZM131 44h60v37h-60ZM229 44h60v37h-60ZM327 44h60v37h-60ZM33 159h60v37h-60ZM131 159h60v37h-60ZM229 159h60v37h-60ZM327 159h60v37h-60ZM49 105h321v10h-321ZM49 125h321v10h-321Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M56 81v24M56 115v44M154 81v24M154 115v44M252 81v24M252 115v44M350 81v24M350 115v44M80 110h244m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M70 81v44M70 135v24M168 81v44M168 135v24M266 81v44M266 135v24M364 81v44M364 135v24M327 130h-244m6 -4l-6 4 6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="209" y="28" fill="var(--svg-ink,#f1f8ff)" font-size="12">ACCELERATOR TRAYS</text>
+<text x="209" y="219" fill="var(--svg-ink,#f1f8ff)" font-size="12">LOCAL SWITCH FABRIC</text>
+<text x="63" y="66" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="161" y="66" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="259" y="66" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="357" y="66" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="63" y="181" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="161" y="181" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="259" y="181" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+<text x="357" y="181" fill="var(--svg-ink,#f1f8ff)" font-size="12">GPU</text>
+</g>
+</svg>

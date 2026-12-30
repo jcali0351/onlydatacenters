@@ -1,0 +1,58 @@
+// This synchronous preference read keeps first paint consistent across services.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const keys = {theme:'odcTheme', lens:'odcLens', audio:'odcAudio', motion:'odcMotion'};
+  const defaults = {theme:'dark', lens:'public', audio:'off', motion:'on'};
+  const alternatives = {theme:'light', lens:'engineer', audio:'on', motion:'off'};
+  const read = k => {
+    try { return localStorage.getItem(keys[k]) === alternatives[k] ? alternatives[k] : defaults[k]; }
+    catch { return defaults[k]; }
+  };
+  const system = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = new EventTarget();
+  const state = Object.fromEntries(Object.keys(keys).map(key => [key,read(key)]));
+  const sync = () => {
+    const before = motion.matches;
+    motion.matches = system.matches || state.motion === 'off';
+    Object.assign(root.dataset, state, {motion:motion.matches ? 'off' : 'on'});
+    if (before !== motion.matches) {
+      motion.dispatchEvent(Object.assign(new Event('change'), {matches:motion.matches}));
+      document.dispatchEvent(new Event('odc:motion'));
+    }
+    document.dispatchEvent(new Event('odc:preferences'));
+  };
+  const set = (key,value) => {
+    if (!Object.hasOwn(keys,key) || ![alternatives[key],defaults[key]].includes(value)) return;
+    state[key] = value;
+    try { localStorage.setItem(keys[key],value); } catch {}
+    sync();
+  };
+  function refresh() {
+    Object.keys(keys).forEach(key => state[key] = read(key));
+    sync();
+  }
+  window.odcMotion = motion;
+  window.odcPreferences = Object.freeze({set, system, get:key=>state[key]});
+  system.addEventListener('change',sync);
+  window.addEventListener('storage', e => {if (!e.key || Object.values(keys).includes(e.key)) refresh();});
+  window.addEventListener('pageshow', e => {if (e.persisted) refresh();});
+  sync();
+
+  let assets;
+  window.odcAssets = () => assets ||= fetch('/static/odc-assets.json')
+    .then(r => r.ok ? r.json() : {}).catch(() => ({}));
+
+  function direction(event,activation) {
+    if (!event.viewTransition) return;
+    if (motion.matches) {event.viewTransition.skipTransition(); return;}
+    const previous = activation?.from?.index;
+    const next = activation?.entry?.index;
+    root.dataset.travel = next >= 0 && previous > next ? 'back' : 'forward';
+    event.viewTransition.finished.finally(() => delete root.dataset.travel);
+  }
+  if ('onpagereveal' in window && window.navigation?.activation) {
+    window.addEventListener('pagereveal', e => direction(e, window.navigation.activation));
+    window.addEventListener('pageswap', e => direction(e, e.activation));
+  }
+})();

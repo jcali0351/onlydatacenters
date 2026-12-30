@@ -2,6 +2,7 @@
 import re,sqlite3,hashlib,json
 from contextlib import closing
 from html import escape
+from conduit import engine
 from fastapi import APIRouter,HTTPException,Query,Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -96,16 +97,15 @@ def forum(channel='',q:str=Query('',max_length=96)):
         for c,title in {'':'All topics',**CHANNELS}.items())
     signup='<a class="join" href="#join-guide">Join the forum</a>' if members.enabled() else ''
     cards=''.join(map(card,rows)) or '<p>No topics matched. Try a shorter phrase or <a href="/forum">clear the filters</a>.</p>'
-    return HTMLResponse(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+    return HTMLResponse(engine(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence forum | ODC Matrix</title>
     <meta name="description" content="Discuss data center engineering, planning records, operations and careers. Read the evidence, search four channels and contribute a moderated reply.">
     <link rel="canonical" href="https://odcmatrix.com/forum{'/'+channel if channel else ''}">
     <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css?v=discussions2">
     <script defer src="/forum-assets/forum.js?v=discussions2"></script></head><body>
-    <header><div class="width"><a href="/" class="brand"><img src="/wave3/odc-still.png" alt="ODC Matrix" width="196" height="30"></a>
-    <nav aria-label="Main"><a href="/">Home</a><a href="/intel/globe">Atlas</a><a href="/tools.html#library">Tools</a><a href="/forum" aria-current="page">Forum</a><a href="/jobs/">Careers</a><a href="/contact.html">Contact</a></nav>{signup}</div></header>
+    @@BUSBAR@@
     <main>
-    <div class="lead"><div class="width"><small>ODC Matrix &nbsp; / &nbsp; Community</small>
+    <div class="lead"><div class="width">{signup}<small>ODC Matrix &nbsp; / &nbsp; Community</small>
     <h1>Data center forum</h1><p>Discuss site plans, power, cooling and careers.</p></div></div>
     <div class="width layout"><div class="side">
     <nav aria-label="Channels"><h2>Channels</h2>{links}</nav>
@@ -127,7 +127,7 @@ def forum(channel='',q:str=Query('',max_length=96)):
       <label>Private moderator invitation <input type="file" id="invite" accept=".txt"></label>
       <button id="enroll">Create passkey for Tenshi</button></details>
       <output id="review-note" aria-live="polite"></output><div id="queue"></div>
-    </details></div><div class="copyright"><a href="https://tenshisystems.com">© 2027 · Design by Tenshi Systems</a></div></main></body></html>''',headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
+    </details></div><div class="copyright"><a href="https://tenshisystems.com">© 2027 · Design by Tenshi Systems</a></div></main></body></html>''','/forum'+('/'+channel if channel else '')),headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
     'Content-Security-Policy':"default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"})
 
 router.add_api_route('/forum',forum,methods=['GET'],response_class=HTMLResponse)

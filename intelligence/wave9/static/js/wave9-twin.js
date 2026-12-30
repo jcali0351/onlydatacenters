@@ -1,11 +1,7 @@
 'use strict';
 (async()=>{
 const $=x=>document.getElementById(x),txt=(id,t)=>$(id).textContent=t;
-const V=window.ODCViewport,cv=$('world'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const brand=document.querySelector('header .brand'),mark=brand.querySelector('img');
-function accent(){mark.src=!reduce.matches&&brand.matches(':hover,:focus-visible')?'/wave3/odc.svg':'/wave3/odc-still.png'}
-for(const name of ['mouseenter','mouseleave','focus','blur'])brand.addEventListener(name,accent);
-reduce.addEventListener('change',accent);
+const V=window.ODCViewport,cv=$('world'),reduce=window.odcMotion;
 const qs=new URLSearchParams(location.search),params=new URLSearchParams(location.hash.slice(1));
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
 const number=(k,a,b,v)=>params.has(k)&&Number.isFinite(+params.get(k))?clamp(+params.get(k),a,b):v;
@@ -89,7 +85,16 @@ function choose(id,move){
  f.replaceChildren(build('small',style[r.kind][0]+' / '+(r.kind===1?selectedYear:'Catalog')),build('h3',r.name),build('p',describe(r)));
  if(r.kind===1){
    const a=Number.isFinite(r.active)?r.active.toLocaleString('en-US')+' MW operating · '+r.plans.toLocaleString('en-US')+' MW under construction or planned.':'Power not published for this year.';
-   f.append(build('p',a))
+   f.append(build('p',a));
+   const facility_id=catalog.facility_ids?.[r.id];
+   if(facility_id){
+     const pin=build('button','+ Pin to Workbench');
+     pin.type='button';pin.className='odc-pin';
+     pin.onclick=()=>window.odcWorkbench?.pin('site',{facility_id,name:r.name,
+       region:[r.town,r.country].filter(Boolean).join(', '),year:selectedYear,
+       mw:Number.isFinite(r.active)?r.active:null});
+     f.append(pin);
+   }
  }
  if(r.url){
    const a=build('a',r.kind===5?'Compare passes ↗':r.kind===6?'Earth monitor ↗':r.kind===8?'FAA archive ↗':'USGS event ↗');
@@ -126,19 +131,9 @@ function renderRows(){
 }
 $('results').onscroll=()=>{if(first!==Math.max(0,Math.floor($('results').scrollTop/56)-2))renderRows()};
 let requested;
-const counts=new Map();
 function count(id,n,unit=''){
  const el=$(id),f=new Intl.NumberFormat('en-US',{maximumFractionDigits:unit?2:0});
- cancelAnimationFrame(counts.get(id));
- if(n==null){el.textContent='—';el.removeAttribute('aria-label');return}
- const start=performance.now();
- el.setAttribute('aria-label',f.format(n)+unit);
- function run(t){
-   const k=reduce.matches?1:clamp((t-start)/630,0,1);
-   el.textContent=f.format(n*(1-(1-k)**3))+unit;
-   if(k<1)counts.set(id,requestAnimationFrame(run));
- }
- run(start);
+ el.textContent=n==null?'—':f.format(n)+unit;
 }
 function apply(){
  const q=$('query').value.toLocaleLowerCase().trim(),chips=$('chips');
@@ -270,7 +265,7 @@ document.addEventListener('keydown',e=>{
     if(!e.repeat)$('hud-toggle').click();
     return
  }
- if(e.key==='/'){e.preventDefault();$('query').focus();return}
+
  for(let i=1;i<style.length;i++)if(e.key===String(style[i][2]))buttons[i].click();
  if(e.target!==cv)return;
  const keys={ArrowLeft:[36,0],ArrowRight:[-36,0],ArrowUp:[0,36],ArrowDown:[0,-36]};

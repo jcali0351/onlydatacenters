@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Contained cold aisle with hot return to the perimeter unit</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M202 79h80v101h-80Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M34 140h47M34 145h47M34 150h47M34 155h47M34 160h47M34 165h47M34 170h47M27 183v23M56 183v23M85 183v23M114 183v23M143 183v23M172 183v23M201 183v23M230 183v23M259 183v23M288 183v23M317 183v23M346 183v23M375 183v23"/>
+<path pathLength="100" d="M26 68h63v114h-63ZM35 103a22 22 0 1 0 44 0a22 22 0 1 0 -44 0ZM53 103a4 4 0 1 0 8 0a4 4 0 1 0 -8 0ZM57 99q-22 -13 0 -16Q66 93 60 100M61 103q13 -20 16 0Q66 111 60 106M57 107q22 13 0 16Q48 113 54 106M53 103q-13 20 -16 0Q48 95 54 100M150 78h52v99h-52ZM156 84h40v14h-40ZM186.5 91a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM156 102h40v14h-40ZM186.5 109a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM156 120h40v14h-40ZM186.5 127a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM156 138h40v14h-40ZM186.5 145a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM156 156h40v14h-40ZM186.5 163a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM282 78h52v99h-52ZM288 84h40v14h-40ZM318.5 91a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM288 102h40v14h-40ZM318.5 109a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM288 120h40v14h-40ZM318.5 127a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM288 138h40v14h-40ZM318.5 145a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM288 156h40v14h-40ZM318.5 163a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM18 182h376v25H18ZM201 78h81M90 68h287"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M58 181v12h185v-74m-5 7 5-7 5 7M242 107h-34m6 -4l-6 4 6 4M244 107h32m-6 -4l6 4-6 4M242 128h-34m6 -4l-6 4 6 4M244 128h32m-6 -4l6 4-6 4M242 149h-34m6 -4l-6 4 6 4M244 149h32m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M150 134h-29V67H91M334 134h34V67H151M365 67h-40m6 -4l-6 4 6 4M206 67h-45m6 -4l-6 4 6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="57" y="56" fill="var(--svg-ink,#f1f8ff)" font-size="12">AIR UNIT</text>
+<text x="241" y="102" fill="var(--svg-aqua,#5edfff)" font-size="12">COLD</text>
+<text x="121" y="164" fill="var(--svg-warm,#ffc578)" font-size="12">HOT</text>
+<text x="368" y="164" fill="var(--svg-warm,#ffc578)" font-size="12">HOT</text>
+<text x="242" y="38" fill="var(--svg-warm,#ffc578)" font-size="12">RETURN</text>
+</g>
+</svg>

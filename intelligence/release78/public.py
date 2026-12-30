@@ -13,6 +13,7 @@ os.environ.update(ODC_DB_PATH=str(ROOT/'public.db'),ODC_FOUNDRY='1',ODC_TOOLS_LI
     ODC_TWIN_RELEASE=str(ROOT/'atlas'),ODC_ROUTING_FILE=str(STATE/'ris.routing'),
     ODC_CRANE_FILE=str(STATE/'daily.obstacles'),ODC_RADAR_RELEASE=str(STATE/'radar'))
 import wave3, wave4
+from conduit import engine
 from wave7.routers.wave7_legal import router as lessons
 from wave8.routers.foundry import router as foundry
 from wave9.routers.twin import router as twin
@@ -58,9 +59,5 @@ async def boundary(req:Request,call_next):
     for src,dst in [('/wave3/app.js','/hyperion/app.js'),('/wave3/style.css','/hyperion/style.css'),
                     ('/wave4/command.js','/hyperion/command.js'),('/wave4/command.css','/hyperion/command.css')]:
         html=html.replace(src,dst)
-    canonical='https://odcmatrix.com'+path
-    head='<link rel="canonical" href="'+canonical+'">'
-    if path=='/twin':
-        head+='<meta name="description" content="Explore mapped data centers, reported power by year, substations, regional imagery and public Earth observations across the globe.">'
-    html=html.replace('</head>',head+'</head>')
+    html=engine(html,path)
     return HTMLResponse(html,headers={'Cache-Control':'public, max-age=60'})

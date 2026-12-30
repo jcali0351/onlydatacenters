@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager,closing,suppress
 from datetime import datetime,timezone
 from email.utils import format_datetime
 from html import escape
+from conduit import engine
 from pathlib import Path
 import sqlite3
 from xml.etree import ElementTree as XML
@@ -185,9 +186,8 @@ def page_for(page):
         props=content(page)
         index=search_entries()
         data=json.dumps(dict(page=page,label=PAGES[page],index=index,**props),ensure_ascii=False).replace('<','\\u003c')
-        links=''.join(f'<a href="{p}">{escape(name)}</a>' for p,name in PAGES.items())
         template=(ROOT/'template.html').read_text(encoding='utf8')
-        return HTMLResponse(template.replace('@@TITLE@@',PAGES[page]).replace('@@LINKS@@',links).replace('@@DATA@@',data))
+        return HTMLResponse(engine(template.replace('@@TITLE@@',PAGES[page]).replace('@@DATA@@',data),page))
     return render
 
 def serve(filename):

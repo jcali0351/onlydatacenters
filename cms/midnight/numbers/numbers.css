@@ -27,14 +27,6 @@
   main>.hero+.band .dc-asof{padding:10px 60px 20px 0}
   [dir="rtl"] main>.hero+.band .dc-asof{padding:10px 0 20px 60px}
   main>.hero+.band .wrap>.mx-clips-toggle{position:absolute;inset-inline-end:0;bottom:9px}
-  /* coming in: the number wipes in and counts up, its words rise, then the picture switches on like a screen */
-  .mx-numbers.hold>*>*,.mx-numbers.hold>::after{opacity:0!important}
-  .mx-numbers.go>*{--t:calc(var(--i)*.13s)}
-  .mx-numbers.go b{animation:mx-wipe .9s cubic-bezier(.22,.7,.2,1) var(--t) backwards}
-  .mx-numbers.go>*>span{animation:mx-rise .75s cubic-bezier(.22,.7,.2,1) calc(var(--t) + .2s) backwards}
-  .mx-numbers.go>::after{animation:mx-draw-down .9s cubic-bezier(.22,.7,.2,1) var(--t) backwards}
-  .mx-numbers.go .mx-kpi>span{animation:mx-power 1.15s cubic-bezier(.35,.6,.2,1) calc(var(--t) + .35s) backwards}
-  .mx-numbers.go .mx-kpi::after{animation:mx-draw-across .9s cubic-bezier(.22,.7,.2,1) calc(var(--t) + .85s) backwards}
   @media(max-width:900px){
     html body main>.hero+.band .dc-stats.mx-numbers{grid-template-columns:repeat(6,minmax(0,1fr));padding-block:26px 18px}
     html body main>.hero+.band .dc-stats.mx-numbers>:nth-child(n):nth-child(n){grid-column:span 2}

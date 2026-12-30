@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Ethernet fabric with multiple paths between accelerator hosts</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M108 45h70v32h-70ZM243 45h70v32h-70Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M179 181l30-40 28 40M209 113l69-36M209 113l-66-36M61 122h56M61 129h56M180 122h56M180 129h56M299 122h56M299 129h56"/>
+<path pathLength="100" d="M108 45h70v32h-70ZM243 45h70v32h-70ZM54 113h73v28h-73ZM173 113h73v28h-73ZM292 113h73v28h-73ZM48 181h30v25h-30ZM106 181h30v25h-30ZM164 181h30v25h-30ZM222 181h30v25h-30ZM280 181h30v25h-30ZM338 181h30v25h-30Z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M63 181l27-40M90 113l53-36M143 77l184 36M327 141l26 40M124 61h38m-6 -4l6 4-6 4M259 61h38m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M121 181l-31-40M90 113l188-36M278 77l49 36M327 141l-32 40"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="210" y="25" fill="var(--svg-ink,#f1f8ff)" font-size="12">SPINE SWITCHES</text>
+<text x="210" y="231" fill="var(--svg-ink,#f1f8ff)" font-size="12">COMPUTE HOSTS</text>
+</g>
+</svg>

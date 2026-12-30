@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Solid oxide fuel cell with separate fuel and air channels and an external electrical load</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M109 112h202v19h-202Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M118 112l13 18M136 112l13 18M154 112l13 18M172 112l13 18M190 112l13 18M208 112l13 18M226 112l13 18M244 112l13 18M262 112l13 18M280 112l13 18M298 112l13 18"/>
+<path pathLength="100" d="M109 76h202v93h-202ZM109 96h202v16h-202ZM109 131h202v16h-202ZM138 96V42h37l8-8 12 16 12-16 12 16 12-16 8 8h43v89M109 112h202M109 131h202"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M32 158h104m-6 -4l6 4-6 4M156 143v-40m-4 7 4-7 4 7M181 143v-40m-4 7 4-7 4 7M206 143v-40m-4 7 4-7 4 7M231 143v-40m-4 7 4-7 4 7M256 143v-40m-4 7 4-7 4 7M148 42h21m-6 -4l6 4-6 4"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M32 86h109m-6 -4l6 4-6 4M282 86h106m-6 -4l6 4-6 4M280 158h108m-6 -4l6 4-6 4"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="210" y="23" fill="var(--svg-ink,#f1f8ff)" font-size="12">ELECTRICAL LOAD</text>
+<text x="59" y="79" fill="var(--svg-warm,#ffc578)" font-size="12">FUEL</text>
+<text x="58" y="147" fill="var(--svg-aqua,#5edfff)" font-size="12">AIR</text>
+<text x="210" y="196" fill="var(--svg-ink,#f1f8ff)" font-size="12">CERAMIC ELECTROLYTE</text>
+</g>
+</svg>

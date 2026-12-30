@@ -5,6 +5,7 @@ import json
 import re
 import zipfile
 from pathlib import Path
+import conduit_export
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "art"
@@ -112,19 +113,7 @@ def update_js(js,word_hash):
     js=exact(js,"let m, text = node.nodeValue, out = null, last = 0;","let m, text = node.__figure ? node.__en : node.nodeValue, out = null, last = 0;")
     # What was typed in the search box stands apart, so the words before it can be translated.
     js=exact(js,"""'<p class="dc-qsearch-hint">No matches for "' + esc(""","""'<p class="dc-qsearch-hint"><span>No matches for</span> "' + esc(""")
-    # The headline numbers count up from zero, one after another.
-    js=exact(js,"const t0 = performance.now(), dur = 600;","const t0 = performance.now(), dur = 1500, gap = 130;")
-    js=exact(js,"""        const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-        els.forEach((e) => (e.b.textContent = k >= 1 ? e.text : fmt(e.to * (0.85 + 0.15 * ease), e.dec) + e.tail));
-        if (k < 1) requestAnimationFrame(step);
-""","""        let busy = false;
-        els.forEach((e, i) => {
-          const k = Math.max(0, Math.min(1, (t - t0 - i * gap) / dur));
-          if (k < 1) busy = true;
-          e.b.textContent = k >= 1 ? e.text : fmt(e.to * (1 - Math.pow(1 - k, 3)), e.dec) + e.tail;
-        });
-        if (busy) requestAnimationFrame(step);
-""")
+    js=conduit_export.scripts(js)
     return js+"\n"+(HERE/"header.js").read_text(encoding="utf8")+"\n"+(HERE/"motion.js").read_text(encoding="utf8")
 
 def intro_figures(archive):
@@ -299,7 +288,7 @@ NUMBERS=["sites","countries","campuses","today","finished"]  # the pictures unde
 def film(art,name,size):
     still,clip=("brand/"+name+end for end in (".webp",".mp4"))
     return ('<img src="'+still+'?v='+key(art[still])+'" alt="%s" '+size+' loading="lazy" decoding="async">'
-            '<video data-src="'+clip+'?v='+key(art[clip])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>')
+            '<video poster="'+still+'?v='+key(art[still])+'" data-src="'+clip+'?v='+key(art[clip])+'" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>')
 
 def numbers(page,art):
     """Leaves the pictures beside the headline numbers; clips.js hangs them under the numbers once those are written."""
@@ -336,9 +325,8 @@ def build(src,output,qa):
     }
     art={dest:(ART/f).read_bytes() for dest,f in additions.items()}
     tour=(HERE/'hero.html').read_text(encoding='utf8').strip()
-    links=(HERE/'header.html').read_text(encoding='utf8').strip()
     controls=(HERE/'controls.html').read_text(encoding='utf8').strip()
-    for f in ["hero.js","hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg"]:
+    for f in ["hall-wide.mp4","hall-tall.mp4","hall-wide.jpg","hall-tall.jpg","hall-wide.webp","hall-tall.webp"]:
         art["brand/"+f]=(HERE/f).read_bytes()
     art["brand/clips.js"]=(HERE/"clips.js").read_bytes()
     for folder,names in (("cards",["card-"+n for n,_ in CARDS.values()]),("numbers",["kpi-"+n for n in NUMBERS])):
@@ -375,6 +363,8 @@ def build(src,output,qa):
         # Build the independent game and study tools from this same export.
         import runpy
         runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
+        conduit_export.studio(art)
+        conduit_export.collect(art,z)
         add_film=runpy.run_path(str(HERE/"films"/"collection.py"))["catalog"](art,key)
         tools_page=runpy.run_path(str(HERE/"tools"/"build.py"))["build"](z,art,key)
         careers=runpy.run_path(str(HERE/"jobs"/"build.py"))
@@ -385,12 +375,11 @@ def build(src,output,qa):
         if "sitemap-pages.xml" in z.namelist():
             pages=z.read("sitemap-pages.xml").decode()
             entries="".join('<url><loc>https://odcmatrix.com/studio/'+n+'</loc></url>\n'
-                            for n in ("index.html","arcade.html","engineer.html"))
+                            for n in ("","arcade.html","engineer.html"))
             entries+='<url><loc>https://odcmatrix.com/tools.html</loc></url>\n'
             entries+='<url><loc>https://odcmatrix.com/jobs/</loc></url>\n'
             art["sitemap-pages.xml"]=exact(pages,"</urlset>",entries+"</urlset>").encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
-        pat=re.compile(r'(<a class="brand tc-brand"[^>]*>\s*)<img [^>]*>')
         logo='brand/logo.svg?v='+key(art["brand/logo.svg"])
         new_logo='<img src="'+logo+'" alt="ODC Matrix" width="1224" height="189" decoding="async">'
         head='<link rel="icon" href="favicon.svg?v='+key(art["favicon.svg"])+'" type="image/svg+xml">\n  <link rel="alternate icon" type="image/png" href="brand/favicon.png?v='+key(art["brand/favicon.png"])+'">\n  <link rel="apple-touch-icon" href="brand/icon-180.png?v='+key(art["brand/icon-180.png"])+'">'
@@ -427,7 +416,6 @@ def build(src,output,qa):
                         hero_at=page.index('<div class="wrap hero-in">')
                         where=page.index("</section>",hero_at)
                         page=page[:where]+"  "+controls+"\n"+page[where:]
-                        page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
                         page=intro_below(page,z)
                         page=why_matter(page,z)
                         page=re.sub(r'(<meta property="og:image" content=")[^"]+',r'\1https://odcmatrix.com/media/odc-matrix-card-f76409.png?v='+key(art["media/odc-matrix-card-f76409.png"]),page)
@@ -442,17 +430,11 @@ def build(src,output,qa):
   <div id="builder" class="dc-campus3d"></div>"""
                         page=exact(page,'<div class="dc-campus3d"></div>',guide)
                     if 'class="brand tc-brand"' in page:
-                        nav=links.replace('href="tools.html"', 'href="tools.html" aria-current="page"') if name=="tools.html" else links
-                        page=exact(page,'<button class="menu-btn"',nav+'<button class="menu-btn"')
                         page=careers["navigation"](page,name)
-                        page=re.sub(r'(<nav id="menu"[^>]*>.*?<a [^>]*href="/jobs/"[^>]*>.*?</a>)',
-                                    r'\1<a href="/forum">Forum</a>',page,count=1,flags=re.S)
+                        page=conduit_export.static_page(page,name)
                         # Paint the background before the first stylesheet request finishes.
-                        page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#080f1c">\n  <style>html{color-scheme:dark;background:#071729;color:#fff}</style>\n</head>')
+                        page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#07111F">\n  <style>html{color-scheme:dark;background:#07111F;color:#F1F8FF}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page
-                        page,n=pat.subn(lambda m:m[1]+new_logo,page)
-                        if n!=1:
-                            raise ValueError("Review header for "+name)
                         counts[1]+=1
                     page=re.sub(r'<link rel="icon" href="favicon\.svg(?:\?v=\w+)?" type="image/svg\+xml">',lambda m:head,page)
                     for asset in ('style.css','site.js'):
@@ -462,6 +444,7 @@ def build(src,output,qa):
                     data=page.encode("utf8")
                 elif name.startswith("dc/i18n/") and name.endswith(".json"):
                     data=intro_words(name,top_words(name,why_words(name,data,words,why_page),top),intro,figures)
+                    data=conduit_export.translations(Path(name).stem,data)
                 write(name,data)
             for name,data in art.items():
                 write(name,data)

@@ -2,7 +2,7 @@ const figure=document.querySelector("figure.odc-film");
 if (!figure || !figure.querySelector("video").canPlayType("video/mp4")) return;
 const original=films.findIndex(f=>f.id===figure.dataset.film);
 if(original<0)return;
-const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const reduced=window.odcMotion||matchMedia("(prefers-reduced-motion: reduce)");
 const manual=()=>reduced.matches||navigator.connection?.saveData;
 let modal, cinema, visible=false, selected=original;
 const here=()=>visible&&!modal?.open&&!document.hidden;

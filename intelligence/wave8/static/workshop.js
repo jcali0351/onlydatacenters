@@ -69,16 +69,22 @@ function values(r){
  'Output ceiling':s.output_kw_max&&s.output_kw_max+' kW','Power rating':s.nameplate_kw&&s.nameplate_kw+' kW','Ports':s.ports,
  'Max. equipment':s.max_equipment_mm&&s.max_equipment_mm+' mm','Lead time':r.lead_time_weeks_low&&r.lead_time_weeks_low+' wk'}).filter(([_,v])=>v!=null)
 }
-const actions=r=>'<div class="tools8"><button data-pin="'+r.sku_id+'">Compare</button><button class="add8" data-add="'+r.sku_id+'">+ BOM</button></div>';
+const actions=r=>'<div class="tools8"><button data-pin="'+r.sku_id+'">Compare</button><button class="add8" data-add="'+r.sku_id+'">+ BOM</button><button type="button" class="odc-pin" data-workbench="'+r.sku_id+'">+ Pin to Workbench</button></div>';
+function transitionNames(){
+ for(const card of all('[data-sku-transition]')){
+  const id=card.dataset.skuTransition;
+  if(!/^[a-z0-9_-]+$/i.test(id))continue;
+  card.style.viewTransitionName=window.odcMotion?.matches?'none':'sku-hero-'+id;
+ }
+}
+document.addEventListener('odc:motion',transitionNames);
 function update(){
+ transitionNames();
  $('#basket8').textContent='Bill of materials · '+Object.keys(basket).length;
  $('#duel8').textContent='Compare · '+pins.length;
  for(const b of all('[data-pin]')){const on=pins.includes(b.dataset.pin);b.textContent=on?'Pinned ✓':'Compare';b.setAttribute('aria-pressed',on)}
  for(const b of all('[data-add]'))b.textContent=basket[b.dataset.add]?'In BOM · '+basket[b.dataset.add]:'＋ BOM'
 }
-extraSearch.push(...skus.map(r=>[r.sku_name,'Hardware',ref(r),r.vendor_name+' '+label(r)]),
- ...vendors.map(v=>[v.vendor_name,'Supplier','/tech/vendors/'+v.vendor_id,'Vendor']));
-reindex();
 const isIndex=path==='/tech/hardware',legacy=isIndex&&(p.has('id')||p.has('racks'));
 if(isIndex&&!legacy){
  const start=$('.form.six');
@@ -95,6 +101,7 @@ let offset=0,serial=0;
 function list(){
  out('<div class="filter8"><input id="lookup8" aria-label="Search part numbers" placeholder="Search a manufacturer or part number" type="search" maxlength="100"><select id="category8" aria-label="Equipment category"><option value="">All equipment</option>'+Object.entries(categories).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button id="layout8">Spec table</button></div><div class="status8" aria-live="polite" id="count8"></div><div id="rows8"></div><div class="tools8"><button id="prev8">← Previous</button><button id="next8">Next →</button></div>');
  const box=$('#lookup8');box.value=p.get('q')||'';
+ if(Object.hasOwn(categories,p.get('category')))$('#category8').value=p.get('category');
  async function show(){
   const seq=++serial;
   try{
@@ -102,11 +109,11 @@ function list(){
    if(!response.ok)throw Error();
    const {items,total}=await response.json();
    if(seq!==serial)return;
-   $('#count8').textContent=total?(offset+1)+'–'+(offset+items.length)+' of '+total+' items · '+vendors.length+' suppliers · '+rates.length+' price records · '+photos.length+' verified photos':'No matching parts. Try a shorter identifier.';
+   $('#count8').textContent=total?(offset+1)+'–'+(offset+items.length)+' of '+total+' items · '+vendors.length+' suppliers · '+rates.length+' price records · '+photos.length+(photos.length===1?' verified photo':' verified photos'):'No matching parts. Try a shorter identifier.';
    $('#prev8').disabled=offset===0;$('#next8').disabled=offset+24>=total;
    $('#layout8').textContent=mode==='grid'?'Spec table':'Visual cards';
    $('#rows8').className=mode==='grid'?'grid8':'table8';
-   $('#rows8').innerHTML=items.map(r=>'<article><a class="product8" href="'+ref(r)+'">'+(mode==='grid'?stage(r):'')+'<small>'+E(r.vendor_name)+' · '+cat(r.category_slug)+'</small><h2>'+E(r.sku_name)+'</h2></a><dl>'+facts(r)+'</dl><p>'+quoteValue(price(r))+(price(r)?' · '+channel(price(r)):'')+'</p>'+actions(r)+'</article>').join('');
+   $('#rows8').innerHTML=items.map(r=>'<article><a class="product8" data-sku-transition="'+r.sku_id+'" href="'+ref(r)+'">'+(mode==='grid'?stage(r):'')+'<small>'+E(r.vendor_name)+' · '+cat(r.category_slug)+'</small><h2>'+E(r.sku_name)+'</h2></a><dl>'+facts(r)+'</dl><p>'+quoteValue(price(r))+(price(r)?' · '+channel(price(r)):'')+'</p>'+actions(r)+'</article>').join('');
    update()
   }catch{$('#count8').textContent='Search is unavailable. Reload to try again.'}
  }
@@ -147,7 +154,7 @@ function detail(r){
  const ports=s.groups?'<div class="tools8">'+s.groups.map((g,i)=>'<button data-port="'+i+'">'+g+'</button>').join('')+'</div><p id="port8"></p>':'';
  const drawings=cad?'<h2>Envelope · mm</h2>'+cad.svg+'<p>Exterior only. Confirm service access, fittings and clearances with the manufacturer.</p><button id="svg8">Save SVG</button> <button id="dxf8">DXF · mm</button>':'';
  const prices=rates.filter(x=>x.sku_id===tail);
- out('<p><a href="/tech/vendors/'+r.vendor_id+'">'+E(r.vendor_name)+'</a> / '+cat(r.category_slug)+'</p><h1>'+E(r.sku_name)+'</h1><div class="duo8"><div class="diagram8">'+stageHTML+ports+drawings+'</div><article><h2>Specifications</h2><dl>'+facts(r)+'</dl><p>'+E(s.basis||s.assumptions||'')+'</p><p><a href="'+E(r.datasheet_url)+'">Manufacturer reference ↗</a></p><h2>Price &amp; delivery</h2>'+pricing(prices)+actions(r)+'<p><button id="json8">Download JSON</button></p></article></div>');
+ out('<p><a href="/tech/vendors/'+r.vendor_id+'">'+E(r.vendor_name)+'</a> / '+cat(r.category_slug)+'</p><h1>'+E(r.sku_name)+'</h1><div class="duo8"><div class="diagram8"><div data-sku-transition="'+r.sku_id+'" id="odc-product">'+stageHTML+'</div>'+ports+drawings+'</div><article><h2>Specifications</h2><dl>'+facts(r)+'</dl><p>'+E(s.basis||s.assumptions||'')+'</p><p><a href="'+E(r.datasheet_url)+'">Manufacturer reference ↗</a></p><h2>Price &amp; delivery</h2>'+pricing(prices)+actions(r)+'<p><button id="json8">Download JSON</button></p></article></div>');
  $('#json8').onclick=()=>saveFile(tail+'.json','application/json',JSON.stringify({sku:r,prices,image},null,2));
  if(cad)for(const k of ['svg','dxf'])$('#'+k+'8').onclick=()=>saveFile(tail+'.'+k,k==='svg'?'image/svg+xml':'application/dxf',cad[k]);
  if(image){
@@ -162,13 +169,57 @@ function detail(r){
   for(const b of all('[data-port]'))b.onclick=()=>{$('#port8').textContent='Front panel · '+s.groups[b.dataset.port];el.dataset.highlight=b.dataset.port}
  }
 }
+function dockItems(items,x){
+ const racks=items.filter(line=>byId.get(line.sku_id)?.category_slug==='compute_rack');
+ const lineKw=racks.length===1?byId.get(racks[0].sku_id).power_kw:null;
+ const priced=x.lines.some(line=>line.low_cents!=null);
+ const payload=items.length>4?{bom_slug:'local-'+x.sha256}:
+   {sku_ids:items.map(i=>i.sku_id),quantities:items.map(i=>i.quantity)};
+ window.odcWorkbench.pin('gear',{...payload,total_kw:x.rack_kw||null,rack_kw:lineKw,
+   subtotal_usd:priced?x.low_cents/100:null,partial:!x.complete_price});
+}
+let pinRequest=0;
+async function dockPart(id,button){
+ const bench=window.odcWorkbench;
+ if(!bench||!byId.has(id))return;
+ const existing=bench.get().gear;
+ if(existing?.bom_slug)return bench.notice('Update the larger bill in BOM Studio, then pin it again.');
+ const items=(existing?.sku_ids||[]).map((sku_id,i)=>({sku_id,quantity:existing.quantities[i]}));
+ if(items.some(line=>line.sku_id===id))return bench.notice('Already pinned. Change quantities in BOM Studio.');
+ if(items.length>=4)return bench.notice('For more than four items, load this selection in BOM Studio and pin the bill.');
+ items.push({sku_id:id,quantity:1});
+ const request=++pinRequest;
+ button.disabled=true;
+ try{
+  const response=await fetch('/api/v1/foundry/check',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({items,link_m:0,floor:1000,rate:null})});
+  if(!response.ok)throw Error();
+  const result=await response.json();
+  if(request===pinRequest)dockItems(items,result);
+ }catch{bench.notice('Unable to check this part. The pinned bill is unchanged.')}
+ finally{button.disabled=false}
+}
 function bom(){
  out('<small>Procurement worksheet</small><h1>Bill of materials</h1><div class="filter8"><label>Link length · m<input id="length8" min="0" type="number" value="0"></label><label>Floor screen · kg/m²<input id="floor8" min="1" type="number" value="1000"></label><label>USD / kWh<input id="rate8" min="0" max="10" type="number" step=".01" placeholder="Optional"></label></div><div class="duo8"><div id="items8"></div><div id="result8" aria-live="polite"></div></div>');
+ let latest=null;
+ document.addEventListener('odc:workbench-load',event=>{
+  const gear=event.detail.state.gear;
+  event.detail.apply(()=>{
+   if(gear?.bom_slug)return latest&&gear.bom_slug==='local-'+latest.sha256?
+     'This larger bill is already open.':'This bill has changed. Reopen its original share link or pin the current version.';
+   if(!gear?.sku_ids?.every(id=>byId.has(id)))return 'Some pinned parts are unavailable. The bill is unchanged.';
+   const next={...basket};
+   gear.sku_ids.forEach((id,i)=>next[id]=clamp(gear.quantities[i]));
+   if(Object.keys(next).length>64)return 'This would exceed the 64-part limit. The bill is unchanged.';
+   basket=next;persist('parts',basket);update();render();
+   return 'Loaded pinned quantities. Other items were preserved.';
+  });
+ });
  const options=['length8','floor8','rate8'];
  for(const k of options){const el=$('#'+k);if(p.has(k))el.value=p.get(k);el.onchange=render}
  function render(){
   const items=Object.entries(basket).map(([sku_id,quantity])=>({sku_id,quantity}));
-  const ticket=++serial;
+  const ticket=++serial;latest=null;
   $('#items8').innerHTML=items.map(({sku_id:k,quantity:n})=>{
     const r=byId.get(k),offer=price(r);
     return '<article class="item8"><div><a href="'+ref(r)+'">'+E(r.sku_name)+'</a><br><a href="'+E(r.datasheet_url)+'">'+E(r.vendor_name)+' ↗</a> · '+quoteValue(offer,n)+'</div><input type="number" value="'+n+'" min="1" max="10000" aria-label="Quantity for '+E(label(r))+'" data-qty="'+k+'"><button data-remove="'+k+'">Remove</button></article>'
@@ -189,7 +240,9 @@ function bom(){
     (x.required_cdus_n1?'<p>XDU 1350 units for N+1 at rated capacity · '+x.required_cdus_n1+'</p>':'')+
     (x.annual_rack_energy_usd!=null?'<p>Annual rack electricity at full load · '+cash(x.annual_rack_energy_usd)+'</p>':'')+
     '<h2>Compatibility</h2>'+x.issues.map(i=>'<p class="'+i.severity+'">'+E(i.message)+'</p>').join('')+
-    '<p>Preliminary checks only. Confirm fit, protection and permitted loads with the project engineer.</p><div class="tools8"><button id="csv8">CSV</button><button id="rfp8">RFP JSON</button><button id="print8">Print</button><button id="share8">Share</button></div><p id="copied8"></p><small>SHA-256 · '+x.sha256+'</small></article>';
+    '<p>Preliminary checks only. Confirm fit, protection and permitted loads with the project engineer.</p><div class="tools8"><button class="odc-pin" id="pin-bom8">+ Pin to Workbench</button><button id="csv8">CSV</button><button id="rfp8">RFP JSON</button><button id="print8">Print</button><button id="share8">Share</button></div><p id="copied8"></p><small>SHA-256 · '+x.sha256+'</small></article>';
+   latest=x;
+   $('#pin-bom8').onclick=()=>dockItems(items,x);
    $('#print8').onclick=()=>print();
    $('#rfp8').onclick=()=>saveFile('equipment.json','application/json',JSON.stringify(x,null,2));
    $('#csv8').onclick=()=>{
@@ -222,6 +275,7 @@ function compare(){
 }
 main.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.workbench)dockPart(b.dataset.workbench,b);
  if(b.dataset.add){
   const k=b.dataset.add;
   if(!basket[k]&&Object.keys(basket).length>=64)return notice('Up to 64 different parts per worksheet.');

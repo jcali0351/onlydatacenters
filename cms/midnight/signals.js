@@ -6,7 +6,7 @@
   if (!main || main.dataset.signals || window.self !== window.top) return;
   main.dataset.signals = 'on';
   const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.odcMotion || matchMedia('(prefers-reduced-motion: reduce)');
   const repeat = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
   const group = (content, action='', delay=0) =>
     `<g class="${action}" style="--d:${delay}ms">${content}</g>`;
@@ -237,44 +237,9 @@
     return drawings.get(key).cloneNode(true);
   }
 
-  // Keep literal values in the DOM for copy, print, translation, search and
-  // assistive tech. Only the paint overlay changes during the introduction.
-  const active = new Map(), formats = new Map();
-  let frame=0;
-  function update(now) {
-    frame=0;
-    for (const [el,c] of active) {
-      const t=Math.max(0,(now-c.start)/c.duration);
-      if (t>=1 || reduce.matches || !el.isConnected) {
-        el.removeAttribute('data-frame');
-        active.delete(el);
-        continue;
-      }
-      const value=c.format.format(c.target*(1-(1-t)**3));
-      if (value!==el.dataset.frame) el.dataset.frame=value;
-    }
-    if (active.size) frame=requestAnimationFrame(update);
-  }
-  function count(value,delay) {
-    if (!value || value.querySelector('odc-number')) return;
-    const text=value.firstChild;
-    if (text?.nodeType!==3 || /^\d{1,2}:\d{2}/.test(text.data)) return;
-    const match=/^(\s*[~≈<>≤≥+−$£€-]*\s*)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\d.,])/.exec(text.data);
-    if (!match) return;
-    const [,lead,int,fraction='']=match;
-    const target=Number(int.replaceAll(',','')+fraction);
-    if (!target || target>1e15 || fraction.length>7) return;
-    const places=Math.max(0,fraction.length-1), grouped=int.includes(','), key=places+'-'+grouped;
-    if (!formats.has(key)) formats.set(key,new Intl.NumberFormat('en-US',{
-      minimumFractionDigits:places,maximumFractionDigits:places,useGrouping:grouped
-    }));
-    const format=formats.get(key);
-    const el=document.createElement('odc-number');
-    el.textContent=int+fraction;
-    el.dataset.frame=format.format(0);
-    text.replaceWith(lead,el,text.data.slice(match[0].length));
-    active.set(el,{format,target,start:performance.now()+delay,duration:target<10&&!places?690:1220});
-    if (!frame) frame=requestAnimationFrame(update);
+  // Values arrive in their final form. Only the diagram moves.
+  function count(value) {
+    if (value) value.classList.add("odc-reading");
   }
 
   const cards = '.cc-kpis>a,.dc-stats>a,.dc-stats>div,.dc-pj-sum>div,.dc-co-cards>div,.fp-tile,.fp-infra>.fp-inf,.fp-cout>div,.dc-prices>div,.dc-af-stats>div,.dc-c-out>div,.tl-metrics>div,.dc-why-grid>article,.dc-pg-grid>.dc-pg-card,.dc-nz-big,.mx-why-stat';

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Parallel voltage regulator phases converge on the processor power plane</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M315 90h60v60h-60Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M87 29v170h153V29Z"/>
+<path pathLength="100" d="M308 83h74v74h-74ZM315 90h60v60h-60ZM315 79v4m0 74v4M304 90h4m74 0h4M321 79v4m0 74v4M304 96h4m74 0h4M327 79v4m0 74v4M304 102h4m74 0h4M333 79v4m0 74v4M304 108h4m74 0h4M339 79v4m0 74v4M304 114h4m74 0h4M345 79v4m0 74v4M304 120h4m74 0h4M351 79v4m0 74v4M304 126h4m74 0h4M357 79v4m0 74v4M304 132h4m74 0h4M363 79v4m0 74v4M304 138h4m74 0h4M369 79v4m0 74v4M304 144h4m74 0h4M375 79v4m0 74v4M304 150h4m74 0h4M74 56v128M259 56v128M259 120h45M104 39h48v34h-48ZM152 56h25a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0h26M104 103h48v34h-48ZM152 120h25a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0h26M104 167h48v34h-48ZM152 184h25a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0h26"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M17 120h56m-6 -4l6 4-6 4M75 56h29m-6 -4l6 4-6 4M114 49h27M114 55h27M114 61h27M75 120h29m-6 -4l6 4-6 4M114 113h27M114 119h27M114 125h27M75 184h29m-6 -4l6 4-6 4M114 177h27M114 183h27M114 189h27"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M262 120h41m-6 -4l6 4-6 4M281 120v29m-11 0h22m-22 6h22m-11 0v21m-9 0h18m-15 5h12m-9 5h6"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="39" y="106" fill="var(--svg-ink,#f1f8ff)" font-size="12">DC</text>
+<text x="128" y="219" fill="var(--svg-ink,#f1f8ff)" font-size="12">SWITCHES</text>
+<text x="205" y="219" fill="var(--svg-ink,#f1f8ff)" font-size="12">CHOKES</text>
+<text x="345" y="177" fill="var(--svg-ink,#f1f8ff)" font-size="12">CHIP</text>
+<text x="343" y="50" fill="var(--svg-warm,#ffc578)" font-size="12">LOW VOLTAGE</text>
+</g>
+</svg>

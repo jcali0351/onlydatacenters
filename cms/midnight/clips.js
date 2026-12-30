@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   if (!("IntersectionObserver" in window) || !document.createElement("video").canPlayType("video/mp4")) return;
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = window.odcMotion || matchMedia("(prefers-reduced-motion: reduce)");
   const clips = [], buttons = [], near = new Set(), seen = new Set();
   let wants = !motion.matches && !navigator.connection?.saveData, ready = document.readyState === "complete";
 
@@ -47,15 +47,6 @@
       cell.append(document.importNode(pictures.content.children[i], true));
     });
     stats.classList.add("mx-numbers");
-    if (!motion.matches) {
-      stats.classList.add("hold");
-      const io = new IntersectionObserver((es) => {
-        if (!es.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        stats.classList.replace("hold", "go");
-      }, { threshold: .15 });
-      io.observe(stats);
-    }
     add(stats, stats.parentElement);
     return true;
   }

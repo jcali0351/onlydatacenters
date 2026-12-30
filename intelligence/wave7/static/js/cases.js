@@ -238,12 +238,6 @@ window.addEventListener('afterprint',()=>{$('annual').open=wasOpen;schedule()});
 document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{
  e.preventDefault();const item=a.dataset.jump==='scenario'&&matchMedia('(max-width:780px)').matches?form:$(a.dataset.jump);if(item.tagName==='DETAILS')item.open=true;item.scrollIntoView();
 });
-document.addEventListener('keydown',e=>{
- if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
-  e.preventDefault();$('find').click()
- }
-});
-$('find').insertAdjacentHTML('beforeend','<span>⌘ K /</span>');
 window.addEventListener('hashchange',()=>{fill(fromHash());change(true)});
 fill(fromHash());render(answer);
 if(location.hash.length>1)change(true);

@@ -506,3 +506,24 @@ Langkah demi langkah
 Koleksi
 Pilih sesuatu yang Anda gunakan
 Pekerjaannya
+Atlas
+Perangkat
+Simulator
+Kebijakan
+Studio & Lapangan
+Studio
+Sim.
+Cari atau hitung
+Gelap
+Terang
+Gerak: aktif
+Gerak: mati
+Audio: aktif
+Audio: mati
+Umum
+Teknik
+Lokasinya
+Komponennya
+Cara kerjanya
+Siapa yang membayar dan memutuskan
+Bangun, bekerja, berdiskusi, dan kutip

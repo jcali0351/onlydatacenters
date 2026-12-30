@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Static transfer switch with two independent inputs and a common load</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="none" fill="var(--svg-fill,rgba(16,46,74,.45))" d="M119 46h104v46h-104Z"/>
+<path pathLength="100" stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" d="M171 93v12M171 123v23"/>
+<path pathLength="100" d="M31 69a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM37 69q5 -12 10 0t10 0M31 169a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM37 169q5 -12 10 0t10 0M119 46h104v46h-104ZM119 146h104v46h-104ZM311 72h74v94h-74ZM317 78h62v17h-62ZM369.5 86a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM317 99h62v17h-62ZM369.5 107a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM317 120h62v17h-62ZM369.5 129a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM317 141h62v17h-62ZM369.5 150a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0ZM270 69v100M270 119h41"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M63 69h56M223 69h47v50h41M72 69h37m-6 -4l6 4-6 4M134 70h19V58l20 12-20 12V70M174 58v24m0-12h34"/>
+<path pathLength="100" stroke="var(--svg-warm,#ffc578)" d="M63 169h56M223 169h47M134 169h12m42 0h20M148 169l37 -15M145 169a2 2 0 1 0 4 0a2 2 0 1 0 -4 0ZM185 169a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z"/>
+</g>
+<g class="bp-marks" font-family="Consolas,monospace" text-anchor="middle">
+<text x="47" y="38" fill="var(--svg-aqua,#5edfff)" font-size="12">A</text>
+<text x="47" y="207" fill="var(--svg-warm,#ffc578)" font-size="12">B</text>
+<text x="171" y="30" fill="var(--svg-ink,#f1f8ff)" font-size="12">STATIC SWITCHES</text>
+<text x="348" y="192" fill="var(--svg-ink,#f1f8ff)" font-size="12">LOAD</text>
+<text x="170" y="117" fill="var(--svg-ink,#f1f8ff)" font-size="12">SELECT</text>
+</g>
+</svg>

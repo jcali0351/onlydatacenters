@@ -11,11 +11,7 @@
 <script defer src="/wave9/wave9-twin.js"></script>
 </head>
 <body class="twin">
-<header>
-<a class="brand" href="/"><picture><img src="/wave3/odc-still.png" width="1224" height="189" alt="ODC Matrix"></picture></a>
-<div class="domains"><a href="/intel/globe">Atlas</a><a href="/tools.html#library">Tools</a><a href="/orbital/sentinel">Radar</a><a href="/forensics/correlate">Evidence</a><a href="/sim/scale-across">Simulators</a><a href="/live/nerve">Earth monitor</a><a href="/jobs/">Careers</a><a href="/forum">Forum</a></div>
-<button id="share">Copy view ↗</button>
-</header>
+@@BUSBAR@@
 <main>
 <section id="deck">
 <div class="hud">
@@ -36,8 +32,8 @@
 <div id="totals"><div><small>Mapped sites</small><b id="total">—</b></div><div><small>MW records</small><b id="known">—</b></div><div><small>Operating</small><b id="active">—</b></div><div><small>Building / planned</small><b id="plan">—</b></div></div>
 </section>
 <aside>
-<div class="bar"><h2>Explore</h2><span id="matching"></span></div>
-<label class="search"><input type="search" id="query" placeholder="Find a city or site" aria-label="Filter by city or site"><kbd>/</kbd></label>
+<div class="bar"><h2>Explore</h2><button id="share">Copy view ↗</button><span id="matching"></span></div>
+<label class="search"><input type="search" id="query" placeholder="Find a city or site" aria-label="Filter by city or site"></label>
 <div id="layers"></div>
 <p>Hollow rings mark sites with no published power figure. Radar, aurora and earthquake markers carry their own dates. Select one to see its source.</p>
 <p>The FAA layer shows verified U.S. crane records added or changed in the year before the file date. A record does not confirm a current crane or a data center project.</p>

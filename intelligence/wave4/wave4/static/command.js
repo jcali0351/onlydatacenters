@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel));
 const d=JSON.parse($('study-data').textContent),M=ODCStudies,root=document.documentElement.dataset;
 const esc=v=>String(v).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
-const query=new URLSearchParams(location.search),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const query=new URLSearchParams(location.search),reduced=window.odcMotion;
 const fmt=(v,n=0)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n});
 const select=(id,label,opts)=>`<label>${label}<select id="${id}">${opts.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('')}</select></label>`;
 const range=(id,label,v,min,max,unit)=>`<label>${label}<output for="${id}" id="${id}Val">${v}${unit}</output><input type="range" id="${id}" min="${min}" max="${max}" value="${v}" data-unit="${unit}"></label>`;
@@ -31,34 +31,9 @@ async function copy(value){
   try{await navigator.clipboard.writeText(value);notify('Copied to clipboard')}
   catch{prompt('Select and copy',value)}
 }
-function updateSettings(){
-  text('lens',root.lens==='engineer'?'Engineer':'Public');
-  text('theme',root.theme==='light'?'Light':'Dark');
-  $('lens').title='Switch between Public and Engineer';
-  $('theme').title='Switch between Dark and Light';
-  try{localStorage.odcTheme=root.theme;localStorage.odcLens=root.lens}catch{}
-  repaint();
-}
-root.lens=root.lens||'public';root.theme=root.theme||'dark';
-click('lens',()=>{root.lens=root.lens==='engineer'?'public':'engineer';updateSettings()});
-click('theme',()=>{root.theme=root.theme==='light'?'dark':'light';updateSettings()});
-click('menu',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open')));
-all('#nav a').forEach(a=>{if(a.pathname===d.page)a.setAttribute('aria-current','page')});
-function match(){
-  const q=$('query').value.toLowerCase().trim();
-  html('matches',d.index.filter(x=>x.join(' ').toLowerCase().includes(q)).map(([n,url])=>`<a href="${esc(url)}">${esc(n)}</a>`).join('')||'No matches');
-}
-click('find',()=>{match();$('palette').showModal();$('query').focus()});
-click('close',()=>$('palette').close());
-$('query').oninput=match;
-$('matches').onclick=()=>$('palette').close();
-document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('find').click()}
-  if(e.key==='Escape'&&$('palette').open){e.preventDefault();$('palette').close()}
-  if(e.key==='Enter'&&e.target===$('query'))document.querySelector('#matches a')?.click();
-});
+document.addEventListener('odc:preferences',()=>repaint());
 $('view').addEventListener('input',e=>{
-  const t=e.target;if(t.type==='range')text(t.id+'Val',t.value+t.dataset.unit)
+  const t=e.target;if(t.type==='range'&&$(t.id+'Val'))text(t.id+'Val',t.value+(t.dataset.unit||''))
 },true);
 $('view').addEventListener('change',e=>{
   const t=e.target;if(t.type==='number'&&!t.checkValidity()){t.value=val(t.id);t.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -72,22 +47,6 @@ function animate(draw,duration=750){
   }
   requestAnimationFrame(step)
 }
-function counters(){
-  const items=all('#view .wb-number:not([data-started])').map(el=>{
-    const {dec,pre,unit,end}=el.dataset;
-    el.dataset.started='';el.setAttribute('aria-label',el.textContent);
-    const f=new Intl.NumberFormat('en-US',{maximumFractionDigits:+dec,minimumFractionDigits:+dec});
-    const run=p=>{if(el.isConnected)el.textContent=pre+f.format(p*end)+unit};
-    run(reduced.matches?1:0);return run
-  });
-  if(items.length)animate(p=>items.forEach(f=>f(p)))
-}
-let queued=false;
-new MutationObserver(records=>{
-  if(!queued&&records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1))){
-    queued=true;queueMicrotask(()=>{queued=false;counters()});
-  }
-}).observe($('view'),{subtree:true,childList:true});
 function plot(el){
   const ctx=el.getContext('2d'),style=getComputedStyle(el.isConnected?el:document.documentElement);
   const colors=Object.fromEntries(['bg','plot','fg','accent','dim','rule','panel','warn','cool','action','hover','return'].map(k=>[k,style.getPropertyValue('--'+k)]));
@@ -116,7 +75,7 @@ function loop(el,fn){
   new IntersectionObserver(([e])=>{active=e.isIntersecting;resume()}).observe(el);
   reduced.addEventListener('change',resume);document.addEventListener('visibilitychange',resume);
 }
-updateSettings();
+
 
 
 function campus(){
@@ -422,6 +381,9 @@ function rack(){
     names.forEach((n,i)=>{$('layer'+i).classList.toggle('chosen',i===focus);$('pick'+i).setAttribute('aria-pressed',i===focus)});
     html('part',`<h2>${names[focus]}</h2><p class="pub">${esc(x.public_summary)}</p><p class="eng">${esc(x.engineer_spec)}</p>
        <p>${link(x.source_url,'Manufacturer reference')}</p><p><a href="/tech/hardware?id=${key}">Hardware details</a> · <a href="/tools/rack-lab?hw=${key}">Rack lab</a></p>`);
+    svg.odcThermal={kw:x.kw,focus,names,shares:names.map((_,i)=>
+      d.layers.find(r=>r.linked_hardware_slug===key&&r.layer_index===i)?.thermal_share_pct)};
+    document.dispatchEvent(new Event('odc:thermal'));
     html('share',stats([['Rack scenario',x.kw,0,' kW'],['Layer power',x.kw*x.power_share_pct/100,2,' kW'],['Power share',x.power_share_pct,0,'%'],['Heat share',x.thermal_share_pct,0,'%'],...(x.weight_kg==null?[]:[['Layer mass',x.weight_kg,1,' kg'],['Layer mass (lb)',x.weight_kg*2.20462262185,1,' lb']])]))
   }
   names.forEach((n,i)=>{const fn=()=>{focus=i;show()};click('pick'+i,fn);click('layer'+i,fn)});
@@ -516,6 +478,7 @@ function pipeline(){
     frame()
   }
   function pause(){clearInterval(playing);playing=null;text('play','Play')}
+  reduced.addEventListener('change',()=>{if(reduced.matches)pause()});
   $('year').oninput=()=>{pause();update()};
   click('play',()=>{
     if(playing){pause();return}
@@ -561,7 +524,7 @@ function compute(){
     html('rate',`<h3>${fmt(m.industrial_kwh_usd*100,2)} ¢/kWh</h3><p>${esc(m.note)} ${link(m.source_url,'Reference')}</p>`)
   }
   $('view').oninput=e=>{if(e.target.id==='metro')price();render()};
-  click('toggle',()=>$('lens').click());
+  click('toggle',()=>window.odcPreferences.set('lens',root.lens==='engineer'?'public':'engineer'));
   click('export',()=>factCard(root.lens==='engineer'?'GPU economics  /  '+metro().name:fmt(val('qty'))+' × '+types[+$('work').value],
     data.flatMap((r,i)=>root.lens==='engineer'?[[chips[i],'$'+fmt(r.hourly,3)+' / GPU-h'],['Per million tokens','$'+fmt(r.tokens,3)]]:
       [[chips[i],fmt(r.wh,2)+' Wh'],['Cooling water',fmt(r.ml,2)+' mL']])));

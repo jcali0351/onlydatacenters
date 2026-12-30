@@ -8,6 +8,9 @@ with sync_playwright() as pw:
     page=browser.new_page(viewport=dict(width=390,height=844))
     def assets(p):
         base=__import__('pathlib').Path(__file__).resolve().parents[2]/'wave3/wave3'
+        brand=base.parents[2]/'cms/midnight'
+        p.route('**/brand/hall-wide.jpg',lambda r:r.fulfill(path=brand/'hall-wide.jpg'))
+        p.route('**/brand/grid.svg',lambda r:r.fulfill(path=brand/'art/grid.svg'))
         p.route('**/wave3/odc-still.png',lambda r:r.fulfill(path=base/'odc-still.png'))
         p.route('**/fonts/inter.woff2',lambda r:r.fulfill(path=base/'inter.woff2'))
     assets(page)
@@ -28,11 +31,15 @@ with sync_playwright() as pw:
     label=page.locator('#member').inner_text()
     assert label.startswith('Registered'),(label,errors)
     topic=page.locator('#sag')
+    if not topic.locator('.discussion[open]').count():
+        topic.locator('.discussion>summary').click()
     topic.get_by_text('Write a response',exact=True).click()
     note='Private preview verification '+str(int(time.time())%1000000)+' for the grid transfer example.'
     topic.locator('textarea').fill(note)
     topic.locator('[data-save]').click()
     page.reload()
+    if not topic.locator('.discussion[open]').count():
+        topic.locator('.discussion>summary').click()
     topic.get_by_text('Write a response',exact=True).click()
     assert topic.locator('textarea').input_value()==note
     topic.locator('[data-post]').click()

@@ -123,8 +123,25 @@ async function review(button,action,reply,card){
 }
 const reviewButton=document.querySelector('#review');
 reviewButton.onclick=()=>review(reviewButton,'queue');
-if(['#moderation','#setup'].includes(location.hash)){
-  document.querySelector('#moderation').open=true;
-  if(location.hash==='#setup')document.querySelector('#setup').open=true;
-  document.querySelector('#moderation').scrollIntoView();
+function revealHash(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target)return;
+  if(target.matches('#moderation,#setup')){
+    document.querySelector('#moderation').open=true;
+    target.open=true;
+  }else if(target.matches('.topic')){
+    target.querySelector('.discussion').open=true;
+  }
+  target.scrollIntoView({block:'start'});
 }
+window.addEventListener('hashchange',revealHash);
+revealHash();
+let folded;
+window.addEventListener('beforeprint',()=>{
+  if(!folded)folded=[...document.querySelectorAll('.discussion:not([open])')];
+  for(const item of folded)item.open=true;
+});
+window.addEventListener('afterprint',()=>{
+  for(const item of folded||[])item.open=false;
+  folded=null;
+});

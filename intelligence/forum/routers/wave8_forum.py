@@ -56,6 +56,15 @@ def topics(q:str=Query('',max_length=96),channel:str=''):
     return dict(author='ODC Matrix',posting=members.enabled(),
         topics=[dict(row,replies=members.visible(row['slug'])) for row in search(q,channel)])
 
+ICONS={
+ '':'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+ 'field-intel':'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8M19 4h1v1',
+ 'grid-silicon':'M14 2L4 14h7l-1 8 10-12h-7z',
+ 'law-civic':'M2 9l10-6 10 6H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',
+ 'careers-trades':'M3 7h18v14H3zM8 7V4h8v3M3 12l9 3 9-3M12 13v3'}
+def icon(c):
+    return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+ICONS[c]+'"/></svg>'
+
 def card(row):
     sig=hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     fields={k:escape(v,quote=True) for k,v in row.items()}
@@ -63,55 +72,62 @@ def card(row):
         '<div class="exchange"><span aria-hidden="true" class="avatar a'+str(i)+'">'+NAMES[i][0]+NAMES[i].split()[1][0]+
         '</span><div><strong>'+NAMES[i]+'</strong> <small>Example</small><p>'+escape(message)+'</p></div></div>'
         for i,message in EXAMPLES[row['slug']])+'</details>'
-    if row['slug'] in ('radar','sag','cost','shift'):sample=sample.replace('<details ','<details open ')
+    live=members.visible(row['slug'])
     replies=''.join('<blockquote><small>'+escape(r['handle'])+' · '+r['posted']+' UTC</small><p>'+
         escape(r['body'])+'</p><div class="stamp">SHA-256 '+r['digest']+'</div></blockquote>'
-        for r in members.visible(row['slug']))
+        for r in live)
     action='<button type="button" data-post>Verify &amp; submit for review</button>' if members.enabled() else ''
-    return ('''<article id="{slug}"><small>'''+escape(CHANNELS[row['channel']])+''' &nbsp; / &nbsp; {anchor}</small>
-      <h2><a href="#{slug}">{question}</a></h2><p>{prompt}</p>
+    count=f"{len(live)} {'reply' if len(live)==1 else 'replies'}" if live else 'Open topic'
+    return ('''<article id="{slug}" class="topic {channel}"><details class="discussion">
+      <summary><span class="identity">{icon}</span><span class="subject"><small>'''+escape(CHANNELS[row['channel']])+''' <i></i> {anchor}</small>
+      <strong>{question}</strong></span><span class="view">{count}</span>
+      <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="thread"><p>{prompt}</p>
       <footer><a href="{url}">{source} ↗</a><a href="{study}">{action} →</a></footer>
       {sample}{replies}<details><summary>Write a response</summary><label>Draft · 12 to 2,500 characters
         <textarea maxlength="2500" rows="5" autocomplete="off"></textarea></label>
       <button type="button" data-save>Save on device</button> <button type="button" data-clear>Clear</button>
       {reply_button}<output aria-live="polite"></output></details>
-      <div class="stamp">SHA-256 '''+sig+'''</div></article>''').format(**fields,sample=sample,replies=replies,reply_button=action)
+      <div class="stamp">SHA-256 '''+sig+'''</div></div></details></article>''').format(**fields,sample=sample,replies=replies,reply_button=action,icon=icon(row['channel']),count=count)
 
 def forum(channel='',q:str=Query('',max_length=96)):
     rows=search(q,channel)
-    links=''.join('<a '+('aria-current="page" ' if c==channel else '')+'href="/forum'+('/'+c if c else '')+'">'+escape(title)+'</a>'
+    links=''.join('<a '+('aria-current="page" ' if c==channel else '')+'href="/forum'+('/'+c if c else '')+'">'+icon(c)+escape(title)+'</a>'
         for c,title in {'':'All topics',**CHANNELS}.items())
-    signup='''<aside><button type="button" id="join">Create a passkey</button>
-    <div><strong>Join the discussion.</strong> Sign each reply with your passkey. A moderator reviews it before publication.
-    <details><summary>Posting rules and privacy</summary>
-    Cite your sources. Leave out personal details and sales pitches. We publish replies under a generated reader name.
-    Saved drafts stay in this browser until cleared. We store your public credential, submitted text and review history.
-    Losing your passkey means starting a new identity.</details>
-    <output id="member" aria-live="polite"></output></div></aside>''' if members.enabled() else '<p>Public replies are closed. Drafts stay on this device.</p>'
+    signup='<a class="join" href="#join-guide">Join the forum</a>' if members.enabled() else ''
     cards=''.join(map(card,rows)) or '<p>No topics matched. Try a shorter phrase or <a href="/forum">clear the filters</a>.</p>'
     return HTMLResponse(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidence forum | ODC Matrix</title>
     <meta name="description" content="Discuss data center engineering, planning records, operations and careers. Read the evidence, search four channels and contribute a moderated reply.">
     <link rel="canonical" href="https://odcmatrix.com/forum{'/'+channel if channel else ''}">
-    <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css">
-    <script defer src="/forum-assets/forum.js"></script></head><body>
-    <header><a href="/"><img src="/wave3/odc-still.png" alt="ODC Matrix" width="192" height="30"></a>
-    <a href="/">Home</a><a href="/tools.html#library">Tools</a><a href="/intel/globe">Atlas</a><a href="/jobs/">Careers</a><a href="/contact.html">Contact</a></header>
-    <main><div class="lead"><small>ODC Matrix &nbsp; / &nbsp; Community</small>
-    <h1>Evidence forum</h1><p>Check a source, compare notes and ask a better question. Sample conversations use fictional profiles.</p>
-    <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M0 16H74L139 80H300M0 144H74L139 80M0 80H166L224 22H300M166 80L224 138H300"/>
-    <circle cx="139" cy="80" r="13"/><circle cx="224" cy="22" r="5"/><circle cx="74" cy="144" r="5"/></svg></div>
-    {signup}<form role="search"><input name="q" type="search" maxlength="96" aria-label="Search this channel" placeholder="Search this channel" value="{escape(q,quote=True)}"><button>Search</button></form>
-    <nav aria-label="Channels">{links}</nav><div class="bar"><span><b>{len(rows)}</b> {'topic' if len(rows)==1 else 'topics'}</span><button id="print">Print archive</button></div>
+    <link rel="icon" href="/wave3/odc-still.png"><link rel="stylesheet" href="/forum-assets/forum.css?v=discussions2">
+    <script defer src="/forum-assets/forum.js?v=discussions2"></script></head><body>
+    <header><div class="width"><a href="/" class="brand"><img src="/wave3/odc-still.png" alt="ODC Matrix" width="196" height="30"></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/intel/globe">Atlas</a><a href="/tools.html#library">Tools</a><a href="/forum" aria-current="page">Forum</a><a href="/jobs/">Careers</a><a href="/contact.html">Contact</a></nav>{signup}</div></header>
+    <main>
+    <div class="lead"><div class="width"><small>ODC Matrix &nbsp; / &nbsp; Community</small>
+    <h1>Data center forum</h1><p>Discuss site plans, power, cooling and careers.</p></div></div>
+    <div class="width layout"><div class="side">
+    <nav aria-label="Channels"><h2>Channels</h2>{links}</nav>
+    <aside id="join-guide"><h2>Join the conversation</h2>
+    <p>Read freely. Create a passkey to reply under a public screen name. Tenshi reviews submissions before publication.</p>
+    <button type="button" id="join">Create a passkey</button><output id="member" aria-live="polite"></output>
+    <details><summary>Posting rules and privacy</summary><p>Cite sources. Leave out personal details and sales pitches. Saved drafts stay in this browser. We store your public credential, submitted text and review history. Keep your passkey to retain your identity.</p></details>
+    <a class="modlink" href="#moderation">Moderator access ↗</a></aside>
+    </div>
+    <div class="feed"><div class="bar"><h2>{escape(CHANNELS.get(channel,'All topics'))} <b>{len(rows)}</b></h2>
+    <form role="search"><input name="q" type="search" maxlength="96" aria-label="Search this channel" placeholder="Search topics" value="{escape(q,quote=True)}"><button aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></form></div>
     <section>{cards}</section>
-    <details id="moderation"><summary>Moderator access</summary>
+    <div class="endbar"><p>Opening questions by ODC Matrix. Sample conversations use fictional profiles.</p><button id="print">Print archive</button></div>
+    </div></div>
+    <div class="width"><details id="moderation"><summary>Moderator access</summary>
       <p><strong>Tenshi · Moderator</strong> — Sign in with your passkey to review submissions.</p>
       <button id="review">Open review queue</button>
       <details id="setup"><summary>First-time setup</summary>
       <label>Private moderator invitation <input type="file" id="invite" accept=".txt"></label>
       <button id="enroll">Create passkey for Tenshi</button></details>
       <output id="review-note" aria-live="polite"></output><div id="queue"></div>
-    </details><div class="copyright"><a href="https://tenshisystems.com">© 2027 · Design by Tenshi Systems</a></div></main></body></html>''',headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
+    </details></div><div class="copyright"><a href="https://tenshisystems.com">© 2027 · Design by Tenshi Systems</a></div></main></body></html>''',headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer',
     'Content-Security-Policy':"default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"})
 
 router.add_api_route('/forum',forum,methods=['GET'],response_class=HTMLResponse)

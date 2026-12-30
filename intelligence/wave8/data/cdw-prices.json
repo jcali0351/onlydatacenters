@@ -1,0 +1,47 @@
+{
+  "authorization_url": "https://www.se.com/us/en/work/support/locator/apc-online-resellers/",
+  "seller_vendor_id": "cdw",
+  "seller_label": "Verified APC reseller",
+  "channel_type": "AUTHORIZED_DISTI",
+  "price_unit_basis": "per_unit",
+  "currency_code": "USD",
+  "verified_at_utc": "2026-12-30T18:42:53Z",
+  "prices": {
+    "AR3100B2": {
+      "outbound_url": "https://www.cdw.com/product/apc-netshelter-sx-server-rack-gen-2-42u-1991h-x-600w-x-1070d-mm-with-sid/7958669",
+      "seller_sku_code": "7958669",
+      "usd_cents": 231999,
+      "stock_status": "Item Backordered"
+    },
+    "AR3107B2": {
+      "outbound_url": "https://www.cdw.com/product/apc-netshelter-sx-server-rack-gen-2-48u-2258h-x-600w-x-1070d-mm-with-sid/8026389",
+      "seller_sku_code": "8026389",
+      "usd_cents": 283199,
+      "stock_status": "In Stock"
+    },
+    "AR3150B2": {
+      "outbound_url": "https://www.cdw.com/product/apc-netshelter-sx-server-rack-gen-2-42u-1991h-x-750w-x-1070d-mm-with-sid/8291473",
+      "seller_sku_code": "8291473",
+      "usd_cents": 293499,
+      "stock_status": "In Stock"
+    },
+    "AR3300B2": {
+      "outbound_url": "https://www.cdw.com/product/apc-netshelter-sx-server-rack-gen-2-42u-1991h-x-600w-x-1200d-mm-with-sid/7968226",
+      "seller_sku_code": "7968226",
+      "usd_cents": 302799,
+      "stock_status": "4-6+ Weeks"
+    },
+    "AR3307B2": {
+      "outbound_url": "https://www.cdw.com/product/apc-netshelter-sx-server-rack-gen-2-48u-2258h-x-600w-x-1200d-mm-with-sid/8058764",
+      "seller_sku_code": "8058764",
+      "usd_cents": 359699,
+      "stock_status": "In Stock"
+    },
+    "AR3350B2": {
+      "outbound_url": "https://www.cdw.com/product/apc-netshelter-sx-server-rack-gen-2-42u-1991h-x-750w-x-1200d-mm-with-sid/7939887",
+      "seller_sku_code": "7939887",
+      "usd_cents": 385299,
+      "stock_status": "In Stock"
+    }
+  }
+}

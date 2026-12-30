@@ -73,7 +73,13 @@ def static_asset(name):
 for name in files:router.add_api_route('/wave3/'+name,static_asset(name),include_in_schema=False)
 def html(page):
     hw=hardware()
-    data=json.dumps(dict(page=page,nav=pages,hw=hw,cat=catalog(),photos=photos),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    links={}
+    studio=''
+    if os.environ.get('ODC_WAVE4')=='1':
+        from wave4 import search_entries
+        links={url:title for title,url in search_entries() if url not in pages}
+        studio='<script src="/wave4/odc-factcard.js?v=4"></script>'
+    data=json.dumps(dict(page=page,nav={**pages,**links},hw=hw,cat=catalog(),photos=photos),ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if page==url else '')+f'>{name}</a>' for url,name in pages.items())
     library='<a href="/tools.html#library">All tools ↗</a>' if os.environ.get('ODC_TOOLS_LIBRARY')=='1' else '<a href="/tech/catalog">Reference index ↗</a>'
     ssr=''
@@ -92,7 +98,7 @@ def html(page):
 <main>{ssr}</main>
 <footer><a href="/index.html">ODC Matrix ↗</a><span>John / Tenshi Systems</span>{library}</footer>
 <dialog id="palette" aria-label="Search ODC Matrix"><div class="row"><input type="search" id="query" aria-label="Search" placeholder="Facility, metro, hardware, topic or tool" autofocus><button onclick="this.closest('dialog').close()">Esc</button></div><div id="matches"></div></dialog>
-<div id="toast" role="status"></div><script id="data" type="application/json">{data}</script><script src="/wave3/app.js?v=39"></script></body></html>"""
+<div id="toast" role="status"></div><script id="data" type="application/json">{data}</script>{studio}<script src="/wave3/app.js?v=40"></script></body></html>"""
 def page_handler(path):
     def show():return HTMLResponse(html(path))
     return show

@@ -326,6 +326,14 @@ const quick=[
 ];
 /* Each trace follows one feature of the tool. All measurements are SVG viewBox units. */
 const odcDrawings={
+ '/tools/campus-builder':["Design","M24 9h112v44H24zM34 16h25v14H34zM67 16h25v14H67zM100 16h25v14h-25zM34 39h58v8H34z","M124 48V35H47v-5M79 35V24M113 35V24"],
+ '/tools/network-xray':["Simulation","M18 32Q48 57 78 41T141 23M39 22l12 20M103 14L78 41M103 14l38 9","M18 32Q55 -7 78 41Q105 60 141 23"],
+ '/tech/teardown':["Hardware","M34 37l40 14 50-16v8L74 59 34 45ZM34 22l40 14 50-16M34 10l40 14 50-16L83 1 34 10","M34 28l40 14 50-16M74 42v9M74 36V24"],
+ '/live/grid':["Grid","M17 14h126M17 31h126M17 48h126M32 7v48M80 7v48M128 7v48","M14 40h17l12-12 12 4 18-21 7 37 16-21 10 6 9-20 12 21 17-7"],
+ '/live/pipeline':["Timeline","M25 53h112M31 53V41h11v12M52 53V28h11v25M73 53V34h11v19M94 53V21h11v32M115 53V10h11v43","M20 38l34-22 26 7 22-11 28-9"],
+ '/tools/compute-econ':["Economics","M25 12h110v37H25zM32 20h18v22H32zM56 20h18v22H56zM80 20h18v22H80zM104 20h18v22h-18z","M18 31h23l11-7 14 14 16-14 12 10 15-6 18 3h15"],
+ '/radar':["Updates","M80 5a26 26 0 1 1 0 52a26 26 0 1 1 0-52M80 17a14 14 0 1 1 0 28a14 14 0 1 1 0-28M26 31h108","M80 31l20-20M110 17q8 14 0 28M50 17q-8 14 0 28"],
+ '/tools/embeds':["Widgets","M34 10h92v42H34zM34 20h92M46 15h6M57 15h6","M65 28l-9 8 9 8M84 25l-7 22M95 28l9 8-9 8"],
  '/intel/globe':['Atlas','M80 4a27 27 0 1 1 0 54a27 27 0 1 1 0-54M53 31h54M80 4C62 14 62 48 80 58M80 4c18 10 18 44 0 54M80 4v54M57 17Q80 26 103 17M57 45Q80 36 103 45','M29 46Q43 58 106 30Q145 10 126 12Q99 14 37 38Q23 45 29 46Z'],
  '/tech/hardware':['Hardware','M56 9h48v44H56zM63 16h34v30H63zM70 21v20h20V21zM35 12h12v12H35zM114 36h12v12h-12zM15 31h30v-4h11M104 27h19v-6h19M104 41h10M47 18h9M67 3v6m8-6v6m10-6v6m8-6v6M67 53v6m8-6v6m10-6v6m8-6v6','M8 45h33l8-8h14l7-6h20l7 4h14l18-18h22'],
  '/tools/rack-lab':['Simulator','M29 5h31v52H29zM34 12h21M34 18h21M34 24h21M34 30h21M34 36h21M34 42h21M34 48h21M79 20h13v23H79zM83 25v13m5-13v13M109 11h23v40h-23zM121 15a7 7 0 1 1 0 14a7 7 0 1 1 0-14M121 33a7 7 0 1 1 0 14a7 7 0 1 1 0-14','M60 15h11v11h8m13 0h8v-5h9m0 20h-9v-5h-8m-13 0h-8v11H60'],
@@ -343,6 +351,14 @@ function odcDrawing(key){
 }
 
 const destinations=[
+ ["/tools/campus-builder","Campus builder","Plan land, power and water for a 100 MW pod or a gigawatt campus."],
+ ["/tools/network-xray","Network routes","Sever a corridor and watch traffic take a longer path."],
+ ["/tech/teardown","Rack anatomy","Separate seven rack layers and follow the cooling loop."],
+ ["/live/grid","Grid pulse","Compare hourly demand and generation mix in seven US grid regions."],
+ ["/live/pipeline","Buildout timeline","Scrub from 2022 to 2030 to see how much capacity is operating or proposed."],
+ ["/tools/compute-econ","Compute cost","Compare energy per prompt and cost per GPU-hour."],
+ ["/radar","Change radar","Filter dated grid readings and site milestones or subscribe by RSS."],
+ ["/tools/embeds","Embed studio","Publish a market benchmark or rack specification on your site."],
  ["/intel/globe", "Data center globe", "Rotate the Earth and inspect sites, operators and grid regions."],
  ["/tech/hardware", "Hardware index", "Filter servers and GPU racks. Pin up to four systems to compare."],
  ["/tools/rack-lab", "Rack & pod lab", "Change the rack, power bus or cooling loop and trace the heat."],

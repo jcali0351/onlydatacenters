@@ -752,13 +752,14 @@ function compare(){
  let chosen=demo?examples.slice():[...new Set((params.get('ids')||'').split(',').map(siteBy).filter(Boolean))].slice(0,4);
  if(params.get('metro'))chosen=sites.filter(s=>s.town===params.get('metro')).slice(0,4);
  let replace=-1;
- app.innerHTML=title('05 / Facilities','Compare sites',lensText('Compare four facilities on a common scale. Full buildout includes the capacity already in operation.','Compare site power, operating IT estimates, peering and regional grid context. A nearby substation does not confirm an interconnection.'))+
- `<div class="siteBar">${picker('finder','Find a site or metro')}<div class="buttons"><button id="sample">Examples</button><button class="key" id="copy">Copy comparison</button><button id="siteCsv">CSV ↓</button><button id="clear">Clear</button></div></div>
- <div class="compareStrip"><span class="capLegend"><i></i>Operating<i></i>Remaining to full buildout</span><span id="compareState" role="status"></span></div><div id="comparison"></div><p class="fine">Capacity figures are estimates from the dated site records. They describe the whole facility. Grid references are regional estimates. A utility connection needs separate confirmation. Peering counts are shown only for matched records. A dash means no figure is available.</p>`;
+ app.innerHTML=title('05 / Facilities','Compare sites',lensText('Compare four facilities on a common scale. Full buildout includes the capacity already in operation.','Compare site power, operating IT estimates and regional grid context. A nearby substation does not confirm an interconnection.'))+
+ `<div class="siteBar">${picker('finder','Find a site or metro')}<div class="buttons"><button id="sample">Examples</button><button class="key" id="copy">Copy comparison</button><button id="siteCsv">CSV ↓</button>${globalThis.factCard?'<button id="siteCard">Export metro PNG</button>':''}<button id="clear">Clear</button></div></div>
+ <div class="compareStrip"><span class="capLegend"><i></i>Operating<i></i>Remaining to full buildout</span><span id="compareState" role="status"></span></div><div id="comparison"></div><p class="fine">Capacity figures are estimates from the dated site records. They describe the whole facility. Grid references are regional estimates. A utility connection needs separate confirmation. A dash means no figure is available.</p>`;
  function render(){
   if(!demo)setUrl({ids:chosen.map(f=>f.id).join(',')});
   else setUrl({});
   $('#copy').disabled=$('#clear').disabled=$('#siteCsv').disabled=!chosen.length;
+  if($('#siteCard'))$('#siteCard').disabled=!chosen.length;
   const peak=Math.max(1,...chosen.map(x=>x.capacity?.buildout_mw||0));
   text('#compareState',replace>=0?'Choose a replacement for site '+(replace+1):demo?'Examples · Search to start your own comparison':chosen.length+' of 4 selected');
   const cards=chosen.map((f,i)=>{
@@ -789,6 +790,8 @@ function compare(){
     if(replace>=0)$('#finder').focus()
    }
  });
+ if($('#siteCard'))on('#siteCard',()=>factCard('Selected sites  /  '+(new Set(chosen.map(f=>f.town)).size===1&&chosen[0]?.town||'Regional comparison'),
+   chosen.map(f=>[f.name,f.capacity?.operating_mw!=null?f.capacity.operating_mw+' MW operating':where(f)])));
  on('#sample',()=>{chosen=examples.slice();demo=true;replace=-1;render()});
  on('#clear',()=>{chosen=[];demo=false;replace=-1;render();$('#finder').focus()});
  on('#copy',()=>{const u=new URL(location);u.searchParams.set('ids',chosen.map(f=>f.id).join(','));copy(u.href)});

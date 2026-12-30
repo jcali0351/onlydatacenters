@@ -1,10 +1,4 @@
 [
-  ["ashby-sfcompute","The San Francisco Compute Company","NEOCLOUD","ashby","sfcompute","https://api.ashbyhq.com/posting-api/job-board/sfcompute?includeCompensation=true"],
-  ["ashby-rowan","Rowan Digital Infrastructure","COLOCATION","ashby","rowan","https://api.ashbyhq.com/posting-api/job-board/rowan?includeCompensation=true"],
-  ["ashby-crusoe","Crusoe","NEOCLOUD","ashby","crusoe","https://api.ashbyhq.com/posting-api/job-board/crusoe?includeCompensation=true"],
-  ["ashby-fluidstack","Fluidstack","NEOCLOUD","ashby","fluidstack","https://api.ashbyhq.com/posting-api/job-board/fluidstack?includeCompensation=true"],
-  ["ashby-lambda","Lambda","NEOCLOUD","ashby","lambda","https://api.ashbyhq.com/posting-api/job-board/lambda?includeCompensation=true"],
-  ["ashby-vultr","Vultr","NEOCLOUD","ashby","vultr","https://api.ashbyhq.com/posting-api/job-board/vultr?includeCompensation=true"],
   ["greenhouse-eolapower","EOLA Power","OEM_POWER_COOLING","greenhouse","eolapower","https://boards-api.greenhouse.io/v1/boards/eolapower/jobs"],
   ["greenhouse-holderconstruction","Holder Construction","EPC_BUILDER","greenhouse","holderconstruction","https://boards-api.greenhouse.io/v1/boards/holderconstruction/jobs"],
   ["greenhouse-edged_infrastructure","Edged Infrastructure","COLOCATION","greenhouse","edged_infrastructure","https://boards-api.greenhouse.io/v1/boards/edged_infrastructure/jobs"],
@@ -16,5 +10,20 @@
   ["greenhouse-nebius","Nebius","NEOCLOUD","greenhouse","nebius","https://boards-api.greenhouse.io/v1/boards/nebius/jobs"],
   ["greenhouse-nscaleoperationsukltd","Nscale","NEOCLOUD","greenhouse","nscaleoperationsukltd","https://boards-api.greenhouse.io/v1/boards/nscaleoperationsukltd/jobs"],
   ["greenhouse-togetherai","Together AI","NEOCLOUD","greenhouse","togetherai","https://boards-api.greenhouse.io/v1/boards/togetherai/jobs"],
-  ["workable-winthrop","Winthrop Technologies","EPC_BUILDER","workable","winthrop-technologies","https://apply.workable.com/api/v1/widget/accounts/winthrop-technologies"]
+  ["workable-winthrop","Winthrop Technologies","EPC_BUILDER","workable","winthrop-technologies","https://apply.workable.com/api/v1/widget/accounts/winthrop-technologies"],
+  ["lever-cfsenergy","Commonwealth Fusion Systems","UTILITY_ISO","lever_us","cfsenergy","https://api.lever.co/v0/postings/cfsenergy?mode=json"],
+  ["lever-last-energy","Last Energy","UTILITY_ISO","lever_us","last-energy","https://api.lever.co/v0/postings/last-energy?mode=json"],
+  ["lever-mainspringenergy","Mainspring Energy","UTILITY_ISO","lever_us","mainspringenergy","https://api.lever.co/v0/postings/mainspringenergy?mode=json"],
+  ["lever-terawattinfrastructure","Terawatt Infrastructure","UTILITY_ISO","lever_us","terawattinfrastructure","https://api.lever.co/v0/postings/terawattinfrastructure?mode=json"],
+  ["lever-thea.energy","Thea Energy","UTILITY_ISO","lever_us","thea.energy","https://api.lever.co/v0/postings/thea.energy?mode=json"],
+  ["lever-ampd-energy","Ampd Energy","OEM_POWER_COOLING","lever_us","ampd-energy","https://api.lever.co/v0/postings/ampd-energy?mode=json"],
+  ["lever-extremenetworks","Extreme Networks","OEM_POWER_COOLING","lever_us","extremenetworks","https://api.lever.co/v0/postings/extremenetworks?mode=json"],
+  ["lever-novosfiber","NOVOS FiBER","OEM_POWER_COOLING","lever_us","novosfiber","https://api.lever.co/v0/postings/novosfiber?mode=json"],
+  ["lever-primefiber","Prime Fiber","OEM_POWER_COOLING","lever_us","primefiber","https://api.lever.co/v0/postings/primefiber?mode=json"],
+  ["lever-brindleyengineering","Brindley Engineering","EPC_BUILDER","lever_us","brindleyengineering","https://api.lever.co/v0/postings/brindleyengineering?mode=json"],
+  ["lever-felix-construction","Felix Construction","EPC_BUILDER","lever_us","felix-construction","https://api.lever.co/v0/postings/felix-construction?mode=json"],
+  ["lever-nexuse-group","Nexus Engineering Group","EPC_BUILDER","lever_us","nexuse-group","https://api.lever.co/v0/postings/nexuse-group?mode=json"],
+  ["lever-nacsworld","North America Construction (1993) Ltd. - NAC Constructors Ltd.","EPC_BUILDER","lever_us","nacsworld","https://api.lever.co/v0/postings/nacsworld?mode=json"],
+  ["lever-valdeseng","Valdes Architecture & Engineering","EPC_BUILDER","lever_us","valdeseng","https://api.lever.co/v0/postings/valdeseng?mode=json"],
+  ["lever-atomcomputing","Atom Computing","OEM_POWER_COOLING","lever_us","atomcomputing","https://api.lever.co/v0/postings/atomcomputing?mode=json"]
 ]

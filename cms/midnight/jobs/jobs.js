@@ -67,24 +67,37 @@
         const res=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(9000)});
         if(!res.ok)continue;
         const d=await res.json();
-        if(!d.jobs?.length || !Number.isFinite(Date.parse(d.checked)))continue;
+        const age=Date.now()-Date.parse(d.checked);
+        if(!Array.isArray(d.jobs)||!d.jobs.length||!(age>=0&&age<=72*3600000))continue;
         data=d;break;
       } catch {}
     }
-    if(!data || Date.now()-Date.parse(data.checked)>72*3600000){
+    function unavailable(){
       $('fresh').textContent='Waiting for an updated employer feed.';
       $('status').textContent='Listings temporarily unavailable';
       $('filters').hidden=true;sort.hidden=true;
       const a=make('a','Read the career guide ↗');a.href='/careers.html';list.append(a);
       return;
     }
-    const hosts=new Set(['jobs.ashbyhq.com','boards.greenhouse.io','job-boards.greenhouse.io','job-boards.eu.greenhouse.io','apply.workable.com','coreweave.com','careers.nebius.com']);
+    if(!data)return unavailable();
+    const boards=new Set(['boards.greenhouse.io','job-boards.greenhouse.io','job-boards.eu.greenhouse.io']);
     jobs=data.jobs.filter(j=>{
       try{
+        const age=Date.now()-Date.parse(data.checks?.[j.employer]);
+        if(!(age>=0&&age<=48*3600000)||(j.closes&&!(Date.parse(j.closes)>Date.now())))return false;
         const u=new URL(j.url);
-        return u.protocol==='https:'&&hosts.has(u.host)&&!u.username&&!u.password;
+        if(u.protocol!=='https:'||u.username||u.password||u.hash)return false;
+        if(boards.has(u.host)){
+          const id=/^\/[\w-]+\/jobs\/(\d+)$/.exec(u.pathname)?.[1];
+          return !!id&&(!u.search||u.search==='?gh_jid='+id);
+        }
+        if(u.host==='careers.nebius.com')return u.pathname==='/'&&/^\?gh_jid=\d+$/.test(u.search);
+        if(u.host==='coreweave.com')return u.pathname==='/careers/job'&&/^\?(\d+)&board=coreweaveu?&gh_jid=\1$/.test(u.search);
+        if(u.host==='apply.workable.com')return !u.search&&/^\/j\/[A-Z0-9]{6,24}\/apply$/.test(u.pathname);
+        return u.host==='jobs.lever.co'&&!u.search&&/^\/[\w.-]+\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\/apply$/.test(u.pathname);
       }catch{return false}
     });
+    if(!jobs.length)return unavailable();
     jobs.forEach(j=>j.search=fold([j.title,j.employer,j.location,j.group].join(' ')));
     function choices(el,field){
       const values=[...new Set(jobs.map(j=>j[field]))].sort();

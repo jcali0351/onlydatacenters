@@ -100,3 +100,5 @@
 @media(max-width:360px){.jump a[data-jump="annual"]{display:none}}
 
 #case-form{scroll-margin-top:68px}
+
+@media(max-width:680px){.law-more{display:none}}

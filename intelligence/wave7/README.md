@@ -1,6 +1,6 @@
-# Wave 7B | Statute, tariff and covenant
+# Wave 7C | Statute, tariff and covenant
 
-This review branch contains the data layer and deterministic calculators. Its two case studies are restricted to private preview until the source and compatibility review is complete. Run from this directory with Python 3.12, SQLite with JSON support and pytest.
+This review branch contains the data layer and deterministic calculators. Its case studies are restricted to private preview until the source and compatibility review is complete. Run from this directory with Python 3.12, SQLite with JSON support and pytest.
 
 ```sh
 python -m pytest -q tests/test_wave7_legal.py
@@ -29,3 +29,9 @@ Keep the engine snapshot separate from the examples database. Mount wave7.router
 The study screens are /legal/tariffs and /tools/fiscal-ledger. POST requests to /api/v1/legal/tariffs/simulate and /api/v1/legal/fiscal-ledger are stateless calculations. Both use user-entered prices and planning horizons instead of pricing real contracts. The fiscal study keeps property on the rolls after a contract exit and shows steady-load energy intensity. No public tax rates are inferred. The review compares power costs under the same local tax assumptions.
 
 Run python -m pytest -q tests for the model checks. With the staging instance connected to port 18809, run python tests/browser_studies.py for phone and desktop controls, sharing, threshold, chart, document and paper checks. Use pypdf, Playwright and Edge. No public deployment is included.
+
+## Air, sound, agreements and filings
+
+The new private routes are /tools/permit-physics, /legal/covenants, /legal/dockets and /legal/foia. The illustrative generator factors can be overridden. The model includes per-unit test and outage hours, other annual emissions and the selected engine count. Reported thresholds compare a scenario with a reference and cannot authorize operation. The lot-line chart is a simplified two-band screen. The EPA page is linked from the output.
+
+Docket links certify no affiliation on their own. The editor sends the jurisdiction and authority category only. Recipient, project and date range are added locally in the browser. The download includes the primary reference and study notice. No drafts are sent or stored on the server. Run python tests/browser_records.py against private staging for interaction, network, theme, print and privacy coverage.

@@ -193,6 +193,7 @@ function render(next){
     '<p>Scenario horizon '+v.term_years+' years, '+v.ramp_years+' years of ramp and '+fmt(v.discount*100,2)+'% discount. The model uses your prices and horizon in place of published rates and contract lengths. Security is separate from cash paid.</p>'+
     (fiscal?'<p>Use local tax rates from a current assessment. The starting values are a hypothetical illustration.</p>':
     '<p>Terms without source values · '+(r.missing_terms.map(k=>k.replaceAll('_',' ')).join(', ')||'None flagged')+'.</p>'));
+ $('send-load').href='/tools/permit-physics#it_mw='+v.it_mw+'&pue='+v.pue;
  $('pipe').href=(fiscal?'/legal/tariffs':'/tools/fiscal-ledger')+encode(v);
  const header='<h2>'+esc(ref.utility)+' · '+esc(ref.schedule)+'</h2>';
  const assumptions=fields.map(k=>'<div><span>'+esc($(k).closest('label').firstChild.textContent||$(k).closest('label').textContent)+'</span><b>'+esc($(k).type==='checkbox'?(v[k]?'Yes':'No'):$(k).tagName==='SELECT'?$(k).selectedOptions[0].textContent:$(k).value)+'</b></div>').join('');

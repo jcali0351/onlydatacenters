@@ -1,7 +1,7 @@
 """Deterministic case studies. Preview examples require their own isolated database."""
 from html import escape
 from pathlib import Path
-from contextlib import closing
+from contextlib import closing,contextmanager
 import json
 import os
 import sqlite3
@@ -17,7 +17,7 @@ API='/api/v1/legal/tariffs'
 LEDGER='/api/v1/legal/fiscal-ledger'
 PAGES={TARIFF:'Tariff lab',FISCAL:'Fiscal ledger'}
 ASSETS={'odc-legal.css':'css','odc-legal-print.css':'css','wave7-tariff-canvas.js':'js',
-        'wave7-fiscal-canvas.js':'js','cases.js':'js'}
+        'wave7-fiscal-canvas.js':'js','cases.js':'js','records.js':'js','wave7-setback-canvas.js':'js','records.css':'css'}
 # Native units at the HTTP boundary match the math library. No freeform input is forwarded.
 LOAD={'it_mw':100, 'pue':1.25, 'power_factor':.95,'utilization':.9,
       'ramp_years':3,'term_years':20,'credit':'IG','stall':False,
@@ -33,7 +33,8 @@ PRIVATE={'Cache-Control':'no-store','X-Robots-Tag':'noindex'}
 def preview():
     return os.environ.get('ODC_PREVIEW')=='1' and bool(os.environ.get('ODC_LEGAL_STUDY_DB'))
 
-def catalog():
+@contextmanager
+def database():
     study=preview()
     selected='ODC_LEGAL_STUDY_DB' if study else 'ODC_DB_PATH'
     if not os.environ.get(selected):
@@ -43,6 +44,11 @@ def catalog():
         if study and db.execute("SELECT 1 FROM sqlite_master WHERE name IN ('facilities','schema_migrations')").fetchone():
             raise HTTPException(503,'Preview data must be isolated')
         db.row_factory=sqlite3.Row
+        yield db
+
+def catalog():
+    study=preview()
+    with database() as db:
         return {row['slug']:dict(row) for row in db.execute(
           """SELECT * FROM utility_large_load_tariffs WHERE record_status=?
            ORDER BY jurisdiction,utility""",('study' if study else 'reviewed',))}
@@ -137,7 +143,8 @@ def render(fiscal):
     items=catalog()
     path=FISCAL if fiscal else TARIFF
     initial=model(items,{},fiscal)
-    entries=[[label,p] for p,label in PAGES.items()]
+    from .public_records import index
+    entries=index()
     entries.extend([[r['utility']+' · '+r['schedule'],TARIFF+'#utility='+r['slug']] for r in items.values()])
     if not preview():entries+=wave4.search_entries()
     else:entries.extend([['Atlas','/intel/globe'],['Tools','/tools.html#library'],['Policy tracker','/policy/moratoriums']])
@@ -165,7 +172,7 @@ def render(fiscal):
     <div class="jump">
       <a href="#scenario" data-jump="scenario">Model</a><a href="#outcomes" data-jump="outcomes">Impact</a>
       <a href="#annual" data-jump="annual">Ledger</a>
-      <span></span><button type="button" id="share">Copy case</button><button type="button" id="print">Print</button>
+      <a class="law-more" href="/tools/permit-physics" id="send-load">Setbacks ↗</a><span></span><button type="button" id="share">Copy case</button><button type="button" id="print">Print</button>
       <a class="next-case" id="pipe" href="{next_url}">{PAGES[next_url]} ↗</a>
     </div>
     <div class="scenario" id="scenario">
@@ -212,3 +219,6 @@ def tariff_page():
 @router.get(FISCAL,include_in_schema=False)
 def fiscal_page():
     return render(True)
+
+from .public_records import public_router
+router.include_router(public_router)

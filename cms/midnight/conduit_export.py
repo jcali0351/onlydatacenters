@@ -11,7 +11,7 @@ import conduit
 import circuit
 import rack
 from wave13 import atlas
-from conduit import sitemap_page, footer_page, glossary_page
+from conduit import sitemap_page, footer_page, glossary_page, contact_page
 
 
 def lines(code):
@@ -91,6 +91,8 @@ def static_page(page, name):
     if n != 1:
         raise ValueError('Unexpected masthead on ' + name)
     page = footer_page.enhance(sitemap_page.footer_link(page.replace('</head>', conduit.head(path) + '</head>', 1)))
+    if name == 'contact.html':
+        return contact_page.enhance(page)
     return glossary_page.enhance_glossary(page) if name == 'glossary.html' else page
 
 

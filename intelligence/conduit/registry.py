@@ -244,6 +244,9 @@ CHANNELS = [
               "Read dated buildout news and review the original sources behind each item."),
         ]),
         ("Open Protocol", [
+            D("/contact.html", "Contact Us", "optics", "",
+              "Send feedback, corrections or partnership inquiries.",
+              "Include a public source and site page for data corrections."),
             D("/sitemap.html", "Site Map", "bom-stack", "",
               "Explore the full website, its core navigation and every indexed page.",
               "Browse the XML sitemap branches, search canonical destinations and follow site links."),

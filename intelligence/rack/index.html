@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rack Studio | 3D Server Rack Builder | ODC Matrix</title>
+<meta name="description" content="Assemble a 42U or 48U server rack in 3D. Inspect each component, trace power, test cooling failures and share your design.">
+<link rel="canonical" href="@@URL@@"><link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Rack Studio · ODC Matrix"><meta property="og:url" content="@@URL@@"><meta property="og:image" content="@@CARD@@">
+@@HEAD@@
+<link rel="stylesheet" href="/static/rack/studio.css">
+<link rel="stylesheet" href="/static/rack/power.css">
+<link rel="stylesheet" href="/static/rack/xray.css">
+<script type="module" src="/static/rack/studio.js"></script>
+</head><body>
+@@BAR@@
+<main id="rs" data-studio="rack">
+<header class="rs-top">
+<div class="rs-brand"><span data-icon="rack"></span><h1>Rack Studio</h1></div>
+<nav class="rs-tabs" aria-label="Design tools">
+<button data-tab="build" aria-pressed="true"><span data-icon="box"></span>Build</button>
+<button data-tab="power" aria-pressed="false"><span data-icon="power"></span>Power</button>
+<button data-tab="thermal" aria-pressed="false"><span data-icon="thermal"></span>Thermal</button>
+</nav>
+<div class="rs-actions"><button data-act="undo" title="Undo" aria-label="Undo"><span data-icon="undo"></span></button><button data-act="redo" title="Redo" aria-label="Redo"><span data-icon="redo"></span></button>
+<button data-act="project"><span data-icon="folder"></span>Project</button><button class="rs-primary" data-act="share"><span data-icon="share"></span>Share</button></div>
+</header>
+<div class="rs-jumps"><button data-act="add-list">+ Equipment</button><button data-act="item-info">Inspect device</button><button data-act="case">Rack settings</button></div>
+<section id="rs-build" class="rs-work">
+<aside id="rs-library">
+<div class="rs-line"><h2>Equipment</h2><span id="rs-count" class="rs-tag">09</span></div>
+<label class="rs-search"><span data-icon="search"></span><input placeholder="Find equipment" type="search" id="rs-query" aria-label="Find equipment"></label>
+<div id="rs-parts"></div>
+<div class="rs-foot"><span data-icon="move"></span>Drag into the rack or press + to fit</div>
+</aside>
+<section id="rs-stage" aria-label="Interactive rack">
+<div class="rs-stagebar"><button data-act="project" id="rs-name" title="Project and templates"></button><div class="rs-group" id="rs-modes">
+<button data-mode="real" aria-pressed="true">Studio</button><button data-mode="heat">Heat</button><button data-mode="power">Power</button>
+</div></div>
+<canvas id="rs-canvas" tabindex="0" aria-label="3D server rack. Drag to orbit, select any device to inspect it. Use the rack unit buttons for keyboard placement."></canvas>
+<div id="rs-plan" hidden></div><div id="rs-rail" aria-label="Rack unit positions"></div>
+<div id="rs-ruler"></div><div id="rs-meta"></div>
+<div id="rs-viewport"><button data-act="full" title="Expand view" aria-label="Expand view"><span data-icon="full"></span></button><button data-act="in" title="Zoom in" aria-label="Zoom in"><span data-icon="plus"></span></button><button data-act="out" title="Zoom out" aria-label="Zoom out"><span data-icon="minus"></span></button><button data-act="reset" title="Reset view" aria-label="Reset view"><span data-icon="reset"></span></button></div>
+<div id="rs-views" class="rs-group">
+<button data-view="angle" aria-pressed="true">3D</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="plan">2D</button></div>
+<div id="rs-playback" hidden>
+<div><strong id="rs-event"></strong><output id="rs-temp"></output></div>
+<div><button id="rs-play" data-act="play">Run</button><input id="rs-seconds" type="range" aria-label="Fault time in seconds" min="0" max="600" value="0"><output id="rs-time"></output></div>
+<div id="rs-legend"><span>Cool</span><i></i><span>Warm</span><i></i><span>Hot</span></div>
+</div><div id="rs-tip" role="status" hidden></div>
+</section>
+<aside id="rs-inspector">
+<div class="rs-line"><h2>Inspector</h2><button data-act="settings" aria-label="Rack settings" title="Rack settings"><span data-icon="settings"></span></button></div>
+<div id="rs-selection"></div>
+<div class="rs-line rs-break"><h2>Rack capacity</h2><button data-act="settings" id="rs-size">42U</button></div>
+<div id="rs-cap"></div>
+<label class="rs-load" for="rs-load">Compute load <output for="rs-load" id="rs-pct">80%</output></label>
+<input type="range" id="rs-load" min="0" max="100" value="80" step="1">
+<div id="rs-check"></div>
+</aside>
+</section>
+<section id="rs-power" hidden></section>
+<section id="rs-thermal" hidden></section>
+<footer class="rs-bottom"><div><span id="rs-save"></span> <button data-act="notes">Model &amp; sources</button></div>
+<div><a href="/studio/circuit.html">Campus builder ↗</a><button data-act="guide"><span data-icon="spark"></span>Ask Dot about this rack</button></div></footer>
+<noscript>Enable JavaScript to build a rack. <a href="/tech/hardware">Browse hardware specifications</a>.</noscript>
+<dialog id="rs-dialog"><div class="rs-line"><h2 id="rs-dialog-title"></h2><button data-act="close" title="Close" aria-label="Close"><span data-icon="x"></span></button></div><div id="rs-body"></div></dialog>
+<input hidden id="rs-file" type="file" accept="application/json,.json">
+</main>
+</body></html>

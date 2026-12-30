@@ -1,6 +1,6 @@
 import {totals,rows,watts,clamp} from './model.js';
 import {solve} from './power.js';
-const faults={normal:'Normal operation',pump:'Pump trip',fan:'Air cooling loss',utility:'Grid outage',transfer:'Generator fails to start'};
+export const faults={normal:'Normal operation',pump:'Pump trip',fan:'Air cooling loss',utility:'Grid outage',transfer:'Generator fails to start'};
 const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US');
 const time=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 // Integrate the linear exchanger response exactly over a second, splitting
@@ -41,9 +41,12 @@ export function run(project,fault='normal',end=600){
      temp=step(temp,project.supply,cooling,p.servedKW,project.buffer,1);
    }
  }
- const heat={};
- for(const i of rows(project))heat[i.id]=temp+(t.load?Math.min(13,watts(i,project.load)*1.65/i.h*4)*series[end].kw/t.load:0);
- return {series,first,loss,shortfall,heat,cooling,temp};
+ return {series,first,loss,shortfall,heat:heatAt(project,series[end]),cooling,temp};
+}
+export function heatAt(project,sample){
+ const t=totals(project),heat={},temp=sample.temp;
+ for(const i of rows(project))heat[i.id]=temp+(t.load?Math.min(13,watts(i,project.load)*1.65/i.h*4)*sample.kw/t.load:0);
+ return heat;
 }
 const settings={air:['Air capacity','kW',0,80,1],water:['Per CDU','kW',0,120,1],supply:['Sink temperature','°C',10,32,1],buffer:['Thermal mass','kJ/K',40,4000,20],threshold:['Warning level','°C',33,65,1]};
 export function lab(root,initial,{motion,onChange,onBuild}){
@@ -55,7 +58,7 @@ export function lab(root,initial,{motion,onChange,onBuild}){
  <label>Scenario<select id="rt-fault">${Object.entries(faults).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
  <div id="rt-warning"></div>
  ${Object.entries(settings).map(([key,[n,u,min,max,step]])=>`<label>${n} <output id="rt-${key}">${p[key]} ${u}</output><input type="range" min="${min}" max="${max}" step="${step}" value="${p[key]}" data-key="${key}"></label>`).join('')}
- <button id="rt-return">View heat on the rack ↗</button></div>
+ <button id="rt-return">View heat on the rack ↗</button><button id="rt-export">Export time series CSV</button></div>
  <section class="rt-main"><div class="rt-head"><h2 id="rt-title"></h2><b id="rt-time"></b></div>
  <div class="rt-readouts"><div>Load served<strong id="rt-kw"></strong></div><div>Heat removed<strong id="rt-remove"></strong></div><div>Temperature<strong id="rt-temp"></strong></div></div>
  <div id="rt-chart"></div><div class="rt-legend"><span>Scenario</span><span>Normal</span><span>Warning</span></div>
@@ -106,6 +109,12 @@ export function lab(root,initial,{motion,onChange,onBuild}){
  });
  listen($('#rt-reset'),'click',()=>{s=0;pause();paint()});
  listen($('#rt-scrub'),'input',e=>{s=Number(e.target.value);pause();paint()});
+ listen($('#rt-export'),'click',()=>{
+  const lines=['Time (s),Supply,Served (kW),Heat removed (kW),Temperature (C),Baseline (C),Warning (C)'];
+  data.series.forEach(({s,source,kw,removed,temp})=>lines.push([s,source,kw.toFixed(3),removed.toFixed(3),temp.toFixed(3),base.series[s].temp.toFixed(3),p.threshold].join(',')));
+  const link=document.createElement('a');
+  link.download='thermal-'+p.fault+'.csv';link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
+ });
  listen($('#rt-return'),'click',()=>onBuild(data.series[s]));
  listen(document,'visibilitychange',()=>{if(document.hidden)pause()});
  function update(delta){

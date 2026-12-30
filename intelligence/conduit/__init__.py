@@ -38,6 +38,8 @@ ICONS = (
 )
 
 def normalized(path):
+    if path == "/studio/rack.html":
+        return "/studio/"
     if path.endswith("/index.html"):
         return path[:-10]
     if path.startswith("/tech/hardware/") and path != "/tech/hardware/compare":

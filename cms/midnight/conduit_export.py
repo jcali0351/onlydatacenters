@@ -9,6 +9,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'intelligence'))
 import conduit
 import circuit
+import rack
 from wave13 import atlas
 
 
@@ -110,6 +111,7 @@ def studio(art):
 
 def collect(art, source):
     art['studio/circuit.html'] = circuit.render()
+    art['studio/rack.html'] = rack.render()
     art[atlas.PAGE] = atlas.render()
     # Retain new export rows while applying audited fields to the known devices.
     original = json.loads(source.read('dc/ai/chips.json'))

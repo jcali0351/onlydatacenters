@@ -127,6 +127,59 @@ def intro_below(page, archive):
     # the second button is added by site.js otherwise, which moves the first
     return exact(page,'data-edit="button_text">Find a Data Center</a>','data-edit="button_text">Find a Data Center</a> <a class="btn dc-hero-secondary" href="studio/index.html">Arcade &amp; Engineer</a>')
 
+def why_matter(page, archive):
+    """Upgrade the 'Why data centers matter now' homepage band into a three-pillar Midnight story feature."""
+    import html as html_mod, json
+    m=re.search(r'<section class="band html-block"><div class="wrap"><h2>Why data centers matter now</h2><p>.*?</p></div></section>',page,re.S)
+    if not m:
+        raise ValueError("The 'Why data centers matter now' section changed: review why_matter()")
+    totals=json.loads(archive.read("dc/summary.json"))
+    ai=json.loads(archive.read("dc/ai.json"))
+    pts=json.loads(archive.read("dc/points.json"))
+    photos=json.loads(archive.read("dc/photos.json"))["photos"]
+    pages=json.loads(archive.read("dc/pages.json"))
+    cols={k:i for i,k in enumerate(pts["cols"])}
+    esc=lambda s:html_mod.escape(str(s or ""),quote=True)
+    count=lambda n:f"{n:,}"
+    gw_campuses=sum(1 for e in ai if (e.get("power_mw_planned") or 0)>=1000)
+    peak_gw=max((e.get("power_mw_planned") or 0) for e in ai)/1000
+    capex_t=sum((e.get("capex_busd_planned") or 0) for e in ai)/1000
+    va_rows=[r for r in pts["rows"] if r[cols["cc"]]=="US" and r[cols["state"]]=="VA"]
+    loudoun_sites=sum(1 for r in va_rows if "Loudoun" in (r[cols["county"]] or ""))
+    loudoun_href=pages["county"]["VA|Loudoun County"]
+    pryor_href=pages["site"]["google-pryor-north"]
+    def media(pid, href):
+        p=photos[pid]
+        big=p["src"]
+        small=big.replace("/1280px-","/960px-") if "/1280px-" in big else ""
+        srcset=(f' srcset="{esc(small)} 960w, {esc(big)} 1280w" sizes="(max-width: 979px) 92vw, 31vw"' if small else "")
+        img=(f'<a href="{esc(href)}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async"'
+             f' src="{esc(small or big)}"{srcset} alt="{esc(p["alt"])}" width="{int(p["w"])}" height="{int(p["h"])}"></a>')
+        lic=(f'<a href="{esc(p["license_url"])}" target="_blank" rel="noopener license">{esc(p["license"])}</a>'
+             if p.get("license_url") else esc(p.get("license")))
+        cred=(f'Photo: {esc(p.get("author") or "unknown")} · {lic} · '
+              f'<a href="{esc(p["page"])}" target="_blank" rel="noopener">Wikimedia Commons</a>')
+        return img, cred
+    p_ash, c_ash = media("ashburn-aerial", loudoun_href)
+    p_cern, c_cern = media("cern-aisle", "inside.html")
+    p_may, c_may = media("google-mayes", pryor_href)
+    section=(HERE/"why.html").read_text(encoding="utf8").strip().format(
+        campuses=count(totals["ai"]),
+        gw_campuses=count(gw_campuses),
+        peak_gw=f"{peak_gw:,.2f}",
+        capex_t=f"{capex_t:,.2f}",
+        loudoun_sites=count(loudoun_sites),
+        va_sites=count(len(va_rows)),
+        loudoun_href=esc(loudoun_href),
+        pryor_href=esc(pryor_href),
+        photo_ashburn=p_ash, credit_ashburn=c_ash,
+        photo_cern=p_cern, credit_cern=c_cern,
+        photo_mayes=p_may, credit_mayes=c_may,
+    )
+    style=(HERE/"why.css").read_text(encoding="utf8").strip()
+    page=page[:m.start()]+section+page[m.end():]
+    return exact(page,"</head>",'<style id="mx-why-css">\n'+style+'\n</style>\n</head>')
+
 CARDS={  # the page a homepage card opens: its clip, and what the picture shows
     "ai.html":("campuses","Animated drawing of an AI campus: data halls and substations, 21.0 GW of AI campus power running and 53.9 GW when finished"),
     "directory.html":("directory","The directory at work: a search for active U.S. sites over 250 MW, with QTS Richmond 1, OpenAI Stargate Abilene, Google New Albany and Google Omaha"),
@@ -249,6 +302,7 @@ def build(src,output,qa):
                         page=page[:where]+"  "+controls+"\n"+page[where:]
                         page=exact(page,'</head>','  <script defer src="brand/hero.js?v='+key(art['brand/hero.js'])+'"></script>\n</head>')
                         page=intro_below(page,z)
+                        page=why_matter(page,z)
                         page=re.sub(r'(<meta property="og:image" content=")[^"]+',r'\1https://odcmatrix.com/media/odc-matrix-card-f76409.png?v='+key(art["media/odc-matrix-card-f76409.png"]),page)
                         page=numbers(cards(page,art),art)
                     if name=="campus-3d.html":

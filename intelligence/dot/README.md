@@ -111,3 +111,86 @@ From approved worktree root:
     python -B -m unittest intelligence.dot.test_assistant
 
 All tests use mock transports and synthetic fixtures; no live API or credit check.
+
+## Google voice service (DOT-008; disabled, not live)
+
+This independent server-only stdlib adapter provides Google Cloud synchronous
+Speech-to-Text v1 and Text-to-Speech v1 operations through fixed HTTPS endpoints:
+https://speech.googleapis.com/v1/speech:recognize and
+https://texttospeech.googleapis.com/v1/text:synthesize. No provider requests,
+actual credentials, actual credits, account/billing creation, or public route
+registration were used in implementation or tests. Google subscription and
+promotional credits are not assumed usable. Before enablement, owner must verify
+actual eligible API credit balance, expiration, character-priced compatible
+voice and STT model, exact rates, retained-data policy (do not opt into data
+logging), project access, quota limits and acceptable spending. Do not enable
+auto-charge or assume budget alerts constitute hard spend caps. If hard project/
+provider caps or a shared durable spending ledger cannot be established, keep
+disabled. No public anonymous endpoint, no automatic paid fallback.
+
+Future authenticated server route builds VoiceConfig.from_env(nonsecret_settings)
+and one long-lived GoogleVoice instance. It requires:
+- ODC_DOT_GOOGLE_VOICE_ENABLED=1
+- ODC_DOT_VOICE_LANGUAGE (verified language, e.g. en-US)
+- ODC_DOT_STT_MODEL (verified v1 synchronous model)
+- ODC_DOT_TTS_VOICE (verified character-priced voice compatible with language,
+  LINEAR16 output and 24000Hz; no custom/Gemini token-priced voice)
+- ODC_DOT_VOICE_BUDGET_MICROUSD, ODC_DOT_STT_MICROUSD_PER_MINUTE,
+  ODC_DOT_TTS_MICROUSD_PER_MILLION (positive integer conservative paid rates,
+  ignoring assumed credits/free tier; 1 USD = 1,000,000 microUSD)
+- ODC_DOT_STT_TOTAL_SECONDS and ODC_DOT_TTS_TOTAL_UTF8_BYTES (positive absolute caps)
+
+Only the server's private credential facility supplies a callable that obtains
+short-lived OAuth access tokens with appropriate Google Cloud scope/least
+privilege and verified quota project; use
+google_voice_transport(token_supplier, quota_project). Never pass keys,
+tokens, project, arbitrary provider URLs or model choices from the browser.
+No service-account JSON, keys or credentials in repo/client code; no automatic
+refresh in this adapter. Factories only create an opener, not network connections.
+Use external bounded token refresh and a route-level deadline/watchdog.
+
+Browser capture must be explicit user-initiated (push-to-talk/start then stop),
+with visual recording state, cancel, and clear notice that audio and resulting
+text may be sent to Google Cloud. HTTPS microphone permission is separate from
+provider-processing consent. Do not background-record, auto-send, retain, or
+record without affirmative current session consent. Encode fixed canonical PCM
+WAV (44-byte RIFF header; mono signed little-endian 16-bit, 16kHz; max 15 seconds,
+480044 bytes including header). Use a browser AudioWorklet/resampler or verified
+client audio encoder, not a MediaRecorder WebM blob renamed WAV. Route validates
+Content-Type and body limit before calling transcribe(audio, consent=True).
+Only true server-accepted consent permits provider processing. Audio duration
+is derived from validated sample bytes, not arbitrary client metadata.
+Return VoiceReply.as_dict() status and transcript as plain text, then optionally
+send a confirmed transcript to the separately protected chat assistant (not an
+automatic executable instruction). Status unknown means no intelligible speech.
+Allow review/edit/cancel before sending the transcribed question.
+
+For spoken replies, separately consent to sending bounded plain assistant text
+to the Google service, call synthesize(text, consent=True), and serve successful
+audio bytes as Content-Type: audio/wav with Cache-Control: no-store and
+X-Content-Type-Options: nosniff. Never place raw audio into JSON, chat history,
+logs or CDN. Maximum 300 characters or 1200 UTF-8 bytes, 60-second output duration
+and 4MB response envelope; no SSML or caller-chosen voice. No automatic playback
+without user choice; browser stop/mute remains available. On failed/disabled/
+budget/consent_required/invalid/limit/unknown/unavailable statuses show a
+plain fallback and leave text chat usable.
+
+The serialized ledger conservatively reserves ceil(audio seconds), UTF-8 bytes
+as upper bound for character-priced voices, and the configured paid rates before
+every provider request. Reservations are NEVER refunded (including uncertain
+network failures); STT billed-time overrun/malformed usage latches future calls.
+No retries, redirects, user URLs, storage buckets, multichannel, streaming or
+server-side persistence. This in-memory ledger resets on server restart and
+is not a billing guarantee or substitute for durable atomic shared budget,
+provider-side quotas/kill switch, authentication, per-session and per-IP
+rate limits, origin/CSRF/request-size protection, infrastructure deadline,
+and monitoring without content logging. Do not enable until those exist.
+
+Official API contracts:
+https://cloud.google.com/speech-to-text/docs/reference/rest/v1/speech/recognize
+https://cloud.google.com/text-to-speech/docs/reference/rest/v1/text/synthesize
+Pricing references: https://cloud.google.com/speech-to-text/pricing and
+https://cloud.google.com/text-to-speech/pricing. Actual credits and rates must
+be confirmed separately. Test with:
+    python -B -m unittest intelligence.dot.test_voice intelligence.dot.test_assistant
+Tests use synthetic WAV and mocked JSON completely offline.

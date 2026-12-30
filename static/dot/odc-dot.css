@@ -136,3 +136,17 @@ dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-
 }
 @media(prefers-reduced-motion:reduce){dialog.core,#identity small{transition:none!important}}
 :host(:not([moving])) dialog.core,:host(:not([moving])) #identity small{transition:none!important}
+
+/* DOT-008: explicitly opt-in browser speech, dictation, privacy and status. */
+:host([data-dot-state="listening"]){--dot-glow:#5de2de}
+#speechOptions{display:grid;gap:4px;flex:1 0 100%;font-size:12px}
+#speechOptions label{display:flex;align-items:center;gap:7px;font:12px "Segoe UI",sans-serif;letter-spacing:0;text-transform:none}
+#voiceSource{min-width:0;flex:1;padding:5px 7px;border:1px solid #8d7ee655;border-radius:8px;background:#151b34;color:#e9e2ff;font:12px "Segoe UI",sans-serif}
+#voiceSource option{background:#17182c;color:#ddd5ff}
+#speechOptions small{font:11px/1.35 "Segoe UI",sans-serif;letter-spacing:0;text-transform:none;color:#aeb9d8;overflow-wrap:anywhere}
+#speechOptions #micStatus,#speechOptions #voiceStatus{color:#bfeaff}
+#mic[aria-pressed=true]{border-color:#51e8dc;background:#194b53;color:#d0ffff}
+#chatTools button:disabled{opacity:.65;cursor:not-allowed}
+.core #chatTools{flex:none;justify-content:flex-start;gap:5px}
+.core #chatTools button{font-size:12px;padding:7px 9px}
+@media(max-width:820px){#speechOptions{gap:3px}#speechOptions small{font-size:10.5px}#speechOptions label{font-size:11px}.core #chatTools button{padding:6px 8px;font-size:11px}.core #thread{min-height:78px}}

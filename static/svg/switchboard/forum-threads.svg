@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Evidence file: a site linked to its cited filing, map pin, time stamp and checksum</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M12 64a24 24 0 1 0 48 0a24 24 0 1 0 -48 0zM88 14h42l14 14v78H88zM130 14v14h14M174 14h70a2 2 0 0 12 2v68a2 2 0 0 1-2 2h-70a2 2 0 0 1-2-2v-68a2 2 0 0 12-2zM89.5 118h155a1.5 1.5 0 0 11.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-155a1.5 1.5 0 0 1-1.5-1.5v-13a1.5 1.5 0 0 11.5-1.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M174 14h70a2 2 0 0 12 2v68a2 2 0 0 1-2 2h-70a2 2 0 0 1-2-2v-68a2 2 0 0 12-2zM172 70C190 58 196 78 214 70S236 56 246 62M172 52C188 40 200 60 214 52S238 38 246 44M180 86C196 76 206 90 222 84M28 63V70M32 63V70M36 63V70M40 63V70M44 63V70M95 36H137M95 43H137M95 50H137M95 72H137M95 79H137M95 86H137M95 93H137"/>
+<path pathLength="100" d="M12 64a24 24 0 1 0 48 0a24 24 0 1 0 -48 0zM24 58h24v16h-24zM88 14h42l14 14v78H88zM130 14v14h14M89.5 118h155a1.5 1.5 0 0 11.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-155a1.5 1.5 0 0 1-1.5-1.5v-13a1.5 1.5 0 0 11.5-1.5zM24 58V54H32V58M34 58V54H42V58M92 122V130M97.6 122V130M101.2 122V130M105.8 122V130M112.4 122V130M116 122V130M121.6 122V130M126.2 122V130M129.8 122V130M136.4 122V130M141 122V130M146.6 122V130M150.2 122V130M154.8 122V130M158.4 122V130M165 122V130M170.6 122V130M227 126L231 130L240 121"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M209 62C200 48 196 44 196 37a13 13 0 0 1 26 0C222 44 218 48 209 62zM204.5 37a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0zM95 58H137M95 64H122M92 55V67M60 64H88M144 46H172M116 106V118"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M58.2 64a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM86.2 64a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM142.2 46a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM170.2 46a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM114.2 118a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="36" y="102" text-anchor="middle">ENTITY</text>
+<text x="184" y="129">SHA-256</text>
+<text x="209" y="102" text-anchor="middle">LOCATION</text>
+<text x="82" y="129" text-anchor="end">CHECKSUM</text>
+</g>
+</g></svg>

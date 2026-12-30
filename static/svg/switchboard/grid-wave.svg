@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Oscilloscope trace of 60 Hz voltage with a short dip to 0.72 per unit and a controlled recovery</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M250 128V24H10V128H250M34 24V128M58 24V128M82 24V128M106 24V128M130 24V128M154 24V128M178 24V128M202 24V128M226 24V128M10 37H250M10 50H250M10 63H250M10 76H250M10 89H250M10 102H250M10 115H250"/>
+<path pathLength="100" d="M10 76H250"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M10 76c3.6-52.8 6.4-52.8 10 0c3.6 52.8 6.4 52.8 10 0c3.6-52.8 6.4-52.8 10 0c3.6 52.8 6.4 52.8 10 0c3.6-52.8 6.4-52.8 10 0c3.6 52.8 6.4 52.8 10 0c3.6-38 6.4-38 10 0c3.6 38 6.4 38 10 0c3.6-38 6.4-38 10 0c3.6 38 6.4 38 10 0c3.6-38 6.4-38 10 0c3.6 38 6.4 38 10 0c3.6-38 6.4-38 10 0c3.6 38 6.4 38 10 0c3.6-39.2 6.4-39.2 10 0c3.6 41.7 6.4 41.7 10 0c3.6-44.2 6.4-44.2 10 0c3.6 46.6 6.4 46.6 10 0c3.6-49.1 6.4-49.1 10 0c3.6 51.6 6.4 51.6 10 0c3.6-52.8 6.4-52.8 10 0c3.6 52.8 6.4 52.8 10 0c3.6-52.8 6.4-52.8 10 0c3.6 52.8 6.4 52.8 10 0"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M10 27.5H70V41.1H150L210 27.5H250M10 124.5H70V110.9H150L210 124.5H250"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="10" y="16">60.00 Hz</text>
+<text x="130" y="16" text-anchor="middle">0.72 pu SAG</text>
+<text x="250" y="16" text-anchor="end">RECOVERY</text>
+<text x="10" y="143">1.00 pu</text>
+<text x="250" y="143" text-anchor="end">TIME</text>
+</g>
+</g></svg>

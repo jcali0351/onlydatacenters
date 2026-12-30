@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>One-line diagram: 34.5 kV transformer, solid-state rectifier and an 800 V DC twin busway feeding three rack power shelves</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M84 38h42v56h-42zM126 47h124v5h-124zM126 79h124v5h-124zM132.5 104h27a1.5 1.5 0 0 11.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-27a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 11.5-1.5zM172.5 104h27a1.5 1.5 0 0 11.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-27a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 11.5-1.5zM212.5 104h27a1.5 1.5 0 0 11.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-27a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 11.5-1.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M51.5 46V86M54.5 46V86M84 94L126 38M131 110H161M137 113V125M143 113V125M149 113V125M155 113V125M171 110H201M177 113V125M183 113V125M189 113V125M195 113V125M211 110H241M217 113V125M223 113V125M229 113V125M235 113V125"/>
+<path pathLength="100" d="M40 50a4 4 0 0 1 0 8a4 4 0 0 1 0 8a4 4 0 0 1 0 8a4 4 0 0 1 0 8M66 50a4 4 0 0 0 0 8a4 4 0 0 0 0 8a4 4 0 0 0 0 8a4 4 0 0 0 0 8M84 38h42v56h-42zM100 58V74L111 66zM126 47h124v5h-124zM126 79h124v5h-124zM132.5 104h27a1.5 1.5 0 0 11.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-27a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 11.5-1.5zM172.5 104h27a1.5 1.5 0 0 11.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-27a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 11.5-1.5zM212.5 104h27a1.5 1.5 0 0 11.5 1.5v21a1.5 1.5 0 0 1-1.5 1.5h-27a1.5 1.5 0 0 1-1.5-1.5v-21a1.5 1.5 0 0 11.5-1.5zM12 46H40V50M40 82V86H12M66 50V46H84M66 82V86H84M18 42L23 50M21 42L26 50M24 42L29 50M92 66H118M111 58V74"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M141 49.5V77.5a4 4 0 0 1 0 8V104M181 49.5V77.5a4 4 0 0 1 0 8V104M221 49.5V77.5a4 4 0 0 1 0 8V104M130 49.5H250M130 81.5H250M151 81.5V104M191 81.5V104M231 81.5V104"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M139.2 49.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM149.2 81.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM179.2 49.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM189.2 81.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM219.2 49.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM229.2 81.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="12" y="32">34.5 kV AC</text>
+<text x="250" y="40" text-anchor="end">800 V DC</text>
+<text x="250" y="142" text-anchor="end">RACK POWER SHELVES</text>
+<text x="130" y="63">+</text>
+<text x="130" y="95">−</text>
+</g>
+</g></svg>

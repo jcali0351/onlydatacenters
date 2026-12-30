@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Single-mode fiber in cross-section, entering an OSFP transceiver and reaching four spine switch ports</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M10 64a34 34 0 1 0 68 0a34 34 0 1 0 -68 0zM27 64a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM96 58h30v12h-30zM128 44h54a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM223.5 20h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5zM223.5 49h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5zM223.5 78h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5zM223.5 107h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M10 64a34 34 0 1 0 68 0a34 34 0 1 0 -68 0zM152 50h24v28h-24zM158 57h12v14h-12zM226 23.5h9v7h-9zM238 23.5h9v7h-9zM226 52.5h9v7h-9zM238 52.5h9v7h-9zM226 81.5h9v7h-9zM238 81.5h9v7h-9zM226 110.5h9v7h-9zM238 110.5h9v7h-9zM136 40V44M141 40V44M146 40V44M151 40V44M156 40V44M161 40V44M166 40V44M171 40V44M176 40V44M181 40V44M133 40H179M184 52H190V76H184"/>
+<path pathLength="100" d="M27 64a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM96 58h30v12h-30zM128 44h54a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM130 52h14v9h-14zM130 67h14v9h-14zM223.5 20h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5zM223.5 49h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5zM223.5 78h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5zM223.5 107h25a1.5 1.5 0 0 11.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-25a1.5 1.5 0 0 1-1.5-1.5v-11a1.5 1.5 0 0 11.5-1.5z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M190 58C208 58 204 27 222 27M190 62C208 62 204 56 222 56M190 66C208 66 204 85 222 85M190 70C208 70 204 114 222 114M44 64H126L130 56.5M126 64L130 71.5"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M42.5 64a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M44 47L96 58M44 81L96 70"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="44" y="112" text-anchor="middle">9/125 µm</text>
+<text x="155" y="100" text-anchor="middle">OSFP</text>
+<text x="250" y="138" text-anchor="end">4 SPINE PORTS</text>
+</g>
+</g></svg>

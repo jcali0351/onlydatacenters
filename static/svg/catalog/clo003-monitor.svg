@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Disturbance monitor wired to current and voltage transformers on a 100 kV or higher bus, recording events, faults and slower swings</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M16 34h388v6h-388zM56 66h16v16h-16zM55 157a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM36 192h56v24h-56zM119 63a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM176 66h208a4 4 0 0 14 4v138a4 4 0 0 1-4 4h-208a4 4 0 0 1-4-4v-138a4 4 0 0 14-4z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M42 197V211M49.4 197V211M56.8 197V211M64.2 197V211M71.6 197V211M79 197V211M86.4 197V211M182 118H332M182 160H332M197 76V202M212 76V202M227 76V202M242 76V202M257 76V202M272 76V202M287 76V202M302 76V202M317 76V202"/>
+<path pathLength="100" d="M16 34h388v6h-388zM56 66h16v16h-16zM56 104a8 8 0 1 0 16 0a8 8 0 1 0 -16 0zM55 157a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM55 169a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM36 192h56v24h-56zM119 63a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM119 73a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM176 66h208a4 4 0 0 14 4v138a4 4 0 0 1-4 4h-208a4 4 0 0 1-4-4v-138a4 4 0 0 14-4zM184 76h146a2 2 0 0 12 2v122a2 2 0 0 1-2 2h-146a2 2 0 0 1-2-2v-122a2 2 0 0 12-2zM352 46a8 8 0 0 0 16 0zM343 88h34a2 2 0 0 12 2v14a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-14a2 2 0 0 12-2zM343 130h34a2 2 0 0 12 2v14a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-14a2 2 0 0 12-2zM343 172h34a2 2 0 0 12 2v14a2 2 0 0 1-2 2h-34a2 2 0 0 1-2-2v-14a2 2 0 0 12-2zM64 40V66M64 82V150M64 178V192M126 40V56M360 66V50M360 46L364 42"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M182 97c2.7-19.2 4.8-19.2 7.5 0c2.7 19.2 4.8 19.2 7.5 0c2.7-19.2 4.8-19.2 7.5 0c2.7 19.2 4.8 19.2 7.5 0c2.7-19.2 4.8-19.2 7.5 0c2.7 19.2 4.8 19.2 7.5 0c2.7-12 4.8-12 7.5 0c2.7 12 4.8 12 7.5 0c2.7-12 4.8-12 7.5 0c2.7 12 4.8 12 7.5 0c2.7-12 4.8-12 7.5 0c2.7 12 4.8 12 7.5 0c2.7-15.6 4.8-15.6 7.5 0c2.7 15.6 4.8 15.6 7.5 0c2.7-19.2 4.8-19.2 7.5 0c2.7 19.2 4.8 19.2 7.5 0c2.7-19.2 4.8-19.2 7.5 0c2.7 19.2 4.8 19.2 7.5 0c2.7-19.2 4.8-19.2 7.5 0c2.7 19.2 4.8 19.2 7.5 0M182 139c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0c2.7-20.4 4.8-20.4 7.5 0c2.7 20.4 4.8 20.4 7.5 0c2.7-20.4 4.8-20.4 7.5 0c2.7 15.6 4.8 15.6 7.5 0c2.7-15.6 4.8-15.6 7.5 0c2.7 15.6 4.8 15.6 7.5 0c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0c2.7-8.4 4.8-8.4 7.5 0c2.7 8.4 4.8 8.4 7.5 0M182 178H227C236 178 236 192 248 192S268 174 284 174S304 180 332 179M20 37H400M72 104H170M164 106.3L168 104L164 101.7M126 80V92H170M164 94.3L168 92L164 89.7M72 74H96V122H170M164 124.3L168 122L164 119.7"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M62.2 37a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM124.2 37a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke="var(--svg-aqua,#5edfff)" stroke-dasharray="3 3" d="M227 76V202"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="360" y="100" text-anchor="middle">SER</text>
+<text x="360" y="142" text-anchor="middle">FR</text>
+<text x="360" y="184" text-anchor="middle">DDR</text>
+<text x="16" y="26">BUS AT 100 kV OR MORE</text>
+<text x="344" y="54" text-anchor="end">GPS TIME</text>
+<text x="50" y="107" text-anchor="end">CT</text>
+<text x="138" y="76">PT</text>
+<text x="50" y="77" text-anchor="end">52</text>
+<text x="64" y="230" text-anchor="middle">COMPUTING LOAD</text>
+<text x="257" y="228" text-anchor="middle">DISTURBANCE RECORDER</text>
+<text x="100" y="136">STATUS</text>
+</g>
+</g></svg>

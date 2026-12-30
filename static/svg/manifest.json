@@ -1,0 +1,246 @@
+{
+ "version": "2026-12-30",
+ "count": 28,
+ "usage": "Place the SVG markup inside the page so it picks up the theme colors. Loaded through an img tag, a file keeps its dark-theme colors and is hard to see on white.",
+ "theme": {
+  "dark": {
+   "--svg-ink": "#f1f8ff",
+   "--svg-line": "#2b4c6b",
+   "--svg-aqua": "#5edfff",
+   "--svg-warm": "#ffc578",
+   "--svg-fill": "rgba(16,46,74,.45)"
+  },
+  "light": {
+   "--svg-ink": "#0a2038",
+   "--svg-line": "#8aa5bd",
+   "--svg-aqua": "#0062b5",
+   "--svg-warm": "#98420a",
+   "--svg-fill": "rgba(16,46,74,.07)"
+  }
+ },
+ "motion": "Solid lines have pathLength 100. Select them with :is(.bp-frame,.bp-flow) path:not([stroke=none]), set stroke-dasharray to 100 and animate stroke-dashoffset from 100 to 0. Do not select by [pathLength]: Chrome does not restyle those paths when a parent class changes. Dashed lines and labels sit in bp-marks: fade those. Everything is fully drawn when no animation runs.",
+ "items": [
+  {
+   "file": "static/svg/switchboard/globe.svg",
+   "category": "switchboard",
+   "title": "Globe with latitude and longitude lines and bars for data center clusters along the coasts",
+   "bytes": 3218,
+   "standard": "WGS 84 coordinates, orthographic projection",
+   "note": "Bar heights follow the number of mapped sites within 100 km of each metro in the site's own data."
+  },
+  {
+   "file": "static/svg/switchboard/radar.svg",
+   "category": "switchboard",
+   "title": "Radar satellite looking sideways at graded ground, with its beam bouncing off the ground and a wall",
+   "bytes": 2256,
+   "standard": "Sentinel-1 SAR, C-band 5.405 GHz"
+  },
+  {
+   "file": "static/svg/switchboard/busbar-800v.svg",
+   "category": "switchboard",
+   "title": "One-line diagram: 34.5 kV transformer, solid-state rectifier and an 800 V DC twin busway feeding three rack power shelves",
+   "bytes": 2792,
+   "standard": "IEEE 315 symbols; 800 V DC distribution"
+  },
+  {
+   "file": "static/svg/switchboard/optics.svg",
+   "category": "switchboard",
+   "title": "Single-mode fiber in cross-section, entering an OSFP transceiver and reaching four spine switch ports",
+   "bytes": 2858,
+   "standard": "ITU-T G.652.D; OSFP MSA"
+  },
+  {
+   "file": "static/svg/switchboard/rack-xray.svg",
+   "category": "switchboard",
+   "title": "Rack shown from the front and cut open from the side: switches, compute sleds, liquid manifold and power shelf",
+   "bytes": 2810,
+   "standard": "EIA-310 / OCP Open Rack v3"
+  },
+  {
+   "file": "static/svg/switchboard/bom-stack.svg",
+   "category": "switchboard",
+   "title": "Three rack-row parts lining up to alignment ticks: compute cabinet, row cooling unit and overhead busway tap",
+   "bytes": 2274,
+   "standard": "EIA-310 cabinet; OCP coolant distribution unit guidance"
+  },
+  {
+   "file": "static/svg/switchboard/acoustics.svg",
+   "category": "switchboard",
+   "title": "Noise contour map of an equipment yard, with sound levels pulled in behind a 24-foot barrier wall",
+   "bytes": 3001,
+   "standard": "ANSI/ASA S12.9; Maekawa barrier loss",
+   "note": "Illustrative levels. Contours are calculated from distance and barrier loss, not measured at a real site."
+  },
+  {
+   "file": "static/svg/switchboard/fiscal-bars.svg",
+   "category": "switchboard",
+   "title": "Thirty-year chart: a steady building value under server values that drop and jump back every five years",
+   "bytes": 2908,
+   "standard": "IRS Publication 946 (5-year property for computers)",
+   "note": "Illustrative shape, no dollar values. The axis covers 30 years. US federal tax writes off data center buildings over 39 years, so no write-off period is printed for the shell."
+  },
+  {
+   "file": "static/svg/switchboard/grid-wave.svg",
+   "category": "switchboard",
+   "title": "Oscilloscope trace of 60 Hz voltage with a short dip to 0.72 per unit and a controlled recovery",
+   "bytes": 1793,
+   "standard": "IEEE 1159 voltage sag; IEEE 2800 ride-through"
+  },
+  {
+   "file": "static/svg/switchboard/studio-3d.svg",
+   "category": "switchboard",
+   "title": "Isometric wireframe of a four-wing data center with rooftop dry coolers and a fenced substation",
+   "bytes": 3155,
+   "standard": "Isometric projection, ISO 5456-3"
+  },
+  {
+   "file": "static/svg/switchboard/forum-threads.svg",
+   "category": "switchboard",
+   "title": "Evidence file: a site linked to its cited filing, map pin, time stamp and checksum",
+   "bytes": 2508,
+   "standard": "SHA-256, FIPS 180-4; RFC 3339 time stamps"
+  },
+  {
+   "file": "static/svg/switchboard/jobs-pulse.svg",
+   "category": "switchboard",
+   "title": "Campus construction timeline in four stages, with crew size stepping up and back down",
+   "bytes": 2447,
+   "standard": "ASHRAE Guideline 0 (commissioning)",
+   "note": "Illustrative crew shape, not a count from one project."
+  },
+  {
+   "file": "static/svg/catalog/cdu-row.svg",
+   "category": "catalog",
+   "title": "Row coolant distribution unit: building water and the PG-25 rack loop trade heat in a brazed-plate exchanger, with two variable-speed pumps",
+   "bytes": 4571,
+   "standard": "OCP coolant distribution unit guidelines; ASHRAE TC 9.9 water classes",
+   "catalog_id": "cdu"
+  },
+  {
+   "file": "static/svg/catalog/cold-plate-dlc.svg",
+   "category": "catalog",
+   "title": "Cut through a direct-to-chip cold plate: cool liquid enters the center, runs through copper microchannels over the chip and leaves warm",
+   "bytes": 3939,
+   "standard": "ASHRAE TC 9.9 water classes W40 and W45",
+   "catalog_id": "plate"
+  },
+  {
+   "file": "static/svg/catalog/uqd-blind-mate.svg",
+   "category": "catalog",
+   "title": "Blind-mate quick disconnect cut open twice: apart with both valves shut, and joined with liquid flowing through",
+   "bytes": 3359,
+   "standard": "OCP UQD v2.0.0 (UQD and UQDB)",
+   "catalog_id": null
+  },
+  {
+   "file": "static/svg/catalog/dry-cooler-45c.svg",
+   "category": "catalog",
+   "title": "Cut through a V-bank dry cooler: outdoor air crosses slanted finned coils and fans push the warm air up, with no water evaporated",
+   "bytes": 5839,
+   "standard": "ASHRAE TC 9.9 water class W45; closed glycol loop",
+   "catalog_id": "dry"
+  },
+  {
+   "file": "static/svg/catalog/rdhx-door.svg",
+   "category": "catalog",
+   "title": "Side cut of a server rack with a water-cooled rear door: warm exhaust crosses a finned coil and leaves cooled",
+   "bytes": 4776,
+   "standard": "ASHRAE TC 9.9 air and water classes; EIA-310 rack",
+   "catalog_id": "rdhx"
+  },
+  {
+   "file": "static/svg/catalog/sst-800v.svg",
+   "category": "catalog",
+   "title": "Solid-state transformer: stacked cells turn medium-voltage AC into 800 V DC through a high-frequency isolation stage",
+   "bytes": 3873,
+   "standard": "IEEE 315 symbols; medium-voltage AC to 800 V DC",
+   "catalog_id": "sst",
+   "note": "Cells in series on the input and in parallel on the output, one common layout. Suppliers differ."
+  },
+  {
+   "file": "static/svg/catalog/sidecar-power.svg",
+   "category": "catalog",
+   "title": "A 660 kW power rack beside a compute rack, with capacitor storage and a liquid-cooled 800 V DC busbar between them",
+   "bytes": 5165,
+   "standard": "OCP Diablo 400 power rack; 800 V DC",
+   "catalog_id": "sidecar",
+   "note": "660 kW is one example size. Power racks are sold in several ratings."
+  },
+  {
+   "file": "static/svg/catalog/busway-overhead.svg",
+   "category": "catalog",
+   "title": "Overhead enclosed busway with a plug-in tap-off box feeding a rack from above, and a cut through its five bars",
+   "bytes": 4792,
+   "standard": "UL 857 / IEC 61439-6 busway",
+   "catalog_id": "bus"
+  },
+  {
+   "file": "static/svg/catalog/tier4f-genset.svg",
+   "category": "catalog",
+   "title": "Containerized 3 MW standby diesel generator cut open: louvers, alternator, engine, radiator and rooftop exhaust treatment",
+   "bytes": 5636,
+   "standard": "EPA Tier 4 Final, 40 CFR Part 1039; ISO 8528",
+   "catalog_id": null
+  },
+  {
+   "file": "static/svg/catalog/bess-grid-forming.svg",
+   "category": "catalog",
+   "title": "One-line diagram: battery container with a grid-forming inverter and a STATCOM, both tied to the point where the campus meets the grid",
+   "bytes": 3731,
+   "standard": "IEEE 2800; IEEE 1547.9",
+   "catalog_id": "bess",
+   "note": "IEEE 2800 covers inverter-based resources on transmission systems; it is the reference for ride-through and reactive support."
+  },
+  {
+   "file": "static/svg/catalog/cpo-switch.svg",
+   "category": "catalog",
+   "title": "Co-packaged optics switch from above: optical engines sit millimeters from the switch chip, fed by outside lasers and fiber ribbon",
+   "bytes": 4259,
+   "standard": "OIF co-packaging framework; OIF external laser module (ELSFP)",
+   "catalog_id": "cpo"
+  },
+  {
+   "file": "static/svg/catalog/osfp-800g-zr.svg",
+   "category": "catalog",
+   "title": "800G coherent plug-in module cut open: LC fiber nose, tunable laser, silicon photonics, signal processor and a riding heatsink",
+   "bytes": 3813,
+   "standard": "OSFP MSA; OIF 800ZR; OpenZR+ MSA",
+   "catalog_id": "osfp"
+  },
+  {
+   "file": "static/svg/catalog/hollow-core-fiber.svg",
+   "category": "catalog",
+   "title": "Two fibers compared: light in a solid glass core, and light in an air core held by thin glass tubes, which arrives about 31% sooner",
+   "bytes": 2779,
+   "standard": "ITU-T G.652.D",
+   "catalog_id": "hollow",
+   "note": "Delays are measured values from Microsoft's hollow-core trials: about 4.89 and 3.35 microseconds per kilometer."
+  },
+  {
+   "file": "static/svg/catalog/raised-floor-shear.svg",
+   "category": "catalog",
+   "title": "The same 1,815 kg rack on two floors: a raised floor rated 1,000 kg per square meter gives way, a concrete slab with a steel plate holds",
+   "bytes": 5486,
+   "standard": "ASCE 7 live loads; CISCA access floor tests",
+   "catalog_id": null,
+   "note": "A 600 by 1,200 mm rack covers 0.72 m2, so 1,815 kg presses with about 2,520 kg/m2 on average."
+  },
+  {
+   "file": "static/svg/catalog/substation-345kv.svg",
+   "category": "catalog",
+   "title": "High-voltage yard from the side: line gantry, disconnect switch, circuit breaker, 345 to 34.5 kV transformer and buried cables to the switchgear",
+   "bytes": 3908,
+   "standard": "IEEE C37 switchgear; IEEE C57 transformers",
+   "catalog_id": "grid"
+  },
+  {
+   "file": "static/svg/catalog/clo003-monitor.svg",
+   "category": "catalog",
+   "title": "Disturbance monitor wired to current and voltage transformers on a 100 kV or higher bus, recording events, faults and slower swings",
+   "bytes": 3880,
+   "standard": "NERC CLO-003-1 (proposed); IEEE C37.111 COMTRADE",
+   "catalog_id": null,
+   "note": "CLO-003-1 was still a proposed standard on December 30, 2026. It covers protection and recording. Ride-through rules are a separate NERC project, 2026-03."
+  }
+ ]
+}

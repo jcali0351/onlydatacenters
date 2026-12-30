@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Row coolant distribution unit: building water and the PG-25 rack loop trade heat in a brazed-plate exchanger, with two variable-speed pumps</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M121 30h180a3 3 0 0 13 3v174a3 3 0 0 1-3 3h-180a3 3 0 0 1-3-3v-174a3 3 0 0 13-3zM148 64h30a2 2 0 0 12 2v100a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-100a2 2 0 0 12-2zM216 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM216 178a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM268 148h16a2 2 0 0 12 2v12a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-12a2 2 0 0 12-2zM222 42h2a6 6 0 0 16 6v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-8a6 6 0 0 16-6zM318.5 92h15a1.5 1.5 0 0 11.5 1.5v45a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-45a1.5 1.5 0 0 11.5-1.5zM344.5 92h15a1.5 1.5 0 0 11.5 1.5v45a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-45a1.5 1.5 0 0 11.5-1.5zM370.5 92h15a1.5 1.5 0 0 11.5 1.5v45a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-45a1.5 1.5 0 0 11.5-1.5z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M121 30h180a3 3 0 0 13 3v174a3 3 0 0 1-3 3h-180a3 3 0 0 1-3-3v-174a3 3 0 0 13-3zM148 68L163 75L178 68M148 74L163 81L178 74M148 80L163 87L178 80M148 86L163 93L178 86M148 92L163 99L178 92M148 98L163 105L178 98M148 104L163 111L178 104M148 110L163 117L178 110M148 116L163 123L178 116M148 122L163 129L178 122M148 128L163 135L178 128M148 134L163 141L178 134M148 140L163 147L178 140M148 146L163 153L178 146M148 152L163 159L178 152M148 158L163 165L178 158M270 164L282 148M270 148L282 164M216 53H230M321 98H331M321 104H331M321 110H331M321 116H331M321 122H331M321 128H331M321 134H331M347 98H357M347 104H357M347 110H357M347 116H357M347 122H357M347 128H357M347 134H357M373 98H383M373 104H383M373 110H383M373 116H383M373 122H383M373 128H383M373 134H383"/>
+<path pathLength="100" d="M148 64h30a2 2 0 0 12 2v100a2 2 0 0 1-2 2h-30a2 2 0 0 1-2-2v-100a2 2 0 0 12-2zM216 140a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM222 130.5V149.5L240 140zM216 178a12 12 0 1 0 24 0a12 12 0 1 0 -24 0zM222 168.5V187.5L240 178zM268 148h16a2 2 0 0 12 2v12a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-12a2 2 0 0 12-2zM222 42h2a6 6 0 0 16 6v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-8a6 6 0 0 16-6zM318.5 92h15a1.5 1.5 0 0 11.5 1.5v45a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-45a1.5 1.5 0 0 11.5-1.5zM344.5 92h15a1.5 1.5 0 0 11.5 1.5v45a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-45a1.5 1.5 0 0 11.5-1.5zM370.5 92h15a1.5 1.5 0 0 11.5 1.5v45a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5v-45a1.5 1.5 0 0 11.5-1.5zM163 64V168M223 62V76"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M16 156H146M72 158.3L76 156L72 153.7M180 156H206M216 140H206V178H216M240 140H250V178H240M250 156H266M286 156H392M314 158.3L318 156L314 153.7M322 140V156M348 140V156M374 140V156"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M146 76H16M68 73.7L64 76L68 78.3M392 76H180M316 73.7L312 76L316 78.3M173 104H154M156.5 102L153 104L156.5 106M173 122H154M156.5 120L153 122L156.5 124M330 92V76M356 92V76M382 92V76"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M320.2 156a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM346.2 156a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM372.2 156a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+<path fill="var(--svg-warm,#ffc578)" stroke="none" d="M221.2 76a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM328.2 76a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM354.2 76a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM380.2 76a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="16" y="68">RETURN</text>
+<text x="16" y="171">SUPPLY</text>
+<text x="16" y="46">BUILDING WATER</text>
+<text x="163" y="184" text-anchor="middle">BRAZED-PLATE</text>
+<text x="163" y="195" text-anchor="middle">EXCHANGER</text>
+<text x="118" y="24">ROW CDU</text>
+<text x="234" y="51">EXPANSION</text>
+<text x="234" y="61">TANK</text>
+<text x="228" y="122" text-anchor="middle">PUMP A</text>
+<text x="228" y="202" text-anchor="middle">PUMP B</text>
+<text x="300" y="203" text-anchor="end">N+1</text>
+<text x="276" y="178" text-anchor="middle">FILTER</text>
+<text x="404" y="68" text-anchor="end">WARM RETURN</text>
+<text x="404" y="171" text-anchor="end">PG-25 TO RACKS</text>
+</g>
+</g></svg>

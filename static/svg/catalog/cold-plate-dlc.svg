@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Cut through a direct-to-chip cold plate: cool liquid enters the center, runs through copper microchannels over the chip and leaves warm</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M48 198h324v9h-324zM118 181h184v9h-184zM136 175h148v6h-148zM176 164h68v11h-68zM146 164h22v11h-22zM252 164h22v11h-22zM146 160h128v4h-128zM98 146H322V160H98zM136 112h148v34h-148zM24 74a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M118 181h184v9h-184zM123.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM135.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM147.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM159.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM171.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM183.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM195.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM207.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM219.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM231.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM243.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM255.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM267.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM279.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM291.4 194a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM146 160h128v4h-128zM136 112h148v34h-148zM103 123l10 3.4l-10 3.4l10 3.4l-10 3.4l10 3.4l-10 3.4M307 123l10 3.4l-10 3.4l10 3.4l-10 3.4l10 3.4l-10 3.4M146 166.7H168M146 169.5H168M146 172.2H168M252 166.7H274M252 169.5H274M252 172.2H274M136 120.5H284M136 129H284M136 137.5H284"/>
+<path pathLength="100" d="M48 198h324v9h-324zM136 175h148v6h-148zM176 164h68v11h-68zM146 164h22v11h-22zM252 164h22v11h-22zM98 146H322V160H98zM24 74a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM124 146V88H134V52M150 52V88H200V52M220 52V88H270V52M286 52V88H296V146M27 87H81M34 62V87M42 62V87M50 62V87M58 62V87M66 62V87M74 62V87M108 120V214M101 120H115M103 214H113M312 120V214M305 120H319M307 214H317"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M36.7 76a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM44.7 76a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM52.7 76a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM60.7 76a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM68.7 76a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM210 56V141M207.7 86L210 90L212.3 86M244 116H210H176M244 124.5H210H176M244 133H210H176M244 141.5H210H176M187 114.3L184 116L187 117.7M233 117.7L236 116L233 114.3"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M142 141V56M144.3 66L142 62L139.7 66M278 141V56M280.3 66L278 62L275.7 66M176 116H142M244 116H278M176 124.5H142M244 124.5H278M176 133H142M244 133H278M176 141.5H142M244 141.5H278"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" d="M315 152a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM269 169a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM297 185a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM103 130a1 1 0 1 0 2 0a1 1 0 1 0 -2 0zM316 152L332 135H343M270 169H330L336 165H343M298 185H330L336 183H343M104 130H84"/>
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M80 89L134 124"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="210" y="42" text-anchor="middle">INLET 35–45°C</text>
+<text x="142" y="42" text-anchor="middle">WARM OUT</text>
+<text x="278" y="42" text-anchor="middle">WARM OUT</text>
+<text x="54" y="36" text-anchor="middle">MICROCHANNELS</text>
+<text x="346" y="138">COPPER PLATE</text>
+<text x="210" y="172.5" text-anchor="middle">GPU</text>
+<text x="346" y="168">HBM STACK</text>
+<text x="346" y="186">SUBSTRATE</text>
+<text x="376" y="206">PCB</text>
+<text x="16" y="133">SPRING SCREW</text>
+</g>
+</g></svg>

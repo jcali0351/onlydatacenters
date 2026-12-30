@@ -39,7 +39,8 @@ def palette(css):
         def token(t):
             c=t.group().lower()
             if prop in ("color","-webkit-text-fill-color"):
-                return ink.get(c,t.group())
+                night=ink.get(c,t.group())
+                return f"light-dark({c},{night})" if c.startswith("#") and c!=night else night
             if not c.startswith("#"):
                 return t.group()
             rgb=c[1:]
@@ -49,19 +50,19 @@ def palette(css):
                 return t.group()
             red,green,blue=bytes.fromhex(rgb)
             if prop.startswith(("border","outline")):
-                return "#324c68" if min(red,green,blue)>175 else c
+                return "light-dark(#bbcad4,#324c68)" if min(red,green,blue)>175 else c
             if c in ("#fff","#ffffff"):
-                return "#0e243d"
+                return f"light-dark({c},#0e243d)"
             if min(red,green,blue)>198:
                 if red>green+14 and green>blue+5:
-                    return "#3e3021"
+                    return f"light-dark({c},#3e3021)"
                 if red>green+14:
-                    return "#3b2432"
+                    return f"light-dark({c},#3b2432)"
                 if green>red+18 and green>blue+5:
-                    return "#103531"
+                    return f"light-dark({c},#103531)"
                 if blue>red+10:
-                    return "#163456"
-                return "#0d223a"
+                    return f"light-dark({c},#163456)"
+                return f"light-dark({c},#0d223a)"
             return t.group()
         return prop+":"+re.sub(r"#[a-fA-F0-9]{3,8}\b|var\(--[\w-]+\)",token,value)
     fn = lambda text: re.sub(r"(?<![\w-])(color|background(?:-color)?|border(?:-(?:left|right|top|bottom))?(?:-color)?|outline):([^;{}]+)",recolor,text)

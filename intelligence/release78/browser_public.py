@@ -1,17 +1,18 @@
 """Check the allowlisted release behind the private tunnel or on the actual public host."""
 from pathlib import Path
 from urllib.parse import urlsplit
-import sys, json
+import sys, json, os
 from playwright.sync_api import sync_playwright
 
 public='https://odcmatrix.com'
-host=public if '--live' in sys.argv else 'http://127.0.0.1:18810'
+stage=os.getenv('ODC_TEST_ORIGIN','').rstrip('/')
+host=public if '--live' in sys.argv else stage or 'http://127.0.0.1:18810'
 out=Path('hyperion-public' if host==public else 'hyperion-local')
 out.mkdir(exist_ok=True)
 routes=json.loads(Path(__file__).with_name('public-routes.json').read_text())
 paths=routes['pages']+['/tech/hardware/ubiquiti-usp-pdu-pro','/tech/vendors/cisco']
 if '--spotter' in sys.argv:paths=['/spotter']
-elif host==public:paths+=['/tools.html','/forum','/jobs/','/intel/globe']
+elif host==public or stage:paths+=['/tools.html','/forum','/jobs/','/intel/globe']
 checks={
  '/twin':'#rows button','/tech/hardware':'#rows8 article','/tech/vendors':'#workshop a',
  '/tech/hardware/ubiquiti-usp-pdu-pro':'.offers8 tbody tr','/tools/bom-studio':'#workshop h1',
@@ -25,7 +26,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(channel='msedge',headless=True)
     for width,height in [(1440,900),(1280,712),(390,844)]:
         ctx=b.new_context(viewport=dict(width=width,height=height),reduced_motion='reduce')
-        if host!=public:
+        if host!=public and not stage:
             # Preserve existing shared public resources. They live outside this release.
             def existing(route):
                 path=urlsplit(route.request.url).path
@@ -76,7 +77,8 @@ with sync_playwright() as pw:
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                     page.locator('img').evaluate_all("""imgs=>Promise.all(imgs.filter(img=>img.getBoundingClientRect().height && img.getBoundingClientRect().top<innerHeight).map(img=>img.decode()))""")
                 if width==1440 and target in routes['pages']:
-                    assert len(page.pdf(format='A4'))>5500
+                    for size in ('A4','Letter'):
+                        assert len(page.pdf(format=size))>5500
                 if target in ['/twin','/live/nerve','/tech/hardware','/tools/bom-studio','/forensics/correlate','/tools.html','/legal/covenants','/tools/fiscal-ledger']:
                     page.screenshot(path=out/(target.strip('/').replace('/','-')+'-'+str(width)+'.png'))
             except Exception as e:bad.append(repr(e)[:160])

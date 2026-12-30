@@ -1,0 +1,16 @@
+{
+  "chapters": [
+    {
+      "title": "Metering",
+      "note": "A power quality monitor records how the electrical supply changes over time."
+    },
+    {
+      "title": "Stored energy",
+      "note": "Battery modules can support critical loads during a short interruption."
+    },
+    {
+      "title": "Standby generation",
+      "note": "A standby generator can carry the load once the engine has started and the supply has stabilized."
+    }
+  ]
+}

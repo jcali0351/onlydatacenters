@@ -26,6 +26,7 @@ def points():return data('globe/points')
 @pytest.fixture
 def view(browser):
     ctx=browser.new_context(viewport={'width':1440,'height':900},locale='en-US',accept_downloads=True)
+    ctx.route('https://www.googletagmanager.com/**',lambda r:r.fulfill(body='',content_type='text/javascript'))
     pg=ctx.new_page()
     pg.set_default_timeout(10000)
     errors=[]
@@ -43,7 +44,7 @@ def view(browser):
 def visit(p,path):
     resp=p.goto(base+path,wait_until='load',timeout=30000)
     assert resp.status==200
-    p.wait_for_selector('#pulse span')
+    p.wait_for_selector('#odc-busbar [data-reading=facilities]',state='attached')
     p.wait_for_selector('main h1')
     p.wait_for_load_state('networkidle',timeout=30000)
 def capture(p,label):

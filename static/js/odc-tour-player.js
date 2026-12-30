@@ -111,7 +111,13 @@
     });
     portrait.addEventListener('change',() => {if (responsive) change(true);});
     motion.addEventListener('change',sync);
-    saver?.addEventListener?.('change',() => {requested = null; sync();});
+    let saving = !!saver?.saveData;
+    saver?.addEventListener?.('change',() => {
+      if (saving === !!saver.saveData) return;
+      saving = !!saver.saveData;
+      if (requested !== false) requested = null;
+      sync();
+    });
     document.addEventListener('visibilitychange',sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
@@ -132,11 +138,17 @@
         }));
       }
       if (track) track.hidden = note.hidden = !responsive;
-      scenes = responsive ? [...track.querySelectorAll('button')] : [];
+      scenes = responsive && track ? [...track.querySelectorAll('button')] : [];
       change();
     };
   };
 
+  const forumFilm = document.querySelector('main > .odc-forum-film');
+  if (forumFilm) {
+    const toggle = forumFilm.querySelector('.odc-play');
+    toggle.hidden = false;
+    player(forumFilm.querySelector('video'),toggle,null,null,'forum background')('/brand/hall',true);
+  }
   const hero = document.querySelector('main > .hero:has(.mx-tour)');
   if (hero) {
     const top = document.getElementById('odc-busbar');
@@ -276,7 +288,7 @@
     } else if (path === '/jobs/') {
       main.querySelector('.cb-results')?.after(media);
     } else if (path === '/tools.html') {
-      main.querySelector('.tl-intro')?.after(media);
+      main.querySelector('.tl-intro')?.append(media);
     } else if (['/sim/800v-sst','/sim/scale-across','/tech/stack'].includes(path) || path.startsWith('/legal/')) {
       main.append(media);
     } else {
@@ -284,7 +296,7 @@
       (lead || main.firstElementChild)?.after(media);
     }
   }
-  if (path !== '/' || document.querySelector('[data-odc-tour],[data-odc-category]')) {
+  if ((!forumFilm && path !== '/') || document.querySelector('[data-odc-tour],[data-odc-category]')) {
     const start = () => window.odcAssets().then(mount);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
     else start();

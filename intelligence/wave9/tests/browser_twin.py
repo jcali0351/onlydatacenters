@@ -3,11 +3,11 @@ from pathlib import Path
 import json,os,re,sys
 from playwright.sync_api import sync_playwright
 
-BASE='https://odcmatrix.com/twin' if '--live' in sys.argv else 'http://127.0.0.1:18809/twin'
+BASE='https://odcmatrix.com/twin' if '--live' in sys.argv else os.getenv('ODC_TEST_ORIGIN','http://127.0.0.1:18809').rstrip('/')+'/twin'
 proof=Path('proof-public' if '--live' in sys.argv else 'proof')
 proof.mkdir(exist_ok=True)
 def drive(browser,width,low):
-    p=browser.new_page(viewport=dict(width=width,height=900 if width>450 else 844))
+    p=browser.new_page(viewport=dict(width=width,height={1440:900,1280:712,390:844}[width]))
     p.set_default_timeout(6500)
     errors=[]
     p.on('console',lambda m:errors.append(m.text[:460]) if m.type=='error' else None)
@@ -148,6 +148,6 @@ def bench(browser):
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel=os.getenv('ODC_BROWSER','msedge'),headless=True)
     for low in [False,True]:
-        for width in (1440,390):drive(browser,width,low)
+        for width in (1440,1280,390):drive(browser,width,low)
     bench(browser)
     browser.close()

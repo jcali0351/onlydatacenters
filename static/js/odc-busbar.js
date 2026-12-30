@@ -5,6 +5,7 @@
   const all = (selector,root=document) => [...root.querySelectorAll(selector)];
   const top = one('#odc-busbar');
   if (!top) return;
+  top.toggleAttribute('data-idle-atlas',location.pathname==='/twin');
   const prefs = window.odcPreferences;
   const html = document.documentElement;
   const mobile = matchMedia('(max-width: 920px)');
@@ -92,6 +93,7 @@
     jobs:'board openings', threads:'forum topics'
   };
   const readings = {};
+  const labelFor = key => key==='photos' && readings.photos===1 ? 'licensed hardware photo' : labels[key];
   const format = n => Number(n).toLocaleString(html.lang || 'en-US');
   const stale = (stamp,ttl) => !Number.isFinite(stamp) || stamp>Date.now() || Date.now()-stamp>=ttl;
   const ttl = 60000;
@@ -101,10 +103,14 @@
     if (!response.ok) throw Error('Unavailable');
     return response.json();
   };
-  function countText(k) {
+  function showCount(field,k) {
     const n = readings[k];
-    const label = k==='photos' && n===1 ? 'licensed hardware photo' : labels[k];
-    return n == null ? '' : format(n)+' '+label;
+    if(n==null){ field.replaceChildren();return; }
+    const value = make('b',format(n));
+    // This number already uses Intl. Only the following label should be translated.
+    value.translate = false;
+    field.dir = 'auto';
+    field.replaceChildren(value,document.createTextNode(' '+labelFor(k)));
   }
   function pulse() {
     all('[data-pulse]').forEach(el => {
@@ -114,14 +120,14 @@
       el.replaceChildren(...keys.filter(k=>readings[k]!=null).map(k => {
         const field = make('span');
         field.dataset.reading = k;
-        field.append(make('b',format(readings[k])),document.createTextNode(' '+countText(k).split(' ').slice(1).join(' ')));
+        showCount(field,k);
         return field;
       }));
       if (!el.children.length) el.textContent = 'Coverage unavailable';
     });
     for (const panel of boards.filter(isOpen)) {
       const key = panel.activeLink?.dataset.population;
-      one('.odc-count',panel).textContent = countText(key);
+      showCount(one('.odc-count',panel),key);
     }
   }
   function readCounts(obj) {
@@ -152,6 +158,16 @@
     pulse();
   }
   coverage();
+  // The static translation dictionaries can arrive after the first count response.
+  new MutationObserver(() => {
+    pulse();
+    for (const board of boards) one('nav',board).setAttribute('aria-label',one('.odc-board-head strong',board).textContent);
+    const searchLabel=one('[data-omni] span').textContent;
+    one('[data-omni]').setAttribute('aria-label',searchLabel);
+    dialog.setAttribute('aria-label',searchLabel);
+    input.placeholder=searchLabel;
+    for(const board of boards.filter(isOpen)) preview(board,board.activeLink);
+  }).observe(html,{attributes:true,attributeFilter:['lang']});
   window.addEventListener('pageshow',e=>{if(e.persisted)coverage();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)coverage();});
 
@@ -181,7 +197,7 @@
     const key=link.dataset.previewMode;
     one('.odc-preview strong',panel).textContent=one('span',link).textContent;
     one('.odc-preview p',panel).textContent=link.dataset[prefs.get('lens')];
-    one('.odc-count',panel).textContent=countText(link.dataset.population);
+    showCount(one('.odc-count',panel),link.dataset.population);
     if (scope.dataset.mode === key && scope.children.length) return;
     scope.dataset.mode=key;
     const graphic=await drawing('switchboard',key);
@@ -241,7 +257,7 @@
 
   // Parse only complete engineering queries. Incomplete input stays searchable.
   function calculate(q) {
-    const decimal=(v,n)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+    const decimal=(v,n)=>v.toLocaleString(html.lang || 'en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
     let m=q.match(/^(\d+(?:\.\d+)?)\s*kw\s*(?:at|@)\s*(\d+(?:\.\d+)?)\s*v(?:\s*dc)?$/i);
     if(m && +m[2]>0 && Number.isFinite(+m[1]*1000/+m[2])) {
       const kw=+m[1],volts=+m[2];
@@ -272,7 +288,7 @@
     ))];
   }
   const endpoints={
-    sites:'/api/v1/intelligence/globe/points',
+    sites:'/api/v1/intelligence/globe/points',catalog:'/api/v1/intelligence/catalog',racks:'/api/v1/intelligence/hardware',
     vendors:'/api/v1/foundry/search?scope=vendors',
     jobs:'/api/v1/jobs',threads:'/api/v1/forum/topics'
   };
@@ -280,6 +296,10 @@
     if (key==='sites') return data.filter(v=>clean(v.name)&&clean(v.id)).map(v=>row(v.name,
       ['Facility',v.city||v.town,v.cc].filter(clean).join(' · '),'/intel/globe?id='+encodeURIComponent(v.id),
       [v.operator,v.town,v.state].filter(clean).join(' ')));
+    if (key==='racks') return data.filter(t=>slug(t.slug)&&clean(t.name)&&clean(t.vendor)).map(t=>row(
+      t.name,'Rack study · '+t.vendor,'/tech/hardware?q='+encodeURIComponent(t.name),t.vendor));
+    if (key==='catalog') return data.filter(t=>slug(t.slug)&&clean(t.name)).map(t=>row(
+      t.name,'Component · '+t.category,'/tech/catalog?id='+encodeURIComponent(t.slug),t.category));
     if (key==='jobs') {
       const age=Date.parse(data.checked);
       if (!Number.isFinite(age) || Date.now()-age>72*3600000) return [];
@@ -320,6 +340,7 @@
       const link=make('a');
       link.href=r.href;
       link.className=i===0?'odc-picked':'';
+      link.translate = false;
       const desc=make('span');
       desc.append(make('strong',r.name),make('small',r.section));
       link.append(desc,make('i',calc?'Open in Lab ↗':'↗'));
@@ -342,11 +363,12 @@
     if(!q) {paint(matches,'Tools and destinations · '+matches.length);return;}
     paint(matches,'Searching public records…');
     timer=setTimeout(async()=>{
-      const groups=await Promise.all(['sites','vendors','jobs','threads','skus'].map(k=>loadSource(k,k==='skus'?q:'')));
+      const sources=['sites','catalog','racks','vendors','jobs','threads','skus'];
+      const groups=await Promise.all(sources.map(k=>loadSource(k,k==='skus'?q:'')));
       if (sequence!==seq || !dialog.open) return;
       const found=[...matches];
       groups.forEach((group,i)=>{
-        if (group) found.push(...(i===4?group:filter(group)).slice(0,8));
+        if (group) found.push(...(sources[i]==='skus'?group:filter(group)).slice(0,8));
       });
       found.sort((a,b)=>score(a)-score(b));
       paint(found,(found.length ? found.length+' results shown':'No matches')+(groups.some(g=>g===null)?' · Some sources unavailable':''));
@@ -384,7 +406,7 @@
     const chord=(e.metaKey || e.ctrlKey) && key==='k';
     if (!chord && (e.metaKey || e.ctrlKey || e.shiftKey || !['/','m'].includes(key))) return;
     if (!chord && (e.target.closest?.('input,textarea,select,[contenteditable=true]')||e.target.isContentEditable)) return;
-    if (one('dialog[open]:not(#odc-console)')) return;
+    if (one('dialog[open]:not(#odc-console,[data-arcade=page])')) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     if (chord || key==='/') {showConsole();return;}

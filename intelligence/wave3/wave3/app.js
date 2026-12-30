@@ -395,7 +395,7 @@ function globe(){
  function render(){
   const f=chosen;
   put('#lookup',!f?'<p>Search by name, operator or metro. Select a facility to view the record and open its impact model.</p>':`<small>${esc(where(f))}</small><h2>${esc(f.name)}</h2><p>${esc(f.operator||'Operator unavailable')} / ${esc(f.status)}</p>${capacityView(f)}${eng()?metric('Grid reference',esc(gridLabel(f))):metric('Location',esc(f.city||f.town||f.cc))}<div class="buttons"><a href="/tools/compare?ids=${enc(f.id)}">Compare →</a><a href="${scenarioUrl(f)}">Impact →</a></div>`);
-  text('#spin',still?'Rotate':'Pause');$('#sphere').setMotion?.(!still);$('#sphere').repaint?.()
+  $('#spin').disabled=motion.matches;text('#spin',still?'Rotate':'Pause');$('#sphere').setMotion?.(!still);$('#sphere').repaint?.()
  }
  function focus(f){chosen=f;lng=-f.lon*rad;lat=f.lat*rad;still=true;open(true);if(!qualifies(f)){mode='all';layer()}state();$('#hoverSite').hidden=true;render()}
  pick('locate',focus);on('#hud',()=>open($('#panel').hidden));
@@ -454,7 +454,7 @@ function globe(){
    }
    points=[];cloud(earth,1);cloud(records,2);
  });
- motion.addEventListener('change',()=>{if(motion.matches){still=true;render()}});
+ motion.addEventListener('change',()=>{if(motion.matches)still=true;render()});
  refresh=render;render();
 }
 // Each trace is a conceptual cutaway. Illustrations have no numerical scale.

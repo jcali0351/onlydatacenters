@@ -134,6 +134,28 @@ arc=one(arc,root,"""  const resources = new URL(".",document.currentScript.src).
   if(practice)document.querySelector(".stage-name").textContent="Arcade practice · Resets on reload";
 """)
 arc=one(arc,'"odc.studio.v2:"','"odc.arcade.layout.v1:"')
+# The campaign is the page in Arcade. Keep the instrument bar usable while
+# the underlying editor is inert. Embedded campaigns still use their modal.
+arc=one(arc,'studio.append(ui);ui.append(canvas);ui.showModal();',"""studio.append(ui);ui.append(canvas);
+      const under=[...studio.children].filter(el=>el!==ui&&!el.inert);
+      under.forEach(el=>el.inert=true);
+      ui.dataset.arcade="page";
+      ui.setAttribute("closedby","closerequest");
+      ui.show();""")
+arc=one(arc,'function mapPoint(x,y){',"""function mapPoint(x,y){
+        const r=canvas.getBoundingClientRect();
+        x-=r.left;y-=r.top;""")
+arc=one(arc,'listen(window,"resize",resize);',"""const bounds=new ResizeObserver(resize);
+      bounds.observe(ui);
+      listen(window,"resize",resize);
+      if(!("closedBy" in ui))listen(window,"keydown",e=>{
+        if(e.key==="Escape"&&!e.defaultPrevented&&!document.querySelector(":popover-open,dialog:modal")){
+          e.preventDefault();
+          ui.dispatchEvent(new Event("cancel",{cancelable:true}));
+        }
+      },{capture:true});""")
+arc=one(arc,'old.prepend(canvas);ui.close();ui.remove();',"""bounds.disconnect();under.forEach(el=>el.inert=false);
+        old.prepend(canvas);ui.close();ui.remove();""")
 arc=one(arc,'let game=loadRegion(regionId),stored=true;',"""let game=loadRegion(regionId),stored=true;
       const startPractice=practice&&!sessions.size;
       if(startPractice){

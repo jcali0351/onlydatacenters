@@ -1,9 +1,9 @@
 """Headless validation of the catalog, handoffs, documents and print layouts."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
-import json,sys
+import json,sys,os
 
-BASE='https://odcmatrix.com' if '--live' in sys.argv else 'http://127.0.0.1:18809'
+BASE='https://odcmatrix.com' if '--live' in sys.argv else os.getenv('ODC_TEST_ORIGIN','http://127.0.0.1:18809').rstrip('/')
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='msedge')
     for w,h in ((1280,712),(390,844),(1440,900)):

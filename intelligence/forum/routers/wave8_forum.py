@@ -105,7 +105,10 @@ def forum(channel='',q:str=Query('',max_length=96)):
     <script defer src="/forum-assets/forum.js?v=discussions2"></script></head><body>
     @@BUSBAR@@
     <main>
-    <div class="lead"><div class="width">{signup}<small>ODC Matrix &nbsp; / &nbsp; Community</small>
+    <div class="lead odc-forum-film">
+    <video muted loop playsinline preload="none" poster="/brand/hall-wide.webp" aria-hidden="true"></video>
+    <button type="button" class="odc-play" hidden>Play</button>
+    <div class="width">{signup}<small>ODC Matrix &nbsp; / &nbsp; Community</small>
     <h1>Data center forum</h1><p>Discuss site plans, power, cooling and careers.</p></div></div>
     <div class="width layout"><div class="side">
     <nav aria-label="Channels"><h2>Channels</h2>{links}</nav>

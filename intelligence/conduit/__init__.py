@@ -18,7 +18,7 @@ if not HEADER.exists():
 
 ORIGIN = "https://odcmatrix.com"
 CARD = ORIGIN + "/media/odc-matrix-card-f76409.png"
-REV = "conduit-1"
+REV = "conduit-2"
 
 # This small script runs before paint, including under the forum's self-only CSP.
 HEAD = f"""<script src="/static/js/odc-preferences.js?v={REV}"></script>
@@ -138,7 +138,7 @@ def head(path):
     if path in ("/", "/tech/hardware", "/tech/vendors", "/tools/bom-studio", "/live/grid", "/tools.html",
                 "/ai-hub.html", "/tech/catalog", "/sim/scale-across", "/studio/", "/jobs/",
                 "/learn-cooling.html", "/chips.html", "/ai.html", "/learn-chips.html",
-                "/inside.html", "/tech/stack", "/field-guide.html", "/sim/800v-sst") or path.startswith("/legal/"):
+                "/inside.html", "/tech/stack", "/field-guide.html", "/sim/800v-sst") or path.startswith(("/legal/", "/forum")):
         extra += f'<script defer src="/static/js/odc-tour-player.js?v={REV}"></script>'
     return HEAD + extra
 

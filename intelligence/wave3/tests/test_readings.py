@@ -2,37 +2,25 @@ import json,math
 from conftest import visit,capture,base
 from playwright.sync_api import expect
 
-def test_zero_and_finish(view):
+def test_final_values_on_first_paint(view):
     p=view
-    p.add_init_script("""
-      document.addEventListener('DOMContentLoaded',()=>{
-       window.readingLog=[];
-       function observe(ms){
-         for(const el of document.querySelectorAll('#impact .metric strong .odcNumber')){
-           const draw=el.querySelector('[aria-hidden]'),running=el.classList.contains('rolling');
-           if(!draw||el.getBoundingClientRect().top>=innerHeight)continue;
-           window.readingLog.push({value:el.dataset.reading,shown:running?draw.dataset.shown:el.innerText,running,time:ms});
-         }
-         if(window.readingLog.length<1500)requestAnimationFrame(observe)
-       }
-       requestAnimationFrame(observe)
-      })
-    """)
+    p.add_init_script('''window.readingLog=[];
+      function observe(){
+        const el=document.querySelector('#impact .metric strong');
+        if(el){
+          window.readingLog.push([el.innerText, getComputedStyle(el).opacity, !el.querySelector('.rolling')]);
+        }
+        if(window.readingLog.length<24)requestAnimationFrame(observe)
+      }
+      requestAnimationFrame(observe)''')
     visit(p,'/tools/impact?mw=300&util=80')
-    p.wait_for_function("window.readingLog.some(x=>!x.running)&&document.querySelectorAll('#impact .rolling').length===0")
-    log=p.evaluate("window.readingLog")
-    key=p.locator('#impact strong .odcNumber').first.get_attribute('data-reading')
-    seq=[item for item in log if item['value']==key]
-    assert seq and seq[0]['running'] and float(seq[0]['shown'])==0,seq[:3]
-    assert seq[-1]['shown']==key and not seq[-1]['running']
-    a=[float(t['shown'].replace(',','')) for t in seq]
-    assert len(set(a))>=4 and a==sorted(a)
-    assert a[-1]==round(300*.8*1.18*8760*1000/10791)
-    print('Counted from',a[0],'to',key,'with',len(set(a)),'distinct frames')
+    p.wait_for_function("window.readingLog.length===24")
+    key=f'{round(300*.8*1.18*8760*1000/10791):,}'
+    assert all(value==key and opacity=='1' and settled for value,opacity,settled in p.evaluate('window.readingLog'))
     assert p.locator('#impact strong').first.text_content()==key
     p.select_option('#type','dry')
-    expect(p.locator('#impact strong .odcNumber').first).to_have_class('odcNumber rolling')
-    p.wait_for_function("!document.querySelector('#impact .rolling')")
+    assert not p.locator('#impact .rolling').count()
+    assert p.locator('#impact strong').first.inner_text()==f'{round(300*.8*1.12*8760*1000/10791):,}'
     with p.expect_download() as info:p.click('#impactCsv')
     import csv
     from io import StringIO

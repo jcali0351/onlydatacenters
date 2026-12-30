@@ -5,11 +5,13 @@
   if (!("IntersectionObserver" in window) || !document.createElement("video").canPlayType("video/mp4")) return;
   const motion = window.odcMotion || matchMedia("(prefers-reduced-motion: reduce)");
   const clips = [], buttons = [], near = new Set(), seen = new Set();
-  let wants = !motion.matches && !navigator.connection?.saveData, ready = document.readyState === "complete";
+  let preference = null, ready = document.readyState === "complete";
+  const wantsMotion = () => !motion.matches && (preference ?? !navigator.connection?.saveData);
 
   function sync() {
+    const wants = wantsMotion();
     const label = (wants ? "Pause" : "Play") + " the animations";
-    buttons.forEach((b) => { b.classList.toggle("running", wants); b.setAttribute("aria-label", label); b.title = label; });
+    buttons.forEach((b) => { b.classList.toggle("running", wants); b.setAttribute("aria-label", label); b.disabled = motion.matches; b.title = motion.matches ? "Motion is off" : label; });
     clips.forEach((clip) => {
       if (wants && ready && near.has(clip) && !clip.src) { clip.muted = true; clip.src = clip.dataset.src; }
       if (wants && clip.src && seen.has(clip) && !document.hidden) clip.play().catch(() => {});
@@ -33,7 +35,7 @@
     b.type = "button";
     b.className = "mx-clips-toggle";
     b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.5 8z"/><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
-    b.addEventListener("click", () => { wants = !wants; sync(); });
+    b.addEventListener("click", () => { preference = !wantsMotion(); sync(); });
     buttons.push(b); place.append(b); sync();
   }
 
@@ -55,7 +57,11 @@
   const cards = document.querySelector(".mx-cards");
   if (cards) add(cards, document.querySelector(".mx-cards-head"));
 
-  motion.addEventListener?.("change", (e) => { if (e.matches) { wants = false; sync(); } });
+  motion.addEventListener?.("change", sync);
+  navigator.connection?.addEventListener?.("change", () => {
+    if (navigator.connection.saveData && preference !== false) preference = null;
+    sync();
+  });
   document.addEventListener("visibilitychange", sync);
   if (!ready) addEventListener("load", () => { ready = true; sync(); }, { once: true });
 })();

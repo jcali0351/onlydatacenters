@@ -8,7 +8,8 @@ let modal, cinema, visible=false, selected=original;
 const here=()=>visible&&!modal?.open&&!document.hidden;
 function player(host,ondisplay){
   const v=host.querySelector("video"), play=host.querySelector(".of-play"), range=host.querySelector(".of-timeline");
-  let film, wants=false, pending=0, frame=0;
+  let film, wants=false, pending=0, frame=0, manualPause=false;
+  const locked=()=>window.odcPreferences?.get("motion")==="off";
   v.muted=true;
   play.hidden=range.hidden=false;
   function state(){
@@ -29,6 +30,7 @@ function player(host,ondisplay){
     if(!v.hasAttribute("src"))v.src=film.movie;
   }
   function sync(){
+    if(locked()){v.pause();play.disabled=range.disabled=true;return}
     if(!wants||!ondisplay()){v.pause();return}
     source();
     const active=film;
@@ -45,20 +47,27 @@ function player(host,ondisplay){
     v.pause();
     v.classList.remove("of-ready");
     v.removeAttribute("src");v.load();
-    film=item;pending=at;
+    film=item;pending=at;manualPause=false;
+    v.poster=item.still;
     host.querySelector("img").src=item.still;
     host.querySelector(".of-title").textContent=item.title;
     host.querySelector("figcaption").textContent=item.caption;
     v.setAttribute("aria-label",item.title);
-    play.disabled=range.disabled=false;
+    play.disabled=range.disabled=locked();
     v.setAttribute("aria-describedby",host.id+"-caption");
     host.querySelector("figcaption").id=host.id+"-caption";
     state();wants=start;
-    if(at>0)source();
+    if(at>0&&!manual())source();
     sync();
   }
   function stop(){wants=false;sync()}
-  play.addEventListener("click",()=>{wants=v.paused;sync()});
+  function preference(){
+    if(v.error)return;
+    play.disabled=range.disabled=locked();
+    wants=!manual()&&!manualPause;
+    sync();
+  }
+  play.addEventListener("click",()=>{wants=v.paused;manualPause=!wants;sync()});
   range.addEventListener("input",()=>{
     pending=Number(range.value);range.style.setProperty("--t",pending/8*100+"%");source();seek();
   });
@@ -73,7 +82,7 @@ function player(host,ondisplay){
     play.setAttribute("aria-label","Video unavailable");
     host.querySelector(".of-title").textContent=film.title+" · Still image";
   });
-  return {sync,choose,stop,v};
+  return {sync,choose,stop,preference,v};
 }
 figure.id="odc-article-film";
 const inline=player(figure,here);
@@ -88,7 +97,7 @@ if(typeof HTMLDialogElement!=="undefined" && HTMLDialogElement.prototype.showMod
     pick(original,inline.v.currentTime,!manual());
   });
 }
-function pick(index,at=0,play=true){
+function pick(index,at=0,play=!manual()){
   selected=(index+films.length)%films.length;
   const item=films[selected];
   modal.querySelector("figure").dataset.film=item.id;
@@ -153,4 +162,11 @@ if("IntersectionObserver" in window){
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.15;inline.sync()},{threshold:[0,.15]}).observe(figure);
 }else{visible=true;inline.sync()}
 document.addEventListener("visibilitychange",()=>{inline.sync();cinema?.sync()});
-reduced.addEventListener?.("change",e=>{if(e.matches){inline.stop();cinema?.stop()}});
+const preference=()=>{inline.preference();if(modal?.open)cinema.preference()};
+reduced.addEventListener?.("change",preference);
+let saving=!!navigator.connection?.saveData;
+navigator.connection?.addEventListener?.("change",()=>{
+  if(saving===!!navigator.connection.saveData)return;
+  saving=!!navigator.connection.saveData;
+  preference();
+});

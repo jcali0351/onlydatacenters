@@ -12,7 +12,8 @@ def test_globe_layers(view,points):
     targets=p.locator('#globeStats strong')
     assert num(targets.first.inner_text())==len(points)
     p.click('[data-layer=rated]')
-    expect(p.locator('#globeStats .rolling').first).to_be_visible()
+    expect(targets.first).to_be_visible()
+    assert not p.locator('#globeStats .rolling').count()
     rated=[x['capacity'] for x in points if x.get('capacity')]
     for key, reading in zip(['operating_mw','buildout_mw'],targets.all_inner_texts()):
         assert math.isclose(sum(c[key] for c in rated)/1000,num(reading),abs_tol=.00501)
@@ -34,16 +35,21 @@ def test_glossary_trace(view):
     p=view
     visit(p,'/tech/catalog')
     rows=json.loads((home/'wave3/seed.json').read_text(encoding='utf8'))['topics']
-    assert len(rows)==p.locator('.entry .blueprint').count()
-    assert p.locator('.blueprint').evaluate_all("els=>new Set(els.map(e=>e.dataset.diagram)).size")==14
-    assert p.locator('.entry').evaluate_all("els=>els.every(e=>e.querySelector('.tracer').getTotalLength()>0)")
+    plates=p.locator('#entries .entry .odc-plate')
+    assert len(rows)==plates.count()==47
+    assert set(plates.evaluate_all("items=>items.map(e=>e.dataset.diagram)"))=={r[0] for r in rows}
+    p.evaluate("document.querySelectorAll('#entries .entry').forEach(entry=>entry.open=true)")
+    expect(p.locator('#entries .odc-plate[data-ready=true] svg')).to_have_count(len(rows))
+    assert plates.evaluate_all("items=>new Set(items.map(e=>e.querySelector('svg').outerHTML)).size")==len(rows)
+    assert plates.evaluate_all("items=>items.every(e=>[...e.querySelectorAll('svg path,svg rect,svg line,svg circle')].some(x=>x.getTotalLength()>0))")
+    p.evaluate("document.querySelectorAll('#entries .entry').forEach((entry,i)=>entry.open=!i)")
     assert len(set(r[1] for r in rows))==p.locator('.catalogCount').count()
     for name in sorted(set(r[1] for r in rows)):
         btn=p.locator(f'[data-section="{name}"]')
         btn.click()
         n=sum(r[1]==name for r in rows)
-        assert n==p.locator('.entry').count()==num(btn.locator('strong').inner_text())==num(p.locator('#termCount').inner_text())
-        assert p.locator('.entry[open] .blueprint').is_visible()
+        assert n==p.locator('#entries .entry').count()==num(btn.locator('strong').inner_text())==num(p.locator('#termCount').inner_text())
+        expect(p.locator('#entries .entry[open] .odc-plate[data-ready=true] svg')).to_be_visible()
     p.locator('[data-section=Cooling]').click()
     p.fill('#filter','microchannel cold plate')
     p.locator('.entry[open] a').last.click()
@@ -55,7 +61,8 @@ def test_glossary_trace(view):
     expect(p.locator('.entry[open] summary')).to_contain_text('Coolant distribution unit')
     p.fill('#filter','not a glossary entry')
     assert num(p.locator('#termCount').inner_text())==0
-    assert not p.locator('.blueprint').count()
+    assert not p.locator('#entries .odc-plate').count()
+    assert p.locator('.odc-addenda .entry').count()==4
 
 def test_gallery_histograms(view):
     p=view
@@ -63,7 +70,8 @@ def test_gallery_histograms(view):
     shapes=set()
     for i in range(6):
         p.locator('.gallery button').nth(i).click()
-        p.wait_for_selector('#levels .histogram.inView')
+        p.wait_for_selector('#levels .histogram')
+        assert p.locator('#levels .histogram').evaluate("el=>getComputedStyle(el).opacity==='1'")
         assert p.locator('#plate').evaluate("e=>e.complete&&e.naturalWidth>0")
         assert p.locator('#frame').inner_text()==f'{i+1} / 6'
         heights=p.locator('.histogram rect').evaluate_all("els=>els.map(e=>e.height.baseVal.value)")
@@ -89,7 +97,7 @@ def test_delay_budget(view):
     p.click('#swapRoute')
     assert parse_qs(urlsplit(p.url).query)['a']==['hub-New York']
     assert list(map(num,p.locator('.routeKey strong').all_inner_texts()))==delay
-    p.click('[data-motion]')
+    p.click('main button[data-motion]')
     image=p.locator('#arc').evaluate('e=>e.toDataURL()')
     p.evaluate('()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(ok))))')
     assert p.locator('#arc').evaluate('e=>e.toDataURL()')==image

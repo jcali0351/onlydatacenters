@@ -14,7 +14,15 @@ def test_01_records(points):
     assert sum(1 for f in points if f['mw'])==pulse['rated']>0
     assert all(set(f)<=set('id name operator lat lon town cc state status mw grid kv capacity city'.split()) and f['name'] and -90<=f['lat']<=90 and -180<=f['lon']<=180 for f in points)
     assert 'Vera Rubin' in read('/tech/hardware').decode().split('</main>')[0]
-    assert data('briefings/latest') is not None
+    # The engine also serves a briefing privately. Never require a public proxy for it.
+    if os.getenv('ODC_BRIEFING_TEST_ORIGIN'):
+        from urllib.request import urlopen
+        origin=os.environ['ODC_BRIEFING_TEST_ORIGIN']
+        assert urlsplit(origin).hostname in ('127.0.0.1','localhost','::1')
+        with urlopen(origin+'/api/v1/intelligence/briefings/latest',timeout=12) as r:
+            assert r.status==200 and json.load(r) is not None
+    else:
+        assert data('briefings/latest') is not None
 @pytest.mark.parametrize('size',[(1440,900),(390,844)])
 def test_02_pages(view,size): audit(view,routes,*size)
 
@@ -40,7 +48,7 @@ def test_03_rack(view):
     p.select_option('#cool','dlc')
     p.select_option('#bus','800V DC')
     p.select_option('#reject','dry')
-    p.click('#lens')
+    p.click('[data-lens-value]:not([aria-pressed=true])')
     expect(p.locator('#warning')).not_to_contain_text('redline')
     change(p,'racks',4)
     assert extract(p,'Coolant flow')==pytest.approx(227*4*.8*.9*60/41.86,abs=.06)
@@ -70,17 +78,17 @@ def test_04_diagram_catalog(view):
             assert h in target.inner_text() and h!=''
             assert p.locator('#inspect a').count()>=2
     old=p.locator('#inspect').inner_text()
-    p.click('#lens')
+    p.click('[data-lens-value]:not([aria-pressed=true])')
     assert p.locator('#inspect').inner_text()!=old
-    p.click('#theme')
+    p.click('[data-theme-switch]')
     p.click('#inspect a:first-of-type')
     p.wait_for_selector('#entries details[open]')
     expect(p.locator('html')).to_have_attribute('data-lens','engineer')
     expect(p.locator('html')).to_have_attribute('data-theme','light')
     p.fill('#filter','800V')
     expect(p.locator('#entries')).to_contain_text('800V')
-    p.click('#theme')
-    p.click('#lens')
+    p.click('[data-theme-switch]')
+    p.click('[data-lens-value]:not([aria-pressed=true])')
     expect(p.locator('html')).to_have_attribute('data-theme','dark')
     expect(p.locator('html')).to_have_attribute('data-lens','public')
 def test_05_sites(view,points):
@@ -89,19 +97,19 @@ def test_05_sites(view,points):
     assert len(four)==4
     visit(p,'/tools/compare?'+urlencode(dict(ids=','.join(s['id'] for s in four))))
     assert p.locator('#comparison h2').all_inner_texts()==[s['name'] for s in four]
-    p.click('#lens')
+    p.click('[data-lens-value]:not([aria-pressed=true])')
     assert not re.search(r'Networks / IXs|PeeringDB ID',p.locator('#comparison').inner_text())
     import csv
     rows=list(csv.reader(io.StringIO(export(p,'#siteCsv').decode('utf-8-sig'))))
     assert rows[0]==['site','operator','metro','region','status','operating_site_mw',
                      'full_buildout_site_mw','operating_it_mw','as_of','record']
     assert len(rows)==len(four)+1 and all(len(r)==len(rows[0]) for r in rows)
-    p.click('#lens')
+    p.click('[data-lens-value]:not([aria-pressed=true])')
     p.click('[data-drop="1"]')
     assert p.locator('#comparison article').count()==3
     a,b=four[:2]
     visit(p,'/tools/latency?'+urlencode(dict(a=a['id'],b=b['id'])))
-    p.click('#lens')
+    p.click('[data-lens-value]:not([aria-pressed=true])')
     p1,p2=map(math.radians,[a['lat'],b['lat']])
     km=6371*math.acos(math.sin(p1)*math.sin(p2)+math.cos(p1)*math.cos(p2)*math.cos(math.radians(a['lon']-b['lon'])))
     assert extract(p,'Optical floor')==pytest.approx(km/100,abs=.00051)
@@ -123,13 +131,14 @@ def test_06_search(view,points):
     f=next(s for s in points if len(s['name'])>9 and sum(r['name']==s['name'] for r in points)==1)
     for query,path in [('Rubin','/tech/hardware'),('800V','/tech/catalog'),(f['name'],'/intel/globe')]:
         p.keyboard.press('Control+k')
-        p.fill('#query',query)
-        expect(p.locator('#matches a').first).to_have_attribute('href',re.compile('^'+path))
-        p.press('#query','Enter')
+        p.fill('#odc-q',query)
+        hit=p.locator('#odc-results a[href^="'+path+'?"]').first
+        expect(hit).to_be_visible()
+        hit.press('Enter')
         p.wait_for_url('**'+path+'?*')
         p.wait_for_load_state('networkidle',timeout=25000)
     expect(p.locator('#lookup h2')).to_have_text(f['name'])
-    assert f"{len(points):,}" in p.locator('#pulse').inner_text()
+    assert f"{len(points):,}" in p.locator('#odc-busbar .odc-pulse').inner_text()
     p.click('#lookup a:first-child')
     expect(p.locator('#comparison h2')).to_have_text(f['name'])
 def test_07_photos_privacy(view):
@@ -150,7 +159,7 @@ def test_07_photos_privacy(view):
     network=[]
     p.on('request',lambda req:network.append(req.url) if req.url.startswith('http') else None)
     p.set_input_files('#file',dict(name='gps.jpg',mimeType='image/jpeg',buffer=buf.getvalue()))
-    expect(p.locator('#feedback')).to_contain_text('0 GPS Bytes')
+    expect(p.locator('#feedback')).to_have_text('New JPEG ready. Metadata removed.')
     out=export(p,'#clean a')
     cleaned=Image.open(io.BytesIO(out))
     assert cleaned.size==(640,400) and not cleaned.getexif() and b'Exif' not in out and b'TEST_METADATA_ODC' not in out and b'http://ns.adobe' not in out

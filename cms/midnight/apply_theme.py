@@ -376,6 +376,7 @@ def build(src,output,qa):
         sample.add("manufacturing.html")
         sample.add("studio/circuit.html")
         sample.add("studio/rack.html")
+        sample.add("sitemap.html")
         sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
         if "sitemap-pages.xml" in z.namelist():
             pages=z.read("sitemap-pages.xml").decode()
@@ -389,7 +390,7 @@ def build(src,output,qa):
             if 'https://odcmatrix.com/manufacturing.html</loc>' not in pages:
                 entries+='<url><loc>https://odcmatrix.com/manufacturing.html</loc></url>\n'
             entries+='<url><loc>https://odcmatrix.com/jobs/</loc></url>\n'
-            art["sitemap-pages.xml"]=exact(pages,"</urlset>",entries+"</urlset>").encode()
+            art["sitemap-pages.xml"]=conduit_export.sitemap_page.add_to_xml(exact(pages,"</urlset>",entries+"</urlset>")).encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
         logo='brand/logo.svg?v='+key(art["brand/logo.svg"])
         new_logo='<img src="'+logo+'" alt="ODC Matrix" width="1224" height="189" decoding="async">'

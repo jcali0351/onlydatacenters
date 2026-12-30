@@ -118,10 +118,39 @@
       document.head.append(script);
     }
   }
+  // SITEMAP-001: bridge former exported headers/footers until the next export.
+  const siteMapPath = '/sitemap.html';
+  const sourceLink = one('#odc-bay-05 .odc-bank a[href="/sources.html"]');
+  if (sourceLink && !one('.odc-bank a[href="/sitemap.html"]')) {
+    const siteMapLink = make('a');
+    siteMapLink.href = siteMapPath;
+    siteMapLink.dataset.previewMode = 'bom-stack';
+    siteMapLink.dataset.population = '';
+    siteMapLink.dataset.public = 'Explore the full website, its core navigation and every indexed page.';
+    siteMapLink.dataset.engineer = 'Browse the XML sitemap branches, search canonical destinations and follow site links.';
+    if (location.pathname === siteMapPath) siteMapLink.setAttribute('aria-current','page');
+    const arrow = make('i','\u2192');
+    arrow.setAttribute('aria-hidden','true');
+    siteMapLink.append(make('span','Site Map'),arrow);
+    sourceLink.parentElement.querySelector('strong').after(siteMapLink);
+  }
+  const ownFooter = one('footer.tc-footer') || (all('footer').length === 1 ? one('footer') : null);
+  if (ownFooter && !all('a[href]',ownFooter).some(link => link.pathname === siteMapPath)) {
+    const terms = all('a[href]',ownFooter).find(link => link.pathname === '/terms.html');
+    const link = make('a','Site map');
+    link.href = siteMapPath;
+    if (terms?.parentElement?.tagName === 'LI') {
+      const item = make('li');
+      item.append(link);
+      terms.parentElement.after(item);
+    } else {
+      ownFooter.append(link);
+    }
+  }
   // Load the film treatment only for registered pages. Keep standalone maps,
   // games and the existing homepage movie out of the loading path.
   if (one('.odc-bank a[aria-current="page"]') && !location.pathname.startsWith('/studio/') &&
-      !['/twin','/intel/globe',atlasPath,'/tools.html','/ai-hub.html','/forum'].includes(location.pathname)) {
+      !['/twin','/intel/globe',atlasPath,'/tools.html','/ai-hub.html','/forum',siteMapPath].includes(location.pathname)) {
     const films=document.createElement('script');
     films.src='/static/js/odc-heroes.js?v=kinetic-1';
     document.head.append(films);

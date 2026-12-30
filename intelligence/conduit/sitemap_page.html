@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title><meta name="description" content="@@DESCRIPTION@@"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="@@CANONICAL@@"><meta property="og:url" content="@@CANONICAL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:image" content="@@CARD@@"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="application/ld+json">@@STRUCTURED@@</script>
+@@HEAD@@
+<link rel="stylesheet" href="/static/css/odc-sitemap.css?v=1">
+<script defer src="/static/js/odc-sitemap.js?v=1"></script>
+</head>
+<body>
+@@BAR@@
+<main class="sm" id="sm-main">
+  <section class="sm-hero" aria-labelledby="sm-title">
+    <div class="sm-shell"><div class="sm-kicker"><span></span> ODC MATRIX / NAVIGATION ATLAS</div>
+      <h1 id="sm-title">Explore the <em>entire Matrix.</em></h1>
+      <p class="sm-dek">From the infrastructure atlas to its research tools and every catalogued facility, discover how the website is organized. Follow a branch or search every published sitemap.</p>
+      <div class="sm-hero-links"><a class="sm-primary" href="#sm-directory">Find a page <span aria-hidden="true">↓</span></a><a href="#sm-core">Browse core navigation</a><a href="/sitemap-index.xml">XML index</a></div>
+      <dl class="sm-metrics"><div><dt>Unique indexed URLs</dt><dd id="sm-total">—</dd></div><div><dt>Sitemap sources loaded</dt><dd id="sm-loaded">—</dd></div><div><dt>Directory scope</dt><dd>5 branches</dd></div></dl>
+    </div>
+  </section>
+  <div class="sm-shell">
+  <section class="sm-topology" aria-labelledby="sm-topology-title">
+    <div class="sm-section-head"><div><span class="sm-eyebrow">01 / STRUCTURE</span><h2 id="sm-topology-title">Site topology</h2></div><p>Choose a branch to explore its verified index entries.</p></div>
+    <div class="sm-network">
+      <div class="sm-root"><span class="sm-root-light"></span><small>ROOT</small><a href="/">ODC MATRIX</a><span>odcmatrix.com</span></div>
+      <svg class="sm-wires" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0V36H100V100M500 36H300V100M500 36V100M500 36H700V100M500 36H900V100"/></svg>
+      <div class="sm-branches" role="group" aria-label="Sitemap branches">@@NODES@@</div>
+    </div>
+  </section>
+  <section class="sm-directory" id="sm-directory" aria-labelledby="sm-directory-title">
+    <div class="sm-section-head"><div><span class="sm-eyebrow">02 / DIRECTORY</span><h2 id="sm-directory-title">Search the whole website</h2></div><p>All links come from the website’s public XML sitemaps.</p></div>
+    <div id="sm-app" hidden>
+      <form class="sm-search" role="search" id="sm-search"><label for="sm-query">Find pages by name, keyword or URL</label><div class="sm-search-row"><input id="sm-query" type="search" placeholder="Try GPU, cooling, Wisconsin or /tools…" autocomplete="off" maxlength="160"><button type="submit">Search</button><button type="button" id="sm-clear">Clear</button></div></form>
+      <div class="sm-filterbar"><label>Branch <select id="sm-filter"><option value="all">All branches</option><option value="pages">Pages &amp; guides</option><option value="intelligence">Intelligence &amp; tools</option><option value="companies">Companies</option><option value="places">Places</option><option value="sites">Facilities</option></select></label><label>Sort <select id="sm-sort"><option value="branch">By branch</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+      <p class="sm-status" id="sm-status" role="status" aria-live="polite">Reading the live XML index…</p>
+      <div id="sm-alert" class="sm-alert" hidden><p id="sm-alert-text"></p><button type="button" id="sm-retry">Retry XML sources</button></div>
+      <ul class="sm-results" id="sm-results" aria-label="Matching sitemap pages"></ul>
+      <div class="sm-bottom"><span id="sm-visible"></span><button id="sm-more" type="button" hidden>Show more pages</button></div>
+    </div>
+    <noscript><p>JavaScript is off. Browse the direct links below, or open the XML sitemap index for every indexed page.</p></noscript>
+  </section>
+  <section class="sm-core" id="sm-core" aria-labelledby="sm-core-title">
+    <div class="sm-section-head"><div><span class="sm-eyebrow">03 / SWITCHBOARD</span><h2 id="sm-core-title">Core navigation</h2></div><p>Direct links are available without JavaScript.</p></div>
+    <div id="sm-core-actions" hidden><button type="button" data-core="open">Expand all</button><button type="button" data-core="close">Collapse all</button></div>
+    <div class="sm-core-grid">@@CORE@@</div>
+  </section>
+  <section class="sm-sources" aria-labelledby="sm-xml-title"><div class="sm-section-head"><div><span class="sm-eyebrow">04 / SOURCE</span><h2 id="sm-xml-title">Machine-readable sitemaps</h2></div><p>Counts describe indexed URLs, not unique businesses or sites; entries and availability change over time.</p></div><p><a href="/sitemap-index.xml">Complete XML sitemap index</a></p><ul>@@XML@@</ul></section>
+  <footer class="sm-footer"><span>ODC Matrix · Open infrastructure intelligence</span><nav aria-label="Footer"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/sitemap.html" aria-current="page">Site map</a></nav></footer>
+  </div>
+</main>
+</body>
+</html>

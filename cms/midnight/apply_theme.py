@@ -359,6 +359,7 @@ def build(src,output,qa):
             raise ValueError("Use the original, unstyled export")
         art["style.css"]=(update_styles(oldcss)+"\n"+maps+"\n"+(HERE/"header.css").read_text(encoding="utf8")+"".join("\n"+(HERE/f).read_text(encoding="utf8") for f in ("cards/cards.css","numbers/numbers.css","motion.css"))).encode()
         art["style.css"]+=b"\n"+(HERE/"grid.css").read_bytes()
+        art["style.css"]+=b"\n"+(HERE/"signals.css").read_bytes()
         sample.add("embed/map.html")
         # All primary pages plus one representative of each catalogue template.
         for prefix in ("data-center-", "data-centers-in-"):
@@ -366,15 +367,19 @@ def build(src,output,qa):
         sample.update([n for n in z.namelist() if n.endswith("-data-centers.html")][:1])
         sample.update(n for n in z.namelist() if n.endswith(".html") and not n.startswith("data-center") and not n.endswith("-data-centers.html"))
         art["site.js"]=update_js(oldjs,key(art["brand/logo.svg"])).encode()
+        art["site.js"]+=b"\n;\n"+(HERE/"signals.js").read_bytes()
         # Build the independent game and study tools from this same export.
         import runpy
         runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
         add_film=runpy.run_path(str(HERE/"films"/"collection.py"))["catalog"](art,key)
+        tools_page=runpy.run_path(str(HERE/"tools"/"build.py"))["build"](z,art,key)
+        sample.add("tools.html")
         sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
         if "sitemap-pages.xml" in z.namelist():
             pages=z.read("sitemap-pages.xml").decode()
             entries="".join('<url><loc>https://odcmatrix.com/studio/'+n+'</loc></url>\n'
                             for n in ("index.html","arcade.html","engineer.html"))
+            entries+='<url><loc>https://odcmatrix.com/tools.html</loc></url>\n'
             art["sitemap-pages.xml"]=exact(pages,"</urlset>",entries+"</urlset>").encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
         pat=re.compile(r'(<a class="brand tc-brand"[^>]*>\s*)<img [^>]*>')
@@ -399,10 +404,10 @@ def build(src,output,qa):
             intro=json.loads((HERE/"intro.i18n.json").read_text(encoding="utf8"))
             figures=intro_figures(z)
             why_page=why_matter(z.read("index.html").decode("utf8"),z)
-            for name in z.namelist():
+            for name in [*z.namelist(), "tools.html"]:
                 if name in art or name.endswith("/"):
                     continue
-                data=z.read(name)
+                data=tools_page.encode() if name=="tools.html" else z.read(name)
                 if name.endswith(".html"):
                     counts[0]+=1
                     page=data.decode("utf8")
@@ -428,7 +433,8 @@ def build(src,output,qa):
   <div id="builder" class="dc-campus3d"></div>"""
                         page=exact(page,'<div class="dc-campus3d"></div>',guide)
                     if 'class="brand tc-brand"' in page:
-                        page=exact(page,'<button class="menu-btn"',links+'<button class="menu-btn"')
+                        nav=links.replace('href="tools.html"', 'href="tools.html" aria-current="page"') if name=="tools.html" else links
+                        page=exact(page,'<button class="menu-btn"',nav+'<button class="menu-btn"')
                         # Paint the background before the first stylesheet request finishes.
                         page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#080f1c">\n  <style>html{color-scheme:dark;background:#071729;color:#fff}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page

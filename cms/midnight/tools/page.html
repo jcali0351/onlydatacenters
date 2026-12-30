@@ -1,0 +1,99 @@
+<main id="main" class="mx-tools" data-no-motion>
+  <div class="tl-intro">
+    <div class="tl-wide">
+      <h1>Data center tools</h1>
+      <p>Plan one day of operation. Change the workload, test the limits and compare the trade-offs.</p>
+      <a href="#library">Browse all tools <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="tl-wide">
+    <noscript>Enable JavaScript to run these tools. <a href="inside.html">Read the data center guide</a>.</noscript>
+    <section id="lab" aria-label="Interactive planning labs">
+      <nav class="tl-tabs" aria-label="Choose a planning lab" id="labs"></nav>
+      <div class="tl-bar">
+        <label class="tl-presets">Scenario
+          <select id="example" aria-label="Load a sample scenario">
+            <option value="shift">AI training day</option><option value="tight">Constrained grid</option>
+            <option value="flat">Always-on cloud</option><option value="warm">Water shortage</option>
+            <option value="edited" disabled>Custom day</option>
+          </select>
+        </label>
+        <div class="tl-buttons">
+          <button id="restart" type="button" title="Restore the sample inputs">Reset</button>
+          <button id="pin" type="button">Pin baseline</button>
+          <button id="share-day" type="button">Share</button>
+          <button id="csv" type="button">CSV</button>
+        </div>
+      </div>
+      <div class="tl-layout">
+        <div class="tl-inputs">
+          <div id="inputs"></div>
+          <p class="tl-alert" id="input-note" role="status"></p>
+          <details id="profile">
+            <summary>Use my hourly IT loads</summary>
+            <p>Enter 24 base readings in MW, midnight first. Separate by comma or space. The scheduled job is added on top. Your readings stay in this browser unless you share or export.</p>
+            <label>Hourly MW<textarea id="curve" rows="4" placeholder="10 11 12 …"></textarea></label>
+            <button type="button" id="use-curve">Apply 24 hours</button>
+            <p role="status" id="curve-msg"></p>
+          </details>
+        </div>
+        <div class="tl-results">
+          <div id="out"></div>
+          <div id="comparison"></div>
+          <details id="explain"><summary>Equations, assumptions &amp; sources</summary><div id="math"></div></details>
+        </div>
+      </div>
+      <div id="tl-notice" role="status"></div>
+    </section>
+    <section id="library" aria-labelledby="tools-title">
+      <div class="tl-heading">
+        <div><h2 id="tools-title">Tool library</h2><p>Choose a planning lab, a quick calculation or a live explorer.</p></div>
+        <label class="tl-search"><span aria-hidden="true"></span><input type="search" id="find" aria-label="Search the tool library" placeholder="Search power, water, GPU…"></label>
+      </div>
+      <div class="tl-filters" aria-label="Filter tools" role="group"></div>
+      <div id="catalog"></div>
+      <p id="nothing" hidden>No matching tools. <button type="button">Clear filters</button></p>
+    </section>
+  </div>
+  <dialog id="quick" aria-label="Calculator"><div class="tl-modal-bar"><b>Quick calculation</b><button type="button" aria-label="Close calculator">Close ×</button></div>
+    <!-- CALCULATORS -->
+    <section data-calculator="tiers" hidden>
+      <h2>Downtime budget</h2>
+      <p>Set a service target and see how much downtime one incident would consume.</p>
+      <div id="uptime-input">
+        <label>Target availability (%)<input id="target" type="number" min="0" max="100" step="any" value="99.99" required></label>
+        <label>Period<select id="period"><option value="30">30 days</option><option value="365">365 days</option></select></label>
+        <label>Outage (minutes)<input id="incident" type="number" min="0" step="any" value="3" required></label>
+      </div>
+      <div role="status" id="budget"></div>
+      <p>Allowed minutes = days × 1,440 × (1 − target / 100). This assumes every outage minute counts. Check your agreement for exclusions.</p>
+      <p>Facility tiers describe the infrastructure design. Set your availability target separately. <a href="https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/">Uptime Institute tier guide ↗</a></p>
+    </section>
+  </dialog>
+  <dialog id="frontier" aria-label="Explore schedule options">
+    <div class="tl-modal-bar"><b>Schedule explorer</b><button type="button" id="end-fit">Close ×</button></div>
+    <h2>Can the same job fit?</h2>
+    <p id="front-note"></p>
+    <div class="tl-solver">
+      <div>
+        <div id="fit-map" aria-hidden="true"></div>
+        <div class="tl-scale"><span>Lower cost</span><i></i><span>Higher cost</span><b>Over limit</b></div>
+      </div>
+      <div>
+        <label>Start hour<select id="fit-start"></select></label>
+        <label>Run length<select id="fit-duration"></select></label>
+        <div id="fit-result" aria-live="polite"></div>
+        <button type="button" class="tl-action" id="use-fit">Use this schedule</button>
+        <button type="button" id="best-fit">Show best fit</button>
+      </div>
+    </div>
+    <p>Each row adds an hour. Select a square or use the menus. Longer runs draw less power to keep the same IT energy. This assumes the job can slow down with no extra work. Each run is continuous and may cross midnight. Gray options fall outside 0.1–500 MW.</p>
+    <p>Best fit minimizes energy above the limit, then energy cost, peak power and start hour. Costs assume all demand is served.</p>
+  </dialog>
+  <dialog id="share-box" aria-label="Share a scenario">
+    <h2>Share this scenario</h2><p>The link contains the active inputs, including any hourly readings and pinned baseline. Only share data you have permission to disclose.</p>
+    <label>Scenario link<input readonly id="link" type="text"></label>
+    <button type="button" id="copy-link">Copy link</button><button type="button" id="close-share">Close</button>
+    <div id="copied" role="status"></div>
+  </dialog>
+</main>

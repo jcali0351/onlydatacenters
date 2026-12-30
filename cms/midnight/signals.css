@@ -1,0 +1,199 @@
+/* Matrix metric illustrations. Graph geometry and text stay at final size. */
+html body main svg.mx-signal {
+  --light:#60ddff; --mid:#176caa; --slab:#124271; --line:#5ba8df;
+  display:block; width:100%; height:78px; max-width:176px; flex:none;
+  margin:-5px auto 9px; overflow:visible; pointer-events:none;
+  fill:none; stroke:var(--line); stroke-width:1.25;
+  stroke-linejoin:round; stroke-linecap:round;
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--mid) 23%,transparent),transparent);
+}
+html body main svg.mx-signal.mint {--light:#62ffdc;--mid:#087d8e;--slab:#0a465e;--line:#54bfd0}
+html body main svg.mx-signal.violet {--light:#c3bcff;--mid:#4955b4;--slab:#2c3870;--line:#8ca4ff}
+html body main svg.mx-signal.amber {--light:#ffce88;--mid:#975835;--slab:#513c3e;--line:#ffac71}
+.mx-signal .guide {stroke-dasharray:2 4;opacity:.74}
+.mx-signal .ghost {stroke:var(--line);opacity:.34;stroke-width:1}
+.mx-signal .wire {stroke:var(--line);stroke-width:1.15}
+.mx-signal .face {fill:var(--slab)}
+.mx-signal .dark {fill:#091d38}
+.mx-signal .top {fill:var(--mid);stroke:var(--light)}
+.mx-signal .aqua {stroke:var(--light)}
+.mx-signal .bright {stroke:var(--light);stroke-width:2}
+.mx-signal .ink {fill:#05152c;stroke:var(--light)}
+.mx-signal .solid {fill:var(--light);stroke:var(--light);stroke-width:.7}
+.mx-signal .lit {fill:#eaffff;stroke:var(--light);filter:drop-shadow(0 0 2px var(--light))}
+.mx-signal .pulse {stroke:#ecffff;stroke-width:2.1;stroke-dasharray:11 100;stroke-dashoffset:-52}
+.mx-signal .ping {stroke:var(--light);opacity:.5}
+.mx-signal .clear {stroke:none;fill:none}
+.mx-signal :is(g,.ping) {transform-box:fill-box;transform-origin:center}
+.mx-signal :is(.grow,.rise,.extend,.gate) {transform-origin:center bottom}
+.mx-signal :is(.extend,.gate) {transform-origin:left center}
+.mx-signal .sweep {transform-origin:left bottom}
+html body main :is(.dc-co-cards,.dc-pj-sum)>div {color:#cee3f5}
+html body main :is(.cc-kpis,.dc-stats,.dc-pj-sum,.dc-co-cards,.fp-tiles,.fp-infra,.dc-c-out,.fp-cout,.dc-af-stats)>.mx-metric {
+  display:block;container-type:inline-size;min-width:0;
+}
+html body main :is(.cc-kpis,.dc-stats,.dc-pj-sum,.dc-co-cards,.fp-tiles,.fp-infra,.dc-c-out,.fp-cout,.dc-af-stats)>.mx-metric>b {
+  display:block;margin-bottom:.28rem;overflow-wrap:anywhere;
+}
+html body main :is(.cc-kpis,.dc-stats,.fp-tiles,.fp-infra)>.mx-metric>span {display:block;color:#c1d7eb}
+html body main .cc-kpis>.mx-metric {background:linear-gradient(150deg,#102942,#0a192b 85%);border-color:#274765}
+html body main .cc-kpis>.mx-metric:hover {border-color:#54bdf2}
+html body main .cc-kpis svg.mx-signal {height:clamp(59px,6.2vw,92px)}
+@media(min-width:1090px) {
+  html body main .cc-kpis {grid-template-columns:repeat(7,minmax(0,1fr))}
+  html body main .cc-kpis>.mx-metric {padding:14px clamp(10px,1vw,18px)}
+  html body main .cc-kpis>.mx-metric b {font-size:clamp(19px,1.7vw,27px)}
+}
+@media(min-width:701px) and (max-width:1089px) {
+  html body main .cc-kpis {grid-template-columns:repeat(12,minmax(0,1fr))}
+  html body main .cc-kpis>.mx-metric {grid-column:span 3;padding:12px}
+  html body main .cc-kpis>.mx-metric:nth-child(n+5) {grid-column:span 4}
+}
+html body main :is(.dc-c-out,.fp-cout,.dc-af-stats,.dc-prices,.tl-metrics) svg.mx-signal {
+  height:49px;width:min(98%,105px);margin:0 0 8px;
+}
+html body main :is(.mx-why-stat,.dc-why-grid article,.dc-pg-card,.dc-nz-big) svg.mx-signal {
+  float:right;width:min(31%,108px);height:auto;margin:0 0 6px 10px;
+}
+html body main .dc-pg-card svg.mx-signal {float:none;margin:0 0 12px;width:106px}
+html body main svg.mx-signal.mx-emblem {
+  float:right;width:clamp(124px,15%,196px);max-width:23%;height:auto;margin:-10px 0 6px 22px;
+}
+@container (min-width: 224px) {
+  html body main :is(.dc-stats,.cc-kpis,.dc-pj-sum,.dc-co-cards,.fp-tiles,.fp-infra,.dc-c-out,.fp-cout,.dc-af-stats)>.mx-metric>svg.mx-signal {
+    float:right;width:min(40%,142px);height:auto;margin:0 0 4px 8px;
+  }
+}
+@media(max-width:700px) {
+  html body main svg.mx-signal.mx-emblem {width:86px;margin:-4px 0 6px 10px}
+  html body main :is(.tl-metrics,.dc-prices) svg.mx-signal {height:38px}
+  html body main .cc-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body main .cc-kpis>.mx-metric {padding:12px}
+  html body main .cc-kpis>.mx-metric:last-child:nth-child(odd) {grid-column:1/-1}
+}
+@media(min-width:380px) and (max-width:536px) {
+  html body main .fp-tiles>.mx-metric:last-child:nth-child(odd) {grid-column:1/-1}
+}
+@media(max-width:359px) {
+  html body main .cc-kpis>.mx-metric b {font-size:1.22rem}
+}
+odc-number {font:inherit;letter-spacing:inherit;color:inherit;font-variant-numeric:tabular-nums}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  odc-number[data-frame] {position:relative;white-space:nowrap;-webkit-text-fill-color:transparent}
+  odc-number[data-frame]::after {
+    content:attr(data-frame) / "";position:absolute;inset:0;text-align:right;
+    -webkit-text-fill-color:currentColor;color:inherit;pointer-events:none;
+  }
+  .mx-signaling.mx-chart :is(.b,.bar)>i,.mx-signaling:is(.dc-why-bar,.dc-rk-bar)>i {
+    transform-origin:left;animation:sig-fill 1s cubic-bezier(.22,.8,.3,1) both;
+  }
+  .mx-signaling.dc-co-bars .bar>i {transform-origin:bottom;animation-name:sig-grow}
+  .mx-signal {--ease:cubic-bezier(.21,.81,.29,1)}
+  #stats .stat:has(>.mx-signaling) i svg {animation:sig-trace 1.4s ease-out both}
+  #stats .stat:nth-child(2):has(>.mx-signaling) i {animation:sig-blink .65s 2}
+  #stats .stat:nth-child(3):has(>.mx-signaling) i svg {animation:sig-fill 1s ease both}
+  #stats .stat:nth-child(4):has(>.mx-signaling) i svg {animation:sig-rise 1s ease both}
+  .ee-stats.mx-signaling .ee-metric {position:relative}
+  .ee-west.mx-signaling .west-meter button::before {
+    content:"";display:block;position:absolute;inset:auto 0 0;height:2px;
+    background:#83ecff;transform-origin:left;pointer-events:none;
+    animation:sig-fill .6s ease backwards,sig-dim .75s 1.8s forwards;
+  }
+  .ee-west.mx-signaling .west-meter button {position:relative}
+  .ee-west.mx-signaling .west-meter button:nth-child(2)::before {animation-delay:.25s,1.8s}
+  .ee-west.mx-signaling .west-meter button:nth-child(3)::before {animation-delay:.5s,1.8s}
+  .ee-west.mx-signaling .west-meter button:nth-child(4)::before {animation-delay:.75s,1.8s}
+  .ee-stats.mx-signaling .ee-metric::after {
+    content:"";position:absolute;inset:auto 5% 0;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#51e2ff,transparent);
+    transform-origin:left;animation:sig-fill 1.15s ease-out,sig-dim 1s .95s forwards;
+  }
+  :is(.mx-signaling,.mx-metric:hover,.mx-metric:focus-visible)>.mx-signal,
+  .mx-signal.mx-signaling {
+    --tr:sig-trace;--bl:sig-blink;--pl:sig-pulse;--pg:sig-ping;--tu:sig-turn;
+    --lo:sig-lower;--ri:sig-rise;--sw:sig-sweep;--sp:sig-spin;--ho:sig-hoist;
+    --fi:sig-fill;--ga:sig-gate;--gr:sig-grow;--wa:sig-wave;--rp:sig-ripple;
+  }
+  .mx-signal :is(g,.trace,.pulse,.ping) {animation-timing-function:var(--ease,ease);animation-delay:var(--d,0ms);animation-fill-mode:backwards}
+  .mx-signal .trace {animation-name:var(--tr,none);animation-duration:1.35s}
+  .mx-signal .blink {animation-name:var(--bl,none);animation-duration:1.05s;animation-iteration-count:2}
+  .mx-signal .pulse {animation-name:var(--pl,none);animation-duration:1.28s;animation-iteration-count:2;animation-timing-function:linear}
+  .mx-signal .ping {animation-name:var(--pg,none);animation-duration:1.3s;animation-iteration-count:2}
+  .mx-signal .turn {animation-name:var(--tu,none);animation-duration:2.6s}
+  .mx-signal :is(.drop,.lower) {animation-name:var(--lo,none);animation-duration:1.1s}
+  .mx-signal .rise {animation-name:var(--ri,none);animation-duration:1.05s}
+  .mx-signal .sweep {animation-name:var(--sw,none);animation-duration:1.8s}
+  .mx-signal .spin {animation-name:var(--sp,none);animation-duration:2.9s;animation-timing-function:ease-in-out}
+  .mx-signal .hoist {animation-name:var(--ho,none);animation-duration:2.4s;animation-timing-function:ease-in-out}
+  .mx-signal .extend {animation-name:var(--fi,none);animation-duration:.9s}
+  .mx-signal .gate {animation-name:var(--ga,none);animation-duration:1.25s}
+  .mx-signal .grow {animation-name:var(--gr,none);animation-duration:1s}
+  .mx-signal .wave {animation-name:var(--wa,none);animation-duration:1s;animation-iteration-count:2}
+  .mx-signal .ripple {animation-name:var(--rp,none);animation-duration:1.45s;animation-iteration-count:2}
+}
+@keyframes sig-trace {from{stroke-dasharray:0 101}to{stroke-dasharray:100 101}}
+@keyframes sig-blink {0%,100%{opacity:1}45%{opacity:.45}}
+@keyframes sig-pulse {from{stroke-dashoffset:11}to{stroke-dashoffset:-100}}
+@keyframes sig-ping {0%{transform:scale(.55);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@keyframes sig-turn {50%{transform:scaleX(.05)}}
+@keyframes sig-lower {from{transform:translateY(-10px);opacity:.1}}
+@keyframes sig-rise {from{transform:translateY(7px);opacity:.1}}
+@keyframes sig-sweep {0%{transform:rotate(-115deg)}60%{transform:rotate(15deg)}}
+@keyframes sig-spin {from{transform:rotate(-360deg)}}
+@keyframes sig-hoist {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sig-fill {from{transform:scaleX(.04)}}
+@keyframes sig-dim {to{opacity:0}}
+@keyframes sig-gate {from{transform:rotate(-18deg)}}
+@keyframes sig-grow {from{transform:scaleY(.06)}}
+@keyframes sig-wave {0%,100%{transform:scaleY(1)}50%{transform:scaleY(.26)}}
+@keyframes sig-ripple {0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+@media print {
+  html body main svg.mx-signal {display:none}
+}
+
+/* Explore the actual data diagrams, including their original captions. */
+html body main :is(.ai-hubgrid,.dc-jobs) .mx-metric>svg.mx-signal {height:78px;margin:0 auto 12px}
+html body .mx-open-figure,html body .mx-figure-nav button {
+  cursor:pointer;border-radius:7px;padding:9px 14px;font:600 14px/1.4 system-ui,sans-serif;
+  border:1px solid #36688f;background:#0b2944;color:#9cddff;
+}
+html body .mx-open-figure {margin:10px 0 0}
+html body :is(.mx-open-figure,.mx-figure-nav button):hover {background:#144369;color:white}
+html body .mx-figure-view {
+  margin:auto;padding:clamp(14px,3vw,27px);background:#081b30;color:white;
+  width:min(96vw,1120px);max-width:96vw;border:1px solid #3971a4;border-radius:14px;
+  max-height:94vh;max-height:94dvh;overscroll-behavior:contain;
+}
+.mx-figure-view::backdrop {background:#010816df}
+.mx-figure-nav {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.mx-figure-nav strong {font-size:clamp(16px,2vw,23px);line-height:1.28}
+.mx-figure-nav span {font-variant-numeric:tabular-nums;color:#a6c5dd;white-space:nowrap}
+html body .mx-figure-view .dc-fig {
+  overflow:auto;max-height:52vh;max-height:52dvh;scrollbar-color:#437899 #0c2035;
+  margin:18px 0 12px;background:#061627;
+}
+html body .mx-figure-view .dc-fig>svg {display:block;width:100%;min-width:980px;height:auto;max-width:none}
+.mx-figure-read {margin:0 0 20px;padding:8px 14px;border-left:2px solid #5ce1ff;line-height:1.4}
+.mx-figure-read b,.mx-figure-read span {display:block}
+.mx-figure-read b {font-size:19px;color:#f2fbff}
+.mx-figure-read span {font-size:16px;color:#bfd9ef}
+.mx-figure-view :is(.bx,.ms,.rb,.cc) {cursor:pointer}
+.mx-figure-view .fo {pointer-events:none}
+html body .mx-figure-view .dc-fig :is(.mx-highlight rect,.mx-highlight circle,.mx-highlight.rb,.mx-highlight.cc) {
+  fill:#12618b;stroke:#87f8ff;stroke-width:2.5px;filter:drop-shadow(0 0 5px #35cfff70);
+}
+@media(max-width:374px) {html body .mx-figure-nav button{padding-inline:9px;font-size:13px}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .dc-fig.mx-signaling .bx rect {animation:sig-active 1.2s var(--delay) ease both}
+  .dc-fig.mx-signaling .ar {animation:sig-connection .84s var(--delay) ease backwards}
+  .dc-fig.mx-signaling .rb {transform-origin:left;transform-box:fill-box;animation:sig-fill 1.1s var(--delay) cubic-bezier(.18,.8,.35,1) backwards}
+  .dc-fig.mx-signaling :is(.cc,.ms circle) {transform-origin:center;transform-box:fill-box;animation:sig-scale .86s var(--delay) ease backwards}
+  .ai-chart.mx-signaling svg circle {animation:sig-cloud .95s ease backwards}
+  .ai-chart.mx-signaling svg circle:nth-child(3n+1) {animation-delay:.16s}
+  .ai-chart.mx-signaling svg circle:nth-child(3n+2) {animation-delay:.32s}
+}
+@keyframes sig-scale {0%{transform:scale(.15)}70%{transform:scale(1.05)}}
+@keyframes sig-cloud {from{opacity:.07}}
+@keyframes sig-active {35%{stroke:#8cfff0;stroke-width:3px;fill:#15537c}}
+@keyframes sig-connection {0%{stroke-dasharray:0 160}100%{stroke-dasharray:160 160}}
+@media print {html body .mx-open-figure {display:none}}

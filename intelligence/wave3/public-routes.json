@@ -1,0 +1,31 @@
+{
+  "GET": [
+    "/api/v1/intelligence/catalog",
+    "/api/v1/intelligence/globe/points",
+    "/api/v1/intelligence/hardware",
+    "/api/v1/intelligence/pulse",
+    "/intel/globe",
+    "/spotter",
+    "/tech/catalog",
+    "/tech/hardware",
+    "/tech/stack",
+    "/tools/compare",
+    "/tools/impact",
+    "/tools/latency",
+    "/tools/rack-lab",
+    "/wave3/Inter-LICENSE.txt",
+    "/wave3/alphago-rack.webp",
+    "/wave3/app.js",
+    "/wave3/ashburn-aerial.webp",
+    "/wave3/generator.webp",
+    "/wave3/grid.svg",
+    "/wave3/inter.woff2",
+    "/wave3/land.json",
+    "/wave3/mead-solar.webp",
+    "/wave3/odc-still.png",
+    "/wave3/odc.svg",
+    "/wave3/roof-cooling.webp",
+    "/wave3/style.css",
+    "/wave3/substation.webp"
+  ]
+}

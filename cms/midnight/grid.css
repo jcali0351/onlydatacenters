@@ -24,6 +24,8 @@
   html body .top.tc-header .mx-build:hover {background:#0af}
   html body .hero .odcm-word img {aspect-ratio:1224/189;height:auto}
   html body .top .mx-links {gap:clamp(19px,3.15vw,54px)}
+  html body .top .mx-links a[aria-current="page"]{color:#73d6ff}
+  @media(min-width:741px) and (max-width:870px){html body .top .mx-links a[href$="#quick-start"]{display:none}}
   .mx-studio-entry {
     display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
     border:1px solid #30516d;padding:14px 17px;border-radius:10px;

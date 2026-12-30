@@ -2,14 +2,38 @@
 // them, played only while on screen. Each group has a pause button; either one pauses them all.
 (() => {
   "use strict";
-  if (!("IntersectionObserver" in window) || !document.createElement("video").canPlayType("video/mp4")) return;
+  if (!("IntersectionObserver" in window)) return;
   const motion = window.odcMotion || matchMedia("(prefers-reduced-motion: reduce)");
   const clips = [], buttons = [], near = new Set(), seen = new Set();
   let preference = null, ready = document.readyState === "complete";
   const wantsMotion = () => !motion.matches && (preference ?? !navigator.connection?.saveData);
 
+  // The drawings sit below the opening film. On a phone they enter the viewport one at a time.
+  const scenes = [...document.querySelectorAll(".mx-overview .mx-scene")];
+  const replay = document.querySelector(".mx-who-replay");
+  const arrivals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .25 || !wantsMotion()) continue;
+      entry.target.classList.add("is-drawing");
+      arrivals.unobserve(entry.target);
+    }
+  }, { threshold: .25 });
+  function drawOnEntry() {
+    arrivals.disconnect();
+    scenes.forEach(scene => scene.classList.remove("is-drawing"));
+    // A fresh observer notification replays visible drawings and defers the rest until scrolled to.
+    if (wantsMotion()) scenes.forEach(scene => arrivals.observe(scene));
+  }
+  replay?.addEventListener("click", drawOnEntry);
+  let drawing;
+
   function sync() {
     const wants = wantsMotion();
+    if (replay && drawing !== wants) {
+      drawing = wants;
+      replay.hidden = !wants;
+      drawOnEntry();
+    }
     const label = (wants ? "Pause" : "Play") + " the animations";
     buttons.forEach((b) => { b.classList.toggle("running", wants); b.setAttribute("aria-label", label); b.disabled = motion.matches; b.title = motion.matches ? "Motion is off" : label; });
     clips.forEach((clip) => {
@@ -25,6 +49,7 @@
   const nearing = watch(near, { rootMargin: "500px 0px" }), showing = watch(seen, { threshold: .2 });
 
   function add(root, place) {
+    if (!document.createElement("video").canPlayType("video/mp4")) return;
     const found = [...root.querySelectorAll("video[data-src]")];
     if (!found.length || !place) return;
     found.forEach((clip) => {
@@ -57,6 +82,7 @@
   const cards = document.querySelector(".mx-cards");
   if (cards) add(cards, document.querySelector(".mx-cards-head"));
 
+  sync();
   motion.addEventListener?.("change", sync);
   navigator.connection?.addEventListener?.("change", () => {
     if (navigator.connection.saveData && preference !== false) preference = null;

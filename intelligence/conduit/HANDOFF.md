@@ -11,7 +11,7 @@ Conduit shipped on 30 December 2026 at `f0f66ae`. This revision includes the cur
 
 ## Film and cutover preparation
 
-The [film notes](../../cms/midnight/feature/README.md) cover the four-page publication. The subsequent Conduit build has digest `f6dd947dc3c1ccd55c208deb0d494d0f`. Use `cms/midnight/feature/check_home.py` against a verified website copy before another release.
+The [film notes](../../cms/midnight/feature/README.md) cover the four-page publication. The subsequent Conduit build had digest `f6dd947dc3c1ccd55c208deb0d494d0f`. The illustrated homepage update brings it to `ea34a3552c48676feeb23c78878e11e7`. Use `cms/midnight/feature/check_home.py` against a verified website copy before another release.
 
 The feature branch includes the logo alignment fix and the cumulative Batch 3 drawings. All 35 overlapping drafts were retired. The technical pages and the header share the same content width. Internet exchanges and autonomous systems use separate RFC Editor sources in both the seed and the read-only catalog response. These changes are live.
 

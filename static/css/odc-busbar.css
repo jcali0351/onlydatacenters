@@ -239,6 +239,162 @@ html body .odc-ui:not(:popover-open)[popover],html body .odc-ui .odc-preferences
   #odc-busbar .odc-mobile-theme button{padding-inline:1px}
   html body .odc-thumb .odc-channel{font-size:10px}
 }
+/* One accent travels from each channel into its own panel and drawing. */
+:where(.odc-channel,.odc-switchboard)[data-channel="01"]{--beam:#5ce3ff}
+:where(.odc-channel,.odc-switchboard)[data-channel="02"]{--beam:#57edce}
+:where(.odc-channel,.odc-switchboard)[data-channel="03"]{--beam:#b7a1ff}
+:where(.odc-channel,.odc-switchboard)[data-channel="04"]{--beam:#ffd087}
+:where(.odc-channel,.odc-switchboard)[data-channel="05"]{--beam:#82bbff}
+html[data-theme=light] [data-channel="01"]{--beam:#006c90}
+html[data-theme=light] [data-channel="02"]{--beam:#007360}
+html[data-theme=light] [data-channel="03"]{--beam:#6551a4}
+html[data-theme=light] [data-channel="04"]{--beam:#8c530f}
+html[data-theme=light] [data-channel="05"]{--beam:#1b5da5}
+#odc-busbar .odc-search kbd:first-of-type{
+  display:inline-flex;align-items:center;padding:3px 6px;border-radius:5px;
+  border:1px solid var(--odc-rule);background:var(--odc-bg);margin-inline-start:5px;letter-spacing:.03em
+}
+#odc-busbar .odc-search kbd+ kbd{margin-inline-start:-4px}
+#odc-busbar .odc-channel,html body .odc-switchboard{
+  --odc-on:var(--beam);--svg-aqua:var(--beam);--shine:color-mix(in srgb,var(--beam) 17%,transparent)
+}
+#odc-busbar .odc-channel i{line-height:1}
+html body .odc-ui .odc-glyph{
+  display:block;flex:none;width:19px;height:19px;fill:none;color:var(--beam);
+  stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round
+}
+#odc-busbar .odc-channel:not(:hover,[aria-expanded=true],[data-active]) i svg{opacity:.82}
+#odc-busbar .odc-channel:is(:hover,[aria-expanded=true]){
+  color:var(--beam);background:linear-gradient(0deg,var(--shine),transparent)
+}
+#odc-busbar:has(.odc-channel[aria-expanded=true]) .odc-channel[data-active][aria-expanded=false]::before,
+#odc-busbar:has(.odc-channel[aria-expanded=true]) .odc-channel[data-active][aria-expanded=false]::after{display:none}
+html body .odc-switchboard[popover]:not(:popover-open){pointer-events:none}
+html body .odc-switchboard[popover]{
+  border-radius:14px;border-color:color-mix(in srgb,var(--beam) 25%,var(--odc-rule));
+  background:radial-gradient(ellipse at 0% 0%,var(--shine),transparent 54%),var(--odc-bg)
+}
+html body .odc-switchboard .odc-board-head{
+  position:relative;gap:12px;background:linear-gradient(100deg,var(--shine),transparent 44%),var(--odc-pane)
+}
+html body .odc-switchboard .odc-board-head>.odc-glyph{width:28px;height:28px;filter:drop-shadow(0 0 8px var(--shine))}
+html body .odc-switchboard .odc-signature{
+  margin-inline-start:auto;flex:0 1 320px;width:24%;min-width:0;height:38px;fill:none;
+  stroke:var(--beam);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
+  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)
+}
+html body .odc-signature path:first-child{opacity:.38}
+html body .odc-signature path+path{stroke-dasharray:6 94;stroke-dashoffset:-17;filter:drop-shadow(0 0 2px var(--beam))}
+@media(max-width:920px){html body .odc-switchboard .odc-signature{display:none}}
+@media(min-width:921px){html body .odc-switchboard .odc-board-head button{margin-inline-start:10px}}
+html body .odc-switchboard .odc-board-head button{border-radius:50%;flex:none}
+html body .odc-switchboard .odc-board-head::after{
+  content:"";height:1px;position:absolute;bottom:-1px;inset-inline:0;
+  background:linear-gradient(90deg,transparent,var(--beam) 32%,transparent 72%);opacity:.52
+}
+html body .odc-switchboard .odc-preview{background:linear-gradient(165deg,var(--shine),transparent 52%),var(--odc-pane)}
+html body .odc-switchboard .odc-scope {
+  position:relative;border:1px solid var(--odc-rule);border-radius:9px;
+  background-image:radial-gradient(ellipse at 50% 55%,var(--shine),transparent 76%),radial-gradient(var(--odc-rule) .9px,transparent 1px);
+  background-size:auto,12px 12px;isolation:isolate
+}
+html body .odc-switchboard .odc-scope .bp-flow{filter:drop-shadow(0 0 2px var(--beam))}
+html body .odc-switchboard .odc-scope svg.odc-glyph{width:55px;height:55px}
+html body .odc-switchboard .odc-bank {min-width:0}
+html body .odc-switchboard .odc-bank strong{
+  color:var(--beam);position:relative;padding-inline-start:4px;letter-spacing:.11em;font-size:11px
+}
+html body .odc-switchboard .odc-bank strong::after{
+  position:absolute;content:"";inset-inline-start:0;bottom:-1px;height:1px;width:36px;background:var(--beam)
+}
+html body .odc-switchboard .odc-bank a{
+  position:relative;gap:12px;border-radius:7px;min-height:42px;padding:8px 10px;overflow-wrap:anywhere
+}
+html body .odc-switchboard .odc-bank a span{flex:1;line-height:1.35}
+html body .odc-switchboard .odc-bank a i{flex:none;opacity:.63}
+html body .odc-switchboard .odc-bank a .odc-glyph{opacity:.82}
+html body .odc-switchboard .odc-bank a:is(:hover,:focus-visible,[data-previewing]){
+  background:linear-gradient(100deg,var(--shine),transparent 120%);color:var(--odc-ink);
+  box-shadow:inset 0 0 0 1px var(--shine)
+}
+html body .odc-switchboard .odc-bank a:is(:hover,:focus-visible,[data-previewing]) :is(.odc-glyph,i){
+  color:var(--beam);opacity:1;filter:drop-shadow(0 0 5px var(--shine))
+}
+html body .odc-switchboard .odc-count b{font-size:17px;font-weight:650}
+html body .odc-switchboard .odc-pulse{background:var(--odc-pane)}
+html body .odc-switchboard b[data-rolling]{display:inline-block;position:relative;color:transparent}
+html body .odc-switchboard b[data-rolling]::after{content:attr(data-rolling);position:absolute;inset:0;color:var(--beam);text-align:end}
+@media(min-width:1161px){
+  html body .odc-switchboard .odc-patch{grid-template-columns:294px minmax(0,1fr)}
+  html body .odc-switchboard .odc-preview{padding:19px 22px 22px}
+  html body .odc-switchboard .odc-scope svg{max-height:150px}
+}
+@media(min-width:921px) and (max-width:1160px){
+  html body .odc-switchboard .odc-bank a{gap:8px;padding-inline:7px}
+  html body .odc-switchboard .odc-banks{gap:13px;padding:20px 16px}
+  html body .odc-switchboard .odc-patch{grid-template-columns:238px minmax(0,1fr)}
+}
+@media(max-width:920px){
+  html body .odc-switchboard .odc-bank a{min-height:46px}
+  html body .odc-switchboard .odc-board-head{position:sticky}
+  html body .odc-switchboard .odc-board-head>.odc-glyph{width:23px;height:23px}
+  html body .odc-switchboard .odc-bank a[data-previewing]:not(:hover,:focus-visible,[aria-current]){background:none;box-shadow:none}
+}
+
+@keyframes odc-connect{from{transform:scaleX(.02);opacity:.25}}
+@keyframes odc-packet{from{stroke-dashoffset:83}}
+@keyframes odc-settle{from{transform:translateY(6px);opacity:.48}}
+@keyframes odc-light{0%{opacity:.35}45%{opacity:1;filter:drop-shadow(0 0 4px var(--beam))}}
+@keyframes odc-sweep{from{transform:translateX(-105%)}to{transform:translateX(105%)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=off]) {
+    & #odc-busbar .odc-search:hover svg{transform:scale(1.14)}
+    & #odc-busbar .odc-search svg{transition:transform .16s ease}
+    & #odc-busbar .odc-channel[aria-expanded=true]::before{animation:odc-connect .24s ease-out}
+    & #odc-busbar .odc-channel[aria-expanded=true] .odc-glyph path,
+    & .odc-thumb .odc-channel[aria-expanded=true] svg path,
+    & .odc-switchboard:popover-open .odc-glyph path{
+      stroke-dasharray:100;animation:odc-draw .56s cubic-bezier(.26,.57,.31,1) backwards
+    }
+    & .odc-switchboard:popover-open {
+      & .odc-signature path:first-child{stroke-dasharray:100;animation:odc-draw .8s ease-out backwards}
+      & .odc-signature path+path{animation:odc-packet 2s ease-out .1s 2 backwards}
+      & .odc-board-head::after,& .odc-bank strong::after{transform-origin:left;animation:odc-connect .42s ease-out backwards}
+      & .odc-board-head button{transition:transform .25s ease,color .18s}
+      & .odc-board-head button:hover{transform:rotate(90deg)}
+      & .odc-board-head strong,& .odc-board-head span,& .odc-bank strong,& .odc-pulse span{
+        animation:odc-settle .24s ease-out backwards
+      }
+      & .odc-pulse span{animation-delay:.09s}
+      & .odc-bank{--bank:0ms}
+      & .odc-bank:nth-child(2){--bank:42ms}
+      & .odc-bank:nth-child(3){--bank:84ms}
+      & .odc-bank strong{animation-delay:var(--bank)}
+      & .odc-bank a{--step:0ms;--at:calc(var(--step) + var(--bank));transition:box-shadow .16s ease;
+        animation:odc-settle .24s ease-out var(--at) backwards}
+      & .odc-bank a:nth-of-type(2){--step:19ms}
+      & .odc-bank a:nth-of-type(3){--step:38ms}
+      & .odc-bank a:nth-of-type(4){--step:57ms}
+      & .odc-bank a:nth-of-type(5){--step:76ms}
+      & .odc-bank a:nth-of-type(6){--step:95ms}
+      & .odc-bank a:nth-of-type(7){--step:114ms}
+      & .odc-bank a:nth-of-type(8){--step:133ms}
+      & .odc-bank a .odc-glyph path{animation-delay:var(--at)}
+      & .odc-bank a :is(.odc-glyph,i,span){transition:opacity .15s,transform .19s cubic-bezier(.2,.65,.3,1),color .16s}
+      & .odc-bank a:is(:hover,:focus-visible) .odc-glyph{transform:scale(1.13)}
+      & .odc-bank a:is(:hover,:focus-visible) i{transform:translate(2px,-2px)}
+      & .odc-bank a:is(:hover,:focus-visible) span{transform:translateX(2px)}
+      & .odc-scope .bp-flow path:not([stroke=none]){animation-delay:.14s;animation-duration:.65s}
+      & .odc-scope .bp-marks{animation:odc-light .66s ease-out .3s backwards}
+      & .odc-scope:has(svg)::after{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(90deg,transparent 32%,var(--shine) 49%,transparent 50%);
+        animation:odc-sweep 1.12s ease-out both
+      }
+    }
+    &[dir=rtl] .odc-switchboard:popover-open .odc-bank strong::after{transform-origin:right}
+  }
+}
 @keyframes odc-current{from{transform:translateX(-115%)}to{transform:translateX(355%)}}
 @keyframes odc-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes odc-marks{from{opacity:.55}to{opacity:1}}

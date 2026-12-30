@@ -19,12 +19,20 @@ CHECKS = {
     'ai-hub.html': '9d21b678b8f1d401eae81edd23d8478e1ec665f4a525e68d7e40e2afc7d9b97b',
     'tools.html': '1dfdb1fee7ba491fe0ef7e15f7e51646efe4ff42c1d6c49574ee59ccde21a8bf',
     'brand/tools/tools.js': '85299a5271fea83ece24c0af6ec51dda94b96b8653018e66f5fa5613a34ff38d',
-    'static/js/odc-busbar.js': '91e08bd8486ec8924102a869f83a447a20dce81b41039095851ef2d4a14ec8ec',
-    'static/css/odc-busbar.css': '37149d1e3053846686aa004b1e6bc14f64c88d7f110061051bd069d6687534f6',
+    'static/js/odc-busbar.js': 'b44b689b4de5e796423ab37623b02e28152878cb5f7ff461d745f7392055d14c',
+    'static/css/odc-busbar.css': 'ca9a36e4b464c652fdc46fd0ae73a3ee256592be393cf98c63c310f203998136',
     'static/js/odc-workbench.js': 'df78a4fda118126c54c8cae94ab9ed4ef7f5374d370ad14c99dcdf2340cc62d2',
     'static/js/odc-preferences.js': '74a4a48715b56082af5d70ac9d5b13028eabdb74ca0ba58f3ca88070a14c919a',
     'static/odc-assets.json': '90a15ef4b5c4884e4ef5da142af989bbc03d780c047a13d68196818338c4e192',
     'sitemap-intelligence.xml': 'd8e9a0887a2b731db43a41d8edef5ecdce486bca2be4590d3b09f6e1d70bd39d',
+    'static/media/heroes/grid.webp': 'b4bd6cd444eb425bc7c10b2fe23b8e35d7de57ee2de99c367e98c38cf4392dfb',
+    'static/media/heroes/grid.mp4': 'd657c565515cb95980b90f0e58da0b5c62dafa53c3d822a1d63e226ff278a3d3',
+    'static/media/heroes/campus.webp': '775036150af4fa998adb2e993712b2d623877d536faac6a78aa48b641c1080c9',
+    'static/media/heroes/campus.mp4': '93879510ceee873215a731c3766ccaae5edd4f4f0589ac198323537d5a980deb',
+    'static/media/heroes/hall.webp': '2b1df4fa4c9177babb8696f994da8ca5af25f357148133a58cc3b02e1e91e6bf',
+    'static/media/heroes/hall.mp4': '57a9119994e683789314caee5f3967f338cfbf204a9e1c3800190b9ca90f9bb6',
+    'static/css/odc-heroes.css': '3ac60fc67f2a5b113c5c4f1b1817dcf0b58c9fbc6c0d1efcb01790fd7739c7e4',
+    'static/js/odc-heroes.js': 'fe2b685b7563bd0c1fba2b75475356885912f2cbe6d19c3603fbb4b0d7f9ba04',
 }
 
 

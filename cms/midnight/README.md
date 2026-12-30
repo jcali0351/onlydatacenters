@@ -51,6 +51,10 @@ The site uses the rendered video and poster only. It never runs the studio rende
 
 `overview.html` is the text under the headline numbers. `intro.i18n.json` holds it in every site language: the three paragraphs, then the lines of the "Built for" list. In the paragraphs `<1>…</1>` marks the first link or bold piece, `<2>…</2>` the second and so on; a translation may put them in another order. `{sites}` and the like are the live figures. After changing `overview.html`, change the same line in every language: the build prints "Not translated" until the English lines match.
 
+## Figures in other languages
+
+`figures.js` goes inside the translator in `site.js`. When a visitor picks another language, every figure on the page takes that language's marks (3,634 becomes 3.634 in German, 3 634 in French; 53.9 becomes 53,9), also in sentences that are still English, so one page never mixes two formats. Scripts keep writing English figures: never read a figure back from the page. Names and versions (GPT-5.4, PCIe 5.0, CC BY 4.0) and coordinates stay. Chinese, Japanese, Korean and Arabic keep the English marks; Hindi groups large numbers as 12,34,567.
+
 ## The words at the top
 
 `top.i18n.json` holds the header, its menu, the search box and the film's labels in every site language, line by line in the same order, with # for a number. `same` lists words the site already translates in other capitals. After changing a word in `header.html`, `controls.html` or the menu, change the same line in every language. "Only Data Centers" and "ODC Matrix" stay as they are.

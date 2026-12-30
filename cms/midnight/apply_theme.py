@@ -85,13 +85,31 @@ def update_js(js,word_hash):
     if n!=1:
         raise ValueError("Check logo fallback in export")
     # The homepage intro's paragraphs are put in place whole (mxIntro in header.js), before the rest of the page is translated.
-    js=exact(js,"lang = l; D = J.t || {};","lang = l; D = J.t || {}; if (window.mxIntro) window.mxIntro(J.intro || []);")
+    js=exact(js,"lang = l; D = J.t || {};","lang = l; D = J.t || {}; if (window.mxIntro) window.mxIntro((J.intro || []).map((s) => s.replace(NUM, (n, at) => figure(n, s.slice(0, at)))));")
     js=exact(js,"    if (document.__enTitle) document.title = document.__enTitle;\n  }","    if (document.__enTitle) document.title = document.__enTitle;\n    if (window.mxIntro) window.mxIntro(null);\n  }")
     # Glossary buttons would cut translated paragraphs into pieces: the intro has them in English only.
     js=exact(js,'if (SKIP_TAGS.has(p.tagName) || p.classList.contains("dc-gl")','if (SKIP_TAGS.has(p.tagName) || (document.documentElement.lang !== "en" && p.classList.contains("mx-intro")) || p.classList.contains("dc-gl")')
     # ... and marks its terms again when a visitor goes back to English.
     js=exact(js,'html.dir = "ltr"; note(false); label(); return Promise.resolve();','html.dir = "ltr"; note(false); label(); document.dispatchEvent(new Event("dc:english")); return Promise.resolve();')
     js=exact(js,'["dc:record", "dc:place"].forEach((ev) => document.addEventListener(ev, run));','["dc:record", "dc:place", "dc:english"].forEach((ev) => document.addEventListener(ev, run));')
+    # Figures in each language's own number format (figures.js), inside the translator.
+    line='  const NUM = /\\d[\\d,.]*\\d|\\d/g;\n'
+    js=exact(js,line,line+(HERE/"figures.js").read_text(encoding="utf8"))
+    js=exact(js,'const nums = k.match(NUM), pk = k.replace(NUM, "#");','const nums = [], pk = k.replace(NUM, (n, at) => { nums.push(figure(n, k.slice(0, at))); return "#"; });')
+    js=exact(js,'if (m && D[m[1]] != null) v = D[m[1]] + " " + m[2]; }','if (m && D[m[1]] != null) v = D[m[1]] + " " + (figures(m[2]) || m[2]); }')
+    js=exact(js,'if (pe.tagName !== "OPTION") { stats.all += len; stats.done += len; } return; }','if (pe.tagName !== "OPTION") { stats.all += len; if (!n.__figure) stats.done += len; } return; }')
+    js=exact(js,'if (n.__set === undefined || n.nodeValue !== n.__set) n.__en = n.nodeValue;','if (n.__set === undefined || n.nodeValue !== n.__set) n.__en = n.nodeValue;\n    n.__figure = false;')
+    js=exact(js,'const t = look(n.__en); if (t != null) { n.__set = t; n.nodeValue = t; } return; }','const t = look(n.__en) || figures(n.__en); if (t != null) { n.__set = t; n.nodeValue = t; } return; }')
+    js=exact(js,'n.__set = t; n.nodeValue = t; } else n.__set = undefined;','n.__set = t; n.nodeValue = t; }\n    else { const f = figures(n.__en); n.__set = f == null ? undefined : f; if (f != null) { n.__figure = true; n.nodeValue = f; } }')
+    js=exact(js,'const t = look(el[key]); if (t != null) { el[setk]','const t = look(el[key]) || (a === "placeholder" ? null : figures(el[key])); if (t != null) { el[setk]')
+    # Numbers that count up are redrawn every frame: give them their marks at once, before the frame is painted.
+    js=exact(js,'if (m.type === "characterData") queue.add(m.target);','if (m.type === "characterData") soon(m.target);')
+    js=exact(js,'else m.addedNodes.forEach((x) => queue.add(x)); });','else m.addedNodes.forEach(soon); });')
+    js=exact(js,'function flush() { raf = 0; const q = queue;','const soon = (x) => { if (x.nodeType === 3 && x.nodeValue.length < 24 && /^\\D?\\d/.test(x.nodeValue)) doText(x); else queue.add(x); };\n  function flush() { raf = 0; const q = queue;')
+    # A page can ask for its translation before the dictionary has arrived.
+    js=exact(js,'document.addEventListener("dc:translate", () => { if (lang !== "en") walk','document.addEventListener("dc:translate", () => { if (lang !== "en" && D) walk')
+    # A glossary button cuts a text in two: cut the English one, so that switching back to English finds English figures.
+    js=exact(js,"let m, text = node.nodeValue, out = null, last = 0;","let m, text = node.__figure ? node.__en : node.nodeValue, out = null, last = 0;")
     # What was typed in the search box stands apart, so the words before it can be translated.
     js=exact(js,"""'<p class="dc-qsearch-hint">No matches for "' + esc(""","""'<p class="dc-qsearch-hint"><span>No matches for</span> "' + esc(""")
     # The headline numbers count up from zero, one after another.

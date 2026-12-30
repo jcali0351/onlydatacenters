@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Water usage effectiveness: an evaporative tower gives up water to carry heat away, a sealed loop with a dry cooler uses almost none on site</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M64 94V150H148V94H130L124 60H88L82 94zM30 182h150v12h-150zM264 74h100a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-100a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM270 62h36v12h-36zM322 62h36v12h-36zM224 136h24a2 2 0 0 12 2v12a2 2 0 0 1-2 2h-24a2 2 0 0 1-2-2v-12a2 2 0 0 12-2zM238 182h150v12h-150z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M274 68q7 -5 14 0q7 5 14 0M326 68q7 -5 14 0q7 5 14 0M70 102L74.5 110L70 118M79 102L83.5 110L79 118M88 102L92.5 110L88 118M97 102L101.5 110L97 118M106 102L110.5 110L106 118M115 102L119.5 110L115 118M124 102L128.5 110L124 118M133 102L137.5 110L133 118M142 102L146.5 110L142 118M268 78V112M273.8 78V112M279.5 78V112M285.2 78V112M291 78V112M296.8 78V112M302.5 78V112M308.2 78V112M314 78V112M319.8 78V112M325.5 78V112M331.2 78V112M337 78V112M342.8 78V112M348.5 78V112M354.2 78V112M360 78V112"/>
+<path pathLength="100" d="M64 94V150H148V94H130L124 60H88L82 94zM30 182h150v12h-150zM264 74h100a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-100a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM270 62h36v12h-36zM322 62h36v12h-36zM224 136h24a2 2 0 0 12 2v12a2 2 0 0 1-2 2h-24a2 2 0 0 1-2-2v-12a2 2 0 0 12-2zM238 182h150v12h-150zM64 138H148"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M94 54q4 -6 0 -11t0 -11M106 54q4 -6 0 -11t0 -11M118 54q4 -6 0 -11t0 -11M30 182h112.5v12h-112.5zM76 122V128M88 122V128M100 122V128M112 122V128M124 122V128M136 122V128M20 144H60M58 146.3L62 144L58 141.7M148 144H186M184 146.3L188 144L184 141.7M366 104H392V144H250M304 141.7L300 144L304 146.3M239.5 182V194"/>
+<path stroke="var(--svg-warm,#ffc578)" pathLength="100" d="M288 56V42M290.3 44L288 40L285.7 44M340 56V42M342.3 44L340 40L337.7 44M236 136V86H262M246 88.3L250 86L246 83.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M210 34V226"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="210" y="20" text-anchor="middle">WUE = SITE WATER (L) / IT ENERGY (kWh)</text>
+<text x="20" y="136">FRESH</text>
+<text x="192" y="136" text-anchor="end">DRAIN</text>
+<text x="106" y="170" text-anchor="middle">EVAPORATIVE TOWER</text>
+<text x="26" y="191" text-anchor="end">0</text>
+<text x="184" y="191">2 L</text>
+<text x="106" y="210" text-anchor="middle">ABOUT 1.5 L PER kWh OF HEAT</text>
+<text x="106" y="222" text-anchor="middle">JUST FROM EVAPORATION</text>
+<text x="262" y="136">SEALED LOOP</text>
+<text x="236" y="147.5" text-anchor="middle">IT</text>
+<text x="314" y="170" text-anchor="middle">DRY COOLER</text>
+<text x="234" y="191" text-anchor="end">0</text>
+<text x="392" y="191">2 L</text>
+<text x="314" y="210" text-anchor="middle">NEAR 0 L ON SITE</text>
+<text x="314" y="222" text-anchor="middle">BUT MORE FAN POWER</text>
+</g>
+</g></svg>

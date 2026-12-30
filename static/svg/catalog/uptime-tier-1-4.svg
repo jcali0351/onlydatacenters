@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Four topology levels: one path, one path with spare units, a second path for repairs, and two live paths in separate rooms</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M35 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM45 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM137 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM147 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM178 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM239 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM225 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM273 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM341 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM327 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM375 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1z"/>
+<path pathLength="100" d="M35 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM45 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM137 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM147 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM178 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM239 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM225 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM273 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM341 158h44a2 2 0 0 12 2v24a2 2 0 0 1-2 2h-44a2 2 0 0 1-2-2v-24a2 2 0 0 12-2zM327 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM321 48h36a1 1 0 0 11 1v78a1 1 0 0 1-1 1h-36a1 1 0 0 1-1-1v-78a1 1 0 0 11-1zM375 78h24a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-24a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM369 48h36a1 1 0 0 11 1v78a1 1 0 0 1-1 1h-36a1 1 0 0 1-1-1v-78a1 1 0 0 11-1zM159 68H190V78M190 98V110H159M285 40V78M282.7 56L285 60L287.3 56M285 98V136H269.4V156M267.1 153L269.4 157L271.7 153"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M57 40V78M54.7 56L57 60L59.3 56M57 98V156M54.7 153L57 157L59.3 153M159 40V78M156.7 56L159 60L161.3 56M159 98V156M156.7 153L159 157L161.3 153M237 40V78M234.7 56L237 60L239.3 56M237 98V136H252.6V156M250.3 153L252.6 157L254.9 153M339 40V78M336.7 56L339 60L341.3 56M339 98V136H354.6V156M352.3 153L354.6 157L356.9 153M387 40V78M384.7 56L387 60L389.3 56M387 98V136H371.4V156M369.1 153L371.4 157L373.7 153"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M157.2 68a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM157.2 110a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M108 16V222M210 16V222M312 16V222"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="57" y="24" text-anchor="middle">TIER I</text>
+<text x="57" y="206" text-anchor="middle">BASIC</text>
+<text x="57" y="217" text-anchor="middle">CAPACITY</text>
+<text x="57" y="175" text-anchor="middle">LOAD</text>
+<text x="57" y="91" text-anchor="middle">N</text>
+<text x="159" y="24" text-anchor="middle">TIER II</text>
+<text x="159" y="206" text-anchor="middle">SPARE UNITS,</text>
+<text x="159" y="217" text-anchor="middle">ONE PATH</text>
+<text x="159" y="175" text-anchor="middle">LOAD</text>
+<text x="159" y="91" text-anchor="middle">N</text>
+<text x="190" y="91" text-anchor="middle">+1</text>
+<text x="261" y="24" text-anchor="middle">TIER III</text>
+<text x="261" y="206" text-anchor="middle">REPAIR WITHOUT</text>
+<text x="261" y="217" text-anchor="middle">SHUTDOWN</text>
+<text x="261" y="175" text-anchor="middle">LOAD</text>
+<text x="237" y="91" text-anchor="middle">ON</text>
+<text x="285" y="91" text-anchor="middle">ALT</text>
+<text x="363" y="24" text-anchor="middle">TIER IV</text>
+<text x="363" y="206" text-anchor="middle">RIDES THROUGH</text>
+<text x="363" y="217" text-anchor="middle">ONE FAULT</text>
+<text x="363" y="175" text-anchor="middle">LOAD</text>
+<text x="339" y="91" text-anchor="middle">ON</text>
+<text x="387" y="91" text-anchor="middle">ON</text>
+<text x="210" y="235" text-anchor="middle">UNITS STAND FOR POWER AND COOLING</text>
+</g>
+</g></svg>

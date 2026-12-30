@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>CXL 3.1 memory pool: processors reach memory devices through a switch, some slices have one owner and one slice is shared and kept in step</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M38 24h80a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM48 44h60v14h-60zM170 24h80a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM180 44h60v14h-60zM302 24h80a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM312 44h60v14h-60zM38 94h344a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-344a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM38 148h76a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM128 148h76a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM218 148h76a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM308 148h74a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-74a2 2 0 0 1-2-2v-40a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M48 44h60v14h-60zM180 44h60v14h-60zM312 44h60v14h-60zM44 118V114M52 118V114M60 118V114M68 118V114M76 118V114M84 118V114M92 118V114M100 118V114M108 118V114M116 118V114M124 118V114M132 118V114M140 118V114M148 118V114M156 118V114M164 118V114M172 118V114M180 118V114M188 118V114M196 118V114M204 118V114M212 118V114M220 118V114M228 118V114M236 118V114M244 118V114M252 118V114M260 118V114M268 118V114M276 118V114M284 118V114M292 118V114M300 118V114M308 118V114M316 118V114M324 118V114M332 118V114M340 118V114M348 118V114M356 118V114M364 118V114M372 118V114M62.7 148V192M89.3 148V192M152.7 148V192M179.3 148V192M242.7 148V192M269.3 148V192"/>
+<path pathLength="100" d="M38 24h80a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM170 24h80a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM302 24h80a2 2 0 0 12 2v36a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-36a2 2 0 0 12-2zM38 94h344a2 2 0 0 12 2v20a2 2 0 0 1-2 2h-344a2 2 0 0 1-2-2v-20a2 2 0 0 12-2zM38 148h76a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM128 148h76a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM218 148h76a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-40a2 2 0 0 12-2zM308 148h74a2 2 0 0 12 2v40a2 2 0 0 1-2 2h-74a2 2 0 0 1-2-2v-40a2 2 0 0 12-2z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M312 153h66a1 1 0 0 11 1v32a1 1 0 0 1-1 1h-66a1 1 0 0 1-1-1v-32a1 1 0 0 11-1zM78 64V92M75.7 88L78 92L80.3 88M80.3 69L78 65L75.7 69M210 64V92M207.7 88L210 92L212.3 88M212.3 69L210 65L207.7 69M342 64V92M339.7 88L342 92L344.3 88M344.3 69L342 65L339.7 69M76 118V146M73.7 142L76 146L78.3 142M78.3 123L76 119L73.7 123M166 118V146M163.7 142L166 146L168.3 142M168.3 123L166 119L163.7 123M256 118V146M253.7 142L256 146L258.3 142M258.3 123L256 119L253.7 123M345 118V146M342.7 142L345 146L347.3 142M347.3 123L345 119L342.7 123"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke="var(--svg-aqua,#5edfff)" stroke-dasharray="3 3" d="M384 170H402V12H78V21M75.7 18L78 22L80.3 18M210 12V21M207.7 18L210 22L212.3 18M342 12V21M339.7 18L342 22L344.3 18"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="78" y="38" text-anchor="middle">CPU A</text>
+<text x="78" y="54.5" text-anchor="middle">CACHE</text>
+<text x="210" y="38" text-anchor="middle">CPU B</text>
+<text x="210" y="54.5" text-anchor="middle">CACHE</text>
+<text x="342" y="38" text-anchor="middle">GPU C</text>
+<text x="342" y="54.5" text-anchor="middle">CACHE</text>
+<text x="210" y="109.5" text-anchor="middle">CXL SWITCH, 64 GT/s PER LANE</text>
+<text x="49.3" y="173" text-anchor="middle">A</text>
+<text x="76" y="173" text-anchor="middle">A</text>
+<text x="102.7" y="173" text-anchor="middle">B</text>
+<text x="139.3" y="173" text-anchor="middle">B</text>
+<text x="166" y="173" text-anchor="middle">C</text>
+<text x="192.7" y="173" text-anchor="middle">C</text>
+<text x="229.3" y="173" text-anchor="middle">A</text>
+<text x="256" y="173" text-anchor="middle">B</text>
+<text x="282.7" y="173" text-anchor="middle">C</text>
+<text x="345" y="173" text-anchor="middle">A B C</text>
+<text x="166" y="208" text-anchor="middle">POOLED: EACH SLICE HAS ONE OWNER</text>
+<text x="345" y="208" text-anchor="middle">SHARED</text>
+<text x="210" y="228" text-anchor="middle">A CHANGE IN SHARED MEMORY CLEARS OLD CACHED COPIES</text>
+</g>
+</g></svg>

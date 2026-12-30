@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>PCIe Gen 5 and Gen 6: the same symbol rate, but four signal levels carry two bits where two levels carried one</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M22 146h54a2 2 0 0 12 2v48a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-48a2 2 0 0 12-2zM186 146h48a2 2 0 0 12 2v48a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-48a2 2 0 0 12-2zM344 146h54a2 2 0 0 12 2v48a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-48a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M20 48H194M20 104H194M226 48H400M226 66.7H400M226 85.3H400M226 104H400"/>
+<path pathLength="100" d="M22 146h54a2 2 0 0 12 2v48a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-48a2 2 0 0 12-2zM186 146h48a2 2 0 0 12 2v48a2 2 0 0 1-2 2h-48a2 2 0 0 1-2-2v-48a2 2 0 0 12-2zM344 146h54a2 2 0 0 12 2v48a2 2 0 0 1-2 2h-54a2 2 0 0 1-2-2v-48a2 2 0 0 12-2z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path stroke-width=".9" pathLength="100" d="M42 48C64 48 64 104 86 104M128 48C150 48 150 104 172 104M42 104C64 104 64 48 86 48M128 104C150 104 150 48 172 48M248 48C270 48 270 66.7 292 66.7M334 48C356 48 356 66.7 378 66.7M248 48C270 48 270 85.3 292 85.3M334 48C356 48 356 85.3 378 85.3M248 48C270 48 270 104 292 104M334 48C356 48 356 104 378 104M248 66.7C270 66.7 270 48 292 48M334 66.7C356 66.7 356 48 378 48M248 66.7C270 66.7 270 85.3 292 85.3M334 66.7C356 66.7 356 85.3 378 85.3M248 66.7C270 66.7 270 104 292 104M334 66.7C356 66.7 356 104 378 104M248 85.3C270 85.3 270 48 292 48M334 85.3C356 85.3 356 48 378 48M248 85.3C270 85.3 270 66.7 292 66.7M334 85.3C356 85.3 356 66.7 378 66.7M248 85.3C270 85.3 270 104 292 104M334 85.3C356 85.3 356 104 378 104M248 104C270 104 270 48 292 48M334 104C356 104 356 48 378 48M248 104C270 104 270 66.7 292 66.7M334 104C356 104 356 66.7 378 66.7M248 104C270 104 270 85.3 292 85.3M334 104C356 104 356 85.3 378 85.3M86 48H128M86 104H128M292 48H334M292 66.7H334M292 85.3H334M292 104H334M78 149.5H184M78 152.6H184M78 155.7H184M78 158.8H184M78 161.9H184M78 165H184M78 168.1H184M78 171.2H184M78 174.3H184M78 177.4H184M78 180.5H184M78 183.6H184M78 186.7H184M78 189.8H184M78 192.9H184M78 196H184M236 149.5H342M236 152.6H342M236 155.7H342M236 158.8H342M236 161.9H342M236 165H342M236 168.1H342M236 171.2H342M236 174.3H342M236 177.4H342M236 180.5H342M236 183.6H342M236 186.7H342M236 189.8H342M236 192.9H342M236 196H342"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M20 124H400"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="22">GEN 5, 32 GT/s</text>
+<text x="20" y="34">2 LEVELS (NRZ)</text>
+<text x="110" y="34">1 BIT EACH TIME</text>
+<text x="226" y="22">GEN 6, 64 GT/s</text>
+<text x="226" y="34">4 LEVELS (PAM4)</text>
+<text x="316" y="34">2 BITS EACH TIME</text>
+<text x="49" y="175" text-anchor="middle">CPU</text>
+<text x="210" y="175" text-anchor="middle">RETIMER</text>
+<text x="371" y="175" text-anchor="middle">GPU</text>
+<text x="131" y="140" text-anchor="middle">16 LANES</text>
+<text x="289" y="140" text-anchor="middle">16 LANES</text>
+<text x="210" y="216" text-anchor="middle">CLEANS THE SIGNAL AND SENDS IT ON</text>
+</g>
+</g></svg>

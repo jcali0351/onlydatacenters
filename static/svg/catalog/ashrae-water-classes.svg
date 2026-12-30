@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>ASHRAE water classes W17 to W+ shown as supply temperature bands, with the cooling equipment usually paired with each</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M64.4 36h48v16h-48zM64.4 61h80v16h-80zM64.4 86h96v16h-96zM64.4 111h121.6v16h-121.6zM64.4 136h137.6v16h-137.6zM64.4 161H237.2L245.2 169L237.2 177H64.4z"/>
+<path pathLength="100" d="M58 192H250M58 189V195M90 189V195M122 189V195M154 189V195M186 189V195M218 189V195M250 189V195"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M112.4 36H64.4V52H112.4V36M144.4 61H64.4V77H144.4V61M160.4 86H64.4V102H160.4V86M186 111H64.4V127H186V111M202 136H64.4V152H202V136M237.2 161H64.4V177H237.2L245.2 169L237.2 161M58 218H246M244 220.3L248 218L244 215.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="24">CLASS</text>
+<text x="58" y="24">HIGHEST SUPPLY WATER</text>
+<text x="272" y="24">USUAL HEAT REJECTION</text>
+<text x="20" y="47.5">W17</text>
+<text x="272" y="47.5">TOWER AND CHILLER</text>
+<text x="108.4" y="47.5" text-anchor="end">17°C</text>
+<text x="20" y="72.5">W27</text>
+<text x="272" y="72.5">TOWER AND CHILLER</text>
+<text x="140.4" y="72.5" text-anchor="end">27°C</text>
+<text x="20" y="97.5">W32</text>
+<text x="272" y="97.5">TOWER, CHILLER HELPS</text>
+<text x="156.4" y="97.5" text-anchor="end">32°C</text>
+<text x="20" y="122.5">W40</text>
+<text x="272" y="122.5">ADDED LATER, IN BETWEEN</text>
+<text x="182" y="122.5" text-anchor="end">40°C</text>
+<text x="20" y="147.5">W45</text>
+<text x="272" y="147.5">NO CHILLER: DRY OR TOWER</text>
+<text x="198" y="147.5" text-anchor="end">45°C</text>
+<text x="20" y="172.5">W+</text>
+<text x="272" y="172.5">NO CHILLER: HEAT REUSE</text>
+<text x="141.2" y="172.5" text-anchor="middle">ABOVE 45°C</text>
+<text x="58" y="206" text-anchor="middle">0</text>
+<text x="122" y="206" text-anchor="middle">20</text>
+<text x="186" y="206" text-anchor="middle">40</text>
+<text x="250" y="206" text-anchor="middle">60°C</text>
+<text x="58" y="232">WARMER WATER, FEWER CHILLER HOURS</text>
+</g>
+</g></svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Carbon usage effectiveness: the grid's carbon per kWh multiplied by the building's overhead gives carbon per kWh of computing</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M24 118L28 58H38L42 118zM42 90h34v28h-34zM101.5 62a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM134 108L142 84H184L176 108zM306 56h92a2 2 0 0 12 2v58a2 2 0 0 1-2 2h-92a2 2 0 0 1-2-2v-58a2 2 0 0 12-2zM331 70h42a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-42a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM18 154h108a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-108a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM156 154h88a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM274 154h128a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-128a2 2 0 0 1-2-2v-38a2 2 0 0 12-2z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M24 118L19 123M34 118L29 123M44 118L39 123M54 118L49 123M64 118L59 123M74 118L69 123M84 118L79 123M94 118L89 123M104 118L99 123M114 118L109 123M124 118L119 123M134 118L129 123M144 118L139 123M154 118L149 123M164 118L159 123M174 118L169 123M184 118L179 123M194 118L189 123M204 118L199 123M214 118L209 123M224 118L219 123M234 118L229 123M244 118L239 123M254 118L249 123M264 118L259 123M274 118L269 123M284 118L279 123M294 118L289 123M304 118L299 123M314 118L309 123M324 118L319 123M334 118L329 123M344 118L339 123M354 118L349 123M364 118L359 123M374 118L369 123M384 118L379 123M394 118L389 123M404 118L399 123M46 98H72M46 106H72M148 84L140 108M156 84L148 108M164 84L156 108M172 84L164 108M138 96H180M213.9 110L231.2 86.9L219.2 72.1M234.1 110L216.8 86.9L228.8 72.1M334 75H370M334 81H370M334 87H370M334 93H370M334 99H370M334 105H370"/>
+<path pathLength="100" d="M24 118L28 58H38L42 118zM42 90h34v28h-34zM101.5 62a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM134 108L142 84H184L176 108zM306 56h92a2 2 0 0 12 2v58a2 2 0 0 1-2 2h-92a2 2 0 0 1-2-2v-58a2 2 0 0 12-2zM331 70h42a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-42a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM18 154h108a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-108a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM156 154h88a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-88a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM274 154h128a2 2 0 0 12 2v38a2 2 0 0 1-2 2h-128a2 2 0 0 1-2-2v-38a2 2 0 0 12-2zM16 118H404M104 118V62V40M123 73L104 62L85 73M156 108V118M212 118L221 58V44H227V58L236 118M210 56H238M213 48H235M137 171L145 179M145 171L137 179M254 172H264M254 178H264"/>
+<path stroke-width=".9" pathLength="100" d="M33 50q-6 -7 0 -13t0 -13"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M238 56C262 70 280 72 300 72M298 74.3L302 72L298 69.7"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="352" y="50" text-anchor="middle">DATA CENTER</text>
+<text x="48" y="134" text-anchor="middle">FUEL</text>
+<text x="104" y="134" text-anchor="middle">WIND</text>
+<text x="158" y="134" text-anchor="middle">SOLAR</text>
+<text x="224" y="134" text-anchor="middle">GRID MIX</text>
+<text x="352" y="134" text-anchor="middle">IT INSIDE</text>
+<text x="72" y="172" text-anchor="middle">0.35 kg CO2e</text>
+<text x="72" y="184" text-anchor="middle">PER GRID kWh</text>
+<text x="200" y="172" text-anchor="middle">PUE 1.2</text>
+<text x="200" y="184" text-anchor="middle">OVERHEAD</text>
+<text x="338" y="172" text-anchor="middle">0.42 kg CO2e</text>
+<text x="338" y="184" text-anchor="middle">PER IT kWh</text>
+<text x="16" y="218">EXAMPLE FIGURES</text>
+<text x="404" y="218" text-anchor="end">CLEANER GRID OR LOWER PUE CUTS IT</text>
+</g>
+</g></svg>

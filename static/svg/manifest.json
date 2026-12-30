@@ -1,6 +1,6 @@
 {
  "version": "2026-12-30",
- "count": 48,
+ "count": 65,
  "usage": "Place the SVG markup inside the page so it picks up the theme colors. Loaded through an img tag, a file keeps its dark-theme colors and is hard to see on white.",
  "theme": {
   "dark": {
@@ -413,6 +413,156 @@
    "standard": "ANSI/TIA-942-C; ANSI/BICSI 002",
    "catalog_id": "exchange",
    "note": "Generic layout. Sharing a room does not prove that two networks exchange traffic."
+  },
+  {
+   "file": "static/svg/catalog/pcie-gen5-gen6.svg",
+   "category": "catalog",
+   "title": "PCIe Gen 5 and Gen 6: the same symbol rate, but four signal levels carry two bits where two levels carried one",
+   "bytes": 3426,
+   "standard": "PCI Express Base Specification 5.0 and 6.0",
+   "catalog_id": "pcie",
+   "note": "Transfer rates are raw. Payload is lower because of encoding, error correction and packet headers."
+  },
+  {
+   "file": "static/svg/catalog/cxl-31-memory-pool.svg",
+   "category": "catalog",
+   "title": "CXL 3.1 memory pool: processors reach memory devices through a switch, some slices have one owner and one slice is shared and kept in step",
+   "bytes": 4608,
+   "standard": "Compute Express Link Specification 3.1",
+   "catalog_id": "cxl"
+  },
+  {
+   "file": "static/svg/catalog/nvme-over-fabrics.svg",
+   "category": "catalog",
+   "title": "NVMe over Fabrics: GPU servers send storage commands across the network to flash shelves as if the drives were local",
+   "bytes": 4163,
+   "standard": "NVM Express Base Specification 2.0; NVMe RDMA and TCP transports",
+   "catalog_id": "nvme"
+  },
+  {
+   "file": "static/svg/catalog/dpu-smartnic-offload.svg",
+   "category": "catalog",
+   "title": "Data processing unit: encryption, remote memory access and telemetry run on the network card, apart from the host processor",
+   "bytes": 4004,
+   "standard": "PCI Express Base Specification; IPsec ESP (RFC 4303)",
+   "catalog_id": "bluefield",
+   "note": "Generic block diagram, not one maker's product."
+  },
+  {
+   "file": "static/svg/catalog/ai-training-datalake.svg",
+   "category": "catalog",
+   "title": "Training storage in three tiers: a large object archive feeds a parallel flash tier, which loads GPU memory directly",
+   "bytes": 5080,
+   "standard": "IEEE 1003.1 (POSIX) file access; NVM Express",
+   "catalog_id": "lake"
+  },
+  {
+   "file": "static/svg/catalog/metric-pue.svg",
+   "category": "catalog",
+   "title": "Power usage effectiveness as a flow: 120 units enter, 100 reach the IT equipment, and cooling and electrical losses take the rest",
+   "bytes": 1690,
+   "standard": "ISO/IEC 30134-2:2026",
+   "catalog_id": "pue",
+   "note": "Example figures, drawn to scale. Real sites report energy over a full year."
+  },
+  {
+   "file": "static/svg/catalog/metric-wue.svg",
+   "category": "catalog",
+   "title": "Water usage effectiveness: an evaporative tower gives up water to carry heat away, a sealed loop with a dry cooler uses almost none on site",
+   "bytes": 3243,
+   "standard": "ISO/IEC 30134-9; Green Grid WUE definition",
+   "catalog_id": "wue",
+   "note": "About 1.5 L per kWh follows from the latent heat of water near 30 °C (2,430 kJ/kg). Blowdown and drift add to it."
+  },
+  {
+   "file": "static/svg/catalog/metric-cue.svg",
+   "category": "catalog",
+   "title": "Carbon usage effectiveness: the grid's carbon per kWh multiplied by the building's overhead gives carbon per kWh of computing",
+   "bytes": 3761,
+   "standard": "ISO/IEC 30134-8; Green Grid White Paper 32",
+   "catalog_id": "cue",
+   "note": "Example figures. Covers energy used in operation, not building materials or equipment."
+  },
+  {
+   "file": "static/svg/catalog/uptime-tier-1-4.svg",
+   "category": "catalog",
+   "title": "Four topology levels: one path, one path with spare units, a second path for repairs, and two live paths in separate rooms",
+   "bytes": 4683,
+   "standard": "Uptime Institute Tier Standard: Topology",
+   "catalog_id": "tier",
+   "note": "Simplified. Only the Uptime Institute certifies a Tier; matching a drawing does not."
+  },
+  {
+   "file": "static/svg/catalog/redundancy-n1-2n.svg",
+   "category": "catalog",
+   "title": "N+1 with one catcher unit on a shared bus, next to 2N with two complete and separate systems",
+   "bytes": 5966,
+   "standard": "Uptime Institute Tier Standard: Topology; IEEE 3006 series (reliability)",
+   "catalog_id": "redundancy",
+   "note": "Three units are needed in both examples. Shared controls or cooling can still tie two systems together."
+  },
+  {
+   "file": "static/svg/catalog/ashrae-water-classes.svg",
+   "category": "catalog",
+   "title": "ASHRAE water classes W17 to W+ shown as supply temperature bands, with the cooling equipment usually paired with each",
+   "bytes": 2429,
+   "standard": "ASHRAE TC 9.9, liquid cooling classes (5th edition names)",
+   "catalog_id": "ashrae",
+   "note": "Equipment pairings follow the 2011 class table (W1 to W5). W40 was added later, so none is shown. Climate decides the final choice."
+  },
+  {
+   "file": "static/svg/catalog/ercot-batch-zero.svg",
+   "category": "catalog",
+   "title": "ERCOT Batch Zero: large loads are sorted, studied together, given megawatts by year, then commit before the final grid plan",
+   "bytes": 5195,
+   "standard": "ERCOT Planning Guide Section 9 (PGRR 145)",
+   "catalog_id": "ercot",
+   "note": "Simplified. Dates have moved and are left out; check ERCOT for the current schedule."
+  },
+  {
+   "file": "static/svg/catalog/pjm-expedited-review.svg",
+   "category": "catalog",
+   "title": "PJM's fast track for new power plants: entry checks, one study, a 30-day decision and an agreement in about ten months",
+   "bytes": 3611,
+   "standard": "PJM Tariff Part X; FERC Docket ER26-1563",
+   "catalog_id": "pjm",
+   "note": "Illustrative. The track is for new or larger power plants with at least 250 MW of accredited capacity, not for new data center loads."
+  },
+  {
+   "file": "static/svg/catalog/bgp-peering-asn.svg",
+   "category": "catalog",
+   "title": "Two networks exchange traffic directly by peering, or pay a third network to carry it between them",
+   "bytes": 3006,
+   "standard": "BGP-4 (RFC 4271); example AS numbers from RFC 5398",
+   "catalog_id": "peering",
+   "note": "AS 64496 to 64498 are reserved for documentation and belong to no real network."
+  },
+  {
+   "file": "static/svg/catalog/interconnection-wait.svg",
+   "category": "catalog",
+   "title": "The wait for a grid connection: three studies in a row, then design and construction of the substation",
+   "bytes": 3972,
+   "standard": "FERC pro forma interconnection procedures; utility load tariffs",
+   "catalog_id": "queue",
+   "note": "Bar lengths are illustrative. For power plants, FERC Order 2023 replaced the first two studies with one group study. Utilities set their own steps for large loads."
+  },
+  {
+   "file": "static/svg/zoom/cowos-hbm4-package.svg",
+   "category": "zoom",
+   "title": "Cut through a 2.5D chip package: two GPU dies and two HBM4 memory stacks on a silicon interposer, above bumps, substrate and board",
+   "bytes": 5922,
+   "standard": "JEDEC JESD270-4 (HBM4)",
+   "catalog_id": null,
+   "note": "Not to scale. Layer count, bump pitch and interposer type vary by product."
+  },
+  {
+   "file": "static/svg/zoom/gaa-2nm-nanosheet.svg",
+   "category": "zoom",
+   "title": "Gate-all-around transistor cut two ways: current runs through three stacked silicon sheets and the gate wraps all four sides of each",
+   "bytes": 3617,
+   "standard": "IEEE IRDS, More Moore (gate-all-around devices)",
+   "catalog_id": null,
+   "note": "Generic structure, not to scale. 2 nm is a process name, not a measured size. Backside power is used by some processes of this class and not by others."
   }
  ]
 }

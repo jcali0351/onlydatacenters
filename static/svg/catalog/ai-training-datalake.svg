@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>Training storage in three tiers: a large object archive feeds a parallel flash tier, which loads GPU memory directly</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M24 62v34a17 5 0 0 0 34 0v-34M24 62a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM66 62v34a17 5 0 0 0 34 0v-34M66 62a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM24 112v34a17 5 0 0 0 34 0v-34M24 112a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM66 112v34a17 5 0 0 0 34 0v-34M66 112a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM165 58h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 78h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 98h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 118h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 138h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM318 54h80a2 2 0 0 12 2v100a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-100a2 2 0 0 12-2zM325 62h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM362 62h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM325 108h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM362 108h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1z"/>
+<path stroke="var(--svg-line,#2b4c6b)" stroke-width=".9" pathLength="100" d="M24 74a17 5 0 0 0 34 0M24 85a17 5 0 0 0 34 0M66 74a17 5 0 0 0 34 0M66 85a17 5 0 0 0 34 0M24 124a17 5 0 0 0 34 0M24 135a17 5 0 0 0 34 0M66 124a17 5 0 0 0 34 0M66 135a17 5 0 0 0 34 0M169 61h7v9h-7zM178.5 61h7v9h-7zM188 61h7v9h-7zM197.5 61h7v9h-7zM207 61h7v9h-7zM216.5 61h7v9h-7zM226 61h7v9h-7zM235.5 61h7v9h-7zM169 81h7v9h-7zM178.5 81h7v9h-7zM188 81h7v9h-7zM197.5 81h7v9h-7zM207 81h7v9h-7zM216.5 81h7v9h-7zM226 81h7v9h-7zM235.5 81h7v9h-7zM169 101h7v9h-7zM178.5 101h7v9h-7zM188 101h7v9h-7zM197.5 101h7v9h-7zM207 101h7v9h-7zM216.5 101h7v9h-7zM226 101h7v9h-7zM235.5 101h7v9h-7zM169 121h7v9h-7zM178.5 121h7v9h-7zM188 121h7v9h-7zM197.5 121h7v9h-7zM207 121h7v9h-7zM216.5 121h7v9h-7zM226 121h7v9h-7zM235.5 121h7v9h-7zM169 141h7v9h-7zM178.5 141h7v9h-7zM188 141h7v9h-7zM197.5 141h7v9h-7zM207 141h7v9h-7zM216.5 141h7v9h-7zM226 141h7v9h-7zM235.5 141h7v9h-7z"/>
+<path pathLength="100" d="M24 62v34a17 5 0 0 0 34 0v-34M24 62a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM66 62v34a17 5 0 0 0 34 0v-34M66 62a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM24 112v34a17 5 0 0 0 34 0v-34M24 112a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM66 112v34a17 5 0 0 0 34 0v-34M66 112a17 5 0 0 1 34 0a17 5 0 0 1 -34 0zM165 58h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 78h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 98h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 118h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM165 138h84a1 1 0 0 11 1v13a1 1 0 0 1-1 1h-84a1 1 0 0 1-1-1v-13a1 1 0 0 11-1zM318 54h80a2 2 0 0 12 2v100a2 2 0 0 1-2 2h-80a2 2 0 0 1-2-2v-100a2 2 0 0 12-2zM325 62h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM362 62h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM325 108h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1zM362 108h29a1 1 0 0 11 1v38a1 1 0 0 1-1 1h-29a1 1 0 0 1-1-1v-38a1 1 0 0 11-1z"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M106 106H158M156 108.3L160 106L156 103.7M250 65.5H312M310 67.8L314 65.5L310 63.2M250 85.5H312M310 87.8L314 85.5L310 83.2M250 105.5H312M310 107.8L314 105.5L310 103.2M250 125.5H312M310 127.8L314 125.5L310 123.2M250 145.5H312M310 147.8L314 145.5L310 143.2"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke="var(--svg-aqua,#5edfff)" stroke-dasharray="3 3" d="M340 176V196H207V178M209.3 180L207 176L204.7 180M207 196H62V178M64.3 180L62 176L59.7 180"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="339.5" y="85" text-anchor="middle">GPU</text>
+<text x="376.5" y="85" text-anchor="middle">GPU</text>
+<text x="339.5" y="131" text-anchor="middle">GPU</text>
+<text x="376.5" y="131" text-anchor="middle">GPU</text>
+<text x="62" y="42" text-anchor="middle">OBJECT ARCHIVE</text>
+<text x="207" y="42" text-anchor="middle">PARALLEL FLASH</text>
+<text x="358" y="42" text-anchor="middle">GPU MEMORY</text>
+<text x="62" y="170" text-anchor="middle">LARGEST</text>
+<text x="207" y="170" text-anchor="middle">FAST SHARED FILES</text>
+<text x="358" y="170" text-anchor="middle">SMALLEST, FASTEST</text>
+<text x="133" y="98" text-anchor="middle">STAGE</text>
+<text x="282" y="56" text-anchor="middle">DIRECT</text>
+<text x="274" y="190" text-anchor="middle">SAVES</text>
+<text x="210" y="214" text-anchor="middle">CHECKPOINTS GO BACK IN LARGE BURSTS</text>
+<text x="210" y="228" text-anchor="middle">READ SPEED MUST KEEP UP WITH THE GPUs</text>
+</g>
+</g></svg>

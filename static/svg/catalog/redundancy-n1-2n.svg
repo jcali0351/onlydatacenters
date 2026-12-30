@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" fill="none" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><title>N+1 with one catcher unit on a shared bus, next to 2N with two complete and separate systems</title>
+<g class="bp-frame" stroke="var(--svg-ink,#f1f8ff)">
+<path fill="var(--svg-fill,rgba(16,46,74,.45))" stroke="none" d="M21 40h26a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM21 132h26a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM19 168h30a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-30a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM65 40h26a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM65 132h26a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM63 168h30a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-30a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM109 40h26a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM109 132h26a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM107 168h30a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-30a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM157 40h44a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-44a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM237 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM261 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM285 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM237 106h56a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-56a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM333 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM357 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM381 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM343 106h56a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-56a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM285 168h66a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-66a1 1 0 0 1-1-1v-22a1 1 0 0 11-1z"/>
+<path pathLength="100" d="M21 40h26a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM21 132h26a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM19 168h30a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-30a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM65 40h26a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM65 132h26a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM63 168h30a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-30a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM109 40h26a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM109 132h26a1 1 0 0 11 1v14a1 1 0 0 1-1 1h-26a1 1 0 0 1-1-1v-14a1 1 0 0 11-1zM107 168h30a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-30a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM157 40h44a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-44a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM232 34h76a2 2 0 0 12 2v100a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-100a2 2 0 0 12-2zM237 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM261 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM285 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM237 106h56a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-56a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM328 34h76a2 2 0 0 12 2v100a2 2 0 0 1-2 2h-76a2 2 0 0 1-2-2v-100a2 2 0 0 12-2zM333 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM357 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM381 54h18a1 1 0 0 11 1v18a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-18a1 1 0 0 11-1zM343 106h56a1 1 0 0 11 1v20a1 1 0 0 1-1 1h-56a1 1 0 0 1-1-1v-20a1 1 0 0 11-1zM285 168h66a1 1 0 0 11 1v22a1 1 0 0 1-1 1h-66a1 1 0 0 1-1-1v-22a1 1 0 0 11-1zM28 135L33 145M40 135L35 145M179 64V102H40V132M72 135L77 145M84 135L79 145M84 102V132M116 135L121 145M128 135L123 145M128 102V132"/>
+</g>
+<g class="bp-flow" stroke="var(--svg-aqua,#5edfff)">
+<path pathLength="100" d="M28 64V130M25.7 127L28 131L30.3 127M34 148V166M31.7 163L34 167L36.3 163M72 64V130M69.7 127L72 131L74.3 127M78 148V166M75.7 163L78 167L80.3 163M116 64V130M113.7 127L116 131L118.3 127M122 148V166M119.7 163L122 167L124.3 163M246 74V86H294V74M270 74V86M294 86H306V150V166M303.7 163L306 167L308.3 163M342 74V86H390V74M366 74V86M342 86H330V150V166M327.7 163L330 167L332.3 163"/>
+<path fill="var(--svg-aqua,#5edfff)" stroke="none" d="M38.2 102a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM82.2 102a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0zM126.2 102a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+<g class="bp-marks" stroke="var(--svg-ink,#f1f8ff)" stroke-width=".9">
+<path stroke-opacity=".6" stroke-dasharray="3 3" d="M216 14V226"/>
+<g fill="var(--svg-ink,#f1f8ff)" stroke="none" font-family="Consolas,monospace" font-size="9">
+<text x="20" y="22">N+1: THREE AND A CATCHER</text>
+<text x="230" y="22">2N: TWO FULL SYSTEMS</text>
+<text x="34" y="55" text-anchor="middle">1</text>
+<text x="34" y="183" text-anchor="middle">LOAD</text>
+<text x="78" y="55" text-anchor="middle">2</text>
+<text x="78" y="183" text-anchor="middle">LOAD</text>
+<text x="122" y="55" text-anchor="middle">3</text>
+<text x="122" y="183" text-anchor="middle">LOAD</text>
+<text x="179" y="55" text-anchor="middle">CATCHER</text>
+<text x="179" y="116" text-anchor="middle">SHARED</text>
+<text x="179" y="127" text-anchor="middle">BUS</text>
+<text x="150" y="143">SWITCHES</text>
+<text x="20" y="210">FEWER UNITS TO BUY,</text>
+<text x="20" y="221">ONE BUS IN COMMON</text>
+<text x="270" y="46" text-anchor="middle">SIDE A</text>
+<text x="246" y="67" text-anchor="middle">1</text>
+<text x="270" y="67" text-anchor="middle">2</text>
+<text x="294" y="67" text-anchor="middle">3</text>
+<text x="265" y="120" text-anchor="middle">COOLING</text>
+<text x="366" y="46" text-anchor="middle">SIDE B</text>
+<text x="342" y="67" text-anchor="middle">1</text>
+<text x="366" y="67" text-anchor="middle">2</text>
+<text x="390" y="67" text-anchor="middle">3</text>
+<text x="371" y="120" text-anchor="middle">COOLING</text>
+<text x="318" y="183" text-anchor="middle">LOAD</text>
+<text x="318" y="210" text-anchor="middle">EITHER SIDE CARRIES IT ALL,</text>
+<text x="318" y="221" text-anchor="middle">NO SHARED EQUIPMENT</text>
+</g>
+</g></svg>

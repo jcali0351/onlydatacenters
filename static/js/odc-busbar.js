@@ -636,6 +636,7 @@
     results[cursor].scrollIntoView({block:'nearest'});
   });
   window.addEventListener('keydown',e=>{
+    if (e.target?.localName === 'odc-dot') return;
     if (e.isComposing || e.repeat || e.altKey || e.defaultPrevented) return;
     const key=e.key.toLowerCase();
     const chord=(e.metaKey || e.ctrlKey) && key==='k';
@@ -650,3 +651,11 @@
     button.click();
   },true);
 })();
+
+// DOT-004 · shared ODC Matrix command center
+if (window.top === window && !document.querySelector('odc-dot')) {
+  const dotScript = document.createElement('script');
+  dotScript.src = '/static/dot/odc-dot.js?v=004';
+  dotScript.async = true;
+  document.head.append(dotScript);
+}

@@ -6,7 +6,7 @@ import json,os
 
 router=APIRouter()
 ROOT=Path(__file__).resolve().parents[1]
-FILES={'twin.css':'css','wave8-twin-gl.js':'js','wave8-twin.js':'js'}
+FILES={'observations.css':'css','observations.js':'js','twin.css':'css','wave8-twin-gl.js':'js','wave8-twin.js':'js'}
 
 def directory():
     path=os.environ.get('ODC_TWIN_RELEASE')
@@ -41,3 +41,6 @@ def asset(name:str):
 def twin():
     directory()
     return HTMLResponse((ROOT/'templates/twin.html').read_text(encoding='utf8'),headers={'X-Robots-Tag':'noindex'})
+
+from .observations import router as study_router
+router.include_router(study_router)

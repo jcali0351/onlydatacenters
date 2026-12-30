@@ -167,6 +167,7 @@ def why_matter(page, archive):
         campuses=count(totals["ai"]),
         gw_campuses=count(gw_campuses),
         peak_gw=f"{peak_gw:,.2f}",
+        reactors={2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine"}.get(round(peak_gw),str(round(peak_gw))),  # about 1 GW each
         capex_t=f"{capex_t:,.2f}",
         loudoun_sites=count(loudoun_sites),
         va_sites=count(len(va_rows)),

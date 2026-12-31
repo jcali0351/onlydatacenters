@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "blog-texas-ai-data-center-powered-land-180-mw",
+    "headline": "Beyond the Megawatt",
+    "subtitle": "What Texas’s 180 MW AI data center deal actually means",
+    "seoTitle": "Texas’s 180 MW AI Data Center Lease Explained | ODC Matrix",
+    "deck": "New Era’s 180 MW AI infrastructure agreement reveals why contracted electricity, computing capacity and operational readiness are fundamentally different measures.",
+    "excerpt": "A major Texas data center lease illustrates the infrastructure challenge behind AI expansion. Securing power is essential, but it does not mean computing capacity is already operational.",
+    "byline": "Tenshi Systems",
+    "category": "AI Infrastructure",
+    "asOf": "2026-12-30",
+    "published": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-20261222.htm",
+        "label": "New Era Energy & Digital · Form 8-K, items 7.01 and 8.01"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-ex99_1.htm",
+        "label": "New Era Energy & Digital · Exhibit 99.1"
+      },
+      {
+        "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+        "label": "IEA · Key Questions on Energy and AI, executive summary"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/directory/fieldwork.webp",
+        "Construction",
+        "Cranes above a campus under construction in evening light",
+        1280,
+        720
+      ],
+      [
+        "/static/media/heroes/grid.webp",
+        "Power delivery",
+        "Illustration of an electrical substation and transmission lines",
+        1280,
+        560
+      ],
+      [
+        "/static/media/heroes/hall.webp",
+        "Computing",
+        "Illustration of server cabinets along a blue-lit aisle",
+        1280,
+        560
+      ]
+    ],
+    "rows": [
+      [
+        "180 MW",
+        "Leased IT capacity",
+        "The planned size of the first phase."
+      ],
+      [
+        "Up to 207 MW",
+        "Firm power",
+        "The upper limit in the power agreement."
+      ],
+      [
+        "Unknown",
+        "Operating IT load",
+        "No measured draw appears in these disclosures."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "agreement",
+        "title": "A lease can start before the servers do",
+        "paragraphs": [
+          "Imagine opening the first rent invoice for a new data center. It covers 180 megawatts. How many servers are running? The invoice alone can’t tell you. A tenant can owe rent on the entire space it reserved while technicians are still bringing equipment online.",
+          "That distinction matters in Texas. On December 22, 2026, Texas Critical Data Centers, a subsidiary of New Era Energy & Digital, signed a lease for the first phase of a planned campus. New Era announced the deal the next day. The initial lease runs for 15 years from the start of rent. The public filing leaves the tenant unnamed.",
+          "The lease gives the developer a customer for the full first phase. Its terms make rent payable on all the leased capacity regardless of how much the tenant uses. A company studying future revenue and a utility studying next summer’s electricity demand will need different evidence from here."
+        ],
+        "cite": [
+          0
+        ]
+      },
+      {
+        "id": "power",
+        "title": "What the two power figures measure",
+        "paragraphs": [
+          "The smaller figure describes the electrical capacity reserved for computing equipment. The larger one comes from a separate, 20-year power purchase agreement. A working facility also needs electricity for cooling, fans, pumps and the equipment that delivers power to the machines.",
+          "Divide 207 by 180 and the result is 1.15. That looks like a familiar efficiency figure to anyone who designs a data center. But the calculation uses two contract figures. To measure power usage effectiveness (PUE), an operator divides the facility’s total energy consumption by the energy its IT equipment consumed over the same period.",
+          "Even the 27 MW difference between the two figures tells us little about what the cooling system will draw. Equipment choice, outside temperature and the number of servers doing useful work all affect the result. The lease gives us no meter readings."
+        ],
+        "cite": [
+          1
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "What the September 2027 target covers",
+        "paragraphs": [
+          "New Era targets September 2027 for delivery of the powered pads. Think of a powered pad as a prepared site with an electrical connection ready for the tenant’s equipment. The developer takes responsibility for preparing the land and building the electrical infrastructure. The tenant acquires, installs, owns and operates the computing modules.",
+          "The handoff matters because it starts a clock. Under the disclosed terms, rent begins within 60 days of pad delivery. The tenant could install equipment in stages, testing one group of modules while another awaits delivery. That is one possible sequence. The announcement gives no date for the first production workload."
+        ],
+        "cite": [
+          1
+        ]
+      },
+      {
+        "id": "energy",
+        "title": "The hours behind a megawatt",
+        "paragraphs": [
+          "A megawatt describes power at a point in time. To estimate energy, you need to know how long that demand lasts. A steady 180 MW of IT load over 24 hours would consume 4,320 megawatt-hours. At half that average load the daily figure falls to 2,160. Both examples leave out electricity used by the rest of the facility.",
+          "That distinction also matters when reading global forecasts. The International Energy Agency estimates that data centers worldwide used 485 terawatt-hours in 2025. Its central projection for 2030 is 950 terawatt-hours. Those figures cover all data centers. The 2030 figure depends on assumptions about how quickly new sites open and how intensively operators use them."
+        ],
+        "cite": [
+          2
+        ]
+      },
+      {
+        "id": "watch",
+        "title": "What to look for in the next filing",
+        "paragraphs": [
+          "Start with the date the tenant accepts the pads. Then look for confirmation that the electrical and cooling systems passed tests under load. Commissioning documents can establish what a facility is ready to support. A dated operating report can tell you what the tenant actually ran.",
+          "For now, a project tracker can record a signed lease and a target for delivery. Leave the operating load blank. A zero would imply that someone measured it."
+        ],
+        "cite": [
+          0,
+          1
+        ]
+      }
+    ],
+    "signals": [
+      [
+        "https://www.tpr.org/news/2026-12-29/texas-data-centers-are-set-to-receive-billions-in-tax-breaks-some-lawmakers-want-to-change-that",
+        "Texas lawmakers revisit tax breaks for data centers"
+      ],
+      [
+        "https://www.kmbc.com/article/de-soto-city-council-rejects-data-center-ban-petition/74814420",
+        "De Soto council rejects a petition to ban data centers"
+      ],
+      [
+        "https://www.mesabitribune.com/news/local/irrr-submitted-potential-hibbing-data-center-site-to-deed/article_4bd98dd9-62cd-438d-adbe-5ae27297a563.html",
+        "Hibbing site enters Minnesota’s data center discussion"
+      ]
+    ]
+  }
+]

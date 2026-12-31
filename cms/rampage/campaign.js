@@ -11,7 +11,10 @@ export const TOOLS=[
   {id:"sell",name:"Remove",note:"Get half the price back"}];
 const COST=Object.fromEntries(TOOLS.map(t=>[t.id,t.cost||0])),HP={pod:34,cool:26,power:30,sentry:30,wall:40},R0={pod:1.9,cool:1.5,power:2.1,sentry:1.3,wall:1.7};
 const FAULTS={pod:["Rack overheated","Breaker tripped","Switch failed"],cool:["Pump stopped","Coolant leak","Fan failed"],power:["Fuel filter blocked","Generator tripped"],sentry:["Gun jammed"]};
-const START=[["pod",-18,-52],["pod",-12,-52],["cool",-24,-52],["power",-30,-52]],SAVE="odc.total-demolition.site.v1",RATE=360; // dollars a second for each MW served
+const START=[["pod",-18,-52],["pod",-12,-52],["cool",-24,-52],["power",-30,-52]],RATE=360; // dollars a second for each MW served
+export function startingSite(){
+  return {v:1,cash:60000,raids:0,contract:0,nextRaid:150,units:START.map(([kind,x,z])=>[kind,x,z,0,HP[kind]])};
+}
 export const CONTRACTS=[
   {text:"Bring 10 MW online",done:s=>s.served>=9.95,pay:60000},
   {text:"Keep uptime above 95% for a minute",done:s=>s.steady>=60,pay:50000},
@@ -25,7 +28,7 @@ const contract=i=>CONTRACTS[i]||{text:"Bring "+(30+(i-CONTRACTS.length+1)*10)+" 
 const ROADS=[-44,0,44]; // the streets that lead up to the site
 
 export function createCampaign(g){
-  const {squads,crowd,THREE,scene,cam,hand,touch,$,man,C,S,foes,place,solid,spawn,hurtFoe,BLOW,explode,puff,sparks,dust,sound,say,label,cue=()=>{},money,trace,col,rayChunks,load,gear,xp=()=>{},bonus,reward=()=>{},rivals:makeRivals,convoy,riding=()=>false,crewOf=t=>t}=g,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+  const {squads,crowd,THREE,scene,cam,hand,touch,$,man,C,S,foes,place,solid,spawn,hurtFoe,BLOW,explode,puff,sparks,dust,sound,say,label,cue=()=>{},money,trace,col,rayChunks,load,gear,saves,xp=()=>{},bonus,reward=()=>{},rivals:makeRivals,convoy,riding=()=>false,crewOf=t=>t}=g,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
   const s={on:false,role:"engineer",tool:0,cash:0,units:[],served:0,load:0,power:0,cooling:0,uptime:100,steady:0,raids:0,contract:0,raid:null,nextRaid:150,fault:30,spin:0,work:null,save:8,count:k=>s.units.filter(u=>u.kind===k).length};
   // What the character's gear and talents change here
   const B=()=>bonus(),has=k=>B().special.has(k),price=t=>Math.round((t.cost||0)*(1-B().build/100)*(has("bulk")&&(t.id==="sentry"||t.id==="wall")?.5:1)/100)*100,full=k=>HP[k]*(1+B().unit/100)*(k==="wall"?1+B().wall/100:1),note=(k,n)=>gear.note(k,n),pay=n=>{n*=1+B().cash/100;s.cash+=n;note("earned",n);return n};let mins=0;
@@ -97,7 +100,7 @@ export function createCampaign(g){
   function weld(x,y,z){for(let i=0;i<2;i++)puff(x+R(-.1,.1),y+R(-.1,.1),z+R(-.1,.1),R(-3,3),R(0,4),R(-3,3),R(.02,.05),0,R(.2,.5),pick([0xbfe9ff,0xfff0c8,0xffc266]),1,1,12);puff(x,y,z,0,0,0,.34,0,.05,0xaee4ff,.8,1);sound("weld",x,z)}
   function useTool(dt,down,press){
     look();const t=TOOLS[s.tool];hint="";const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
-    if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),cost=price(t),rich=s.cash>=cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=cost;add(t.id,x,z,s.spin).paid=cost;note("built");xp(25);dust(x,.2,z,10,1.4);cue("build");say(t.name+" going up")}else if(press)cue("denied");return}
+    if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),cost=price(t),rich=s.cash>=cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=cost;add(t.id,x,z,s.spin).paid=cost;note("built");xp(25);store();dust(x,.2,z,10,1.4);cue("build");say(t.name+" going up")}else if(press)cue("denied");return}
     if(t.id==="sell"){if(aimUnit){hint=(touch?"Fire":"Click")+" to remove this "+aimUnit.name.toLowerCase()+", +"+money((aimUnit.paid??price(TOOLS.find(q=>q.id===aimUnit.kind)))/2);if(press){s.cash+=(aimUnit.paid??price(TOOLS.find(q=>q.id===aimUnit.kind)))/2;dust(aimUnit.x,.4,aimUnit.z,12,1.5);drop(aimUnit)}}else hint="Point at something you built";return}
     // repair: a unit first, then whatever is missing from a hall
     if(aimUnit&&(aimUnit.fault||aimUnit.hp<full(aimUnit.kind))){const u=aimUnit,q=1+B().repair/100;hint="Hold to fix: "+(u.fault||"damage").toLowerCase();if(down){weld(u.x+Math.sin(u.ry)*.9+R(-.4,.4),1.3,u.z+Math.cos(u.ry)*.9);u.hp=Math.min(full(u.kind),u.hp+dt*14*q);if(u.fault&&(u.need-=dt*q)<=0){u.fault=null;u.self=0;s.cash+=2000;note("fixed");xp(30);label("+$2K",u.x,2.6,u.z,"hit");say(u.name+" back online");cue("fixed")}}return}
@@ -115,11 +118,15 @@ export function createCampaign(g){
   function map(c,k){for(const u of s.units){c.fillStyle=u.fault?"#ffb52b":u.kind==="sentry"?"#7dffb8":u.kind==="wall"?"#9aa7b1":"#38c7ff";c.fillRect(u.x*k-2.4,u.z*k-2.4,4.8,4.8)}race?.map(c,k)}
 
   // ------------------------------------------------------------ saving. A browser that refuses storage just starts fresh.
-  function store(){try{localStorage.setItem(SAVE,JSON.stringify({v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),race:race?.save(),units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])}))}catch{}}
-  function recall(){try{const q=JSON.parse(localStorage.getItem(SAVE));if(q?.v!==1||!Array.isArray(q.units)||!Number.isFinite(q.cash))return null;q.units=q.units.filter(u=>HP[u[0]]&&[u[1],u[2],u[3],u[4]].every(Number.isFinite)&&Math.abs(u[1])<80&&Math.abs(u[2])<80).slice(0,90);return q}catch{return null}}
+  function store(){
+    if(!s.on)return false;
+    const site={v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),race:race?.save(),units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])};
+    return saves.checkpoint(site,gear.state);
+  }
+  function recall(){try{const q=saves.site();if(q?.v!==1||!Array.isArray(q.units)||!Number.isFinite(q.cash))return null;q.units=q.units.filter(u=>HP[u[0]]&&[u[1],u[2],u[3],u[4]].every(Number.isFinite)&&Math.abs(u[1])<80&&Math.abs(u[2])<80).slice(0,90);return q}catch{return null}}
   function clear(){for(const u of s.units)group.remove(u.node);s.units.length=0;if(ghost)ghost.o.visible=false;s.raid=null;hint=""}
   function stop(){if(!s.on)return;store();s.on=false;race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false}
-  function begin(){clear();const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);board();return!!q}
+  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);board();return!!q}
   let wasDown=false,clock=0,boardT=0;
   // the race, always in the corner of your eye
   const raceEl=document.createElement("ol");raceEl.id="race";raceEl.hidden=true;raceEl.setAttribute("aria-label","Race to AGI");$("hud").append(raceEl);
@@ -129,5 +136,5 @@ export function createCampaign(g){
     if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);if((screenT-=dt)<0){screenT=.25;draw()}}else{hint="";if(ghost)ghost.o.visible=false}wasDown=down}
   // units are solid to walk into
   const blocks=(x,z,r)=>s.on&&s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r});
-  return{state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){try{localStorage.removeItem(SAVE)}catch{}},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  return{state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
 }

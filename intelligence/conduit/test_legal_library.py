@@ -47,10 +47,10 @@ class LibraryTests(unittest.TestCase):
         cls.rows = {r['id']: r for r in json.loads(Path(hub.__file__).with_suffix('.json').read_bytes())}
         cls.tags = Markup(cls.page).tags
 
-    def test_only_private_static_files(self):
+    def test_only_hub_static_files(self):
         self.assertEqual(set(self.files), {'/legal/library.html', hub.CSS, hub.JS})
         self.assertEqual(self.files, hub.render(SHELL))
-        self.assertIn('name="robots" content="noindex,nofollow"', self.page)
+        self.assertIn('name="robots" content="index,follow,max-image-preview:large"', self.page)
         self.assertEqual(self.page.count('rel="canonical" href="https://odcmatrix.com/legal/library.html"'), 1)
         self.assertEqual(self.page.count('<h1>'), 1)
 

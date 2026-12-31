@@ -44,13 +44,27 @@ def footer_link(markup):
         return re.sub(r'</footer>', '<a href="/sitemap.html">Site map</a></footer>', markup, count=1, flags=re.I)
     return markup
 
+RESOURCE_PATHS = (
+    "/studio/architecture.html",
+    "/students.html",
+    "/grants.html",
+    "/grant-writing-library.html",
+    "/legal/library.html",
+    "/quantum.html",
+)
+
+
 def add_to_xml(xml):
-    canonical = ORIGIN + PATH
-    if f"<loc>{canonical}</loc>" in xml:
-        return xml
-    if "</urlset>" not in xml:
-        raise ValueError("Missing sitemap pages urlset")
-    return xml.replace("</urlset>", f"<url><loc>{canonical}</loc></url>\n</urlset>", 1)
+    """Append only missing canonical locations, preserving supplied dates and ordering."""
+    if xml.count("</urlset>") != 1:
+        raise ValueError("Expected one sitemap pages urlset")
+    existing = {match.strip() for match in re.findall(r"<loc>([^<]+)</loc>", xml)}
+    additions = "".join(
+        f"<url><loc>{ORIGIN}{route}</loc></url>\n"
+        for route in (PATH, *RESOURCE_PATHS)
+        if ORIGIN + route not in existing
+    )
+    return xml.replace("</urlset>", additions + "</urlset>", 1)
 
 def core():
     sections = []

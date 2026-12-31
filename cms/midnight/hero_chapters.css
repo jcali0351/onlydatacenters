@@ -41,11 +41,21 @@ html body main > .hero .hero-text .hall-chapter p {
   .hall-chapter:not([data-active]) {visibility:hidden; pointer-events:none}
   .hall-chapter:not([data-active]) h1 {visibility:visible; clip-path:inset(50%)}
 }
+/* Precisely measured decorative graphemes, confined to the active home chapter.
+   Semantic original text maintains its original wrapping and layout. */
+.hall-chapter {position:relative}
+.hall-glyph-layer {position:absolute;inset:0;pointer-events:none;user-select:none;overflow:visible}
+.hall-glyph-layer .hall-glyph {position:absolute;display:block;white-space:pre;opacity:0;transform:none;pointer-events:none;transition:none;text-align:start;padding:0;margin:0}
 @media (prefers-reduced-motion:no-preference) {
-  html:not([data-motion=off]) [data-hall-ready] [data-active] .hall-title {animation:hall-in .44s ease-out both}
-  html:not([data-motion=off]) [data-hall-ready] [data-active] p {animation:hall-in .38s .08s ease-out both}
+  html:not([data-motion=off]) .hall-chapter[data-glyph-live] > :is(.hall-title,p) {opacity:0}
 }
-@keyframes hall-in {from {opacity:.85;transform:translateY(6px)} to {opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce) {
+  .hall-glyph-layer {display:none!important}
+  .hall-chapter[data-glyph-live] > :is(.hall-title,p) {opacity:1!important}
+}
+html[data-motion=off] .hall-glyph-layer {display:none!important}
+html[data-motion=off] .hall-chapter[data-glyph-live] > :is(.hall-title,p) {opacity:1!important}
+
 html body main > .hero:has([data-hall-copy]) .actions {
   margin: clamp(20px,3.7svh,38px) 0 0; gap:12px; min-height:54px;
 }

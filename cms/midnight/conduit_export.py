@@ -11,7 +11,7 @@ import conduit
 import circuit
 import rack
 from wave13 import atlas
-from conduit import sitemap_page, footer_page, glossary_page, contact_page, engineering_page, glossary_schema
+from conduit import sitemap_page, footer_page, glossary_page, contact_page, engineering_page, decision_page, glossary_schema
 
 
 def lines(code):
@@ -121,6 +121,7 @@ def collect(art, source):
     art[atlas.PAGE] = footer_page.enhance(sitemap_page.footer_link(atlas.render().decode('utf8'))).encode('utf8')
     art[sitemap_page.PAGE] = footer_page.enhance(sitemap_page.render().decode('utf8')).encode('utf8')
     art[engineering_page.PAGE] = engineering_page.render()
+    art[decision_page.PAGE] = decision_page.render()
     # Retain new export rows while applying audited fields to the known devices.
     original = json.loads(source.read('dc/ai/chips.json'))
     audited = json.loads((ROOT / 'data/site/ai/chips.json').read_bytes())

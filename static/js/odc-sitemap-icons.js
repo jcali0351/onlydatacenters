@@ -7,7 +7,7 @@ const SPEC = Object.freeze({
   '/calculators.html':'calculator', '/campus-3d.html':'isometric', '/careers.html':'career', '/chips.html':'chip',
   '/command.html':'console', '/compare.html':'compare', '/compute.html':'compute', '/contact.html':'contact',
   '/data.html':'database', '/debate.html':'debate', '/directory.html':'directory', '/field-guide.html':'field',
-  '/engineering.html':'draft',
+  '/engineering.html':'draft', '/decision-lab.html':'compare',
   '/glossary.html':'glossary', '/history.html':'timeline', '/inside.html':'rack', '/learn-answering.html':'response',
   '/learn-chips.html':'chip', '/learn-cloud.html':'cloud', '/learn-cooling.html':'thermal',
   '/learn-data-centers.html':'facility', '/learn-energy-per-answer.html':'energy', '/learn-power.html':'power',

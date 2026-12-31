@@ -150,6 +150,22 @@
     brief.append(make('span','Engineering Brief'),arrow);
     rackLab.after(brief);
   }
+  // DECISION-001: older Foundry menus predate the Decision Lab.
+  const labPath = '/decision-lab.html';
+  const briefLink = one('#odc-bay-02 .odc-bank a[href="/engineering.html"]');
+  if (briefLink && !all('#odc-bay-02 .odc-bank a[href]').some(a => a.origin === location.origin && a.pathname === labPath)) {
+    const lab = make('a');
+    lab.href = labPath;
+    lab.dataset.previewMode = 'fiscal-bars';
+    lab.dataset.population = '';
+    lab.dataset.public = 'Compare three data center designs and see which costs least and what would change that.';
+    lab.dataset.engineer = 'Test power, water and cost assumptions with ranges, tipping points and 2,000 what-if runs.';
+    if (location.pathname === labPath) lab.setAttribute('aria-current','page');
+    const arrow = make('i','\u2197');
+    arrow.setAttribute('aria-hidden','true');
+    lab.append(make('span','Decision Lab'),arrow);
+    briefLink.after(lab);
+  }
   // CONTACT-002: fill Contact Us in older native menu shells.
   const contactPath = '/contact.html';
   const mapMenuLink = one('#odc-bay-05 .odc-bank a[href="/sitemap.html"]');

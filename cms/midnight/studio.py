@@ -214,6 +214,17 @@ game=read(ramp/"rampage.js")
 for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js"):
     put(part,read(ramp/part))
     game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
+# Publish only dialogue listed in the game's local voice inventory.
+for part in ("voice-cast.js","voice-data.mjs","voice-bridge.mjs"):
+    put(part,(ramp/part).read_bytes())
+for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export default ").strip().rstrip(";")):
+    asset=line["asset"]
+    if not re.fullmatch(r"voice/[a-z0-9-]{1,64}\.wav",asset):
+        raise ValueError("Invalid dialogue path")
+    clip=(cms/"cast"/asset).read_bytes()
+    if digest(clip)!=line["sha256"]:
+        raise ValueError("Dialogue digest mismatch: "+asset)
+    put("cast/"+asset,clip)
 put("rampage.js",game)
 put("rampage.css",read(ramp/"rampage.css"))
 # The Colossus, the optional fourth mode. Tests, notes and the old test page stay out of the site.

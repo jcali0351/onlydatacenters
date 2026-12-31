@@ -8,6 +8,7 @@ import {GUNS,HEAVY,createArsenal,straighten} from "./arsenal.js";
 import {createRagdolls} from "./ragdoll.js";
 import {createCampaign,TOOLS,startingSite} from "./campaign.js";
 import {createRemains,ROT} from "./remains.js";
+import {voiceSync,voiceStop,voiceAmbient} from "./voice-bridge.mjs";
 import {createSoundscape} from "./soundscape.js";
 import * as RULES from "./gear.js";
 import {createLoot} from "./loot.js";
@@ -578,6 +579,7 @@ function stepFolk(dt,T){
       change(p,p.pro&&p.st!=="run"&&p.arrived&&p.sp<.06&&Math.abs(wrap(p.ry))<.5?"protest":"move",.35);
       if(driving&&Math.abs(dozer.v)>1.6&&d<5){const s=Math.sin(dozer.ry),c=Math.cos(dozer.ry),f=-(-dx*s-dz*c),sd=dx*c-dz*s;if(Math.abs(f)<3.5&&Math.abs(sd)<2)bonk(p,s*Math.sign(dozer.v)+sd*.25*c,c*Math.sign(dozer.v)-sd*.25*s,Math.abs(dozer.v)*.9+3)}}
     p.x=clamp(p.x,-95,95);p.z=clamp(p.z,-95,95);posePerson(p,dt);const m=folkMesh[p.role];if(m){const fly=p.st==="air"||p.st==="settle";dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();if(fly)dummy.matrix.multiply(M4.makeTranslation(-p.hip.x,-p.hip.y,-p.hip.z));m.setMatrixAt(p.i,dummy.matrix)}}
+  voiceAmbient(dt,folk,me);
   for(const k in folkMesh){folkMesh[k].instanceMatrix.needsUpdate=true;crowd[k].tex.needsUpdate=true}
 }
 let camp=null;const SITE={x:0,z:0,hp:9};
@@ -1014,14 +1016,14 @@ function start(m){
   Object.assign(dozer,{x:0,z:3,ry:Math.PI/2,v:0,hp:100,red:0});Object.assign(man,{x:0,y:0,z:-40,yaw:Math.PI,pitch:0,vy:0,hp:100,rel:0,aim:0,bloom:0,climb:0,kick:0});aiming=false;guns.forEach(g=>g.ammo=g.mag);camYaw=0;aimPitch=-.27;hand.visible=!driving;let back=false;if(m==="camp"){Object.assign(dozer,{x:30,z:-44,ry:0});Object.assign(man,{x:-9,z:-46,yaw:.75});back=camp.begin();[man.x,man.z]=clearSpot(man.x,man.z)}safeT=TT+1.5;$("tSwap").textContent=driving?"Get out":"Drive";swapGun(0);showGun();
   audio();resume();say(m==="demo"?"Flatten everything":m==="guard"?"Hold the gate":m==="camp"?back?"Welcome back to the site":"Two halls, two pods. Build it up":"It's all yours");
 }
-function resume(){run=true;ac?.resume?.();mix?.hush(false);$("menu").hidden=true;$("hud").hidden=false;$("pause").hidden=false;$("touch").hidden=!TOUCH;tips();if(!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}}
+function resume(){run=true;voiceSync({running:true,opted:opt.sound,volume:opt.vol});ac?.resume?.();mix?.hush(false);$("menu").hidden=true;$("hud").hidden=false;$("pause").hidden=false;$("touch").hidden=!TOUCH;tips();if(!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}}
 let paused=false;
 function keepProgress(){
   if(camp?.state.on)camp.store();
   else gear.store();
 }
 addEventListener("pagehide",()=>{if(run)keepProgress()});
-function freeze(){run=false;wasLocked=false;keepProgress();firing=aiming=false;for(const k in keys)keys[k]=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;mix?.hush(true)}
+function freeze(){run=false;voiceStop();wasLocked=false;keepProgress();firing=aiming=false;for(const k in keys)keys[k]=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;mix?.hush(true)}
 // The character screen stops the world. It opens from the game or from the menu, and goes back to where it came from.
 const panel=createPanel({THREE,touch:TOUCH,still:STILL,gear,rules:RULES,saves,loot,money,load:u=>L.loadAsync(u),guns,gunNow:()=>gi2,setGun:i=>{gi2=i;man.rel=0;fetchGun(guns[i]);showGun()},camp,cue:k=>{if(mix&&opt.sound)mix.cue(k)},toast,
   opened(from){if(from==="game"){freeze();$("hud").hidden=$("touch").hidden=$("pause").hidden=true}mix?.hush(false)},closed(from){if(from==="game")resume();else{mix?.hush(true);bests()}},
@@ -1029,7 +1031,7 @@ const panel=createPanel({THREE,touch:TOUCH,still:STILL,gear,rules:RULES,saves,lo
   swap(why){mode="";paused=false;$("resume")?.remove();if(!gear.recall()){gear.wipe();starter()}camp.drop();if(why==="play")start("camp");else{$("hud").hidden=true;menu("Total Demolition","Everything in this town breaks.")}}});
 $("kit").onclick=()=>{if(run)panel.open()};$("mChar").onclick=()=>panel.open("menu","gear");$("mSave").onclick=()=>panel.open("menu","saves");
 function pause(){if(!run)return;freeze();paused=true;menu("Paused","Pick a mode to start over, or carry on.")}
-function menu(h,l){$("menu").hidden=false;$("touch").hidden=$("pause").hidden=true;document.querySelector("h1").textContent=h;$("lead").textContent=l;let r=$("resume");if(paused&&!r){r=document.createElement("button");r.id="resume";r.textContent="Carry on";r.style.cssText="background:#0a84ff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;margin-bottom:14px";r.onclick=()=>{paused=false;r.remove();resume()};$("modes").before(r)}bests()}
+function menu(h,l){voiceStop();$("menu").hidden=false;$("touch").hidden=$("pause").hidden=true;document.querySelector("h1").textContent=h;$("lead").textContent=l;let r=$("resume");if(paused&&!r){r=document.createElement("button");r.id="resume";r.textContent="Carry on";r.style.cssText="background:#0a84ff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;margin-bottom:14px";r.onclick=()=>{paused=false;r.remove();resume()};$("modes").before(r)}bests()}
 function over(why){
   freeze();paused=false;const k=mode,v=Math.round(k==="guard"?wave:score),old=store.get(k);if(v>old)store.set(k,v);
   menu(k==="guard"?"Held "+(wave-1)+" wave"+(wave===2?"":"s"):money(score)+" in damage",why+". "+(k==="guard"?stats.kills+" enemies down.":stats.down+" buildings flattened, "+stats.kills+" enemies down, "+stats.bonk+" townspeople bounced.")+(v>old?" New best.":""));$("hud").hidden=true;
@@ -1037,7 +1039,7 @@ function over(why){
 function bests(){const a=store.get("demo"),b=store.get("guard");$("bdemo").textContent=a?"Best "+money(a):"";$("bguard").textContent=b?"Best: wave "+b:"";const q=camp.recall();$("bcamp").textContent=q?"Saved: "+money(q.cash)+", "+q.units.length+" built":"";$("newSite").hidden=!q;$("newSite").textContent="Start a new site"}
 $("newSite").onclick=()=>{const b=$("newSite");if(b.dataset.sure){delete b.dataset.sure;if(!camp.wipe()){b.textContent="Could not reset site";return}if(mode==="camp")mode="";paused=false;$("resume")?.remove();bests()}else{b.dataset.sure=1;b.textContent="Press again to clear the saved site"}};
 $("pause").onclick=pause;document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=true;b.onclick=()=>{$("resume")?.remove();paused=false;start(b.dataset.mode)}});
-$("oShake").onchange=e=>opt.shake=e.target.checked;$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0)};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol)};$("oLook").oninput=e=>opt.look=+e.target.value;
+$("oShake").onchange=e=>opt.shake=e.target.checked;$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0);voiceSync({opted:opt.sound,volume:opt.vol})};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol);voiceSync({volume:opt.vol})};$("oLook").oninput=e=>opt.look=+e.target.value;
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // ---------------------------------------------------------------- frame

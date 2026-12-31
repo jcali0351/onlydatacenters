@@ -82,7 +82,6 @@ export function createRagdolls({THREE,scene,near,fx,touch}){
     else if(r.sink)apply(r);
     // a fresh stump keeps pumping for a moment
     for(const s of r.stumps)if((s.t-=dt)>0&&Math.random()<dt*34){s.m.getWorldPosition(b3);c3.set(0,1,0).applyQuaternion(s.m.quaternion);fx.spurt(b3.x,b3.y,b3.z,c3.x*s.t,c3.y*s.t,c3.z*s.t)}
-    if(r.t>9)r.sink+=dt*.32*r.scale;
   }
   // ------------------------------------------------------------ shooting, blasting and taking apart a body on the ground
   function hit(f,o,d,max){const r=f.rag;let best=max,name=null;const test=(x,y,z,q,n)=>{const a=x-o.x,b=y-o.y,c=z-o.z,t=a*d.x+b*d.y+c*d.z;if(t<0)return;const m=a*a+b*b+c*c-t*t;if(m>q*q)return;const u=Math.max(0,t-Math.sqrt(q*q-m));if(u<best){best=u;name=n}},P=r.P,k=r.scale;

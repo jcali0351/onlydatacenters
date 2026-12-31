@@ -211,7 +211,7 @@ page('arcade.html',"""<!doctype html>
 ramp=cms/"rampage"
 # The game's own modules carry their hash in the import, so a browser never mixes an old one with a new game.
 game=read(ramp/"rampage.js")
-for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js"):
+for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js"):
     put(part,read(ramp/part))
     game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
 put("rampage.js",game)

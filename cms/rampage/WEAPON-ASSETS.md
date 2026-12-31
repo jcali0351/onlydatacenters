@@ -34,3 +34,8 @@ Townspeople and the sign-holding crowd still cannot be hurt. Rioters are a separ
 ## Sound
 
 `snd-*.mp3` (23 files, about 0.3 MB) are mixed from "25 CC0 bang / firework SFX" by rubberduck, https://opengameart.org/node/92774, CC0. `tools/make_blasts.py` and `tools/make_shots.py` layer those recordings with a low thump, action noise and echo. They are recorded fireworks and cannon bangs shaped into gunshots, not recordings of the named weapons. Everything else (hall hum, beeps, coolers, generators, wind, birds, drones, fire, footsteps) is made live in `soundscape.js`.
+
+## Wearable gear and light remains (GAME-020)
+
+- `cast/gear.glb`: helmet, vest, boots, pack and radio, sculpted for this game by `tools/make_gear.py` (which reads the shared shapes in `tools/make_hands.py`). The alpha channel says what each part is; trim takes the rarity color.
+- `cast/gore-bones-lite.glb`, `gore-pile-lite.glb`, `gore-pool-lite.glb`, `gore-scrap.glb`: far versions of the three supplied remains models, made by `tools/gore_lite.mjs`.

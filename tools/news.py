@@ -79,6 +79,17 @@ def google_news(q, days):
                     "seendate": d, "sourcecountry": ""})
     return out
 
+# A publisher's coverage area and a separate comparison are not the subject's location.
+# Only the geographical matchers use this view. Keep the stored headline intact.
+_INFORUM_SUFFIX = re.compile(
+    r"\s+[-\u2013\u2014]\s+InForum\s*\|\s*Fargo,\s+Moorhead and West Fargo news, weather and sports\s*\Z", re.I)
+_EFFINGHAM_COMPARISON = re.compile(
+    r"\s+in addition to (?:two|2) in Effingham County[.!]?\s*\Z", re.I)
+
+def location_title(title):
+    subject = _INFORUM_SUFFIX.sub("", title)
+    return _EFFINGHAM_COMPARISON.sub("", subject)
+
 def matcher():
     """Names to look for in headlines: AI campuses, distinctive site names, companies, U.S. states and counties, towns."""
     pts = json.load(open(os.path.join(SITE, "points.json"), encoding="utf-8"))
@@ -120,6 +131,7 @@ def matcher():
         co = [o for o in ops if re.search(r"(?<![\w-])" + re.escape(o) + r"(?![\w-])", t)]
         if co:
             out["companies"] = co[:4]
+        t = " " + location_title(title) + " "
         st = [ab for name, ab in US.items() if re.search(r"\b" + name + r"\b", t) and not (name == "Washington" and "Washington Post" in t) and not (name == "Virginia" and "West Virginia" in t)]
         st += [ab for name, ab in US.items() if re.search(r",\s*" + ab + r"\b", t)]
         if st:

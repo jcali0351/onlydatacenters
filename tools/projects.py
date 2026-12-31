@@ -11,6 +11,11 @@ Run: python tools/projects.py
 """
 import collections, datetime, json, os, re
 
+if __package__:
+    from .news import location_title
+else:
+    from news import location_title
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = lambda *p: os.path.join(ROOT, *p)
 US = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
@@ -62,7 +67,7 @@ def main():
 
     groups = collections.defaultdict(list)
     for it in news:
-        t = it["title"]
+        t = location_title(it["title"])
         states = set(it.get("states") or [])
         states |= {m.group(1) for m in st_abbr.finditer(t)}
         hit = None
@@ -77,6 +82,11 @@ def main():
             for m in town_re.finditer(t):
                 if m.group(1) in STATE_NAMES or m.group(1) in STOP_TOWNS: continue
                 if re.match(r"\s+(County|Parish)\b", t[m.end():]) or re.search(r"\b(St|Saint|Fort|Port|Lake|Mount|Mt)\.?\s+$", t[:m.start()]): continue
+                # Plain City spans two Ohio counties. A council story cannot select one
+                # from a town centroid. Explicit county matches above still take priority.
+                if m.group(1) == "Plain City" and re.match(
+                        r"(?:,\s*(?:OH|Ohio),?)?\s+(?:Village\s+)?Council\b", t[m.end():], re.I):
+                    continue
                 cand = town_by[m.group(1)]
                 pick = [x for x in cand if x[0] in states] if states else []
                 if len(pick) == 1 and pick[0][1]:

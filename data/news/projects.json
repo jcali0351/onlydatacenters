@@ -257,62 +257,6 @@
 ]
 },
 {
-"id": "effingham-county-ga",
-"name": "Data center activity in Effingham County, Georgia",
-"county": "Effingham County",
-"state": "GA",
-"lat": 32.3617,
-"lon": -81.3434,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-31",
-"last": "2026-12-31",
-"n": 1,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-georgia.html",
-"headlines": [
-{
-"date": "2026-12-31",
-"title": "Dec. 31 – Another Major Data Center Proposed for Georgia in Addition to Two in Effingham County",
-"url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNVlgwaHdMRmdJbnVnQ3ZfdGZnNVFQSHNpdzVxOUdPdld1cUF0dDVEMjFMVGpNME9xUmpCS1VHLTJicEpSemxmazkyQVFSUTZhY2Jma2UyNUtuSmlMTWVjb0dKMGxWU1hlM3A3TEZaQmJpVGtncXdZZ3Voc2NpRHBueDBOQkJ2S01OQWhWZlFmOVd6cm5hUDNqaTg1bEtBMVRTNW84OW9xOURhMkxfemxJTnJjNlBPSjBOa3lkTW10a25CTDRVZVF0V3FGYmQ5UlNtQkhyOHI4bGZUeHAyX0VzODl6V3BoWElOSVdrUjBNVFNrSjBVcmRGTUdvUnRGRk1IUkpILXRISHFzd0RQYUZ0REVmNEVfYWIzWGNN?oc=5",
-"source": "savannahbusinessjournal.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
-"id": "union-county-oh",
-"name": "Data center activity in Union County, Ohio",
-"county": "Union County",
-"state": "OH",
-"lat": 40.2959,
-"lon": -83.367,
-"status": "Writing the rules",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-31",
-"last": "2026-12-31",
-"n": 1,
-"sites": 3,
-"ai_campuses": 0,
-"page": "data-centers-in-union-county-ohio.html",
-"headlines": [
-{
-"date": "2026-12-31",
-"title": "Plain City Council to weigh data center rules",
-"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOME16dk82QTQ5VXdWeWhDQzRjVkxZQkxlLWFMbVhDZ1VYRFlsZEQwcUhyNnZ2YmtfbWxCYVZQLUpIS3duVEdtdmNJakY3Rm9XcUZ0UzBPZjdrTDV0dW9BMlF0RTlYMHZPUzhCT0xqSmVZZ3M5QndvYUV6VklZSzduOG1aMl9BWWZscngyMFlKWXF2dDNQZWhHWk1Kb3J2NnJXTG5pZkpqNnNDWWRpVnhLMTA0VFc2S1NwOGhvQ3JReDFPMTJFM3hyb0J0V2k?oc=5",
-"source": "myfox28columbus.com",
-"kind": "Votes and hearings"
-}
-]
-},
-{
 "id": "loudoun-county-va",
 "name": "Data center activity in Loudoun County, Virginia",
 "county": "Loudoun County",
@@ -4348,34 +4292,6 @@
 ]
 },
 {
-"id": "cass-county-nd",
-"name": "Data center activity in Cass County, North Dakota",
-"county": "Cass County",
-"state": "ND",
-"lat": 46.927,
-"lon": -97.2524,
-"status": "Moratorium or pause",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-21",
-"last": "2026-12-21",
-"n": 1,
-"sites": 2,
-"ai_campuses": 0,
-"page": "data-centers-in-cass-county-north-dakota.html",
-"headlines": [
-{
-"date": "2026-12-21",
-"title": "St. Cloud passes 1-year data center moratorium - InForum | Fargo, Moorhead and West Fargo news, weather and sports",
-"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNenRvUGxyb3NhZzF4YWpyMWFJZWFOY0Nrd1JtN3J3Q19DX1JvY2FzNTlqVGxNb2E2bFJVSmN4My0wRXQ0alRlaHFMLVpvSkhaUzRRWEFfQTBfSzdCUjgyUGVUbDltUkxtSy0xdWZQLTBxMC1KS1cwRmZXN0NBUnBYdTZaeFVWZXFpNXF1V0p5cw?oc=5",
-"source": "echopress.com",
-"kind": "Rules and moratoriums"
-}
-]
-},
-{
 "id": "king-george-county-va",
 "name": "Data center activity in King George County, Virginia",
 "county": "King George County",
@@ -6519,15 +6435,15 @@
 "statuses": [
 [
 "Writing the rules",
-32
-],
-[
-"Proposed or planned",
 31
 ],
 [
+"Proposed or planned",
+30
+],
+[
 "Moratorium or pause",
-29
+28
 ],
 [
 "Approved",

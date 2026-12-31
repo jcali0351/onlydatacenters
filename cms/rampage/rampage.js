@@ -785,7 +785,7 @@ function step(dt,draw=true){
   else{cam.position.set(man.x,man.y+1.62+Math.abs(Math.sin(man.bob))*.045,man.z);cam.rotation.set(man.pitch,man.yaw,0,"YXZ")}
   if(shake>.01&&!STILL){const s=shake*(driving?.55:.16);cam.position.x+=R(-s,s);cam.position.y+=R(-s,s);cam.rotation.z+=R(-s,s)*.05}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
-  stepTrain();if(draw)stepTrees();stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
+  stepTrain();if(draw){stepSkyline();stepTrees()}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
   seeU.value.set(dozer.x,2,dozer.z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
 }
 
@@ -1255,6 +1255,34 @@ requestAnimationFrame(frame);
 // Looks only: nothing here is read by movement, aiming, damage or scoring. It loads after the
 // game is playable, and a file that fails to load just leaves that piece out.
 const scenery={towers:0,train:null,failed:[]};
+// Each tower is photographed from where the camera stands and shown as that photo, then photographed
+// again once the view of it has turned by about a degree. Same tower, same light, far less to draw.
+const stage=new THREE.Scene(),stageSun=new THREE.DirectionalLight(sun.color,sun.intensity),stageSky=new THREE.HemisphereLight(hemi.color,hemi.groundColor,hemi.intensity),boards=[],lens=new THREE.PerspectiveCamera(20,.5,20,700),toBoard=V();
+stageSun.position.set(-58,50,48);stage.add(stageSun,stageSky);
+function skyBoard(g){
+  const box=new THREE.Box3().setFromObject(g),mid=box.getCenter(V()),s=box.getSize(V()),wide=Math.hypot(s.x,s.z)*.5+1,tall=s.y*.5+1,H=TOUCH?512:1024,W=Math.max(64,Math.ceil(H*wide/tall/4)*4);
+  const shot=new THREE.WebGLRenderTarget(Math.min(W,H*2),H,{type:THREE.HalfFloatType,samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shot.texture,transparent:true,depthWrite:false,fog:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,premultipliedAlpha:true}));
+  // The photo is already multiplied by its own coverage, so the edge must not be multiplied again.
+  m.material.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace("#include <map_fragment>","diffuseColor*=texture2D(map,vMapUv,-.8);").replace("#include <premultiplied_alpha_fragment>","").replace("#include <tonemapping_fragment>","float cover=max(gl_FragColor.a,1e-4);gl_FragColor.rgb/=cover;\n#include <tonemapping_fragment>").replace("#include <colorspace_fragment>","#include <colorspace_fragment>\ngl_FragColor.rgb*=cover;")};
+  m.position.copy(mid);m.renderOrder=-10;m.visible=false;scene.add(m);boards.push({g,m,shot,mid,wide,tall,from:null,env:null});
+}
+function photograph(b){
+  const d=toBoard.copy(b.mid).sub(cam.position).length(),near=d-b.wide,half=Math.atan(b.tall/near),keep=renderer.getRenderTarget(),auto=renderer.shadowMap.autoUpdate,clear=renderer.getClearColor(new THREE.Color()),alpha=renderer.getClearAlpha();
+  lens.position.copy(cam.position);lens.up.set(0,1,0);lens.lookAt(b.mid);lens.fov=2*half*180/Math.PI;lens.aspect=b.wide/b.tall;lens.near=Math.max(5,near*.6);lens.far=d+b.wide*2+20;lens.updateProjectionMatrix();
+  stage.environment=scene.environment;stageSky.intensity=hemi.intensity;stage.add(b.g);renderer.shadowMap.autoUpdate=false;renderer.setClearColor(0,0);renderer.setRenderTarget(b.shot);renderer.clear();renderer.render(stage,lens);
+  renderer.setRenderTarget(keep);renderer.setClearColor(clear,alpha);renderer.shadowMap.autoUpdate=auto;stage.remove(b.g);
+  b.m.quaternion.copy(lens.quaternion);b.m.position.lerpVectors(cam.position,b.mid,near/d);b.m.scale.set(2*near*Math.tan(half)*lens.aspect,2*near*Math.tan(half),1);b.m.visible=true;b.from=(b.from||V()).copy(cam.position);b.env=scene.environment;
+}
+function stepSkyline(){
+  let worst=null,most=.018;
+  for(const b of boards){
+    if(!b.from||b.env!==scene.environment){photograph(b);continue}
+    const off=cam.position.distanceTo(b.from)/b.mid.distanceTo(cam.position);
+    if(off>.12)photograph(b);else if(off>most){most=off;worst=b}
+  }
+  if(worst)photograph(worst);
+}
 async function backdrop(){
   const load=async n=>{try{const g=await L.loadAsync("cast/"+n+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});m.geometry.computeBoundingBox();m.whole=g.scene;return m}catch(e){scenery.failed.push(n);return null}};
   // [model, bearing in degrees from straight behind the data center, distance, height, turn]; phones draw the first five
@@ -1270,7 +1298,7 @@ async function backdrop(){
     for(const[k,deg,r,h,turn]of spots){
       if(k!==n)continue;
       const a=deg*Math.PI/180,g=new THREE.Group();g.add(whole.clone());g.scale.setScalar(h/tall);
-      g.position.set(Math.sin(a)*r,-1-b.min.y*h/tall,-Math.cos(a)*r);g.rotation.y=-a+turn;g.updateMatrixWorld(true);g.traverse(o=>o.matrixAutoUpdate=false);scene.add(g);scenery.towers++;
+      g.position.set(Math.sin(a)*r,-1-b.min.y*h/tall,-Math.cos(a)*r);g.rotation.y=-a+turn;g.updateMatrixWorld(true);g.traverse(o=>o.matrixAutoUpdate=false);skyBoard(g);scenery.towers++;
     }
     await new Promise(r=>setTimeout(r,60));
   }
@@ -1419,7 +1447,7 @@ async function fleet(){
   crowds.find(c=>c.src===carMesh).keep=i=>!body.has(i);scenery.fleet=body.size;
 }
 const dress=()=>{drawSeen(carMesh,4.2,.9);for(const r in folkMesh)drawSeen(folkMesh[r],2.6,1);return plantTrees()}
-const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(fleet).catch(()=>scenery.failed.push("fleet")).then(backdrop).catch(()=>{}).then(()=>scenery.done=true);
+const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(fleet).catch(()=>scenery.failed.push("fleet")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true}) // ground and hills last: the town hides most of them;
 if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
 window.__demo={scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

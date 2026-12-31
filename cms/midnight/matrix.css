@@ -351,3 +351,80 @@
   html:not([lang^="en"]) body .dc-place .dc-lead{display:none}
   html body main>.wrap:first-child .dc-crumbs{margin-bottom:clamp(14px,1.6vw,22px);line-height:1.6}
 }
+
+/* Public actions. Keep chart, navigation and status colors independent. */
+@media screen {
+  :root {
+    --odc-button-fill:#00C7F6;
+    --odc-button-fg:#07111F;
+    --odc-button-outline:#00C7F6;
+  }
+  html[data-theme="light"] :is(.mx-cards, .careers-board .cb-results, #odc-career-explorer) {
+    --odc-button-outline:#005B74;
+    --odc-button-gap:white;
+  }
+  /* The hero films, Contact and Glossary panels stay navy in both themes. */
+  main#main :is(
+    .at-hero .actions a.btn[data-edit="button_text"], .at-hero .actions a.dc-hero-secondary,
+    .mx-cards .tw-col-act a.tw-btn, .mx-tour button.mx-play,
+    #from-grid-to-rack .mf-actions :is(a.mf-build,button.mf-watch),
+    #careers-hero .careers-links a[href="/jobs/"], #careers-hero .careers-inner > button[type="button"],
+    #odc-career-explorer button.role-filter,
+    .cb-intro button.cb-film-toggle, #cb-filters button[type="reset"], .cb-results button#cb-more,
+    .sd-hero-links a.sd-start, .sd-hero button.sd-replay,
+    .sd-intents button[data-subject], .sd-content .tw-form button.tw-submit,
+    .odc-glossary :is(button.odc-glossary-filter,button#odc-glossary-clear,button#odc-glossary-motion)
+  ) {
+    --action-bg:transparent;
+    --action-color:var(--odc-button-outline);
+    --action-edge:var(--odc-button-outline);
+    --action-over:color-mix(in srgb,var(--odc-button-outline) 10%,transparent);
+    --action-down:color-mix(in srgb,var(--odc-button-outline) 18%,transparent);
+    --action-mark:0 0 transparent;
+    color:var(--action-color);
+    background:var(--action-bg);
+    border-color:var(--action-edge);
+    box-shadow:var(--action-mark);
+    text-shadow:none;
+    filter:none;
+
+    /* Keep a local scrim over changing film frames. */
+    &:is(.dc-hero-secondary,.mx-play,.mf-watch,.cb-film-toggle,#careers-hero .careers-inner > button) {
+      --action-bg:rgb(4 18 32 / 85%);
+      --action-over:#10304A;
+      --action-down:#16425B;
+      --action-mark:0 0 0 1px var(--odc-button-fg);
+    }
+    &:where(.at-hero .actions [data-edit="button_text"],.tw-btn,.mf-build,
+         #careers-hero .careers-links a,.sd-start,.tw-submit,#cb-more,[aria-pressed="true"]:is(.role-filter,.odc-glossary-filter,[data-subject])) {
+      --action-bg:var(--odc-button-fill);
+      --action-color:var(--odc-button-fg);
+      --action-over:#54DFFF;
+      --action-down:#00ACD6;
+      --action-mark:inset 0 0 0 1px var(--action-edge);
+    }
+    &:is(.role-filter,.odc-glossary-filter,[data-subject])[aria-pressed="true"] {
+      --action-mark:inset 0 -3px var(--odc-button-fg),inset 0 0 0 1px var(--action-edge);
+    }
+    @media (hover:hover) {
+      &:hover:not(:disabled) { background:var(--action-over); }
+    }
+    &:active:not(:disabled) {
+      background:var(--action-down);
+      box-shadow:var(--action-mark),inset 0 0 0 2px currentColor;
+    }
+    &:focus-visible {
+      outline:3px solid var(--odc-button-outline);
+      outline-offset:3px;
+      box-shadow:var(--action-mark),0 0 0 3px var(--odc-button-gap,var(--odc-button-fg));
+    }
+    &:disabled {
+      background:#24394B;
+      border-color:#7995A9;
+      color:#D0DFEC;
+      box-shadow:none;
+    }
+  }
+  main#main .odc-glossary .odc-glossary-filter span { color:inherit; }
+  main#main #from-grid-to-rack .mf-actions .mf-watch small { color:inherit; }
+}

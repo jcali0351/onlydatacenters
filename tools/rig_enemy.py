@@ -89,6 +89,6 @@ im=[];tx=[]
 def tex(t):
     if t is None:return None
     g=j['images'][j['textures'][t['index']]['source']];v=j['bufferViews'][g['bufferView']];o=v.get('byteOffset',0);im.append(dict(bufferView=push(B[o:o+v['byteLength']]),mimeType=g['mimeType']));tx.append(dict(source=len(im)-1));return dict(index=len(tx)-1)
-mt=j['materials'][0];pb=mt['pbrMetallicRoughness'];np_=dict(baseColorTexture=tex(pb.get('baseColorTexture')),metallicRoughnessTexture=tex(pb.get('metallicRoughnessTexture')),metallicFactor=.35,roughnessFactor=1);lj['materials']=[dict(name='skin',pbrMetallicRoughness={k:v for k,v in np_.items() if v is not None},normalTexture=tex(mt.get('normalTexture')))]
+mt=j['materials'][0];pb=mt['pbrMetallicRoughness'];np_=dict(baseColorTexture=tex(pb.get('baseColorTexture')),metallicRoughnessTexture=tex(pb.get('metallicRoughnessTexture')),metallicFactor=.35,roughnessFactor=1);nt=tex(mt.get('normalTexture'));lj['materials']=[dict(name='skin',pbrMetallicRoughness={k:v for k,v in np_.items() if v is not None},**({'normalTexture':nt} if nt else {}))]
 lj.update(accessors=ac,bufferViews=bv,images=im,textures=tx);lj.pop('samplers',None);lj['extensionsUsed']=lj['extensionsRequired']=['KHR_mesh_quantization'];blob+=b'\0'*(-len(blob)%4);lj['buffers']=[dict(byteLength=len(blob))]
 js=json.dumps(lj,separators=(',',':')).encode();js+=b' '*(-len(js)%4);open(out,'wb').write(struct.pack('<4sII',b'glTF',2,28+len(js)+len(blob))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(blob),b'BIN\0')+blob);print(out,len(I),'tris',(28+len(js)+len(blob))>>10,'KB')

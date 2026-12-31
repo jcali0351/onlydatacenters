@@ -785,7 +785,7 @@ function step(dt,draw=true){
   else{cam.position.set(man.x,man.y+1.62+Math.abs(Math.sin(man.bob))*.045,man.z);cam.rotation.set(man.pitch,man.yaw,0,"YXZ")}
   if(shake>.01&&!STILL){const s=shake*(driving?.55:.16);cam.position.x+=R(-s,s);cam.position.y+=R(-s,s);cam.rotation.z+=R(-s,s)*.05}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
-  stepTrain();if(draw){stepSkyline();stepTrees()}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
+  stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
   seeU.value.set(dozer.x,2,dozer.z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
 }
 
@@ -1446,8 +1446,28 @@ async function fleet(){
   }
   crowds.find(c=>c.src===carMesh).keep=i=>!body.has(i);scenery.fleet=body.size;
 }
+// Robots. The rack robot is drawn in place of the orange gunner, and the spider in place of the crawler.
+// Where they go, what they do and where they can be hit is still decided by the game's own code.
+let botT=0;const bots={spiders:null};
+async function robots(){
+  const {robotRig}=await import("./cast/robot-rig.js"),rig=robotRig(THREE,{still:STILL});
+  try{
+    const g=await L.loadAsync("cast/bot-spider-mid.glb"),list=foes.filter(f=>f.type==="stalker");
+    bots.spiders={kit:rig.spiders(g,list.length,{detail:"_mid",shadow:!TOUCH}),list};scene.add(bots.spiders.kit.group);for(const f of list)f.body.visible=false;
+  }catch(e){scenery.failed.push("bot-spider-mid")}
+  try{
+    const parts=rig.rackParts(await L.loadAsync("cast/bot-rack-mid.glb"),"_mid");
+    for(const f of foes)if(f.type==="robot"&&f.p){
+      const limbs=new Set(Object.values(f.p));
+      for(const n in parts){const o=f.p[n],m=new THREE.Mesh(parts[n].geometry,parts[n].material);m.castShadow=m.receiveShadow=true;for(const c of o.children)if(!limbs.has(c))c.visible=false;if(o.isMesh)o.geometry=new THREE.BufferGeometry();o.add(m);o.userData.home.copy(parts[n].at);o.position.copy(parts[n].at)}
+    }
+  }catch(e){scenery.failed.push("bot-rack-mid")}
+}
+function stepRobots(dt){
+  const s=bots.spiders;if(s){let any=false;s.list.forEach((f,i)=>{if(!f.on||!f.node.visible){s.kit.remove(i);return}any=true;const k=f.dead?Math.min(1,f.dead*2.6):0;s.kit.place(i,{x:f.x,z:f.z,ry:f.ry,y:f.y-Math.max(0,f.dead-9)*.4,size:.62,fold:k,roll:k*.35*(f.fall||1)})});if(any||s.was)s.kit.step(dt);s.was=any}
+}
 const dress=()=>{drawSeen(carMesh,4.2,.9);for(const r in folkMesh)drawSeen(folkMesh[r],2.6,1);return plantTrees()}
-const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(fleet).catch(()=>scenery.failed.push("fleet")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true}) // ground and hills last: the town hides most of them;
+const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(robots).catch(()=>scenery.failed.push("robots")).then(fleet).catch(()=>scenery.failed.push("fleet")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true}) // ground and hills last: the town hides most of them;
 if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
 window.__demo={scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

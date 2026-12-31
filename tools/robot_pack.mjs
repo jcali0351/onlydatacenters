@@ -1,0 +1,23 @@
+// packbot.mjs in.glb out.glb '{"part":[hi,lo]}' baseTex detailTex
+import {NodeIO} from '@gltf-transform/core';import {weld,prune,quantize,textureCompress,dedup} from '@gltf-transform/functions';import {MeshoptSimplifier as S} from 'meshoptimizer';import sharp from 'sharp';import fs from 'fs';
+const [,,i,o,T,BT='2048',DT='1024',CR='36']=process.argv,want=JSON.parse(T);await S.ready;const io=new NodeIO(),d=await io.read(i),R=d.getRoot(),b=R.listBuffers()[0];await d.transform(weld());
+const cos=Math.cos(CR*Math.PI/180);
+function shade(P,U,I){ // area-weighted normals with creases
+  const n=I.length/3,F=new Float32Array(n*3),W=new Float32Array(n),at=new Map(),key=v=>P[v*3].toFixed(5)+','+P[v*3+1].toFixed(5)+','+P[v*3+2].toFixed(5);
+  for(let t=0;t<n;t++){const[a,b,c]=[I[t*3]*3,I[t*3+1]*3,I[t*3+2]*3],u=[P[b]-P[a],P[b+1]-P[a+1],P[b+2]-P[a+2]],v=[P[c]-P[a],P[c+1]-P[a+1],P[c+2]-P[a+2]],x=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...x)||1e-12;W[t]=l;for(let k=0;k<3;k++)F[t*3+k]=x[k]/l;for(let k=0;k<3;k++){const q=key(I[t*3+k]);if(!at.has(q))at.set(q,[]);at.get(q).push(t)}}
+  const p=[],u=[],N=[],J=[],seen=new Map();for(let t=0;t<n;t++)for(let k=0;k<3;k++){const v=I[t*3+k];let s=[0,0,0];for(const o of at.get(key(v)))if(F[t*3]*F[o*3]+F[t*3+1]*F[o*3+1]+F[t*3+2]*F[o*3+2]>cos)for(let j=0;j<3;j++)s[j]+=F[o*3+j]*W[o];const l=Math.hypot(...s)||1;s=s.map(z=>z/l);const id=v+'|'+s.map(z=>z.toFixed(2));if(!seen.has(id)){seen.set(id,p.length/3);p.push(P[v*3],P[v*3+1],P[v*3+2]);N.push(...s);u.push(U[v*2],U[v*2+1])}J.push(seen.get(id))}
+  return[p,N,u,J]}
+{const r=await sharp(Buffer.from(R.listMaterials()[0].getBaseColorTexture().getImage())).removeAlpha().raw().toBuffer({resolveWithObject:true});globalThis.px={d:r.data,w:r.info.width,h:r.info.height}}
+const A=(x,t)=>d.createAccessor().setType(t).setArray(x).setBuffer(b),log=[];
+for(const m of [...R.listMeshes()]){const n=m.getName(),pr=m.listPrimitives()[0],P=pr.getAttribute('POSITION').getArray(),U=pr.getAttribute('TEXCOORD_0').getArray(),I0=new Uint32Array(pr.getIndices().getArray()),mat=pr.getMaterial(),node=R.listNodes().find(q=>q.getMesh()===m);
+  want[n].slice(0,2).forEach((t,k)=>{let I=I0;for(const e of[.002,.006,.015,.04,.1,.25])if(I.length/3>t*1.08)I=S.simplify(I,P,3,t*3,e)[0];const[p,N,u,J]=shade(P,U,I),q=d.createPrimitive().setMaterial(mat).setAttribute('POSITION',A(new Float32Array(p),'VEC3')).setAttribute('NORMAL',A(new Float32Array(N),'VEC3')).setAttribute('TEXCOORD_0',A(new Float32Array(u),'VEC2')).setIndices(A(new Uint32Array(J),'SCALAR'));
+    const name=n+(k?'_mid':'');log.push(name+' '+J.length/3);const M=d.createMesh(name).addPrimitive(q);if(k)R.listScenes()[0].addChild(d.createNode(name).setMesh(M));else node.setMesh(M)});
+  if(want[n][2]){ // swarm version: one color per point, no texture seams to get in the way
+    const id=new Map(),mapv=new Uint32Array(P.length/3),PP=[],CC=[],px=globalThis.px,W=px.w,H=px.h,D=px.d;for(let v=0;v<P.length/3;v++){const k=P[v*3].toFixed(4)+','+P[v*3+1].toFixed(4)+','+P[v*3+2].toFixed(4);let q=id.get(k);if(q===undefined){q=PP.length/3;id.set(k,q);PP.push(P[v*3],P[v*3+1],P[v*3+2]);const x=Math.min(W-1,Math.floor((((U[v*2]%1)+1)%1)*W)),y=Math.min(H-1,Math.floor((((U[v*2+1]%1)+1)%1)*H)),o=(y*W+x)*3;CC.push(...[0,1,2].map(j=>Math.pow(D[o+j]/255,2.2)))}mapv[v]=q}
+    let I=I0.map(v=>mapv[v]);const F=new Float32Array(PP);for(const e of[.01,.03,.08,.2,.5])if(I.length/3>want[n][2]*1.08)I=S.simplify(I,F,3,want[n][2]*3,e)[0];
+    const C2=new Float32Array(PP.length/3*2);for(let v=0;v<C2.length/2;v++)C2[v*2]=v;const[p,N,u,J]=shade(F,C2,I),c=[];for(let v=0;v<u.length/2;v++){const k=u[v*2]*3;c.push(CC[k],CC[k+1],CC[k+2])}
+    globalThis.lo??=d.createMaterial('swarm').setMetallicFactor(.55).setRoughnessFactor(.5);const M=d.createMesh(n+'_lo').addPrimitive(d.createPrimitive().setMaterial(lo).setAttribute('POSITION',A(new Float32Array(p),'VEC3')).setAttribute('NORMAL',A(new Float32Array(N),'VEC3')).setAttribute('COLOR_0',A(new Float32Array(c),'VEC3')).setIndices(A(new Uint32Array(J),'SCALAR')));log.push(n+'_lo '+J.length/3);R.listScenes()[0].addChild(d.createNode(n+'_lo').setMesh(M))}
+  m.dispose()}
+const tex=async(t,s,q)=>t&&t.setImage(await sharp(Buffer.from(t.getImage())).resize(+s,+s).jpeg({quality:q,chromaSubsampling:'4:4:4'}).toBuffer()).setMimeType('image/jpeg');
+for(const m of R.listMaterials()){await tex(m.getBaseColorTexture(),BT,86);await tex(m.getNormalTexture(),DT,88);await tex(m.getMetallicRoughnessTexture(),DT,82);m.setDoubleSided(false)}
+await d.transform(prune({keepAttributes:true}));await io.write(o,d);console.log(log.join(', '),'KB',fs.statSync(o).size>>10,R.listMaterials().map(m=>[m.getMetallicFactor(),m.getRoughnessFactor()]))

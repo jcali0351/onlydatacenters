@@ -1,0 +1,8 @@
+// shell.mjs parts.glb out.glb '{"part":tris}' : seam-free low shells, positions only
+import {NodeIO} from '@gltf-transform/core';import {prune} from '@gltf-transform/functions';import {MeshoptSimplifier as S} from 'meshoptimizer';
+const [,,i,o,T]=process.argv,want=JSON.parse(T);await S.ready;const io=new NodeIO(),d=await io.read(i),R=d.getRoot(),b=R.listBuffers()[0],log=[];
+for(const m of R.listMeshes()){const p=m.listPrimitives()[0],P=p.getAttribute('POSITION').getArray(),I0=p.getIndices().getArray(),id=new Map(),mv=new Uint32Array(P.length/3),PP=[];for(let v=0;v<mv.length;v++){const k=P[v*3].toFixed(4)+','+P[v*3+1].toFixed(4)+','+P[v*3+2].toFixed(4);let q=id.get(k);if(q===undefined){q=PP.length/3;id.set(k,q);PP.push(P[v*3],P[v*3+1],P[v*3+2])}mv[v]=q}
+ let I=new Uint32Array(I0.length);for(let k=0;k<I.length;k++)I[k]=mv[I0[k]];I=I.filter((_,k,a)=>{const t=k-k%3;return a[t]!==a[t+1]&&a[t+1]!==a[t+2]&&a[t]!==a[t+2]});const F=new Float32Array(PP),t=want[m.getName()];for(const e of[.002,.006,.015,.03,.08,.2])if(I.length/3>t*1.05)I=S.simplify(I,F,3,t*3,e)[0];
+ const map=new Map(),n=new Uint32Array(I.length);I.forEach((v,k)=>{if(!map.has(v))map.set(v,map.size);n[k]=map.get(v)});const Q=new Float32Array(map.size*3);for(const[v,k]of map)for(let c=0;c<3;c++)Q[k*3+c]=F[v*3+c];
+ m.listPrimitives().forEach(x=>x.dispose());m.addPrimitive(d.createPrimitive().setAttribute('POSITION',d.createAccessor().setType('VEC3').setArray(Q).setBuffer(b)).setIndices(d.createAccessor().setType('SCALAR').setArray(n).setBuffer(b)));log.push(m.getName()+' '+n.length/3)}
+await d.transform(prune());await io.write(o,d);console.log(log.join(', '))

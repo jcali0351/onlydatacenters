@@ -19,6 +19,7 @@ import {createDoors,furnish} from "./doors.js";
 import {createRubble} from "./rubble.js";
 import {createVehicles} from "./vehicles.js";
 import {createHero} from "./hero.js";
+import {createPad} from "./gamepad.js";
 import {RIVALS,createRivals} from "./rivals.js";
 const $=id=>document.getElementById(id),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -1108,8 +1109,12 @@ const labs=[];
 function label(text,x,y,z,cls){if(labs.length>16)labs.shift().e.remove();const e=document.createElement("b");e.textContent=text;e.className=cls;$("labels").append(e);labs.push({e,p:V(x,y,z),t:cls?1.3:2.2,cls})}
 function stepLabels(dt){for(let i=labs.length;i--;){const l=labs[i];l.t-=dt;l.p.y+=dt*(l.cls?1.4:.3);if(l.t<=0){l.e.remove();labs.splice(i,1);continue}wt.copy(l.p).project(cam);l.e.style.display=wt.z>1?"none":"";l.e.style.opacity=Math.min(1,l.t*2.5);l.e.style.transform=`translate(${(wt.x*.5+.5)*innerWidth}px,${(-wt.y*.5+.5)*innerHeight}px) translate(-50%,-50%)`}}
 let sayT=0;function say(t){$("feed").textContent=t;$("feed").style.opacity=1;clearTimeout(sayT);sayT=setTimeout(()=>$("feed").style.opacity=0,2200)}
-function tips(){$("tip").textContent=driving&&seat!==dozer?vehicles.hud().tip:driving?"WASD drive · Mouse aim · Click cannon · Shift boost"+(mode==="free"||mode==="camp"?" · V get out":""):camp?.engineer?"Q weapons · 1-7 tools · Click use · R turn · V drive":"WASD move · Click shoot · Right click aim · 1-0 guns · R reload · T view"+(mode==="camp"?" · Q tools":"")+(geared?" · C character":"")+(mode==="free"||mode==="camp"?" · V drive":"");$("upl").hidden=mode!=="guard"&&mode!=="camp";$("htl").hidden=mode==="guard"||mode==="camp";$("tJump").hidden=driving;$("tGun").hidden=driving&&!seat.id;$("tView").hidden=driving&&!seat.id;$("tUp").hidden=$("tDown").hidden=!(driving&&seat.id==="heli");$("tSwap").hidden=mode!=="free"&&mode!=="camp"}
-let ntT=0,ntWas=null;function nearTip(dt){if((ntT-=dt)>0)return;ntT=.3;const v=!driving&&(mode==="free"||mode==="camp")?vehicles?.nearest():null,n=v?v.name||"car":null;if(n!==ntWas){ntWas=n;if(n)$("tip").textContent=(TOUCH?"Tap Drive":"V")+": "+(n==="helicopter"?"fly the helicopter":"drive the "+n);else tips()}}
+// The same hints, drawn with the buttons of the controller in your hands.
+const PADTIPS=()=>{const free=mode==="free"||mode==="camp";if(driving&&seat!==dozer)return seat.id==="heli"?[["left","Lean"],["right","Heading"],["jump","Up"],["down","Down"],["fire","Fire"],["next","Weapon"],["view","Cockpit"],["enter","Get out"]]:seat.id?[["left","Drive"],["right","Aim"],["fire","Fire"],["next","Weapon"],["sprint","Faster"],["view","Inside"],["enter","Get out"]]:[["left","Steer"],["fire","Gas"],["aim","Brake"],["jump","Handbrake"],["enter","Get out"]];
+  if(driving)return[["left","Drive"],["right","Aim"],["fire","Cannon"],["sprint","Faster"],...(free?[["enter","Get out"]]:[])];if(camp?.engineer)return[["left","Move"],["fire","Use"],["next","Tool"],["reload","Turn"],["role","Weapons"],["enter","Drive"]];
+  return[["left","Move"],["fire","Shoot"],["aim","Aim"],["next","Gun"],["reload","Reload"],["jump","Jump"],["view","View"],...(mode==="camp"?[["role","Tools"]]:[]),...(free?[["enter","Drive"]]:[])]};
+function tips(){if(pad?.active)pad.hint($("tip"),PADTIPS());else $("tip").textContent=driving&&seat!==dozer?vehicles.hud().tip:driving?"WASD drive · Mouse aim · Click cannon · Shift boost"+(mode==="free"||mode==="camp"?" · V get out":""):camp?.engineer?"Q weapons · 1-7 tools · Click use · R turn · V drive":"WASD move · Click shoot · Right click aim · 1-0 guns · R reload · T view"+(mode==="camp"?" · Q tools":"")+(geared?" · C character":"")+(mode==="free"||mode==="camp"?" · V drive":"");$("upl").hidden=mode!=="guard"&&mode!=="camp";$("htl").hidden=mode==="guard"||mode==="camp";$("tJump").hidden=driving;$("tGun").hidden=driving&&!seat.id;$("tView").hidden=driving&&!seat.id;$("tUp").hidden=$("tDown").hidden=!(driving&&seat.id==="heli");$("tSwap").hidden=mode!=="free"&&mode!=="camp"}
+let ntT=0,ntWas=null;function nearTip(dt){if((ntT-=dt)>0)return;ntT=.3;const v=!driving&&(mode==="free"||mode==="camp")?vehicles?.nearest():null,n=v?v.name||"car":null;if(n!==ntWas){ntWas=n;const what=n==="helicopter"?"fly the helicopter":"drive the "+n;if(!n)tips();else if(pad?.active)pad.hint($("tip"),[["enter",what]]);else $("tip").textContent=(TOUCH?"Tap Drive":"V")+": "+what}}
 const mapc=$("map").getContext("2d");let hudT=0;
 function hud(){
   $("score").textContent=mode==="guard"?stats.kills+" down":money(score);$("sub").textContent=mode==="guard"?money(score)+" score":"in damage";const bs=foes.find(f=>f.on&&!f.dead&&(f.type==="boss"||f.type==="tank"));$("combo").textContent=mult()>1?"x"+mult()+" combo":"";$("bossbar").hidden=!bs;if(bs)$("bossname").textContent=bs.type==="tank"?"Terminator tank":"Overlord";if(bs)$("bosshp").style.width=clamp(bs.hp/bs.hp0*100,0,100)+"%";
@@ -1124,8 +1129,8 @@ function hud(){
 }
 
 // ---------------------------------------------------------------- input
-let firing=false,tJump=false,drag=null;const stick={x:0,y:0};
-function axis(){let x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stick.x,y=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+stick.y;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y,l:Math.min(1,l)}}
+let pad=null,firing=false,tJump=false,drag=null;const stick={x:0,y:0};
+function axis(){let x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stick.x+(pad?.move.x||0),y=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+stick.y+(pad?.move.y||0);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y,l:Math.min(1,l)}}
 addEventListener("keydown",e=>{if(!run)return;keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Tab"].includes(e.code))e.preventDefault();if(e.repeat)return;if(/^Digit\d$/.test(e.code)){const n=(+e.code[5]+9)%10;if(driving&&seat!==dozer)vehicles.pick(n);else swapGun(n)}if(e.code==="KeyB")vehicles?.strike();if(e.code==="KeyT"&&!driving)say(hero.toggle()?"Third person":"First person");if(e.code==="KeyF"&&driving&&seat!==dozer)vehicles.inside();if(e.code==="KeyR")camp?.engineer&&!driving?camp.turn():reload();if(e.code==="KeyQ"&&mode==="camp"&&!driving)camp.flip();if(e.code==="KeyV"||e.code==="KeyE")getOut();if(e.code==="KeyP"||e.code==="Escape")pause();if((e.code==="KeyC"||e.code==="KeyI"||e.code==="Tab")&&geared){e.preventDefault();e.stopImmediatePropagation();panel.open()}if(e.code==="Space"&&driving&&seat===dozer)fire()});
 addEventListener("keyup",e=>keys[e.code]=false);addEventListener("blur",()=>{for(const k in keys)keys[k]=false;firing=aiming=false});
 function look(dx,dy,k=1){const s=.00024*opt.look*k*(driving?1:1-.42*man.aim);man.sway=clamp(man.sway*.7+dx*.02,-1,1);if(driving&&seat!==dozer)vehicles.look(dx*s,dy*s);else if(driving){camYaw-=dx*s;aimPitch=clamp(aimPitch-dy*s,-.75,.35)}else{man.yaw-=dx*s;man.pitch=clamp(man.pitch-dy*s,-1.45,1.45)}lookT=TT}
@@ -1195,7 +1200,7 @@ function locals(dt){if(CALM||mode!=="free"&&mode!=="camp"||(mobT-=dt)>0)return;c
 // ---------------------------------------------------------------- frame
 let last=performance.now(),slow=0,frames=0;
 function frame(now){
-  requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;if(panel.on){panel.step(dt);return}step(dt)
+  requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;pad?.poll(dt);if(panel.on){panel.step(dt);return}step(dt)
 }
 function step(dt,draw=true){
   TT+=dt;clockU.value=TT;frames++;
@@ -1997,4 +2002,14 @@ if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(d
 // test hook used by tools/rampage.test.cjs
 const hero=createHero({THREE,scene,cam,hand,man,aim,rayChunks,touch:TOUCH});
 vehicles=createVehicles({THREE,scene,cam,touch:TOUCH,still:STILL,C,near,solid,rayChunks,raySphere,breakChunk,explode,bigBoom,hurtFoe:(...a)=>hurtFoe(...a),foes,cars,props,hitCar,hitProp,setCar,launch,arms:{shot:(...a)=>arms.shot(...a),bang:g=>arms.bang(g)},guns,puff,sparks,dust,flame,sound,tread,say:t=>say(t),rubble,inX,inZ,shakeBy:n=>{shake=Math.max(shake,n)},axis,keys,man,load:u=>L.loadAsync(u),scenery,noise,fired(){firedAt=TT},out(){const v=seat;if(driving&&v!==dozer){vehicles.leave(true);stepOut(v)}},thrown});
-window.__demo={hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam};
+// Controllers. Each button does what its key does, through the same functions.
+pad=createPad({$,keys,look:(x,y)=>look(x,y),running:()=>run,shake:()=>opt.shake?shake:0,say:t=>say(t),
+  ride:()=>!driving?null:seat===dozer?"dozer":seat.id||"car",screen:()=>panel.on?$("panel"):$("menu").hidden?null:$("menu"),onTarget:()=>$("cross").classList.contains("on")||overFoe(),
+  fire(on){if(on&&!firing&&driving){firing=true;fire()}firing=on},aim(on){aiming=on},changed(){ntWas=null;tips()},
+  back(){if(panel.on)panel.close();else if($("resume"))$("resume").click()},
+  act(k){if(k==="pause")pause();else if(k==="enter")getOut();else if(k==="reload")camp?.engineer&&!driving?camp.turn():reload();else if(k==="prev"||k==="next"){const d=k==="next"?1:-1;if(driving){if(seat!==dozer&&seat.id)vehicles.pick(seat.sel+d)}else swapGun((camp?.engineer?camp.state.tool:gi2)+d)}
+    else if(k==="view"){if(!driving)say(hero.toggle()?"Third person":"First person");else if(seat!==dozer)vehicles.inside()}else if(k==="role"){if(mode==="camp"&&!driving)camp.flip()}else if(k==="jet")vehicles.strike();else if(k==="character"){if(geared)panel.open()}else if(k==="surge"){const b=$("labSurge");if(b&&!b.hidden&&b.offsetParent)b.click()}}});
+$("oPad").onclick=()=>pad.open();
+// Is an enemy close to the middle of the view? Used to slow the aim for controllers, never to move it.
+function overFoe(){cam.getWorldDirection(wd);for(const f of foes)if(f.on&&!f.dead){wt.set(f.x,f.y+1.1,f.z).sub(cam.position);const l=wt.length();if(l<60&&l>1&&wt.multiplyScalar(1/l).dot(wd)>1-.0022-.9/(l*l))return true}return false}
+window.__demo={pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

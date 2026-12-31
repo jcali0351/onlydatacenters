@@ -1,0 +1,8 @@
+// node gamepad.test.mjs : the controller's arithmetic, without a browser
+import assert from "node:assert/strict";import {stickOf,curve,settings,bind,toward,family,DEFAULTS,ACTIONS} from "../gamepad.js";let n=0;const ok=t=>{n++;console.log("ok",t)};
+assert.deepEqual(stickOf(.1,.1,.15),{x:0,y:0,l:0});assert(stickOf(.16,0,.15).l<.02);assert.equal(stickOf(1,0,.15).x,1);const d=stickOf(.7,.7,.15);assert(Math.abs(d.x-d.y)<1e-9&&d.l<=1);assert.equal(stickOf(NaN,0,.1).l,0);ok("round dead zone: silent inside, full outside, no jump at the edge");
+assert(curve(.5)<.5&&curve(-.5)===-curve(.5)&&curve(1)===1);ok("fine aim near the middle");
+const m=bind(DEFAULTS.map,"fire",0);assert.equal(m.fire,0);assert.equal(m.jump,7);assert.equal(new Set(Object.values(m)).size,Object.keys(ACTIONS).length);ok("taking a used button trades places");
+assert.deepEqual(settings("{broken"),DEFAULTS);assert.deepEqual(settings({v:1,dead:9,look:"x",map:{fire:99}}),{...DEFAULTS,dead:.4});assert.deepEqual(settings({v:1,map:{fire:0}}).map,DEFAULTS.map);assert.equal(settings(JSON.stringify({v:1,map:m})).map.fire,0);ok("bad or half-broken settings never lose a button");
+assert.equal(family("DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)"),"ps");assert.equal(family("Xbox 360 Controller (XInput STANDARD GAMEPAD)"),"xbox");assert.equal(family("Xbox Wireless Controller"),"xbox");ok("tells PlayStation from Xbox");
+const g=[{x:0,y:0,w:10,h:10},{x:20,y:0,w:10,h:10},{x:0,y:20,w:10,h:10}];assert.equal(toward(g,0,"right"),1);assert.equal(toward(g,0,"down"),2);assert.equal(toward(g,0,"up"),-1);assert.equal(toward(g,1,"left"),0);ok("focus moves to the nearest thing that way");console.log(n+" passed");

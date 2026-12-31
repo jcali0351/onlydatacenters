@@ -210,3 +210,13 @@ body:has(#role:not([hidden]) [data-r=engineer][aria-pressed=true]) #tip{left:cal
 .touchy #race,.touchy #race::before{font-size:11px}.touchy #race{left:12px;top:64px;width:132px;padding:6px 8px;gap:3px}.touchy #race li,#hud .touchy #race span{font-size:11px}.touchy #race::before{display:none}
 
 #tView{right:178px;bottom:128px}#tUp{right:120px;bottom:88px}#tDown{right:120px;bottom:18px}
+
+/* controllers: button pictures carry a letter or shape as well as a color, and the thing in focus is always outlined */
+kbd.pg{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1.5px solid #dbe6ee;border-radius:12px;background:#0b1721;color:#fff;font:700 13px/1 var(--type)}kbd.pg.stick{border-style:double;border-width:3px}.ph{display:inline-flex;gap:6px;align-items:center;margin:2px 7px;white-space:nowrap}
+.padded :is(button,a,input,select):focus{outline:3px solid #ffd34d!important;outline-offset:3px}
+#padset{position:fixed;inset:0;z-index:40;overflow:auto;background:#06111bee;color:#eaf3fa;padding:24px 16px}#padset[hidden]{display:none}.padin{max-width:760px;margin:0 auto;display:grid;gap:14px}#padset h2,#padset h3,#padset p{margin:0}#padset h2{font:700 28px/1.15 var(--type)}#padset h3{font:700 18px/1.2 var(--type);margin-top:6px}#padset .dim{color:#b5cbe3;font-size:15px;line-height:1.45}.padlive{color:#7ff0b4;font-size:15px}
+.padopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 28px}.padopts label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}.padopts input[type=range]{flex:1;min-width:90px}.padopts input[type=checkbox]{width:22px;height:22px}.padopts output{min-width:40px;text-align:right}.padopts select{min-height:40px;padding:0 10px;border:var(--edge);border-radius:5px;background:#142636;color:#fff;font:600 15px var(--type)}
+#padset ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:4px 28px}#padset li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #ffffff1f;font-size:15px}#padset li button{min-width:84px;min-height:40px;border:var(--edge);border-radius:5px;background:#142636;color:#fff;font:600 14px var(--type)}#padset li button.grab{background:#ffd34d;color:#10202c}
+.paddo{display:flex;gap:12px;justify-content:flex-end;padding:6px 0 20px}.paddo button{min-height:46px;padding:0 22px;border:var(--edge);border-radius:5px;background:#142636;color:#fff;font:700 16px var(--type)}.paddo .main{background:#0a84ff}
+.opts #oPad{min-height:40px;padding:0 16px;border:var(--edge);border-radius:5px;background:#142636;color:#fff;font:600 15px var(--type)}
+@media(max-width:380px){#padset ul{grid-template-columns:1fr}}

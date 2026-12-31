@@ -132,3 +132,22 @@ h1{font:900 clamp(44px,7.8vw,92px)/.93 "Arial Black",var(--type);text-transform:
  .panel:has(#resume){position:relative}.panel:has(#resume) #resume{position:absolute;right:0;top:16px}
 }
 body:has(#menu:not([hidden])) :is(#hud,#labels,#hurt){visibility:hidden}
+
+/* weapon rack: opens for a moment when you change weapon */
+#rack{position:absolute;right:22px;bottom:112px;margin:0;padding:6px;list-style:none;display:grid;gap:2px;border:var(--edge);border-radius:6px;background:var(--glass);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#rack.open{opacity:1;visibility:visible}#rack button{display:flex;align-items:center;gap:10px;width:100%;min-width:168px;min-height:28px;padding:3px 10px 3px 6px;border:0;border-left:3px solid transparent;border-radius:3px;background:none;color:#c9d6e0;font:600 14px/1.2 var(--type);text-align:left;cursor:pointer}
+#rack i{font-style:normal;width:16px;text-align:center;color:#8fa5b5;font-variant-numeric:tabular-nums}#rack .now button{background:#ffffff1c;color:#fff;border-left-color:var(--amber)}#rack .now i{color:var(--amber)}
+.touchy #rack{right:auto;left:50%;transform:translateX(-50%);bottom:12px;grid-template-columns:repeat(5,auto)}.touchy #rack.open button{pointer-events:auto;min-width:0;min-height:44px;padding:4px 9px;font-size:12px}.touchy #rack i{display:none}
+@media (prefers-reduced-motion:reduce){#rack{transition:none}}
+#whiteout{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fffdf6 0,#ffeec8 45%,#ffb865 100%)}
+
+/* campaign: which loadout you are carrying, and what the tool in your hand will do */
+#role{position:absolute;left:50%;transform:translateX(-50%);top:132px;display:flex;align-items:center;gap:2px;padding:3px;border:var(--edge);border-radius:6px;background:var(--glass)}#role[hidden]{display:none}
+#role button{pointer-events:auto;min-height:32px;padding:4px 14px;border:0;border-radius:4px;background:none;color:#bccbd6;font:650 14px/1 var(--type);cursor:pointer}#role [aria-pressed=true]{background:#38c7ff;color:#04202c}#role [data-r=security][aria-pressed=true]{background:var(--amber);color:#231600}#role kbd{padding:2px 7px;margin:0 4px;border:1px solid #ffffff55;border-radius:3px;font:600 12px/1.3 var(--type);color:#dbe6ee}
+#role.alert [data-r=security][aria-pressed=false]{box-shadow:inset 0 0 0 2px var(--amber);color:var(--amber)}
+body:has(#role:not([hidden])) #feed{top:182px}
+#job{position:absolute;left:50%;top:58%;transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:5px;background:#07131ecc;color:#fff;font:600 15px/1.35 var(--type);white-space:nowrap}#job[hidden]{display:none}
+#rack s{margin-left:auto;padding-left:14px;text-decoration:none;color:var(--amber);font-variant-numeric:tabular-nums}
+#newSite{min-height:36px;padding:6px 14px;border:1px solid #ffffff55;border-radius:5px;background:none;color:inherit;font:600 14px/1 var(--type);cursor:pointer}#newSite[hidden]{display:none}
+.touchy #role{top:62px}.touchy #role kbd{display:none}.touchy #role button{min-height:44px}.touchy #job{white-space:normal;text-align:center;max-width:70vw;top:64%}
+body:has(#role:not([hidden]) [data-r=engineer][aria-pressed=true]) #tip{left:calc(22px + 250px);transform:none;max-width:30vw}

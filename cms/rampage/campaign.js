@@ -1,0 +1,121 @@
+// The open campaign: build and run a data center, and hold it when raiders come.
+// Two loadouts, one key. Engineer carries tools: repair, build, sell. Security carries the guns.
+// Nothing ends the game. Capacity earns money, faults and raids cost you, and the site is saved in this browser.
+export const TOOLS=[
+  {id:"fix",name:"Repair torch",note:"Hold on a fault or a damaged hall"},
+  {id:"pod",name:"Server pod",cost:40000,note:"+2 MW of load to sell"},
+  {id:"cool",name:"Cooling unit",cost:25000,note:"Cools 4 MW"},
+  {id:"power",name:"Generator",cost:30000,note:"Powers 4 MW"},
+  {id:"sentry",name:"Sentry gun",cost:35000,note:"Fires on raiders by itself"},
+  {id:"wall",name:"Barrier",cost:6000,note:"Stops people and robots"},
+  {id:"sell",name:"Remove",note:"Get half the price back"}];
+const COST=Object.fromEntries(TOOLS.map(t=>[t.id,t.cost||0])),HP={pod:34,cool:26,power:30,sentry:30,wall:40},R0={pod:1.9,cool:1.5,power:2.1,sentry:1.3,wall:1.7};
+const FAULTS={pod:["Rack overheated","Breaker tripped","Switch failed"],cool:["Pump stopped","Coolant leak","Fan failed"],power:["Fuel filter blocked","Generator tripped"],sentry:["Gun jammed"]};
+const START=[["pod",-18,-52],["pod",-12,-52],["cool",-24,-52],["power",-30,-52]],SAVE="odc.total-demolition.site.v1",RATE=360; // dollars a second for each MW served
+export const CONTRACTS=[
+  {text:"Bring 10 MW online",done:s=>s.served>=9.95,pay:60000},
+  {text:"Keep uptime above 95% for a minute",done:s=>s.steady>=60,pay:50000},
+  {text:"Drive off a raid",done:s=>s.raids>=1,pay:80000},
+  {text:"Set up two sentry guns",done:s=>s.count("sentry")>=2,pay:50000},
+  {text:"Bring 16 MW online",done:s=>s.served>=15.95,pay:140000},
+  {text:"Drive off three raids",done:s=>s.raids>=3,pay:150000},
+  {text:"Bring 30 MW online",done:s=>s.served>=29.95,pay:300000}];
+const contract=i=>CONTRACTS[i]||{text:"Bring "+(30+(i-CONTRACTS.length+1)*10)+" MW online",done:s=>s.served>=30+(i-CONTRACTS.length+1)*10-.05,pay:200000+i*40000};
+
+const ROADS=[-44,0,44]; // the streets that lead up to the site
+
+export function createCampaign(g){
+  const {THREE,scene,cam,hand,touch,$,man,C,S,foes,place,solid,spawn,hurtFoe,BLOW,explode,puff,sparks,dust,sound,say,label,money,trace,col,rayChunks,load}=g,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+  const s={on:false,role:"engineer",tool:0,cash:0,units:[],served:0,load:0,power:0,cooling:0,uptime:100,steady:0,raids:0,contract:0,raid:null,nextRaid:150,fault:30,spin:0,work:null,save:8,count:k=>s.units.filter(u=>u.kind===k).length};
+  const halls=S.filter(x=>x.type==="hall"),kits={},group=new THREE.Group();group.name="Site";scene.add(group);let ghost=null,ready=null,screenT=0,hint="",aimUnit=null,spot=null,holding=false;
+
+  // ------------------------------------------------------------ what each thing looks like
+  const paint=(c,m=.3,r=.55)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r}),M={pad:paint(0xa7a79f,0,.92),frame:paint(0x2b343c,.6,.45),roof:paint(0xdfe5e8,.2,.5),gen:paint(0xe0a21e,.35,.5),dark:paint(0x20262b,.4,.6),grill:paint(0x3a434a,.7,.4),stripe:paint(0xf0c02c,.1,.6),wall:paint(0xc4c3bb,0,.9)};
+  const box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=!touch;b.receiveShadow=true;return b},rod=(r,h,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,14),m);b.position.set(x,y,z);b.castShadow=!touch;return b};
+  const lampOn=new THREE.MeshBasicMaterial({color:0x4dffa0}),lampBad=new THREE.MeshBasicMaterial({color:0xff5a28});
+  function model(kind){const o=new THREE.Group(),put=(n,x,z,ry=0,k=1)=>{const c=kits[n]?.clone(true);if(!c)return;c.position.set(x,.16,z);c.rotation.y=ry;c.scale.setScalar(k);o.add(c)};
+    if(kind!=="wall")o.add(box(kind==="sentry"?2:kind==="cool"?2.6:3.6,.16,kind==="sentry"?2:2.2,M.pad,0,.08,0));
+    if(kind==="pod"){for(const x of[-1.2,-.4,.4,1.2])put("site-rack",x,0);for(const x of[-1.68,1.68])for(const z of[-.92,.92])o.add(box(.09,2.6,.09,M.frame,x,1.4,z));o.add(box(3.7,.1,2.3,M.roof,0,2.74,0),box(3.7,.16,.06,M.frame,0,2.62,1.12))}
+    if(kind==="cool"){put("site-cdu",-.62,0);put("site-cdu",.18,0);o.add(box(.5,1.5,1.1,M.roof,.95,.91,0));const f=o.fan=new THREE.Group();for(let i=0;i<5;i++){const b=box(.13,.36,.02,M.roof,0,.21,0),h=new THREE.Group();b.rotation.y=.5;h.rotation.z=i/5*6.283;h.add(b);f.add(h)}f.position.set(.95,1.15,.57);{const ring=new THREE.Mesh(new THREE.TorusGeometry(.45,.035,8,32),M.frame);ring.position.set(.95,1.15,.58);o.add(ring)}o.add(rod(.44,.02,M.dark,.95,1.15,.553));o.children.at(-1).rotation.x=Math.PI/2;o.add(f)}
+    if(kind==="power"){o.add(box(3.1,1.5,1.5,M.gen,0,1.02,0),box(3.2,.12,1.6,M.dark,0,1.82,0),box(3.2,.2,1.6,M.dark,0,.27,0));for(let i=0;i<9;i++)o.add(box(.07,1,1.54,M.grill,-1.2+i*.14,1.05,0));o.add(box(.8,.9,.04,M.dark,.85,1.1,.77),rod(.09,.9,M.grill,1.1,2.2,-.3),rod(.14,.35,M.dark,1.1,2.5,-.3));o.stack=V(1.1,2.75,-.3)}
+    if(kind==="sentry"){const c=kits["site-sentry"]?.clone(true);if(c){c.scale.setScalar(.95);c.rotation.y=Math.PI/2;c.position.y=.16+.34*.95;const t=o.head=new THREE.Group();t.add(c);o.add(t)}for(const x of[-.9,.9])o.add(box(.24,.6,1.9,M.wall,x,.4,0))}
+    if(kind==="wall"){o.add(box(3.2,.3,.8,M.wall,0,.15,0),box(3.2,.95,.36,M.wall,0,.75,0));for(let i=0;i<4;i++)o.add(box(.36,.3,.38,i%2?M.dark:M.stripe,-1.15+i*.76,1.02,0))}
+    if(kind!=="wall"){const l=o.lamp=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),lampOn);l.position.set(kind==="pod"?1.68:kind==="cool"?1.1:kind==="sentry"?.9:1.4,kind==="pod"?2.86:kind==="sentry"?.78:1.96,kind==="sentry"?.8:.7);o.add(l)}return o}
+  // a warning sign that floats over anything that needs you
+  const mark=new THREE.CanvasTexture((()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");x.beginPath();x.moveTo(64,12);x.lineTo(120,112);x.lineTo(8,112);x.closePath();x.lineJoin="round";x.lineWidth=12;x.strokeStyle="#ffb52b";x.stroke();x.fillStyle="#ffb52b";x.fill();x.fillStyle="#1a1205";x.font="900 74px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText("!",64,74);return c})());mark.colorSpace=THREE.SRGBColorSpace;
+  const signMat=new THREE.SpriteMaterial({map:mark,depthTest:false,transparent:true,sizeAttenuation:true});
+  const prepare=()=>ready??=Promise.all(["site-rack","site-cdu","site-sentry"].map(n=>load("cast/"+n+".glb").then(m=>{m.scene.traverse(o=>{if(o.isMesh){o.castShadow=!touch;o.receiveShadow=true;if(o.material)o.material.envMapIntensity=.9}});kits[n]=m.scene}).catch(()=>console.warn(n+" did not load"))));
+
+  function add(kind,x,z,ry=0,hp=HP[kind],born=true){const u={kind,x,z,ry,hp,name:TOOLS.find(t=>t.id===kind).name,down:false,fault:null,w:1.2,cd:R(1),node:model(kind),rise:born?0:1,unit:true};u.node.position.set(x,born?-2.4:0,z);u.node.rotation.y=ry;u.sign=new THREE.Sprite(signMat);u.sign.position.y=3.1;u.sign.scale.setScalar(.8);u.sign.visible=false;u.sign.renderOrder=9;u.node.add(u.sign);group.add(u.node);s.units.push(u);return u}
+  function drop(u,bang){u.down=true;group.remove(u.node);s.units.splice(s.units.indexOf(u),1);if(bang){for(const f of foes)if(f.goal===u)f.goal=null;explode(u.x,1.2,u.z,u.kind==="power"?5:3.4,"foe");say(u.name+" destroyed")}}
+  const free=(k,x,z)=>Math.abs(x)<74&&z>-59&&z<-35.5-(k==="wall"||k==="sentry"?0:4)&&!solid(x,z,0,R0[k]*.8,2.4,.4)&&s.units.every(u=>Math.hypot(u.x-x,u.z-z)>(R0[k]+R0[u.kind])*.94);
+
+  // ------------------------------------------------------------ running the site
+  const broken=h=>h.ids.filter(i=>!C[i].alive),whole=h=>1-h.gone/h.value;
+  function tally(){let load=0,power=4,cooling=4;for(const h of halls)load+=2;for(const h of halls){const k=whole(h);power-=2*(1-k);cooling-=2*(1-k)}for(const u of s.units){if(u.kind==="pod")load+=2;if(u.fault||u.rise<1)continue;if(u.kind==="cool")cooling+=4;if(u.kind==="power")power+=4}
+    let up=0;for(const h of halls)up+=2*Math.max(0,(whole(h)-.45)/.55);for(const u of s.units)if(u.kind==="pod"&&!u.fault&&u.rise>=1)up+=2;Object.assign(s,{load,power,cooling,served:Math.max(0,Math.min(up,power,cooling)),limit:up<=Math.min(power,cooling)?"":power<cooling?"power":"cooling"})}
+  function operate(dt){
+    tally();s.cash+=s.served*RATE*dt;s.uptime+=(100*s.served/Math.max(.1,s.load)-s.uptime)*Math.min(1,dt*.5);s.steady=s.uptime>95?s.steady+dt:0;
+    if((s.fault-=dt)<0){s.fault=R(26,48)*Math.max(.55,1-s.units.length*.012);const ok=s.units.filter(u=>FAULTS[u.kind]&&!u.fault&&u.rise>=1);if(ok.length&&!s.raid){const u=pick(ok);u.fault=pick(FAULTS[u.kind]);u.need=1.7;say(u.name+": "+u.fault.toLowerCase());sound("alarm");sparks(u.x,1.6,u.z,10)}}
+    const job=contract(s.contract);if(job.done(s)){s.contract++;s.cash+=job.pay;say("Contract done: +"+money(job.pay));sound("alarm");s.steady=0;s.save=0}
+    if((s.save-=dt)<0){s.save=8;store()}}
+  function raid(dt){
+    if(!s.raid){const was=s.nextRaid;s.nextRaid-=dt;if(was>20&&s.nextRaid<=20){say("Raid in 20 seconds. "+(touch?"Switch to Security":"Press Q for Security"));sound("alarm")}
+      if(s.nextRaid<=0){const n=s.raids+1,q=[];for(let i=0;i<3+n*3;i++)q.push(i%5===3?"drone":n>1&&i%4===2?"robot":n>2&&i%6===5?"sprinter":n>3&&i%7===6?"stalker":"raider");if(n%4===0)q.push("boss");if(n%4===2&&n>2)q.push("tank");s.raid={q,t:0,n};say("Raid "+n+". Hold the site");sound("alarm")}return}
+    const r=s.raid;if(r.q.length&&(r.t-=dt)<0){r.t=1.1;const x=pick(ROADS)+R(-3,3),z=R(-26,-8);if(!solid(x,z,0,1)){const f=spawn(r.q[0],x,z);if(f){r.q.shift();const t=targets();f.goal=Math.random()<.7&&t.length?pick(t):null}}}
+    // anyone boxed in by houses finds another street
+    for(const f of foes)if(f.on&&!f.dead&&f.type!=="drone"){if(Math.hypot(f.x-(f.wasX??1e9),f.z-(f.wasZ??1e9))>1.2){f.wasX=f.x;f.wasZ=f.z;f.idle=0}else if((f.idle=(f.idle||0)+dt)>(f.z>-33?7:16)){const x=pick(ROADS)+R(-3,3),z=R(-34,-28);if(!solid(x,z,0,.8)){f.x=x;f.z=z;f.idle=0}}}
+    if(!r.q.length&&!foes.some(f=>f.on&&!f.dead)){s.raid=null;s.raids++;s.nextRaid=R(125,165);const pay=30000+r.n*15000;s.cash+=pay;say("Raid beaten: +"+money(pay));s.save=0}}
+  const targets=()=>[...s.units.filter(u=>u.kind!=="wall"),...halls.filter(h=>whole(h)>.5)];
+  function harm(t,n){if(t.unit){t.hp-=n*2.2;if(Math.random()<.5)sparks(t.x+R(-1,1),R(.6,2),t.z+R(-1,1),3);if(t.hp<=0&&!t.down)drop(t,true);else if(t.hp<HP[t.kind]*.5&&!t.fault&&FAULTS[t.kind]){t.fault="Damaged";t.need=2.4}}}
+  function sentries(dt){for(const u of s.units){if(u.kind!=="sentry"||u.fault||u.rise<1||!u.node.head)continue;u.cd-=dt;let best=null,d0=36;for(const f of foes)if(f.on&&!f.dead){const d=Math.hypot(f.x-u.x,f.z-u.z);if(d<d0){d0=d;best=f}}if(!best)continue;
+      const want=Math.atan2(best.x-u.x,best.z-u.z)-u.ry,h=u.node.head.rotation,e=Math.atan2(Math.sin(want-h.y),Math.cos(want-h.y));h.y+=Math.max(-dt*4,Math.min(dt*4,e));if(Math.abs(e)>.14||u.cd>0)continue;u.cd=.17;
+      const y=(best.y||0)+1.15*(best.k||1),a=V(u.x,1.0,u.z),b=V(best.x+R(-.25,.25),y+R(-.2,.2),best.z+R(-.25,.25)),d=b.clone().sub(a),L=d.length();d.divideScalar(L);if(rayChunks(a,d,L-.8).i>=0){u.cd=.4;continue}a.addScaledVector(d,1.2);trace(a,b);puff(a.x,a.y,a.z,d.x*3,d.y*3,d.z*3,.4,1,.06,0xffc870,.9,1);sound("rifle",u.x,u.z);if(Math.random()<.75){BLOW.push=4;BLOW.cut=.8;hurtFoe(best,6,d.x,d.z,null,false,{x:b.x,y:b.y,z:b.z})}}}
+
+  // ------------------------------------------------------------ the engineer's tablet: a live screen in your hand
+  const tab=document.createElement("canvas");tab.width=512;tab.height=336;const tc=tab.getContext("2d"),tex=new THREE.CanvasTexture(tab);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+  const tablet=new THREE.Group();{const shape=new THREE.Shape(),w=.2,h=.138,r=.016;shape.moveTo(-w+r,-h);shape.lineTo(w-r,-h);shape.quadraticCurveTo(w,-h,w,-h+r);shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);shape.lineTo(-w+r,h);shape.quadraticCurveTo(-w,h,-w,h-r);shape.lineTo(-w,-h+r);shape.quadraticCurveTo(-w,-h,-w+r,-h);const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.016,bevelEnabled:true,bevelSize:.006,bevelThickness:.005,bevelSegments:3}),paint(0x23292e,.25,.6));body.position.z=-.021;const scr=new THREE.Mesh(new THREE.PlaneGeometry(.366,.24),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.z=.0012;tablet.add(body,scr);for(const[x,y]of[[-.2,.138],[.2,.138],[-.2,-.138],[.2,-.138]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.031,18).rotateX(Math.PI/2),paint(0xb8480a,.05,.8));c.position.set(x*.97,y*.96,-.012);tablet.add(c)}tablet.position.set(-.015,.035,-.1);tablet.rotation.set(-.3,-.16,.025);tablet.scale.setScalar(.8)}tablet.visible=false;hand.add(tablet);
+  function draw(){const c=tc,t=TOOLS[s.tool];c.fillStyle="#07131e";c.fillRect(0,0,512,336);c.fillStyle="#0f2536";c.fillRect(0,0,512,52);c.textBaseline="middle";c.textAlign="left";c.font="700 25px Inter,Arial";c.fillStyle="#9fe8ff";c.fillText("Site control",18,27);c.textAlign="right";c.fillStyle="#ffd166";c.fillText(money(s.cash),494,27);
+    const bar=(y,n,v,m,k)=>{c.textAlign="left";c.font="600 21px Inter,Arial";c.fillStyle="#cfe0ea";c.fillText(n,18,y);c.fillStyle="#1b3345";c.fillRect(132,y-10,250,20);c.fillStyle=k;c.fillRect(132,y-10,250*Math.max(0,Math.min(1,v/m)),20);c.textAlign="right";c.fillStyle="#fff";c.fillText(v.toFixed(1)+" MW",494,y)},top=Math.max(8,s.load,s.power,s.cooling);
+    bar(80,"Serving",s.served,top,s.served>=s.load-.05?"#4dffa0":"#ffb52b");bar(112,"Power",s.power,top,"#ffd166");bar(144,"Cooling",s.cooling,top,"#4cc9f0");
+    c.textAlign="left";c.fillStyle="#0f2536";c.fillRect(0,170,512,92);const bad=s.units.filter(u=>u.fault),hurt=halls.filter(h=>broken(h).length),rows=[...bad.map(u=>u.name+": "+u.fault),...hurt.map(h=>h.name+": "+Math.round(whole(h)*100)+"% standing")];if(s.limit)rows.unshift("Short of "+s.limit);c.font="600 21px Inter,Arial";(rows.length?rows.slice(0,3):["All systems normal"]).forEach((r,i)=>{c.fillStyle=rows.length?"#ffb52b":"#4dffa0";c.fillText(r,18,186+i*28)});
+    c.font="700 24px Inter,Arial";c.fillStyle="#fff";c.fillText(t.name+(t.cost?"  "+money(t.cost):""),18,284);c.font="500 19px Inter,Arial";c.fillStyle=t.cost>s.cash?"#ff8a6a":"#a9bfcc";c.fillText(t.cost>s.cash?"Not enough money yet":t.note,18,314);tex.needsUpdate=true}
+
+  // ------------------------------------------------------------ using a tool
+  const d=V(),o=V();function look(){cam.getWorldDirection(d);o.copy(cam.position);aimUnit=null;let best=6.5;for(const u of s.units){const x=u.x-o.x,z=u.z-o.z,y=1.1-o.y,t=x*d.x+y*d.y+z*d.z;if(t<0||t>best)continue;if(Math.sqrt(x*x+y*y+z*z-t*t)<R0[u.kind]*.85){best=t;aimUnit=u}}
+    spot=d.y<-.02?V(o.x+d.x*Math.min(9,-o.y/d.y),0,o.z+d.z*Math.min(9,-o.y/d.y)):V(o.x+d.x*7,0,o.z+d.z*7)}
+  function ghostly(kind,ok){if(!ghost||ghost.kind!==kind){if(ghost)scene.remove(ghost.o);const g2=model(kind),m=new THREE.MeshBasicMaterial({color:0x55ffb0,transparent:true,opacity:.42,depthWrite:false});g2.traverse(q=>{if(q.isMesh){q.material=m;q.castShadow=q.receiveShadow=false}});scene.add(g2);ghost={kind,o:g2,m}}ghost.o.visible=true;ghost.o.position.set(spot.x,.02,spot.z);ghost.o.rotation.y=s.spin;ghost.m.color.set(ok?0x55ffb0:0xff5a3a)}
+  function weld(x,y,z){for(let i=0;i<2;i++)puff(x+R(-.1,.1),y+R(-.1,.1),z+R(-.1,.1),R(-3,3),R(0,4),R(-3,3),R(.02,.05),0,R(.2,.5),pick([0xbfe9ff,0xfff0c8,0xffc266]),1,1,12);puff(x,y,z,0,0,0,.34,0,.05,0xaee4ff,.8,1);sound("weld",x,z)}
+  function useTool(dt,down,press){
+    look();const t=TOOLS[s.tool];hint="";const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
+    if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),rich=s.cash>=t.cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(t.cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(t.cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=t.cost;add(t.id,x,z,s.spin);dust(x,.2,z,10,1.4);sound("clang",x,z);say(t.name+" going up")}return}
+    if(t.id==="sell"){if(aimUnit){hint=(touch?"Fire":"Click")+" to remove this "+aimUnit.name.toLowerCase()+", +"+money(COST[aimUnit.kind]/2);if(press){s.cash+=COST[aimUnit.kind]/2;dust(aimUnit.x,.4,aimUnit.z,12,1.5);drop(aimUnit)}}else hint="Point at something you built";return}
+    // repair: a unit first, then whatever is missing from a hall
+    if(aimUnit&&(aimUnit.fault||aimUnit.hp<HP[aimUnit.kind])){const u=aimUnit;hint="Hold to fix: "+(u.fault||"damage").toLowerCase();if(down){weld(u.x+Math.sin(u.ry)*.9+R(-.4,.4),1.3,u.z+Math.cos(u.ry)*.9);u.hp=Math.min(HP[u.kind],u.hp+dt*14);if(u.fault&&(u.need-=dt)<=0){u.fault=null;s.cash+=2000;label("+$2K",u.x,2.6,u.z,"hit");say(u.name+" back online");sound("clang",u.x,u.z)}}return}
+    let near=null,dn=9;const p=V(o.x+d.x*4.5,Math.max(.4,o.y+d.y*4.5),o.z+d.z*4.5);for(const h of halls){if(Math.hypot(h.x-p.x,h.z-p.z)>30)continue;for(const i of broken(h)){const c=C[i],q=Math.hypot(c.x-p.x,(c.y-p.y)*.7,c.z-p.z)+c.y*.12;if(q<dn){dn=q;near=[h,i]}}}
+    if(near){const[h,i]=near,c=C[i];hint="Hold to rebuild "+h.name;if(down){weld(c.x,c.y,c.z);s.work=(s.work||0)+dt;if(s.work>.1){s.work=0;const cost=250;if(s.cash<cost){hint="Out of money";return}s.cash-=cost;c.alive=true;c.hp=c.hp0;place(i);g.dirty();h.gone=Math.max(0,h.gone-c.val);if(h.gone<h.value*.5)h.down=false}}}
+    else hint=s.units.some(u=>u.fault)?"Find the warning sign":"Nothing to repair here"}
+  function role(r){if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
+  function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;sound("reload")}
+
+  // ------------------------------------------------------------ on screen
+  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();role(b.dataset.r)});$("hud").append(bar);
+  const tip=document.createElement("p");tip.id="job";tip.hidden=true;$("hud").append(tip);
+  function chips(){for(const b of bar.querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.r===s.role)}
+  function hud(){const n=s.nextRaid;$("score").textContent=money(s.cash);$("sub").textContent="+"+money(s.served*RATE*60).replace("$0K","$0")+" a minute";$("combo").textContent="";$("clock").textContent=s.served.toFixed(1).replace(".0","")+" MW";$("goal").textContent=s.raid?"Raid "+s.raid.n+": "+(s.raid.q.length+foes.filter(f=>f.on&&!f.dead).length)+" left":n<=20?"Raid in "+Math.ceil(n)+"s":contract(s.contract).text;$("up").style.width=s.uptime+"%";bar.classList.toggle("alert",!!s.raid||n<=20);tip.hidden=!hint||s.role!=="engineer"||g.driving();tip.textContent=hint;if(s.role==="engineer"&&!g.driving()){const t=TOOLS[s.tool];$("gun").textContent=t.name;$("ammo").textContent=t.cost?money(t.cost):t.id==="fix"?"Hold to use":"Click to use"}}
+  function map(c,k){for(const u of s.units){c.fillStyle=u.fault?"#ffb52b":u.kind==="sentry"?"#7dffb8":u.kind==="wall"?"#9aa7b1":"#38c7ff";c.fillRect(u.x*k-2.4,u.z*k-2.4,4.8,4.8)}}
+
+  // ------------------------------------------------------------ saving. A browser that refuses storage just starts fresh.
+  function store(){try{localStorage.setItem(SAVE,JSON.stringify({v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])}))}catch{}}
+  function recall(){try{const q=JSON.parse(localStorage.getItem(SAVE));if(q?.v!==1||!Array.isArray(q.units)||!Number.isFinite(q.cash))return null;q.units=q.units.filter(u=>HP[u[0]]&&[u[1],u[2],u[3],u[4]].every(Number.isFinite)&&Math.abs(u[1])<80&&Math.abs(u[2])<80).slice(0,90);return q}catch{return null}}
+  function clear(){for(const u of s.units)group.remove(u.node);s.units.length=0;if(ghost)ghost.o.visible=false;s.raid=null;hint=""}
+  function stop(){if(!s.on)return;store();s.on=false;clear();bar.hidden=tip.hidden=true;tablet.visible=false}
+  function begin(){clear();const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(HP[u[0]],Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,HP[k],false);tablet.visible=true;bar.hidden=false;chips();tally();return!!q}
+  let wasDown=false,clock=0;
+  function step(dt,down){if(!s.on)return;clock+=dt;operate(dt);raid(dt);sentries(dt);
+    for(const u of s.units){if(u.rise<1){u.rise=Math.min(1,u.rise+dt/1.1);const e=1-Math.pow(1-u.rise,3);u.node.position.y=-2.4*(1-e);if(Math.random()<dt*16)dust(u.x+R(-1.4,1.4),.1,u.z+R(-1,1),1,.6)}if(u.node.fan&&!u.fault)u.node.fan.rotation.z+=dt*11;const l=u.node.lamp;if(l)l.material=u.fault?(clock*3%1<.5?lampBad:M.dark):lampOn;u.sign.visible=!!u.fault;if(u.fault){u.sign.position.y=(u.kind==="pod"?3.35:2.65)+Math.sin(clock*3)*.08;if(Math.random()<dt*3)puff(u.x+R(-.8,.8),1.8,u.z,R(-.2,.2),1.3,R(-.2,.2),.25,.8,1.3,u.kind==="cool"?0xdff4ff:0x3a3633,.35)}else if(u.node.stack&&Math.random()<dt*5){const p=u.node.stack.clone().applyAxisAngle(V(0,1,0),u.ry);puff(u.x+p.x,p.y,u.z+p.z,R(-.1,.1)+.2,1.3,R(-.1,.1),.12,.5,1.1,0x5a5652,.25)}}
+    if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);if((screenT-=dt)<0){screenT=.25;draw()}}else{hint="";if(ghost)ghost.o.visible=false}wasDown=down}
+  // units are solid to walk into
+  const blocks=(x,z,r)=>s.on&&s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r});
+  return{state:s,prepare,begin,stop,step,role,pickTool,hud,map,harm,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){try{localStorage.removeItem(SAVE)}catch{}},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){s.cash+=n},get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+}

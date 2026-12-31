@@ -209,7 +209,12 @@ page('arcade.html',"""<!doctype html>
 
 # Total Demolition: a self-contained action game that shares the cast models.
 ramp=cms/"rampage"
-put("rampage.js",read(ramp/"rampage.js"))
+# The game's own modules carry their hash in the import, so a browser never mixes an old one with a new game.
+game=read(ramp/"rampage.js")
+for part in ("arsenal.js","ragdoll.js","campaign.js"):
+    put(part,read(ramp/part))
+    game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
+put("rampage.js",game)
 put("rampage.css",read(ramp/"rampage.css"))
 # The Colossus, the optional fourth mode. Tests, notes and the old test page stay out of the site.
 for path in sorted((ramp/"rehearsal").rglob("*")):

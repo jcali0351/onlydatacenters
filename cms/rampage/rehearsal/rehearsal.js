@@ -1,4 +1,4 @@
-// GAME-013/014 rehearsal: a private, optional fictional boss fight that runs on top of the unchanged game.
+// GAME-013/014, public from GAME-015: an optional fictional boss fight that runs on top of the unchanged game.
 // It uses only the game's existing test hook (window.__demo). The ordinary page never loads this file.
 import * as THREE from "../vendor/three.module.min.js";
 import {factory} from "../cast/loader.js";
@@ -17,8 +17,8 @@ let random=dice(2027),R=(a,b)=>a+random()*(b-a),fx=null,xp=null,giant=null,swarm
 
 // ---------------------------------------------------------------- panel
 const css=document.createElement("link");css.rel="stylesheet";css.href=new URL("./rehearsal.css",import.meta.url).href;document.head.append(css);
-document.body.insertAdjacentHTML("beforeend",`<section id="lab" hidden aria-label="Rehearsal progress"><p class="lab-tag">Private rehearsal</p><div class="lab-row"><b id="labLevel">Level 1</b><span id="labXp"></span></div><i class="lab-bar"><u id="labBar"></u></i><div class="lab-row lab-res"><span id="labCells"></span><span id="labScrap"></span></div><button id="labSurge" type="button"></button><ul id="labLoot" aria-live="polite"></ul></section>`);
-const mode=document.createElement("button");mode.id="labStart";mode.type="button";mode.disabled=true;mode.innerHTML="<b>Rehearsal: The Colossus</b><span>A private test fight. One giant spider, its swarm, loot, levels and Sky Surge.</span><em>Loading</em>";$("modes").append(mode);
+document.body.insertAdjacentHTML("beforeend",`<section id="lab" hidden aria-label="Boss fight progress"><p class="lab-tag">The Colossus</p><div class="lab-row"><b id="labLevel">Level 1</b><span id="labXp"></span></div><i class="lab-bar"><u id="labBar"></u></i><div class="lab-row lab-res"><span id="labCells"></span><span id="labScrap"></span></div><button id="labSurge" type="button"></button><ul id="labLoot" aria-live="polite"></ul></section>`);
+const mode=document.createElement("button");mode.id="labStart";mode.type="button";mode.disabled=true;mode.innerHTML="<b>The Colossus</b><span>Boss fight, on foot. One giant spider, its swarm, loot, levels and Sky Surge.</span><em>Loading</em>";$("modes").append(mode);
 const SEED=+Q.get("seed")||2027,newProfile=()=>createProgression({seed:SEED,fresh:Q.has("fresh")});
 const kit=vaultPanel({E,get:()=>xp,changed(r){if(r&&lab.on){paint();shown=""}draw()},restart(){xp=newProfile();shown="";paint();draw()}});kit.hidden=true;$("modes").before(kit);
 function draw(){
@@ -100,7 +100,7 @@ function hook(){
   game.renderer.render=(s,c)=>{
     if(s===scene&&lab.on&&!game.renderer.getRenderTarget()){
       const now=performance.now(),dt=lab.fixed??Math.min(.05,(now-last)/1000);last=now;
-      if(game.state.mode!=="free")end();else if(game.state.run&&dt>0)try{tick(dt)}catch(e){lab.failed.push(String(e.message||e));console.error(e);end();game.say("Rehearsal stopped. The game carries on.")}
+      if(game.state.mode!=="free")end();else if(game.state.run&&dt>0)try{tick(dt)}catch(e){lab.failed.push(String(e.message||e));console.error(e);end();game.say("The Colossus has left. Carry on.")}
       if(lab.dry)return; // tests advance many frames without drawing them
     }paintGame(s,c);
   };

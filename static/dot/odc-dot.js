@@ -3,28 +3,59 @@ if(document.querySelector('odc-dot'))return;
 const host=document.createElement('odc-dot'),root=host.attachShadow({mode:'open'}),$=q=>root.querySelector(q);
 // Keep one companion in normal flow on pages with an action rail.
 // The slot survives resizing. Other pages keep the floating launcher.
+// Two tool pages have fixed-launcher collisions. Use their existing in-flow action rails.
+function toolDockSlot(path){
+ if(path==='/tools.html')return ['tools','main.mx-tools #from-grid-to-rack .mf-actions','main.mx-tools #lab .tl-bar > .tl-buttons','main.mx-tools'];
+ if(path==='/tools/campus-builder')return ['campus','main#study #view .wb-deck > .wb-bar:last-child','main#study .w4-head > div','main#study'];
+ return null;
+}
 function dockLauncher(){
  const path=location.pathname.replace(/\/+$/,'')||'/';
+ const tool=toolDockSlot(path);
  const slot=path==='/contact.html'?['contact','main .sd-hero .sd-hero-links']:
   path==='/'||path==='/index.html'?['home','main .hero .hero-text .actions']:
   path==='/twin'?['twin','body.twin #deck > .hud > .tabs']:
-  (path==='/forum'||path.startsWith('/forum/'))?['forum','main .feed > .bar']:null;
- const rail=slot&&document.querySelector(slot[1]);
+  (path==='/forum'||path.startsWith('/forum/'))?['forum','main .feed > .bar']:tool;
+ const rail=slot&&(document.querySelector(slot[1])||
+  (tool&&document.readyState!=='loading'?document.querySelector(tool[2]):null));
  if(rail){
   const modal=root.querySelector('dialog[open]');
   if(modal){
    modal.addEventListener('close',dockLauncher,{once:true});
    return;
   }
+  const focused=tool&&root.activeElement===root.querySelector('#launch');
   host.dataset.dock=slot[0];
-  if(host.parentNode!==rail)rail.append(host);
+  if(host.parentNode!==rail){
+   rail.append(host);
+   if(focused)root.querySelector('#launch')?.focus({preventScroll:true});
+  }
  }else if(!host.isConnected)document.documentElement.append(host);
+}
+// A deferred tool renderer may not have built its rail at DOMContentLoaded.
+// Observe only that tool's main region, for at most four seconds; never move an open dialog.
+function settleToolDock(){
+ const path=location.pathname.replace(/\/+$/,'')||'/';
+ const tool=toolDockSlot(path);
+ if(!tool||host.dataset.dock)return;
+ const region=document.querySelector(tool[3]);
+ if(!region)return;
+ if(document.querySelector(tool[1])||document.querySelector(tool[2])){dockLauncher();return;}
+ const watch=new MutationObserver(()=>{
+  if(!document.querySelector(tool[1])&&!document.querySelector(tool[2]))return;
+  watch.disconnect();
+  clearTimeout(timer);
+  dockLauncher();
+ });
+ watch.observe(region,{childList:true,subtree:true});
+ const timer=setTimeout(()=>watch.disconnect(),4000);
 }
 dockLauncher();
 if(!host.dataset.dock&&document.readyState==='loading')
- document.addEventListener('DOMContentLoaded',dockLauncher,{once:true});
+ document.addEventListener('DOMContentLoaded',()=>{dockLauncher();settleToolDock();},{once:true});
+else settleToolDock();
 root.innerHTML=`
-<link rel="stylesheet" href="${new URL('odc-dot.css?v=012',document.currentScript?.src||location.origin+'/').href}">
+<link rel="stylesheet" href="${new URL('odc-dot.css?v=9471e1a33b',document.currentScript?.src||location.origin+'/').href}">
 <button id="launch" aria-label="Ask Dot" aria-expanded="false" aria-haspopup="dialog"><canvas class="companion" aria-hidden="true" width="80" height="80"></canvas><b>Ask Dot</b></button>
 <dialog aria-label="Dot command center"><header><canvas class="companion" aria-hidden="true" width="80" height="80"></canvas><strong>DOT</strong><small>ODC Matrix</small><nav><button id="chat">Chat</button><button id="design">Hall studio</button><button id="find">Research</button><button id="labs">Labs</button></nav><button id="close" aria-label="Close">×</button></header>
 <article><section><canvas tabindex="0" aria-label="3D scene. Drag or use arrow keys to rotate."></canvas>
@@ -200,9 +231,12 @@ cloudBox.classList.toggle('gemini',useGemini);
 cloudBox.classList.toggle('freeChat',freeChat);
 cloudBox.innerHTML=`
 ${freeChat?`
-<label><input type="checkbox" autocomplete="off" id="dotCloud" aria-describedby="dotGate dotLocation"><strong>Chat with Gemini</strong><span>Free · U.S. · 18+</span></label>
-<small id="dotGate">I’m 18+, in the U.S. and using Dot for professional work. I agree to send chats and hall settings to Google for AI replies, model improvement and possible human review. Public info only.</small>
-<small id="dotLocation">US check only · <a href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>`:useGemini?`
+ <label for="dotMode"><strong>Chat mode</strong><select id="dotMode" autocomplete="off" aria-label="Preferred chat mode"><option value="gemini" selected>Chat with Gemini</option><option value="guided">Guided chat (local)</option></select></label>
+ <div id="dotAgreement" class="dot-wide">
+ <label><input type="checkbox" autocomplete="off" id="dotCloud" aria-describedby="dotGate dotLocation"><strong>Agree to use Gemini</strong><span>Free · U.S. · 18+</span></label>
+ <small id="dotGate">I’m 18+, in the U.S. and using Dot for professional work. I agree to send chats and hall settings to Google for AI replies, model improvement and possible human review. Public info only.</small>
+ <small id="dotLocation">US check only · <a href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
+ </div>`:useGemini?`
 <label><input type="checkbox" autocomplete="off" id="dotCloud" aria-describedby="dotGate dotNotice">I’m 18+ · Use Gemini</label>
 <label><input type="checkbox" autocomplete="off" id="dotWeb" disabled aria-describedby="dotNotice">${googleTools?'Search':'Specs'}</label>
 <label><input type="checkbox" autocomplete="off" id="dotMaps" disabled aria-describedby="dotNotice">Maps</label>
@@ -214,6 +248,7 @@ ${freeChat?`
 $('#chatTools').append(cloudBox);
 const cloud=$('#dotCloud'),webOnce=$('#dotWeb');
 const mapsOnce=$('#dotMaps');
+const freeMode=freeChat?$('#dotMode'):null,freeAgreement=freeChat?$('#dotAgreement'):null;
 let guest=null;
 function updateCloudNotice(){
  if(!useGemini||freeChat)return;
@@ -235,18 +270,40 @@ function resetCloud(){
  clearResearch()
 }
 resetCloud();
+if(freeMode){
+ // Remember only an explicit mode choice. Eligibility and consent always start fresh.
+ freeMode.value='gemini';
+ try{if(localStorage.getItem('odcDotChatMode')==='guided')freeMode.value='guided'}catch{}
+ freeAgreement.hidden=freeMode.value==='guided';
+ freeMode.onchange=()=>{
+  freeAgreement.hidden=freeMode.value!=='gemini';
+  if(freeAgreement.hidden){resetCloud();pending?.abort()}
+  try{
+   if(freeMode.value==='guided')localStorage.setItem('odcDotChatMode','guided');
+   else localStorage.removeItem('odcDotChatMode')
+  }catch{}
+  hint()
+ };
+}
 if(useGemini)dialog.addEventListener('close',resetCloud);
 if(mapsOnce){
  mapsOnce.onchange=()=>{webOnce.checked=false;updateCloudNotice()};
  webOnce.onchange=()=>{mapsOnce.checked=false;updateCloudNotice()}
 }
 cloud.onchange=()=>{
+ if(freeMode&&freeMode.value!=='gemini'){resetCloud();return}
  if(!cloud.checked){resetCloud();pending?.abort()}
  if(webOnce)webOnce.disabled=!cloud.checked;
  if(mapsOnce)mapsOnce.disabled=!cloud.checked;
  hint()
 };
 function cloudHint(){
+ if(freeMode&&!cloud.checked){
+  if(freeMode.value==='guided')return false;
+  $('#tag').textContent='Gemini selected · consent needed';
+  $('#intro').textContent='Gemini is the preferred chat mode. Confirm the eligibility and privacy agreement to begin; guided chat is available without sharing.';
+  return true
+ }
  if(!cloud.checked){
   if(!useGemini||aiState==='available')return false;
   $('#tag').textContent='Guided chat';
@@ -357,7 +414,7 @@ function cloudAnswer(data){
  thread.scrollTop=thread.scrollHeight
 }
 async function cloudTurn(q,task){
- if(!cloud.checked)return false;
+ if(!cloud.checked||(freeMode&&freeMode.value!=='gemini'))return false;
  const research=!!webOnce?.checked,maps=!!mapsOnce?.checked,lookup=maps||research;
  if(!lookup&&(/^(?:show me the globe|thermal vision|inside a server|build a campus|open labs|tour)$/i.test(q)||(!guest&&atlasIntent(q))))return false;
  clearTimeout(autoTimer);clearResearch();
@@ -393,7 +450,10 @@ async function cloudTurn(q,task){
   return true
  }catch(error){
   if(task.signal.aborted)throw error;
-  resetCloud();hint();speak('assistant',reason);
+  resetCloud();
+  // A service failure changes this chat only, never the saved preference.
+  if(freeMode){freeMode.value='guided';freeAgreement.hidden=true}
+  hint();speak('assistant',reason);
   // No paid retries. Keep local commands and calculations usable.
   return lookup||spec.some((v,i)=>v!==hall[i])||!design(q,spec)
  }finally{clearTimeout(timer);loading.remove()}
@@ -1845,17 +1905,19 @@ scene.addEventListener('wheel',e=>{if(chatMode&&!studio){e.preventDefault();zoom
 const companionContexts=Array.from(root.querySelectorAll('.companion'),el=>el.getContext('2d'));
 function drawCompanion(ctx,time,state,profile=coreProfiles[state]){
  const active=state!=='idle';
+ // DOT-COMPANION-PALETTE: map only compact canvas colors, preserving all animation parameters.
+ const hue=state==='error'?18:Math.max(187,Math.min(213,200+(profile.hue-258)*.16));
  const {sin,cos}=Math;
  ctx.clearRect(0,0,80,80);ctx.save();ctx.translate(40,40);
  const radius=25+sin(time*2)*(1+profile.pulse*.8)+(active?2:0);
  const glow=ctx.createRadialGradient(-6,-5,1,0,0,39);
- glow.addColorStop(0,'#263e93');glow.addColorStop(.57,'#0b1556');
- glow.addColorStop(.68,'hsla('+profile.hue+',96%,66%,'+Math.min(.9,.43*profile.energy)+')');glow.addColorStop(1,'#06134200');
+ glow.addColorStop(0,'#154264');glow.addColorStop(.57,'#09233A');
+ glow.addColorStop(.68,'hsla('+hue+',96%,66%,'+Math.min(.9,.35*profile.energy)+')');glow.addColorStop(1,'#071C2F00');
  ctx.fillStyle=glow;ctx.fillRect(-40,-40,80,80);
  ctx.globalCompositeOperation='lighter';
  for(let band=0;band<12;band++){
   const tilt=band*.49+time*.23,ct=cos(tilt),st=sin(tilt);
-  ctx.fillStyle='hsl('+(profile.hue+[35,-40,12,-63][band%4])+' 100% 76%)';
+  ctx.fillStyle='hsl('+(hue+[11,-10,4,-18][band%4])+' 100% 76%)';
   for(let j=0;j<64;j++){
    let q=j*Math.PI/32+time*.47,y=.38*sin(3*q+band+time)+.14*cos(2*q+band);
    let x=cos(y)*cos(q),z=cos(y)*sin(q),h=sin(y);
@@ -1864,11 +1926,11 @@ function drawCompanion(ctx,time,state,profile=coreProfiles[state]){
    ctx.fillRect(Math.round(radius*(x*ct-h*st)),Math.round(radius*(x*st+h*ct)),size,size)
   }
  }
- ctx.rotate(-.48);ctx.globalAlpha=.65;ctx.lineWidth=1;ctx.strokeStyle='#66daff';
+ ctx.rotate(-.48);ctx.globalAlpha=.65;ctx.lineWidth=1;ctx.strokeStyle='#91E5FF';
  ctx.beginPath();ctx.ellipse(0,0,37,11,0,0,Math.PI*2);ctx.stroke();
  for(let i=0;i<3;i++){
   let a=time*1.45+i*2.094;
-  ctx.fillStyle='#ccfdff';ctx.shadowBlur=5;ctx.shadowColor='#39eaff';
+  ctx.fillStyle='#D9F6FF';ctx.shadowBlur=5;ctx.shadowColor='#4ECFFF';
   ctx.fillRect(Math.round(37*cos(a))-2,Math.round(11*sin(a))-2,4,4)
  }
  ctx.restore()

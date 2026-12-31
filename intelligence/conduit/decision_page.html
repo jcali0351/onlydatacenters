@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title><meta name="description" content="@@DESCRIPTION@@"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="@@CANONICAL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:url" content="@@CANONICAL@@"><meta property="og:image" content="@@CARD@@">
+<style>@media screen and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+@@HEAD@@
+<link rel="stylesheet" href="/static/css/odc-decision-lab.css?v=1">
+<script defer src="/static/js/odc-decision-engine.js?v=1"></script>
+<script defer src="/static/js/odc-decision-dossier.js?v=1"></script>
+<script defer src="/static/js/odc-decision-lab.js?v=1"></script>
+</head>
+<body>
+@@BAR@@
+<main class="dl" id="dl-main">
+<a class="skip" href="#assumptions">Skip to the assumptions</a>
+<div class="top"><p><b>Engineering Decision Lab</b> Compare three designs</p>
+<div class="acts"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><label class="btn" for="open">Open file<input type="file" id="open" accept=".json,application/json"></label><button id="save">Save study</button><button id="pdf" class="main">Make PDF dossier</button></div></div>
+
+<section id="verdict" aria-live="polite"><div class="wrap"><label class="study"><span class="vh">Study name</span><input id="name" maxlength="120" autocomplete="off"></label>
+<div class="open"><div><h1 id="headline"></h1><p id="why"></p></div><div id="tips"></div></div><div id="share"></div><p class="mini" id="sharenote"></p></div></section>
+<nav id="bar" aria-label="Results and sections"><div class="wrap"><div id="ticker"></div><div class="links"><a href="#flows">Power</a><a href="#assumptions">Assumptions</a><a href="#tradeoffs">Tradeoffs</a><a href="#change">What flips it</a><a href="#sure">Odds</a><a href="#working">Working</a><a href="#handoff">Handoff</a></div></div></nav>
+<section id="flows"><div class="wrap"><div class="head"><h2>Where the power goes</h2><p>All three drawings share one scale. Band height is megawatts, hall width is floor area, and blue is water used on site.</p></div><div id="strips"></div></div></section>
+<section id="assumptions"><div class="wrap"><div class="head"><h2>Assumptions</h2><p id="ready"></p></div><p id="err" role="alert"></p><button id="more" aria-expanded="false">Show ranges and sources</button>
+<table id="tab"><thead><tr><th scope="col">Assumption</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Could be lower by</th><th scope="col">Could be higher by</th><th scope="col">Where it comes from</th></tr></thead><tbody></tbody></table>
+<div class="limits"><h3>Site limits</h3><label>Grid connection <span><input id="lgrid" type="number" min="0" step="any"> MW</span></label><label>Water permit <span><input id="lwater" type="number" min="0" step="any"> gal/day</span></label><p>Leave a limit blank if the site doesn't have one.</p></div></div></section>
+<section id="tradeoffs"><div class="wrap"><div class="head"><h2>Tradeoffs</h2><p>Set how much each row matters to you. A score of 100 is the best of the three; 50 means it needs twice as much.</p></div><div id="matrix"></div></div></section>
+<section id="change"><div class="wrap"><div class="head"><h2>What would change the answer</h2><p id="gapnote"></p></div><div id="gap"></div>
+<div class="cross"><div class="crosshead"><h3><label for="driver">Lifetime cost as this changes:</label></h3><select id="driver"></select></div><div id="lines"></div><label class="try"><span id="tryl"></span><input type="range" id="try" min="0" max="400" value="200"></label><p id="tryout" aria-live="polite"></p><p id="crossnote"></p></div></div></section>
+<section id="sure"><div class="wrap"><div class="head"><h2>How sure is it</h2><p id="mcnote"></p></div><div id="dist"></div><div id="breach"></div></div></section>
+<section id="working"><div class="wrap"><div class="head"><h2>The working</h2><div class="tabs" role="group" aria-label="Concept" id="wtabs"></div></div><div id="steps"></div></div></section>
+<section id="handoff"><div class="wrap"><div class="head"><h2>Handoff</h2><p>Open file also accepts Engineering Brief files and Campus Builder projects. You see every change before it's applied.</p></div><div id="briefs"></div>
+<h3>What this doesn't cover</h3><ul><li>IT hardware, land, taxes, financing structure, staffing ramp and construction schedule are left out.</li><li>Load is treated as flat all year at one outdoor temperature. A real study needs hourly weather and load.</li><li>PUE, water and generator formulas are Campus Builder's educational curves, not equipment ratings.</li><li>This supports an early comparison. It isn't a certified design, a quote or proof that power is available.</li></ul><p><button id="reset">Start again from the example</button></p></div></section>
+
+<dialog id="dlg" aria-labelledby="dt"><form method="dialog"><h2 id="dt"></h2><div id="db"></div><div class="acts"><button value="no">Cancel</button><button value="yes" class="main" id="dy">Apply</button></div></form></dialog>
+<p id="toast" role="status"></p>
+<noscript><p class="wrap">The Decision Lab needs JavaScript to calculate and draw the comparison.</p></noscript>
+<footer class="sm-footer"><span>ODC Matrix — Engineering Decision Lab</span><nav aria-label="Footer"><a href="/">Home</a><a href="/engineering.html">Engineering Brief</a><a href="/sitemap.html">Site map</a><a href="/contact.html">Contact</a></nav></footer>
+</main></body></html>

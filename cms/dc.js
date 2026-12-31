@@ -442,11 +442,15 @@
           '<ul class="fp-dates"><li><span>Independently verified by ODC Matrix</span><b>No</b></li><li><span>Catalogue built</span><b>' + esc(D.sum.updated || "—") + '</b></li><li class="fp-osm-edit" hidden><span>Last edited in OpenStreetMap</span><b></b></li><li><span>Location precision</span><b>' + (r.approx ? "Approximate" : "Exact") + "</b></li></ul>";
         const corr = "contact.html?subject=" + encodeURIComponent("Correction: " + r.name + " (" + fid + ")");
         let prevCr = host.previousElementSibling;
+        const trail = prevCr?.matches('.odc-wayline[data-odc-server-crumb="1"]') ? prevCr : null;
+        const serverTrail = trail && own;
+        if (trail && !serverTrail) trail.remove();
         while (prevCr && prevCr.classList.contains("dc-crumbs")) { const rm = prevCr; prevCr = prevCr.previousElementSibling; rm.remove(); }
         host.innerHTML =
+          (serverTrail ? "" :
           '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="directory.html">Directory</a> / <a href="' + placeUrl(r.cc) + '">' + esc(cname(D, r.cc)) + "</a>" +
           (r.st ? ' / <a href="' + placeUrl(r.cc, r.st) + '">' + esc(r.cc === "US" ? US[r.st] || r.st : r.st) + "</a>" : "") +
-          (r.county ? ' / <a href="' + placeUrl(r.cc, r.st, r.county) + '">' + esc(r.county) + "</a>" : "") + "</nav>" +
+          (r.county ? ' / <a href="' + placeUrl(r.cc, r.st, r.county) + '">' + esc(r.county) + "</a>" : "") + "</nav>") +
           '<header class="dc-head fp-hero" id="overview"><p class="fp-badges"><span class="fp-status ' + (STC[r.status] || "op") + '">' + esc(r.status) + '</span><span class="fp-id">Facility profile · ' + esc(fid) + "</span>" +
           '<span class="fp-level" title="' + esc(level[1]) + '">' + esc(level[0]) + "</span></p>" +
           '<p class="dc-kicker">' + (r.ai ? '<i class="dc-tag ai">AI campus</i> ' : "Data center · ") + esc(where) + "</p><h1>" + esc(r.name) + "</h1>" +
@@ -686,9 +690,13 @@
       list.forEach((r) => { const k = !st ? r.st : !county ? r.county : ""; if (k) subs[k] = (subs[k] || 0) + 1; });
       const subList = Object.entries(subs).sort((a, b) => b[1] - a[1]);
       let prevCr = host.previousElementSibling;
+      const trail = prevCr?.matches('.odc-wayline[data-odc-server-crumb="1"]') ? prevCr : null;
+      const serverTrail = trail && own && !p.get("st") && !p.get("county");
+      if (trail && !serverTrail) trail.remove();
       while (prevCr && prevCr.classList.contains("dc-crumbs")) { const rm = prevCr; prevCr = prevCr.previousElementSibling; rm.remove(); }
       host.innerHTML =
-        '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="places.html">Places</a>' + (st ? ' / <a href="' + placeUrl(cc) + '">' + esc(cname(D, cc)) + "</a>" : "") + (county ? ' / <a href="' + placeUrl(cc, st) + '">' + esc(US[st] || st) + "</a>" : "") + "</nav>" +
+        (serverTrail ? "" :
+        '<nav class="dc-crumbs"><a href="index.html">Home</a> / <a href="places.html">Places</a>' + (st ? ' / <a href="' + placeUrl(cc) + '">' + esc(cname(D, cc)) + "</a>" : "") + (county ? ' / <a href="' + placeUrl(cc, st) + '">' + esc(US[st] || st) + "</a>" : "") + "</nav>") +
         '<header class="dc-head"><p class="dc-kicker">Data centers in</p><h1>' + esc(nm) + "</h1>" + (lead0 ? '<p class="dc-lead">' + esc(lead0) + "</p>" : "") + "</header>" +
         '<div class="dc-stats">' + [[fmt(list.length), "data center sites"], [fmt(list.filter((r) => r.named).length), "with a name on the map"], [fmt(ai.length), "frontier AI campuses"], [mw(aiMw) || "—", "planned at AI campuses"]]
           .map(([n, w]) => "<div><b>" + n + "</b><span>" + w + "</span></div>").join("") + "</div>" +

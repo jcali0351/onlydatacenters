@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-31",
+  "sourceNote": "Funding-specific official source review, distinct from program directory. Eligibility and availability vary; no application or award is guaranteed.",
+  "records": [
+    {
+      "id": "nova-et-scholars",
+      "provider": "Northern Virginia Community College",
+      "title": "ET Career Scholars",
+      "category": "Grant-funded training / stipend",
+      "country": "United States",
+      "region": "Virginia",
+      "amount": "Up to US$10,500 total: $6,750 tuition, $500 summer bridge completion, up to $3,000 living stipend, $250 supplies.",
+      "eligibility": "High-school graduating or recent graduates; exact 2027–28 intake eligibility pending provider confirmation.",
+      "cycle": "Current cohort underway; next 2027–28 cohort applications stated to open January 2027.",
+      "status": "Not yet open",
+      "sourceUrls": [
+        "https://www.nvcc.edu/academics/divisions/iet/systemic/scholar.html"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Multiple conditional components; not one unrestricted award. Check current intake requirements."
+    },
+    {
+      "id": "cscc-aws-scholarship",
+      "provider": "Columbus State Community College",
+      "title": "AWS Data Center Technician Scholarship",
+      "category": "Scholarship",
+      "country": "United States",
+      "region": "Ohio",
+      "amount": "US$1,000 per semester, up to US$3,000 lifetime.",
+      "eligibility": "Pursuing Data Center Technician certificate and active college application.",
+      "cycle": "Cycle/deadline not stated in reviewed source.",
+      "status": "Verify with provider",
+      "sourceUrls": [
+        "https://www.cscc.edu/workforce/employers/amazon/data-center-technician.shtml",
+        "https://www.cscc.edu/scholarships"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Confirm current scholarship availability and award conditions with college."
+    },
+    {
+      "id": "dmacc-wta",
+      "provider": "Des Moines Area Community College",
+      "title": "Workforce Training Academy",
+      "category": "Workforce tuition coverage",
+      "country": "United States",
+      "region": "Iowa",
+      "amount": "Tuition, books and supplies covered for qualified individuals; Data Center Essentials regular listed price is US$2,250.",
+      "eligibility": "DMACC application and Basic Computer Skills & Windows assessments; income/eligibility details depend on intake criteria.",
+      "cycle": "Intake date and current funding status not confirmed.",
+      "status": "Verify with provider",
+      "sourceUrls": [
+        "https://www.dmacc.edu/careertraining/wta-info.html",
+        "https://www.dmacc.edu/careertraining/data-center.html"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Not universally free; eligibility and availability vary."
+    },
+    {
+      "id": "gateway-capacity",
+      "provider": "Gateway Technical College",
+      "title": "Microsoft Data Center Certificate scholarship",
+      "category": "Scholarship",
+      "country": "United States",
+      "region": "Wisconsin",
+      "amount": null,
+      "eligibility": "Provider lists scholarship capacity reached; detailed eligibility and next award terms not confirmed.",
+      "cycle": "Next cycle and amount not published in reviewed source.",
+      "status": "Closed / capacity",
+      "sourceUrls": [
+        "https://www.gtc.edu/programs/certificates/it-microsoft-data-center-certificate"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Do not apply on assumption funding is available; confirm future cycle with provider."
+    },
+    {
+      "id": "pell-grant",
+      "provider": "US Federal Student Aid",
+      "title": "Federal Pell Grant",
+      "category": "Need-based grant",
+      "country": "United States",
+      "region": null,
+      "amount": "2026–27 maximum US$7,395; actual award determined by eligibility. 2027–28 amount not announced in reviewed source.",
+      "eligibility": "Undergraduate students with exceptional financial need, generally no bachelor's/graduate/professional degree; eligible institution/program and FAFSA determination.",
+      "cycle": "Deadline depends on federal, state and institution/program requirements. Individual availability not verified.",
+      "status": "Verify with provider",
+      "sourceUrls": [
+        "https://studentaid.gov/understand-aid/types/grants/pell"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Government grant, not a scholarship; individual eligibility unverified."
+    },
+    {
+      "id": "va-gi-bill-ojt",
+      "provider": "US Department of Veterans Affairs",
+      "title": "GI Bill on-the-job training / apprenticeship",
+      "category": "Education benefit",
+      "country": "United States",
+      "region": null,
+      "amount": "Monthly benefit varies by eligibility, location and training stage; no universal amount.",
+      "eligibility": "Eligible veterans, reservists or dependents with GI Bill eligibility at an approved employer; certain active-duty exclusions.",
+      "cycle": "Individual approved employer and benefit eligibility determine availability.",
+      "status": "Verify with provider",
+      "sourceUrls": [
+        "https://www.va.gov/education/about-gi-bill-benefits/how-to-use-benefits/on-the-job-training-apprenticeships/"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Education benefit, not a scholarship. Individual eligibility not verified."
+    },
+    {
+      "id": "dol-paid-apprenticeships",
+      "provider": "US Department of Labor",
+      "title": "Paid apprenticeship opportunities",
+      "category": "Paid apprenticeship directory",
+      "country": "United States",
+      "region": null,
+      "amount": "Wages vary by individual opening; no universal amount.",
+      "eligibility": "Check the specific opportunity and its requirements; verify Registered Apprenticeship status on the listing.",
+      "cycle": "Opportunity-specific opening and deadline; directory is not a single application.",
+      "status": "Verify listing",
+      "sourceUrls": [
+        "https://www.apprenticeship.gov/apprenticeship-job-finder"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Paid work/training opportunity directory, not a scholarship or tuition grant."
+    },
+    {
+      "id": "england-apprenticeships",
+      "provider": "UK Government / Apprenticeships",
+      "title": "England apprenticeships: pay and training",
+      "category": "Paid apprenticeship directory",
+      "country": "United Kingdom",
+      "region": "England",
+      "amount": "Salary plus employer-funded required apprenticeship training; wages depend on age and apprenticeship year.",
+      "eligibility": "Job and training eligibility are opportunity-specific; verify provider and applicable pay conditions.",
+      "cycle": "Opportunity-specific; no single deadline.",
+      "status": "Verify listing",
+      "sourceUrls": [
+        "https://www.apprenticeships.gov.uk/apprentices/is-an-apprenticeship-right-for-you",
+        "https://www.gov.uk/become-apprentice/pay-and-conditions"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Paid work and training, not a scholarship. England scope; check particular vacancy."
+    },
+    {
+      "id": "sg-skillsfuture-sctp",
+      "provider": "SkillsFuture Singapore",
+      "title": "Career Transition Programme (SCTP) fee subsidies",
+      "category": "Course-fee subsidy",
+      "country": "Singapore",
+      "region": null,
+      "amount": "Course-fee subsidy may be up to 70% baseline or up to 90% enhanced mid-career for eligible trainees.",
+      "eligibility": "Exact subsidy, eligibility and eligible course vary; not every SCTP applicant qualifies.",
+      "cycle": "Current cycle and provider-specific remaining fees not verified.",
+      "status": "Verify with provider",
+      "sourceUrls": [
+        "https://www.skillsfuture.gov.sg/docs/default-source/initiatives/sctp/faqs-for-sctp_public_v3-%28final%29.pdf"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "Course-fee subsidy, not unrestricted cash award or guaranteed admission."
+    },
+    {
+      "id": "tudublin-amazon-scholarship",
+      "provider": "TU Dublin",
+      "title": "TU5263 Amazon scholarship",
+      "category": "Scholarship",
+      "country": "Ireland",
+      "region": "Tallaght",
+      "amount": null,
+      "eligibility": "Scholarship may be available to successful TU5263 candidates; detailed criteria and amount not stated.",
+      "cycle": "Displayed EU €3,000 programme fee relates to September 2026 cohort only; future scholarship deadline and availability unknown.",
+      "status": "Verify with provider",
+      "sourceUrls": [
+        "https://www.tudublin.ie/study/part-time/courses/data-centre-technician-tu5263/"
+      ],
+      "checkedAt": "2026-12-31",
+      "note": "No current open funding claim; confirm college terms and future cohort."
+    }
+  ]
+}

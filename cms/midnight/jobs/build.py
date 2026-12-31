@@ -1,6 +1,7 @@
 """Shared CMS export and standalone page renderer for the public job board."""
 from pathlib import Path
 import re
+import runpy
 
 ROOT=Path(__file__).resolve().parent
 CTA='<a class="btn dc-hero-secondary mx-careers" href="/jobs/">Careers</a>'
@@ -15,6 +16,28 @@ def navigation(page,name):
     return page
 
 def build(page,art,key):
+    guide = runpy.run_path(str(ROOT/'guide.py'))
+    style, roles = guide['roles']()
+    result = _board(page, art, key)
+    assets = {}
+    for name in ('guide.css', 'guide.js'):
+        path = 'brand/jobs/' + name
+        art[path] = (ROOT/name).read_bytes()
+        assets[name] = '/' + path + '?v=' + key(art[path])
+    replacements = {
+        '@@CAREER_GUIDE@@': roles,
+        '@@EMPLOYER_LINKS@@': guide['employer_links'](art, key),
+        '</head>': style + f'<link rel="stylesheet" href="{assets["guide.css"]}">\n</head>',
+        '</body>': f'<script defer src="{assets["guide.js"]}"></script>\n</body>',
+    }
+    for marker, content in replacements.items():
+        if result.count(marker) != 1:
+            raise ValueError('Review Jobs template marker ' + marker)
+        result = result.replace(marker, content)
+    return result
+
+
+def _board(page,art,key):
     title=re.search(r'<title>([^<]+)</title>',page)[1]
     desc=re.search(r'<meta name="description" content="([^"]+)"',page)[1]
     page=page.replace(title,'Data center jobs and careers | ODC Matrix')
@@ -30,7 +53,14 @@ def build(page,art,key):
         return '/'+path+'?v='+key(art[path])
     css=asset('jobs.css')
     js=asset('jobs.js')
+    hero_js=asset('jobs-video-hero.js')
+    film=asset('odc-ai-factory-hero.mp4')
+    poster=asset('odc-ai-factory-hero.webp')
     art['brand/jobs/openings.json']=(ROOT/'openings.json').read_bytes()
     before=before.replace('</head>',f'<link rel="stylesheet" href="{css}">\n</head>')
-    after=after.replace('</body>',f'<script defer src="{js}"></script>\n</body>')
-    return before+(ROOT/'page.html').read_text(encoding='utf8')+after
+    after=after.replace('</body>',f'<script defer src="{js}"></script>\n<script defer src="{hero_js}"></script>\n</body>')
+    markup=(ROOT/'page.html').read_text(encoding='utf8')
+    if markup.count('@@CB_FILM_POSTER@@')!=1 or markup.count('@@CB_FILM_SOURCE@@')!=1:
+        raise ValueError('Review jobs background film placeholders')
+    markup=markup.replace('@@CB_FILM_POSTER@@',poster).replace('@@CB_FILM_SOURCE@@',film)
+    return before+markup+after

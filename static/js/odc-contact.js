@@ -66,6 +66,7 @@ function choose(btn){
  const prompts = {
   "General feedback":"Which page or tool did you try? What would make it more useful?",
   "Partnership or sponsor inquiry":"Tell us about your organization and what you would like to work on together.",
+  "Advertising inquiry":"Tell us what you would like to advertise and your goals. This is an inquiry, not a commitment.",
   "Data correction":"Which facility or page? What should change? Include a source if you have one.",
   "Missing data center":"Share the site name, city, operator and a link to a public source.",
   "Methodology question":"Which figure or method would you like to understand?"

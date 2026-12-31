@@ -56,12 +56,98 @@ function rackInputs(study,current){
  return inputsValid(out)?out:null;
 }
 
+// Campus Builder shares use standard base64, unlike the Rack Studio fragment.
+// Offline IDs only. Seed selection and model parity are checked in test_engineering.py.
+const campusMarkets=new Set(('ashburn dfw west-texas phoenix atlanta columbus silicon-valley quincy '+
+ 'frankfurt london tokyo singapore dublin ashburn-va-us sterling-va-us santa-clara-ca-us '+
+ 'new-albany-oh-us san-antonio-tx-us hillsboro-or-us elk-grove-village-il-us highland-springs-va-us linton-hall-va-us manassas-va-us umatilla-or-us '+
+ 'austin-tx-us chicago-il-us centennial-co-us mableton-ga-us brambleton-va-us quincy-wa-us milpitas-ca-us springfield-ne-us '+
+ 'enterprise-nv-us cheyenne-wy-us tempe-az-us altoona-ia-us phoenix-az-us piscataway-nj-us albuquerque-nm-us dallas-tx-us '+
+ 'south-riding-va-us meridianville-al-us chandler-az-us atlanta-ga-us hilliard-oh-us tulsa-ok-us prineville-or-us allen-tx-us '+
+ 'castroville-tx-us plano-tx-us roanoke-tx-us eagle-mountain-ut-us chantilly-va-us gainesville-va-us east-wenatchee-wa-us seattle-wa-us '+
+ 'apache-junction-az-us mesa-az-us scottsdale-az-us lithia-springs-ga-us milton-ga-us baltimore-md-us smithville-mo-us omaha-ne-us '+
+ 'secaucus-nj-us los-lunas-nm-us new-york-ny-us gallatin-tn-us irving-tx-us chase-city-va-us leesburg-va-us gilbert-az-us '+
+ 'goodyear-az-us singapore-sg melbourne-au slough-gb sydney-au prague-cz greenwich-gb putrajaya-my '+
+ 'diemen-nl santiago-cl clondalkin-ie aalsmeer-nl eschborn-de aubervilliers-fr markham-ca berlin-de '+
+ 'budapest-hu karawang-id chatswood-au calgary-ca offenbach-am-main-de marseille-fr villeurbanne-fr johor-bahru-sg '+
+ 'frankfurt-de karlsruhe-de city-of-london-gb southall-gb blanchardstown-ie dublin-ie ambattur-in auckland-nz '+
+ 'saint-petersburg-ru kempton-park-za queanbeyan-au velizy-villacoublay-fr zagreb-hr moscow-ru pasir-gudang-sg midrand-za '+
+ 'perth-au sofia-bg mississauga-ca montpellier-fr reading-gb tallaght-ie osaka-jp tama-jp '+
+ 'amsterdam-nl riverhead-nz d24cfb6f-ae vienna-at parramatta-au zaventem-be edmonton-ca dongsheng-cn '+
+ 'alcobendas-es coslada-es dijon-fr tseung-kwan-o-hk jakarta-id').split(' '));
+const campusLink='https://odcmatrix.com/tools/campus-builder?layout=';
+const campusPue={dry:1.12,wet:1.18,air:1.42,immersion:1.06};
+const campusWue={dry:.04,wet:1.8,hybrid:.65};
+const campusError=()=>new Error('Invalid Campus Builder layout. Paste an unedited link from Copy layout link.');
+function sanitizeCampus(raw){
+ if(raw?.source!=='campus-builder')throw campusError();
+ const {market,utilization,silicon,blocks}=raw;
+ if(!campusMarkets.has(market))throw new Error('This market is outside the offline Campus Builder list.');
+ const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+ if(!integer(utilization,0,100)||!['rubin','gb300','none'].includes(silicon)||
+    !Array.isArray(blocks)||blocks.length>30)throw campusError();
+ const slots=new Set(),cleanBlocks=[];
+ for(const b of blocks){
+  if(!Array.isArray(b)||b.length!==6)throw campusError();
+  const [kind,slot,size,acres,cool,water]=b;
+  if(!['hall','grid','gas','storage','smr'].includes(kind)||!integer(slot,0,29)||slots.has(slot)||
+     !integer(size,1,9999)||!integer(acres,0,1000)||typeof cool!=='string'||!Object.hasOwn(campusPue,cool)||
+     typeof water!=='string'||!Object.hasOwn(campusWue,water))throw campusError();
+  slots.add(slot);
+  cleanBlocks.push([kind,slot,size,acres,cool,water]);
+ }
+ return {source:'campus-builder',market,utilization,silicon,blocks:cleanBlocks};
+}
+function parseCampusShare(input){
+ if(typeof input!=='string'||input.length>8192||!input.startsWith(campusLink))throw campusError();
+ let tuple;
+ try{
+  const raw=input.slice(campusLink.length),code=decodeURIComponent(raw);
+  if(code.length>5000||encodeURIComponent(code)!==raw)throw campusError();
+  const text=atob(code);
+  if(btoa(text)!==code)throw campusError();
+  tuple=JSON.parse(text);
+ }catch{throw campusError();}
+ if(!Array.isArray(tuple)||tuple.length!==4)throw campusError();
+ const [market,utilization,silicon,blocks]=tuple;
+ return sanitizeCampus({source:'campus-builder',market,utilization,silicon,blocks});
+}
+function campusMetrics(study,rack=null){
+ const {blocks,utilization}=sanitizeCampus(study),fraction=utilization/100;
+ let it=0,gross=0,water=0,capacity=0,mwh=0;
+ for(const [kind,,size,,cool,rejection] of blocks){
+  if(kind==='hall'){
+   it+=size;
+   gross+=size*campusPue[cool];
+   water+=size*fraction*8760*1000*campusWue[rejection]/3.78541;
+  }else if(kind==='storage')mwh+=size;
+  else capacity+=size;
+ }
+ gross=Number(gross.toFixed(8));
+ const operating=it*fraction;
+ const result={it,gross,operating,pue:it?gross/it:null,capacity,mwh,deficit:Math.max(0,gross-capacity),
+  annualMWh:operating*8760,water:water/1e6,comparison:null};
+ if(rack&&it){
+  const {peak,operating:requested,equivalent}=rackMetrics(rack);
+  // Native parts have 0.01 kW precision and integer load percentages.
+  // Use whole watts for floor division so an exact multiple never loses a rack.
+  const watts=Math.round(peak*1000);
+  if(watts){
+   const count=Math.floor(it*1e6/watts);
+   const rackMW=count*Math.round(requested*10000)/1e7;
+   result.comparison={count,peak,requested,equivalent,peakMW:count*watts/1e6,
+    rackMW,differenceMW:Number((rackMW-operating).toFixed(7))};
+  }
+ }
+ return result;
+}
+
 const clean=(v,max)=>typeof v==='string'&&v.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v)?v:null;
 const val=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 const code=v=>typeof v==='string'&&/^[a-zA-Z0-9_.-]{1,100}$/.test(v);
 const cleanOptional=(v,n)=>clean(v,n)||'';
 const optional=(v,min,max)=>val(v,min,max)?v:null;
-function defaults(){return {format:FORMAT,version:VERSION,name:'Example engineering brief',inputs:{racks:48,rack_kw:120,utilization:80,pue:1.2,delta_k:10},notes:'',reviewed:[],dock:null,rackStudy:null};}
+function defaults(){return {format:FORMAT,version:VERSION,name:'Example engineering brief',inputs:{racks:48,rack_kw:120,utilization:80,pue:1.2,delta_k:10},notes:'',reviewed:[],dock:null,rackStudy:null,campusStudy:null};}
 function snapshot(raw){
  if(!raw||typeof raw!=='object')return null;
  let out={};
@@ -93,7 +179,8 @@ function validate(raw){
  const i=raw.inputs;
  let rackStudy=null;
  if(raw.rackStudy!=null){if(raw.rackStudy.source!=='rack-studio-v1')throw rackError();rackStudy=sanitizeRack(raw.rackStudy,raw.rackStudy.tab??null);}
- return {format:FORMAT,version:VERSION,name:raw.name.trim(),inputs:{racks:i.racks,rack_kw:i.rack_kw,utilization:i.utilization,pue:i.pue,delta_k:i.delta_k},notes:raw.notes,reviewed:steps.filter(s=>raw.reviewed.includes(s)),dock,rackStudy};
+ const campusStudy=raw.campusStudy==null?null:sanitizeCampus(raw.campusStudy);
+ return {format:FORMAT,version:VERSION,name:raw.name.trim(),inputs:{racks:i.racks,rack_kw:i.rack_kw,utilization:i.utilization,pue:i.pue,delta_k:i.delta_k},notes:raw.notes,reviewed:steps.filter(s=>raw.reviewed.includes(s)),dock,rackStudy,campusStudy};
 }
 function calculate(i){
  if(!inputsValid(i))throw new Error('Enter valid rack, utilization, PUE and water temperature-rise values.');
@@ -106,15 +193,15 @@ async function parseFile(file){
  try{raw=JSON.parse(await file.text());}catch{throw new Error('This file is not valid JSON. The current draft is unchanged.');}
  return validate(raw);
 }
-const core={defaults,snapshot,validate,calculate,parseFile,parseRackShare,rackMetrics,rackInputs};
+const core={defaults,snapshot,validate,calculate,parseFile,parseRackShare,rackMetrics,rackInputs,parseCampusShare,campusMetrics};
 if(typeof module!=='undefined'&&module.exports)module.exports=core;
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id), format=n=>n.toLocaleString('en-US',{maximumFractionDigits:3,minimumFractionDigits:0}), formatMW=n=>n.toLocaleString('en-US',{maximumFractionDigits:6,minimumFractionDigits:0});
 const make=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};
-let dock=null, rackStudy=null, pendingRack=null, pending=null, saved=null, fileGeneration=0;
+let dock=null, rackStudy=null, pendingRack=null, campusStudy=null, pendingCampus=null, pending=null, saved=null, fileGeneration=0;
 function values(){
  const num=id=>$(id).value.trim()===''?NaN:$(id).valueAsNumber;
- return {format:FORMAT,version:VERSION,name:$('en-name').value,inputs:{racks:num('en-racks'),rack_kw:num('en-rack'),utilization:num('en-util'),pue:num('en-pue'),delta_k:num('en-delta')},notes:$('en-notes').value,reviewed:[...document.querySelectorAll('[data-step]:checked')].map(e=>e.dataset.step),dock,rackStudy};
+ return {format:FORMAT,version:VERSION,name:$('en-name').value,inputs:{racks:num('en-racks'),rack_kw:num('en-rack'),utilization:num('en-util'),pue:num('en-pue'),delta_k:num('en-delta')},notes:$('en-notes').value,reviewed:[...document.querySelectorAll('[data-step]:checked')].map(e=>e.dataset.step),dock,rackStudy,campusStudy};
 }
 function fileStatus(s){$('en-file-status').textContent=s;}
 function mark(){
@@ -158,6 +245,83 @@ function paintRack(){
 }
 function clearRackPending(){pendingRack=null;$('en-rack-preview').hidden=true;$('en-rack-preview-summary').replaceChildren();}
 
+function renderCampus(container,study){
+ const m=campusMetrics(study,rackStudy),comparison=m.comparison;
+ const note=text=>{const p=make('p',text);p.className='en-caption';return p;};
+ container.replaceChildren(make('strong',study.market.toUpperCase()+' · '+study.blocks.length+' / 30 plots · '+study.utilization+'% campus utilization'));
+ if(!m.it)container.append(note('No data halls in this layout. Weighted PUE and rack comparisons require IT capacity.'));
+ const scale=Math.max(m.gross,m.capacity);
+ if(scale){
+  const bars=make('div','');bars.className='en-balance';bars.setAttribute('aria-hidden','true');
+  for(const [label,value] of [['Full load',m.gross],['Supply',m.capacity]]){
+   const row=make('div',''),track=make('span',''),bar=make('i','');
+   bar.style.width=value/scale*100+'%';track.append(bar);
+   row.append(label,track,make('b',format(value)+' MW'));bars.append(row);
+  }
+  container.append(bars);
+ }
+ const rows=[
+  ['Installed IT',format(m.it)+' MW'],['Full-load facility gross',format(m.gross)+' MW'],['Weighted PUE',m.pue===null?'—':formatMW(m.pue)],
+  ['Operating IT',format(m.operating)+' MW'],['Annual IT energy',format(m.annualMWh)+' MWh'],['Annual water',(m.water<.001?formatMW:format)(m.water)+' Mgal'],
+  ['Nameplate supply',format(m.capacity)+' MW'],['Full-load shortfall',format(m.deficit)+' MW'],['Battery energy',format(m.mwh)+' MWh']
+ ];
+ const list=make('dl','');
+ for(const [label,value] of rows){
+  const cell=make('div','');
+  if(label==='Full-load shortfall'&&m.deficit>0)cell.className='en-shortfall';
+  cell.append(make('dt',label),make('dd',value));list.append(cell);
+ }
+ container.append(list,note('Gross demand uses each hall at full load. Campus utilization scales IT load, annual IT energy and water only. Supply adds grid, gas and proposed SMR capacity. Battery energy cannot cover a continuous power shortfall.'));
+ if(comparison){
+  const {count,peak,requested,equivalent,peakMW,rackMW,differenceMW}=comparison;
+  const box=make('div','');box.className='en-scale';
+  box.append(make('strong','Illustrative scale · '+format(count)+' rack equivalents'),
+   note(format(m.it*1000)+' kW installed IT ÷ '+format(peak)+' kW peak per rack, rounded down. At '+formatMW(requested)+' kW requested per rack, the group totals '+formatMW(peakMW)+' MW peak and '+formatMW(rackMW)+' MW operating.'),
+   note('Rack utilization across all loads is '+format(equivalent)+'%. Campus utilization is '+study.utilization+'% ('+formatMW(m.operating)+' MW operating IT).'));
+  const gap=differenceMW?Math.abs(differenceMW).toLocaleString('en-US',{maximumFractionDigits:7})+' MW '+(differenceMW>0?'above':'below')+' the campus estimate.':'Operating totals match.';
+  const delta=make('b',gap);
+  if(differenceMW)delta.dataset.gap='';
+  box.append(delta,note('This theoretical count does not establish physical fit, cooling, redundancy or feasibility. The studies keep independent assumptions.'));
+  container.append(box);
+ }else if(rackStudy&&m.it)container.append(note('The captured rack has no peak load. A positive peak is required for comparison.'));
+ container.append(note('Planning model only. This unsigned layout cannot verify measured use, geometry, prices or grid availability.'));
+}
+function paintCampus(){
+ for(const [id,study] of [['preview',pendingCampus],['study',campusStudy]]){
+  const card=$('en-campus-'+id),body=$('en-campus-'+(id==='preview'?'preview-summary':'summary'));
+  card.hidden=!study;
+  if(study)renderCampus(body,study);else body.replaceChildren();
+ }
+}
+function campusEvents(){
+ const url=$('en-campus-url'),status=$('en-campus-status');
+ url.addEventListener('input',()=>{
+  if(pendingCampus){pendingCampus=null;paintCampus();}
+  status.textContent='Preview checks the layout locally. No project data is sent.';
+ });
+ $('en-campus-preview-btn').addEventListener('click',()=>{
+  pendingCampus=null;
+  try{pendingCampus=parseCampusShare(url.value);}
+  catch(e){paintCampus();status.textContent=e.message+' Your draft is unchanged.';return;}
+  url.value='';paintCampus();
+  status.textContent=campusStudy?'Confirm to replace only your campus snapshot.':'Review the model before adding it to this draft.';
+  $('en-campus-preview').querySelector('h3').focus();
+ });
+ $('en-campus-confirm').addEventListener('click',()=>{
+  if(!pendingCampus)return;
+  campusStudy=pendingCampus;pendingCampus=null;paintCampus();mark();
+  status.textContent='Campus snapshot added to this draft. Rack inputs and Workbench pins are unchanged.';
+  $('en-campus-study').querySelector('h3').focus();
+ });
+ $('en-campus-cancel').addEventListener('click',()=>{
+  pendingCampus=null;paintCampus();status.textContent='Preview cancelled. Your draft is unchanged.';url.focus();
+ });
+ $('en-campus-remove').addEventListener('click',()=>{
+  campusStudy=pendingCampus=null;url.value='';paintCampus();mark();
+  status.textContent='Campus snapshot removed from this draft only.';url.focus();
+ });
+}
+
 function render(){
  const v=values(), error=$('en-error');let c;
  try{c=calculate(v.inputs);error.hidden=true;error.textContent='';}
@@ -171,14 +335,16 @@ function load(b){
  const i=b.inputs; $('en-name').value=b.name;$('en-notes').value=b.notes;
  for(const [key,id] of [['racks','racks'],['rack_kw','rack'],['utilization','util'],['pue','pue'],['delta_k','delta']])$('en-'+id).value=i[key];
  for(const e of document.querySelectorAll('[data-step]'))e.checked=b.reviewed.includes(e.dataset.step);
- dock=b.dock;rackStudy=b.rackStudy;clearRackPending();$('en-rack-url').value='';$('en-rack-status').textContent=rackStudy?'Rack Study restored from this brief. Studio itself is unchanged.':'No Rack Studio share captured. Existing project saves are untouched.';paintDock();$('en-context-status').textContent=dock?'Snapshot loaded from this brief. Workbench itself is unchanged.':'No snapshot captured. Existing tool saves are untouched.';render();
+ campusStudy=b.campusStudy;pendingCampus=null;$('en-campus-url').value='';
+ $('en-campus-status').textContent=campusStudy?'Campus snapshot restored. Rack assumptions remain independent.':'Links are checked on this device and excluded from saves and exports.';
+ dock=b.dock;rackStudy=b.rackStudy;paintCampus();clearRackPending();$('en-rack-url').value='';$('en-rack-status').textContent=rackStudy?'Rack Study restored from this brief. Studio itself is unchanged.':'No Rack Studio share captured. Existing project saves are untouched.';paintDock();$('en-context-status').textContent=dock?'Snapshot loaded from this brief. Workbench itself is unchanged.':'No snapshot captured. Existing tool saves are untouched.';render();
 }
 function boot(){
  if(!$('en-form'))return;
  let first=defaults(),initialStatus='';
  try{const raw=localStorage.getItem(KEY);if(raw){first=validate(JSON.parse(raw));saved=JSON.stringify(first);}}
  catch{initialStatus='Saved brief could not be read. The stored file has not been overwritten; export or save intentionally.';}
- load(first);if(initialStatus)fileStatus(initialStatus);
+ campusEvents();load(first);if(initialStatus)fileStatus(initialStatus);
  $('en-form').addEventListener('submit',e=>e.preventDefault());
  for(const e of document.querySelectorAll('#en-form input,#en-notes,[data-step]'))e.addEventListener('input',render);
  $('en-capture').addEventListener('click',()=>{
@@ -197,15 +363,15 @@ function boot(){
   clearRackPending();try{pendingRack=parseRackShare($('en-rack-url').value);renderRackLine($('en-rack-preview-summary'),pendingRack);$('en-rack-preview').hidden=false;$('en-rack-url').value='';$('en-rack-status').textContent='Validated and sanitized locally. Confirm to keep this snapshot in the unsaved brief; calculations will not change.';}
   catch(e){$('en-rack-status').textContent=e.message+' The current brief is unchanged.';}
  });
- $('en-rack-confirm').addEventListener('click',()=>{if(!pendingRack)return;rackStudy=pendingRack;clearRackPending();render();$('en-rack-status').textContent='Rack Study captured in this draft only. Existing calculations, Workbench and Studio saves are unchanged.';});
+ $('en-rack-confirm').addEventListener('click',()=>{if(!pendingRack)return;rackStudy=pendingRack;clearRackPending();paintCampus();render();$('en-rack-status').textContent='Rack Study captured in this draft only. Existing calculations, Workbench and Studio saves are unchanged.';});
  $('en-rack-cancel').addEventListener('click',()=>{clearRackPending();$('en-rack-status').textContent='Rack Study import cancelled; current draft unchanged.';});
- $('en-rack-remove').addEventListener('click',()=>{rackStudy=null;clearRackPending();render();$('en-rack-status').textContent='Rack Study removed from this draft only; calculations and Studio saves are unchanged.';});
+ $('en-rack-remove').addEventListener('click',()=>{rackStudy=null;clearRackPending();paintCampus();render();$('en-rack-status').textContent='Rack Study removed from this draft only; calculations and Studio saves are unchanged.';});
  $('en-rack-apply').addEventListener('click',()=>{if(!rackStudy)return;const i=rackInputs(rackStudy,values().inputs);if(!i)return;if(!confirm('Replace rack count with 1, installed kW/rack with modeled peak, and utilization with equivalent all-load percent? Your PUE, water-loop ΔT, Workbench pins and Studio saves will not change.'))return;
   $('en-racks').value=i.racks;$('en-rack').value=i.rack_kw;$('en-util').value=i.utilization;render();$('en-rack-status').textContent='One modeled rack applied. PUE and water-loop ΔT retain your prior assumptions. The original compute-load slider is separate from equivalent utilization.';});
  $('en-save').addEventListener('click',()=>{try{const b=validate(values());const serialized=JSON.stringify(b);localStorage.setItem(KEY,serialized);saved=serialized;fileStatus('Brief saved locally in this browser.');mark();}catch(e){fileStatus('Not saved: '+(e.name==='QuotaExceededError'?'Storage is full. Export your brief instead.':e.message||'Browser storage is unavailable; export instead.'));}});
  $('en-export').addEventListener('click',()=>{try{const b=validate(values());const anchor=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}));anchor.href=url;anchor.download='odc-engineering-brief.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1500);fileStatus('Export requested. This JSON is a local brief, not a studio import file.');}catch(e){fileStatus('Cannot export: '+e.message);}});
  $('en-import').addEventListener('change',async e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';const generation=++fileGeneration;pending=null;$('en-preview').hidden=true;if(!file)return;
-  try{const b=await parseFile(file);if(generation!==fileGeneration)return;pending=b;$('en-preview-text').textContent='Ready to load '+b.name+' ('+b.inputs.racks+' racks, '+b.reviewed.length+' reviewed steps). This will replace the unsaved draft only; local saved brief stays until you explicitly save.';$('en-preview').hidden=false;fileStatus('File validated locally. Confirm to load.');}
+  try{const b=await parseFile(file);if(generation!==fileGeneration)return;pending=b;$('en-preview-text').textContent='Ready to load '+b.name+' ('+b.inputs.racks+' racks, '+b.reviewed.length+' reviewed steps'+(b.campusStudy?', campus layout '+b.campusStudy.market:'')+'). This will replace the unsaved draft only; local saved brief stays until you explicitly save.';$('en-preview').hidden=false;fileStatus('File validated locally. Confirm to load.');}
   catch(e){if(generation===fileGeneration)fileStatus('Import rejected: '+e.message);}
  });
  $('en-confirm').addEventListener('click',()=>{if(!pending)return;const b=pending;pending=null;$('en-preview').hidden=true;load(b);fileStatus('Imported into this draft. Explicitly save if you wish to replace the previous local brief.');});

@@ -1,4 +1,7 @@
-from .contact_page import enhance, nav_link, FORM, MAIN, CSS, JS, CONTACT_NAV
+import re
+from xml.etree import ElementTree
+
+from .contact_page import enhance, nav_link, FORM, MAIN, CSS, JS, CONTACT_NAV, DIAGRAM
 from . import bar
 from .registry import CHANNELS
 
@@ -17,6 +20,31 @@ def test_surgical_widget():
     assert enhance(output)==output
     assert enhance(SHELL.replace('value="contact"','value="other"'))==SHELL.replace('value="contact"','value="other"')
     assert enhance("<html><head></head><main>Other page</main></html>")=="<html><head></head><main>Other page</main></html>"
+
+def test_precision_board_keeps_the_native_animation_hooks():
+    page = enhance(SHELL)
+    assert page.count(DIAGRAM) == 1
+    board = ElementTree.fromstring(DIAGRAM)
+    assert board.get("role") == "img" and board.get("aria-label")
+    assert board.get("class") == "sd-map sd-precision-fabric"
+    assert len(board.findall(".//path[@class='sd-route']")) == 1
+    for stage in ("one", "two", "three"):
+        group = board.find(f".//g[@class='sd-station sd-station-{stage}']")
+        assert group is not None and group.find(".//circle[@class='sdpf-led']") is not None
+    ids = [n.get("id") for n in board.iter() if n.get("id")]
+    assert len(ids) == len(set(ids))
+    assert set(re.findall(r"url\(#([\w-]+)\)", DIAGRAM)) <= set(ids)
+    assert all("style" not in n.attrib and "href" not in n.attrib for n in board.iter())
+    assert page.count('class="sd-replay"') == 1
+
+
+def test_advertising_preserves_the_sponsor_option_and_form():
+    page = enhance(SHELL)
+    assert page.count('data-subject="Advertising inquiry"') == 1
+    assert page.count('data-subject="Partnership or sponsor inquiry"') == 1
+    assert 'I want to advertise on ODC Matrix</button>' in page
+    assert FORM.search(page)[0] == FORM_SAMPLE
+
 
 def test_nav_exact_scope():
     site='<a href="/sitemap.html" data-preview-mode="bom-stack"><span>Site Map</span></a>'

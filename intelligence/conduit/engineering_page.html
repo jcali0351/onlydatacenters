@@ -6,8 +6,8 @@
 <link rel="canonical" href="@@CANONICAL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:url" content="@@CANONICAL@@"><meta property="og:image" content="@@CARD@@">
 <style>@media screen and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 @@HEAD@@
-<link rel="stylesheet" href="/static/css/odc-engineering.css?v=2">
-<script defer src="/static/js/odc-engineering.js?v=2"></script>
+<link rel="stylesheet" href="/static/css/odc-engineering.css?v=3">
+<script defer src="/static/js/odc-engineering.js?v=3"></script>
 </head>
 <body>
 @@BAR@@
@@ -53,6 +53,21 @@
 <p id="en-rack-status" role="status">No Rack Studio share captured. Existing project saves are untouched.</p>
 <div id="en-rack-preview" class="en-rack-card" hidden><h3>Review before capturing</h3><div id="en-rack-preview-summary"></div><div class="en-actions"><button type="button" id="en-rack-confirm">Keep snapshot in brief</button><button type="button" id="en-rack-cancel" class="en-secondary">Cancel</button></div></div>
 <div id="en-rack-study" class="en-rack-card" hidden><h3>Captured rack study</h3><div id="en-rack-summary"></div><div class="en-actions"><button type="button" id="en-rack-apply" hidden>Apply one-rack load assumptions</button><button type="button" id="en-rack-remove" class="en-secondary" hidden>Remove snapshot</button></div><p class="en-caption">Applying uses one rack, its modeled peak kW, and the equivalent all-load utilization (requested kW ÷ peak; distinct from the compute-load slider). Existing PUE and water-loop temperature rise are retained. You may adjust rack count after reviewing the inputs. Rack geometry and power topology are not transferred to Campus Builder; use its own native project format.</p></div>
+</section>
+<section class="en-panel en-campus" aria-labelledby="en-campus-title">
+<div class="en-heading"><div><p class="en-kicker">02C / CAMPUS BUILDER</p><h2 id="en-campus-title">Compare a campus layout</h2></div><a href="/tools/campus-builder" target="_blank" rel="noopener">Open Campus Builder &#8599;</a></div>
+<p>Choose <strong>Copy layout link</strong> in Campus Builder. Paste the link to check full-load demand against modeled supply. Capture a rack above to compare operating loads.</p>
+<label for="en-campus-url">Campus Builder layout link<textarea id="en-campus-url" rows="2" autocomplete="off" spellcheck="false" placeholder="https://odcmatrix.com/tools/campus-builder?layout=…"></textarea></label>
+<div class="en-actions"><button type="button" id="en-campus-preview-btn">Validate &amp; preview layout</button></div>
+<p id="en-campus-status" role="status">Links are checked on this device and excluded from saves and exports.</p>
+<div id="en-campus-preview" class="en-rack-card" hidden>
+<h3 tabindex="-1">Review campus snapshot</h3><div id="en-campus-preview-summary"></div>
+<div class="en-actions"><button type="button" id="en-campus-confirm">Keep campus snapshot</button><button type="button" id="en-campus-cancel" class="en-secondary">Cancel</button></div>
+</div>
+<div id="en-campus-study" class="en-rack-card" hidden>
+<h3 tabindex="-1">Campus snapshot</h3><div id="en-campus-summary"></div>
+<div class="en-actions"><button type="button" id="en-campus-remove" class="en-secondary">Remove campus snapshot</button></div>
+</div>
 </section>
 <section class="en-panel" aria-labelledby="en-workflow-title"><div class="en-heading"><div><p class="en-kicker">03 / BUILD PATH</p><h2 id="en-workflow-title">Engineering workflow</h2></div><p id="en-progress" role="status">0 of 6 reviewed</p></div>
 <p>Mark a step when you have reviewed it. Each opens an actual ODC Matrix tool. This checklist records review only; it is neither technical certification nor evidence that a design is approved.</p>

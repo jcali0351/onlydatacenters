@@ -1,0 +1,1923 @@
+{
+  "schema": 1,
+  "title": "ODC Matrix Student Hub",
+  "reviewDate": "2026-12-31",
+  "sourceNote": "EDUCATION-001 research dossier. Official institutional/provider pages found; not proof of current admissions, accreditation or exhaustive global coverage. The interface's subject tags are editorial discovery labels, not provider syllabi.",
+  "recordGroups": [
+    "Academic offering",
+    "Training & credential"
+  ],
+  "records": [
+    {
+      "programId": "northern-virginia-community-college-engineering-technology-data-center-operations",
+      "providerId": "northern-virginia-community-college",
+      "providerName": "Northern Virginia Community College",
+      "programName": "Engineering Technology: Data Center Operations",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Virginia",
+      "credentialType": "Degree",
+      "credentialName": "AAS specialization",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.nvcc.edu/academics/programs/data-center-operations.html",
+      "evidence": [
+        {
+          "url": "https://www.nvcc.edu/academics/programs/data-center-operations.html",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "northern-virginia-community-college-data-center-operations-career-studies-certificate",
+      "providerId": "northern-virginia-community-college",
+      "providerName": "Northern Virginia Community College",
+      "programName": "Data Center Operations Career Studies Certificate",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Virginia",
+      "credentialType": "Certificate",
+      "credentialName": "Career Studies Certificate",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.nvcc.edu/academics/programs/data-center-operations.html",
+      "evidence": [
+        {
+          "url": "https://www.nvcc.edu/academics/programs/data-center-operations.html",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "northern-virginia-community-college-et-career-scholars",
+      "providerId": "northern-virginia-community-college",
+      "providerName": "Northern Virginia Community College",
+      "programName": "ET Career Scholars",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Adjacent trade",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Virginia",
+      "credentialType": "Pre-apprenticeship",
+      "credentialName": "Pre-apprenticeship pathway",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Electrical power",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": "Eligibility applies; review provider criteria.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.nvcc.edu/academics/divisions/iet/systemic/scholar.html",
+      "evidence": [
+        {
+          "url": "https://www.nvcc.edu/academics/divisions/iet/systemic/scholar.html",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "mesa-community-college-data-center-operations",
+      "providerId": "mesa-community-college",
+      "providerName": "Mesa Community College",
+      "programName": "Data Center Operations",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Arizona",
+      "credentialType": "Certificate",
+      "credentialName": "Certificate of Completion",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.mesacc.edu/programs/map/data-center-operations-ccl",
+      "evidence": [
+        {
+          "url": "https://www.mesacc.edu/programs/map/data-center-operations-ccl",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "maricopa-community-colleges-datacenter-administration",
+      "providerId": "maricopa-community-colleges",
+      "providerName": "Maricopa Community Colleges",
+      "programName": "Datacenter Administration",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Arizona",
+      "credentialType": "Certificate",
+      "credentialName": "Certificate of Completion",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "IT & servers",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.maricopa.edu/degrees-certificates/computer-information-technology/datacenter-administration-5359-ccl",
+      "evidence": [
+        {
+          "url": "https://www.maricopa.edu/degrees-certificates/computer-information-technology/datacenter-administration-5359-ccl",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "gateway-technical-college-it-microsoft-data-center-certificate",
+      "providerId": "gateway-technical-college",
+      "providerName": "Gateway Technical College",
+      "programName": "IT – Microsoft Data Center Certificate",
+      "providerType": "Technical college",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Wisconsin",
+      "credentialType": "Certificate",
+      "credentialName": "Certificate",
+      "deliveryModes": [
+        "Online",
+        "On-site"
+      ],
+      "duration": "Four courses, two semesters",
+      "subjects": [
+        "IT & servers",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.gtc.edu/programs/certificates/it-microsoft-data-center-certificate",
+      "evidence": [
+        {
+          "url": "https://www.gtc.edu/programs/certificates/it-microsoft-data-center-certificate",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "duration",
+            "deliveryModes"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "hennepin-technical-college-data-center-administration",
+      "providerId": "hennepin-technical-college",
+      "providerName": "Hennepin Technical College",
+      "programName": "Data Center Administration",
+      "providerType": "Technical college",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Minnesota · Brooklyn Park",
+      "credentialType": "Training program",
+      "credentialName": "Data center administration programme",
+      "deliveryModes": [
+        "Online",
+        "On-site"
+      ],
+      "duration": null,
+      "subjects": [
+        "IT & servers",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": "Daytime/evening and online study listed.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://hennepintech.edu/program/data-center-administration/",
+      "evidence": [
+        {
+          "url": "https://hennepintech.edu/program/data-center-administration/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "deliveryModes"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "des-moines-area-community-college-data-center-essentials",
+      "providerId": "des-moines-area-community-college",
+      "providerName": "Des Moines Area Community College",
+      "programName": "Data Center Essentials",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Iowa",
+      "credentialType": "Certificate",
+      "credentialName": "Certificate",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": "US$2,250 listed; free training for qualified applicants. Not universally free.",
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.dmacc.edu/careertraining/data-center.html",
+      "evidence": [
+        {
+          "url": "https://www.dmacc.edu/careertraining/data-center.html",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "cost context"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "western-texas-college-integrated-data-center-operations-technician",
+      "providerId": "western-texas-college",
+      "providerName": "Western Texas College",
+      "programName": "Integrated Data Center Operations Technician",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Texas",
+      "credentialType": "Certificate",
+      "credentialName": "Level 1 certificate",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.wtc.edu/page/datacentertechnician",
+      "evidence": [
+        {
+          "url": "https://www.wtc.edu/page/datacentertechnician",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "western-texas-college-data-center-foundations",
+      "providerId": "western-texas-college",
+      "providerName": "Western Texas College",
+      "programName": "Data Center Foundations",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Texas",
+      "credentialType": "Certificate",
+      "credentialName": "Continuing Education Occupational Skills Award",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.wtc.edu/o/opportunitycenter/page/datacenterfoundations",
+      "evidence": [
+        {
+          "url": "https://www.wtc.edu/o/opportunitycenter/page/datacenterfoundations",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "texas-state-technical-college-mei-data-center-technician-program",
+      "providerId": "texas-state-technical-college",
+      "providerName": "Texas State Technical College",
+      "programName": "MEI Data Center Technician Program",
+      "providerType": "Technical college",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Texas",
+      "credentialType": "Workforce training",
+      "credentialName": "Workforce training",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.tstc.edu/workforcetraining/datacenters/",
+      "evidence": [
+        {
+          "url": "https://www.tstc.edu/workforcetraining/datacenters/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "columbus-state-community-college-data-center-technician",
+      "providerId": "columbus-state-community-college",
+      "providerName": "Columbus State Community College",
+      "programName": "Data Center Technician",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Ohio",
+      "credentialType": "Certificate",
+      "credentialName": "Certificate",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.cscc.edu/workforce/employers/amazon/data-center-technician.shtml",
+      "evidence": [
+        {
+          "url": "https://www.cscc.edu/workforce/employers/amazon/data-center-technician.shtml",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "city-colleges-of-chicago-data-center-operations-foundations",
+      "providerId": "city-colleges-of-chicago",
+      "providerName": "City Colleges of Chicago",
+      "programName": "Data Center Operations Foundations",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Illinois",
+      "credentialType": "Certificate",
+      "credentialName": "Basic Certificate",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://catalog.ccc.edu/academic-program-requirements/data-center-operations-foundations-basic-certificate/data-center-operations-foundations-basic-certificate.pdf",
+      "evidence": [
+        {
+          "url": "https://catalog.ccc.edu/academic-program-requirements/data-center-operations-foundations-basic-certificate/data-center-operations-foundations-basic-certificate.pdf",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "southern-methodist-university-data-center-systems-engineering",
+      "providerId": "southern-methodist-university",
+      "providerName": "Southern Methodist University",
+      "programName": "Data Center Systems Engineering",
+      "providerType": "University",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Texas",
+      "credentialType": "Degree",
+      "credentialName": "Master of Science",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Design & planning",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.smu.edu/lyle/departments/multidisciplinary-programs/ms-datacenter-systems-eng",
+      "evidence": [
+        {
+          "url": "https://www.smu.edu/lyle/departments/multidisciplinary-programs/ms-datacenter-systems-eng",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "temple-university-high-performance-computing-for-scientific-applications",
+      "providerId": "temple-university",
+      "providerName": "Temple University",
+      "programName": "High-Performance Computing for Scientific Applications",
+      "providerType": "University",
+      "group": "Academic offering",
+      "relevance": "Adjacent HPC",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": "Pennsylvania",
+      "credentialType": "Degree",
+      "credentialName": "Professional Science Master's",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Cloud & HPC",
+        "AI infrastructure"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.temple.edu/academics/degree-programs/high-performance-computing-scientific-applications-psm-st-hpc-psm",
+      "evidence": [
+        {
+          "url": "https://www.temple.edu/academics/degree-programs/high-performance-computing-scientific-applications-psm-st-hpc-psm",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "humber-polytechnic-computer-systems-technician-data-centre-operations",
+      "providerId": "humber-polytechnic",
+      "providerName": "Humber Polytechnic",
+      "programName": "Computer Systems Technician – Data Centre Operations",
+      "providerType": "Polytechnic",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "CA",
+      "countryName": "Canada",
+      "region": null,
+      "credentialType": "Diploma",
+      "credentialName": "Diploma",
+      "deliveryModes": [],
+      "duration": "Four semesters (2027 academic information)",
+      "subjects": [
+        "IT & servers",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://humber.ca/explore-programs/programs/computer-systems-technician-data-centre-operations",
+      "evidence": [
+        {
+          "url": "https://humber.ca/explore-programs/programs/computer-systems-technician-data-centre-operations",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "duration"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "tu-dublin-data-centre-technician",
+      "providerId": "tu-dublin",
+      "providerName": "TU Dublin",
+      "programName": "Data Centre Technician",
+      "providerType": "University",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "IE",
+      "countryName": "Ireland",
+      "region": "Tallaght",
+      "credentialType": "Certificate",
+      "credentialName": "Level 6 certificate",
+      "deliveryModes": [
+        "Hybrid"
+      ],
+      "duration": "One year",
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": "€3,000 EU fees for displayed September 2026 cohort; scholarship eligibility may apply. Future fees unknown.",
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.tudublin.ie/study/part-time/courses/data-centre-technician-tu5263/",
+      "evidence": [
+        {
+          "url": "https://www.tudublin.ie/study/part-time/courses/data-centre-technician-tu5263/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "duration",
+            "deliveryModes",
+            "cost context"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "uxbridge-college-hruc-data-centre-operations",
+      "providerId": "uxbridge-college-hruc",
+      "providerName": "Uxbridge College / HRUC",
+      "programName": "Data Centre Operations",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "region": null,
+      "credentialType": "Training program",
+      "credentialName": "Level 4 programme",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.uxbridgecollege.ac.uk/courses/computing-information-technology/level-4-data-centre-operations-az4caf",
+      "evidence": [
+        {
+          "url": "https://www.uxbridgecollege.ac.uk/courses/computing-information-technology/level-4-data-centre-operations-az4caf",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "uxbridge-college-hruc-data-centre-engineer",
+      "providerId": "uxbridge-college-hruc",
+      "providerName": "Uxbridge College / HRUC",
+      "programName": "Data Centre Engineer",
+      "providerType": "College",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "region": null,
+      "credentialType": "Training program",
+      "credentialName": "Level 4 programme",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Design & planning",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.uxbridgecollege.ac.uk/courses/engineering/level-4-data-centre-engineer-az4eaf",
+      "evidence": [
+        {
+          "url": "https://www.uxbridgecollege.ac.uk/courses/engineering/level-4-data-centre-engineer-az4eaf",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "university-of-edinburgh-epcc-high-performance-computing",
+      "providerId": "university-of-edinburgh-epcc",
+      "providerName": "University of Edinburgh / EPCC",
+      "programName": "High Performance Computing",
+      "providerType": "University",
+      "group": "Academic offering",
+      "relevance": "Adjacent HPC",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "region": null,
+      "credentialType": "Degree",
+      "credentialName": "MSc/PgDip",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Cloud & HPC",
+        "AI infrastructure"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://study.ed.ac.uk/programmes/postgraduate-taught/187-high-performance-computing",
+      "evidence": [
+        {
+          "url": "https://study.ed.ac.uk/programmes/postgraduate-taught/187-high-performance-computing",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "university-of-edinburgh-epcc-hpc-with-data-science",
+      "providerId": "university-of-edinburgh-epcc",
+      "providerName": "University of Edinburgh / EPCC",
+      "programName": "HPC with Data Science",
+      "providerType": "University",
+      "group": "Academic offering",
+      "relevance": "Adjacent HPC",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "region": null,
+      "credentialType": "Degree",
+      "credentialName": "MSc",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Cloud & HPC",
+        "AI infrastructure"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.epcc.ed.ac.uk/education-training/masters-programmes-high-performance-computing-hpc-and-hpc-data-science",
+      "evidence": [
+        {
+          "url": "https://www.epcc.ed.ac.uk/education-training/masters-programmes-high-performance-computing-hpc-and-hpc-data-science",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "institute-of-technical-education-data-centre-infrastructure-operation",
+      "providerId": "institute-of-technical-education",
+      "providerName": "Institute of Technical Education",
+      "programName": "Data Centre Infrastructure & Operation",
+      "providerType": "Technical institute",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "region": null,
+      "credentialType": "Diploma",
+      "credentialName": "Work-Study Diploma",
+      "deliveryModes": [
+        "Work-study"
+      ],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.ite.edu.sg/course-finder/work-study-diploma-in-data-centre-infrastructure-operation/",
+      "evidence": [
+        {
+          "url": "https://www.ite.edu.sg/course-finder/work-study-diploma-in-data-centre-infrastructure-operation/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "deliveryModes"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "singapore-polytechnic-sctp-data-centre-professionals",
+      "providerId": "singapore-polytechnic",
+      "providerName": "Singapore Polytechnic",
+      "programName": "SCTP Data Centre Professionals",
+      "providerType": "Polytechnic",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "region": null,
+      "credentialType": "Workforce training",
+      "credentialName": "Career transition training",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.sp.edu.sg/pace/courses/all-courses/course-details/%28sctp%29-data-centre-professionals",
+      "evidence": [
+        {
+          "url": "https://www.sp.edu.sg/pace/courses/all-courses/course-details/%28sctp%29-data-centre-professionals",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "nanyang-polytechnic-polytechnic-stms-listing-sustainable-cloud-data-centre-management",
+      "providerId": "nanyang-polytechnic-polytechnic-stms-listing",
+      "providerName": "Nanyang Polytechnic / Polytechnic STMS listing",
+      "programName": "Sustainable Cloud Data Centre Management",
+      "providerType": "Polytechnic",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "SG",
+      "countryName": "Singapore",
+      "region": null,
+      "credentialType": "Diploma",
+      "credentialName": "Specialist diploma",
+      "deliveryModes": [],
+      "duration": "300 hours over 12 months",
+      "subjects": [
+        "Sustainability",
+        "Cloud & HPC"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://stms.polite.edu.sg/student/ihlcourse/detail/c0acd1db-a879-4521-a16e-3a995f5a4c83",
+      "evidence": [
+        {
+          "url": "https://stms.polite.edu.sg/student/ihlcourse/detail/c0acd1db-a879-4521-a16e-3a995f5a4c83",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "duration"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "tafe-nsw-datacentre-academy-datacentre-technician",
+      "providerId": "tafe-nsw",
+      "providerName": "TAFE NSW",
+      "programName": "Datacentre Academy: Datacentre Technician",
+      "providerType": "Trade / vocational school",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "region": "New South Wales",
+      "credentialType": "Course",
+      "credentialName": "Short course",
+      "deliveryModes": [],
+      "duration": "16 weeks",
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.tafensw.edu.au/partnerships/datacentre-academy",
+      "evidence": [
+        {
+          "url": "https://www.tafensw.edu.au/partnerships/datacentre-academy",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "duration"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "tafe-nsw-datacentre-academy-critical-environment-technician",
+      "providerId": "tafe-nsw",
+      "providerName": "TAFE NSW",
+      "programName": "Datacentre Academy: Critical Environment Technician",
+      "providerType": "Trade / vocational school",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "region": "New South Wales",
+      "credentialType": "Course",
+      "credentialName": "Foundational course",
+      "deliveryModes": [],
+      "duration": "16 weeks",
+      "subjects": [
+        "Facilities operations",
+        "Electrical power",
+        "Cooling & mechanical"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.tafensw.edu.au/partnerships/datacentre-academy",
+      "evidence": [
+        {
+          "url": "https://www.tafensw.edu.au/partnerships/datacentre-academy",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType",
+            "duration"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "tafe-nsw-introduction-to-data-centres",
+      "providerId": "tafe-nsw",
+      "providerName": "TAFE NSW",
+      "programName": "Introduction to Data Centres",
+      "providerType": "Trade / vocational school",
+      "group": "Academic offering",
+      "relevance": "Direct data center",
+      "countryCode": "AU",
+      "countryName": "Australia",
+      "region": "New South Wales",
+      "credentialType": "Course",
+      "credentialName": "Microskill, certificate of completion",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://store.training.tafensw.edu.au/product/introduction-to-data-centres/",
+      "evidence": [
+        {
+          "url": "https://store.training.tafensw.edu.au/product/introduction-to-data-centres/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "us-department-of-labor-apprenticeship-finder",
+      "providerId": "us-department-of-labor",
+      "providerName": "US Department of Labor",
+      "programName": "Apprenticeship Finder",
+      "providerType": "Government",
+      "group": "Training & credential",
+      "relevance": "Adjacent trade",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": null,
+      "credentialType": "Opportunity directory",
+      "credentialName": "National opportunity directory",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Electrical power",
+        "Cooling & mechanical",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": "Directory, not a single enrollment.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.apprenticeship.gov/apprenticeship-job-finder",
+      "evidence": [
+        {
+          "url": "https://www.apprenticeship.gov/apprenticeship-job-finder",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "equinix-early-career-development-programs",
+      "providerId": "equinix",
+      "providerName": "Equinix",
+      "programName": "Early Career & Development Programs",
+      "providerType": "Employer",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Opportunity directory",
+      "credentialName": "Employer apprenticeship and development programs",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": "Provider portfolio, not one enrollment.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://careers.equinix.com/programs/",
+      "evidence": [
+        {
+          "url": "https://careers.equinix.com/programs/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "amazon-uk-data-centre-engineering-operations-apprenticeship",
+      "providerId": "amazon-uk",
+      "providerName": "Amazon UK",
+      "programName": "Data Centre Engineering Operations Apprenticeship",
+      "providerType": "Employer",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "region": null,
+      "credentialType": "Apprenticeship",
+      "credentialName": "Employer apprenticeship",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "Electrical power",
+        "Cooling & mechanical"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://amazonapprenticeships.co.uk/dceo",
+      "evidence": [
+        {
+          "url": "https://amazonapprenticeships.co.uk/dceo",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "amazon-uk-data-centre-operations-it",
+      "providerId": "amazon-uk",
+      "providerName": "Amazon UK",
+      "programName": "Data Centre Operations IT",
+      "providerType": "Employer",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": "GB",
+      "countryName": "United Kingdom",
+      "region": null,
+      "credentialType": "Apprenticeship",
+      "credentialName": "Employer apprenticeship",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "IT & servers",
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://amazonapprenticeships.co.uk/our-programmes/date-centre-operations-it",
+      "evidence": [
+        {
+          "url": "https://amazonapprenticeships.co.uk/our-programmes/date-centre-operations-it",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "microsoft-learn-introduction-to-datacenter",
+      "providerId": "microsoft-learn",
+      "providerName": "Microsoft Learn",
+      "programName": "Introduction to Datacenter",
+      "providerType": "Training provider",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Course",
+      "credentialName": "Foundational learning path",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": "Not a professional certification.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://learn.microsoft.com/en-us/training/paths/introduction-to-datacenter/",
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/training/paths/introduction-to-datacenter/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "aws-academy-aws-academy",
+      "providerId": "aws-academy",
+      "providerName": "AWS Academy",
+      "programName": "AWS Academy",
+      "providerType": "Training provider",
+      "group": "Training & credential",
+      "relevance": "Adjacent IT",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Course",
+      "credentialName": "Institutional training curriculum",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Cloud & HPC",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": "Institutional curriculum, not one enrollment.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://aws.amazon.com/training/awsacademy/",
+      "evidence": [
+        {
+          "url": "https://aws.amazon.com/training/awsacademy/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "dcd-academy-foundations-of-mission-critical-infrastructure",
+      "providerId": "dcd-academy",
+      "providerName": "DCD Academy",
+      "programName": "Foundations of Mission Critical Infrastructure",
+      "providerType": "Training provider",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Course",
+      "credentialName": "Technician course series and DCT certification pathway",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "Electrical power",
+        "Cooling & mechanical"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/fmci/",
+      "evidence": [
+        {
+          "url": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/fmci/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "dcd-academy-data-center-design-awareness",
+      "providerId": "dcd-academy",
+      "providerName": "DCD Academy",
+      "programName": "Data Center Design Awareness",
+      "providerType": "Training provider",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Course and exam-based certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Design & planning"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/dcda/",
+      "evidence": [
+        {
+          "url": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/dcda/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "dcd-academy-data-center-practitioner",
+      "providerId": "dcd-academy",
+      "providerName": "DCD Academy",
+      "programName": "Data Center Practitioner",
+      "providerType": "Training provider",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Professional credential",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/data-center-practitioner/",
+      "evidence": [
+        {
+          "url": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/data-center-practitioner/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "dcd-academy-data-center-specialist",
+      "providerId": "dcd-academy",
+      "providerName": "DCD Academy",
+      "programName": "Data Center Specialist",
+      "providerType": "Training provider",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Power and cooling specialization credential",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Electrical power",
+        "Cooling & mechanical"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/data-center-specialist/",
+      "evidence": [
+        {
+          "url": "https://www.datacenterdynamics.com/en/dcdacademy/all-courses-certifications/data-center-specialist/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "uptime-institute-accredited-tier-specialist",
+      "providerId": "uptime-institute",
+      "providerName": "Uptime Institute",
+      "programName": "Accredited Tier Specialist",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Direct data center",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Accreditation",
+      "credentialName": "Professional training / accreditation",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Facilities operations",
+        "Design & planning"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://uptimeinstitute.com/education/accredited-tier-specialist-ats",
+      "evidence": [
+        {
+          "url": "https://uptimeinstitute.com/education/accredited-tier-specialist-ats",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "fiber-optic-association-cfot",
+      "providerId": "fiber-optic-association",
+      "providerName": "Fiber Optic Association",
+      "programName": "CFOT",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent trade",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Certified Fiber Optic Technician",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Networking & fiber"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.thefoa.org/cfot.htm",
+      "evidence": [
+        {
+          "url": "https://www.thefoa.org/cfot.htm",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "bicsi-installer-2-optical-fiber",
+      "providerId": "bicsi",
+      "providerName": "BICSI",
+      "programName": "Installer 2, Optical Fiber",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent trade",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Optical fiber certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Networking & fiber"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.bicsi.org/certifications/certification-types/cabling-installation/bicsi-installer-2-optical-fiber-certification",
+      "evidence": [
+        {
+          "url": "https://www.bicsi.org/certifications/certification-types/cabling-installation/bicsi-installer-2-optical-fiber-certification",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "bicsi-technician",
+      "providerId": "bicsi",
+      "providerName": "BICSI",
+      "programName": "Technician",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent trade",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Cabling certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Networking & fiber"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.bicsi.org/certifications/certification-types/cabling-installation/bicsi-technician-tech-certification/",
+      "evidence": [
+        {
+          "url": "https://www.bicsi.org/certifications/certification-types/cabling-installation/bicsi-technician-tech-certification/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "cisco-ccna",
+      "providerId": "cisco",
+      "providerName": "Cisco",
+      "programName": "CCNA",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent IT",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Networking certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Networking & fiber"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+      "evidence": [
+        {
+          "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "linux-foundation-lfcs",
+      "providerId": "linux-foundation",
+      "providerName": "Linux Foundation",
+      "programName": "LFCS",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent IT",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Linux systems administration certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "IT & servers",
+        "Cloud & HPC"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
+      "evidence": [
+        {
+          "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "nvidia-nca-aiio",
+      "providerId": "nvidia",
+      "providerName": "NVIDIA",
+      "programName": "NCA-AIIO",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent IT",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Foundational AI infrastructure certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "AI infrastructure",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/",
+      "evidence": [
+        {
+          "url": "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "nvidia-ncp-aio",
+      "providerId": "nvidia",
+      "providerName": "NVIDIA",
+      "programName": "NCP-AIO",
+      "providerType": "Certifier",
+      "group": "Training & credential",
+      "relevance": "Adjacent IT",
+      "countryCode": null,
+      "countryName": null,
+      "region": null,
+      "credentialType": "Certification",
+      "credentialName": "Professional AI operations certification",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "AI infrastructure",
+        "IT & servers"
+      ],
+      "cost": null,
+      "admissions": null,
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.nvidia.com/en-us/learn/certification/ai-operations-professional/",
+      "evidence": [
+        {
+          "url": "https://www.nvidia.com/en-us/learn/certification/ai-operations-professional/",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    },
+    {
+      "programId": "us-epa-section-608-technician-certification",
+      "providerId": "us-epa",
+      "providerName": "US EPA",
+      "programName": "Section 608 Technician Certification",
+      "providerType": "Government",
+      "group": "Training & credential",
+      "relevance": "Adjacent trade",
+      "countryCode": "US",
+      "countryName": "United States",
+      "region": null,
+      "credentialType": "Regulated credential",
+      "credentialName": "US-specific regulated refrigerant credential",
+      "deliveryModes": [],
+      "duration": null,
+      "subjects": [
+        "Cooling & mechanical"
+      ],
+      "cost": null,
+      "admissions": "US-specific regulatory requirements apply.",
+      "enrollmentStatus": "unknown",
+      "providerUrl": "https://www.epa.gov/section608/section-608-technician-certification",
+      "evidence": [
+        {
+          "url": "https://www.epa.gov/section608/section-608-technician-certification",
+          "sourceType": "official_program",
+          "supports": [
+            "providerName",
+            "programName",
+            "credentialType"
+          ],
+          "checkedAt": "2026-12-31"
+        }
+      ],
+      "verificationStatus": "official_program_found",
+      "lastReviewedAt": "2026-12-31"
+    }
+  ],
+  "pathways": [
+    {
+      "id": "technician",
+      "title": "Data center technician",
+      "tag": "IT & servers",
+      "icon": "rack",
+      "summary": "Learn the everyday vocabulary of IT equipment and mission-critical operations.",
+      "steps": [
+        "Server hardware, inventory and support",
+        "Operating system and monitoring fundamentals",
+        "Document maintenance and escalation concepts"
+      ],
+      "exercise": "Build a simulated rack inventory and explain your component choices."
+    },
+    {
+      "id": "facilities",
+      "title": "Critical facilities technician",
+      "tag": "Facilities operations",
+      "icon": "facility",
+      "summary": "Understand how building systems support reliable computing.",
+      "steps": [
+        "Electrical and mechanical fundamentals",
+        "Controls, reliability concepts and workplace safety",
+        "Interpret facility monitoring and documentation"
+      ],
+      "exercise": "Compare two clearly modeled redundancy scenarios."
+    },
+    {
+      "id": "electrical",
+      "title": "Electrical technician",
+      "tag": "Electrical power",
+      "icon": "power",
+      "summary": "Explore supervised trade education and electrical fundamentals.",
+      "steps": [
+        "Electrical units and schematic literacy",
+        "Power distribution concepts and supervised training",
+        "Learn about applicable local qualifications"
+      ],
+      "exercise": "Interpret a conceptual electrical schematic; no live equipment work."
+    },
+    {
+      "id": "cooling",
+      "title": "HVAC & cooling technician",
+      "tag": "Cooling & mechanical",
+      "icon": "cooling",
+      "summary": "Explore thermal management, refrigeration and mechanical education.",
+      "steps": [
+        "Heat transfer and mechanical fundamentals",
+        "Cooling system concepts and efficiency metrics",
+        "Review local training and regulated credentials"
+      ],
+      "exercise": "Compare modeled cooling loads using transparent assumptions."
+    },
+    {
+      "id": "fiber",
+      "title": "Fiber & cabling technician",
+      "tag": "Networking & fiber",
+      "icon": "fiber",
+      "summary": "Understand how data moves and how cabling work is documented.",
+      "steps": [
+        "Fiber and copper communications fundamentals",
+        "Installation standards and testing concepts",
+        "Labeling, documentation and supervised practical training"
+      ],
+      "exercise": "Create a simulated cabling inventory and explanatory diagram."
+    },
+    {
+      "id": "network",
+      "title": "Network engineer",
+      "tag": "Networking & fiber",
+      "icon": "network",
+      "summary": "Study the connections between computers, services and facilities.",
+      "steps": [
+        "Networking terminology and protocols",
+        "Routing, switching and reliability concepts",
+        "Documentation, change control and automation introduction"
+      ],
+      "exercise": "Describe a hypothetical local lab topology and its assumptions."
+    },
+    {
+      "id": "ai",
+      "title": "AI infrastructure technician",
+      "tag": "AI infrastructure",
+      "icon": "chip",
+      "summary": "Explore accelerator systems, memory, storage and Linux operations.",
+      "steps": [
+        "Compute, storage and operating system basics",
+        "GPU and cluster concepts, workload roles",
+        "Modeled resource use and monitoring fundamentals"
+      ],
+      "exercise": "Compare illustrative accelerator choices and modeled resource needs."
+    },
+    {
+      "id": "design",
+      "title": "Engineering designer",
+      "tag": "Design & planning",
+      "icon": "design",
+      "summary": "Broaden your engineering foundation and understand early project trade-offs.",
+      "steps": [
+        "Electrical, mechanical or civil engineering education",
+        "Engineering drawings, units and project documentation",
+        "Scenario comparison and assumptions review"
+      ],
+      "exercise": "Prepare a fictional campus decision dossier with source notes."
+    },
+    {
+      "id": "sustain",
+      "title": "Sustainability specialist",
+      "tag": "Sustainability",
+      "icon": "leaf",
+      "summary": "Explore energy, water and environmental evidence in digital infrastructure.",
+      "steps": [
+        "Energy and water units; efficiency definitions",
+        "Grid and cooling context; evidence boundaries",
+        "Compare scenarios without unsupported conclusions"
+      ],
+      "exercise": "Evaluate a clearly labeled synthetic energy scenario."
+    }
+  ],
+  "coverageGaps": [
+    "More verified records in the rest of the United States and mainland Europe.",
+    "India, Japan, South Korea, Africa, Latin America and the Middle East.",
+    "Institution-specific application windows, costs, prerequisites and local apprenticeship vacancies."
+  ],
+  "relations": [
+    {
+      "label": "Careers guide",
+      "url": "https://odcmatrix.com/careers.html",
+      "note": "Existing educational role overview"
+    },
+    {
+      "label": "Careers Board",
+      "url": "https://odcmatrix.com/jobs/",
+      "note": "Existing public employer job board"
+    },
+    {
+      "label": "Career Paths",
+      "url": "https://odcmatrix.com/careers/radar",
+      "note": "Existing skills-based career explorer"
+    },
+    {
+      "label": "Component catalog",
+      "url": "https://odcmatrix.com/tech/catalog",
+      "note": "Existing technical glossary/catalog"
+    },
+    {
+      "label": "Studio",
+      "url": "https://odcmatrix.com/studio/",
+      "note": "Existing simulated engineering learning tools"
+    }
+  ]
+}

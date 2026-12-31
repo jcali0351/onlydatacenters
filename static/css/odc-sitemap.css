@@ -73,3 +73,41 @@ html[data-theme="light"] .sm,html[data-odc-theme="light"] .sm{--sm-bg:#edf3f7;--
 @media(max-width:900px){.sm-branches{grid-template-columns:repeat(3,minmax(0,1fr))}.sm-wires{display:none}.sm-root{margin-bottom:16px}.sm-results{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-core-banks{grid-template-columns:1fr}}
 @media(max-width:560px){.sm-metrics{grid-template-columns:1fr 1fr}.sm-metrics div:last-child{grid-column:1/-1}.sm-network{padding:14px}.sm-branches{grid-template-columns:1fr 1fr}.sm-wires{display:none}.sm-root{margin-bottom:16px}.sm-branches .sm-node:last-child{grid-column:1/-1}.sm-search-row{grid-template-columns:minmax(0,1fr) auto}.sm-search-row input{grid-column:1/-1}.sm-search-row button{width:100%}.sm-filterbar{display:grid;grid-template-columns:1fr}.sm-filterbar label{justify-content:space-between}.sm-results,.sm-core-grid{grid-template-columns:1fr}.sm-core-banks{grid-template-columns:1fr 1fr}.sm-core-bank a{min-height:44px}.sm-footer{padding-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.sm *{scroll-behavior:auto!important}}
+
+/* The site map has a standalone shell. Leave the interactive map nodes alone. */
+@media screen {
+  main#sm-main.sm {
+    --odc-button-fill:#00C7F6;
+    --odc-button-fg:#07111F;
+    --odc-button-outline:#00C7F6;
+  }
+  html:is([data-theme="light"],[data-odc-theme="light"]) main#sm-main.sm {
+    --odc-button-outline:#005B74;
+    --odc-button-gap:white;
+  }
+  main#sm-main.sm :is(.sm-hero-links a.sm-primary,#sm-search button[type="submit"],
+      button#sm-more,button#sm-clear,#sm-core-actions button[data-core]) {
+    --action-over:color-mix(in srgb,var(--odc-button-outline) 10%,transparent);
+    --action-down:color-mix(in srgb,var(--odc-button-outline) 18%,transparent);
+    background:transparent;
+    color:var(--odc-button-outline);
+    border-color:var(--odc-button-outline);
+    &:where(.sm-primary,[type="submit"],#sm-more) {
+      --action-over:#54DFFF;
+      --action-down:#00ACD6;
+      background:var(--odc-button-fill);
+      color:var(--odc-button-fg);
+      box-shadow:inset 0 0 0 1px var(--odc-button-outline);
+    }
+    @media (hover:hover) {
+      &:hover:not(:disabled) { background:var(--action-over); }
+    }
+    &:active:not(:disabled) { background:var(--action-down); box-shadow:inset 0 0 0 2px currentColor; }
+    &:focus-visible {
+      outline:3px solid var(--odc-button-outline);
+      outline-offset:3px;
+      box-shadow:0 0 0 3px var(--odc-button-gap,var(--odc-button-fg));
+    }
+    &:disabled { background:#24394B; border-color:#7995A9; color:#D0DFEC; box-shadow:none; }
+  }
+}

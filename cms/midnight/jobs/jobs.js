@@ -7,6 +7,22 @@
   const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const date=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
   const money=new Intl.NumberFormat('en-US',{maximumFractionDigits:0,style:'currency',currency:'USD'});
+  const marks=new Map(Array.from(document.querySelectorAll('.cb-boards a[data-employer]'),
+    link=>[link.dataset.employer,link.dataset.logo]));
+  function badge(name){
+    const initials=name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+    const mark=make('span',initials);
+    mark.className='cb-badge';
+    mark.setAttribute('aria-hidden','true');
+    const url=marks.get(name);
+    if(url){
+      const image=new Image(36,36);
+      image.alt='';image.loading='lazy';image.decoding='async';
+      image.addEventListener('error',()=>image.remove(),{once:true});
+      image.src=url;mark.append(image);
+    }
+    return mark;
+  }
   let jobs=[],filtered=[],limit=0;
   function count(el,n){el.textContent=String(n)}
   function plot(checked){
@@ -37,6 +53,7 @@
       a.className='cb-row';
       a.href=j.url;a.rel='noopener noreferrer';a.target='_blank';
       const main=make('span'), where=make('span',j.location);
+      if(marks.size)main.append(badge(j.employer));
       main.append(make('strong',j.title),make('span',j.employer));
       if(j.usd)main.append(make('span',j.usd.map(x=>money.format(x)).join(' – ')+' USD / year'));
       where.append(make('small',j.group));

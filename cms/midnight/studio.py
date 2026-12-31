@@ -211,6 +211,10 @@ page('arcade.html',"""<!doctype html>
 ramp=cms/"rampage"
 put("rampage.js",read(ramp/"rampage.js"))
 put("rampage.css",read(ramp/"rampage.css"))
+# The Colossus, the optional fourth mode. Tests, notes and the old test page stay out of the site.
+for path in sorted((ramp/"rehearsal").rglob("*")):
+    if path.suffix in {".js",".css"}:
+        put("rehearsal/"+path.relative_to(ramp/"rehearsal").as_posix(),path.read_bytes())
 page("rampage.html",re.sub(r'<meta name="claude:search"[^>]*>\s*',"",read(ramp/"rampage.html")),
     "Drive a bulldozer through a fully destructible town or defend a data center in a first-person action game.")
 

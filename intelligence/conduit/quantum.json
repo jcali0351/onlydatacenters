@@ -1,0 +1,829 @@
+{
+  "reviewed": "2026-12-31",
+  "original": {
+    "bytes": 112472,
+    "sha": "2738f602eff40a116143d99c36f684ec6910cba7c68021f8322c94711872b56a"
+  },
+  "records": [
+    {
+      "id": "hw-ibm-quantum",
+      "name": "IBM Quantum",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Superconducting circuits",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "Heron",
+      "summary": "IBM\u2019s Heron processors link fixed-frequency superconducting qubits through adjustable couplers.",
+      "evidence": "Supplier",
+      "url": "https://www.ibm.com/quantum/hardware"
+    },
+    {
+      "id": "hw-google-quantum-ai",
+      "name": "Google Quantum AI",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Superconducting circuits",
+      "model": "Gate circuit",
+      "stage": "Research",
+      "example": "Willow",
+      "summary": "Google uses Willow to study how encoded quantum memories respond to errors as the code grows.",
+      "evidence": "Supplier",
+      "url": "https://quantumai.google/quantumcomputer"
+    },
+    {
+      "id": "hw-rigetti",
+      "name": "Rigetti Computing",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Superconducting circuits",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "Cepheus",
+      "summary": "Rigetti describes how it combines small superconducting chips into a single processor.",
+      "evidence": "Supplier",
+      "url": "https://www.rigetti.com/news/rigetti-announces-general-availability-of-108-qubit-system"
+    },
+    {
+      "id": "hw-iqm",
+      "name": "IQM Quantum Computers",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "Finland",
+      "focus": "Superconducting circuits",
+      "model": "Gate circuit",
+      "stage": "Integration project",
+      "example": "Radiance",
+      "summary": "IQM describes a plan to integrate a superconducting system with computing resources at Oak Ridge.",
+      "evidence": "Supplier",
+      "url": "https://iqm.tech/press-releases/iqm-to-integrate-quantum-computer-into-oak-ridge-national-laboratorys-hpc-systems/"
+    },
+    {
+      "id": "hw-oqc",
+      "name": "Oxford Quantum Circuits (OQC)",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "United Kingdom",
+      "focus": "Superconducting circuits",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "Toshiko",
+      "summary": "Oxford Quantum Circuits routes control connections out of the plane of its chip. Its Coaxmon design uses superconducting circuits.",
+      "evidence": "Supplier",
+      "url": "https://oqc.tech/tech/devices/"
+    },
+    {
+      "id": "hw-alice-and-bob",
+      "name": "Alice & Bob",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "France",
+      "focus": "Superconducting circuits",
+      "model": "Gate circuit",
+      "stage": "Research",
+      "example": "Boson 4",
+      "summary": "Alice & Bob studies a superconducting cat qubit designed to suppress bit flips. Phase errors present a separate challenge.",
+      "evidence": "Supplier",
+      "url": "https://alice-bob.com/products/quantum-cloud-felis/boson-4/"
+    },
+    {
+      "id": "hw-quantinuum",
+      "name": "Quantinuum",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States / United Kingdom",
+      "focus": "Trapped ions",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "Helios",
+      "summary": "The system moves ions between groups so that selected qubits can interact.",
+      "evidence": "Supplier",
+      "url": "https://www.quantinuum.com/products-solutions/quantinuum-systems"
+    },
+    {
+      "id": "hw-ionq",
+      "name": "IonQ",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Trapped ions",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "Forte",
+      "summary": "Forte uses lasers to control the quantum states of individual trapped ions.",
+      "evidence": "Supplier",
+      "url": "https://www.ionq.com/quantum-systems/forte"
+    },
+    {
+      "id": "hw-aqt",
+      "name": "Alpine Quantum Technologies (AQT)",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "Austria",
+      "focus": "Trapped ions",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "PINE Q1",
+      "summary": "AQT packages trapped-ion computing equipment in a rack format.",
+      "evidence": "Supplier",
+      "url": "https://www.aqt.eu/about/"
+    },
+    {
+      "id": "hw-quera",
+      "name": "QuEra Computing",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Neutral atoms",
+      "model": "Analog simulation",
+      "stage": "Cloud device",
+      "example": "Aquila",
+      "summary": "Researchers arrange neutral atoms and program their interactions to simulate a physical system.",
+      "evidence": "Supplier",
+      "url": "https://www.quera.com/aquila"
+    },
+    {
+      "id": "hw-atom-computing",
+      "name": "Atom Computing",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Neutral atoms",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "AC1000",
+      "summary": "Focused laser light holds an array of neutral atoms that store quantum information.",
+      "evidence": "Supplier",
+      "url": "https://atom-computing.com/quantum-computing-technology/"
+    },
+    {
+      "id": "hw-pasqal",
+      "name": "Pasqal",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "France",
+      "focus": "Neutral atoms",
+      "model": "Analog simulation",
+      "stage": "Processor family",
+      "example": "FRESNEL",
+      "summary": "Optical tweezers position rubidium atoms. Laser pulses then control how the atoms interact.",
+      "evidence": "Supplier",
+      "url": "https://docs.pasqal.com/qpu-emulators/qpus/"
+    },
+    {
+      "id": "hw-infleqtion",
+      "name": "Infleqtion",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Neutral atoms",
+      "model": "Gate circuit",
+      "stage": "Processor family",
+      "example": "Sqale",
+      "summary": "Infleqtion develops a neutral-atom computer alongside separate sensing and timing products.",
+      "evidence": "Supplier",
+      "url": "https://infleqtion.com/about/"
+    },
+    {
+      "id": "hw-psiquantum",
+      "name": "PsiQuantum",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Photonics",
+      "model": "Photonic processing",
+      "stage": "Component",
+      "example": "Omega",
+      "summary": "PsiQuantum describes a silicon photonics chipset for a proposed modular computer.",
+      "evidence": "Supplier",
+      "url": "https://www.psiquantum.com/about/"
+    },
+    {
+      "id": "hw-xanadu",
+      "name": "Xanadu",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "Canada",
+      "focus": "Photonics",
+      "model": "Photonic processing",
+      "stage": "Research",
+      "example": "Aurora",
+      "summary": "Xanadu demonstrates how photonic modules can connect to one another through an optical network.",
+      "evidence": "Supplier",
+      "url": "https://www.xanadu.ai/products/aurora/"
+    },
+    {
+      "id": "hw-quandela",
+      "name": "Quandela",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "France",
+      "focus": "Photonics",
+      "model": "Photonic processing",
+      "stage": "Processor family",
+      "example": "MosaiQ",
+      "summary": "Quantum dots generate individual photons for a programmable optical circuit.",
+      "evidence": "Supplier",
+      "url": "https://www.quandela.com/products-and-services/mosaiq/"
+    },
+    {
+      "id": "hw-orca-computing",
+      "name": "ORCA Computing",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "United Kingdom",
+      "focus": "Photonics",
+      "model": "Photonic processing",
+      "stage": "Research",
+      "example": "PT series",
+      "summary": "ORCA describes experiments that combine its photonic processor with classical computation.",
+      "evidence": "Supplier",
+      "url": "https://orcacomputing.com/pt-series/"
+    },
+    {
+      "id": "hw-intel-quantum",
+      "name": "Intel Quantum",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Semiconductor spin",
+      "model": "Gate circuit",
+      "stage": "Research",
+      "example": "Tunnel Falls",
+      "summary": "Intel supplied researchers with a silicon chip for experiments on electron spin qubits.",
+      "evidence": "Supplier",
+      "url": "https://newsroom.intel.com/new-technologies/quantum-computing-chip-to-advance-research"
+    },
+    {
+      "id": "hw-diraq",
+      "name": "Diraq",
+      "kind": "Hardware",
+      "region": "Asia-Pacific",
+      "place": "Australia",
+      "focus": "Semiconductor spin",
+      "model": "Device research",
+      "stage": "Research",
+      "example": "Silicon MOS array",
+      "summary": "Diraq and imec report controlling and reading out spin qubits in a silicon array.",
+      "evidence": "Supplier",
+      "url": "https://www.diraq.com/newsdesk/diraq-demonstrates-scaled-silicon-based-qubit-array-produced-with-industry-standard-manufacturing-techniquesnbsp"
+    },
+    {
+      "id": "hw-quantum-motion",
+      "name": "Quantum Motion",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "United Kingdom",
+      "focus": "Semiconductor spin",
+      "model": "Gate circuit",
+      "stage": "Research",
+      "example": "Silicon CMOS system",
+      "summary": "Quantum Motion reports delivering a silicon system to the UK National Quantum Computing Centre.",
+      "evidence": "Supplier",
+      "url": "https://quantummotion.com/quantum-motion-delivers-the-industrys-first-full-stack-silicon-cmos-quantum-computer/"
+    },
+    {
+      "id": "hw-equal1",
+      "name": "Equal1",
+      "kind": "Hardware",
+      "region": "Europe",
+      "place": "Ireland",
+      "focus": "Semiconductor spin",
+      "model": "Gate circuit",
+      "stage": "Integration project",
+      "example": "Bell-1",
+      "summary": "Equal1 describes a rack system combining silicon spin qubits with classical electronics.",
+      "evidence": "Supplier",
+      "url": "https://www.equal1.com/insights/equal1-launches-bell-1-the-first-quantum-system-purpose-built-for-the-hpc-era"
+    },
+    {
+      "id": "hw-sqc",
+      "name": "Silicon Quantum Computing (SQC)",
+      "kind": "Hardware",
+      "region": "Asia-Pacific",
+      "place": "Australia",
+      "focus": "Semiconductor spin",
+      "model": "Analog simulation",
+      "stage": "Research",
+      "example": "Atomic-scale simulation",
+      "summary": "The team arranged phosphorus atoms in silicon to model the electronic behavior of a molecular chain.",
+      "evidence": "Supplier",
+      "url": "https://sqc.com/news/silicon-quantum-computing-announces-the-worlds-first-integrated-circuit-manufactured-at-the-atomic-scale"
+    },
+    {
+      "id": "hw-microsoft-quantum",
+      "name": "Microsoft Quantum",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Topological research",
+      "model": "Device research",
+      "stage": "Research",
+      "example": "Parity measurement",
+      "summary": "A study reports parity measurements in semiconductor\u2013superconductor devices. That result alone does not establish a protected topological qubit.",
+      "evidence": "Peer-reviewed study",
+      "url": "https://www.nature.com/articles/s41586-024-08445-2"
+    },
+    {
+      "id": "hw-dwave",
+      "name": "D-Wave Quantum",
+      "kind": "Hardware",
+      "region": "North America",
+      "place": "Canada",
+      "focus": "Quantum annealing",
+      "model": "Annealing",
+      "stage": "Processor family",
+      "example": "Advantage2",
+      "summary": "D-Wave uses superconducting circuits to explore low-energy configurations of an optimization problem.",
+      "evidence": "Supplier",
+      "url": "https://www.dwavequantum.com/products/systems/annealing-quantum-system"
+    },
+    {
+      "id": "cloud-amazon-braket",
+      "name": "Amazon Braket (AWS)",
+      "kind": "Cloud & software",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Multiple platforms",
+      "model": "Multiple backends",
+      "stage": "Cloud access",
+      "example": "Braket devices",
+      "summary": "The AWS device guide separates physical processors such as Aquila from classical simulators such as SV1.",
+      "evidence": "Supplier",
+      "url": "https://docs.aws.amazon.com/braket/latest/developerguide/braket-devices.html"
+    },
+    {
+      "id": "cloud-nvidia-cuda-q",
+      "name": "NVIDIA CUDA-Q",
+      "kind": "Cloud & software",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Multiple platforms",
+      "model": "Multiple backends",
+      "stage": "Software",
+      "example": "CUDA-Q",
+      "summary": "A programming platform connects classical code to quantum simulators and supported processors.",
+      "evidence": "Supplier",
+      "url": "https://developer.nvidia.com/blog/introducing-cuda-quantum-the-platform-for-hybrid-quantum-classical-computing/"
+    },
+    {
+      "id": "cloud-qbraid",
+      "name": "qBraid",
+      "kind": "Cloud & software",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Multiple platforms",
+      "model": "Multiple backends",
+      "stage": "Cloud access",
+      "example": "qBraid Lab",
+      "summary": "This browser workspace brings classical processors, GPUs and quantum resources into the same development environment.",
+      "evidence": "Supplier",
+      "url": "https://docs.qbraid.com/v2/lab/user-guide/overview"
+    },
+    {
+      "id": "cloud-classiq",
+      "name": "Classiq",
+      "kind": "Cloud & software",
+      "region": "Middle East",
+      "place": "Israel",
+      "focus": "Multiple platforms",
+      "model": "Gate circuit",
+      "stage": "Software",
+      "example": "Qmod",
+      "summary": "Classiq\u2019s synthesis tools turn a program expressed as a high-level model into a quantum circuit.",
+      "evidence": "Supplier",
+      "url": "https://www.classiq.io/classiq-research"
+    },
+    {
+      "id": "cloud-strangeworks",
+      "name": "Strangeworks",
+      "kind": "Cloud & software",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Multiple platforms",
+      "model": "Multiple backends",
+      "stage": "Cloud access",
+      "example": "Strangeworks Compute",
+      "summary": "The platform lists classical and quantum resources. Check which processor runs a particular workload.",
+      "evidence": "Supplier",
+      "url": "https://strangeworks.com/technology/compute"
+    },
+    {
+      "id": "en-bluefors",
+      "name": "Bluefors",
+      "kind": "Enabling technology",
+      "region": "Europe",
+      "place": "Finland",
+      "focus": "Supporting equipment",
+      "model": "Cooling",
+      "stage": "Component",
+      "example": "LD system",
+      "summary": "Bluefors builds dilution refrigerators for experiments that require very low temperatures.",
+      "evidence": "Supplier",
+      "url": "https://bluefors.com/products/dilution-refrigerator-measurement-systems/ld-dilution-refrigerator-measurement-system/"
+    },
+    {
+      "id": "en-oxford-instruments",
+      "name": "Quantum Design Oxford",
+      "kind": "Enabling technology",
+      "region": "Europe",
+      "place": "United Kingdom",
+      "focus": "Supporting equipment",
+      "model": "Cooling",
+      "stage": "Component",
+      "example": "Cryogenic equipment",
+      "summary": "Formerly Oxford Instruments NanoScience, this business supplies cryostats, dilution refrigerators and magnets.",
+      "evidence": "Supplier",
+      "url": "https://qd-oxford.com/"
+    },
+    {
+      "id": "en-maybell-quantum",
+      "name": "Maybell Quantum Industries",
+      "kind": "Enabling technology",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Supporting equipment",
+      "model": "Cooling",
+      "stage": "Component",
+      "example": "Cryogenic wiring",
+      "summary": "Maybell supplies cold stages and wiring that carry signals between an experiment and its electronics.",
+      "evidence": "Supplier",
+      "url": "https://www.maybellquantum.com/"
+    },
+    {
+      "id": "en-zurich-instruments",
+      "name": "Zurich Instruments",
+      "kind": "Enabling technology",
+      "region": "Europe",
+      "place": "Switzerland",
+      "focus": "Supporting equipment",
+      "model": "Control & readout",
+      "stage": "Component",
+      "example": "QCCS",
+      "summary": "This stack coordinates control signals, measurements and feedback with LabOne Q software.",
+      "evidence": "Supplier",
+      "url": "https://www.zhinst.com/en/quantum-computing-systems/qccs/"
+    },
+    {
+      "id": "en-quantum-machines",
+      "name": "Quantum Machines",
+      "kind": "Enabling technology",
+      "region": "Middle East",
+      "place": "Israel",
+      "focus": "Supporting equipment",
+      "model": "Control & readout",
+      "stage": "Component",
+      "example": "OPX+",
+      "summary": "The controller processes measurements while coordinating pulses in a quantum experiment.",
+      "evidence": "Supplier",
+      "url": "https://www.quantum-machines.co/products/opx/"
+    },
+    {
+      "id": "en-qblox",
+      "name": "Qblox",
+      "kind": "Enabling technology",
+      "region": "Europe",
+      "place": "Netherlands",
+      "focus": "Supporting equipment",
+      "model": "Control & readout",
+      "stage": "Component",
+      "example": "Cluster",
+      "summary": "Modular electronics generate signals and capture measurements for quantum experiments.",
+      "evidence": "Supplier",
+      "url": "https://qblox.com/products/cluster"
+    },
+    {
+      "id": "en-keysight",
+      "name": "Keysight Technologies",
+      "kind": "Enabling technology",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Supporting equipment",
+      "model": "Control & readout",
+      "stage": "Component",
+      "example": "Quantum design and test",
+      "summary": "Test instruments help researchers generate qubit control signals and characterize the response.",
+      "evidence": "Supplier",
+      "url": "https://www.keysight.com/us/en/products/quantum-design-and-test.html"
+    },
+    {
+      "id": "en-riverlane",
+      "name": "Riverlane",
+      "kind": "Enabling technology",
+      "region": "Europe",
+      "place": "United Kingdom",
+      "focus": "Supporting equipment",
+      "model": "Error correction",
+      "stage": "Component",
+      "example": "Error decoding",
+      "summary": "Riverlane develops classical decoders to infer likely errors from measured check results.",
+      "evidence": "Supplier",
+      "url": "https://www.riverlane.com/quantum-error-correction-stack/quantum-error-decoding"
+    },
+    {
+      "id": "en-toptica",
+      "name": "TOPTICA Photonics",
+      "kind": "Enabling technology",
+      "region": "Europe",
+      "place": "Germany",
+      "focus": "Supporting equipment",
+      "model": "Control & readout",
+      "stage": "Component",
+      "example": "Laser systems",
+      "summary": "TOPTICA supplies lasers and optical instruments for experiments with ions and neutral atoms.",
+      "evidence": "Supplier",
+      "url": "https://www.toptica.com/applications/quantum-computing-and-simulation"
+    },
+    {
+      "id": "res-nist",
+      "name": "NIST Quantum Science",
+      "kind": "Research",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Research program",
+      "model": "Gate circuit",
+      "stage": "Research",
+      "example": "Trapped-ion experiments",
+      "summary": "One NIST program studies how researchers can control and measure individual ions.",
+      "evidence": "Institution",
+      "url": "https://www.nist.gov/programs-projects/quantum-computing-trapped-ions"
+    },
+    {
+      "id": "res-mit-cqe",
+      "name": "MIT Center for Quantum Engineering (MIT-CQE)",
+      "kind": "Research",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Research program",
+      "model": "Control & readout",
+      "stage": "Research",
+      "example": "Quantum engineering",
+      "summary": "The center brings together work on precision measurement, control and quantum engineering education.",
+      "evidence": "Institution",
+      "url": "https://cqe.mit.edu/"
+    },
+    {
+      "id": "res-caltech-iqim",
+      "name": "Caltech IQIM",
+      "kind": "Research",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Research program",
+      "model": "Interdisciplinary",
+      "stage": "Research",
+      "example": "Quantum matter",
+      "summary": "IQIM connects researchers studying quantum information, measurement and the behavior of matter.",
+      "evidence": "Institution",
+      "url": "https://iqim.caltech.edu/about-iqim/"
+    },
+    {
+      "id": "res-qutech",
+      "name": "QuTech",
+      "kind": "Research",
+      "region": "Europe",
+      "place": "Netherlands",
+      "focus": "Research program",
+      "model": "Interdisciplinary",
+      "stage": "Research",
+      "example": "Qubit engineering",
+      "summary": "The Delft institute studies qubit technologies alongside the electronics and software that operate them.",
+      "evidence": "Institution",
+      "url": "https://qutech.nl/about-us/our-organisation/"
+    },
+    {
+      "id": "res-juelich-juniq",
+      "name": "Forschungszentrum J\u00fclich (JUNIQ)",
+      "kind": "Research",
+      "region": "Europe",
+      "place": "Germany",
+      "focus": "Research program",
+      "model": "Multiple backends",
+      "stage": "Research allocation",
+      "example": "JUNIQ",
+      "summary": "J\u00fclich provides access to quantum computers and emulators through a research allocation process.",
+      "evidence": "Institution",
+      "url": "https://www.fz-juelich.de/en/jsc/systems/quantum-computing/juniq-facility/juniq-systems"
+    },
+    {
+      "id": "res-riken-rqc",
+      "name": "RIKEN Center for Quantum Computing (RQC)",
+      "kind": "Research",
+      "region": "Asia-Pacific",
+      "place": "Japan",
+      "focus": "Research program",
+      "model": "Interdisciplinary",
+      "stage": "Research",
+      "example": "RIKEN RQC",
+      "summary": "Teams at the center investigate multiple approaches, including superconducting circuits and optical computing.",
+      "evidence": "Institution",
+      "url": "https://www.riken.jp/en/research/labs/rqc/"
+    },
+    {
+      "id": "res-aist-gquat",
+      "name": "AIST G-QuAT",
+      "kind": "Research",
+      "region": "Asia-Pacific",
+      "place": "Japan",
+      "focus": "Research program",
+      "model": "Device research",
+      "stage": "Research",
+      "example": "Qubed",
+      "summary": "Researchers characterize materials and components, including their optical and thermal properties.",
+      "evidence": "Institution",
+      "url": "https://unit.aist.go.jp/g-quat/HowToUse/en/qubed/index.html"
+    },
+    {
+      "id": "res-eth-zurich",
+      "name": "ETH Z\u00fcrich Quantum Center",
+      "kind": "Research",
+      "region": "Europe",
+      "place": "Switzerland",
+      "focus": "Research program",
+      "model": "Interdisciplinary",
+      "stage": "Research",
+      "example": "Quantum Center",
+      "summary": "The center connects research groups in physics, engineering and computer science at ETH Zurich.",
+      "evidence": "Institution",
+      "url": "https://ethambassadors.ethz.ch/2025/11/25/strengthening-global-quantum-connections-india-and-eth-zurich-join-forces/"
+    },
+    {
+      "id": "res-ornl-qsc",
+      "name": "Quantum Science Center at ORNL",
+      "kind": "Research",
+      "region": "North America",
+      "place": "United States",
+      "focus": "Research program",
+      "model": "Interdisciplinary",
+      "stage": "Research",
+      "example": "Quantum Science Center",
+      "summary": "Researchers at this multi-institution center study how to combine quantum computing with high-performance computing.",
+      "evidence": "Institution",
+      "url": "https://www.ornl.gov/news/ornl-partners-secure-125m-renewal-quantum-science-center"
+    }
+  ],
+  "references": [
+    [
+      "States and measurement",
+      "IBM Quantum Learning",
+      "https://quantum.cloud.ibm.com/learning/en/courses/use-a-qc-today/quantum-mechanics-basics"
+    ],
+    [
+      "Error detection",
+      "IBM Quantum Learning",
+      "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-i"
+    ],
+    [
+      "Decoding and code families",
+      "IBM Quantum Learning",
+      "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-correction-ii"
+    ],
+    [
+      "Surface code memory experiment",
+      "Nature \u00b7 peer-reviewed",
+      "https://www.nature.com/articles/s41586-024-08449-y"
+    ],
+    [
+      "Dilution refrigeration stages",
+      "Bluefors",
+      "https://bluefors.com/stories/components-of-the-dilution-refrigerator-measurement-system/"
+    ],
+    [
+      "Annealing objectives",
+      "D-Wave",
+      "https://docs.dwavequantum.com/en/latest/quantum_research/qubo_ising.html"
+    ],
+    [
+      "Rydberg interactions",
+      "Pasqal",
+      "https://docs.pasqal.com/pulser/v1.8.0/register/"
+    ],
+    [
+      "Ion trap zones",
+      "Quantinuum",
+      "https://www.quantinuum.com/glossary-item/zones"
+    ],
+    [
+      "Single-photon detectors",
+      "NIST",
+      "https://www.nist.gov/noac/technology/quantum-optics-and-radiometry/superconductive-nanowire-single-photon-detectors"
+    ]
+  ],
+  "related": [
+    "/learn-cooling.html",
+    "/learn-power.html",
+    "/chips.html",
+    "/learn-chips.html",
+    "/compute.html",
+    "/calculators.html",
+    "/glossary.html",
+    "/directory.html"
+  ],
+  "terms": [
+    [
+      "Physical qubit",
+      "A controllable quantum system with two states used to encode information. A circuit or an ion can supply those states."
+    ],
+    [
+      "Logical qubit",
+      "Quantum information encoded across physical resources according to a code. The code and error target determine the resources required."
+    ],
+    [
+      "Error correction threshold",
+      "Under a specified noise model and decoding procedure, a boundary below which a code family can reduce logical errors as the code grows."
+    ],
+    [
+      "Surface code",
+      "An encoding that arranges data and local checks on a lattice. Repeated measurements help distinguish data errors from faulty checks."
+    ],
+    [
+      "Quantum low-density parity-check codes (qLDPC)",
+      "A family of codes in which each check involves few qubits and each qubit participates in few checks as the code grows."
+    ],
+    [
+      "Error detection and correction",
+      "Detection flags a problem. Correction uses evidence to recover the information or track how to interpret it. Discarding flagged trials is called postselection."
+    ],
+    [
+      "Gate-model computer",
+      "A processor that applies a sequence of programmed operations to qubits and returns measurement outcomes."
+    ],
+    [
+      "Quantum annealing",
+      "A method that changes a system\u2019s energy landscape to seek low-energy solutions. Ising and QUBO express optimization problems using spins and binary variables respectively."
+    ],
+    [
+      "Dilution refrigerator",
+      "Equipment that cools a sample using a mixture of two helium isotopes. Different stages intercept heat before it reaches the sample."
+    ],
+    [
+      "Pulse-tube cryocooler",
+      "A device that uses pressure oscillations in gas to remove heat. It can provide precooling in a dilution refrigerator."
+    ],
+    [
+      "Syndrome decoder",
+      "A classical procedure that interprets patterns of measured checks to infer likely errors."
+    ],
+    [
+      "All-to-all connectivity",
+      "A system can arrange an interaction between any chosen pair of qubits. The pairs may need to take turns."
+    ],
+    [
+      "Quantum charge-coupled device (QCCD)",
+      "An ion-trap architecture that transports ions between specialized zones for storage, operations and measurement."
+    ],
+    [
+      "Rydberg blockade",
+      "Exciting an atom to a high-energy Rydberg state can shift a neighbor\u2019s energy levels and suppress a second excitation."
+    ],
+    [
+      "Superconducting nanowire single-photon detector (SNSPD)",
+      "A light detector in which absorption of a photon can trigger an electrical signal in a cooled nanowire."
+    ],
+    [
+      "HPC\u2013QPU co-location",
+      "Placing high-performance computing equipment and a quantum processing unit at the same site. Hybrid algorithms can also use remote devices."
+    ]
+  ],
+  "gaps": [
+    "The selection omits many organizations, including early-stage teams. Regional tags describe examples, not service territories.",
+    "Room power, heat rejection, vibration tolerance and maintenance clearances depend on the installed configuration. No common figure is assumed.",
+    "Physical counts, encoded memories and program results use different tests. A cross-platform ranking would need a common workload and error criterion.",
+    "Contract prices, queue times, service regions and access terms change. Check directly before planning a project.",
+    "The guide focuses on computing. It does not survey sensing or communications.",
+    "Topological protection remains a research question. The measurement cited here cannot establish an operational protected qubit.",
+    "Sources reflect a dated review. Some sites require a browser check, and a published description may outlast a product."
+  ],
+  "approaches": [
+    [
+      "Superconducting circuits",
+      "Microwaves control electrical circuits on a cold chip. Look for how the system routes signals into the refrigerator."
+    ],
+    [
+      "Trapped ions",
+      "Fields confine charged atoms. Some machines shuttle them between locations so different pairs can interact."
+    ],
+    [
+      "Neutral atoms",
+      "Focused light holds uncharged atoms. Their spacing can determine which neighbors influence one another."
+    ],
+    [
+      "Photonics",
+      "Optical circuits transform states of light. Sources and detectors can have different cooling needs from the optical circuit."
+    ],
+    [
+      "Semiconductor spin",
+      "Researchers manipulate spins in semiconductor structures. A test chip and a complete computing system represent different milestones."
+    ],
+    [
+      "Topological research",
+      "Researchers seek to protect information through the physical properties of a system. Evidence of a measurement alone cannot establish that protection."
+    ],
+    [
+      "Quantum annealing",
+      "The processor searches for low-energy configurations. An annealer can use superconducting circuits, so these labels overlap."
+    ]
+  ]
+}

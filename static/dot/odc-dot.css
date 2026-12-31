@@ -216,3 +216,59 @@ dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #thre
 @media(max-width:600px){
  :host([data-dock=home]){grid-column:1/-1;justify-self:start}
 }
+
+/* DOT-BRAND-CYAN-001: MATRIX cyan in the assistant shadow, not the site or study tiles. */
+:host(odc-dot){
+ --dot-brand:#00C7F6;--dot-brand-ink:#07111F;--dot-brand-rim:#005B74;
+ --dot-brand-hover:#42DFFF;--dot-glow:var(--dot-brand)
+}
+:host(odc-dot[data-dot-state="retrieving"]),
+:host(odc-dot[data-dot-state="streaming"]){--dot-glow:var(--dot-brand)}
+/* Keep task-state colors separate from the brand and preserve canvas animation. */
+:host(odc-dot[data-dot-state="thinking"]){--dot-glow:#aa85ff}
+:host(odc-dot[data-dot-state="voice"]){--dot-glow:#cc9aff}
+:host(odc-dot[data-dot-state="listening"]){--dot-glow:#5de2de}
+:host(odc-dot[data-dot-state="success"]){--dot-glow:#70e5fe}
+:host(odc-dot[data-dot-state="error"]){--dot-glow:#ed96dc}
+:host(odc-dot[data-dock]) #launch,
+:host(odc-dot) #launch{
+ min-width:44px;min-height:44px;background:var(--dot-brand);color:var(--dot-brand-ink);
+ border-color:var(--dot-brand-rim);box-shadow:0 0 0 1px var(--dot-brand-rim),0 6px 24px #00112b55
+}
+:host(odc-dot[data-dock]) #launch:hover,
+:host(odc-dot) #launch:hover{background:var(--dot-brand-hover);border-color:var(--dot-brand-rim);box-shadow:0 0 0 1px var(--dot-brand-rim),0 0 18px #00c7f655}
+:host(odc-dot[data-dock]) #launch:active,
+:host(odc-dot) #launch:active{background:#00AFD9}
+:host(odc-dot) form button[aria-label="Submit"],
+:host(odc-dot) nav button[aria-pressed="true"]{
+ background:var(--dot-brand);color:var(--dot-brand-ink);border-color:var(--dot-brand)
+}
+:host(odc-dot) form button[aria-label="Submit"]{min-width:44px;min-height:44px}
+:host(odc-dot) form button[aria-label="Submit"]:hover:not(:disabled),
+:host(odc-dot) nav button[aria-pressed="true"]:hover{background:var(--dot-brand-hover);color:var(--dot-brand-ink)}
+:host(odc-dot) form button[aria-label="Submit"]:active:not(:disabled){background:#00AFD9}
+:host(odc-dot) :is(#voice,#mic,#stopVoice){
+ color:var(--dot-brand);border-color:var(--dot-brand-rim);background:#0d2436;
+ min-width:44px;min-height:44px
+}
+:host(odc-dot) :is(#voice,#mic,#stopVoice):hover:not(:disabled){background:#14394a;border-color:var(--dot-brand)}
+:host(odc-dot) #voice[aria-pressed="true"]{background:var(--dot-brand);color:var(--dot-brand-ink);border-color:var(--dot-brand)}
+:host(odc-dot) #mic[aria-pressed="true"]{background:#194b53;color:#d0ffff;border-color:#51e8dc}
+:host(odc-dot) #mic[aria-pressed="true"]:hover:not(:disabled){background:#225a60;border-color:#5de2de}
+:host(odc-dot) :is(#voice,#mic,#stopVoice,form button[aria-label="Submit"]):disabled{
+ opacity:1;background:#17283a;border-color:#44586a;color:#afbdd0;cursor:not-allowed
+}
+:host(odc-dot) .core #thread .assistant:last-child{background:linear-gradient(135deg,#153448,#171c35)}
+:host(odc-dot) #thread .assistant:last-child::before{color:var(--dot-brand)}
+:host(odc-dot) .core form:focus-within{border-color:var(--dot-brand)}
+:host(odc-dot) #dotConsent input,:host(odc-dot) #dotConsent.gemini input{accent-color:var(--dot-brand)}
+:host(odc-dot[data-dock]) #launch:focus-visible,
+:host(odc-dot) #launch:focus-visible{
+ outline:3px solid var(--dot-brand-rim);outline-offset:3px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--dot-brand-rim)
+}
+:host(odc-dot) dialog :is(button,a,input,select):focus-visible{
+ outline:2px solid var(--dot-brand);outline-offset:2px
+}
+@media(forced-colors:active){
+ :host(odc-dot) #launch:focus-visible,:host(odc-dot) dialog :is(button,a,input,select):focus-visible{outline-color:Highlight}
+}

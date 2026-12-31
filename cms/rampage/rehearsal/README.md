@@ -1,8 +1,6 @@
-# GAME-014: private rehearsal, "The Colossus", with the two labs
+# The Colossus: boss fight, fourth mode of Total Demolition
 
-An optional, fictional boss fight that runs on top of the finished game. It is **not part of the ordinary game**: `rampage.js`, `rampage.html` and `rampage.css` are unchanged, nothing links here, and the Studio build does not copy these files.
-
-Open `rehearsal.html` and choose the fourth card. The three ordinary modes on that page play exactly as they always do.
+Public from GAME-015, released on John's instruction on 31 December 2026. `rampage.html` loads `rehearsal/rehearsal.js`, and `cms/midnight/studio.py` publishes the scripts and stylesheet in this folder. The first three modes do not depend on it: if it fails to load, its card is disabled and they still play. `rehearsal.html` is the old test page and is not published.
 
 ## What came from where
 
@@ -48,4 +46,4 @@ node cms/rampage/rehearsal/tests/browser.test.cjs http://localhost:PORT/ path/to
 
 The browser test needs a folder served with `rampage.html`, `rehearsal.html`, `rehearsal/`, `cast/` and `vendor/` side by side.
 
-Rollback to the stand-ins: revert the GAME-014 commit. Remove the rehearsal altogether: delete `rehearsal.html` and `rehearsal/`.
+Rollback to the stand-ins: revert the GAME-014 commit. Remove the mode: take the `rehearsal/rehearsal.js` line out of `rampage.html`.

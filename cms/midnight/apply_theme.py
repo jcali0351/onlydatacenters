@@ -378,6 +378,7 @@ def build(src,output,qa):
         sample.add("studio/rack.html")
         sample.add("sitemap.html")
         sample.add(conduit_export.engineering_page.PAGE)
+        sample.add(conduit_export.decision_page.PAGE)
         sample.update({"studio/index.html","studio/arcade.html","studio/engineer.html"})
         if "sitemap-pages.xml" in z.namelist():
             pages=z.read("sitemap-pages.xml").decode()
@@ -394,6 +395,9 @@ def build(src,output,qa):
             brief_url = 'https://odcmatrix.com/' + conduit_export.engineering_page.PAGE
             if f'<loc>{brief_url}</loc>' not in pages:
                 entries += f'<url><loc>{brief_url}</loc></url>\n'
+            lab_url = 'https://odcmatrix.com/' + conduit_export.decision_page.PAGE
+            if f'<loc>{lab_url}</loc>' not in pages:
+                entries += f'<url><loc>{lab_url}</loc></url>\n'
             art["sitemap-pages.xml"]=conduit_export.sitemap_page.add_to_xml(exact(pages,"</urlset>",entries+"</urlset>")).encode()
         cache={p:key(art[p]) for p in ("style.css","site.js")}
         logo='brand/logo.svg?v='+key(art["brand/logo.svg"])

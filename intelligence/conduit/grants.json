@@ -1,0 +1,264 @@
+{
+  "reviewed": "2026-12-31",
+  "opportunities": [
+    {
+      "code": "ATE",
+      "title": "NSF Advanced Technological Education",
+      "type": "Grant",
+      "status": "Upcoming",
+      "region": "United States",
+      "window": "October 7, 2027 · 5 p.m. local time at the submitting organization.",
+      "amount": "Tracks 1 and 2 allow up to $475,000 and $1 million respectively over three years. Consortium caps depend on size ($1.2 million or $3 million). A center receives $7.5 million over five years.",
+      "scope": "Technician education for credit. Eligible US institutions, nonprofits, businesses, governments and Tribal Nations need substantial leadership from two-year faculty. Other lead organizations need two-year faculty as co-investigators. Construction is excluded.",
+      "sources": [
+        [
+          "NSF dates",
+          "https://www.nsf.gov/funding/opportunities/ate-advanced-technological-education"
+        ],
+        [
+          "Track rules",
+          "https://www.nsf.gov/funding/opportunities/ate-advanced-technological-education/nsf24-584/solicitation"
+        ]
+      ]
+    },
+    {
+      "code": "ITYC",
+      "title": "NSF Innovation in Two-Year College STEM Education",
+      "type": "Grant",
+      "status": "Upcoming",
+      "region": "United States",
+      "window": "December 8, 2027 · 5 p.m. local time at the submitting organization.",
+      "amount": "Either track permits up to $500,000 over three years. A four-year maximum of $600,000 applies only to institutions meeting the five-year NSF funding-history condition.",
+      "scope": "Qualifying accredited two-year colleges offering undergraduate STEM degrees lead projects on coursework or academic pathways. Check the institutional classifications and prior award rules, including the distinction between an award and a subaward.",
+      "sources": [
+        [
+          "NSF dates",
+          "https://www.nsf.gov/funding/opportunities/ityc-iuse-innovation-two-year-college-stem-education"
+        ],
+        [
+          "Eligibility rules",
+          "https://www.nsf.gov/funding/opportunities/ityc-iuse-innovation-two-year-college-stem-education/nsf23-584/solicitation"
+        ]
+      ]
+    },
+    {
+      "code": "SBIR",
+      "title": "NSF SBIR and STTR",
+      "type": "Grant / cooperative agreement",
+      "status": "Upcoming",
+      "region": "United States",
+      "window": "Full proposals due March 4, July 7 or November 3, 2027 · 5 p.m. local time at the submitting organization.",
+      "amount": "Phase I grants up to $305,000. Phase II fixed-amount cooperative agreements up to $1.25 million. The Fast-Track totals in NSF 26-510 differ. Confirm the limit with NSF.",
+      "scope": "US small businesses developing high-risk commercial technology. Check ownership, location and investigator requirements. Phase I needs a pitch invitation. Phase II requires a qualifying prior award. STTR requires a research partner.",
+      "sources": [
+        [
+          "NSF dates",
+          "https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology"
+        ],
+        [
+          "Solicitation",
+          "https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510/solicitation"
+        ],
+        [
+          "Small business rules",
+          "https://seedfund.nsf.gov/solicitation-eligibility/"
+        ]
+      ]
+    },
+    {
+      "code": "EDA",
+      "title": "EDA Public Works and Economic Adjustment Assistance",
+      "type": "Grant / cooperative agreement",
+      "status": "Rolling",
+      "region": "United States",
+      "window": "The FY2025 notice accepts applications until it is replaced, canceled or funding runs out.",
+      "amount": "Support for infrastructure, planning or economic adjustment in distressed regions. The award and required cost share depend on the project. Current funding remaining is unknown.",
+      "scope": "Eligible public bodies, Tribal governments, economic development organizations, colleges and certain nonprofits working with local officials may qualify. Individuals and for-profit companies cannot apply directly.",
+      "sources": [
+        [
+          "EDA notice",
+          "https://www.eda.gov/funding/funding-opportunities/fiscal-year-2025-public-works-and-economic-adjustment-assistance"
+        ],
+        [
+          "Program listing",
+          "https://grants.gov/search-results-detail/346815"
+        ],
+        [
+          "Award terms (PDF)",
+          "https://files.simpler.grants.gov/opportunities/b5365cea-b07c-4e8d-8313-e23ab0fd3766/attachments/ef2965ea-aee4-4f96-af4d-dddb0be90b68/EDA_PWEAA_NOFO_AI_Addendum_Update_technical_corrections_5.12.pdf"
+        ]
+      ]
+    },
+    {
+      "code": "DOE",
+      "title": "Grid Innovations testing voucher · VO-12",
+      "type": "Voucher",
+      "status": "Open",
+      "region": "United States",
+      "window": "Recipient window runs December 1, 2026 through February 9, 2027 at 3 p.m. Eastern. Provider selection has closed.",
+      "amount": "An estimated $50,000–$250,000 of testing services. Matched facilities receive payment. Recipients cover incidental expenses.",
+      "scope": "US developers testing transmission or distribution technology at readiness levels 6–8. Research organizations, companies and academic institutions must check domestic ownership, control and location rules. Energy storage is excluded.",
+      "sources": [
+        [
+          "Recipient terms",
+          "https://www.energywerx.org/doe-opportunities/voucher-opportunity-12-grid-innovations-facility-and-testing-recipients"
+        ],
+        [
+          "DOE overview",
+          "https://www.energy.gov/oe/articles/does-office-electricity-unlocks-funding-accelerate-american-grid-innovation"
+        ]
+      ]
+    },
+    {
+      "code": "REAP",
+      "title": "USDA Rural Energy for America Program",
+      "type": "Grant",
+      "status": "Closed",
+      "region": "United States",
+      "window": "USDA has closed grant intake. The next application period and deadline are unknown.",
+      "amount": "Grants reimburse eligible installed renewable energy or energy efficiency improvements. Future award amounts and cost shares are unknown. Guaranteed loans follow separate terms.",
+      "scope": "Eligible agricultural producers and rural small businesses must check project, location and operating-history requirements. Loan availability does not reopen a grant round.",
+      "sources": [
+        [
+          "USDA grant rules",
+          "https://www.rd.usda.gov/programs-services/energy-programs/rural-energy-america-program-renewable-energy-systems-energy-efficiency-improvement-grants"
+        ],
+        [
+          "Separate loan terms",
+          "https://www.rd.usda.gov/programs-services/energy-programs/rural-energy-america-program-renewable-energy-systems-energy-efficiency-improvement-guaranteed-loans"
+        ]
+      ]
+    },
+    {
+      "code": "WWF",
+      "title": "Wisconsin Fast Forward · Worker Training",
+      "type": "Grant",
+      "status": "Closed",
+      "region": "Wisconsin",
+      "window": "The spring and fall employer training rounds closed May 4 and October 5, 2026. The next deadline is unknown.",
+      "amount": "The fall round reimbursed $5,000–$400,000, with higher requests possible for consortia. Future amounts and matching requirements are unknown.",
+      "scope": "Employer-led Wisconsin workforce training tied to placement, advancement or wages. Check the sponsor’s organizational applicant rules. This listing excludes individual scholarships and the separate school equipment program.",
+      "sources": [
+        [
+          "Spring notice",
+          "https://dwd.wisconsin.gov/press/2026/new-worker-training-grants"
+        ],
+        [
+          "Fall notice (PDF)",
+          "https://wisconsinfastforward.com/grants/archive/ff263.pdf"
+        ],
+        [
+          "Sponsor listings",
+          "https://wisconsinfastforward.com/wff_standard.htm"
+        ]
+      ]
+    },
+    {
+      "code": "EIC",
+      "title": "European Innovation Council Accelerator",
+      "type": "Grant / equity",
+      "status": "Rolling",
+      "region": "EU / associated countries",
+      "window": "Short proposals only, year-round. A positive first-stage decision is required for the 2027 full-proposal batches on January 20, March 17, September 1 and November 4.",
+      "amount": "Innovation grants generally below €2.5 million. Equity and blended finance have separate conditions and ownership implications.",
+      "scope": "Eligible startups and small or medium enterprises in the EU or associated countries with validated, high-risk innovation. Check the technology readiness, establishment and limited mid-cap rules before choosing an instrument.",
+      "sources": [
+        [
+          "EIC stages",
+          "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"
+        ],
+        [
+          "2027 programme (PDF)",
+          "https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf"
+        ]
+      ]
+    }
+  ],
+  "instruments": [
+    [
+      "Grant",
+      "An award for approved project costs. Check the permitted uses and reporting terms."
+    ],
+    [
+      "Cooperative agreement",
+      "A funding agency expects to work closely with the recipient during delivery."
+    ],
+    [
+      "Voucher",
+      "A provider supplies an approved service, such as lab testing, on the recipient’s behalf."
+    ],
+    [
+      "Loan",
+      "Borrowed money carries a repayment obligation, including when a government guarantees the loan."
+    ],
+    [
+      "Equity",
+      "An investor receives an ownership interest in exchange for capital."
+    ],
+    [
+      "Scholarship",
+      "Education support for a qualifying learner. Check the covered expenses with the institution."
+    ]
+  ],
+  "modules": [
+    {
+      "key": "fit",
+      "title": "Check eligibility",
+      "body": "Find the rule for the lead applicant, location and project activity. Check exclusions and deadlines before drafting.",
+      "example": "A fictional college meets the location requirement. Its proposed equipment purchase still needs a ruling.",
+      "action": "Record the rule and its source. Leave unresolved questions open until the sponsor confirms them."
+    },
+    {
+      "key": "logic",
+      "title": "Build a logic model",
+      "body": "Show what the project does, what it produces and what changes for participants.",
+      "example": "A fictional workshop starts with 20 learners and 16 complete it. Completion alone cannot tell you whether skills improved.",
+      "action": "Choose a baseline and a follow-up assessment. Name the person responsible for each measurement."
+    },
+    {
+      "key": "evidence",
+      "title": "Document the need",
+      "body": "Connect each claim to a dated source. Check who and what the data covers before making comparisons.",
+      "example": "A training team compares last year’s observed completion rate with its proposed target.",
+      "action": "Explain the gap, the limits of the data and why this project could help."
+    },
+    {
+      "key": "proposal",
+      "title": "Organize the proposal",
+      "body": "Read the sponsor’s questions in order. Map each to the evidence, team responsibilities, evaluation, budget and timeline.",
+      "example": "A fictional outline pairs each planned workshop with an outcome measure and a cost.",
+      "action": "Follow the actual notice for section order, page limits, forms and attachments."
+    },
+    {
+      "key": "budget",
+      "title": "Justify the budget",
+      "body": "Show units, quantities, rates and the source for each price. Separate costs awaiting approval from confirmed items.",
+      "example": "Fictional budget only. Four training units at $500 cost $2,000. Twenty supply kits at $40 cost $800. Total example cost is $2,800.",
+      "action": "Check allowable costs, indirect costs, matching rules and the funding period separately."
+    },
+    {
+      "key": "timeline",
+      "title": "Work back from the deadline",
+      "body": "Start with the sponsor’s time zone and exact cutoff. Allow time for partners, approvals and a final check.",
+      "example": "Fictional schedule in days before submission. Check fit at 30, outline at 21, gather evidence at 14, review at 7 and check the package at 2.",
+      "action": "Confirm the actual portal, deadline and authorized submitter in the current notice."
+    },
+    {
+      "key": "postaward",
+      "title": "Manage an award",
+      "body": "Read the signed terms before spending. Build a record of decisions, deliverables, payments and reporting dates.",
+      "example": "A fictional team logs the evidence for each milestone and flags a proposed budget change for approval.",
+      "action": "Verify which changes need advance authorization. An award notice alone does not establish when funds arrive."
+    }
+  ],
+  "guides": [
+    [
+      "Grant lifecycle",
+      "https://grants.gov/learn-grants/grants-101/the-grant-lifecycle"
+    ],
+    [
+      "Pre-award phase",
+      "https://www.grants.gov/learn-grants/grants-101/pre-award-phase.html"
+    ]
+  ]
+}

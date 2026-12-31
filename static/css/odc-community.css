@@ -1,0 +1,110 @@
+/* Two Conduit controls, one native popover. No global tokens or shell resets. */
+#odc-busbar .oc-trigger,html body .odc-thumb .oc-trigger{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative;white-space:nowrap;
+ min-height:46px;padding:0 8px;cursor:pointer;color:var(--odc-ink);font:600 13px/1.15 var(--odc-sans)
+}
+#odc-busbar .oc-trigger{anchor-name:--oc-anchor;flex:none}
+#odc-busbar .odc-channels:has(.oc-trigger){justify-content:space-between}
+#odc-busbar .odc-channels:has(.oc-trigger) .odc-channel{min-width:44px}
+@media(min-width:1041px){#odc-busbar .odc-channels:has(.oc-trigger) .odc-channel i{width:19px;text-align:center}}
+html body .odc-ui .oc-trigger .oc-icon{color:var(--odc-on);width:19px;height:19px;flex:none}
+html body .odc-ui .oc-trigger .oc-chevron{color:var(--odc-soft);width:10px;height:7px}
+html body .odc-ui .oc-trigger:is([aria-expanded=true],:hover,:focus-visible){
+ color:var(--odc-on);background:linear-gradient(0deg,color-mix(in srgb,var(--odc-on) 12%,transparent),transparent)
+}
+html body .oc-trigger[aria-expanded=true] .oc-chevron{transform:rotate(180deg)}
+html body .odc-ui .oc-trigger:focus-visible,#odc-community-panel :is(a,button):focus-visible{
+ outline:3px solid var(--odc-on);outline-offset:-3px;border-radius:7px
+}
+#odc-community-panel{
+ position:fixed;inset:calc(var(--odc-top) + 8px) max(16px,calc((100% - var(--mx-col))/2 + 90px)) auto auto;
+ margin:0;padding:0 9px 9px;width:min(402px,calc(100vw - 28px));height:auto;box-sizing:border-box;
+ max-height:calc(100dvh - var(--odc-top) - 24px);overflow-y:auto;overscroll-behavior:contain;
+ border:1px solid var(--odc-rule);border-radius:15px;background:var(--odc-glass);color:var(--odc-ink);
+ box-shadow:var(--odc-shadow);font:500 14px/1.35 var(--odc-sans);text-align:left;
+ letter-spacing:normal;text-transform:none;backdrop-filter:blur(22px);isolation:isolate
+}
+#odc-community-panel:not(:popover-open){display:none}
+#odc-community-panel:popover-open{display:block}
+#odc-community-panel *{box-sizing:border-box;margin:0;padding:0;border:none;box-shadow:none;letter-spacing:normal;text-transform:none}
+#odc-community-panel .oc-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px 9px 22px;
+ margin:0 -9px 6px;border-bottom:1px solid var(--odc-rule);font-size:18px;
+ background:linear-gradient(112deg,color-mix(in srgb,var(--odc-on) 10%,transparent),transparent 80%),
+ repeating-linear-gradient(90deg,transparent 0 21px,color-mix(in srgb,var(--odc-rule) 26%,transparent) 21px 22px)
+}
+#odc-community-panel .oc-head strong{font:680 18px/1.2 var(--odc-sans);letter-spacing:-.025em;color:var(--odc-ink)}
+#odc-community-panel .oc-head button{
+ flex:none;display:grid;place-items:center;background:none;cursor:pointer;border-radius:50%;color:var(--odc-soft);width:44px;height:44px
+}
+#odc-community-panel .oc-head button:hover{background:var(--odc-hover);color:var(--odc-ink)}
+#odc-community-panel .oc-head button svg{width:16px;height:16px}
+#odc-community-panel a>svg:last-child{width:18px;height:18px}
+#odc-community-panel .oc-sky{width:126px;color:var(--odc-on);min-width:0;max-width:39%;height:auto}
+#odc-community-panel .oc-sky path:first-child{stroke-opacity:.48}
+#odc-community-panel .oc-sky path+path{stroke-width:2}
+#odc-community-panel a{
+ display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:62px;
+ padding:12px;border-radius:8px;color:var(--odc-ink);text-decoration:none;background:none
+}
+#odc-community-panel a strong{display:block;font:650 15px/1.33 var(--odc-sans);color:var(--odc-ink)}
+#odc-community-panel a small{display:block;font:450 13px/1.4 var(--odc-sans);color:var(--odc-soft);margin-top:3px}
+#odc-community-panel a>.oc-icon{width:38px;height:38px;padding:7px;color:var(--odc-on);background:var(--odc-hover);border-radius:10px}
+#odc-community-panel a>svg:last-child{color:var(--odc-soft)}
+#odc-community-panel a:is(:hover,:focus-visible,[aria-current]){background:var(--odc-hover)}
+#odc-community-panel a:is(:hover,:focus-visible,[aria-current]) :is(strong,svg){color:var(--odc-on)}
+#odc-community-panel a[aria-current]{box-shadow:inset 3px 0 var(--odc-on)}
+#odc-community-panel a:is(:hover,:focus-visible)>.oc-icon{background:var(--odc-pane)}
+/* Preserve the width of the English controls while Inter loads. */
+@media(min-width:921px){
+ #odc-busbar .oc-trigger{min-width:76px}
+ html[lang=en] #odc-busbar[data-chrome=full] .odc-rail:has(.oc-trigger) .odc-search{min-width:103px}
+}
+@media(min-width:1041px){#odc-busbar .oc-trigger{min-width:98px}}
+@media(min-width:1161px){
+ html[lang=en] #odc-busbar[data-chrome=full] .odc-rail:has(.oc-trigger) .odc-search{min-width:235px}
+}
+@media(min-width:1201px){#odc-busbar .oc-trigger{min-width:114px}}
+@media(min-width:1520px){#odc-busbar .oc-trigger{min-width:132px}}
+@media(min-width:921px){
+ @supports(position-anchor:--oc-anchor){
+  #odc-community-panel{position-anchor:--oc-anchor;right:max(14px,calc(anchor(right) - 32px))}
+ }
+}
+@media(min-width:921px) and (max-width:1519px){
+ #odc-busbar .odc-rail .odc-row:has(.oc-trigger){gap:10px}
+ #odc-busbar .odc-channels:has(.oc-trigger) :is(.odc-channel,.oc-trigger){padding-inline:4px;gap:4px;font-size:12px}
+}
+@media(min-width:921px) and (max-width:1350px){
+ #odc-busbar .odc-rail:has(.oc-trigger) .odc-sector span:not(:last-child){display:none}
+}
+@media(min-width:921px) and (max-width:1200px){
+ #odc-busbar .odc-channels:has(.oc-trigger) :is(.odc-channel,.oc-trigger){padding-inline:3px}
+ #odc-busbar .oc-trigger .oc-chevron{display:none}
+}
+@media(min-width:921px) and (max-width:1040px){#odc-busbar .oc-trigger .oc-icon{display:none}}
+@media(max-width:920px){
+ html body .odc-ui.odc-thumb:has(>.oc-trigger){grid-template-columns:repeat(5,minmax(44px,1fr)) minmax(70px,1.2fr)}
+ html body .odc-thumb .oc-trigger{padding:0;flex-direction:column;gap:5px;font-size:11px;min-height:56px;color:var(--odc-soft)}
+ html body .odc-thumb .oc-trigger .oc-icon{width:20px;height:20px}
+ html body .odc-thumb .oc-trigger .oc-chevron{display:none}
+ #odc-community-panel{inset:auto 8px var(--odc-bottom) auto;width:min(420px,calc(100vw - 16px));max-height:calc(100dvh - var(--odc-top) - var(--odc-bottom) - 12px);border-radius:15px 15px 0 0}
+}
+@media(max-width:400px){
+ html body .odc-thumb .oc-trigger{font-size:10px}
+ #odc-community-panel a{gap:9px;padding:10px 8px}
+ #odc-community-panel .oc-head{padding-left:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] .oc-chevron{transition:transform .2s}
+ html[data-motion=on] #odc-community-panel:popover-open .oc-sky path+path,
+ html[data-motion=on] .oc-trigger:is(:focus-visible,:hover) .oc-icon path+path,
+ html[data-motion=on] #odc-community-panel a:is(:focus-visible,:hover) .oc-icon path+path{
+  stroke-dasharray:1;animation:oc-trace .55s ease-out
+ }
+ html[data-motion=on] #odc-community-panel a{transition:background-color .16s}
+ html[data-motion=on] #odc-community-panel a>svg:last-child{transition:transform .18s}
+ html[data-motion=on] #odc-community-panel a:is(:hover,:focus-visible)>svg:last-child{transform:translateX(3px)}
+ @keyframes oc-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media print{#odc-community-panel:popover-open{display:none}}

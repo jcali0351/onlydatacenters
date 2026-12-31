@@ -114,6 +114,9 @@ CHANNELS = [
             D("/engineering.html", "Engineering Brief", "studio-3d", "",
               "Carry an explicit local project brief across the Matrix engineering tools.",
               "Validate scenario assumptions, capture docked context, export and review six engineering steps."),
+            D("/decision-lab.html", "Decision Lab", "fiscal-bars", "",
+              "Compare three data center designs and see which costs least and what would change that.",
+              "Test power, water and cost assumptions with ranges, tipping points and 2,000 what-if runs."),
         ]),
     ]),
     ("Simulators", "How it behaves", [

@@ -9,6 +9,7 @@ John made and supplied the ten weapon-related models and the explosion on Meshy 
 | `gun-ak47-lite` | AK-47 | 2,600 | carried and dropped by raiders |
 | `smaw-rocket` | rocket projectile | 5,000 | the launcher's round in flight |
 | `blast-core` | stylized explosion | 10,000 | large blasts, shaded and animated in `arsenal.js` |
+| `gore-pool`, `gore-pile`, `gore-bones` | three gore props John supplied | 5,000, 17,000, 30,000 | what is left of a raider, `remains.js`, Blood on only |
 | `site-rack`, `site-cdu` | existing `rack`, `cdu` | 5,000 | campaign server pods and cooling |
 | `site-sentry` | M2 | 9,600 | campaign sentry gun |
 

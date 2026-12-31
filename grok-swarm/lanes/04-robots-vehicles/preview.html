@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total Demolition · Lane 4 Robots &amp; Vehicles Preview</title>
+<style>
+  :root { --bg: #0c121b; --panel: #131c29; --accent: #29d3e8; --amber: #e89c24; --text: #eef4fa; --muted: #8fa5be; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, sans-serif; overflow: hidden; }
+  #view { width: 100%; height: 100%; display: block; }
+  #ui {
+    position: fixed; top: 12px; left: 12px; width: 310px; max-height: calc(100vh - 24px); overflow-y: auto;
+    background: rgba(19, 28, 41, 0.92); border: 1px solid #2b3c52; border-radius: 10px; padding: 12px 14px;
+    backdrop-filter: blur(8px); font-size: 13px;
+  }
+  h1 { margin: 0 0 2px; font-size: 15px; color: var(--amber); letter-spacing: 0.03em; }
+  .sub { margin: 0 0 10px; color: var(--muted); font-size: 11px; }
+  .section { margin-top: 10px; padding-top: 8px; border-top: 1px solid #243347; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  button {
+    background: #1b2839; color: var(--text); border: 1px solid #30455f; border-radius: 6px;
+    padding: 5px 9px; font-size: 12px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: #143547; border-color: var(--accent); color: #bff6ff; font-weight: 600; }
+  .stats { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #c7d9ec; line-height: 1.5; }
+  .pivots { font-family: ui-monospace, monospace; font-size: 10.5px; color: #8adff0; line-height: 1.45; word-break: break-word; }
+  .hint { margin-top: 8px; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="ui">
+  <h1>LANE 4 · ROBOTS &amp; VEHICLES</h1>
+  <p class="sub">Total Demolition · Wave 1 · 1 unit = 1 m</p>
+
+  <div class="row" id="assetBtns"></div>
+
+  <div class="section">
+    <div class="row">
+      <button id="btnLod">LOD: 0 (Full)</button>
+      <button id="btnPivots">Pivots: OFF</button>
+      <button id="btnAnim" class="active">Rig Demo: ON</button>
+      <button id="btnSpin" class="active">Turntable: ON</button>
+      <button id="btnWire">Wireframe: OFF</button>
+    </div>
+  </div>
+
+  <div class="section stats" id="stats"></div>
+  <div class="section">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:3px;">Named Joint Pivots:</div>
+    <div class="pivots" id="pivotList"></div>
+  </div>
+  <div class="hint">Drag to orbit · Scroll to zoom</div>
+</div>
+
+<script type="module">
+import * as THREE from "../../live/three.module.min.js";
+import { ASSETS } from "./modules/index.js";
+
+const canvas = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x141d29);
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 200);
+const hemi = new THREE.HemisphereLight(0xcfe4ff, 0x263140, 0.95);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff4e0, 1.8);
+key.position.set(8, 14, 10);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x44d8f2, 0.7);
+rim.position.set(-10, 6, -10);
+scene.add(rim);
+
+const grid = new THREE.GridHelper(24, 24, 0x38506b, 0x223042);
+scene.add(grid);
+
+const stage = new THREE.Group();
+scene.add(stage);
+
+const state = {
+  selected: "all",
+  lod: 0,
+  showPivots: false,
+  animateRig: true,
+  turntable: true,
+  wireframe: false,
+  yaw: 0.65,
+  pitch: 0.34,
+  dist: 14,
+  targetY: 1.0
+};
+
+let activeGroups = [];
+const pivotHelpers = [];
+
+function countTris(obj) {
+  let tris = 0;
+  obj.traverse(n => {
+    if (n.isMesh && n.geometry) {
+      const g = n.geometry;
+      tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+    }
+  });
+  return Math.round(tris);
+}
+
+function makePivotHelper(THREE) {
+  const g = new THREE.Group();
+  const dot = new THREE.Mesh(
+    new THREE.SphereGeometry(0.055, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0x29d3e8, depthTest: false })
+  );
+  dot.renderOrder = 999;
+  g.add(dot);
+  const axes = new THREE.AxesHelper(0.28);
+  axes.renderOrder = 999;
+  g.add(axes);
+  return g;
+}
+
+function rebuild() {
+  while (stage.children.length) stage.remove(stage.children[0]);
+  activeGroups = [];
+  pivotHelpers.length = 0;
+
+  const list = state.selected === "all" ? ASSETS : ASSETS.filter(a => a.META.id === state.selected);
+  let totalTris = 0;
+  let totalPivots = 0;
+  const pivotNamesOut = [];
+
+  if (list.length === 1) {
+    const mod = list[0];
+    const g = mod.build(THREE, { lod: state.lod });
+    stage.add(g);
+    activeGroups.push(g);
+    totalTris = countTris(g);
+    totalPivots = mod.META.pivots.length;
+    pivotNamesOut.push(...mod.META.pivots);
+    const box = new THREE.Box3().setFromObject(g);
+    const size = box.getSize(new THREE.Vector3());
+    state.dist = Math.max(3.2, size.length() * 1.45);
+    state.targetY = size.y * 0.48;
+  } else {
+    // Fleet lineup spaced cleanly on turntable
+    let x = -8.2;
+    const widths = [1.5, 1.8, 2.5, 3.4, 3.2, 4.0];
+    list.forEach((mod, i) => {
+      const g = mod.build(THREE, { lod: state.lod });
+      g.position.set(x + widths[i] * 0.5, 0, 0);
+      x += widths[i] + 0.6;
+      stage.add(g);
+      activeGroups.push(g);
+      totalTris += countTris(g);
+      totalPivots += mod.META.pivots.length;
+    });
+    pivotNamesOut.push("Select an individual asset to inspect its named pivot list.");
+    state.dist = 17.5;
+    state.targetY = 1.1;
+  }
+
+  for (const g of activeGroups) {
+    g.traverse(n => {
+      if (n.isMesh && n.material) n.material.wireframe = state.wireframe;
+    });
+    for (const pobj of Object.values(g.userData.pivots || {})) {
+      const h = makePivotHelper(THREE);
+      h.visible = state.showPivots;
+      pobj.add(h);
+      pivotHelpers.push(h);
+    }
+  }
+
+  const label = state.selected === "all" ? "All 6 Assets (Fleet)" : list[0].META.name;
+  document.getElementById("stats").innerHTML =
+    `<b>${label}</b><br>LOD: ${state.lod} &nbsp;|&nbsp; Triangles: <b>${totalTris.toLocaleString()}</b> &nbsp;|&nbsp; Pivots: <b>${totalPivots}</b>`;
+  document.getElementById("pivotList").textContent = pivotNamesOut.join(" · ");
+}
+
+// Build asset selector buttons
+const btnWrap = document.getElementById("assetBtns");
+function addBtn(id, text) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.dataset.id = id;
+  if (id === state.selected) b.classList.add("active");
+  b.onclick = () => {
+    state.selected = id;
+    for (const el of btnWrap.querySelectorAll("button")) el.classList.toggle("active", el.dataset.id === id);
+    rebuild();
+  };
+  btnWrap.appendChild(b);
+}
+addBtn("all", "All 6 (Fleet)");
+for (const a of ASSETS) addBtn(a.META.id, a.META.name.replace("ODC-", ""));
+
+document.getElementById("btnLod").onclick = e => {
+  state.lod = state.lod === 0 ? 1 : 0;
+  e.target.textContent = state.lod === 0 ? "LOD: 0 (Full)" : "LOD: 1 (<=40%)";
+  e.target.classList.toggle("active", state.lod === 1);
+  rebuild();
+};
+document.getElementById("btnPivots").onclick = e => {
+  state.showPivots = !state.showPivots;
+  e.target.textContent = `Pivots: ${state.showPivots ? "ON" : "OFF"}`;
+  e.target.classList.toggle("active", state.showPivots);
+  for (const h of pivotHelpers) h.visible = state.showPivots;
+};
+document.getElementById("btnAnim").onclick = e => {
+  state.animateRig = !state.animateRig;
+  e.target.textContent = `Rig Demo: ${state.animateRig ? "ON" : "OFF"}`;
+  e.target.classList.toggle("active", state.animateRig);
+};
+document.getElementById("btnSpin").onclick = e => {
+  state.turntable = !state.turntable;
+  e.target.textContent = `Turntable: ${state.turntable ? "ON" : "OFF"}`;
+  e.target.classList.toggle("active", state.turntable);
+};
+document.getElementById("btnWire").onclick = e => {
+  state.wireframe = !state.wireframe;
+  e.target.textContent = `Wireframe: ${state.wireframe ? "ON" : "OFF"}`;
+  e.target.classList.toggle("active", state.wireframe);
+  for (const g of activeGroups) g.traverse(n => { if (n.isMesh && n.material) n.material.wireframe = state.wireframe; });
+};
+
+// Simple orbit controls
+let dragging = false, lx = 0, ly = 0;
+canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+addEventListener("pointerup", () => { dragging = false; });
+addEventListener("pointermove", e => {
+  if (!dragging) return;
+  state.yaw -= (e.clientX - lx) * 0.008;
+  state.pitch = Math.max(0.06, Math.min(1.35, state.pitch + (e.clientY - ly) * 0.006));
+  lx = e.clientX; ly = e.clientY;
+});
+canvas.addEventListener("wheel", e => {
+  state.dist = Math.max(1.8, Math.min(35, state.dist * (1 + Math.sign(e.deltaY) * 0.08)));
+}, { passive: true });
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+rebuild();
+
+let t = 0;
+let last = performance.now();
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  t += dt;
+
+  if (state.turntable && !dragging) state.yaw += dt * 0.32;
+
+  if (state.animateRig) {
+    for (const g of activeGroups) {
+      const p = g.userData.pivots || {};
+      if (p.head) p.head.rotation.y = Math.sin(t * 1.4) * 0.35;
+      if (p.torso_yaw) p.torso_yaw.rotation.y = Math.sin(t * 0.9) * 0.45;
+      if (p.arm_L_shoulder) p.arm_L_shoulder.rotation.x = Math.sin(t * 1.8) * 0.18;
+      if (p.arm_R_shoulder) p.arm_R_shoulder.rotation.x = -Math.sin(t * 1.8) * 0.18;
+      if (p.blade_arm) p.blade_arm.rotation.x = -0.06 + Math.sin(t * 1.2) * 0.08;
+      if (p.boom_base) p.boom_base.rotation.y = Math.sin(t * 0.7) * 0.45;
+      if (p.ramp_rear) p.ramp_rear.rotation.x = Math.sin(t * 1.0) * 0.18;
+      for (const k of ["wheel_FL", "wheel_FR", "wheel_ML", "wheel_MR", "wheel_RL", "wheel_RR"]) {
+        if (p[k]) p[k].rotation.x = t * 1.5;
+      }
+      if (g.userData.assetId === "maintenance-drone" || g.userData.assetId === "hover-carrier") {
+        if (p.body) p.body.position.y = 0.72 + Math.sin(t * 2.4) * 0.04;
+      }
+    }
+  }
+
+  camera.position.set(
+    Math.sin(state.yaw) * Math.cos(state.pitch) * state.dist,
+    state.targetY + Math.sin(state.pitch) * state.dist,
+    Math.cos(state.yaw) * Math.cos(state.pitch) * state.dist
+  );
+  camera.lookAt(0, state.targetY, 0);
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

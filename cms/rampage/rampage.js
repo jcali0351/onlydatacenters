@@ -8,7 +8,7 @@ import {GUNS,HEAVY,createArsenal,straighten} from "./arsenal.js";
 import {createRagdolls} from "./ragdoll.js";
 import {createCampaign,TOOLS,startingSite} from "./campaign.js";
 import {createRemains,ROT} from "./remains.js";
-import {voiceSync,voiceStop,voiceAmbient} from "./voice-bridge.mjs";
+import {voiceSync,voiceStop,voiceAmbient,voicePresentation} from "./voice-bridge.mjs";
 import {createSoundscape} from "./soundscape.js";
 import * as RULES from "./gear.js";
 import {createLoot} from "./loot.js";
@@ -951,8 +951,37 @@ function sound(k,x,z){if(!ac||!opt.sound||!run)return;const n=performance.now();
 camp=createCampaign({saves,squads,crowd:CROWD,THREE,scene,cam,hand,touch:TOUCH,$,man,C,S,foes,place,solid,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},spawn:(...a)=>spawn(...a),hurtFoe:(...a)=>hurtFoe(...a),BLOW,explode,puff,sparks,dust,sound,say:t=>say(t),label:(...a)=>label(...a),money:n=>money(n),trace,rayChunks,dirty(){staticDirty=true},gear,xp,bonus:()=>guns[0].w||gear.totals(),reward:(x,z,l)=>loot.spill(x,z,l),driving:()=>driving,load:u=>L.loadAsync(u),roleChanged(){showGun();rack();man.aim=0;aiming=false;tips()}});
 // What there is to hear around you right now.
 const ears={halls:[],coolers:[],diesels:[],drones:[],tanks:[],fires:[]};let earT=0,stride=0;
+// Read the on-stage cast at the soundscape refresh. Pooled models are silent.
+const castHere=new Set(),introduced=new Set();
+let siteVoice=null,agentCheck=0;
+function presentCast(){
+  const role=camp.state.on?camp.state.role:null;
+  if(siteVoice&&role!==siteVoice&&(role==="security"||role==="engineer"))
+    void voicePresentation(role,"site-"+role);
+  siteVoice=role;
+  castHere.clear();
+  for(const f of foes)if(f.on&&f.node.visible&&!f.dead)castHere.add(f.type);
+  for(const type of introduced)if(!castHere.has(type))introduced.delete(type);
+  if(document.hidden||!opt.vol){for(const type of castHere)introduced.add(type);return}
+  // Only the two documented fictional federal-agent models use the agent type.
+  // Recheck a still-present speaker after a busy channel. Never queue departed speakers.
+  const agent=castHere.has("agent")&&!introduced.has("agent");
+  if(agent&&performance.now()>=agentCheck){
+    agentCheck=performance.now()+500;
+    introduced.add("agent");
+    void voicePresentation("federal-agent-fictional","cast-agent").then(played=>{
+      if(!played&&run&&opt.sound&&opt.vol&&!document.hidden)introduced.delete("agent");
+    });
+  }
+  let offered=agent;
+  for(const type of castHere){
+    if(type==="agent"||introduced.has(type))continue;
+    introduced.add(type);
+    if(!offered){offered=true;void voicePresentation("entity-"+type,"cast-"+type)}
+  }
+}
 function listen(dt){
-  if((earT-=dt)<0){earT=.12;const me=who(),site=mode==="camp"?camp.state.units.filter(u=>u.rise>=1):[];Object.assign(ears,{x:cam.position.x,z:cam.position.z,yaw:driving?camYaw+dozer.ry+Math.PI:man.yaw,quiet:TT-firedAt>9&&!foes.some(f=>f.on&&!f.dead),
+  if((earT-=dt)<0){earT=.12;presentCast();const me=who(),site=mode==="camp"?camp.state.units.filter(u=>u.rise>=1):[];Object.assign(ears,{x:cam.position.x,z:cam.position.z,yaw:driving?camYaw+dozer.ry+Math.PI:man.yaw,quiet:TT-firedAt>9&&!foes.some(f=>f.on&&!f.dead),
     halls:[...critical.filter(s=>s.type==="hall").map(s=>({x:s.x,z:s.z,level:clamp(1.1-s.gone/s.value*1.7,0,1)})),...site.filter(u=>u.kind==="pod").map(u=>({x:u.x,z:u.z,level:u.fault?.2:.8}))],
     coolers:site.filter(u=>u.kind==="cool"&&!u.fault),diesels:site.filter(u=>u.kind==="power"&&!u.fault),drones:foes.filter(f=>f.on&&!f.dead&&f.fly).map(f=>({x:f.x,z:f.z,v:Math.hypot(f.vx,f.vz)})),tanks:foes.filter(f=>f.on&&!f.dead&&f.type==="tank"),
     fires:arms.fires,fault:site.find(u=>u.fault)||null,train:scenery.train?.visible&&!STILL?{x:scenery.train.position.x,z:scenery.train.position.z}:null,trees:clamp(props.reduce((n,p)=>n+(p.kind==="tree"&&!p.down&&Math.hypot(p.x-me.x,p.z-me.z)<16?1:0),0)/3,.25,1)})}

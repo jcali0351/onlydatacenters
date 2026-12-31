@@ -6,7 +6,8 @@
 export const ROOMS={
   barn:[-5.4,5.4,-7.8,7.7,4.4,"barn"],church:[-3.7,3.7,-5.7,5.75,4.6,"church"],civic:[-6.4,6.4,-7.2,.85,3.6,"civic"],
   diner:[-7.4,7.4,-6.6,4.2,2.9,"diner"],firehouse:[-7,7,-5.6,2.85,3.5,"garage"],hardware:[-4.4,4.4,-4.9,1.9,3,"store"],
-  office:[-6.2,6.2,-5.3,4.9,2.9,"office"],station:[-5.6,5.6,-7.8,-2.25,2.8,"store"],theater:[-5.1,5.1,-5.9,2.4,3.6,"theater"]};
+  office:[-6.2,6.2,-5.3,4.9,2.9,"office"],station:[-5.6,5.6,-7.8,-2.25,2.8,"store"],theater:[-5.1,5.1,-5.9,2.4,3.6,"theater"],
+  giga:[-16.4,16.4,-5.9,4.9,4.4,"servers"],hq:[-11,11,-6.2,5.5,4,"servers"]};
 const RED=0x5b2f1f;
 
 // Doors that share a frame open together: the two halves of a double door are one opening.
@@ -15,7 +16,7 @@ export function openings(L){const a=[];for(const d of L.doors){const g=a.find(g=
 // The inside of a finished model, made of the same breakable pieces as everything else. box(x,y,z,w,h,d,color,kind) is in the model's own space.
 export function furnish(name,L,box,K,lean){
   const[x0,x1,zb,zf,h,use]=ROOMS[name],doors=openings(L),y=doors[0].y0,w=x1-x0,d=zf-zb,cx=(x0+x1)/2,cz=(zb+zf)/2;
-  const tone={barn:[0x9b7a50,0x7d5a38],church:[0xe9e2d0,0x8a6238],civic:[0xe6dfcc,0xa9a297],diner:[0xe8dcc0,0xb9b2a4],garage:[0xc9ccc9,0x85898a],store:[0xdcd8ca,0x9a9080],office:[0xe4e6e4,0x5e6a74],theater:[0x6b2a2c,0x4a2024]}[use];
+  const tone={barn:[0x9b7a50,0x7d5a38],church:[0xe9e2d0,0x8a6238],civic:[0xe6dfcc,0xa9a297],diner:[0xe8dcc0,0xb9b2a4],garage:[0xc9ccc9,0x85898a],store:[0xdcd8ca,0x9a9080],office:[0xe4e6e4,0x5e6a74],theater:[0x6b2a2c,0x4a2024],servers:name==="hq"?[0x1b1d21,0x24262b]:[0xe9eef2,0x8d979e]}[use];
   const grid=(len,p)=>Math.max(1,Math.round(len/p)),P=lean?3.4:2.3;
   {const n=grid(w,P),m=grid(d,P);for(let i=0;i<n;i++)for(let j=0;j<m;j++){box(x0+w/n*(i+.5),y-.06,zb+d/m*(j+.5),w/n,.12,d/m,tone[1],K.plain);box(x0+w/n*(i+.5),y+h+.06,zb+d/m*(j+.5),w/n,.12,d/m,0xe8e6df,K.plain)}}
   const rows=h>3.8?3:2,rh=h/rows;
@@ -33,6 +34,8 @@ export function furnish(name,L,box,K,lean){
   // (the diner model came with its own counter and booths)
   if(use==="office"||use==="civic"){for(let r=0;r<2;r++)for(let i=0;i<(lean?2:3);i++){const x=x0+2+i*(w-4)/2,z=zb+1.7+r*2.6;put(x,.7,z,1.7,.07,.85,use==="civic"?wood:0xcfd3d4);put(x-.7,0,z,.1,.7,.7,0x5a6167);put(x+.7,0,z,.1,.7,.7,0x5a6167);put(x,.77,z-.2,.62,.42,.07,0x101418);put(x,0,z+.8,.55,.5,.5,0x2c3640);put(x,.5,z+1.02,.55,.55,.08,0x2c3640)}put(x0+.45,0,cz+.6,.6,1.9,1.5,0x6d6256);put(x1-.45,0,cz+.6,.6,1.9,1.5,0x6d6256);if(use==="civic")put(0,0,zf-2.6,3.4,1.05,.7,0x7a4f2e)}
   if(use==="store"){for(const s of[-1,0,1]){const x=s*(w/2-2);if(Math.abs(x)<.4&&!lean&&w<9)continue;for(let k=0;k<2;k++){put(x,0,zb+1.8+k*2.5,.12,1.75,1.9,0x8a8f90);for(let j=0;j<3;j++)for(const q of[-1,1])put(x+q*.26,.12+j*.55,zb+1.8+k*2.5,.38,.4,1.8,[0xb5482f,0x2f6b8c,0xc79a2c,0x3d7d55,0x7b4f8f][(j+k*2+s+q+6)%5])}}const c=clear(x1-1.6,1)?x1-1.6:x0+1.6;put(c,0,zf-1.5,1.9,1,.7,wood);put(c,1,zf-1.5,.45,.35,.4,0x20262c)}
+  if(use==="servers"){const evil=name==="hq";for(let x=x0+2;x<x1-1.4;x+=2.7)for(const z of lean?[zb+2.2]:[zb+1.4,zb+4.1]){box(x,y+1.15,z,2.5,2.3,.95,0x0f1216,K.rack);if(!lean)put(x,2.3,z,2.5,.12,.95,evil?0x8a1512:0x1d8fd0)}
+    put(x0+4,0,zf-2.2,3.2,1.05,.75,evil?0x0d0e10:0xf4f7f9);put(x0+4,1.05,zf-2.2,3.3,.05,.85,evil?0xb3201a:0x22b8f0);for(const s of[-1,1])put(x1-3+s*1.1,0,zf-1.6,1.6,.8,.7,evil?0x2a2c31:0x3b4b57)}
   if(use==="garage"){for(let i=0;i<4;i++){put(x0+.4,0,zb+.8+i*1.5,.5,1.9,1.2,0x8c1f1c);}for(const s of[-1,1])put(s*2.4,0,zb+.5,3,.95,.7,0x59636a,K.ribs);put(0,0,zb+.45,.9,2.1,.6,0xc7a02c);for(let i=0;i<3;i++)put(x1-.7,.02+i*.3,zb+3.2,.95,.28,.95,0x1b1d1f)}
 }
 

@@ -147,16 +147,8 @@ function shop(x,z,face,w,name,c){
   for(let i=0;i<Math.floor(w/3);i++)for(const q of[-2,1])chunk(x-w/2+2+i*2.7,1.1,z+q,.7,1.5,2.1,rpick([0xc7912c,0x7b4f8f,0x3d7d55,0xb14f3a]));
   chunk(x+w/4,.32+H+.8,z,2,1.1,1.6,0xaeb4b7,5);
 }
-function hall(x,z,w,d,name){
-  const s=begin("hall",x,z,{name,critical:true});critical.push(s);const H=8,o={v:4};
-  slab(x,.16,z,w,d,0x8e9296,6,3.2,.3,o);
-  wall(x,.32,z+d/2,w,H,0,0xdfe5e8,5,{pw:2.5,ph:2,th:.3,win:(i,j,n)=>j===2&&i%4!==0,door:Math.floor(w/5),wcol:0x2c7fb0,o});wall(x,.32,z-d/2,w,H,0,0xd0d8dd,5,{pw:2.5,ph:2,th:.3,o});
-  for(const q of[-1,1])wall(x+q*w/2,.32,z,d-.3,H,1,0x2a5f9a,5,{pw:2.5,ph:2,th:.3,o});
-  slab(x,.32+H+.15,z,w+.4,d+.4,0xb9c0c4,6,2.8,.3,o);
-  for(let i=0;i<4;i++)for(const q of[-1,1])for(let j=0;j<Math.floor(w/3.4)-1;j++)chunk(x-w/2+3+j*3.2,1.42,z+q*d*.13*(1+(i>1?1.4:0))+(i%2?.7:-.7)*1.1,2.8,2.2,.9,0x15181d,7,{v:14,hp:1});
-  for(let i=0;i<Math.floor(w/6);i++){chunk(x-w/2+3.5+i*6,.32+H+1.2,z,3.6,1.8,4.4,0xe7ecee,5,o);chunk(x-w/2+3.5+i*6,.32+H+2.25,z,2.6,.3,2.6,0x20262c,0,o)}
-  machine("dc-sign",x,z+d/2-.55,0,9,1.75,.35,{same:true,c:{lift:H+.62,boom:0,v:2}});
-}
+// Your two halls: one gigawatt campus building each, with the sign on the roof edge.
+function hall(x,z,name){const s=landmark("giga",x,z,0,name,{type:"hall"});s.critical=true;critical.push(s);machine("dc-sign",x,z+5.7,0,9,1.75,.35,{same:true,c:{lift:9.7,boom:0,v:2}})}
 function tank(x,z,r,h,color,boom){
   begin("tank",x,z,{name:boom?"Fuel tank":"Cooling tank",critical:!boom});if(!boom)critical.push(st);
   for(let j=0;j<Math.round(h/1.4);j++)for(let i=0;i<8;i++){const a=i/8*6.283;chunk(x+Math.cos(a)*r*.62,.75+j*1.4,z+Math.sin(a)*r*.62,r*.78,1.38,r*.78,j%3===2?0xe9e6da:color,5,{boom:boom&&!i&&!j?boom:0,hp:1.6,v:3})}
@@ -211,7 +203,8 @@ function outskirts(){let d=0,barns=0;PLAN.forEach((row,r)=>[...row].forEach((k,i
 const open=(x,z)=>!RIVALS.some(v=>Math.abs(x-v.x)<37&&Math.abs(z-v.z)<33);
 // A rival data center: two halls, plant, a tall core in the yard, a wall with one gate that faces your side of town.
 function campus(v){const{x,z}=v,c=v.paint,zN=z-32;v.from=S.length;
-  for(const q of[-1,1]){const s=begin("rival",x+q*18.5,z+15,{name:v.name,rival:v.id}),w=31,d=18,H=9,o={v:5,hp:2.4},hx=x+q*18.5,hz=z+15;slab(hx,.16,hz,w,d,0x5f666c,6,3.2,.3,o);
+  if(v.id===1){const s=landmark("hq",x,z+16,2,v.name,{type:"rival"});s.rival=v.id;for(const q of[-1,1])for(let i=0;i<3;i++)machine("dc-pipes",x+q*(17+i*6.2),z+20,0,6,4.5,2,{quiet:true,name:"Pipe rack"})}
+  else for(const q of[-1,1]){const s=begin("rival",x+q*18.5,z+15,{name:v.name,rival:v.id}),w=31,d=18,H=9,o={v:5,hp:2.4},hx=x+q*18.5,hz=z+15;slab(hx,.16,hz,w,d,0x5f666c,6,3.2,.3,o);
     wall(hx,.32,hz-d/2,w,H,0,c[0],5,{pw:2.6,ph:2.25,th:.3,win:(i,j,n)=>j===2&&i%3!==0,door:5,wcol:c[2],o});wall(hx,.32,hz+d/2,w,H,0,c[0],5,{pw:2.6,ph:2.25,th:.3,o});for(const p of[-1,1])wall(hx+p*w/2,.32,hz,d-.3,H,1,c[1],5,{pw:2.6,ph:2.25,th:.3,o});slab(hx,.32+H+.15,hz,w+.4,d+.4,0x444b52,6,2.8,.3,o);
     for(let i=0;i<3;i++)for(const p of[-1,1])for(let j=0;j<7;j++)chunk(hx-w/2+4+j*3.4,1.42,hz+p*(1.6+i*2.6)*.95,2.9,2.2,.9,0x0f1216,7,{v:14,hp:1});for(let i=0;i<4;i++)machine("dc-vent",hx-11+i*7.3,hz+(i%2?3:-3),0,3,2.2,2.2,{quiet:true,name:"Air handler",c:{boom:0,lift:9.6}})}
   machine("dc-core",x,z-8,0,5,7,5,{type:"core",name:v.name+" core",color:c[2],c:{hp:v.core,v:220,boom:12}});v.coreAt=C.length-1;
@@ -219,7 +212,7 @@ function campus(v){const{x,z}=v,c=v.paint,zN=z-32;v.from=S.length;
   begin("fence",x,z,{quiet:true});const X=37,D=32,o={hp:.9};for(let a=-X;a<X;a+=3.08){chunk(x+a+1.54,1.35,z+D,3,2.4,.1,c[1],5,o);if(Math.abs(a+1.54)>6.5)chunk(x+a+1.54,1.35,zN,3,2.4,.1,c[1],5,o)}for(let b=-D;b<D-1;b+=3.05)for(const q of[-1,1])chunk(x+q*X,1.35,z+b+1.52,.1,2.4,3,c[1],5,o);
   v.to=S.length}
 function buildTown(){
-  hall(-30,-70,36,20,"Data hall A");hall(16,-70,36,20,"Data hall B");tank(46,-64,2.6,8.4,0x7fb4cf,0);tank(54,-64,2.6,8.4,0x7fb4cf,0);tank(46,-76,2.6,8.4,0x7fb4cf,0);tank(66,-76,1.8,4.2,0xd9d2b0,12);yard(-72,-60);yard(-72,-70);
+  hall(-30,-67.4,"Data hall A");hall(16,-67.4,"Data hall B");tank(46,-64,2.6,8.4,0x7fb4cf,0);tank(54,-64,2.6,8.4,0x7fb4cf,0);tank(46,-76,2.6,8.4,0x7fb4cf,0);tank(66,-76,1.8,4.2,0xd9d2b0,12);yard(-72,-60);yard(-72,-70);
   begin("shop",5,-52,{name:"Security office"});slab(9,.16,-48,5,4,0x8e9296,6,2,.3);wall(9,.32,-46,5,2.8,0,0x23415f,5,{pw:1.25,ph:1.4,win:(i,j)=>j===1,door:1});for(const s of[-1,1])wall(9+s*2.5,.32,-48,3.8,2.8,1,0x23415f,5,{pw:1.25,ph:1.4,win:(i,j)=>j===1});wall(9,.32,-50,5,2.8,0,0x23415f,5,{pw:1.25,ph:1.4});slab(9,3.25,-48,5.6,4.6,0xd98a1c,5,2,.25);
   gate(-90,90,-43.4);
   // blocks: columns centred on x=-66,-22,22,66 between streets; rows between z=-32..90
@@ -1912,7 +1905,7 @@ function spinners(dt){for(const[o,v,m]of turning)if(m.mesh.visible)o.rotation.y+
 async function estates(){
   const files={};for(const m of marks)(files[m.file||"bld-"+m.name]??=[]).push(m);
   for(const n in files){let g=null;try{g=(await L.loadAsync("cast/"+n+".glb")).scene}catch(e){if(!n.startsWith("dc-"))scenery.failed.push(n);continue}
-    if(!files[n][0].whole){let src;g.traverse(o=>{if(o.isMesh&&!src)src=o});src.material.envMapIntensity=.5;src.material.map.anisotropy=TOUCH?2:8;const raw=src.geometry.index.array,full=Uint32Array.from(raw);for(const d of LANDMARKS[files[n][0].name].doors)full.fill(0,d[5],d[5]+d[6]);
+    if(!files[n][0].whole){let src;g.traverse(o=>{if(o.isMesh&&!src)src=o});src.material.envMapIntensity=.5;if(n==="bld-hq"||n==="bld-giga"){const evil=n==="bld-hq";src.material.metalness=.35;src.material.roughness=.42;src.material.envMapIntensity=evil?.9:.6;src.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>",evil?"#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.05,.03)*smoothstep(.08,.3,diffuseColor.r-diffuseColor.g)*2.4;":"#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.05,.75,1.)*smoothstep(.2,.42,diffuseColor.b-diffuseColor.r)*step(.55,diffuseColor.g)*1.5;")};src.material.customProgramCacheKey=()=>n}src.material.map.anisotropy=TOUCH?2:8;const raw=src.geometry.index.array,full=Uint32Array.from(raw);for(const d of LANDMARKS[files[n][0].name].doors)full.fill(0,d[5],d[5]+d[6]);
       for(const m of files[n]){const q=new THREE.BufferGeometry();for(const k in src.geometry.attributes)q.setAttribute(k,src.geometry.attributes[k]);q.setIndex(new THREE.BufferAttribute(full.slice(),1));q.boundingSphere=src.geometry.boundingSphere||(src.geometry.computeBoundingSphere(),src.geometry.boundingSphere);q.boundingBox=src.geometry.boundingBox;const o=new THREE.Mesh(q,src.material);o.position.set(m.x,0,m.z);o.rotation.y=m.q*Math.PI/2;o.castShadow=!TOUCH;o.receiveShadow=true;o.matrixAutoUpdate=false;o.updateMatrix();o.updateMatrixWorld(true);m.mesh=o;m.full=full;doors.hang(m,src.geometry,raw,src.material);scene.add(o);for(const i of m.ids){if(!C[i].alive)showPiece(C[i],false);statics.setMatrixAt(i,ZERO)}}}
     else{g.traverse(o=>{if(o.isMesh){o.castShadow=!TOUCH&&o.material.name!=="glow";o.receiveShadow=true;if(o.material.name==="glow"){o.material.toneMapped=false}else o.material.envMapIntensity=.7}});
       for(const m of files[n]){const o=g.clone(true),c=C[m.ids[0]];o.position.set(m.x,c.y-c.sy/2,m.z);o.rotation.y=m.q*Math.PI/2;m.mesh=o;o.visible=c.alive;scene.add(o);statics.setMatrixAt(m.ids[0],ZERO);o.traverse(k=>{if(/^fan/.test(k.name))turning.push([k,9+Math.random()*3,m]);if(/^ring/.test(k.name))turning.push([k,k.name==="ring1"?.5:-.8,m])})}}

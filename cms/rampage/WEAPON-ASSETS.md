@@ -30,3 +30,7 @@ John made and supplied the ten weapon-related models and the explosion on Meshy 
 | `gun-flame-lite` | flame projector | 3,500 | held by the pyro |
 
 Townspeople and the sign-holding crowd still cannot be hurt. Rioters are a separate enemy: masked, armed with fire bottles, and they attack.
+
+## Sound
+
+`snd-*.mp3` (23 files, about 0.3 MB) are mixed from "25 CC0 bang / firework SFX" by rubberduck, https://opengameart.org/node/92774, CC0. `tools/make_blasts.py` and `tools/make_shots.py` layer those recordings with a low thump, action noise and echo. They are recorded fireworks and cannon bangs shaped into gunshots, not recordings of the named weapons. Everything else (hall hum, beeps, coolers, generators, wind, birds, drones, fire, footsteps) is made live in `soundscape.js`.

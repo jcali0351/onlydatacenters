@@ -8,6 +8,7 @@ import {GUNS,HEAVY,createArsenal,straighten} from "./arsenal.js";
 import {createRagdolls} from "./ragdoll.js";
 import {createCampaign,TOOLS} from "./campaign.js";
 import {createRemains,ROT} from "./remains.js";
+import {createSoundscape} from "./soundscape.js";
 const $=id=>document.getElementById(id),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const TOUCH=matchMedia("(pointer:coarse)").matches||location.hash==="#touch",STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -665,7 +666,7 @@ function fire(){
   const g=guns[gi2];if(man.rel>0||!g.node)return;if(g.ammo<=0)return reload();g.ammo--;cool=g.cd;const steady=1-.45*man.aim;man.kick=Math.min(1.5,man.kick*.6+1);
   dirOf(man.yaw,man.pitch,rd);ro.copy(cam.position);const vx=man.mx||0,vz=man.mz||0,mz=arms.flashAt(g,man,vx,vz);
   if(g.flame){arms.spray(mz,rd,vx,vz);arms.roar(g.cd)}
-  else if(g.rocket){launch(mz,rd,24,"me",g.radius,{smaw:true,acc:95,max:74,roll:0});arms.backblast();arms.bang(g);sound("rocket");shake=Math.max(shake,.42)}
+  else if(g.rocket){launch(mz,rd,24,"me",g.radius,{smaw:true,acc:95,max:74,roll:0});arms.backblast();arms.bang(g);if(!mix?.has("launch"))sound("rocket");shake=Math.max(shake,.42)}
   else{arms.bang(g);const wide=(g.spread+(man.bloom||0))*(man.aim>.5?.38:1)*(1+(man.moving?.5:0)+(man.air?.8:0)),bright=g.tracer&&g.ammo%g.tracer===0;
     for(let n=0;n<(g.n||1);n++){const a=R(6.283),q=wide*Math.sqrt(R(1)),d=rd.clone();d.addScaledVector(side.setFromMatrixColumn(cam.matrixWorld,0),Math.cos(a)*q).addScaledVector(side.setFromMatrixColumn(cam.matrixWorld,1),Math.sin(a)*q).normalize();arms.shot(ro,d,g,!!bright)}
     shake=Math.max(shake,g.dmg>100?.24:g.n||g.dmg>70?.16:.05)}
@@ -902,18 +903,33 @@ function stepWaves(dt){
 }
 
 // ---------------------------------------------------------------- sound (synthesised)
-let ac=null,nb=null,eng=null;const lastS={};
-function audio(){if(ac||!opt.sound)return;try{ac=new AudioContext();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o2.type="square";f.type="lowpass";f.frequency.value=190;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(ac.destination);o.start();o2.start();eng={o,o2,g,f}}catch{}}
-function burst(t,f0,f1,v,type="lowpass",q=.8){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,n);f.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);s.connect(f);f.connect(g);g.connect(ac.destination);s.start(n,Math.random());s.stop(n+t)}
-function tone(t,f0,f1,v,type="sine"){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+t)}
+let ac=null,nb=null,eng=null,mix=null;
+// Which recordings each sound can use. Anything missing falls back to the synthesised one below.
+const takes=k=>[1,2,3].map(i=>"snd-"+k+"-"+i+".mp3");
+const RECORDINGS={blast:["snd-blast-1.mp3","snd-blast-2.mp3","snd-blast-3.mp3","snd-blast-4.mp3"],launch:["snd-launch-1.mp3"],r556:takes("r556"),r762:takes("r762"),smg:takes("smg"),pistol:takes("pistol"),shotgun:takes("shotgun"),heavy:takes("heavy")};
+const REC={rifle:["r762",.42],boom:["blast",1],rocket:["launch",.7]};
+const lastS={};
+function audio(){if(ac||!opt.sound)return;try{ac=new AudioContext();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;mix=createSoundscape({ac,noise:nb,touch:TOUCH,recordings:RECORDINGS,fetchFile:f=>fetch(new URL("cast/"+f,location.href)).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()})});mix.volume(opt.vol);mix.load();const o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o2.type="square";f.type="lowpass";f.frequency.value=190;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(mix.fx);o.start();o2.start();eng={o,o2,g,f}}catch{}}
+function burst(t,f0,f1,v,type="lowpass",q=.8){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,n);f.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);s.connect(f);f.connect(g);g.connect(mix.fx);s.start(n,Math.random());s.stop(n+t)}
+function tone(t,f0,f1,v,type="sine"){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);o.connect(g);g.connect(mix.fx);o.start(n);o.stop(n+t)}
 const gap={crash:55,glass:80,collapse:300,clang:60,splat:70,boom:60,crack:90,bonk:80,rifle:45,weld:70};
-function sound(k,x,z){if(!ac||!opt.sound||!run)return;const n=performance.now();if(n-(lastS[k]||0)<(gap[k]||20))return;lastS[k]=n;const v=x===undefined?1:clamp(1.1-Math.hypot(x-cam.position.x,z-cam.position.z)/70,0,1);if(v<.03)return;
+function sound(k,x,z){if(!ac||!opt.sound||!run)return;const n=performance.now();if(n-(lastS[k]||0)<(gap[k]||20))return;lastS[k]=n;const v=x===undefined?1:clamp(1.1-Math.hypot(x-cam.position.x,z-cam.position.z)/70,0,1);if(k==="boom")mix.loud(v);if(v<.03)return;const rec=REC[k];if(rec&&mix.play(rec[0],rec[1],{x,z,wetness:k==="boom"?.9:.5}))return;
   ({crash:()=>burst(.42,900,90,.34*v),glass:()=>burst(.3,6500,3000,.16*v,"highpass"),collapse:()=>{burst(1.8,420,50,.6*v);tone(1.1,70,30,.4*v)},clang:()=>{tone(.22,820,430,.1*v,"square");burst(.1,4000,1500,.1*v,"bandpass",4)},splat:()=>burst(.2,700,160,.32*v,"bandpass",1.5),boom:()=>{burst(1.4,1300,40,.85*v);tone(.9,95,24,.7*v)},crack:()=>burst(.2,2200,400,.26*v,"bandpass"),weld:()=>{burst(.09,7000,3500,.05*v,"highpass");burst(.12,1800,700,.05*v,"bandpass",2)},ping:()=>{tone(.28,2600+R(900),900,.05*v,"triangle");burst(.06,6000,3000,.05*v,"highpass")},thud:()=>{burst(.16,420,90,.3*v);tone(.1,110,50,.16*v)},bonk:()=>tone(.26,210,620,.22*v,"triangle"),rifle:()=>{burst(.13,3800,350,.26*v);tone(.08,180,60,.2*v)},shot:()=>{burst(.36,2600,120,.6);tone(.18,130,40,.5)},rocket:()=>burst(.7,500,1900,.3*v,"bandpass"),reload:()=>{burst(.05,3000,2500,.12,"bandpass",5);setTimeout(()=>ac&&burst(.06,2300,1800,.14,"bandpass",5),240)},alarm:()=>{tone(.35,620,900,.14,"square");setTimeout(()=>ac&&tone(.35,620,900,.14,"square"),420)}})[k]?.()}
 
-camp=createCampaign({squads,crowd:CROWD,THREE,scene,cam,hand,touch:TOUCH,$,man,C,S,foes,place,solid,spawn:(...a)=>spawn(...a),hurtFoe:(...a)=>hurtFoe(...a),BLOW,explode,puff,sparks,dust,sound,say:t=>say(t),label:(...a)=>label(...a),money:n=>money(n),trace,rayChunks,dirty(){staticDirty=true},driving:()=>driving,load:u=>L.loadAsync(u),roleChanged(){showGun();rack();man.aim=0;aiming=false;tips()}});
-const arms=createArsenal({THREE,scene,cam,hand,touch:TOUCH,still:STILL,puff,sparks,dust,flame,pick,burst:(...a)=>{if(ac&&opt.sound&&run)burst(...a)},tone:(...a)=>{if(ac&&opt.sound&&run)tone(...a)}});
+camp=createCampaign({squads,crowd:CROWD,THREE,scene,cam,hand,touch:TOUCH,$,man,C,S,foes,place,solid,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},spawn:(...a)=>spawn(...a),hurtFoe:(...a)=>hurtFoe(...a),BLOW,explode,puff,sparks,dust,sound,say:t=>say(t),label:(...a)=>label(...a),money:n=>money(n),trace,rayChunks,dirty(){staticDirty=true},driving:()=>driving,load:u=>L.loadAsync(u),roleChanged(){showGun();rack();man.aim=0;aiming=false;tips()}});
+// What there is to hear around you right now.
+const ears={halls:[],coolers:[],diesels:[],drones:[],tanks:[],fires:[]};let earT=0,stride=0;
+function listen(dt){
+  if((earT-=dt)<0){earT=.12;const me=who(),site=mode==="camp"?camp.state.units.filter(u=>u.rise>=1):[];Object.assign(ears,{x:cam.position.x,z:cam.position.z,yaw:driving?camYaw+dozer.ry+Math.PI:man.yaw,quiet:TT-firedAt>9&&!foes.some(f=>f.on&&!f.dead),
+    halls:[...critical.filter(s=>s.type==="hall").map(s=>({x:s.x,z:s.z,level:clamp(1.1-s.gone/s.value*1.7,0,1)})),...site.filter(u=>u.kind==="pod").map(u=>({x:u.x,z:u.z,level:u.fault?.2:.8}))],
+    coolers:site.filter(u=>u.kind==="cool"&&!u.fault),diesels:site.filter(u=>u.kind==="power"&&!u.fault),drones:foes.filter(f=>f.on&&!f.dead&&f.fly).map(f=>({x:f.x,z:f.z,v:Math.hypot(f.vx,f.vz)})),tanks:foes.filter(f=>f.on&&!f.dead&&f.type==="tank"),
+    fires:arms.fires,fault:site.find(u=>u.fault)||null,train:scenery.train?.visible&&!STILL?{x:scenery.train.position.x,z:scenery.train.position.z}:null,trees:clamp(props.reduce((n,p)=>n+(p.kind==="tree"&&!p.down&&Math.hypot(p.x-me.x,p.z-me.z)<16?1:0),0)/3,.25,1)})}
+  mix.step(dt,ears);
+  if(!driving&&man.moving&&!man.air){stride+=Math.hypot(man.mx,man.mz)*dt;const fast=Math.hypot(man.mx,man.mz)>6.4;if(stride>(fast?2.25:1.7)){stride=0;const road=Math.min(...[-37,1,40,80].map(z=>Math.abs(man.z-z)),...[-88,-44,0,44,88].map(x=>Math.abs(man.x-x)))<6.5||man.z<-40;mix.boot(road?"road":"grass",fast)}}
+}
+const arms=createArsenal({shotSound:g=>{if(!mix||!opt.sound||!run)return false;mix.loud(.35+.2*g.snd[1]);return g.rec?mix.play(g.rec,g.vol??.8,{wetness:.55}):false},THREE,scene,cam,hand,touch:TOUCH,still:STILL,puff,sparks,dust,flame,pick,burst:(...a)=>{if(ac&&opt.sound&&run)burst(...a)},tone:(...a)=>{if(ac&&opt.sound&&run)tone(...a)}});
 // ---------------------------------------------------------------- score, labels, HUD
-const opt={blood:true,sound:true,look:10},money=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.round(n/1000)+"K";
+const opt={blood:true,sound:true,look:10,vol:.8},money=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.round(n/1000)+"K";
 function cash(n,x,y,z){if(!run||mode==="camp")return;comboT=1.6;comboN+=n;score+=n*mult()}
 const mult=()=>comboN>1.6e6?5:comboN>8e5?4:comboN>3e5?3:comboN>9e4?2:1;
 function heat(n){heatV=clamp(heatV+n,0,100)}
@@ -965,18 +981,18 @@ function start(m){
   Object.assign(dozer,{x:0,z:3,ry:Math.PI/2,v:0,hp:100,red:0});Object.assign(man,{x:0,y:0,z:-40,yaw:Math.PI,pitch:0,vy:0,hp:100,rel:0,aim:0,bloom:0,climb:0,kick:0});aiming=false;guns.forEach(g=>g.ammo=g.mag);camYaw=0;aimPitch=-.27;hand.visible=!driving;let back=false;if(m==="camp"){Object.assign(dozer,{x:30,z:-44,ry:0});Object.assign(man,{x:-9,z:-46,yaw:.75});back=camp.begin()}$("tSwap").textContent=driving?"Get out":"Drive";swapGun(0);showGun();
   audio();resume();say(m==="demo"?"Flatten everything":m==="guard"?"Hold the gate":m==="camp"?back?"Welcome back to the site":"Two halls, two pods. Build it up":"It's all yours");
 }
-function resume(){run=true;ac?.resume?.();$("menu").hidden=true;$("hud").hidden=false;$("pause").hidden=false;$("touch").hidden=!TOUCH;tips();if(!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}}
+function resume(){run=true;ac?.resume?.();mix?.hush(false);$("menu").hidden=true;$("hud").hidden=false;$("pause").hidden=false;$("touch").hidden=!TOUCH;tips();if(!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}}
 let paused=false;
-function pause(){if(!run)return;run=false;paused=true;wasLocked=false;if(mode==="camp")camp.store();firing=false;for(const k in keys)keys[k]=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;menu("Paused","Pick a mode to start over, or carry on.")}
+function pause(){if(!run)return;run=false;paused=true;wasLocked=false;if(mode==="camp")camp.store();firing=false;for(const k in keys)keys[k]=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;mix?.hush(true);menu("Paused","Pick a mode to start over, or carry on.")}
 function menu(h,l){$("menu").hidden=false;$("touch").hidden=$("pause").hidden=true;document.querySelector("h1").textContent=h;$("lead").textContent=l;let r=$("resume");if(paused&&!r){r=document.createElement("button");r.id="resume";r.textContent="Carry on";r.style.cssText="background:#0a84ff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;margin-bottom:14px";r.onclick=()=>{paused=false;r.remove();resume()};$("modes").before(r)}bests()}
 function over(why){
-  run=false;paused=false;wasLocked=false;firing=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;const k=mode,v=Math.round(k==="guard"?wave:score),old=store.get(k);if(v>old)store.set(k,v);
+  run=false;paused=false;wasLocked=false;firing=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;mix?.hush(true);const k=mode,v=Math.round(k==="guard"?wave:score),old=store.get(k);if(v>old)store.set(k,v);
   menu(k==="guard"?"Held "+(wave-1)+" wave"+(wave===2?"":"s"):money(score)+" in damage",why+". "+(k==="guard"?stats.kills+" enemies down.":stats.down+" buildings flattened, "+stats.kills+" enemies down, "+stats.bonk+" townspeople bounced.")+(v>old?" New best.":""));$("hud").hidden=true;
 }
 function bests(){const a=store.get("demo"),b=store.get("guard");$("bdemo").textContent=a?"Best "+money(a):"";$("bguard").textContent=b?"Best: wave "+b:"";const q=camp.recall();$("bcamp").textContent=q?"Saved: "+money(q.cash)+", "+q.units.length+" built":"";$("newSite").hidden=!q;$("newSite").textContent="Start a new site"}
 $("newSite").onclick=()=>{const b=$("newSite");if(b.dataset.sure){delete b.dataset.sure;camp.wipe();if(mode==="camp")mode="";paused=false;$("resume")?.remove();bests()}else{b.dataset.sure=1;b.textContent="Press again to clear the saved site"}};
 $("pause").onclick=pause;document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=true;b.onclick=()=>{$("resume")?.remove();paused=false;start(b.dataset.mode)}});
-$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0};$("oLook").oninput=e=>opt.look=+e.target.value;
+$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0)};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol)};$("oLook").oninput=e=>opt.look=+e.target.value;
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // ---------------------------------------------------------------- frame
@@ -999,6 +1015,7 @@ function step(dt,draw=true){
         if(g.meat&&opt.blood&&Math.random()<dt*46)puff(p.x,p.y,p.z,R(-.8,.8),R(-.5,1),R(-.8,.8),R(.05,.12),0,1.2,pick([0x8a0508,0x6a0205]),1,-1,13,Math.random()<.5?"blood":0);
         if(p.y<low){p.y=low;g.v.y=g.v.y<-2.4?-g.v.y*.3:0;g.v.x*=.55;g.v.z*=.55;g.w*=.45;if(g.v.y){if(g.meat){if(opt.blood)stain(p.x,p.z,R(.7,1.3),0x7a0306);sound("splat",p.x,p.z)}else if(g.hard)sound("clang",p.x,p.z);else oil(p.x,.2,p.z,5)}}}
       if(g.t<1)p.y-=dt*.25;if(g.t<0){scene.remove(g.g);g.own?.dispose();gibs.splice(i,1)}}
+    if(mix&&opt.sound&&run)listen(dt);
     if(eng&&opt.sound){const v=Math.abs(dozer.v);eng.g.gain.value=driving?.075+v*.004:.012;eng.o.frequency.value=31+v*3.6;eng.o2.frequency.value=15.5+v*1.9;eng.f.frequency.value=150+v*16}
   }
   if(run)remains.step(dt);stepParts(dt);flash.intensity*=Math.exp(-dt*9);shake*=Math.exp(-dt*4.5);$("hurt").style.opacity=Math.max(0,$("hurt").style.opacity-dt*1.3);if(whiteV>0){whiteV=Math.max(0,whiteV*Math.exp(-dt*11)-dt*.2);whiteEl.style.opacity=whiteV}
@@ -1750,4 +1767,4 @@ async function armoury(){
 const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(robots).catch(()=>scenery.failed.push("robots")).then(recruits).catch(e=>{console.error(e);scenery.failed.push("recruits")}).then(closeUps).then(fleet).catch(()=>scenery.failed.push("fleet")).then(armoury).catch(()=>scenery.failed.push("armoury")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true}) // ground and hills last: the town hides most of them;
 if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
-window.__demo={props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};
+window.__demo={props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

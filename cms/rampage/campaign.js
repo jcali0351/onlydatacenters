@@ -25,7 +25,7 @@ const contract=i=>CONTRACTS[i]||{text:"Bring "+(30+(i-CONTRACTS.length+1)*10)+" 
 const ROADS=[-44,0,44]; // the streets that lead up to the site
 
 export function createCampaign(g){
-  const {squads,crowd,THREE,scene,cam,hand,touch,$,man,C,S,foes,place,solid,spawn,hurtFoe,BLOW,explode,puff,sparks,dust,sound,say,label,money,trace,col,rayChunks,load}=g,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+  const {squads,crowd,THREE,scene,cam,hand,touch,$,man,C,S,foes,place,solid,spawn,hurtFoe,BLOW,explode,puff,sparks,dust,sound,say,label,cue=()=>{},money,trace,col,rayChunks,load}=g,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
   const s={on:false,role:"engineer",tool:0,cash:0,units:[],served:0,load:0,power:0,cooling:0,uptime:100,steady:0,raids:0,contract:0,raid:null,nextRaid:150,fault:30,spin:0,work:null,save:8,count:k=>s.units.filter(u=>u.kind===k).length};
   const halls=S.filter(x=>x.type==="hall"),kits={},group=new THREE.Group();group.name="Site";scene.add(group);let ghost=null,ready=null,screenT=0,hint="",aimUnit=null,spot=null,holding=false;
 
@@ -57,7 +57,7 @@ export function createCampaign(g){
   function operate(dt){
     tally();s.cash+=s.served*RATE*dt;s.uptime+=(100*s.served/Math.max(.1,s.load)-s.uptime)*Math.min(1,dt*.5);s.steady=s.uptime>95?s.steady+dt:0;
     if((s.fault-=dt)<0){s.fault=R(26,48)*Math.max(.55,1-s.units.length*.012);const ok=s.units.filter(u=>FAULTS[u.kind]&&!u.fault&&u.rise>=1);if(ok.length&&!s.raid){const u=pick(ok);u.fault=pick(FAULTS[u.kind]);u.need=1.7;say(u.name+": "+u.fault.toLowerCase());sound("alarm");sparks(u.x,1.6,u.z,10)}}
-    const job=contract(s.contract);if(job.done(s)){s.contract++;s.cash+=job.pay;say("Contract done: +"+money(job.pay));sound("alarm");s.steady=0;s.save=0}
+    const job=contract(s.contract);if(job.done(s)){s.contract++;s.cash+=job.pay;say("Contract done: +"+money(job.pay));cue("contract");s.steady=0;s.save=0}
     if((s.save-=dt)<0){s.save=8;store()}}
   function raid(dt){
     if(!s.raid){const was=s.nextRaid;s.nextRaid-=dt;if(was>20&&s.nextRaid<=20){say("Raid in 20 seconds. "+(touch?"Switch to Security":"Press Q for Security"));sound("alarm")}
@@ -90,15 +90,15 @@ export function createCampaign(g){
   function weld(x,y,z){for(let i=0;i<2;i++)puff(x+R(-.1,.1),y+R(-.1,.1),z+R(-.1,.1),R(-3,3),R(0,4),R(-3,3),R(.02,.05),0,R(.2,.5),pick([0xbfe9ff,0xfff0c8,0xffc266]),1,1,12);puff(x,y,z,0,0,0,.34,0,.05,0xaee4ff,.8,1);sound("weld",x,z)}
   function useTool(dt,down,press){
     look();const t=TOOLS[s.tool];hint="";const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
-    if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),rich=s.cash>=t.cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(t.cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(t.cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=t.cost;add(t.id,x,z,s.spin);dust(x,.2,z,10,1.4);sound("clang",x,z);say(t.name+" going up")}return}
+    if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),rich=s.cash>=t.cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(t.cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(t.cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=t.cost;add(t.id,x,z,s.spin);dust(x,.2,z,10,1.4);cue("build");say(t.name+" going up")}else if(press)cue("denied");return}
     if(t.id==="sell"){if(aimUnit){hint=(touch?"Fire":"Click")+" to remove this "+aimUnit.name.toLowerCase()+", +"+money(COST[aimUnit.kind]/2);if(press){s.cash+=COST[aimUnit.kind]/2;dust(aimUnit.x,.4,aimUnit.z,12,1.5);drop(aimUnit)}}else hint="Point at something you built";return}
     // repair: a unit first, then whatever is missing from a hall
-    if(aimUnit&&(aimUnit.fault||aimUnit.hp<HP[aimUnit.kind])){const u=aimUnit;hint="Hold to fix: "+(u.fault||"damage").toLowerCase();if(down){weld(u.x+Math.sin(u.ry)*.9+R(-.4,.4),1.3,u.z+Math.cos(u.ry)*.9);u.hp=Math.min(HP[u.kind],u.hp+dt*14);if(u.fault&&(u.need-=dt)<=0){u.fault=null;s.cash+=2000;label("+$2K",u.x,2.6,u.z,"hit");say(u.name+" back online");sound("clang",u.x,u.z)}}return}
+    if(aimUnit&&(aimUnit.fault||aimUnit.hp<HP[aimUnit.kind])){const u=aimUnit;hint="Hold to fix: "+(u.fault||"damage").toLowerCase();if(down){weld(u.x+Math.sin(u.ry)*.9+R(-.4,.4),1.3,u.z+Math.cos(u.ry)*.9);u.hp=Math.min(HP[u.kind],u.hp+dt*14);if(u.fault&&(u.need-=dt)<=0){u.fault=null;s.cash+=2000;label("+$2K",u.x,2.6,u.z,"hit");say(u.name+" back online");cue("fixed")}}return}
     let near=null,dn=9;const p=V(o.x+d.x*4.5,Math.max(.4,o.y+d.y*4.5),o.z+d.z*4.5);for(const h of halls){if(Math.hypot(h.x-p.x,h.z-p.z)>30)continue;for(const i of broken(h)){const c=C[i],q=Math.hypot(c.x-p.x,(c.y-p.y)*.7,c.z-p.z)+c.y*.12;if(q<dn){dn=q;near=[h,i]}}}
     if(near){const[h,i]=near,c=C[i];hint="Hold to rebuild "+h.name;if(down){weld(c.x,c.y,c.z);s.work=(s.work||0)+dt;if(s.work>.1){s.work=0;const cost=250;if(s.cash<cost){hint="Out of money";return}s.cash-=cost;c.alive=true;c.hp=c.hp0;place(i);g.dirty();h.gone=Math.max(0,h.gone-c.val);if(h.gone<h.value*.5)h.down=false}}}
     else hint=s.units.some(u=>u.fault)?"Find the warning sign":"Nothing to repair here"}
   function role(r){if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
-  function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;sound("reload")}
+  function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;cue("tool")}
 
   // ------------------------------------------------------------ on screen
   const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();role(b.dataset.r)});$("hud").append(bar);

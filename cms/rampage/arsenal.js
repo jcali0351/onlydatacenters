@@ -2,24 +2,25 @@
 // Every number here is an arcade setting chosen for play, in game units. None of it describes a real weapon.
 //   vel, drop   how fast shots cross the town and how much they sag      pen    how many things a shot can pass through
 //   brk         damage to walls                                         push   how hard a body is thrown
+//   rec, vol    which recorded shot it uses and how loud; without the file it falls back to snd
 //   hold        where the right hand and the left hand sit on the model, x and height; "fist" and "cup" are other left-hand grips
 //   cut         how readily it takes a limb off                         kick   climb, wander and shove per shot
 // Model: len metres, grip and bore in the model's own units (it lies along x, muzzle at -0.95; flip for one modelled the other way round, grip then counted from its own muzzle end), eye is its sight height.
 export const GUNS=[
-  {name:"M4 carbine",file:"gun-m4",hold:[[.345,.02],[-.36,.165]],len:.86,grip:[.36,-.06],bore:.17,eye:.335,port:.13,cd:.076,dmg:21,spread:.006,bloom:.0024,kick:[.0062,.0036,.055],mag:30,re:1.7,auto:true,vel:250,drop:5,pen:1,brk:.38,push:3.4,cut:1,tracer:4,flash:[.3,0],shell:[.045,.0062],hot:.03,smoke:.5,snd:[1,1,.26],zoom:44},
-  {name:"AK-47",file:"gun-ak47",hold:[[.33,.085],[-.3,.165]],len:.9,grip:[.33,-.06],bore:.165,eye:.31,port:.16,cd:.098,dmg:29,spread:.009,bloom:.0042,kick:[.0105,.006,.075],mag:30,re:1.9,auto:true,vel:215,drop:6,pen:2,brk:.55,push:4.4,cut:1.35,tracer:5,flash:[.36,0],shell:[.04,.0066],hot:.036,smoke:.8,snd:[.82,1.25,.3],zoom:46},
-  {name:"MP5",file:"gun-mp5",hold:[[.33,.06],[-.5,.27]],len:.68,grip:[.36,-.06],bore:.33,eye:.5,port:.1,cd:.068,dmg:15,spread:.011,bloom:.0013,kick:[.0045,.003,.034],mag:30,re:1.5,auto:true,vel:150,drop:7,pen:0,brk:.2,push:2.6,cut:.7,tracer:0,flash:[.2,0],shell:[.024,.0058],hot:.022,smoke:.3,snd:[1.35,.7,.2],zoom:48,move:1.12},
-  {name:"Desert Eagle",file:"gun-deagle",hold:[[.55,.17],[.5,.05,"cup"]],len:.3,grip:[.55,-.12],bore:.46,eye:.63,port:.35,cd:.27,dmg:78,spread:.006,bloom:.017,kick:[.05,.012,.15],mag:7,re:1.35,vel:190,drop:6,pen:2,brk:1.4,push:9,cut:2.6,tracer:0,flash:[.27,1],shell:[.034,.0082],hot:.07,smoke:1.6,snd:[.7,1.8,.42],zoom:48,move:1.1,at:[.17,-.17,-.52]},
-  {name:"Shotgun",file:"gun-shotgun",hold:[[0,-.015],[-.44,-.005]],old:.82,cd:.72,dmg:16,n:9,spread:.04,kick:[.04,.01,.16],mag:8,re:2,vel:140,drop:8,pen:0,brk:.9,push:3.6,cut:1.15,tracer:0,flash:[.32,1],shell:[.062,.011,0xa3241c],hot:.08,smoke:1.8,snd:[.6,2,.5],zoom:52},
-  {name:"M249 SAW",file:"gun-m249",hold:[[.365,.01],[-.28,.1]],len:1.06,grip:[.36,-.06],bore:.155,eye:.33,port:.1,cd:.066,dmg:24,spread:.009,bloom:.0009,kick:[.0036,.005,.05],mag:150,re:4.2,auto:true,vel:250,drop:5,pen:1,brk:.42,push:3.6,cut:1.1,tracer:3,flash:[.36,0],shell:[.045,.0062],hot:.016,smoke:.8,snd:[.92,1.1,.27],zoom:52,move:.84,at:[.24,-.25,-.4]},
-  {name:"M240",file:"gun-m240",hold:[[.42,.06],[-.4,.19]],len:1.24,grip:[.42,-.04],bore:.22,eye:.36,port:.1,cd:.092,dmg:36,spread:.01,bloom:.0016,kick:[.006,.006,.075],mag:100,re:4.6,auto:true,vel:260,drop:5,pen:3,brk:.8,push:5.6,cut:1.7,tracer:3,flash:[.44,0],shell:[.052,.0076],hot:.022,smoke:1,snd:[.74,1.5,.33],zoom:52,move:.76,at:[.25,-.26,-.4]},
-  {name:"M2 .50 cal",file:"gun-m2",hold:[[.88,.29],[.88,.29,"fist"]],len:1.66,grip:[.78,.12],bore:.205,eye:.33,port:.4,cd:.125,dmg:115,spread:.007,bloom:.003,kick:[.0125,.0085,.11],mag:100,re:5.2,auto:true,vel:300,drop:4,pen:5,brk:3.6,push:14,cut:9,tracer:2,flash:[.5,1],shell:[.1,.0125],hot:.03,smoke:1.8,snd:[.5,2.6,.5],zoom:50,move:.42,at:[.0,-.3,-.42],aim:[0,-.02]},
-  {name:"SMAW launcher",file:"gun-smaw",hold:[[-.58,0],[-.29,-.06,"fist"]],flip:true,len:1.36,grip:[-.6,-.12],bore:.1,eye:.4,rocket:true,cd:1.1,mag:4,re:2.8,kick:[.03,.012,.2],smoke:4,snd:[.5,2,.5],zoom:40,move:.82,at:[.27,-.24,-.62],radius:6.6},
+  {name:"M4 carbine",file:"gun-m4",rec:"r556",vol:0.62,hold:[[.345,.02],[-.36,.165]],len:.86,grip:[.36,-.06],bore:.17,eye:.335,port:.13,cd:.076,dmg:21,spread:.006,bloom:.0024,kick:[.0062,.0036,.055],mag:30,re:1.7,auto:true,vel:250,drop:5,pen:1,brk:.38,push:3.4,cut:1,tracer:4,flash:[.3,0],shell:[.045,.0062],hot:.03,smoke:.5,snd:[1,1,.26],zoom:44},
+  {name:"AK-47",file:"gun-ak47",rec:"r762",vol:0.68,hold:[[.33,.085],[-.3,.165]],len:.9,grip:[.33,-.06],bore:.165,eye:.31,port:.16,cd:.098,dmg:29,spread:.009,bloom:.0042,kick:[.0105,.006,.075],mag:30,re:1.9,auto:true,vel:215,drop:6,pen:2,brk:.55,push:4.4,cut:1.35,tracer:5,flash:[.36,0],shell:[.04,.0066],hot:.036,smoke:.8,snd:[.82,1.25,.3],zoom:46},
+  {name:"MP5",file:"gun-mp5",rec:"smg",vol:0.55,hold:[[.33,.06],[-.5,.27]],len:.68,grip:[.36,-.06],bore:.33,eye:.5,port:.1,cd:.068,dmg:15,spread:.011,bloom:.0013,kick:[.0045,.003,.034],mag:30,re:1.5,auto:true,vel:150,drop:7,pen:0,brk:.2,push:2.6,cut:.7,tracer:0,flash:[.2,0],shell:[.024,.0058],hot:.022,smoke:.3,snd:[1.35,.7,.2],zoom:48,move:1.12},
+  {name:"Desert Eagle",file:"gun-deagle",rec:"pistol",vol:0.85,hold:[[.55,.17],[.5,.05,"cup"]],len:.3,grip:[.55,-.12],bore:.46,eye:.63,port:.35,cd:.27,dmg:78,spread:.006,bloom:.017,kick:[.05,.012,.15],mag:7,re:1.35,vel:190,drop:6,pen:2,brk:1.4,push:9,cut:2.6,tracer:0,flash:[.27,1],shell:[.034,.0082],hot:.07,smoke:1.6,snd:[.7,1.8,.42],zoom:48,move:1.1,at:[.17,-.17,-.52]},
+  {name:"Shotgun",file:"gun-shotgun",rec:"shotgun",vol:0.92,hold:[[0,-.015],[-.44,-.005]],old:.82,cd:.72,dmg:16,n:9,spread:.04,kick:[.04,.01,.16],mag:8,re:2,vel:140,drop:8,pen:0,brk:.9,push:3.6,cut:1.15,tracer:0,flash:[.32,1],shell:[.062,.011,0xa3241c],hot:.08,smoke:1.8,snd:[.6,2,.5],zoom:52},
+  {name:"M249 SAW",file:"gun-m249",rec:"r556",vol:0.64,hold:[[.365,.01],[-.28,.1]],len:1.06,grip:[.36,-.06],bore:.155,eye:.33,port:.1,cd:.066,dmg:24,spread:.009,bloom:.0009,kick:[.0036,.005,.05],mag:150,re:4.2,auto:true,vel:250,drop:5,pen:1,brk:.42,push:3.6,cut:1.1,tracer:3,flash:[.36,0],shell:[.045,.0062],hot:.016,smoke:.8,snd:[.92,1.1,.27],zoom:52,move:.84,at:[.24,-.25,-.4]},
+  {name:"M240",file:"gun-m240",rec:"r762",vol:0.74,hold:[[.42,.06],[-.4,.19]],len:1.24,grip:[.42,-.04],bore:.22,eye:.36,port:.1,cd:.092,dmg:36,spread:.01,bloom:.0016,kick:[.006,.006,.075],mag:100,re:4.6,auto:true,vel:260,drop:5,pen:3,brk:.8,push:5.6,cut:1.7,tracer:3,flash:[.44,0],shell:[.052,.0076],hot:.022,smoke:1,snd:[.74,1.5,.33],zoom:52,move:.76,at:[.25,-.26,-.4]},
+  {name:"M2 .50 cal",file:"gun-m2",rec:"heavy",vol:0.9,hold:[[.88,.29],[.88,.29,"fist"]],len:1.66,grip:[.78,.12],bore:.205,eye:.33,port:.4,cd:.125,dmg:115,spread:.007,bloom:.003,kick:[.0125,.0085,.11],mag:100,re:5.2,auto:true,vel:300,drop:4,pen:5,brk:3.6,push:14,cut:9,tracer:2,flash:[.5,1],shell:[.1,.0125],hot:.03,smoke:1.8,snd:[.5,2.6,.5],zoom:50,move:.42,at:[.0,-.3,-.42],aim:[0,-.02]},
+  {name:"SMAW launcher",file:"gun-smaw",rec:"launch",vol:1,hold:[[-.58,0],[-.29,-.06,"fist"]],flip:true,len:1.36,grip:[-.6,-.12],bore:.1,eye:.4,rocket:true,cd:1.1,mag:4,re:2.8,kick:[.03,.012,.2],smoke:4,snd:[.5,2,.5],zoom:40,move:.82,at:[.27,-.24,-.62],radius:6.6},
   {name:"Flamethrower",file:"gun-flame",hold:[[-.09,.09],[-.55,.235]],len:1.5,grip:[-.12,.04],bore:.235,eye:.3,flame:true,auto:true,cd:.045,mag:180,re:3.4,kick:[0,.0008,.012],zoom:58,move:.9,at:[.24,-.26,-.5]}
 ];
 export const HEAVY=new Set(["gun-m249","gun-m240","gun-m2"]);
 
-export function createArsenal({THREE,scene,cam,hand,touch,still,clockR,puff,sparks,dust,burst,tone,flame,pick,col,ground}){
+export function createArsenal({shotSound,THREE,scene,cam,hand,touch,still,clockR,puff,sparks,dust,burst,tone,flame,pick,col,ground}){
   const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),D=new THREE.Object3D(),K=new THREE.Color(),t1=V(),t2=V(),t3=V(),N=touch?.45:1;
   const canvas=(s,f)=>{const c=document.createElement("canvas");c.width=c.height=s;f(c.getContext("2d"),s);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
   const add={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false};
@@ -99,7 +100,7 @@ export function createArsenal({THREE,scene,cam,hand,touch,still,clockR,puff,spar
   }
 
   // ------------------------------------------------------------ sound: a crack, a body, a thump and a tail, tuned per weapon
-  function bang(g){const[p,b,v]=g.snd;burst(.045,9500*p,2600*p,v*.55,"highpass");burst(.1+.06*b,3900*p,240*p,v*1.05);tone(.09+.05*b,175*p,42,v*.95);burst(.42+.16*b,950*p,110,v*.2);if(b>1.7)tone(.3,70,28,v*.8)}
+  function bang(g){if(shotSound?.(g))return;const[p,b,v]=g.snd;burst(.045,9500*p,2600*p,v*.55,"highpass");burst(.1+.06*b,3900*p,240*p,v*1.05);tone(.09+.05*b,175*p,42,v*.95);burst(.42+.16*b,950*p,110,v*.2);if(b>1.7)tone(.3,70,28,v*.8)}
   let hiss=0;function roar(dt){if((hiss-=dt)>0)return;hiss=.085;burst(.24,1500,320,.15,"lowpass",.7);burst(.2,240,90,.2)}
 
   // ------------------------------------------------------------ holding one

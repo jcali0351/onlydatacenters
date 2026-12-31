@@ -155,6 +155,7 @@ function hall(x,z,w,d,name){
   slab(x,.32+H+.15,z,w+.4,d+.4,0xb9c0c4,6,2.8,.3,o);
   for(let i=0;i<4;i++)for(const q of[-1,1])for(let j=0;j<Math.floor(w/3.4)-1;j++)chunk(x-w/2+3+j*3.2,1.42,z+q*d*.13*(1+(i>1?1.4:0))+(i%2?.7:-.7)*1.1,2.8,2.2,.9,0x15181d,7,{v:14,hp:1});
   for(let i=0;i<Math.floor(w/6);i++){chunk(x-w/2+3.5+i*6,.32+H+1.2,z,3.6,1.8,4.4,0xe7ecee,5,o);chunk(x-w/2+3.5+i*6,.32+H+2.25,z,2.6,.3,2.6,0x20262c,0,o)}
+  machine("dc-sign",x,z+d/2-.55,0,9,1.75,.35,{same:true,c:{lift:H+.62,boom:0,v:2}});
 }
 function tank(x,z,r,h,color,boom){
   begin("tank",x,z,{name:boom?"Fuel tank":"Cooling tank",critical:!boom});if(!boom)critical.push(st);
@@ -185,7 +186,7 @@ function landmark(name,x,z,q=0,label="Building",o={}){const L=LANDMARKS[name],s=
   const c=[1,0,-1,0][q],n=[0,1,0,-1][q];L.cells.forEach(([a,b,d,w,h,e,at,len,color],k)=>{const p=chunk(x+a*c+d*n,b,z-a*n+d*c,q%2?e:w,h,q%2?w:e,color,K.concrete,{v:5,hp:1.5});p.mark=m;p.at=at;p.len=len;m.ids.push(C.length-1)});
   furnish(name,L,(a,b,d,w,h,e,color,kind)=>chunk(x+a*c+d*n,b,z-a*n+d*c,q%2?e:w,h,q%2?w:e,color,kind,{v:.6}),K,TOUCH);return s}
 // One free-standing machine: a single piece with its own model, which blows up as a whole.
-function machine(file,x,z,q,w,h,d,o={}){const s=begin(o.type||"machine",x,z,{name:o.name||"Machine",quiet:o.quiet,wide:w,deep:d}),m={file,x,z,q,ids:[],mesh:null,whole:true};marks.push(m);const p=chunk(x,h/2+(o.c?.lift||0),z,q%2?d:w,h,q%2?w:d,o.color||0x6d7f87,K.ribs,{v:12,...o.c});p.mark=m;m.ids.push(C.length-1);return s}
+function machine(file,x,z,q,w,h,d,o={}){const s=o.same?st:begin(o.type||"machine",x,z,{name:o.name||"Machine",quiet:o.quiet,wide:w,deep:d}),m={file,x,z,q,ids:[],mesh:null,whole:true};marks.push(m);const p=chunk(x,h/2+(o.c?.lift||0),z,q%2?d:w,h,q%2?w:d,o.color||0x6d7f87,K.ribs,{v:12,...o.c});p.mark=m;m.ids.push(C.length-1);return s}
 function yard(x,z){ // transformers: loud
   for(let i=0;i<3;i++){begin("transformer",x+i*5,z,{name:"Transformer"});chunk(x+i*5,1.45,z,2.6,2.5,2,0x6d7f87,5,{boom:7,hp:1.4,v:12});for(const s of[-.8,0,.8])chunk(x+i*5+s,3.2,z,.2,1,.2,0x9c5a3c);for(const s of[-1,1])for(let j=0;j<3;j++)chunk(x+i*5+s*1.5,1.3,z-.6+j*.6,.3,1.9,.1,0x55656d,0,{hp:.5})}
 }
@@ -1377,7 +1378,7 @@ function townSkin(kit){
   }
   const stone=0xd2bd9e,ivory=0xe3dac3,iron=0x263637;
   for(const s of S){
-    if(!["house","shop","hall","rival","civic","fence","tower"].includes(s.type))continue;
+    if(!["house","shop","hall","rival","civic","fence","tower"].includes(s.type)||C[s.ids[0]].mark)continue;
     const parts=s.ids.map(id=>C[id]),house=s.type==="house",shop=s.type==="shop",hall=s.type==="hall"||s.type==="rival";
     const entry=parts.find(c=>c.color===0x5b2f1f);
     if(shop&&(!entry||s.name==="Security office"))continue; // detached booth has a different origin

@@ -481,7 +481,7 @@ let duringEnemy=false;
 const whiteEl=document.createElement("div");whiteEl.id="whiteout";whiteEl.setAttribute("aria-hidden","true");document.body.append(whiteEl);let whiteV=0,whiteAt=-9;
 function whiteout(x,y,z,r){if(TT-whiteAt<.5)return;const d=Math.hypot(x-cam.position.x,y-cam.position.y,z-cam.position.z);wt.set(x-cam.position.x,y-cam.position.y,z-cam.position.z).normalize();const facing=wt.dot(cam.getWorldDirection(wd)),k=clamp(r/6.6,0,1.25)*clamp(1.25-d/58,0,1)*(facing>.3?1:.45);if(k<.08)return;whiteAt=TT;whiteV=Math.min(.94,k)*(STILL?.18:1)}
 function explode(x,y,z,r,by="me",soft=false){ // soft: the dozer shrugs off cars it rams
-  const mine=by==="me";sound("boom",x,z);shake=Math.max(shake,clamp(r/9-Math.hypot(x-cam.position.x,z-cam.position.z)/90,0,1.1));flash.position.set(x,y+1.5,z);flash.intensity=900;
+  const mine=by==="me";sound("boom",x,z);shake=Math.max(shake,clamp(r/9-Math.hypot(x-cam.position.x,z-cam.position.z)/48,0,.9));flash.position.set(x,y+1.5,z);flash.intensity=900;
   const n=TOUCH?.4:1;for(let i=0;i<34*n;i++){const v=V(R(-1,1),R(-.2,1),R(-1,1)).normalize().multiplyScalar(R(2,r*1.5));puff(x,y,z,v.x,v.y,v.z,r*.22,r*.35,R(.25,.6),pick(HOT),.9,1)}
   for(let i=0;i<22*n;i++){const v=V(R(-1,1),R(-.1,1),R(-1,1)).normalize().multiplyScalar(R(1,r*1.2));puff(x,y,z,v.x,v.y,v.z,r*.2,r*.42,R(.3,.75),pick(FIRE),.9,0)}
   for(let i=0;i<(r>3.2?9:26)*n;i++)puff(x+R(-r,r)*.45,y+R(0,r)*.3,z+R(-r,r)*.45,R(-r,r)*.7,R(1,r*.8),R(-r,r)*.7,r*.2,r*.34,R(1.2,2.8),pick([0x3a3633,0x544e49,0x6b635b]),.4);sparks(x,y,z,40*n,0xffb04a,r*1.7);stain(x,z,r*1.1,0x14110f);
@@ -726,7 +726,11 @@ const fireHook={move:fly,
 function burning(f,dt){ // anyone set alight keeps burning for a few seconds
   f.burn-=dt;const k=(f.k||1),h=f.rag?.4:1.7*k;for(let m=dt*(TOUCH?12:30);m>0;m--)if(Math.random()<m)flame(f.x+R(-.28,.28)*k,(f.y||0)+R(.1,h),f.z+R(-.28,.28)*k,.5*k,2.8);if(Math.random()<dt*7)puff(f.x,(f.y||0)+h+.4,f.z,R(-.3,.3),2,R(-.3,.3),.5*k,1,1.4,0x201c1a,.4);
   if(!f.dead&&(f.sear=(f.sear||0)-dt)<0){f.sear=.35;BLOW.push=1.4;BLOW.cut=0;f.hp-=0;hurtFoe(f,f.human?9:7,R(-.3,.3),R(-.3,.3),null,false,null,true);BLOW.cut=1}}
+// Never leave you inside something: a unit you built, a wall that was just rebuilt, a respawn point that is taken.
+function clearSpot(x,z,y=0){if(!solid(x,z,y,.36))return[x,z];for(let d=.5;d<14;d+=.5)for(let i=0;i<16;i++){const a=i/16*6.283,u=clamp(x+Math.sin(a)*d,-94,94),v=clamp(z+Math.cos(a)*d,-94,94);if(!solid(u,v,y,.45))return[u,v]}return[0,-31]}
+let safeT=0,hurtT=0,hurtN=0;
 function stepMan(dt){
+  if(solid(man.x,man.z,man.y,.3))[man.x,man.z]=clearSpot(man.x,man.z,man.y);
   const a=axis(),sp=(keys.ShiftLeft||a.l>.98&&TOUCH?7.4:5)*(a.l?1:0)*(camp?.engineer?1.1:guns[gi2].move||1)*(1-.35*man.aim),s=Math.sin(man.yaw),c=Math.cos(man.yaw);let mx=(-s*a.y+c*a.x)*sp*dt,mz=(-c*a.y-s*a.x)*sp*dt;
   if(!solid(man.x+mx,man.z,man.y,.36))man.x+=mx;if(!solid(man.x,man.z+mz,man.y,.36))man.z+=mz;man.x=clamp(man.x,-94,94);man.z=clamp(man.z,-94,94);
   let floor=0;near(man.x,man.z,.4,k=>{const top=k.y+k.hy;if(top<=man.y+.55&&top>floor&&Math.abs(k.x-man.x)<k.hx+.25&&Math.abs(k.z-man.z)<k.hz+.25)floor=top});
@@ -756,7 +760,10 @@ function getOut(force){
   else{if(Math.hypot(man.x-dozer.x,man.z-dozer.z)>6&&!force)return say("Walk back to the dozer first");driving=true;camYaw=0}
   hand.visible=!driving;$("tSwap").textContent=driving?"Get out":"Drive";tips();
 }
-function hurtMe(n,x,z){if(!run||n<=0)return;if(driving){dozer.hp-=n*.5;sparks(dozer.x,2,dozer.z,6)}else{man.hp-=n;man.last=TT;$("hurt").style.opacity=Math.min(1,.35+n/50)}shake=Math.max(shake,.12);if(who().hp<=0){if(mode==="camp"&&!driving){who().hp=100;Object.assign(man,{x:3,z:-46,y:0});camp.hit()}else if(mode==="free"||mode==="camp"){who().hp=100;if(!driving){getOut(true)}say("Patched up. Try that again.")}else over(driving?"The dozer is wrecked":"You're down")}}
+function hurtMe(n,x,z){if(!run||!(n>0)||!driving&&TT<safeT)return;
+  // However many are shooting, you lose at most 34 health a second.
+  if(!driving){if(TT-hurtT>1){hurtT=TT;hurtN=0}n=Math.min(n,34-hurtN);if(n<=0)return;hurtN+=n}
+  if(driving){dozer.hp-=n*.5;sparks(dozer.x,2,dozer.z,6)}else{man.hp-=n;man.last=TT;$("hurt").style.opacity=Math.min(1,.35+n/50)}if(n>=12)shake=Math.max(shake,.12);if(who().hp<=0){if(!driving)safeT=TT+3;if(mode==="camp"&&!driving){who().hp=100;const[u,v]=clearSpot(3,-46);Object.assign(man,{x:u,z:v,y:0,vy:0});camp.hit()}else if(mode==="free"||mode==="camp"){who().hp=100;if(!driving){getOut(true)}say("Patched up. Try that again.")}else over(driving?"The dozer is wrecked":"You're down")}}
 
 // ---------------------------------------------------------------- enemies
 const foes=[],gibs=[];// Who can turn up. "human" bleeds (Blood on), everything else sheds parts and oil.
@@ -866,7 +873,7 @@ function stepFoe(f,dt){
       if(!clear){f.cd=.5;f.lock=0}else{f.lock=1.15;f.cd=99}}
     else if(f.type==="rocketeer"){f.cd=clear?R(3.4,5):.6;if(clear){launch(eye.clone().addScaledVector(fd,.8),fd.set(tx+R(-1.2,1.2)-eye.x,ty-.5-eye.y,tz+R(-1.2,1.2)-eye.z).normalize(),17,"foe",3.2);puff(eye.x,eye.y,eye.z,0,0,0,1.2,1,.16,0xffb060,1,1);sound("rocket",f.x,f.z);if(g)harm(g,1)}}
     else if(f.type==="rusher"){f.cd=clear?R(1.1,1.6):.4;if(clear){for(let i=0;i<5;i++)trace(eye,eye.clone().addScaledVector(fd,Math.max(.5,L-1)).add(V(R(-.5,.5),R(-.4,.4),R(-.5,.5))));puff(eye.x,eye.y,eye.z,0,0,0,1,0,.08,0xffc070,1,1);sound("boom",f.x,f.z);if(g)harm(g,2);else hurtMe(13*clamp(1.3-pd/11,.2,1),f.x,f.z)}}
-    else if(f.type==="scrap"||f.type==="riot"){f.cd=f.type==="riot"?1.25:.85;f.swing=.4;const n=f.type==="riot"?24:15;if(g)harm(g,n*.2);else hurtMe(n,f.x,f.z);sound("clang",f.x,f.z);if(f.type==="riot")shake=Math.max(shake,.35)}
+    else if(f.type==="scrap"||f.type==="riot"){f.cd=f.type==="riot"?1.25:.85;f.swing=.4;const n=f.type==="riot"?24:15;if(g)harm(g,n*.2);else hurtMe(n,f.x,f.z);sound("clang",f.x,f.z);if(f.type==="riot"&&pd<4)shake=Math.max(shake,.2)}
     else if(f.type==="rioter"){if(!clear&&!g)f.cd=.5;else{f.cd=R(2.8,4.4);f.swing=.5;const from=eye.clone().setY(f.y+1.9),T=Math.max(.55,L/13);fd.set((tx+R(-.7,.7)-from.x)/T,(ty-.9-from.y)/T+4.75*T,(tz+R(-.7,.7)-from.z)/T);const v=fd.length();launch(from,fd.divideScalar(v),v,"foe",1.7,{lob:9.5});sound("bonk",f.x,f.z);if(g)harm(g,1)}}
     else if(f.type==="pyro"){f.cd=.07;f.burst=(f.burst||0)+1;if(f.burst%34===0)f.cd=1.3;const m=V(f.x+Math.sin(f.ry)*.95-Math.cos(f.ry)*.12,1.22,f.z+Math.cos(f.ry)*.95+Math.sin(f.ry)*.12);for(let i=0;i<(TOUCH?1:3);i++){const v=R(9,14);puff(m.x,m.y,m.z,fd.x*v+R(-.8,.8),fd.y*v+R(-.3,1),fd.z*v+R(-.8,.8),R(.14,.3),R(1.6,2.8),R(.4,.62),pick([0xffb648,0xff7a22,0xff5c12]),.9,2)}if(Math.random()<.25)arms.roar(.1);if(Math.random()<.06)arms.ignite(m.x+fd.x*Math.min(L,6),.04,m.z+fd.z*Math.min(L,6),null,3,.9);if(g)harm(g,.35);else if(clear&&L<8.5)hurtMe(1.5,f.x,f.z)}
     else if(f.type==="sprinter"){f.cd=.75;f.swing=.35;const n=(f.lost.armL?0:7)+(f.lost.armR?0:7)+3;if(g)harm(g,n*.2);else hurtMe(n,f.x,f.z);sound("clang",f.x,f.z)}
@@ -929,7 +936,7 @@ function listen(dt){
 }
 const arms=createArsenal({shotSound:g=>{if(!mix||!opt.sound||!run)return false;mix.loud(.35+.2*g.snd[1]);return g.rec?mix.play(g.rec,g.vol??.8,{wetness:.55}):false},THREE,scene,cam,hand,touch:TOUCH,still:STILL,puff,sparks,dust,flame,pick,burst:(...a)=>{if(ac&&opt.sound&&run)burst(...a)},tone:(...a)=>{if(ac&&opt.sound&&run)tone(...a)}});
 // ---------------------------------------------------------------- score, labels, HUD
-const opt={blood:true,sound:true,look:10,vol:.8},money=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.round(n/1000)+"K";
+const opt={blood:true,sound:true,look:10,vol:.8,shake:true},money=n=>n>=1e6?"$"+(n/1e6).toFixed(2)+"M":"$"+Math.round(n/1000)+"K";
 function cash(n,x,y,z){if(!run||mode==="camp")return;comboT=1.6;comboN+=n;score+=n*mult()}
 const mult=()=>comboN>1.6e6?5:comboN>8e5?4:comboN>3e5?3:comboN>9e4?2:1;
 function heat(n){heatV=clamp(heatV+n,0,100)}
@@ -978,7 +985,7 @@ function reset(){
 }
 function start(m){
   mode=m;reset();score=comboN=comboT=heatV=wave=0;uptime=100;queue=[];wavePause=1.5;trouble=m==="demo"?9:2;camp.stop();Object.assign(stats,{down:0,bonk:0,kills:0});time=180;driving=m!=="guard"&&m!=="camp";
-  Object.assign(dozer,{x:0,z:3,ry:Math.PI/2,v:0,hp:100,red:0});Object.assign(man,{x:0,y:0,z:-40,yaw:Math.PI,pitch:0,vy:0,hp:100,rel:0,aim:0,bloom:0,climb:0,kick:0});aiming=false;guns.forEach(g=>g.ammo=g.mag);camYaw=0;aimPitch=-.27;hand.visible=!driving;let back=false;if(m==="camp"){Object.assign(dozer,{x:30,z:-44,ry:0});Object.assign(man,{x:-9,z:-46,yaw:.75});back=camp.begin()}$("tSwap").textContent=driving?"Get out":"Drive";swapGun(0);showGun();
+  Object.assign(dozer,{x:0,z:3,ry:Math.PI/2,v:0,hp:100,red:0});Object.assign(man,{x:0,y:0,z:-40,yaw:Math.PI,pitch:0,vy:0,hp:100,rel:0,aim:0,bloom:0,climb:0,kick:0});aiming=false;guns.forEach(g=>g.ammo=g.mag);camYaw=0;aimPitch=-.27;hand.visible=!driving;let back=false;if(m==="camp"){Object.assign(dozer,{x:30,z:-44,ry:0});Object.assign(man,{x:-9,z:-46,yaw:.75});back=camp.begin();[man.x,man.z]=clearSpot(man.x,man.z)}safeT=TT+1.5;$("tSwap").textContent=driving?"Get out":"Drive";swapGun(0);showGun();
   audio();resume();say(m==="demo"?"Flatten everything":m==="guard"?"Hold the gate":m==="camp"?back?"Welcome back to the site":"Two halls, two pods. Build it up":"It's all yours");
 }
 function resume(){run=true;ac?.resume?.();mix?.hush(false);$("menu").hidden=true;$("hud").hidden=false;$("pause").hidden=false;$("touch").hidden=!TOUCH;tips();if(!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}}
@@ -992,7 +999,7 @@ function over(why){
 function bests(){const a=store.get("demo"),b=store.get("guard");$("bdemo").textContent=a?"Best "+money(a):"";$("bguard").textContent=b?"Best: wave "+b:"";const q=camp.recall();$("bcamp").textContent=q?"Saved: "+money(q.cash)+", "+q.units.length+" built":"";$("newSite").hidden=!q;$("newSite").textContent="Start a new site"}
 $("newSite").onclick=()=>{const b=$("newSite");if(b.dataset.sure){delete b.dataset.sure;camp.wipe();if(mode==="camp")mode="";paused=false;$("resume")?.remove();bests()}else{b.dataset.sure=1;b.textContent="Press again to clear the saved site"}};
 $("pause").onclick=pause;document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=true;b.onclick=()=>{$("resume")?.remove();paused=false;start(b.dataset.mode)}});
-$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0)};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol)};$("oLook").oninput=e=>opt.look=+e.target.value;
+$("oShake").onchange=e=>opt.shake=e.target.checked;$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0)};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol)};$("oLook").oninput=e=>opt.look=+e.target.value;
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // ---------------------------------------------------------------- frame
@@ -1018,7 +1025,7 @@ function step(dt,draw=true){
     if(mix&&opt.sound&&run)listen(dt);
     if(eng&&opt.sound){const v=Math.abs(dozer.v);eng.g.gain.value=driving?.075+v*.004:.012;eng.o.frequency.value=31+v*3.6;eng.o2.frequency.value=15.5+v*1.9;eng.f.frequency.value=150+v*16}
   }
-  if(run)remains.step(dt);stepParts(dt);flash.intensity*=Math.exp(-dt*9);shake*=Math.exp(-dt*4.5);$("hurt").style.opacity=Math.max(0,$("hurt").style.opacity-dt*1.3);if(whiteV>0){whiteV=Math.max(0,whiteV*Math.exp(-dt*11)-dt*.2);whiteEl.style.opacity=whiteV}
+  if(run)remains.step(dt);stepParts(dt);flash.intensity*=Math.exp(-dt*9);shake*=Math.exp(-dt*6.5);$("hurt").style.opacity=Math.max(0,$("hurt").style.opacity-dt*1.3);if(whiteV>0){whiteV=Math.max(0,whiteV*Math.exp(-dt*11)-dt*.2);whiteEl.style.opacity=whiteV}
   let n=0;for(let i=tracers.length;i--;){const t=tracers[i];if((t.t-=dt)<0||n>=60){tracers.splice(i,1);continue}dummy.position.copy(t.a).lerp(t.b,.5);dummy.lookAt(t.b);dummy.scale.set(1,1,t.a.distanceTo(t.b));dummy.updateMatrix();tracerMesh.setMatrixAt(n++,dummy.matrix)}tracerMesh.count=n;tracerMesh.instanceMatrix.needsUpdate=true;
   n=0;let sr=0;for(const r of rockets)if(r.smaw&&smawMesh&&sr<8){dummy.position.copy(r.p);dummy.scale.set(1,1,1);dummy.lookAt(wt.copy(r.p).add(r.d));dummy.rotateZ(r.roll||0);dummy.updateMatrix();smawMesh.setMatrixAt(sr++,dummy.matrix)}else if(!r.lob&&n<20){dummy.position.copy(r.p);dummy.scale.set(1,1,1);dummy.lookAt(wt.copy(r.p).add(r.d));dummy.updateMatrix();rocketMesh.setMatrixAt(n++,dummy.matrix)}rocketMesh.count=n;rocketMesh.instanceMatrix.needsUpdate=true;if(smawMesh){smawMesh.count=sr;smawMesh.visible=sr>0;smawMesh.instanceMatrix.needsUpdate=true}
   arms.step(run?dt:0,driving||camp?.engineer?null:guns[gi2],firing&&run&&!driving&&guns[gi2].ammo>0&&man.rel<=0,fireHook);
@@ -1027,7 +1034,8 @@ function step(dt,draw=true){
   else if(driving){if(TT-lookT>1.8&&Math.abs(dozer.v)>1)camYaw*=Math.exp(-dt*1.4);const a=dozer.ry+camYaw,k=1-Math.exp(-dt*7),tall=innerHeight>innerWidth?1.35:1,D=12*tall;wt.set(dozer.x-Math.sin(a)*D*Math.cos(aimPitch),4.2-Math.sin(aimPitch)*D*1.15,dozer.z-Math.cos(a)*D*Math.cos(aimPitch));if(cam.position.distanceTo(wt)>40)cam.position.copy(wt);else cam.position.lerp(wt,k);cam.position.y=Math.max(1.2,cam.position.y);cam.lookAt(dozer.x+Math.sin(a)*7,2.6+Math.max(0,aimPitch)*16,dozer.z+Math.cos(a)*7)}
   else{cam.position.set(man.x,man.y+1.62+Math.abs(Math.sin(man.bob))*.045,man.z);cam.rotation.set(man.pitch,man.yaw,0,"YXZ")}
   {const f=driving||!mode?62:62+((guns[gi2].zoom||52)-62)*man.aim;if(Math.abs(cam.fov-f)>.02){cam.fov=f;cam.updateProjectionMatrix()}}
-  if(shake>.01&&!STILL){const s=shake*(driving?.55:.16);cam.position.x+=R(-s,s);cam.position.y+=R(-s,s);cam.rotation.z+=R(-s,s)*.05}
+  // A shake is a quick sway, the same at any frame rate, and small knocks do not move the view at all.
+  if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
   seeU.value.set(dozer.x,2,dozer.z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
@@ -1764,7 +1772,16 @@ async function armoury(){
   await L.loadAsync("cast/smaw-rocket.glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});smawMesh=new THREE.InstancedMesh(straighten(THREE,m,.95),m.material,8);smawMesh.count=0;smawMesh.frustumCulled=false;smawMesh.castShadow=true;scene.add(smawMesh)}).catch(()=>scenery.failed.push("smaw-rocket"));
   if(!TOUCH)for(const g of guns)await fetchGun(g);
 }
-const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(robots).catch(()=>scenery.failed.push("robots")).then(recruits).catch(e=>{console.error(e);scenery.failed.push("recruits")}).then(closeUps).then(fleet).catch(()=>scenery.failed.push("fleet")).then(armoury).catch(()=>scenery.failed.push("armoury")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true}) // ground and hills last: the town hides most of them;
+// The first sight of anything new costs a graphics card a third of a second. So everyone is drawn once, unseen, behind the menu:
+// each batch is painted and painted over again before the screen is shown.
+async function warm(){
+  const beat=()=>new Promise(q=>setTimeout(q,30)),front=V(),was=new Map(),show=o=>{for(let q=o;q;q=q.parent)if(!was.has(q)){was.set(q,q.visible);q.visible=true}o.traverse(q=>{if(!was.has(q)){was.set(q,q.visible);q.visible=true}})};
+  const pass=list=>{if(run)return;cam.getWorldDirection(front).multiplyScalar(14).add(cam.position);const put=[];for(const o of list){if(!o)continue;put.push([o,o.position.clone()]);show(o)}for(const f of foes)if(list.includes(f.node))f.node.position.copy(front);cam.updateMatrixWorld();renderer.render(scene,cam);for(const[o,p]of put)o.position.copy(p);for(const[o,v]of was)o.visible=v;was.clear();renderer.render(scene,cam)};
+  const kinds=[...new Set(foes.map(f=>f.type))].map(k=>foes.find(f=>f.type===k)).filter(Boolean),extra=foes.filter(f=>f.human).slice(-1);
+  const all=[...kinds,...extra];for(let i=0;i<all.length;i+=5){pass(all.slice(i,i+5).flatMap(f=>[f.node,f.beam]));await beat()}
+  pass([...hand.children])
+}
+const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(robots).catch(()=>scenery.failed.push("robots")).then(recruits).catch(e=>{console.error(e);scenery.failed.push("recruits")}).then(closeUps).then(fleet).catch(()=>scenery.failed.push("fleet")).then(armoury).catch(()=>scenery.failed.push("armoury")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true;if(!TOUCH)return warm()}).catch(()=>{}) // ground and hills last: the town hides most of them;
 if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
 window.__demo={props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

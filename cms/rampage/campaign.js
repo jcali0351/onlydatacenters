@@ -48,7 +48,7 @@ export function createCampaign(g){
 
   function add(kind,x,z,ry=0,hp=HP[kind],born=true){const u={kind,x,z,ry,hp,name:TOOLS.find(t=>t.id===kind).name,down:false,fault:null,w:1.2,cd:R(1),node:model(kind),rise:born?0:1,unit:true};u.node.position.set(x,born?-2.4:0,z);u.node.rotation.y=ry;u.sign=new THREE.Sprite(signMat);u.sign.position.y=3.1;u.sign.scale.setScalar(.8);u.sign.visible=false;u.sign.renderOrder=9;u.node.add(u.sign);group.add(u.node);s.units.push(u);return u}
   function drop(u,bang){u.down=true;group.remove(u.node);s.units.splice(s.units.indexOf(u),1);if(bang){for(const f of foes)if(f.goal===u)f.goal=null;explode(u.x,1.2,u.z,u.kind==="power"?5:3.4,"foe");say(u.name+" destroyed")}}
-  const free=(k,x,z)=>Math.abs(x)<74&&z>-59&&z<-35.5-(k==="wall"||k==="sentry"?0:4)&&!solid(x,z,0,R0[k]*.8,2.4,.4)&&s.units.every(u=>Math.hypot(u.x-x,u.z-z)>(R0[k]+R0[u.kind])*.94);
+  const free=(k,x,z)=>Math.hypot(man.x-x,man.z-z)>R0[k]+.5&&Math.abs(x)<74&&z>-59&&z<-35.5-(k==="wall"||k==="sentry"?0:4)&&!solid(x,z,0,R0[k]*.8,2.4,.4)&&s.units.every(u=>Math.hypot(u.x-x,u.z-z)>(R0[k]+R0[u.kind])*.94);
 
   // ------------------------------------------------------------ running the site
   const broken=h=>h.ids.filter(i=>!C[i].alive),whole=h=>1-h.gone/h.value;

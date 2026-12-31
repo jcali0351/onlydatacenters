@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Total Demolition — Act 1 campaign preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1422;color:#edf2f8;font:15px/1.45 system-ui,sans-serif}
+header{padding:22px 28px 12px}h1{margin:0;font-size:30px}h2{margin:0 0 6px;font-size:24px}h3{margin:18px 0 6px;font-size:16px;color:#ffd065}
+p{margin:6px 0}header p,.muted{color:#aab8cb}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:0 28px 14px}
+button{background:#1b2a40;color:#edf2f8;border:1px solid #3b506d;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}
+button.active{background:#f2b84b;color:#152034;border-color:#f2b84b}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px;padding:0 28px 28px}
+section,.card{background:#142136;border:1px solid #293c56;border-radius:10px;padding:18px}
+#view{position:relative;height:290px;border-radius:8px;overflow:hidden;background:#182b43}
+#view canvas{width:100%;height:100%;display:block}
+#caption{position:absolute;left:12px;right:12px;bottom:12px;background:#0c1422dd;padding:10px 12px;border-radius:6px}
+ul{margin:6px 0;padding-left:20px}.line{margin:7px 0}.line b{margin-right:6px}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{font-size:12px;color:#aab8cb;white-space:nowrap}
+#acts div{padding:8px 0;border-bottom:1px solid #293c56}#acts div:last-child{border:0}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>Total Demolition — Campaign preview</h1><p>Act 1 · Lights On at Lantern Yard · Six missions, 10–30 MW</p></header>
+<nav id="nav" aria-label="Missions"></nav>
+<main>
+<section><h2 id="title"></h2><p id="brief" class="muted"></p>
+<div class="controls" id="branches"></div>
+<div id="view"><div id="caption"></div></div>
+<div class="controls" id="beats"></div>
+<h3>Objectives</h3><ul id="objectives"></ul>
+<h3>Selected cinematic</h3><div id="cine"></div>
+</section>
+<div>
+<section><h2 id="branchTitle"></h2><div id="branch"></div><h3>In-game dialogue</h3><div id="dialogue"></div></section>
+<section style="margin-top:18px"><h2>Acts</h2><div id="acts"></div></section>
+</div>
+</main>
+<script type="module">
+import * as THREE from "../../live/three.module.min.js";
+import { MISSIONS, CHARACTERS, ACTS, resolveMission } from "./missions.js";
+const $=id=>document.getElementById(id);
+const chars=Object.fromEntries(CHARACTERS.map(c=>[c.id,c]));
+const q=new URLSearchParams(location.search);
+let mi=Math.max(0,MISSIONS.findIndex(m=>m.id===q.get("mission")));
+let path=q.get("branch")==="security"?"security":"engineer";
+let bi=Math.max(0,["intro","midpoint","outro","onFail"].indexOf(q.get("beat")||"intro"));
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function button(text,active,fn){const b=el("button",text,active?"active":"");b.type="button";b.onclick=fn;b.setAttribute("aria-pressed",String(active));return b;}
+function lines(box,list){box.replaceChildren(...list.map(l=>{const p=el("p",undefined,"line"),b=el("b",chars[l.speaker].name+":");b.style.color=chars[l.speaker].color;p.append(b,document.createTextNode(l.line));if(l.trigger)p.append(el("span","  ["+l.trigger+"]","chip"));return p;}));}
+
+const view=$("view"),scene=new THREE.Scene();scene.background=new THREE.Color("#172941");
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));view.prepend(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(40,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x455066,2.4));
+const sun=new THREE.DirectionalLight(0xffe0b0,2.5);sun.position.set(8,16,10);scene.add(sun);
+let world=null;
+function box(g,w,h,d,x,y,z,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.8}));m.position.set(x,y+h/2,z);g.add(m);return m;}
+function clearWorld(){if(!world)return;world.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material)n.material.dispose();if(n.isInstancedMesh)n.dispose();});scene.remove(world);world=null;}
+function stage(m,b){
+ clearWorld();world=new THREE.Group();scene.add(world);
+ const dark=b.at==="onFail";
+ scene.background.set(dark?"#171b2b":b.at==="outro"?"#29435d":"#23405d");
+ box(world,30,.3,20,0,-.3,0,"#3b4b50");
+ const demolition=m.mode==="demo",rival=m.id==="a1m5"&&b.at!=="intro";
+ box(world,10,4,4,-7,0,-5,rival?"#b9a27c":"#586f88");
+ box(world,10,4,4,6,0,-5,rival?"#b9a27c":"#586f88");
+ const n=Math.min(12,Math.round(m.scale/2.5));
+ const racks=new THREE.InstancedMesh(new THREE.BoxGeometry(1.1,2,1.3),new THREE.MeshStandardMaterial({color:"#263545"}),n);
+ const matrix=new THREE.Matrix4();
+ for(let i=0;i<n;i++){matrix.makeTranslation(-10+(i%6)*2,1,i<6?-1:1.5);racks.setMatrixAt(i,matrix);}
+ world.add(racks);
+ box(world,2,1.4,1.6,4,0,-.5,"#55b7cf");box(world,2,1.6,1.6,7,0,-.5,"#d6a24d");
+ if(demolition||rival){box(world,3.4,1.5,2.4,3,0,5.5,"#f2b84b");box(world,1.6,1.3,1.8,2.6,1.5,5.5,"#d39c35");box(world,.4,1.6,3.2,5,0,5.5,"#c9ced2");}
+ if(m.id==="a1m6"&&(b.at==="midpoint"||b.at==="onFail")){box(world,2.5,4,2,10,1,4,"#c94f45");box(world,1.5,1.3,1.5,10,5,4,"#39404c");}
+ const speakers=[...new Set(b.lines.map(l=>l.speaker))];
+ speakers.forEach((id,i)=>{const x=-9+i*2.4;const body=new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,1.5,12),new THREE.MeshStandardMaterial({color:chars[id].color}));body.position.set(x,.9,6.5);world.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.38,12,8),new THREE.MeshStandardMaterial({color:"#efd0ad"}));head.position.set(x,2,6.5);world.add(head);});
+ if(b.at==="midpoint")camera.position.set(-10,8,16);else if(b.at==="outro")camera.position.set(3,18,20);else camera.position.set(11,11,19);
+ camera.lookAt(0,0,0);render();
+}
+function render(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);}
+function draw(){
+ const m=MISSIONS[mi],r=resolveMission(m,path),b=m.beats[bi],br=m.branch[path];
+ $("nav").replaceChildren(...MISSIONS.map((x,i)=>button((i+1)+". "+x.title+" · "+x.scale+" MW",i===mi,()=>{mi=i;bi=0;draw();})));
+ $("title").textContent=m.title;$("brief").textContent=m.briefing;
+ $("branches").replaceChildren(...["engineer","security"].map(p=>button(p==="engineer"?"Engineer path":"Security path",p===path,()=>{path=p;draw();})));
+ $("beats").replaceChildren(...m.beats.map((x,i)=>button(x.at,i===bi,()=>{bi=i;draw();})));
+ $("caption").replaceChildren(el("b",b.at+" — "+b.shot),el("p",b.description));
+ $("objectives").replaceChildren(...r.objectives.map(o=>el("li",o.text)));
+ const sub=el("div");lines(sub,b.lines);$("cine").replaceChildren(sub);
+ $("branchTitle").textContent=path==="engineer"?"Engineer path":"Security path";
+ const bd=el("div");lines(bd,br.dialogue);
+ const rw=m.rewards;
+ $("branch").replaceChildren(bd,el("p","Reward: $"+rw.cash.toLocaleString("en-US")+" + $"+br.reward.cash.toLocaleString("en-US")+" branch bonus; "+rw.xp+" XP + "+br.reward.xp+" XP branch bonus.","muted"));
+ lines($("dialogue"),m.dialogue);
+ stage(m,b);document.body.dataset.ready="true";
+}
+$("acts").replaceChildren(...ACTS.map(a=>{const d=el("div");d.append(el("b","Act "+a.id+": "+a.title+" · "+a.scale.label),el("p",a.arc));return d;}));
+addEventListener("resize",render);draw();
+</script></body></html>

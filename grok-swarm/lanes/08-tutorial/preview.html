@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total Demolition · Lane 8 tutorial and progression preview</title>
+<style>
+:root{--bg:#080f1c;--panel:#0f1b2d;--line:#22344d;--text:#dbe6f0;--muted:#8fa3b8;--gold:#ffd065;--cyan:#38c7ff;--eng:#7ee0a3;--sec:#ff8a6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:22px 0 10px}h3{font-size:15px;margin:14px 0 6px;color:var(--gold)}
+nav button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:6px 12px;border-radius:6px;cursor:pointer;margin-right:6px}
+nav button.on{border-color:var(--gold);color:var(--gold)}
+main{padding:10px 22px 40px;max-width:1200px}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
+.step{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.step .id{color:var(--cyan);font-weight:600}.muted{color:var(--muted)}.small{font-size:13px}
+.k{color:var(--muted);display:inline-block;min-width:120px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-left:6px}
+.prop{color:#ffb3b3;border-color:#6b3030}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:800px){.cols,.step{grid-template-columns:1fr}}
+.node{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;background:#0b1626}
+.node.key{border-color:var(--gold)}
+.eng h3{color:var(--eng)}.sec h3{color:var(--sec)}
+#curve{width:100%;height:260px;background:#0b1626;border:1px solid var(--line);border-radius:8px}
+.tip{border-left:3px solid var(--gold);padding-left:8px;margin-top:6px}
+#gl{width:100%;height:220px;display:block;border:1px solid var(--line);border-radius:8px;background:#0b1626}
+.walk button{background:#1a2b44;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+</style></head>
+<body>
+<header><h1>Total Demolition · Tutorial &amp; progression (Lane 8, wave 1)</h1>
+<nav><button data-t="tut" class="on">Tutorial</button><button data-t="xp">XP curve</button><button data-t="trees">Skill trees</button><button data-t="unlocks">Unlocks</button><button data-t="tips">Tooltips</button></nav></header>
+<main>
+<section id="tut"><h2>First 10 minutes · Campaign</h2>
+<div class="walk card"><button id="prev">◀ Previous</button> <button id="next">Next ▶</button> <label><input type="checkbox" id="touch"> Touch prompts</label> <span id="pos" class="muted"></span><div id="cur"></div></div>
+<canvas id="gl" aria-label="XP per level bars rendered with three.js"></canvas><p class="small muted" id="glnote">three.js preview: XP needed per level, levels 1–30.</p>
+<div id="steps"></div></section>
+<section id="xp" hidden><h2>XP curve, levels 1–30</h2><p id="formula"></p><canvas id="curve" width="1100" height="260"></canvas><table id="xpt"></table><h3>XP sources in the live game</h3><table id="xps"></table></section>
+<section id="trees" hidden><h2>Skill trees</h2><p class="muted">Mirrors the live talents in gear.js. Each level gives one Security point and one Engineer point. A tier opens after 5 points per tier in that branch.</p><div id="treebox"></div></section>
+<section id="unlocks" hidden><h2>Unlocks</h2><div id="unlockbox"></div></section>
+<section id="tips" hidden><h2>Tooltip copy</h2><table id="tipt"></table></section>
+</main>
+<script type="module">
+import * as THREE from "../../live/three.module.min.js";
+import { STEPS, META } from "./tutorial.js";
+import * as P from "./progression.js";
+import { TOOLTIPS } from "./tooltips.js";
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tip = id => id && TOOLTIPS[id] ? '<div class="tip small"><b>' + esc(TOOLTIPS[id].title) + ':</b> ' + esc(TOOLTIPS[id].body) + '</div>' : "";
+const isProp = o => JSON.stringify(o).includes("PROPOSED");
+
+// tabs
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  for (const id of ["tut","xp","trees","unlocks","tips"]) document.getElementById(id).hidden = id !== b.dataset.t;
+});
+
+// tutorial
+function stepHtml(s, i) {
+  const c = s.camera;
+  return '<div class="card step"><div><div class="id">' + (i+1) + '. ' + esc(s.id) + '</div><div class="small muted">' + esc(s.window) + '</div>' +
+    (s.interrupt ? '<span class="tag">interrupt</span>' : '') + (s.skipOnTouch ? '<span class="tag">skipped on touch</span>' : '') + (isProp(s) ? '<span class="tag prop">PROPOSED</span>' : '') + '</div><div>' +
+    '<div><span class="k">Desktop</span>' + esc(s.prompt.desktop) + '</div><div><span class="k">Touch</span>' + esc(s.prompt.touch) + '</div>' +
+    '<div class="small"><span class="k">Trigger</span>' + esc(s.trigger.event) + (s.trigger.when ? ' · ' + esc(s.trigger.when) : '') + (s.trigger.source ? ' · <span class="muted">' + esc(s.trigger.source) + '</span>' : '') + '</div>' +
+    '<div class="small"><span class="k">Success</span>' + esc(s.success.check) + ' · <span class="muted">' + esc(s.success.detail) + '</span></div>' +
+    (s.fallback ? '<div class="small"><span class="k">Fallback</span>' + esc(s.fallback) + '</div>' : '') +
+    '<div class="small"><span class="k">Camera hint</span>' + esc(c.shot) + ' → ' + esc(c.target) + ' · ' + esc(c.move) + (c.seconds ? ' · ' + c.seconds + ' s' : '') + (c.note ? ' · <span class="muted">' + esc(c.note) + '</span>' : '') + '</div>' +
+    tip(s.tooltip) + '</div></div>';
+}
+document.getElementById("steps").innerHTML = STEPS.map(stepHtml).join("");
+let at = 0;
+function showCur() {
+  const s = STEPS[at], touch = document.getElementById("touch").checked;
+  document.getElementById("cur").innerHTML = '<h3>' + esc(s.id) + ' <span class="muted small">' + esc(s.window) + '</span></h3><p>' + esc(s.prompt[touch ? "touch" : "desktop"]) + '</p>' + tip(s.tooltip);
+  document.getElementById("pos").textContent = "Step " + (at+1) + " of " + STEPS.length;
+}
+document.getElementById("prev").onclick = () => { at = (at + STEPS.length - 1) % STEPS.length; showCur(); };
+document.getElementById("next").onclick = () => { at = (at + 1) % STEPS.length; showCur(); };
+document.getElementById("touch").onchange = showCur;
+showCur();
+
+// XP
+document.getElementById("formula").innerHTML = '<code>' + esc(P.XP_FORMULA) + '</code> · total XP to reach level 30: <b>' + P.XP_TO_LEVEL_30.toLocaleString() + '</b> · live max level ' + P.LIVE_MAX_LEVEL;
+document.getElementById("xpt").innerHTML = '<tr><th>Level</th><th>XP to next</th><th>Total XP to reach</th><th>Points in each profile</th></tr>' + P.XP_TABLE.map(r => '<tr><td>' + r.level + '</td><td>' + r.xpToNext + '</td><td>' + r.totalXpToReach.toLocaleString() + '</td><td>' + r.pointsEachProfile + '</td></tr>').join("");
+document.getElementById("xps").innerHTML = '<tr><th>Source</th><th>XP</th></tr>' + P.XP_SOURCES.map(r => '<tr><td>' + esc(r.source) + '</td><td>' + esc(r.xp) + '</td></tr>').join("");
+(() => {
+  const c = document.getElementById("curve"), g = c.getContext("2d"), W = c.width, H = c.height, pad = 36;
+  const max = Math.max(...P.XP_TABLE.map(r => r.xpToNext));
+  g.strokeStyle = "#22344d"; g.beginPath(); g.moveTo(pad, 10); g.lineTo(pad, H - pad); g.lineTo(W - 10, H - pad); g.stroke();
+  g.strokeStyle = "#ffd065"; g.lineWidth = 2; g.beginPath();
+  P.XP_TABLE.forEach((r, i) => { const x = pad + (W - pad - 20) * i / 29, y = H - pad - (H - pad - 20) * r.xpToNext / max; i ? g.lineTo(x, y) : g.moveTo(x, y); });
+  g.stroke(); g.fillStyle = "#8fa3b8"; g.font = "12px system-ui";
+  g.fillText("L1", pad, H - 14); g.fillText("L30", W - 40, H - 14); g.fillText(String(max) + " XP", 2, 20);
+})();
+
+// trees
+document.getElementById("treebox").innerHTML = ["engineer","security"].map(t => {
+  const T = P.SKILL_TREES[t];
+  return '<div class="' + (t === "engineer" ? "eng" : "sec") + '"><h3>' + esc(T.name) + '</h3><p class="muted small">' + esc(T.note) + '</p><div class="cols">' +
+    T.branches.map((b, bi) => '<div class="card"><b>' + esc(b.name) + '</b><div class="small muted">' + esc(b.note) + '</div>' +
+      T.nodes.filter(n => n.branch === bi).map(n => '<div class="node' + (n.keyTalent ? " key" : "") + '"><b>' + esc(n.name) + '</b> <span class="small muted">tier ' + n.tier + ' · ' + n.maxRanks + ' rank' + (n.maxRanks > 1 ? "s" : "") + ' · ' + n.costPerRank + ' pt/rank</span><div class="small">' + esc(n.effect) + '</div><div class="small muted">Requires: ' + (n.requires.length ? esc(n.requires.join(", ")) : "none") + (n.tierRequiresBranchPoints ? " · " + n.tierRequiresBranchPoints + " pts in branch" : "") + '</div></div>').join("") + '</div>').join("") + '</div></div>';
+}).join("");
+
+// unlocks
+const u = P.UNLOCKS;
+const ut = (title, rows, cols) => '<h3>' + title + '</h3><table><tr>' + cols.map(c => '<th>' + c[0] + '</th>').join("") + '</tr>' + rows.map(r => '<tr>' + cols.map(c => '<td>' + esc(typeof c[1] === "function" ? c[1](r) : r[c[1]]) + '</td>').join("") + '</tr>').join("") + '</table>';
+document.getElementById("unlockbox").innerHTML =
+  ut("Tools", u.tools, [["Tool", "name"], ["Key", "key"], ["Cost", r => r.cost ? "$" + r.cost.toLocaleString() : "—"], ["Level", "level"], ["Status", "status"]]) +
+  ut("Rooms (site buildings)", u.rooms, [["Room", "name"], ["Level", "level"], ["Status", "status"], ["Note", "note"]]) +
+  '<p class="small prop">PROPOSED (needs engine support): the live game has no room unlock system.</p>' +
+  ut("MW tiers", u.mwTiers, [["Tier", "name"], ["Contract", "contract"], ["Level", "level"], ["Gate", "gate"], ["Status", "status"]]);
+
+// tooltips
+document.getElementById("tipt").innerHTML = '<tr><th>Id</th><th>Title</th><th>Body</th></tr>' + Object.entries(TOOLTIPS).map(([id, t]) => '<tr><td>' + esc(id) + '</td><td>' + esc(t.title) + '</td><td>' + esc(t.body) + '</td></tr>').join("");
+
+// three.js: bars of XP to next level
+try {
+  const cv = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1626);
+  const cam = new THREE.OrthographicCamera(-16, 16, 5, -5, 0.1, 100); cam.position.set(0, 0, 10);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.7)); const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(3, 5, 6); scene.add(dl);
+  const max = Math.max(...P.XP_TABLE.map(r => r.xpToNext));
+  const geo = new THREE.BoxGeometry(0.8, 1, 0.8), bars = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xffd065 }), 30);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
+  P.XP_TABLE.forEach((r, i) => { const bh = 7 * r.xpToNext / max; m.compose(new THREE.Vector3(-14.5 + i, -3.8 + bh / 2, 0), q, new THREE.Vector3(1, bh, 1)); bars.setMatrixAt(i, m); bars.setColorAt(i, col.setHSL(0.55 - 0.45 * i / 29, 0.7, 0.55)); });
+  scene.add(bars);
+  const draw = () => { bars.rotation.y = Math.sin(performance.now() / 2500) * 0.35; renderer.render(scene, cam); requestAnimationFrame(draw); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) renderer.render(scene, cam); else draw();
+} catch (e) { document.getElementById("glnote").textContent = "three.js preview unavailable: " + e.message; }
+</script>
+</body></html>

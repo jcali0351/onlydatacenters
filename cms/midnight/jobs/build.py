@@ -1,6 +1,7 @@
 """Shared CMS export and standalone page renderer for the public job board."""
 from pathlib import Path
 import re
+import runpy
 
 ROOT=Path(__file__).resolve().parent
 CTA='<a class="btn dc-hero-secondary mx-careers" href="/jobs/">Careers</a>'
@@ -15,6 +16,28 @@ def navigation(page,name):
     return page
 
 def build(page,art,key):
+    guide = runpy.run_path(str(ROOT/'guide.py'))
+    style, roles = guide['roles']()
+    result = _board(page, art, key)
+    assets = {}
+    for name in ('guide.css', 'guide.js'):
+        path = 'brand/jobs/' + name
+        art[path] = (ROOT/name).read_bytes()
+        assets[name] = '/' + path + '?v=' + key(art[path])
+    replacements = {
+        '@@CAREER_GUIDE@@': roles,
+        '@@EMPLOYER_LINKS@@': guide['employer_links'](art, key),
+        '</head>': style + f'<link rel="stylesheet" href="{assets["guide.css"]}">\n</head>',
+        '</body>': f'<script defer src="{assets["guide.js"]}"></script>\n</body>',
+    }
+    for marker, content in replacements.items():
+        if result.count(marker) != 1:
+            raise ValueError('Review Jobs template marker ' + marker)
+        result = result.replace(marker, content)
+    return result
+
+
+def _board(page,art,key):
     title=re.search(r'<title>([^<]+)</title>',page)[1]
     desc=re.search(r'<meta name="description" content="([^"]+)"',page)[1]
     page=page.replace(title,'Data center jobs and careers | ODC Matrix')

@@ -9,7 +9,10 @@
         <div class="cb-label"><i></i> Careers</div>
         <h1 id="cb-title">Data center <em>jobs</em></h1>
         <p>Find work building, powering and running data centers. Apply directly with the employer.</p>
-        <a href="/careers.html">Explore career paths <span aria-hidden="true">↗</span></a>
+        <div class="cb-jump">
+          <a href="/jobs/#job-listings">Find jobs <span aria-hidden="true">↓</span></a>
+          <a href="/jobs/#career-roles">Explore career paths <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="cb-graphic">
         <div class="cb-track" aria-hidden="true"></div>
@@ -24,7 +27,7 @@
       <span class="cb-film-indicator" aria-hidden="true"></span><span class="cb-film-action">Play film</span>
     </button>
   </section>
-  <section class="cb-wrap cb-results" aria-label="Search jobs">
+  <section class="cb-wrap cb-results" id="job-listings" tabindex="-1" aria-label="Search jobs">
     <form id="cb-filters" role="search">
       <label class="cb-search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input aria-label="Search jobs, skills or locations" id="cb-q" type="search" placeholder="Job title, employer or location" autocomplete="off"></label>
@@ -35,9 +38,35 @@
     <div class="cb-sort"><h2 id="cb-status" aria-live="polite">Open positions</h2>
       <select aria-label="Sort listings" id="cb-order"><option value="new">Newest first</option><option value="title">Job title</option><option value="employer">Employer</option></select>
     </div>
-    <noscript>Enable JavaScript to filter the job listings or visit the <a href="/careers.html">career guide</a>.</noscript>
+    <noscript>Enable JavaScript to search openings, or use the employer links and <a href="/jobs/#career-roles">career guide</a> below.</noscript>
     <div id="cb-jobs"></div>
     <button type="button" id="cb-more" hidden>Show more jobs</button>
     <p class="cb-method">Listings come from public employer boards on Ashby, Greenhouse and Workable. Dates refer to the original posting. Salary ranges appear when an employer supplies an annual USD range. Check the employer’s page for current availability and terms.</p>
+    <details class="cb-boards">
+      <summary>Visit employer career pages</summary>
+      <div>@@EMPLOYER_LINKS@@</div>
+    </details>
   </section>
+  <div class="cb-wrap cb-guide">
+    @@CAREER_GUIDE@@
+    <section class="cb-screenings" hidden aria-labelledby="cb-screenings-title">
+      <h2 id="cb-screenings-title">On the data hall floor</h2>
+      <div class="cb-films">
+        <button class="cb-preview" type="button" aria-haspopup="dialog" data-preview="/static/careers/technician.mp4" data-poster="/static/careers/technician.webp">
+          <img loading="lazy" width="640" height="360" src="/static/careers/technician.webp" alt="">
+          <span><i class="cb-play-mark" aria-hidden="true"></i>Working at the rack</span>
+        </button>
+        <button class="cb-preview" type="button" aria-haspopup="dialog" data-preview="/brand/films/aisle.mp4?v=af7ca945a0" data-poster="/brand/films/aisle.webp?v=ae539fa64d">
+          <img loading="lazy" width="640" height="360" src="/brand/films/aisle.webp?v=ae539fa64d" alt="">
+          <span><i class="cb-play-mark" aria-hidden="true"></i>Inside a server aisle</span>
+        </button>
+      </div>
+    </section>
+    <a class="cb-full-guide" href="/careers.html">Read the full career guide <span aria-hidden="true">↗</span></a>
+  </div>
+  <dialog id="cb-preview-dialog" aria-labelledby="cb-preview-title">
+    <div><h2 id="cb-preview-title">Film preview</h2><button type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <video controls muted playsinline preload="none" aria-labelledby="cb-preview-title"></video>
+    <p role="status" hidden>Film unavailable. Close this preview to keep exploring roles.</p>
+  </dialog>
 </main>

@@ -30,7 +30,14 @@ def build(page,art,key):
         return '/'+path+'?v='+key(art[path])
     css=asset('jobs.css')
     js=asset('jobs.js')
+    hero_js=asset('jobs-video-hero.js')
+    film=asset('odc-ai-factory-hero.mp4')
+    poster=asset('odc-ai-factory-hero.webp')
     art['brand/jobs/openings.json']=(ROOT/'openings.json').read_bytes()
     before=before.replace('</head>',f'<link rel="stylesheet" href="{css}">\n</head>')
-    after=after.replace('</body>',f'<script defer src="{js}"></script>\n</body>')
-    return before+(ROOT/'page.html').read_text(encoding='utf8')+after
+    after=after.replace('</body>',f'<script defer src="{js}"></script>\n<script defer src="{hero_js}"></script>\n</body>')
+    markup=(ROOT/'page.html').read_text(encoding='utf8')
+    if markup.count('@@CB_FILM_POSTER@@')!=1 or markup.count('@@CB_FILM_SOURCE@@')!=1:
+        raise ValueError('Review jobs background film placeholders')
+    markup=markup.replace('@@CB_FILM_POSTER@@',poster).replace('@@CB_FILM_SOURCE@@',film)
+    return before+markup+after

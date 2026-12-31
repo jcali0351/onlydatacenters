@@ -1,5 +1,9 @@
 <main id="main" class="careers-board">
   <section class="cb-intro" aria-labelledby="cb-title">
+    <div class="cb-film-layer" aria-hidden="true">
+      <img class="cb-film-poster" src="@@CB_FILM_POSTER@@" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+      <video id="cb-hero-film" class="cb-film-video" data-src="@@CB_FILM_SOURCE@@" muted loop playsinline preload="none" disablepictureinpicture hidden></video>
+    </div>
     <div class="cb-wrap">
       <div class="cb-heading">
         <div class="cb-label"><i></i> Careers</div>
@@ -16,6 +20,9 @@
         <p id="cb-fresh">Checking employer listings…</p>
       </div>
     </div>
+    <button class="cb-film-toggle" type="button" aria-controls="cb-hero-film" aria-label="Play background film" hidden>
+      <span class="cb-film-indicator" aria-hidden="true"></span><span class="cb-film-action">Play film</span>
+    </button>
   </section>
   <section class="cb-wrap cb-results" aria-label="Search jobs">
     <form id="cb-filters" role="search">

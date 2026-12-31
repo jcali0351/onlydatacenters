@@ -35,9 +35,12 @@ class ArchitectureTest(unittest.TestCase):
             self.assertEqual(self.html.count(f'"{path}?v={digest}"'), 1)
 
     def test_shell(self):
-        self.assertIn('data-bus="05"><a href="/studio/">', self.html)
+        self.assertIn('data-bus="05"', self.html)
+        self.assertIn('href="/studio/" data-preview-mode', self.html)
+        self.assertNotIn('href="/studio/" aria-current', self.html)
+        self.assertEqual(self.html.count(f'href="{arch.PAGE}" aria-current="page"'), 2)
         self.assertNotIn("Hub only", self.html)
-        for mark in ('id="odc-busbar"', "odc-premium-footer", "<h1>", 'aria-current="page"'):
+        for mark in ('id="odc-busbar"', "odc-premium-footer", "<h1>", 'id="odc-community-panel"'):
             self.assertEqual(self.html.count(mark), 1)
 
     def test_reject_unexpected_shell(self):

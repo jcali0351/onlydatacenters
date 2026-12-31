@@ -41,19 +41,20 @@ class GrantTests(unittest.TestCase):
         cls.pages = (cls.desk, cls.guide)
         cls.records = json.loads(Path(hub.__file__).with_suffix('.json').read_bytes())
         cls.items = {t['code']: t for t in cls.records['opportunities']}
-        cls.art = re.findall(r'<svg\b.*?</svg>', ''.join(cls.pages), re.S)
+        cls.art = re.findall(r'<svg\b.*?</svg>', ''.join(re.findall(r'<main\b.*?</main>', ''.join(cls.pages), re.S)), re.S)
 
     def test_scope_and_reproducibility(self):
         self.assertEqual(set(self.output), {hub.DESK, hub.GUIDE, hub.CSS, hub.JS})
         self.assertEqual(self.output, hub.render(SHELL))
 
     def test_native_shell(self):
-        for page in self.pages:
+        for key, page in zip(hub.SCOPE, self.pages):
             self.assertNotIn('irrelevant page content', page)
             self.assertIn('Existing links', page)
             self.assertIn('id="odc-community-panel"', page)
             self.assertNotIn('href="/careers.html" aria-current', page)
-            self.assertEqual(page.count('aria-current="page"'), 1)
+            self.assertEqual(page.count(f'href="{key}" aria-current="page"'), 3)
+            self.assertEqual(page.count('aria-current="page"'), 3)
 
     def test_reject_drift(self):
         for key in (b'odc-busbar', b'odc-community-panel', b'aria-current', b'odc-community.js', b'canonical', b'</footer>'):
@@ -169,7 +170,8 @@ class GrantTests(unittest.TestCase):
 
     def test_no_collection_or_submission(self):
         for page in self.pages:
-            self.assertNotRegex(page, r'<form|<textarea|type="submit"|\son\w+="')
+            self.assertEqual(re.findall(r'<form\b[^>]*>', page), ['<form method="dialog">'])
+            self.assertNotRegex(page.replace('<form method="dialog">', ''), r'<form|<textarea|type="submit"|\son\w+="')
         self.assertNotRegex(self.output[hub.JS].decode(),
                             r'fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|\.submit\(|\.cookie')
 

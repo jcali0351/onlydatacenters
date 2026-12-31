@@ -53,7 +53,7 @@ class StudentTests(unittest.TestCase):
 
     def test_isolate_shell(self):
         self.assertNotIn('irrelevant page content', self.body)
-        self.assertIn('<a href="/careers.html">Career guide</a>', self.body)
+        self.assertIn('<a href="/careers.html"><svg class="oc-icon"', self.body)
         self.assertIn('Existing links</footer>', self.body)
 
     def test_shell_drift(self):

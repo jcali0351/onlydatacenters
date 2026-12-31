@@ -56,8 +56,9 @@ class QuantumTests(unittest.TestCase):
 
     def test_native_shell(self):
         self.assertNotIn('irrelevant page content', self.page)
-        self.assertNotIn('aria-current="page"', self.page)
-        self.assertIn('<a href="/careers.html">Career guide</a>', self.page)
+        self.assertEqual(self.page.count(f'href="{hub.PAGE}" aria-current="page"'), 2)
+        self.assertNotIn('href="/careers.html" aria-current', self.page)
+        self.assertIn('<a href="/careers.html"><svg class="oc-icon"', self.page)
         self.assertIn('<a href="tools.html">Tools</a>', self.page)
         self.assertEqual(1, self.page.count('id="odc-busbar"'))
         self.assertEqual(1, self.page.count('id="odc-community-panel"'))

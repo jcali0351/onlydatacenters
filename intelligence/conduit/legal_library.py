@@ -8,7 +8,7 @@ import re
 import sys
 from urllib.parse import urlparse
 
-from . import ORIGIN, ROOT, bus, head
+from . import ORIGIN, ROOT, bar, head
 
 PAGE = '/legal/library.html'
 CSS = '/static/css/odc-legal-library.css'
@@ -26,7 +26,7 @@ e = html.escape
 
 
 def native_shell(careers):
-    """Use only the original navigation, Community hooks and footer. Select Charter in this page only."""
+    """Validate the host shell and retain only its footer and footer stylesheet."""
     start = '<body class="style-bold">'
     end = '<main id="main">'
     footer = '<footer class="bottom tc-footer odc-premium-footer">'
@@ -45,24 +45,16 @@ def native_shell(careers):
                        careers.split(start)[0])
     if len(hooks) != 3 or len(set(hooks)) != 3:
         raise ValueError('Review Community navigation assets')
-    channel, name = bus('/legal/covenants')
-    if (channel, name) != ('04', 'Charter'):
-        raise ValueError('Review the Charter channel')
-    nav = nav.replace(active, '<a href="/careers.html">')
-    for before, after, count in [
-        ('data-bus="05"', 'data-bus="04"', 1),
-        ('data-channel="05" data-active="true"', 'data-channel="05"', 2),
-        ('data-channel="04" popovertarget=', 'data-channel="04" data-active="true" popovertarget=', 2),
-        ('// 05</i> <span>Studio &amp; Field</span>', '// 04</i> <span>Charter</span>', 1),
-        ('popovertarget="odc-bay-05" aria-controls="odc-bay-05" data-sector',
-         'popovertarget="odc-bay-04" aria-controls="odc-bay-04" data-sector', 1),
-    ]:
-        if nav.count(before) != count:
-            raise ValueError('Review current switchboard structure')
-        nav = nav.replace(before, after)
+    if (nav.count('data-bus="05"') != 1
+            or nav.count('popovertarget="odc-bay-05" aria-controls="odc-bay-05" data-sector') != 1
+            or nav.count('data-channel="05" data-active="true"') != 2
+            or nav.count('data-channel="04" popovertarget=') != 2):
+        raise ValueError('Review current switchboard structure')
     # The original footer is relative to a root-level page. Keep same-page fragments local.
     tail = re.sub(r'((?:src|href)=")(?=[a-z0-9_.-]+(?:/|\.html))', r'\1/', tail)
-    return dict(NAV=nav, FOOTER=tail, HOOKS='\n'.join(hooks))
+    from .hub_navigation import footer_links
+    footer, = [h for h in hooks if '/odc-footer.css?' in h]
+    return dict(FOOTER=footer_links(tail), HOOKS=footer)
 
 
 def citation(url, label):
@@ -129,7 +121,7 @@ def render(careers):
     def version(key):
         return key + '?v=' + hashlib.sha256(assets[key]).hexdigest()[:10]
 
-    values = dict(URL=ORIGIN + PAGE, HEAD=head(PAGE), STYLE=version(CSS), SCRIPT=version(JS), MAP=art[0],
+    values = dict(URL=ORIGIN + PAGE, HEAD=head(PAGE), NAV=bar(PAGE, localized=True), STYLE=version(CSS), SCRIPT=version(JS), MAP=art[0],
                   TILES=''.join(tiles), SECTIONS=''.join(sections), FILTERS=selectors, COVERAGE=coverage,
                   **native_shell(careers.decode('utf8')))
     template = Path(__file__).with_suffix('.html').read_text(encoding='utf8')

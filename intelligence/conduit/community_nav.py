@@ -19,6 +19,13 @@ ROUTES = (
 BLOG = ('/blog.html', 'Blog', 'Read the ODC Matrix Journal.', 'journal')
 BLOG_PAGES = frozenset(('/', '/news.html', '/jobs/', '/careers.html', '/directory.html'))
 ICONS = {
+    'cap': ('M2 9l10-5 10 5-10 5L2 9Zm4 3v5l6 3 6-3v-5', 'M22 9v7m-1 3 1-3 1 3'),
+    'fund': ('M3 8l9-5 9 5H3Zm0 12h18M6 11v6m4-6v6m4-6v6m4-6v6', 'M4 17h16M11 6h2'),
+    'pen': ('M13 4H4v16h16v-8M7 8h4M7 16h3', 'M11 13l1-4 7-7 3 3-7 7-4 1Zm6-9 3 3'),
+    'law': ('M12 3v17M6 21h12M3 7l9-2 9 2', 'M5 7l-3 7h6L5 7Zm14 0-3 7h6l-3-7ZM2 14q3 5 6 0m8 0q3 5 6 0'),
+    'atom': ('M12 2c6 0 6 20 0 20S6 2 12 2Zm-9 5c3-5 21 5 18 10S0 12 3 7Z',
+             'M3 17C0 12 18 2 21 7S6 22 3 17Zm8-5a1 1 0 1 1 2 0 1 1 0 1 1-2 0'),
+    'model': ('M2 8l10-5 10 5v9l-10 5-10-5V8Zm0 0 10 5 10-5m-10 5v9', 'M7 6l10 5v8M5 12v3l4 2v-3z'),
     'journal': ('M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M7 8h3M7 17h4',
                 'M10 14l1-4 8-8 3 3-8 8-4 1ZM17 4l3 3'),
     'people': ('M15 20v-2a6 6 0 0 0-12 0v2M9 4a3.5 3.5 0 1 1-.01 0',
@@ -57,6 +64,10 @@ def fragments(current, *, include_blog=True):
     routes = ROUTES
     if include_blog and current in BLOG_PAGES:
         routes = (ROUTES[0], BLOG, *ROUTES[1:])
+    return controls(''.join(entry(x, current) for x in routes))
+
+
+def controls(content):
     trigger = (f'<button type="button" class="oc-trigger" popovertarget="{PANEL}" '
                f'aria-controls="{PANEL}">{icon("people")}<span>Community</span>'
                '<svg class="oc-chevron" aria-hidden="true" width="11" height="7" viewBox="0 0 11 7">'
@@ -71,7 +82,7 @@ def fragments(current, *, include_blog=True):
              'aria-label="Close Community"><svg width="16" height="16" viewBox="0 0 16 16" '
              'stroke="currentColor" stroke-width="1.7" aria-hidden="true">'
              '<path d="m3 3 10 10M3 13 13 3"/></svg></button></div>'
-             + ''.join(entry(x, current) for x in routes) + '</nav>')
+             + content + '</nav>')
     return trigger, panel
 
 

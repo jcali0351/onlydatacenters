@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import CARD, ORIGIN, ROOT, head
+from . import CARD, ORIGIN, ROOT, bar, head
 
 PAGE = '/students.html'
 CSS = '/static/css/odc-students.css'
@@ -154,7 +154,7 @@ def sections(data, funding):
 
 
 def native_shell(careers):
-    """Use only the original navigation, Community hooks and footer. Drop the Careers current-page flag."""
+    """Validate the host shell and retain only its footer and footer stylesheet."""
     start = '<body class="style-bold">'
     end = '<main id="main">'
     footer = '<footer class="bottom tc-footer odc-premium-footer">'
@@ -173,7 +173,9 @@ def native_shell(careers):
                        careers.split(start)[0])
     if len(hooks) != 3 or len(set(hooks)) != 3:
         raise ValueError('Review Community navigation assets')
-    return dict(NAV=nav.replace(active, '<a href="/careers.html">'), FOOTER=tail, HOOKS='\n'.join(hooks))
+    from .hub_navigation import footer_links
+    footer, = [h for h in hooks if '/odc-footer.css?' in h]
+    return dict(FOOTER=footer_links(tail), HOOKS=footer)
 
 
 def render(careers):
@@ -184,7 +186,7 @@ def render(careers):
 
     template = Path(__file__).with_suffix('.html').read_text(encoding='utf8')
     values = dict(TITLE=e(TITLE), DESCRIPTION=e(DESCRIPTION), CARD=e(CARD),
-                  URL=ORIGIN + PAGE, HEAD=head(PAGE), STYLE=version(CSS), SCRIPT=version(JS),
+                  URL=ORIGIN + PAGE, HEAD=head(PAGE), NAV=bar(PAGE, localized=True), STYLE=version(CSS), SCRIPT=version(JS),
                   **native_shell(careers.decode('utf8')), **sections(*directory()))
     page = re.sub(r'@@([_A-Z]+)@@', lambda m: values[m[1]], template)
     if '@@' in page or page.count('<h1>') != 1:

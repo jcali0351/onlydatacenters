@@ -1,7 +1,7 @@
 """Shared HTML renderer for Midnight, the read-only engines and the forum.
 
 Assets are served once at the website edge. The Python package needs only its
-registry and the shared header template when installed on a separate host.
+registry, Community helpers and the shared header template when installed on a separate host.
 """
 from functools import lru_cache
 from html import escape, unescape
@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from .registry import CHANNELS, ENGINE, ROUTES
+from .hub_navigation import HOOKS, category_icon, community
 
 PACKAGE = Path(__file__).resolve().parent
 ROOT = PACKAGE.parents[1]
@@ -87,7 +88,7 @@ def destination(d, path):
     current = ' aria-current="page"' if d.path == path else ''
     return (f'<a href="{d.path}"{current} data-preview-mode="{d.mode}" data-population="{d.population}" '
             f'data-public="{escape(d.summary)}" data-engineer="{escape(d.detail)}">'
-            f'<span>{escape(d.name)}</span><i aria-hidden="true">↗</i></a>')
+            f'{category_icon(d.path)}<span>{escape(d.name)}</span><i aria-hidden="true">↗</i></a>')
 
 
 def board(number, name, question, groups, path):
@@ -120,6 +121,10 @@ def _bar(path, sector, chrome, localized):
         buttons.append(channel(number, label, active))
         thumb.append(channel(number, label, active, True))
         boards.append(board(number, label, question, groups, path))
+    trigger, panel = community(path)
+    buttons.append(trigger)
+    thumb.append(trigger)
+    boards.insert(0, panel)
     values = dict(ACTIVE=active, NAME=escape(name), CHROME=chrome,
                   HOME=' aria-current="page"' if path == "/" else "",
                   LANGUAGE='<div class="odc-language"></div>' if localized else "",
@@ -131,7 +136,7 @@ def bar(path, localized=False):
     if path.endswith('/index.html'):
         path = path[:-10]
     chrome = "compact" if path in {"/studio/engineer.html", "/studio/arcade.html"} else "full"
-    html = _bar(path if path in ROUTES or path == '/' else '', normalized(path), chrome, localized)
+    html = _bar(path if path in ROUTES or path in ('/', '/careers.html', '/blog.html') else '', normalized(path), chrome, localized)
     # Forum CSP permits same-origin stylesheets only. Its SVG uses the identical
     # stroke order from the stylesheet, without emitting inline declarations.
     if path.startswith('/forum'):
@@ -164,7 +169,7 @@ def head(path):
                 "/learn-cooling.html", "/chips.html", "/ai.html", "/learn-chips.html",
                 "/inside.html", "/tech/stack", "/field-guide.html", "/sim/800v-sst") or path.startswith(("/legal/", "/forum")):
         extra += f'<script defer src="/static/js/odc-tour-player.js?v={REV}"></script>'
-    return HEAD + extra
+    return HEAD + extra + HOOKS
 
 
 def engine(html, path):

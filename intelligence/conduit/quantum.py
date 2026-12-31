@@ -8,14 +8,14 @@ import re
 import sys
 from urllib.parse import urlparse
 
-from . import ORIGIN, ROOT, bus, head
+from . import ORIGIN, ROOT, bar, head
 
 PAGE = '/quantum.html'
 CSS = '/static/css/odc-quantum.css'
 JS = '/static/js/odc-quantum.js'
 e = html.escape
 def native_shell(careers):
-    """Use only the original navigation, Community hooks and footer. Keep the learning channel active."""
+    """Validate the host shell and retain only its footer and footer stylesheet."""
     start = '<body class="style-bold">'
     end = '<main id="main">'
     footer = '<footer class="bottom tc-footer odc-premium-footer">'
@@ -34,11 +34,9 @@ def native_shell(careers):
                        careers.split(start)[0])
     if len(hooks) != 3 or len(set(hooks)) != 3:
         raise ValueError('Review Community navigation assets')
-    channel, name = bus('/learn-chips.html')
-    if (channel, name) != ('05', 'Studio & Field'):
-        raise ValueError('Review the learning channel')
-    nav = nav.replace(active, '<a href="/careers.html">')
-    return dict(NAV=nav, FOOTER=tail, HOOKS='\n'.join(hooks))
+    from .hub_navigation import footer_links
+    footer, = [h for h in hooks if '/odc-footer.css?' in h]
+    return dict(FOOTER=footer_links(tail), HOOKS=footer)
 
 
 def citation(url, label, organization=None):
@@ -90,7 +88,7 @@ def render(careers):
     def version(key):
         return key + '?v=' + hashlib.sha256(assets[key]).hexdigest()[:10]
 
-    values = dict(URL=ORIGIN + PAGE, HEAD=head(PAGE), STYLE=version(CSS), SCRIPT=version(JS),
+    values = dict(URL=ORIGIN + PAGE, HEAD=head(PAGE), NAV=bar(PAGE, localized=True), STYLE=version(CSS), SCRIPT=version(JS),
                   THERMAL=art[0], ERROR=art[1], HYBRID=art[2], MAP=art[3], SOURCES=refs, TERMS=terms,
                   TOPICS=topics, RECORDS=''.join(record(r) for r in rows), FILTERS=''.join(parts),
                   GAPS=gaps, RELATED=related, **native_shell(careers.decode('utf8')))

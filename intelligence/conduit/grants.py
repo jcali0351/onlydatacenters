@@ -10,7 +10,7 @@ import re
 import sys
 from urllib.parse import urlparse
 
-from . import CARD, ORIGIN, ROOT, head
+from . import CARD, ORIGIN, ROOT, bar, head
 
 DESK = '/grants.html'
 GUIDE = '/grant-writing-library.html'
@@ -23,7 +23,7 @@ SCOPE = {
 e = html.escape
 
 def native_shell(careers):
-    """Use only the original navigation, Community hooks and footer. Drop the Careers current-page flag."""
+    """Validate the host shell and retain only its footer and footer stylesheet."""
     start = '<body class="style-bold">'
     end = '<main id="main">'
     footer = '<footer class="bottom tc-footer odc-premium-footer">'
@@ -42,7 +42,9 @@ def native_shell(careers):
                        careers.split(start)[0])
     if len(hooks) != 3 or len(set(hooks)) != 3:
         raise ValueError('Review Community navigation assets')
-    return dict(NAV=nav.replace(active, '<a href="/careers.html">'), FOOTER=tail, HOOKS='\n'.join(hooks))
+    from .hub_navigation import footer_links
+    footer, = [h for h in hooks if '/odc-footer.css?' in h]
+    return dict(FOOTER=footer_links(tail), HOOKS=footer)
 
 
 def sources(pairs):
@@ -169,7 +171,7 @@ def render(careers):
         entries = ''.join(f'<a href="{href}"' + (' aria-current="page"' if path == href else '')
                           + '>' + name + '</a>' for href, name in [(DESK, 'Opportunities'), (GUIDE, 'Writing library')])
         values = dict(TITLE=e(label + ' | ODC Matrix'), DESCRIPTION=e(desc), URL=ORIGIN + path,
-                      HEAD=head(path), STYLE=version(CSS), SCRIPT=version(JS), MENU=entries,
+                      HEAD=head(path), NAV=bar(path, localized=True), STYLE=version(CSS), SCRIPT=version(JS), MENU=entries,
                       CONTENT=(desk if path == DESK else guide)(data, art), **shell)
         page = re.sub(r'@@([_A-Z]+)@@', lambda match: values[match[1]], template)
         if '@@' in page or page.count('<h1 ') != 1:

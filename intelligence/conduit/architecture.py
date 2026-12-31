@@ -9,7 +9,7 @@ import sys
 from html import escape
 from pathlib import Path
 
-from . import CARD, ORIGIN, ROOT, head
+from . import CARD, ORIGIN, ROOT, bar, head
 from .footer_page import enhance
 
 PAGE = "/studio/architecture.html"
@@ -21,7 +21,7 @@ DESCRIPTION = ("Compare four illustrated data center building forms, from a sing
 
 
 def studio_navigation(studio):
-    """Keep the exported Studio channel and current menu, without marking its hub as this page."""
+    """Verify Studio provenance and render the current shared navigation for Architecture."""
     start = '<main id="main" class="studio-hub" data-studio>'
     hub = f'<link rel="canonical" href="{ORIGIN}/studio/">'
     active = '<a href="/studio/" aria-current="page"'
@@ -31,7 +31,7 @@ def studio_navigation(studio):
     if (nav.count('id="odc-busbar"') != 1 or nav.count('data-bus="05"') != 1
             or nav.count(active) != 1 or '<main' in nav or '<script' in nav):
         raise ValueError("Review the Studio channel before rendering")
-    return nav.replace(active, '<a href="/studio/"')
+    return bar(PAGE)
 
 
 def render(studio):

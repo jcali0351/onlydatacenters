@@ -70,6 +70,9 @@ def enhance(markup):
         return markup
     m = candidates[0]
     body = m["body"]
+    if __package__ and 'class="tc-h"' in body:
+        from .hub_navigation import footer_links
+        body = footer_links(body)
     body, sitemap = _action(body, "sitemap.html", "Site map")
     body, contact = _action(body, "contact.html", "Contact us")
     brand_match = BRAND.search(body)

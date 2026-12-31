@@ -58,7 +58,8 @@ class LibraryTests(unittest.TestCase):
         self.assertIn('id="odc-community-panel"', self.page)
         self.assertEqual(self.page.count('data-channel="04" data-active="true"'), 2)
         self.assertIn('data-bus="04"', self.page)
-        self.assertNotIn('aria-current="page"', self.page)
+        self.assertEqual(self.page.count(f'href="{hub.PAGE}" aria-current="page"'), 2)
+        self.assertNotIn('href="/careers.html" aria-current', self.page)
         self.assertNotIn('irrelevant page content', self.page)
         self.assertIn('href="/tools.html"', self.page)
         self.assertIn('src="/brand/logo.svg"', self.page)
@@ -138,13 +139,14 @@ class LibraryTests(unittest.TestCase):
     def test_compare_and_privacy(self):
         self.assertIn('<dialog id="ll-dialog"', self.page)
         self.assertIn('id="ll-controls" hidden', self.page)
-        self.assertNotRegex(self.page, r'<form|<textarea|type="submit"|\son\w+="')
+        self.assertEqual(re.findall(r'<form\b[^>]*>', self.page), ['<form method="dialog">'])
+        self.assertNotRegex(self.page.replace('<form method="dialog">', ''), r'<form|<textarea|type="submit"|\son\w+="')
         self.assertNotRegex(self.files[hub.JS].decode(),
                             r'fetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|\.submit\(|\.cookie|innerHTML')
         self.assertIn('cannot determine eligibility', self.page)
 
     def test_schematics(self):
-        art = re.findall(r'<svg\b.*?</svg>', self.page, re.S)
+        art = re.findall(r'<svg\b.*?</svg>', re.search(r'<main\b.*?</main>', self.page, re.S)[0], re.S)
         self.assertEqual(len(art), 47)
         self.assertEqual(len(set(art)), 8)
         for i, svg in enumerate(art):

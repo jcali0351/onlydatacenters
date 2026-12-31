@@ -1,9 +1,10 @@
 """Exercise the rendered page in isolated, offline headless Edge profiles."""
-from html import unescape
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import ast, json
+from base64 import b64encode
 from pathlib import Path
-import os, re, subprocess, tempfile, threading
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
+from playwright.sync_api import sync_playwright
+from . import engine
 from .engineering_page import render
 ROOT=Path(__file__).resolve().parents[2]
 STATIC=ROOT/'static'
@@ -19,13 +20,23 @@ addEventListener('DOMContentLoaded',async()=>{await wait(70);
  const report=document.createElement('p');report.id='en-proof';document.body.append(report);
  try{
   window.confirm=()=>true;
+  const campusSummary=()=>{
+   check(!E('en-campus-study').hidden,'campus snapshot visible');
+   const text=E('en-campus-summary').textContent.replace(/\s+/g,' ');
+   for(const value of ['150 MW','183 MW','1.22','90 MW','788,400 MWh','8.331 Mgal','10,238','149.9867 MW','103.4038 MW']){
+    check(text.includes(value),'campus and rack comparison missing '+value);
+   }
+   check(document.documentElement.scrollWidth<=document.documentElement.clientWidth+1,'campus comparison overflow');
+  };
   if(location.search==='?restore'){
    check(E('en-name').value==='Test portable brief','restore saved name');
    check(E('en-racks').value==='1','restore applied one rack');check(E('en-rack').value==='14.65','restore peak');check(!E('en-rack-study').hidden,'restore captured Rack Studio study');
    check(E('en-notes').value==='Local only','restore notes');
    check(document.querySelector('[data-step="rack"]').checked,'restore checklist');
    check(!E('en-context').hidden,'restore snapshot');
+   campusSummary();
    E('en-reset').click();
+   check(E('en-campus-study').hidden&&E('en-campus-preview').hidden,'campus snapshot and preview reset');
    check(localStorage.getItem('odc_engineering_brief_v1')===null,'own key reset');
    check(localStorage.getItem('odc_workbench_v1')!==null,'native workbench untouched by reset');check(localStorage.getItem('odc.rack-studio.v1')==='synthetic studio sentinel','native rack save untouched by reset');check(E('en-rack-study').hidden,'rack snapshot reset');
    check(E('en-name').value==='Example engineering brief','reset to illustrative defaults');
@@ -65,6 +76,22 @@ addEventListener('DOMContentLoaded',async()=>{await wait(70);
    check(E('en-running').textContent==='0.0101'&&E('en-rack-summary').textContent.includes('10.1 kW'),'modeled IT exact across kW and MW');
    check(localStorage.getItem('odc_workbench_v1')===native&&localStorage.getItem('odc.rack-studio.v1')==='synthetic studio sentinel','no native saved data modified');
 
+   const blocks=[['hall',0,100,0,'dry','dry'],['hall',1,50,0,'air','dry'],['grid',5,200,9,'dry','dry']];
+   const campusURL=rows=>'https://odcmatrix.com/tools/campus-builder?layout='+encodeURIComponent(btoa(JSON.stringify(['ashburn',60,'none',rows])));
+   const layout=window.nativeLayout,preview=url=>{set('en-campus-url',url);E('en-campus-preview-btn').click();};
+   const inputs=()=>['racks','rack','util','pue','delta','running'].map(k=>E('en-'+k).value??E('en-'+k).textContent).join('|');
+   const prior=inputs();
+   for(const bad of [layout.replace('odcmatrix.com','example.invalid'),layout+'#query',layout+'&layout=x',layout+'!',campusURL([blocks[0],blocks[0]])]){
+    preview(bad);check(E('en-campus-preview').hidden&&E('en-campus-study').hidden,'invalid campus link rejected');
+   }
+   preview(layout);check(!E('en-campus-preview').hidden&&E('en-campus-url').value===''&&E('en-campus-study').hidden,'campus preview only');
+   check(E('en-campus-preview-summary').textContent.includes('183 MW')&&inputs()===prior,'full-load preview leaves inputs unchanged');
+   E('en-campus-cancel').click();check(E('en-campus-preview').hidden&&E('en-campus-study').hidden,'campus preview cancelled');
+   preview(layout);E('en-campus-confirm').click();campusSummary();
+   check(inputs()===prior&&!E('en-context').hidden&&!E('en-rack-study').hidden,'campus preserves rack inputs, PUE, delta and pins');
+   check(localStorage.getItem('odc_engineering_brief_v1')===null,'campus confirm does not save');
+   preview(campusURL([]));E('en-campus-cancel').click();campusSummary();
+
    set('en-name','Test portable brief');set('en-notes','Local only');
    const cb=document.querySelector('[data-step="rack"]');cb.click();check(E('en-progress').textContent==='1 of 6 reviewed','checklist actual');
    E('en-save').click();const saved=localStorage.getItem('odc_engineering_brief_v1');
@@ -75,12 +102,21 @@ addEventListener('DOMContentLoaded',async()=>{await wait(70);
    E('en-export').click();URL.createObjectURL=blobOrig;HTMLAnchorElement.prototype.click=clickOrig;
    check(download==='odc-engineering-brief.json'&&blob,'actual export');
    const exported=await blob.text();check(JSON.parse(exported).format==='odc-matrix-engineering-brief','portable format');check(JSON.parse(exported).rackStudy.items.length===9&&!exported.includes(token)&&!exported.includes('excluded'),'sanitized snapshot export only');
+   const study=JSON.parse(exported).campusStudy;
+   check(study.source==='campus-builder'&&study.market==='ashburn'&&study.utilization===60&&study.silicon==='none'&&JSON.stringify(study.blocks)===JSON.stringify(blocks),'portable campus study');
+   check(!exported.includes('layout=')&&!exported.includes(decodeURIComponent(layout.split('=')[1])),'raw campus share omitted');
+   E('en-campus-remove').click();
+   check(E('en-campus-study').hidden&&!E('en-rack-study').hidden&&!E('en-context').hidden&&inputs()===prior,'remove only campus snapshot');
    file('bad.json','{');await until(()=>E('en-file-status').textContent.includes('rejected'));check(E('en-name').value==='Test portable brief','failed import preserves draft');
    file('studio.json',JSON.stringify({version:2,design:{}}));await until(()=>E('en-file-status').textContent.includes('version 1'));
    const imported={...JSON.parse(exported),name:'New draft',notes:'<script>alert(1)<\/script>'};
    file('new.json',JSON.stringify(imported));await until(()=>!E('en-preview').hidden);E('en-cancel').click();check(E('en-name').value==='Test portable brief','cancel preserves draft');
    file('new.json',JSON.stringify(imported));await until(()=>!E('en-preview').hidden);E('en-confirm').click();
    check(E('en-name').value==='New draft'&&E('en-notes').value.includes('<script>'),'validated draft not HTML injection');
+   campusSummary();
+   delete imported.campusStudy;
+   file('legacy.json',JSON.stringify(imported));await until(()=>!E('en-preview').hidden);E('en-confirm').click();
+   check(E('en-campus-study').hidden&&!E('en-rack-study').hidden&&!E('en-context').hidden&&inputs()===prior,'legacy brief preserved');
    check(localStorage.getItem('odc_engineering_brief_v1')===saved,'import does not overwrite saved project');
    E('en-remove').click();check(E('en-context').hidden&&localStorage.getItem('odc_workbench_v1')===native,'remove snapshot not native pins');E('en-rack-remove').click();check(E('en-rack-study').hidden&&localStorage.getItem('odc.rack-studio.v1')==='synthetic studio sentinel','remove rack snapshot only');
   }
@@ -89,40 +125,80 @@ addEventListener('DOMContentLoaded',async()=>{await wait(70);
   const link=document.querySelector('.en-steps a[href="/studio/rack.html"]');check(link&&link.getBoundingClientRect().width>0&&link.target==='_blank','real Rack Studio link');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)check(getComputedStyle(document.querySelector('.en-flow-path')).animationName==='none','reduced motion');
   check(!enErrors.length,'browser errors '+enErrors.join(';'));
-  report.textContent='ENGINEER-002 PASS '+innerWidth+'x'+innerHeight+(location.search==='?restore'?' restored and reset':' calculations, dock + Rack Studio share transfer, import/export, storage and navigation');
- }catch(err){report.textContent='ENGINEER-002 FAIL '+err.message;}
+  report.textContent='ENGINEER-003 PASS '+innerWidth+'x'+innerHeight+(location.search==='?restore'?' restored and reset':' calculations, dock, rack and campus snapshots, import/export, storage and navigation');
+ }catch(err){report.textContent='ENGINEER-003 FAIL '+err.message;}
 });
 </script>"""
-class Handler(BaseHTTPRequestHandler):
- def log_message(self,*args):pass
- def do_GET(self):
-    path=urlsplit(self.path).path
+ORIGIN='https://odcmatrix.com'
+CAMPUS='/tools/campus-builder'
+WAVE4=ROOT/'intelligence/wave4/wave4'
+LAYOUT=['ashburn',60,'none',[['hall',0,100,0,'dry','dry'],['hall',1,50,0,'air','dry'],['grid',5,200,9,'dry','dry']]]
+
+def campus_page():
+    # Real UI with the offline market seed. No server, database or clipboard.
+    seed=ast.parse((WAVE4/'seed.py').read_text(encoding='utf8'))
+    markets=next(ast.literal_eval(n.value) for n in seed.body if isinstance(n,ast.Assign) and n.targets[0].id=='METROS')
+    data=dict(page=CAMPUS,metros=[dict(slug=row[0],name=row[1],avg_grid_wait_months=row[3]) for row in markets])
+    page=(WAVE4/'template.html').read_text(encoding='utf8')
+    return engine(page.replace('@@TITLE@@','Campus builder').replace('@@DATA@@',json.dumps(data)),CAMPUS)
+
+def serve(route):
+    url=urlsplit(route.request.url)
+    assert route.request.method=='GET'
+    path=url.path
+    if url.netloc!='odcmatrix.com':
+        # All outbound traffic stays disabled, including tracking and shared media.
+        return route.fulfill(status=200,body='{}' if path.endswith('.json') else '')
+    if path==CAMPUS:
+        return route.fulfill(content_type='text/html; charset=utf-8',body=campus_page())
     if path=='/engineering.html':
-        page=render().decode('utf8');data=page.replace('</head>',TEST+'</head>',1).encode();kind='text/html'
-    elif path.startswith('/static/'):
-        f=(ROOT/path.lstrip('/')).resolve()
-        if not f.is_relative_to(STATIC.resolve()) or not f.is_file():data=b'';kind='text/plain'
-        else: data=f.read_bytes();kind={'.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.json':'application/json'}.get(f.suffix,'application/octet-stream')
-    elif path=='/api/v1/intelligence/pulse':data=b'{"facilities":3630,"rated":102,"skus":40,"jobs":3}';kind='application/json'
-    else:data=b'{}';kind='application/json'
-    self.send_response(200);self.send_header('Content-Type',kind+'; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
- def do_POST(self):self.send_error(405)
+        page=render().decode('utf8').replace('</head>',TEST+'</head>',1)
+        return route.fulfill(content_type='text/html; charset=utf-8',body=page)
+    for prefix,folder in [('/static/',STATIC),('/wave4/',WAVE4/'static'),('/wave3/',ROOT/'intelligence/wave3/wave3')]:
+        if path.startswith(prefix):
+            file=(folder/path[len(prefix):]).resolve()
+            if file.is_relative_to(folder.resolve()) and file.is_file():
+                return route.fulfill(path=file)
+    if path=='/api/v1/intelligence/pulse':
+        return route.fulfill(json=dict(facilities=3630,rated=102,skus=40,jobs=3))
+    route.fulfill(json={})
+
+def exercise(browser,width,height,reduced):
+    ctx=browser.new_context(viewport=dict(width=width,height=height),is_mobile=width<900,has_touch=width<900,
+        reduced_motion='reduce' if reduced else 'no-preference',offline=True,service_workers='block',locale='en-US')
+    ctx.route('**/*',serve)
+    ctx.add_init_script("""Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}})""")
+    page=ctx.new_page()
+    errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
+    try:
+        # The native Copy layout link action must reproduce the exact URL on reopen.
+        link=ORIGIN+CAMPUS+'?layout='+quote(b64encode(json.dumps(LAYOUT,separators=(',',':')).encode()).decode(),safe='')
+        for _ in range(2):
+            page.goto(link)
+            button=page.locator('#share')
+            if width<900:button.tap(timeout=5000)
+            else:button.click(timeout=5000)
+            assert page.evaluate('window.copied')==link
+            assert page.locator('#util').input_value()=='60'
+            assert page.locator('#numbers [data-end="183"]').count()==1
+            link=page.evaluate('window.copied')
+        page.add_init_script('window.nativeLayout='+json.dumps(link))
+        for phase in ('','?restore'):
+            page.goto(ORIGIN+'/engineering.html'+phase)
+            page.wait_for_function("document.getElementById('en-proof')?.textContent",timeout=10000)
+            status=page.locator('#en-proof').text_content()
+            print(status,flush=True)
+            assert ' PASS ' in status and not errors,errors
+    finally:
+        ctx.close()
+
 def main():
- edge=Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Microsoft/Edge/Application/msedge.exe'
- if not edge.is_file():raise SystemExit('Edge missing')
- server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
- threading.Thread(target=server.serve_forever,daemon=True).start()
- try:
-    for w,h,reduce in [(1440,900,False),(390,844,True),(768,900,False)]:
-        with tempfile.TemporaryDirectory(prefix='.dot-ENGINEER-002-browser-',dir=ROOT,ignore_cleanup_errors=True) as d:
-            args=[str(edge),'--headless=new','--disable-gpu','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--no-first-run','--disable-default-apps','--no-default-browser-check','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--window-size='+str(w)+','+str(h),'--user-data-dir='+d,'--virtual-time-budget=12000','--dump-dom']
-            if reduce:args+=['--force-prefers-reduced-motion']
-            for phase in ('','?restore'):
-                url='http://127.0.0.1:'+str(server.server_port)+'/engineering.html'+phase
-                result=subprocess.run(args+[url],cwd=ROOT,capture_output=True,encoding='utf8',errors='replace',timeout=65)
-                m=re.search(r'<p id="en-proof">([^<]+)</p>',result.stdout)
-                status=unescape(m[1]) if m else 'ENGINEER-002 FAIL no proof'
-                print(status,flush=True)
-                if ' PASS ' not in status:raise SystemExit(1)
- finally:server.shutdown();server.server_close()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='msedge',headless=True,args=['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND'])
+        try:
+            for size in [(1440,900,False),(390,844,True),(768,900,False)]:
+                exercise(browser,*size)
+        finally:browser.close()
 if __name__=='__main__':main()

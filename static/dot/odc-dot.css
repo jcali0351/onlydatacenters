@@ -54,25 +54,25 @@ header .companion{width:68px;height:68px;margin-left:-9px}
 @media(max-width:540px){header strong{display:none}header nav button{padding:7px 5px}header{gap:2px}#quick button{font-size:12px;padding:8px}#chatTools{margin:4px 0}#labBody button{min-height:40px}}
 @media(max-width:380px){header .companion{width:38px;height:38px}header nav button{font-size:11px;padding:7px 4px}header{padding:0 3px}}
 #identity{position:absolute;bottom:8.5%;width:100%;text-align:center;pointer-events:none;color:white;font-size:clamp(23px,2.4vw,36px);letter-spacing:-1px}
-#identity small{color:#bfafff;letter-spacing:3px;line-height:3}
-dialog.core{background:#040610;border-color:#b8adff44;box-shadow:0 28px 140px #020113cc;width:min(1450px,97vw);height:min(940px,96dvh)}
-.core header{background:#060714f5;border-color:#afa6ff24}
+#identity small{color:#85e6ff;letter-spacing:3px;line-height:3}
+dialog.core{background:#03101b;border-color:#68ddff44;box-shadow:0 28px 140px #010b14cc;width:min(1450px,97vw);height:min(940px,96dvh)}
+.core header{background:#06131ff5;border-color:#6cd6fc33}
 .core article{grid-template-columns:minmax(0,1fr) clamp(340px,28vw,405px)}
-.core aside{background:linear-gradient(160deg,#131328,#09091a 68%);border-color:#bfa9ff24;display:flex;flex-direction:column;gap:10px}
-.core #tag,.core #phase{color:#c2afff}
+.core aside{background:linear-gradient(160deg,#0c2434,#06111d 68%);border-color:#6ccfea36;display:flex;flex-direction:column;gap:10px}
+.core #tag,.core #phase{color:#82e4ff}
 .core #phase{background:none}.core h2{margin:0;font-size:26px}
-.core #intro{order:9;font-size:12px;color:#a29ebc;margin:0}
-.core #chatTools{margin:0}.core #thread{flex:1;max-height:none;min-height:180px;font-size:15px;line-height:1.5;scrollbar-color:#605781 transparent}
-.core #thread div{background:#20203d;border-radius:16px;padding:13px 15px;margin:10px 0;border:0}
-.core #thread .assistant:last-child{background:linear-gradient(135deg,#2c2552,#191b36)}
-.core #thread .assistant:last-child:before{color:#ccbeff}
-.core #thread .user{margin-left:36px;background:#343364}
-.core form{padding:8px;border-color:#8d7ee688;background:#17172e;border-radius:19px}
-.core form input{font-size:16px}.core form input::placeholder{color:#b8b5ce}
-.core form:focus-within{border-color:#bbabff}.core input:focus{outline:none}
-.core button:not(nav button){background:#17182c;color:#d6d2ff;border-color:#b4a7ff36}
-.core button:hover,.core button[aria-pressed=true]{background:#362c5e;color:#eeeaff;border-color:#b7a2ff77}
-.core form button[aria-label]{background:linear-gradient(135deg,#f0edff,#a997ff);color:#191431}
+.core #intro{order:9;font-size:12px;color:#acc5d3;margin:0}
+.core #chatTools{margin:0}.core #thread{flex:1;max-height:none;min-height:180px;font-size:15px;line-height:1.5;scrollbar-color:#43849e transparent}
+.core #thread div{background:#122e41;border-radius:16px;padding:13px 15px;margin:10px 0;border:0}
+.core #thread .assistant:last-child{background:linear-gradient(135deg,#153448,#0c2537)}
+.core #thread .assistant:last-child:before{color:#85e6ff}
+.core #thread .user{margin-left:36px;background:#075372}
+.core form{padding:8px;border-color:#61c8e6a6;background:#0b2131;border-radius:19px}
+.core form input{font-size:16px}.core form input::placeholder{color:#b1cbd9}
+.core form:focus-within{border-color:#00C7F6}.core input:focus{outline:none}
+.core button:not(nav button){background:#0e293b;color:#daf5ff;border-color:#62c8e57a}
+.core button:hover,.core button[aria-pressed=true]{background:#13465e;color:#effbff;border-color:#62dfffba}
+.core form button[aria-label]{background:linear-gradient(135deg,#7beaff,#00C7F6);color:#07111F}
 .core footer{justify-content:end}.core footer small{margin-right:auto}.core #quick{margin:0}
 .core #quick button{font-size:12px;padding:7px 9px}
 @media(max-width:820px){
@@ -104,21 +104,21 @@ dialog.core{background:#040610;border-color:#b8adff44;box-shadow:0 28px 140px #0
 @media print{:host(odc-studies){display:none!important}}
 
 /* DOT-007: quiet glass, readable citations and responsive conversation-first layout. */
-:host{--dot-glow:#9579ff}
+:host{--dot-glow:#00C7F6}
 :host([data-dot-state="retrieving"]){--dot-glow:#56dfff}
-:host([data-dot-state="thinking"]){--dot-glow:#aa85ff}
+:host([data-dot-state="thinking"]){--dot-glow:#75caff}
 :host([data-dot-state="streaming"]){--dot-glow:#69cffc}
-:host([data-dot-state="voice"]){--dot-glow:#cc9aff}
+:host([data-dot-state="voice"]){--dot-glow:#9eeaff}
 :host([data-dot-state="success"]){--dot-glow:#70e5fe}
-:host([data-dot-state="error"]){--dot-glow:#ed96dc}
+:host([data-dot-state="error"]){--dot-glow:#ffc16b}
 .companion{image-rendering:auto}
-dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-shadow:0 32px 110px #020113d9,0 0 36px color-mix(in srgb,var(--dot-glow) 20%,transparent);transition:border-color .45s,box-shadow .45s}
+dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-shadow:0 32px 110px #010b14d9,0 0 36px color-mix(in srgb,var(--dot-glow) 20%,transparent);transition:border-color .45s,box-shadow .45s}
 .core article{grid-template-columns:minmax(0,1fr) clamp(370px,32vw,470px)}
-.core section{background:radial-gradient(ellipse at center,#100f2c,#040610 70%)}
+.core section{background:radial-gradient(ellipse at center,#063047,#03101b 70%)}
 #identity small{color:var(--dot-glow);text-shadow:0 0 16px color-mix(in srgb,var(--dot-glow) 55%,transparent);transition:color .35s,text-shadow .35s}
-.core #thread a{display:table;color:#a9e7ff;font-size:12px;font-weight:600;text-decoration:none;text-underline-offset:4px;padding:7px 12px;margin:3px 0;border:1px solid #6b8daa54;border-radius:10px;background:#151a32;max-width:100%;overflow-wrap:anywhere}
-.core #thread a:hover{text-decoration:underline;background:#24314f}
-.core #thread .assistant:last-child{background:linear-gradient(135deg,#292345,#171c35)}
+.core #thread a{display:table;color:#a9e7ff;font-size:12px;font-weight:600;text-decoration:none;text-underline-offset:4px;padding:7px 12px;margin:3px 0;border:1px solid #6b8daa54;border-radius:10px;background:#0b2537;max-width:100%;overflow-wrap:anywhere}
+.core #thread a:hover{text-decoration:underline;background:#123e56}
+.core #thread .assistant:last-child{background:linear-gradient(135deg,#153448,#0c2537)}
 .core aside{min-height:0;position:relative}
 .core form{flex:none}
 @media(max-width:820px){
@@ -128,6 +128,7 @@ dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-
  .core #thread{flex:1 1 auto;min-height:90px}
  .core #thread a{font-size:11px;padding:6px 9px}
  #identity{bottom:6%;font-size:18px}
+ .core #identity small{background:#031320f2;border-radius:8px;padding:3px 8px;text-shadow:none}
 }
 @media(max-width:820px) and (max-height:600px){
  .core section{height:135px;min-height:135px}
@@ -141,9 +142,12 @@ dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-
 :host([data-dot-state="listening"]){--dot-glow:#5de2de}
 #speechOptions{display:grid;gap:4px;flex:1 0 100%;font-size:12px}
 #speechOptions label{display:flex;align-items:center;gap:7px;font:12px "Segoe UI",sans-serif;letter-spacing:0;text-transform:none}
-#voiceSource{min-width:0;flex:1;padding:5px 7px;border:1px solid #8d7ee655;border-radius:8px;background:#151b34;color:#e9e2ff;font:12px "Segoe UI",sans-serif}
-#voiceSource option{background:#17182c;color:#ddd5ff}
-#speechOptions small{font:11px/1.35 "Segoe UI",sans-serif;letter-spacing:0;text-transform:none;color:#aeb9d8;overflow-wrap:anywhere}
+#dotMode{min-width:0;background:#071b29;color:#e4f8ff;border:1px solid #4887a0;border-radius:5px}
+#dotMode option{background:#0b2231;color:#e4f8ff}
+#dotMode:focus-visible,#voiceSource:focus-visible{outline:2px solid #00C7F6;outline-offset:2px}
+#voiceSource{min-width:0;flex:1;padding:5px 7px;border:1px solid #60c4de99;border-radius:8px;background:#0b2231;color:#ddf6ff;font:12px "Segoe UI",sans-serif}
+#voiceSource option{background:#0e293b;color:#d7f4ff}
+#speechOptions small{font:11px/1.35 "Segoe UI",sans-serif;letter-spacing:0;text-transform:none;color:#b1cbd9;overflow-wrap:anywhere}
 #speechOptions #micStatus,#speechOptions #voiceStatus{color:#bfeaff}
 #mic[aria-pressed=true]{border-color:#51e8dc;background:#194b53;color:#d0ffff}
 #chatTools button:disabled{opacity:.65;cursor:not-allowed}
@@ -153,16 +157,16 @@ dialog.core{border-color:color-mix(in srgb,var(--dot-glow) 45%,transparent);box-
 
 /* Consent and citation styles live in this external sheet for strict CSP pages. */
 
-#dotConsent{display:flex;flex:1 0 100%;align-items:center;flex-wrap:wrap;gap:4px 14px;color:#e4dbff;font-size:13px;line-height:1.35}
+#dotConsent{display:flex;flex:1 0 100%;align-items:center;flex-wrap:wrap;gap:4px 14px;color:#e2f7ff;font-size:13px;line-height:1.35}
 #dotConsent label{display:flex;align-items:center;gap:6px;color:inherit;font:inherit;letter-spacing:normal;cursor:pointer}
-#dotConsent input{appearance:auto;margin:0;width:16px;height:16px;accent-color:#bb98ff;padding:0}
+#dotConsent input{appearance:auto;margin:0;width:16px;height:16px;accent-color:#00C7F6;padding:0}
 #dotConsent input:focus-visible{outline:2px solid #afefff;outline-offset:2px}
-#dotConsent small{flex:1 0 100%;font:12px/1.35 system-ui;letter-spacing:normal;color:#c7bfdc;text-transform:none}
+#dotConsent small{flex:1 0 100%;font:12px/1.35 system-ui;letter-spacing:normal;color:#c0d5e2;text-transform:none}
 #thread .assistant a.dotSource{display:inline;color:#9eeaff;padding:0 2px;margin:0;background:none;border:none;text-decoration:underline;overflow-wrap:anywhere}
-#dotConsent.gemini{border-top:1px solid #b198e533;padding-top:6px;gap:4px 8px}
+#dotConsent.gemini{border-top:1px solid #68cae93d;padding-top:6px;gap:4px 8px}
 #dotConsent.gemini label{min-height:32px;font-weight:500;text-transform:none;gap:4px;letter-spacing:0}
-#dotConsent.gemini label:first-of-type{background:#242140;border:1px solid #8a7be179;border-radius:9px;padding:3px 7px}
-#dotConsent.gemini label:first-of-type:has(:checked){background:#143b43;border-color:#4eccc696}
+#dotConsent.gemini label:first-of-type{background:#0d293c;border:1px solid #63c2e28c;border-radius:9px;padding:3px 7px}
+#dotConsent.gemini label:first-of-type:has(input:checked){background:#0a3b50;border-color:#00c7f6ad}
 #dotConsent.gemini input{width:15px;height:15px}
 dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini){display:flex;flex-direction:column}
 dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini)>*{flex-shrink:0}
@@ -172,14 +176,14 @@ dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #dotC
 dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #spec{order:2}
 dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #thread{min-height:100px;max-height:23dvh}
 @media(max-width:820px){dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #thread{max-height:16dvh}}
-#dotConsent.gemini label:has(input:checked){color:#b7fff3}
+#dotConsent.gemini label:has(input:checked){color:#b8f0ff}
 #dotConsent.gemini label:has(input:disabled){opacity:.63;cursor:default}
 #dotConsent.freeChat{order:-1;gap:5px}
 #dotConsent.freeChat label{width:100%;padding:7px 10px;gap:8px}
 #dotConsent.freeChat label strong{font-weight:600;letter-spacing:0}
 #dotConsent.freeChat label span{font-size:12px;margin-left:auto}
-#dotConsent.freeChat small{color:#d1cbe2}
-#dotConsent.gemini input{accent-color:#bfa8ff}
+#dotConsent.freeChat small{color:#c6dce7}
+#dotConsent.gemini input{accent-color:#00C7F6}
 #dotConsent.gemini small{line-height:1.3}
 #dotConsent.gemini a{color:#a9e7ff;text-underline-offset:2px}
 #thread .dotEvidence{display:grid;gap:5px;white-space:normal;min-width:0;max-width:100%}
@@ -225,11 +229,11 @@ dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #thre
 :host(odc-dot[data-dot-state="retrieving"]),
 :host(odc-dot[data-dot-state="streaming"]){--dot-glow:var(--dot-brand)}
 /* Keep task-state colors separate from the brand and preserve canvas animation. */
-:host(odc-dot[data-dot-state="thinking"]){--dot-glow:#aa85ff}
-:host(odc-dot[data-dot-state="voice"]){--dot-glow:#cc9aff}
+:host(odc-dot[data-dot-state="thinking"]){--dot-glow:#75caff}
+:host(odc-dot[data-dot-state="voice"]){--dot-glow:#9eeaff}
 :host(odc-dot[data-dot-state="listening"]){--dot-glow:#5de2de}
 :host(odc-dot[data-dot-state="success"]){--dot-glow:#70e5fe}
-:host(odc-dot[data-dot-state="error"]){--dot-glow:#ed96dc}
+:host(odc-dot[data-dot-state="error"]){--dot-glow:#ffc16b}
 :host(odc-dot[data-dock]) #launch,
 :host(odc-dot) #launch{
  min-width:44px;min-height:44px;background:var(--dot-brand);color:var(--dot-brand-ink);
@@ -258,7 +262,7 @@ dialog:not(.core) aside:has(#thread:not([hidden])):has(#dotConsent.gemini) #thre
 :host(odc-dot) :is(#voice,#mic,#stopVoice,form button[aria-label="Submit"]):disabled{
  opacity:1;background:#17283a;border-color:#44586a;color:#afbdd0;cursor:not-allowed
 }
-:host(odc-dot) .core #thread .assistant:last-child{background:linear-gradient(135deg,#153448,#171c35)}
+:host(odc-dot) .core #thread .assistant:last-child{background:linear-gradient(135deg,#153448,#0c2537)}
 :host(odc-dot) #thread .assistant:last-child::before{color:var(--dot-brand)}
 :host(odc-dot) .core form:focus-within{border-color:var(--dot-brand)}
 :host(odc-dot) #dotConsent input,:host(odc-dot) #dotConsent.gemini input{accent-color:var(--dot-brand)}

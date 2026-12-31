@@ -1,0 +1,13 @@
+#lab{position:fixed;left:20px;top:116px;width:214px;padding:12px 14px;background:#0c1620d9;border:1px solid #ffffff24;border-radius:6px;color:#eef3f8;font:600 13px/1.3 Inter,system-ui,sans-serif;z-index:5;pointer-events:none}
+#lab[hidden],#labKit[hidden]{display:none}.lab-tag{margin:0 0 6px;color:#ffd166;font-size:12px}.lab-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lab-row b{font-size:19px}.lab-res{font-weight:500;opacity:.9}
+.lab-bar{display:block;height:6px;margin:7px 0 8px;background:#ffffff1f;border-radius:3px;overflow:hidden}.lab-bar u{display:block;height:100%;width:0;background:#4cc9f0;transition:width .25s}
+#labSurge{display:block;width:100%;min-height:40px;margin-top:9px;border:0;border-radius:5px;background:#4cc9f0;color:#06202c;font:700 14px Inter,system-ui,sans-serif;pointer-events:auto;cursor:pointer;white-space:pre}#labSurge:disabled{background:#ffffff1c;color:#dfe7ee;cursor:default}
+#labLoot{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-weight:600}#labLoot:empty{margin:0}#labLoot .big{color:#ffd166;font-size:16px}
+#labStart{border-color:#4cc9f0!important}#labStart:disabled{opacity:.6}
+#labKit{margin:0 0 16px;color:#eef3f8}#labKit h2{margin:0 0 8px;font-size:16px}#labFinish{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#labKit button{min-height:44px;padding:8px 14px;border:1px solid #ffffff3a;border-radius:5px;background:#12202c;color:inherit;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}#labKit button[aria-pressed=true]{background:#ffd166;color:#17191c;border-color:#ffd166}#labKit button:disabled{opacity:.5;cursor:default}
+#lab button:focus-visible,#labKit button:focus-visible,#labStart:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#menu:not([hidden])~#lab{display:none}.lab-row>*{white-space:nowrap}
+@media (max-height:480px){#lab{top:8px;left:108px;width:228px;padding:6px 10px 8px}.lab-tag,.lab-res{display:none}.lab-row b{font-size:16px}.lab-bar{margin:4px 0 6px}#labSurge{margin:0}#labLoot{margin-top:5px;font-size:12px}#labLoot li:nth-child(n+2){display:none}#labKit{margin:8px 0}}
+@media (prefers-reduced-motion:reduce){.lab-bar u{transition:none}}
+body.lab-on #feed{top:142px}
+@media (max-height:480px){body.lab-on #feed{top:112px}}

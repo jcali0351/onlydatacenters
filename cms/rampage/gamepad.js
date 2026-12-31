@@ -3,7 +3,7 @@
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const STORE="odc.total-demolition.controller.v1";
 // action: standard button number, name in the settings, what it does in a vehicle when that differs
-export const ACTIONS={fire:[7,"Fire, or gas in a car"],aim:[6,"Aim, or brake in a car"],jump:[0,"Jump, helicopter up, handbrake"],down:[1,"Helicopter down"],reload:[2,"Reload, or turn what you build"],enter:[3,"Get in or out"],prev:[4,"Previous weapon or tool"],next:[5,"Next weapon or tool"],sprint:[10,"Run, or drive faster"],view:[11,"First or third person, cockpit"],role:[12,"Engineer or Security"],jet:[13,"Call the jet"],surge:[14,"Surge in The Colossus"],character:[8,"Character"],pause:[9,"Pause"]};
+export const ACTIONS={fire:[7,"Fire, or gas in a car"],aim:[6,"Aim, or brake in a car"],jump:[0,"Jump, helicopter up, handbrake"],down:[1,"Use in a mission, helicopter down"],reload:[2,"Reload, or turn what you build"],enter:[3,"Get in or out"],prev:[4,"Previous weapon or tool"],next:[5,"Next weapon or tool"],sprint:[10,"Run, or drive faster"],view:[11,"First or third person, cockpit"],role:[12,"Engineer or Security"],jet:[13,"Call the jet"],surge:[14,"Surge in The Colossus"],character:[8,"Character"],pause:[9,"Pause"]};
 export const DEFAULTS={v:1,dead:.15,look:10,invert:false,glyphs:"auto",rumble:true,help:true,map:Object.fromEntries(Object.entries(ACTIONS).map(([k,a])=>[k,a[0]]))};
 const XBOX=["A","B","X","Y","LB","RB","LT","RT","View","Menu","L3","R3","↑","↓","←","→"],PS=["✕","○","□","△","L1","R1","L2","R2","Create","Options","L3","R3","↑","↓","←","→"];
 const SAY={xbox:["A","B","X","Y","left bumper","right bumper","left trigger","right trigger","View","Menu","left stick press","right stick press","D-pad up","D-pad down","D-pad left","D-pad right"],ps:["Cross","Circle","Square","Triangle","L1","R1","L2","R2","Create","Options","L3, left stick press","R3, right stick press","D-pad up","D-pad down","D-pad left","D-pad right"]};
@@ -31,7 +31,7 @@ export function createPad(g){ // g: hooks into the game, see rampage.js
   function wake(on){if(active===on)return;active=on;document.body.classList.toggle("padded",on);if(!on)away=null;g.changed(on)}
   for(const e of["keydown","mousedown","touchstart"])addEventListener(e,q=>{if(q.isTrusted)wake(false)},{passive:true,capture:true});let mx=0;addEventListener("mousemove",e=>{if(e.isTrusted&&(mx+=Math.abs(e.movementX)+Math.abs(e.movementY))>40){mx=0;wake(false)}},{passive:true});
   addEventListener("gamepadconnected",e=>{known=e.gamepad.id;state(true);paint()});addEventListener("gamepaddisconnected",e=>{if(pad&&e.gamepad.index!==pad.index)return;letGo();was=[];pad=null;state(false);paint();if(active&&running()){g.say("Controller disconnected");act("pause")}wake(false)});
-  function letGo(){move.x=move.y=0;for(const k of["Space","ShiftLeft","tUp","tDown"])if(held.has(k))keys[k]=false;held.clear();if(fired)g.fire(false);if(aimed)g.aim(false);fired=aimed=latch=false}
+  function letGo(){move.x=move.y=0;for(const k of["Space","ShiftLeft","tUp","tDown","tUse"])if(held.has(k))keys[k]=false;held.clear();if(fired)g.fire(false);if(aimed)g.aim(false);fired=aimed=latch=false}
   const held=new Set(),press=(k,on)=>{if(on&&!held.has(k)){held.add(k);keys[k]=true}else if(!on&&held.has(k)){held.delete(k);keys[k]=false}};
   function find(){const list=[...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected&&p.buttons.length>=12);if(!list.length)return null;if(pad){const same=list.find(p=>p.index===pad.index);if(same&&!list.some(p=>p!==same&&p.buttons.some(b=>b.pressed)))return same}return list.find(p=>p.buttons.some(b=>b.pressed))||list[0]}
   const val=(p,b)=>{const q=p.buttons[b];return q?Math.max(q.value||0,q.pressed?1:0):0};
@@ -42,7 +42,7 @@ export function createPad(g){ // g: hooks into the game, see rampage.js
     const kind=ride();move.x=L.x;move.y=-L.y;
     if(kind==="car"){const gas=a("fire")-a("aim");if(Math.abs(gas)>.05)move.y=clamp(gas,-1,1)}
     // running stays on until you let go of the stick
-    if(hit(s.map.sprint))latch=!latch;if(L.l<.3)latch=false;press("ShiftLeft",latch&&kind!=="heli");press("Space",now[s.map.jump]&&kind!=="dozer");press("tDown",now[s.map.down]&&kind==="heli");
+    if(hit(s.map.sprint))latch=!latch;if(L.l<.3)latch=false;press("ShiftLeft",latch&&kind!=="heli");press("Space",now[s.map.jump]&&kind!=="dozer");press("tDown",now[s.map.down]&&kind==="heli");press("tUse",now[s.map.down]&&!kind);
     const slow=(s.help&&!kind&&g.onTarget()?.55:1)*(aimed?.62:1),rate=s.look*28;if(R.l)look(curve(R.x)*rate*4.2*dt*slow,curve(R.y)*rate*2.9*dt*slow*(s.invert?-1:1));
     const f=kind!=="car"&&a("fire")>.3,m=!kind&&a("aim")>.3;if(f!==fired){fired=f;g.fire(f)}if(m!==aimed){aimed=m;g.aim(m)}
     for(const k of["reload","enter","prev","next","view","role","jet","surge","character","pause"])if(hit(s.map[k]))act(k);

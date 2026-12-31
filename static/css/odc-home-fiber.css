@@ -1,0 +1,52 @@
+/* The overview clip keeps native controls and never enters the autoplay queue. */
+.mx-overview .odc-home-fiber {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px clamp(16px, 1.5vw, 24px);
+  margin: 1.4rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #548cb65c;
+  text-align: start;
+}
+.mx-overview .odc-home-fiber video {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #061221;
+  border-radius: 10px;
+  outline: 1px solid #5891bb85;
+}
+.mx-overview .odc-home-fiber figcaption {
+  flex: 1 1 192px;
+  max-width: 44ch;
+  color: inherit;
+  font-size: .94rem;
+  line-height: 1.52;
+}
+.mx-overview .odc-home-fiber figcaption > span {
+  display: block;
+  margin-bottom: .38rem;
+  font: 700 .75rem/1.4 var(--odc-mono, monospace);
+  color: var(--odc-on, #5edfff);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.mx-overview .odc-home-fiber figcaption a {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  width: fit-content;
+}
+.mx-overview .odc-home-fiber :is(a, video):focus-visible {
+  outline: 3px solid var(--odc-on, #5edfff);
+  outline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .mx-overview .odc-home-fiber video { width: min(100%, 290px); }
+}
+@media print {
+  .mx-overview .odc-home-fiber { display: none; }
+}

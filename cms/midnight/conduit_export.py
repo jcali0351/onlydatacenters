@@ -11,7 +11,7 @@ import conduit
 import circuit
 import rack
 from wave13 import atlas
-from conduit import sitemap_page, footer_page, glossary_page, contact_page, engineering_page, decision_page, glossary_schema
+from conduit import sitemap_page, footer_page, glossary_page, contact_page, engineering_page, decision_page, glossary_schema, studio_hub, guide_media, home_fiber
 
 
 def lines(code):
@@ -95,7 +95,9 @@ def static_page(page, name):
         return contact_page.enhance(page)
     if name == 'glossary.html':
         return glossary_schema.enhance_glossary_schema(glossary_page.enhance_glossary(page))
-    return page
+    if name == 'index.html':
+        return home_fiber.enhance(page)
+    return guide_media.enhance(page, name)
 
 
 def studio(art):
@@ -112,7 +114,14 @@ def studio(art):
             page = re.sub(r'(<div class="brand">)<a.*?</a>', r'\1', page, count=1, flags=re.S)
         page = page.replace('</head>', conduit.head(path) + '</head>', 1)
         page = re.sub(r'<body[^>]*>', lambda m: m[0] + conduit.bar(path), page, count=1)
-        art[key] = footer_page.enhance(sitemap_page.footer_link(page)).encode()
+        if filename == 'index.html':
+            page = studio_hub.enhance(sitemap_page.footer_link(page))
+            # The usual static asset filter omits PNGs on fresh exports.
+            image = 'static/rack/rack.png'
+            art.setdefault(image, (ROOT / image).read_bytes())
+            art[key] = page.encode()
+        else:
+            art[key] = footer_page.enhance(sitemap_page.footer_link(page)).encode()
 
 
 def collect(art, source):

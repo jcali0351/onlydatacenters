@@ -1,0 +1,59 @@
+<main id="main" class="studio-hub" data-studio>
+  <div class="sh-hero">
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture
+      poster="/static/media/studio/robot-aisle.webp"
+      data-film-src="/static/media/studio/robot.mp4"></video>
+    <div class="sh-inner">
+      <div class="sh-copy">
+        <div class="sh-kicker"><a href="/">ODC Matrix</a> <span aria-hidden="true">/</span> Studio &amp; Field</div>
+        <h1>Data center <em>studio</em></h1>
+        <p>Start with a single rack, design a server hall or put a whole campus through a grid outage.</p>
+        <div class="sh-actions">
+          <a href="#labs">Engineering labs <span aria-hidden="true">↓</span></a>
+          <a href="#games">Games <span aria-hidden="true">↓</span></a>
+          <button type="button" hidden id="films" aria-haspopup="dialog" aria-controls="sh-library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg> Film library</button>
+        </div>
+      </div>
+      <button type="button" id="sh-toggle" hidden aria-label="Pause background video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l14-8Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav aria-label="Choose your mode" class="sh-modes">
+    <div class="sh-heading" id="labs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5.5v9L12 22 2 16.5v-9zM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.5"/></svg>Engineering labs</div>
+    <a href="/studio/rack.html"><span class="image"><img src="/static/rack/rack.png" alt=""></span>
+      <small>Rack design</small>
+      <h2>Rack Studio</h2>
+      <p>Fit equipment into a cabinet, inspect the components and test power and cooling failures.</p>
+      <b>Build a rack <span aria-hidden="true">→</span></b></a>
+    $engineer
+    <a href="/studio/circuit.html"><span class="image"><img src="/static/circuit/campus.webp" alt=""></span>
+      <small>Campus simulation</small>
+      <h2>Circuit</h2>
+      <p>Place equipment in 3D, trace power to the GPU and see what stays online when the grid fails.</p>
+      <b>Build a campus <span aria-hidden="true">→</span></b></a>
+    <div class="sh-heading" id="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5zm-3 5h5M7.5 8.5v5m7-2h.5M17.5 10h.5"/></svg>Games</div>
+    $arcade
+    $rampage
+  </nav>
+  $practice
+  $downloads
+  <dialog id="sh-library" aria-labelledby="sh-library-title">
+    <div class="sh-library-head">
+      <h2 id="sh-library-title">Film library</h2>
+      <form method="dialog"><button type="submit" aria-label="Close film library" autofocus>×</button></form>
+    </div>
+    <div class="sh-library-body">
+      <div class="sh-stage">
+        <video muted controls playsinline preload="none" aria-labelledby="sh-now"></video>
+        <div class="sh-player">
+          <strong aria-live="polite" id="sh-now"></strong>
+          <button type="button" aria-label="Previous film">←</button>
+          <button type="button" aria-label="Next film">→</button>
+        </div>
+        <p role="status" hidden>Unable to load this clip. Choose another film.</p>
+      </div>
+      <div class="sh-list" role="group" aria-label="Choose a film"></div>
+    </div>
+  </dialog>
+</main>

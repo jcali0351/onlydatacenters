@@ -1,0 +1,73 @@
+/* The shared rail supplies dark and light color tokens. */
+html body main figure.odc-guide-media {
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);
+  width:min(100%,1000px);
+  margin:clamp(24px,3vw,40px) auto;
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--odc-rule);
+  border-radius:12px;
+  background:var(--odc-pane);
+  color:var(--odc-ink);
+  text-align:start;
+}
+main .odc-guide-media > div {
+  display:grid;
+  align-items:center;
+  min-width:0;
+  background:#060e1a;
+}
+main .odc-guide-media :is(img,video) {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  margin:0;
+  border:0;
+  border-radius:0;
+}
+main .odc-guide-media figcaption {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  margin:0;
+  padding:clamp(18px,2.2vw,32px);
+  font:500 15px/1.5 var(--odc-sans);
+  text-align:start;
+}
+main .odc-guide-media figcaption strong {
+  color:var(--odc-ink);
+  font:650 clamp(21px,2vw,28px)/1.14 var(--odc-sans);
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+main .odc-guide-media figcaption p {
+  margin:10px 0 4px;
+  color:var(--odc-soft);
+  font:inherit;
+  text-wrap:pretty;
+}
+main .odc-guide-media figcaption a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  color:var(--odc-on);
+  font:650 14px/1.35 var(--odc-sans);
+  text-decoration:none;
+}
+main .odc-guide-media figcaption a:hover {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+main .odc-guide-media a:focus-visible {outline:2px solid var(--odc-on);outline-offset:2px}
+main .odc-guide-media video:focus-visible {outline:3px solid #7de6ff;outline-offset:-4px}
+@media (max-width:760px) {
+  html body main figure.odc-guide-media {grid-template-columns:minmax(0,1fr)}
+  main .odc-guide-media figcaption {padding:20px 18px 10px}
+}

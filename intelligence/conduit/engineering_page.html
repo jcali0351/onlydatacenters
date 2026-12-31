@@ -6,8 +6,8 @@
 <link rel="canonical" href="@@CANONICAL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:description" content="@@DESCRIPTION@@"><meta property="og:url" content="@@CANONICAL@@"><meta property="og:image" content="@@CARD@@">
 <style>@media screen and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 @@HEAD@@
-<link rel="stylesheet" href="/static/css/odc-engineering.css?v=1">
-<script defer src="/static/js/odc-engineering.js?v=1"></script>
+<link rel="stylesheet" href="/static/css/odc-engineering.css?v=2">
+<script defer src="/static/js/odc-engineering.js?v=2"></script>
 </head>
 <body>
 @@BAR@@
@@ -45,6 +45,14 @@
 <p>Use the existing Matrix Workbench pins from compatible tools. This page reads them only when you click Capture. Nothing is pushed back to the Workbench, Studio, or a server.</p>
 <div class="en-actions"><button type="button" id="en-capture">Capture current Workbench pins</button><button type="button" class="en-secondary" id="en-remove" hidden>Remove snapshot</button><button type="button" id="en-apply" hidden>Apply compatible rack assumptions</button></div>
 <p id="en-context-status" role="status">No snapshot captured. Existing tool saves are untouched.</p><div id="en-context" class="en-context" hidden></div>
+</section>
+<section class="en-panel en-rack-share" aria-labelledby="en-rack-title"><div class="en-heading"><div><p class="en-kicker">02B / RACK STUDIO SHARE</p><h2 id="en-rack-title">Carry a rack study</h2></div><a href="/studio/rack.html" target="_blank" rel="noopener">Open Rack Studio &#8599;</a></div>
+<p>In Rack Studio choose Share and copy the project link. Paste the exact <code>https://odcmatrix.com/studio/rack.html#rack=…&amp;tab=…</code> URL or its raw v1 project token here. Only the layout and supported modeled load/thermal assumptions are extracted. Nothing is fetched or uploaded; the raw token is not saved.</p>
+<label for="en-rack-url">Rack Studio share link or token<textarea id="en-rack-url" rows="3" maxlength="12300" autocomplete="off" spellcheck="false" placeholder="Paste the exact Rack Studio share link here"></textarea></label>
+<div class="en-actions"><button type="button" id="en-rack-preview-btn">Validate &amp; preview</button></div>
+<p id="en-rack-status" role="status">No Rack Studio share captured. Existing project saves are untouched.</p>
+<div id="en-rack-preview" class="en-rack-card" hidden><h3>Review before capturing</h3><div id="en-rack-preview-summary"></div><div class="en-actions"><button type="button" id="en-rack-confirm">Keep snapshot in brief</button><button type="button" id="en-rack-cancel" class="en-secondary">Cancel</button></div></div>
+<div id="en-rack-study" class="en-rack-card" hidden><h3>Captured rack study</h3><div id="en-rack-summary"></div><div class="en-actions"><button type="button" id="en-rack-apply" hidden>Apply one-rack load assumptions</button><button type="button" id="en-rack-remove" class="en-secondary" hidden>Remove snapshot</button></div><p class="en-caption">Applying uses one rack, its modeled peak kW, and the equivalent all-load utilization (requested kW ÷ peak; distinct from the compute-load slider). Existing PUE and water-loop temperature rise are retained. You may adjust rack count after reviewing the inputs. Rack geometry and power topology are not transferred to Campus Builder; use its own native project format.</p></div>
 </section>
 <section class="en-panel" aria-labelledby="en-workflow-title"><div class="en-heading"><div><p class="en-kicker">03 / BUILD PATH</p><h2 id="en-workflow-title">Engineering workflow</h2></div><p id="en-progress" role="status">0 of 6 reviewed</p></div>
 <p>Mark a step when you have reviewed it. Each opens an actual ODC Matrix tool. This checklist records review only; it is neither technical certification nor evidence that a design is approved.</p>

@@ -91,10 +91,10 @@ export function createRagdolls({THREE,scene,near,fx,touch}){
   function shove(f,x,y,z,vx,vy,vz,wide=.12){const r=f.rag;r.still=0;for(const n in r.P){const p=r.P[n],w=Math.exp(-((p.x-x)**2+(p.y-y)**2+(p.z-z)**2)/(wide*r.scale));p.px-=vx*w*H;p.py-=vy*w*H;p.pz-=vz*w*H}}
   function blast(x,y,z,rad,pow){for(const f of all){const r=f.rag,m=mid(r),d=Math.hypot(m.x-x,m.y-y,m.z-z);if(d>rad*1.25)continue;r.still=0;const k=pow*(1-d/(rad*1.3));for(const n in r.P){const p=r.P[n],a=p.x-x,b=p.y-y+.5,c=p.z-z,l=Math.hypot(a,b,c)||1,q=k*R(.7,1.3)*H;p.px-=a/l*q;p.py-=(b/l+.55)*q;p.pz-=c/l*q}}}
   // The piece that comes off a raider is cut from the model itself, in the pose it had at that instant.
-  const cuts=new Map();
+  const cuts=new WeakMap();
   function piece(f,limb){
-    let src=null;f.body.traverse(o=>{if(o.isSkinnedMesh&&!src)src=o});if(!src)return null;const g=src.geometry,B=src.skeleton.bones,key=limb;let list=cuts.get(key);
-    if(!list){const own=B.map(b=>OWNER[BONES[b.name.replace(/^mixamorig[:_]?/,"")]]===limb),si=g.attributes.skinIndex,sw=g.attributes.skinWeight,mine=i=>{let n=0;for(const k of["getX","getY","getZ","getW"])if(own[si[k](i)])n+=sw[k](i);return n>.5};list=[];const I=g.index;for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2);if(mine(a)+mine(b)+mine(c)>=2)list.push(a,b,c)}cuts.set(key,list)}
+    let src=null;f.body.traverse(o=>{if(o.isSkinnedMesh&&!src)src=o});if(!src)return null;const g=src.geometry,B=src.skeleton.bones,kept=cuts.get(g)||{};cuts.set(g,kept);let list=kept[limb];
+    if(!list){const own=B.map(b=>OWNER[BONES[b.name.replace(/^mixamorig[:_]?/,"")]]===limb),si=g.attributes.skinIndex,sw=g.attributes.skinWeight,mine=i=>{let n=0;for(const k of["getX","getY","getZ","getW"])if(own[si[k](i)])n+=sw[k](i);return n>.5};list=[];const I=g.index;for(let t=0;t<I.count;t+=3){const a=I.getX(t),b=I.getX(t+1),c=I.getX(t+2);if(mine(a)+mine(b)+mine(c)>=2)list.push(a,b,c)}kept[limb]=list}
     f.body.updateWorldMatrix(true,true);const at=V().setFromMatrixPosition(f.bones[{armL:"LeftArm",armR:"RightArm",legL:"LeftUpLeg",legR:"RightUpLeg",head:"Head"}[limb]].matrixWorld),pos=[],uv=[],done=new Map(),idx=[];
     for(const i of list){if(!done.has(i)){a3.fromBufferAttribute(g.attributes.position,i);src.applyBoneTransform(i,a3);a3.applyMatrix4(src.matrixWorld).sub(at);done.set(i,pos.length/3);pos.push(a3.x,a3.y,a3.z);uv.push(g.attributes.uv.getX(i),g.attributes.uv.getY(i))}idx.push(done.get(i))}
     const n=new THREE.BufferGeometry();n.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));n.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));n.setIndex(idx);n.computeVertexNormals();

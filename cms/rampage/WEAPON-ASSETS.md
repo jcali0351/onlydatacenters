@@ -21,3 +21,12 @@ John made and supplied the ten weapon-related models and the explosion on Meshy 
 | `town-door`, `town-window`, `town-porch`, `town-light` | front door, shuttered window, porch steps, street light (John's Meshy models) | 900, 4,032, 3,610, 1,200 | fitted to the houses and streets in `townSkin` and `prop("lamp")`; each belongs to a wall or pole and goes with it |
 | `site-generator`, `site-barrier` | diesel generator, concrete barrier (Meshy) | 6,000, 1,200 | campaign power and barrier |
 | `gun-m4-lite`, `gun-m240-lite` | M4, M240 | 6,000, 5,000 | held by agents and the marksman robot |
+| `town-window-far` | boxes with a picture of the window | 90 | the window beyond 15 m (8 m on a phone) |
+| `foe-agent-a`, `foe-agent-b`, `foe-wasteland`, `foe-pyro` | federal agents, wasteland raider, pyro (Meshy) | 7,000 each | enemies, on the soldier's skeleton; `tools/rig_enemy.py` |
+| `bot-riot`, `bot-scrap` | riot robot, scrap robot (Meshy) | 12,570, 20,456 | cut into ten limbs by `tools/robot_limbs.py`; the shield stops nine tenths of a hit |
+| `car-suv` | black SUV (Meshy) | 8,184 | drawn over three parked cars (one on a phone) |
+| `near-*` | the six townspeople's originals | 18,000 each | drawn for the nearest seven people within 13 m (three within 7.5 m on a phone); `tools/near_townspeople.py` |
+| `hands` | made in code, `tools/make_hands.py` | 16,000 | gloved hands and sleeves; `hold` in the weapon table says where they go |
+| `gun-flame-lite` | flame projector | 3,500 | held by the pyro |
+
+Townspeople and the sign-holding crowd still cannot be hurt. Rioters are a separate enemy: masked, armed with fire bottles, and they attack.

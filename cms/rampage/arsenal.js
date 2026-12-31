@@ -2,19 +2,20 @@
 // Every number here is an arcade setting chosen for play, in game units. None of it describes a real weapon.
 //   vel, drop   how fast shots cross the town and how much they sag      pen    how many things a shot can pass through
 //   brk         damage to walls                                         push   how hard a body is thrown
+//   hold        where the right hand and the left hand sit on the model, x and height; "fist" and "cup" are other left-hand grips
 //   cut         how readily it takes a limb off                         kick   climb, wander and shove per shot
-// Model: len metres, grip and bore in the model's own units (it lies along x, muzzle at -0.95), eye is its sight height.
+// Model: len metres, grip and bore in the model's own units (it lies along x, muzzle at -0.95; flip for one modelled the other way round, grip then counted from its own muzzle end), eye is its sight height.
 export const GUNS=[
-  {name:"M4 carbine",file:"gun-m4",len:.86,grip:[.36,-.06],bore:.17,eye:.335,port:.13,cd:.076,dmg:21,spread:.006,bloom:.0024,kick:[.0062,.0036,.055],mag:30,re:1.7,auto:true,vel:250,drop:5,pen:1,brk:.38,push:3.4,cut:1,tracer:4,flash:[.3,0],shell:[.045,.0062],hot:.03,smoke:.5,snd:[1,1,.26],zoom:44},
-  {name:"AK-47",file:"gun-ak47",len:.9,grip:[.33,-.06],bore:.165,eye:.31,port:.16,cd:.098,dmg:29,spread:.009,bloom:.0042,kick:[.0105,.006,.075],mag:30,re:1.9,auto:true,vel:215,drop:6,pen:2,brk:.55,push:4.4,cut:1.35,tracer:5,flash:[.36,0],shell:[.04,.0066],hot:.036,smoke:.8,snd:[.82,1.25,.3],zoom:46},
-  {name:"MP5",file:"gun-mp5",len:.68,grip:[.36,-.06],bore:.33,eye:.5,port:.1,cd:.068,dmg:15,spread:.011,bloom:.0013,kick:[.0045,.003,.034],mag:30,re:1.5,auto:true,vel:150,drop:7,pen:0,brk:.2,push:2.6,cut:.7,tracer:0,flash:[.2,0],shell:[.024,.0058],hot:.022,smoke:.3,snd:[1.35,.7,.2],zoom:48,move:1.12},
-  {name:"Desert Eagle",file:"gun-deagle",len:.3,grip:[.55,-.12],bore:.46,eye:.63,port:.35,cd:.27,dmg:78,spread:.006,bloom:.017,kick:[.05,.012,.15],mag:7,re:1.35,vel:190,drop:6,pen:2,brk:1.4,push:9,cut:2.6,tracer:0,flash:[.27,1],shell:[.034,.0082],hot:.07,smoke:1.6,snd:[.7,1.8,.42],zoom:48,move:1.1,at:[.17,-.17,-.52]},
-  {name:"Shotgun",file:"gun-shotgun",old:.82,cd:.72,dmg:16,n:9,spread:.04,kick:[.04,.01,.16],mag:8,re:2,vel:140,drop:8,pen:0,brk:.9,push:3.6,cut:1.15,tracer:0,flash:[.32,1],shell:[.062,.011,0xa3241c],hot:.08,smoke:1.8,snd:[.6,2,.5],zoom:52},
-  {name:"M249 SAW",file:"gun-m249",len:1.06,grip:[.36,-.06],bore:.155,eye:.33,port:.1,cd:.066,dmg:24,spread:.009,bloom:.0009,kick:[.0036,.005,.05],mag:150,re:4.2,auto:true,vel:250,drop:5,pen:1,brk:.42,push:3.6,cut:1.1,tracer:3,flash:[.36,0],shell:[.045,.0062],hot:.016,smoke:.8,snd:[.92,1.1,.27],zoom:52,move:.84,at:[.24,-.25,-.4]},
-  {name:"M240",file:"gun-m240",len:1.24,grip:[.42,-.04],bore:.22,eye:.36,port:.1,cd:.092,dmg:36,spread:.01,bloom:.0016,kick:[.006,.006,.075],mag:100,re:4.6,auto:true,vel:260,drop:5,pen:3,brk:.8,push:5.6,cut:1.7,tracer:3,flash:[.44,0],shell:[.052,.0076],hot:.022,smoke:1,snd:[.74,1.5,.33],zoom:52,move:.76,at:[.25,-.26,-.4]},
-  {name:"M2 .50 cal",file:"gun-m2",len:1.66,grip:[.78,.12],bore:.205,eye:.33,port:.4,cd:.125,dmg:115,spread:.007,bloom:.003,kick:[.0125,.0085,.11],mag:100,re:5.2,auto:true,vel:300,drop:4,pen:5,brk:3.6,push:14,cut:9,tracer:2,flash:[.5,1],shell:[.1,.0125],hot:.03,smoke:1.8,snd:[.5,2.6,.5],zoom:50,move:.42,at:[.0,-.3,-.42],aim:[0,-.02]},
-  {name:"SMAW launcher",file:"gun-smaw",len:1.36,grip:[.5,-.06],bore:.075,eye:.3,rocket:true,cd:1.1,mag:4,re:2.8,kick:[.03,.012,.2],smoke:4,snd:[.5,2,.5],zoom:40,move:.82,at:[.3,-.25,-.52],radius:6.6},
-  {name:"Flamethrower",file:"gun-flame",len:1.5,grip:[-.12,.04],bore:.235,eye:.3,flame:true,auto:true,cd:.045,mag:180,re:3.4,kick:[0,.0008,.012],zoom:58,move:.9,at:[.24,-.26,-.5]}
+  {name:"M4 carbine",file:"gun-m4",hold:[[.345,.02],[-.36,.165]],len:.86,grip:[.36,-.06],bore:.17,eye:.335,port:.13,cd:.076,dmg:21,spread:.006,bloom:.0024,kick:[.0062,.0036,.055],mag:30,re:1.7,auto:true,vel:250,drop:5,pen:1,brk:.38,push:3.4,cut:1,tracer:4,flash:[.3,0],shell:[.045,.0062],hot:.03,smoke:.5,snd:[1,1,.26],zoom:44},
+  {name:"AK-47",file:"gun-ak47",hold:[[.33,.085],[-.3,.165]],len:.9,grip:[.33,-.06],bore:.165,eye:.31,port:.16,cd:.098,dmg:29,spread:.009,bloom:.0042,kick:[.0105,.006,.075],mag:30,re:1.9,auto:true,vel:215,drop:6,pen:2,brk:.55,push:4.4,cut:1.35,tracer:5,flash:[.36,0],shell:[.04,.0066],hot:.036,smoke:.8,snd:[.82,1.25,.3],zoom:46},
+  {name:"MP5",file:"gun-mp5",hold:[[.33,.06],[-.5,.27]],len:.68,grip:[.36,-.06],bore:.33,eye:.5,port:.1,cd:.068,dmg:15,spread:.011,bloom:.0013,kick:[.0045,.003,.034],mag:30,re:1.5,auto:true,vel:150,drop:7,pen:0,brk:.2,push:2.6,cut:.7,tracer:0,flash:[.2,0],shell:[.024,.0058],hot:.022,smoke:.3,snd:[1.35,.7,.2],zoom:48,move:1.12},
+  {name:"Desert Eagle",file:"gun-deagle",hold:[[.55,.17],[.5,.05,"cup"]],len:.3,grip:[.55,-.12],bore:.46,eye:.63,port:.35,cd:.27,dmg:78,spread:.006,bloom:.017,kick:[.05,.012,.15],mag:7,re:1.35,vel:190,drop:6,pen:2,brk:1.4,push:9,cut:2.6,tracer:0,flash:[.27,1],shell:[.034,.0082],hot:.07,smoke:1.6,snd:[.7,1.8,.42],zoom:48,move:1.1,at:[.17,-.17,-.52]},
+  {name:"Shotgun",file:"gun-shotgun",hold:[[0,-.015],[-.44,-.005]],old:.82,cd:.72,dmg:16,n:9,spread:.04,kick:[.04,.01,.16],mag:8,re:2,vel:140,drop:8,pen:0,brk:.9,push:3.6,cut:1.15,tracer:0,flash:[.32,1],shell:[.062,.011,0xa3241c],hot:.08,smoke:1.8,snd:[.6,2,.5],zoom:52},
+  {name:"M249 SAW",file:"gun-m249",hold:[[.365,.01],[-.28,.1]],len:1.06,grip:[.36,-.06],bore:.155,eye:.33,port:.1,cd:.066,dmg:24,spread:.009,bloom:.0009,kick:[.0036,.005,.05],mag:150,re:4.2,auto:true,vel:250,drop:5,pen:1,brk:.42,push:3.6,cut:1.1,tracer:3,flash:[.36,0],shell:[.045,.0062],hot:.016,smoke:.8,snd:[.92,1.1,.27],zoom:52,move:.84,at:[.24,-.25,-.4]},
+  {name:"M240",file:"gun-m240",hold:[[.42,.06],[-.4,.19]],len:1.24,grip:[.42,-.04],bore:.22,eye:.36,port:.1,cd:.092,dmg:36,spread:.01,bloom:.0016,kick:[.006,.006,.075],mag:100,re:4.6,auto:true,vel:260,drop:5,pen:3,brk:.8,push:5.6,cut:1.7,tracer:3,flash:[.44,0],shell:[.052,.0076],hot:.022,smoke:1,snd:[.74,1.5,.33],zoom:52,move:.76,at:[.25,-.26,-.4]},
+  {name:"M2 .50 cal",file:"gun-m2",hold:[[.88,.29],[.88,.29,"fist"]],len:1.66,grip:[.78,.12],bore:.205,eye:.33,port:.4,cd:.125,dmg:115,spread:.007,bloom:.003,kick:[.0125,.0085,.11],mag:100,re:5.2,auto:true,vel:300,drop:4,pen:5,brk:3.6,push:14,cut:9,tracer:2,flash:[.5,1],shell:[.1,.0125],hot:.03,smoke:1.8,snd:[.5,2.6,.5],zoom:50,move:.42,at:[.0,-.3,-.42],aim:[0,-.02]},
+  {name:"SMAW launcher",file:"gun-smaw",hold:[[-.58,0],[-.29,-.06,"fist"]],flip:true,len:1.36,grip:[-.6,-.12],bore:.1,eye:.4,rocket:true,cd:1.1,mag:4,re:2.8,kick:[.03,.012,.2],smoke:4,snd:[.5,2,.5],zoom:40,move:.82,at:[.27,-.24,-.62],radius:6.6},
+  {name:"Flamethrower",file:"gun-flame",hold:[[-.09,.09],[-.55,.235]],len:1.5,grip:[-.12,.04],bore:.235,eye:.3,flame:true,auto:true,cd:.045,mag:180,re:3.4,kick:[0,.0008,.012],zoom:58,move:.9,at:[.24,-.26,-.5]}
 ];
 export const HEAVY=new Set(["gun-m249","gun-m240","gun-m2"]);
 
@@ -105,7 +106,7 @@ export function createArsenal({THREE,scene,cam,hand,touch,still,clockR,puff,spar
   const loaded=new Map();
   function place(g,node){ // stands the model in the hand: muzzle forward, grip at the hand's own origin
     if(g.old){node.scale.setScalar(g.old);g.tip=V(0,.03,-.85);g.portAt=V(.05,.05,-.2);g.sight=.075;return node}
-    const s=g.len/1.9,o=new THREE.Group();node.scale.setScalar(s);node.rotation.y=-Math.PI/2;node.position.set(0,-g.grip[1]*s,-g.grip[0]*s);
+    const s=g.len/1.9,o=new THREE.Group();node.scale.setScalar(s);node.rotation.y=g.flip?Math.PI/2:-Math.PI/2;node.position.set(0,-g.grip[1]*s,-g.grip[0]*s);
     if(g.file==="gun-flame")node.position.x=-.19*s; // this one was modelled off its centre line
     o.add(node);g.tip=V(0,(g.bore-g.grip[1])*s,(-.95-g.grip[0])*s);if(g.port!==undefined)g.portAt=V(.025,(g.bore-g.grip[1])*s,(g.port-g.grip[0])*s);g.sight=(g.eye-g.grip[1])*s;
     g.glow={value:0};node.traverse(m=>{if(!m.isMesh)return;m.castShadow=false;m.frustumCulled=false;const a=m.material;a.envMapIntensity=.95;a.metalness=.62;a.roughness=1.25;if(a.normalScale)a.normalScale.set(.7,.7);if(!g.hot)return;m.geometry.computeBoundingBox();const mw=new THREE.Matrix4();m.updateWorldMatrix(true,false);mw.copy(node.matrixWorld).invert().multiply(m.matrixWorld);
@@ -142,7 +143,24 @@ export function createArsenal({THREE,scene,cam,hand,touch,still,clockR,puff,spar
     if(g&&hand.visible&&g.tip&&g.heat>.28&&!firing&&Math.random()<dt*26*g.heat){hand.updateWorldMatrix(true,false);pt.copy(g.tip);hand.localToWorld(pt);puff(pt.x,pt.y,pt.z,R(-.06,.06),R(.35,.6),R(-.06,.06),.025,.22,R(.7,1.3),0xc9c4bc,.2)}
     if(g?.flame&&hand.visible&&g.tip&&Math.random()<dt*40){hand.updateWorldMatrix(true,false);pt.copy(g.tip);pt.y-=.03;hand.localToWorld(pt);puff(pt.x,pt.y,pt.z,0,.35,0,.045,-.05,.12,pick([0x6fb4ff,0xffb04a]),.8,1)}
   }
-  return{GUNS,loaded,place,setCore,flashAt,backblast,shot,spray,ignite,step,blast,hole,bang,roar,shots,jets,fires,light,get muzzle(){return mz},
+  // ------------------------------------------------------------ your own hands: one pair for every weapon, moved to where that weapon is held
+  const mitts=new THREE.Group();mitts.visible=false;hand.add(mitts);let hr=null,hl=null,hf=null,held=null;
+  function setHands(root){
+    const cloth=m=>{const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:0,envMapIntensity:.55});mat.onBeforeCompile=q=>{q.vertexShader="varying vec3 hp;varying float hk;\n"+q.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nhp=position*HS;hk=color.a;");q.fragmentShader="varying vec3 hp;varying float hk;\n"+q.fragmentShader.replace("#include <color_fragment>",`diffuseColor.rgb*=vColor.rgb;
+      {float far=smoothstep(.9,.35,length(vViewPosition));vec3 w=hp*(hk>.5?950.:1500.);float weave=hk>.5?sin(w.x+w.z*.35)*sin(w.y+w.z*.35):sin(w.x*.7)*sin(w.y*.7)*sin(w.z*.7);diffuseColor.rgb*=1.+weave*.16*far;}`).replace("#include <roughnessmap_fragment>","float roughnessFactor=hk>.5?.93:.68;")};mat.defines={...mat.defines,HS:m.toFixed(6)};mat.customProgramCacheKey=()=>"cloth"+m;return mat};
+    root.updateMatrixWorld(true);const get=n=>{let m;root.getObjectByName(n).traverse(o=>{if(o.isMesh&&!m)m=o});const o=new THREE.Mesh(m.geometry,cloth(m.matrixWorld.getMaxScaleOnAxis()));o.applyMatrix4(m.matrixWorld);o.frustumCulled=false;const g=new THREE.Group();g.add(o);mitts.add(g);return[g,m]};
+    let m;[hr,m]=get("handR");[hl]=get("handL");hf=hr.clone();hf.scale.x=-1;mitts.add(hf);held=null}
+  function grasp(g,rel=0,bare=false){ // rel 0..1: how far into a reload
+    mitts.visible=!!(hr&&g.node&&g.hold&&!bare);if(!mitts.visible)return;
+    const s=g.old||g.len/1.9,o=g.old?[0,0]:g.grip,at=(p)=>[(p[1]-o[1])*s,(p[0]-o[0])*s];const[R0,L0]=g.hold,[ry,rz]=at(R0),[ly,lz]=at(L0),k=L0[2],spade=g.file==="gun-m2";
+    if(held!==g){held=g;hl.visible=!k;hf.visible=!!k}
+    hr.position.set(spade?.085:0,ry,rz);hr.rotation.set(0,0,0);
+    const dip=Math.sin(Math.PI*Math.min(1,rel*1.05)),pull=dip*(k==="fist"?.05:.22);
+    if(k==="fist"){hf.rotation.set(0,0,0);hf.position.set(spade?-.085:0,ly-pull,lz+pull*.4)}
+    else if(k==="cup"){hf.position.set(-.012-pull*.3,ly-.016-pull,lz-.014+pull*.5);hf.rotation.set(-.08,-.12,.06)}
+    else{hl.position.set(-pull*.2,ly-pull,lz+pull*.9);hl.rotation.set(-dip*.35,0,dip*.2)}
+  }
+  return{GUNS,loaded,place,setHands,grasp,setCore,flashAt,backblast,shot,spray,ignite,step,blast,hole,bang,roar,shots,jets,fires,light,get muzzle(){return mz},
     clear(){shots.length=jets.length=fires.length=0;brass.fill(null);marks.fill(null);cases.count=holes.count=0;if(core)for(const m of core)m.visible=false;for(const w of waves)w.t=9,w.m.visible=w.b.visible=false;fl.visible=false;for(const g of GUNS){g.heat=0;if(g.glow)g.glow.value=0}}};
 }
 // The launcher's round was modelled at an angle. This finds its long axis and lays it along +z, nose first.

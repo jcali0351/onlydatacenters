@@ -1,0 +1,256 @@
+/* Without scripts the original direct-child title becomes nested in
+   cg-title. Match the native .band > .wrap > h1 typography there. */
+@media (scripting:none) {
+  html body main .cg-title > h1 {
+    font:700 clamp(2rem,3.5vw,3.4rem)/1.09 Inter,sans-serif;
+    letter-spacing:-.045em;margin-bottom:.42em;
+  }
+}
+/* Match the lead and credit line breaks while Source Sans 3 loads. The
+   fallback uses installed faces only and does not request another font. */
+@font-face {
+  font-family:"Chip text fallback";
+  src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");
+  size-adjust:93%;ascent-override:110.1%;descent-override:43%;line-gap-override:0%;
+}
+main .cg-title + .dc-lead,main .cg-title + .dc-lead + .dc-photos figcaption {
+  font-family:"Source Sans 3","Chip text fallback",system-ui,"Segoe UI",Arial,sans-serif;
+}
+/* Chips only. Match the article banner before the shared renderer moves
+   the existing heading. Once mounted, the native rules have sole control. */
+.cg-title {display:contents}
+.cg-pending {display:none}
+@media screen and (scripting:enabled) {
+  .cg-title:has(>h1) {
+    box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;
+    justify-content:center;gap:14px;min-height:clamp(186px,18vw,286px);
+    margin:0 0 clamp(28px,3vw,48px);padding:clamp(28px,3vw,48px);
+    background:#061528;border:1px solid #28455d;border-radius:10px;
+  }
+  main .cg-title > :is(.dc-kicker,h1) {
+    box-sizing:border-box;width:59%;max-width:none;margin:0;padding:0;border:none;
+  }
+  main .cg-title > h1 {
+    color:#f7fbff!important;font:650 clamp(34px,3.55vw,56px)/1.12 var(--odc-sans);
+    letter-spacing:-.045em;overflow-wrap:anywhere;text-transform:none;
+  }
+  main .cg-title > .dc-kicker {
+    display:flex;align-items:center;gap:10px;color:#81e6ff!important;
+    font:600 12px/1.4 var(--odc-mono);letter-spacing:.085em;text-transform:uppercase;
+  }
+  main .cg-title > .dc-kicker::before {
+    content:"";display:block;flex:0 0 24px;height:1px;margin:0;background:currentColor;
+  }
+  /* Only the pending state has a box. The native two-photo figure replaces
+     this adjacent-sibling match immediately, including its caption space. */
+  .cg-title + .dc-lead + .cg-pending {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.9rem;margin:1.3rem 0 1.8rem;--cg-credit:4.6rem;
+  }
+  /* The fallback reuses two existing drawings. It has no timeout and
+     still works if the feed and the gallery script both fail. */
+  .cg-pending > div {
+    display:grid;grid-template-rows:auto minmax(var(--cg-credit),auto);
+    align-content:start;min-width:0;
+  }
+  .cg-pending > div::before {
+    content:"";aspect-ratio:3/2;width:100%;border-radius:12px;
+    background:#0d2034 center/contain no-repeat;
+  }
+  .cg-pending > div:first-child::before {
+    background-image:url("/static/chips/nvidia-h100-pcie-25f0f95a-bc25598893.svg");
+  }
+  .cg-pending > div:last-child::before {
+    background-image:url("/static/chips/google-tpu-v4-46526342-07eb3e1008.svg");
+  }
+  .cg-pending span {
+    display:block;padding-top:.9rem;font:600 .88rem/1.45 var(--odc-sans);
+  }
+  .cg-pending small {display:block;font-size:.74rem;font-weight:400}
+}
+@media screen and (scripting:enabled) and (max-width:840px) {
+  .cg-title:has(>h1) {padding:20px;min-height:166px;gap:8px}
+  main .cg-title > :is(.dc-kicker,h1) {width:68%}
+}
+@media screen and (scripting:enabled) and (max-width:920px) {
+  .cg-title + .dc-lead + .cg-pending {--cg-credit:5.65rem}
+}
+@media screen and (scripting:enabled) and (max-width:700px) {
+  .cg-title + .dc-lead + .cg-pending {grid-template-columns:1fr;--cg-credit:4.6rem}
+  .cg-pending > div:first-child {--cg-credit:3.55rem}
+}
+@media screen and (scripting:enabled) and (max-width:480px) {
+  .cg-title + .dc-lead + .cg-pending {--cg-credit:5.65rem}
+  .cg-pending > div:first-child {--cg-credit:4.8rem}
+}
+@media screen and (scripting:enabled) and (max-width:600px) {
+  .cg-title:has(>h1) {min-height:190px;justify-content:flex-end;gap:10px;border-radius:8px}
+  main .cg-title > :is(.dc-kicker,h1) {width:calc(100% - 42px)}
+  main .cg-title > h1 {font-size:clamp(28px,7.3vw,36px)}
+  main .cg-title > .dc-kicker {font-size:11px}
+}
+
+/* The chip catalog lives inside the existing page wrap. */
+#chip-gallery {
+  --cg-bg:#0d2034; --cg-panel:#122b43; --cg-line:#2b4c66; --cg-ink:#eff8ff;
+  --cg-muted:#adc6da; --cg-blue:#63dfff; --cg-fill:#00c7f6;
+  margin:clamp(24px,4vw,58px) auto; max-width:100%; color:var(--cg-ink);
+}
+[data-theme="light"] #chip-gallery {
+  --cg-bg:#fff; --cg-panel:#eaf3f8; --cg-line:#aec6d4; --cg-ink:#071c30;
+  --cg-muted:#405a71; --cg-blue:#005b74;
+}
+#chip-gallery [hidden],#chip-gallery dialog:not([open]) {display:none!important}
+#chip-gallery :is(p,output) {color:var(--cg-muted);line-height:1.55;font-size:.96rem;max-width:82ch;margin:.5rem 0}
+#chip-gallery :is(a,summary) {color:var(--cg-blue)}
+#chip-gallery :is(label,button,select,input) {font:inherit;font-size:.92rem;color:inherit}
+#chip-gallery :is(button,select,input) {box-sizing:border-box;min-width:0;min-height:44px;border:1px solid var(--cg-line);border-radius:6px;background:var(--cg-bg);padding:0 12px;margin:0}
+#chip-gallery :is(button,select,summary) {cursor:pointer}
+#chip-gallery input::placeholder {color:var(--cg-muted);opacity:1}
+#chip-gallery button {width:auto;font-weight:650;color:var(--cg-blue)}
+#chip-gallery button:is(:hover,[aria-pressed=true]) {background:var(--cg-fill);color:#07111f;border-color:var(--cg-fill)}
+#chip-gallery :focus-visible {outline:3px solid var(--cg-blue);outline-offset:3px}
+#chip-gallery :is(.cg-tools,.cg-match,.cg-head,.cg-legend) {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#chip-gallery :is(.cg-head,.cg-match) {justify-content:space-between}
+#chip-gallery h2 {color:inherit;margin:0;line-height:1.1;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em}
+#chip-gallery .cg-head span,.cg-spec small,.cg-art span {font:700 .78rem/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--cg-blue)}
+.cg-trend {margin:20px 0;padding:0 16px;background:var(--cg-bg);border:1px solid var(--cg-line);border-radius:9px}
+#chip-gallery .cg-trend summary {font-weight:650;min-height:48px;line-height:1.5;padding:12px 0;box-sizing:border-box}
+.cg-trend summary small {color:var(--cg-muted);margin-left:10px;font-weight:500}
+.cg-plot {overflow:auto;border-radius:6px;background:#091a2c}
+.cg-plot svg {display:block;width:100%;min-width:640px;fill:#c9e3f4;font:15px ui-monospace,monospace}
+.cg-plot circle {stroke:#07111f;stroke-width:.9}
+.cg-plot circle:hover {stroke:white;stroke-width:3}
+.cg-legend {margin-top:12px;font-size:.86rem}
+#chip-gallery .cg-tip {min-height:3.1em}
+#chip-gallery .cg-tools {display:grid;grid-template-columns:minmax(175px,1fr) minmax(155px,.75fr) minmax(155px,.55fr) 46px auto;gap:10px;align-items:end}
+#chip-gallery .cg-tools label {display:grid;gap:5px;font-size:.84rem;font-weight:650;min-width:0}
+#chip-gallery .cg-tools :is(input,select) {width:100%;font-weight:450}
+#chip-gallery #cg-order {font-size:21px}
+#chip-gallery #cg-switch {border-color:var(--cg-blue)}
+#chip-gallery .cg-match {margin:5px 0 12px;gap:0}
+#chip-gallery .cg-match button {border-color:transparent;background:none}
+#chip-gallery .cg-match button:hover {text-decoration:underline;color:var(--cg-blue)}
+#chip-gallery table {border-spacing:0;width:100%;margin:0;line-height:1.35;border:0;background:none}
+#chip-gallery :is(td,th) {text-align:left;background:none;border:0;padding:0;white-space:normal;color:inherit}
+#chip-gallery tbody tr {scroll-margin:135px 0 105px;background:var(--cg-bg)}
+#chip-gallery :is(strong,.odc-system-link) {display:block;overflow-wrap:anywhere}
+#chip-gallery strong {font-size:clamp(1rem,1.36vw,1.23rem);color:var(--cg-ink);letter-spacing:-.019em;line-height:1.28}
+#chip-gallery strong a {color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px}
+#chip-gallery strong a:hover {color:var(--cg-blue);text-decoration:underline}
+#chip-gallery .odc-system-link {font-size:.85rem;display:inline-flex;align-items:center;min-height:44px;margin:0}
+#chip-gallery td b {font-size:.9rem;line-height:1.45;font-weight:600;font-variant-numeric:tabular-nums}
+.cg-art,.cg-stage {
+  position:relative;isolation:isolate;overflow:hidden;color:#c8ecff;
+  background-color:#081a30;
+  background-image:linear-gradient(#63b5ff10 1px,transparent 1px),linear-gradient(90deg,#63b5ff10 1px,transparent 1px),radial-gradient(ellipse at 50% 48%,#194260,#08182b 78%);
+  background-size:23px 23px,23px 23px,100% 100%;
+}
+#chip-gallery .cg-art {display:block;text-decoration:none;cursor:zoom-in;outline-offset:-4px;outline-color:#6be3ff}
+#chip-gallery .cg-art img {width:100%;height:auto;display:block;aspect-ratio:5/3;object-fit:contain;border:0;margin:0}
+#chip-gallery .cg-art span {position:absolute;inset:12px auto auto 14px;font-size:.68rem;color:#8de6ff}
+.cg-art i {position:absolute;right:12px;bottom:12px;border:1px solid #5c809d;border-radius:50%;width:26px;height:26px;background:#061427}
+.cg-art i:before,.cg-art i:after {content:"";position:absolute;width:12px;height:1.5px;background:#b1ebff;left:6px;top:11px}
+.cg-art i:after {transform:rotate(90deg)}
+#chip-gallery:not(.cg-compare) :is(table,tbody) {display:grid;min-width:0}
+#chip-gallery:not(.cg-compare) thead {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;visibility:hidden}
+#chip-gallery:not(.cg-compare) tbody {gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,288px),1fr))}
+#chip-gallery:not(.cg-compare) tbody tr {display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;border:1px solid var(--cg-line);border-radius:12px;overflow:hidden;position:relative;min-width:0}
+#chip-gallery:not(.cg-compare) tbody tr:is(:hover,:focus-within) {border-color:var(--cg-blue)}
+#chip-gallery:not(.cg-compare) tbody th {grid-column:1/-1;display:contents}
+#chip-gallery:not(.cg-compare) .cg-art {grid-column:1/-1;grid-row:1;border-bottom:1px solid var(--cg-line)}
+#chip-gallery:not(.cg-compare) .cg-maker {grid-column:1/-1;grid-row:2;color:var(--cg-blue);padding:14px 16px 0;font-size:.82rem;font-weight:660;overflow-wrap:anywhere}
+#chip-gallery:not(.cg-compare) strong {grid-column:1/-1;grid-row:3;display:flex;align-items:center;min-height:46px;padding:3px 16px 12px;box-sizing:content-box}
+#chip-gallery:not(.cg-compare) .odc-system-link {grid-column:1/-1;grid-row:8;padding:0 16px;border-top:1px solid var(--cg-line)}
+#chip-gallery:not(.cg-compare) td[data-field] {padding:10px 8px 12px 16px;border-top:1px solid var(--cg-line);overflow-wrap:anywhere}
+#chip-gallery td span {display:block;color:var(--cg-muted);font-size:.76rem;font-weight:500}
+#chip-gallery.cg-active:not(.cg-compare) td:is([data-field=price],[data-field=nm],[data-field=tdp],[data-field=fp8]) {display:none}
+#chip-gallery.cg-active:not(.cg-compare) .odc-system-link {grid-row:6}
+#chip-gallery.cg-compare .cg-scroll {overflow:auto;max-height:65vh;border:1px solid var(--cg-line);border-radius:10px}
+#chip-gallery.cg-compare :is(td,th) {padding:9px;border-bottom:1px solid var(--cg-line);min-width:89px;vertical-align:middle;font-size:.86rem}
+#chip-gallery.cg-compare th:first-child {min-width:225px}
+#chip-gallery.cg-compare thead {position:sticky;z-index:2;top:0;background:var(--cg-panel)}
+#chip-gallery.cg-compare th button {border:none;color:var(--cg-blue);background:transparent;text-align:left;padding:2px}
+#chip-gallery.cg-compare th button:hover {text-decoration:underline}
+#chip-gallery.cg-compare [aria-sort=ascending] button:after {content:" ↑"}
+#chip-gallery.cg-compare [aria-sort=descending] button:after {content:" ↓"}
+#chip-gallery.cg-compare :is(td span,.cg-art span,.cg-art i) {display:none}
+#chip-gallery.cg-compare .cg-art {width:82px;float:left;border-radius:6px;margin:0 8px 3px 0}
+#chip-gallery.cg-compare strong {font-size:.92rem}
+#chip-gallery .cg-notes {margin:26px 0 40px}
+#chip-gallery #cg-dialog {background:var(--cg-bg);color:var(--cg-ink);border:1px solid var(--cg-line);border-radius:15px;padding:0;width:min(92vw,980px);max-width:none;max-height:88dvh;overscroll-behavior:contain;margin:auto}
+#cg-dialog::backdrop {background:#020914dc}
+#cg-dialog[open] {display:grid;grid-template-columns:1.35fr 1fr}
+#cg-dialog form {height:0;grid-area:1/1/1/-1;z-index:2;position:sticky;top:8px;justify-self:end;margin:0 8px}
+#chip-gallery #cg-dialog form button {font-size:1.6rem;min-width:44px}
+.cg-stage {grid-area:1/1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:10px 0 16px}
+.cg-stage svg {display:block;width:100%;max-height:56vh}
+#cg-dialog:not(.cg-open) :is(.cg-callouts,.cg-stage path) {opacity:0}
+.cg-callouts {font:650 16px ui-monospace,monospace}
+#chip-gallery #cg-layers {background:var(--cg-fill);color:#07111f;border-color:#31dfff;min-width:170px}
+#chip-gallery #cg-layers:hover {background:#91ebff}
+#chip-gallery #cg-layers:focus-visible {outline-color:#c3faff}
+#chip-gallery .cg-spec h3 {overflow-wrap:anywhere}
+#chip-gallery .cg-spec {overflow-wrap:anywhere}
+#chip-gallery :is(a,button,select,input,summary) {scroll-margin:138px 0 140px}
+#chip-gallery .cg-art {scroll-margin:130px 0 140px}
+#chip-gallery .cg-scroll {max-width:100%}
+.cg-open .cg-stage use:nth-of-type(1) {transform:translateY(56px)}
+.cg-open .cg-stage use:nth-of-type(2) {transform:translateY(-14px)}
+.cg-open .cg-stage use:nth-of-type(3) {transform:translateY(-97px)}
+#chip-gallery .cg-spec {grid-area:1/2;padding:38px 24px 18px;min-width:0}
+#chip-gallery .cg-spec h3 {margin:10px 0 4px;line-height:1.12;color:inherit;font-size:1.75rem}
+.cg-spec dl {margin:16px 0;display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem}
+.cg-spec :is(dt,dd) {padding:7px 0;margin:0;border-bottom:1px solid var(--cg-line)}
+.cg-spec dt {color:var(--cg-muted)}
+.cg-spec dd {text-align:right;font-weight:650;max-width:145px}
+@media(max-width:850px) {
+  #chip-gallery .cg-tools label:first-child {grid-column:1/3}
+  #chip-gallery #cg-switch {grid-area:1/3;grid-column:3;min-width:76px;padding:0 5px}
+  #chip-gallery .cg-tools {grid-template-columns:1fr 1fr 82px}
+  #chip-gallery .cg-tools label:nth-child(2) {grid-row:2}
+  #chip-gallery .cg-tools label:nth-child(3) {grid-row:2}
+  #cg-dialog[open] {grid-template-columns:1fr}
+  #chip-gallery .cg-spec {grid-area:2/1;padding:18px}
+  .cg-stage svg {max-height:42vh}
+}
+@media(max-width:510px) {
+  #chip-gallery .cg-tools {grid-template-columns:minmax(0,1fr) 52px}
+  #chip-gallery .cg-tools label:first-child {grid-column:1/-1}
+  #chip-gallery .cg-tools label:nth-child(2) {grid-column:1/-1}
+  #chip-gallery .cg-tools label:nth-child(3) {grid-row:3}
+  #chip-gallery #cg-switch {grid-area:4/1/5/3}
+  #chip-gallery .cg-trend summary small {display:block;margin:3px 0 0 18px}
+  #chip-gallery .cg-head {gap:6px}
+  #chip-gallery .cg-spec h3 {font-size:1.4rem}
+  #chip-gallery .cg-spec dl {font-size:.8rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .cg-art img {transition:transform .42s cubic-bezier(.16,.85,.25,1)}
+  html:not([data-motion=off]) .cg-art:is(:hover,:focus-visible) img {transform:translateY(-2%) scale(1.055)}
+  html:not([data-motion=off]) .cg-art:is(:hover,:focus-visible)::after {content:"";inset:0;position:absolute;pointer-events:none;background:linear-gradient(114deg,transparent 42%,#7bfbff31 49%,#79e8ff82 50%,transparent 51%);animation:cg-read .83s ease-out both}
+  html:not([data-motion=off]) .cg-open .cg-callouts {transition:opacity .24s .36s}
+  html:not([data-motion=off]) .cg-stage use {transition:transform .48s cubic-bezier(.2,.82,.21,1)}
+  html:not([data-motion=off]) #cg-dialog[open] .cg-stage svg {animation:cg-lift .4s ease-out}
+}
+@keyframes cg-read {from{transform:translateX(-81%)}to{transform:translateX(80%)}}
+@keyframes cg-lift {from{opacity:.2;transform:translateY(4%)}}
+
+/* Manufacturer links in the gallery and its comparison table. */
+#chip-gallery .cg-maker > a {
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  box-sizing:border-box;min-inline-size:44px;min-block-size:44px;
+  padding-inline:8px;margin-inline-start:-8px;border-radius:6px;
+  color:var(--cg-blue);text-decoration:underline;text-underline-offset:.2em
+}
+#chip-gallery .cg-maker > a:focus-visible {outline-offset:-3px}
+#chip-gallery .cg-maker > a:hover {text-decoration-thickness:2px}
+/* Reuse the spacing above the maker and below the title, keeping both links separate. */
+#chip-gallery:not(.cg-compare) .cg-maker:has(> a) {padding-top:0;display:flex}
+#chip-gallery:not(.cg-compare) tr:has(.cg-maker > a) strong {min-height:44px;padding-block:1px 3px}
+
+/* Return to the selected chip without the site's smooth scroll when motion is off. */
+html[data-motion=off]:has(#chip-gallery) {scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce) {
+  html:has(#chip-gallery) {scroll-behavior:auto}
+}

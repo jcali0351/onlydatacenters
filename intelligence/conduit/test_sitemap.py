@@ -43,19 +43,26 @@ def test_footer_link_idempotent_and_preserves_nav():
     assert footer_link('<article><footer>Reply</footer></article><article><footer>Reply</footer></article>').count('href="/sitemap.html"') == 0
 
 def test_xml_addition():
+    from .chip_profiles import PROFILES, route
+
+    manufacturers = tuple(sorted(route(label)[1:] for label in PROFILES))
+    assert len(set(manufacturers)) == len(manufacturers) == 22
     source='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://odcmatrix.com/</loc></url></urlset>'
     updated=add_to_xml(source)
     assert updated.count('https://odcmatrix.com/sitemap.html') == 1
     assert add_to_xml(updated) == updated
     expected = ("", "sitemap.html", "studio/architecture.html", "students.html",
-                "grants.html", "grant-writing-library.html", "legal/library.html", "quantum.html")
+                "grants.html", "grant-writing-library.html", "legal/library.html", "quantum.html", *manufacturers)
     assert [loc.text for loc in ET.fromstring(updated).findall("./*/{*}loc")] == [
         "https://odcmatrix.com/" + path for path in expected
     ]
     # A partial export can already include the site map and a dated resource.
     dated = "<url><loc>https://odcmatrix.com/students.html</loc><lastmod>2026-12-31</lastmod></url>"
     partial = source.replace("</urlset>", "<url><loc>https://odcmatrix.com/sitemap.html</loc></url>" + dated + "</urlset>")
+    dated_profile = dated.replace("students.html", manufacturers[0])
+    partial = partial.replace("</urlset>", dated_profile + "</urlset>")
     filled = add_to_xml(partial)
+    assert dated_profile in filled and filled.count(manufacturers[0] + "</loc>") == 1
     assert dated in filled and filled.count("/students.html</loc>") == 1
     assert len(ET.fromstring(filled)) == len(expected) and add_to_xml(filled) == filled
 

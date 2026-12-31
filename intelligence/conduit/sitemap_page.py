@@ -53,6 +53,16 @@ RESOURCE_PATHS = (
     "/quantum.html",
 )
 
+CHIP_PROFILE_PATHS = tuple(
+    f"/chip-manufacturer-{slug}.html" for slug in (
+        "alibaba", "amd", "aws", "biren", "cambricon",
+        "google", "groq", "huawei", "hygon", "iluvatar-corex",
+        "intel", "kunlunxin", "meta", "metax", "microsoft",
+        "moore-threads", "nudt", "nvidia", "openai", "pezy",
+        "sunway", "tesla",
+    )
+)
+
 
 def add_to_xml(xml):
     """Append only missing canonical locations, preserving supplied dates and ordering."""
@@ -61,7 +71,7 @@ def add_to_xml(xml):
     existing = {match.strip() for match in re.findall(r"<loc>([^<]+)</loc>", xml)}
     additions = "".join(
         f"<url><loc>{ORIGIN}{route}</loc></url>\n"
-        for route in (PATH, *RESOURCE_PATHS)
+        for route in (PATH, *RESOURCE_PATHS, *CHIP_PROFILE_PATHS)
         if ORIGIN + route not in existing
     )
     return xml.replace("</urlset>", additions + "</urlset>", 1)

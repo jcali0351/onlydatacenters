@@ -271,11 +271,17 @@ function resetCloud(){
 }
 resetCloud();
 if(freeMode){
- // Choose Gemini by default, without asserting the visitor's separate consent.
+ // Remember only an explicit mode choice. Eligibility and consent always start fresh.
  freeMode.value='gemini';
+ try{if(localStorage.getItem('odcDotChatMode')==='guided')freeMode.value='guided'}catch{}
+ freeAgreement.hidden=freeMode.value==='guided';
  freeMode.onchange=()=>{
   freeAgreement.hidden=freeMode.value!=='gemini';
   if(freeAgreement.hidden){resetCloud();pending?.abort()}
+  try{
+   if(freeMode.value==='guided')localStorage.setItem('odcDotChatMode','guided');
+   else localStorage.removeItem('odcDotChatMode')
+  }catch{}
   hint()
  };
 }
@@ -444,7 +450,10 @@ async function cloudTurn(q,task){
   return true
  }catch(error){
   if(task.signal.aborted)throw error;
-  resetCloud();hint();speak('assistant',reason);
+  resetCloud();
+  // A service failure changes this chat only, never the saved preference.
+  if(freeMode){freeMode.value='guided';freeAgreement.hidden=true}
+  hint();speak('assistant',reason);
   // No paid retries. Keep local commands and calculations usable.
   return lookup||spec.some((v,i)=>v!==hall[i])||!design(q,spec)
  }finally{clearTimeout(timer);loading.remove()}

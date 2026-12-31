@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31 14:43 UTC",
+"updated": "2026-12-31 23:44 UTC",
 "projects": [
 {
 "id": "laramie-county-wy",
@@ -18,7 +18,7 @@
 "acres": 700.0,
 "first": "2026-12-08",
 "last": "2026-12-31",
-"n": 10,
+"n": 11,
 "sites": 10,
 "ai_campuses": 1,
 "page": "data-centers-in-laramie-county-wyoming.html",
@@ -28,6 +28,13 @@
 "title": "Looking back at the year Cheyenne became a data center battlegr",
 "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSTFtcHFycVJ1NDZ2NERyc2VyZVd3dDJpTjlvc0RlMFVUcXJ5VEV6Vk5Dd0dTX3MyaExuOGFvTTZfVjBkSmVIeUk5SlZkY1JlRHd2M3ZnVktzQTBrY2xlSU43dUNxUmdYajQyRUgxVTJQSVFoVGNNVE13TmFJeVByTzFmZ2M0ejdfSDB2ZkNsRU5MMFNIVG9FcXJVa1VTX2hFMnpjWGFrR3k5ZWRUUlNFbklxSUdMLTdPeThHUUJsVm04Y1Fndk9V?oc=5",
 "source": "newsbreak.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-31",
+"title": "Looking back at the year Cheyenne became a data center battleground",
+"url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPV3RVMHV4Rl9tMHhhTmxmQ1FZMENJemVkVjlweC16M3VKUGUzNTJrRUxwSlI4T2FtSm9iVnlMSXpzaWR6UGxJS1M5TXJyRmVpZmRscks0UXh4RUNpdXdZMThTVHNiYlc2RUZCRjh5ZmwxMXpod29MRF92T1RGS0ZiWjE4dHpiYTIySW4yS0hUbWR1YWZpT09YRkdiTmZxOXdFX0lVZ1FEejc4M1lmUVJGUWF4MG9sVWFyVlRJUnVFdDlXYkJNZWxZNjhIRFBFNlRIZWZBblZvaHdvdU9oTjVBdllJa2FkSnhwakt6S01jVmpJRFk?oc=5",
+"source": "wyomingnews.com",
 "kind": "Other news"
 },
 {
@@ -92,6 +99,104 @@
 "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOTZ2eFpTbTQ4eDF1djlCajJRYkozT2RjNXlDRHE2MFBxdWpzY2RPMjNYMjE2dlhWcEFzZDZjM1VzN1hPOGp2YXFpUFp0bzJnRDEzcGVWUm9ZbTBOTU50WmM4d214NW16WmRzRXdWdXg0eHNzaU5Xd3NHNTVEd25ETWMwNzNLdjNzeTliV3Z2RG9xcUNLOE5NS0I2ZkhNc1I2emk3RzROY0pvQmp6YUVoUDZldXJVaU5EZ2RlMTIwUQ?oc=5",
 "source": "cowboystatedaily.com",
 "kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "cass-county-mi",
+"name": "Data center activity in Cass County, Michigan",
+"county": "Cass County",
+"state": "MI",
+"lat": 41.9172,
+"lon": -86.0001,
+"status": "Approved",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-04",
+"last": "2026-12-31",
+"n": 11,
+"sites": 1,
+"ai_campuses": 0,
+"page": "data-centers-in-cass-county-michigan.html",
+"headlines": [
+{
+"date": "2026-12-31",
+"title": "Dowagiac data center update: NVIDIA, sound barriers and resident response",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ2ZZVWh4X3dqWHI0dHlFUU9ONFJvN0c4MU44SWhiaFZwOXF2R3hGN1VtS1lqaGdVcU5vSE10eDFxYTlUNjVnM2R6THRnd3Z2WnFDWjJEaEFNMnEtMnRBb1ZiOU1CdlRRQnFRdVZHWWRMOWZwSXh2U1hyMnBpOFl1bUVBQkxVS3d4S0puU0RMOV9TN0pLb1JOTExfdGtTSXdBeGfSAbYBQVVfeXFMTTFobXY2a18xQXJjaVN2cXI1a2JhUlVTYWZTaUstUHFKTzIyZ25Yd0ItY0VsQnN2XzM1ZEtPUjBFVDRoU0RSc0FZY0xzWDVvR0hQU2MxcFJuYmFQdFh6d1EyTks5Q0JPd0JGSWotZGRWNTFoRmhmSzBsNDhYN0hXX2NVME9XQjdYMVFHei11UkpVQ1p3U1JwN2F4U3J6Z3VzX0Ewal9zeXNWWW44a0lYcnYxZXdxWFE?oc=5",
+"source": "wndu.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-31",
+"title": "Dowagiac Michigan AI Data Center Permit Approved",
+"url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTW44aGhCMDJiWFh2RmtUaHhsVGkyZ3VrWDIzeDhtdmRZN1RmbEc4UWM3NkRNT2FILUM4RHk1WXdldzk4RXFWZFNDaGxLeXJwSldYYXUwdDd4QlRjLUgzcjJBblJPalphVDY5WjhMcHBiSTMtc2JKb21lTV9KVFlETFVHdzZMd0Frc3BXQzBnSEh6UkRmVHNlTGViYnJUVHdiX0dYaFVidV9RNVlIMEE?oc=5",
+"source": "hoodline.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-30",
+"title": "Hyperscale Data Receives Dowagiac Permit Approval and Provides Update on Long-Term Financing for Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNU1A1aGd5U0RiRWhtX2I4U1dKQy1HeHVrdWpWTnh4UzQtcUh4RlNWR29tZWZHTGVySjJoQjE3TDlQRHpNZklzQjBJNmVyN1QtSnZoNlJObjBVV0hYeVZkZnV6NGl5NEotTUV3dFduUHRGMkh3aHdONWk3M19hanlSZGE2aU9hNGtqS2w2ZUJBMFBCQWh2aW0zQ2cwQ0xwVm5iclpwbTVVek5nQXNxbldXOFFXY2ZPUmpXVTJfSGJqM0V6Q25kb3RBRy1ITnZQWjJ0amtEbFJBaVRGNWhkNV8xS1lfc0hCOVBxa2RMazJ0YXBaWW1JN19XTFF3MUwxTU5GOF9pM2hQdw?oc=5",
+"source": "prnewswire.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-22",
+"title": "Dowagiac OKs AI switch at data center, bars city water use and orders monthly sound tests",
+"url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORVRmaUdFU0h4TGZZeWF6cFVTZ24tbXRJN0ZTemNsRmd6TVV6eE9OSWI3WFB2VFhxdlpPVVJ1ZTcxSUtGS2phOWRfWHpFVFYwZmQxN2xkeGFpZHcwcGgxZ0xVWkxEVmdja0pFalg5eFFDMTZtcmRkaldjZDRiWk95dUhmWTVBcmRrbUNZWWpNWHlmdzdSUXR1MXpwa2xDTVhCOUJKa3VpSHp1LTBRWlduUm5IRmVkZw?oc=5",
+"source": "wwmt.com",
+"kind": "Water"
+},
+{
+"date": "2026-12-22",
+"title": "Dowagiac data center upgrades approved with noise, water conditions",
+"url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNRzAtRGVpQ2l0TTl0QVlmUTRiczZHOG8yZVNPdzRFbnJNeUNWbFdCWVdqSklvamJydHBWTXkyWUdRd3BrakZCbnJCTl90S25tSldVUWZ6SFRUSXJhLTB0TDNYVzl6YjRWT2FIWmpNZkFVRzdmWm9lRUd1bWNjY1JRMUhvQmk2Yjk4VUZHdTFMX003anVMY3ZFSjZhMWNHVkdxNVlxNFA5Qmk0bVk0U09aOW01TjhNUEtKNllyZ0ZYTzB0ejNVQXJkX29MMk56SGpnQmktczNicVJtZHd6aWI5cXZaYm5kZjhFbVRXZGxiYlg3SmJ0Vkdya1hSYS0tUQ?oc=5",
+"source": "heraldpalladium.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-21",
+"title": "Dowagiac issues building permit for data center upgrades",
+"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRFAzS3JmVFl0cUdiNHBJOWFFcURITHp0UURra0FlNXJhYkFGMV9wUVR2NDBTdTBZZlZJQ1liYUF4WEpKc1VpUEtremtzSVFEdDVReEloNUVybFE4X2xXTF9COGVVblJFMWNMZ3JDLURGMlgzVVljLVNYT2I1SkMwXy1ua0xXRFJrdXIxX0d3?oc=5",
+"source": "wndu.com",
+"kind": "Rules and moratoriums"
+},
+{
+"date": "2026-12-18",
+"title": "Hyperscale Data's Alliance Cloud Services Receives City Approval to Complete Its Dowagiac, Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOaDFTU1AzaEVYY2ZtM1ltSEc3VDNYSkxuMzNlM3NfaXhBT3ZYUlhMMXNHMm5ieXp0c3JuQlI4M1FGX3pib053SkRNOE1aQXI5SmVqYmxsc21zX2lTMmkzcmphaDJxRFdTTFQxU0ZjanNGc1lIdF9ZYzBpRUlLTUYxTDR3ZTRvY3JxQzI4bXpHTUFiWldQLWhLN2Q4Unc3Wi1TX3VSWnVZZ0xEbXNTQm1pbTQ0MHJ6bEt5R1o1dGlnVHlBNmN3TTZ4Y3gzdTFpaVZ4YXJEOGYxcnkxSXhXV25oLVNvRnBYSmpUR24xTGhFcGdpN01mZWo0OUdtUnlENFF6Q2NKMA?oc=5",
+"source": "tradingview.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Hyperscale Data's Unit Gets City Approval To Complete Dowagiac, Michigan AI Data Center",
+"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNY3p5ZlN3bzNPb2FHUlZJNjJxUllFYTF1dTV6dzVzUFFVQU1QNXRLZUk0ODBuWWlkVkJUdFNfMGVhOFlOV0gwR0ZCTzc4NTRVYThXcG8tUTN0LVp5S3p4MjduNWpaXzJXMHRzMTV2Z1lKay1PQ2IwdWZpQVF0NGtPR3A1OFEtVlJhbUkwZU9zUF9UaVB0RUd3MmNkWmJ4RFI2SXJncHVyM2U2cUVuUWhBS3JBUUlEUUR3SUk3TE9PRXlFR0FwSVducjF3NmdlUl90Z2lUTmQ5RWpySVF3aGhWZDRqM1Zra1RYVGpGeg?oc=5",
+"source": "tradingview.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Dowagiac approves data center site plan application with sound, water conditions",
+"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOazJrVU5JQldXSV9hcld6aXRrRVFmYTBxY2tWeUR6R0FQVll0ay00SWQ5X25OeUNHdFZ1alctcHJfQjlqSHBqanR3MVhXbEdVQUJGNWZISy1IOHFoR0RaV1dGODRuanFxaUlicml2Rng1UkpSR1p3NW9SeTNpUk9LVlhjam1TbE5vdmV6SThPVy1hQUZ2RzBLNURseFpfS0JBQnVXZW9kX3VmclUxbC1sTnpkcHZtOUd2QWc?oc=5",
+"source": "wndu.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-18",
+"title": "Dowagiac approves data center site plan application with sound, water condit",
+"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdkFHVG8wTWp4azF2RHNpUkpEY2YtMFlmTE1BMGh4QVVKcENlTzN0UUdVSDRsa1B6dE1BcndQdWdBMGpDWXp5cGlGRE8xbndkaW1WdE5Ld290ZGxRVjc5UGZ5eUo3M3VVQ1JPNTZBLVRiY3dqdURWSWRueDNqUHNHSFpKWkI5eUJCdGR4aEVOUUJBMk9JM2x6ZE1PNUs1VEJKSFZpSDFEQnpQV01sc01JZmdncXlydXZHcURIVjg2eVZBUzFzRlJiY1VwQTk?oc=5",
+"source": "newsbreak.com",
+"kind": "Approved"
+},
+{
+"date": "2026-12-04",
+"title": "Dowagiac data center plans face EPA review, Michigan group says",
+"url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
+"source": "wndu.com",
+"kind": "Investment and plans"
 }
 ]
 },
@@ -253,6 +358,139 @@
 "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOZ2c1STRicFZQQ0I5c2ExaUU0SXFkakdjYjk4QUJhVXZtbWNBWURoZUJKQ1pGUzQ0emdFUk9WVnFjVkVDQ3FveXBIM2F5dWlBcDhKVXpCMEhlU3lSUWItWV9TYUVka1Azb0tVa1ctZ2VqWlNxb1kzbHRPZl9CQ2RrWFpBQkdYOHh3THV3ZHo0b2V3c2ppTkdQaTY5Z1VJTUpvdkJpSDluQWNsUHdfZnlodDNkRDc2Z3gtZWFuQjA2cDFFT3NJWHhqUk51VU5ibkQxZkh3M2N2bXRwVDFaWGlSek03b3Q0NTNiYklNSVRoOUJSZjFjRVNjVkRzbw?oc=5",
 "source": "kshb.com",
 "kind": "Votes and hearings"
+}
+]
+},
+{
+"id": "coweta-county-ga",
+"name": "Data center activity in Coweta County, Georgia",
+"county": "Coweta County",
+"state": "GA",
+"lat": 33.3529,
+"lon": -84.7621,
+"status": "Opposition",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-11-26",
+"last": "2026-12-31",
+"n": 5,
+"sites": 0,
+"ai_campuses": 0,
+"page": "data-centers-in-georgia.html",
+"headlines": [
+{
+"date": "2026-12-31",
+"title": "Judges decline to halt Coweta County's ‘Project Sail’ data center referendum",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSmMzbTJyN3Y4OXFpVkp6OFRPNzZGajd5QWF4LV82VXZjMDNDYXJnTXpSNmp5QjFoT1B3S0xLeDdHRVNZeWpwWmlQRWw4S0E2dV9UTFRCcWZrUXRLaVVFX0lfM01rX0c0aWJYQndyUGNvMDk2cjEtZ1dxa3AyMlp5UFlHTkU3NXNJ?oc=5",
+"source": "ajc.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-12-30",
+"title": "Coweta County is voting on data center proposal",
+"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbWJtNERBZGNKV0U4QnI2ZEdQLXF4Y2RxSjh0Z1pTUmVjdm45X0dkTUJBc1AxVG5WSEFkNmE3QS1jRU5PbDl3Yk9uQ2FNM25CLXE2NHNlRWdRQjE5Z2NLajZNZTBQRmplUlFyZzVjRVk3UEJMZHNkc2l2Um1XWm4tbG5QQTF6Yjk5aW15Q3BEaE5RdUU4emx5OA?oc=5",
+"source": "theaugustapress.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-23",
+"title": "Coweta County Georgia county is voting on a data center proposal",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUU8xT2Y3b0RSYjRNakd0WjRWSWd1QUctbDFkMU9JdUI5UzQ4aEcxbjdVb0VheklYSV9iSm11dGcwZmxhcXpLaUo1Wkt1R2FYN3Q2NlZ4V3dzamJFSEJsYUQtMUpYUkFsWVA1ei1ZbGVtUTNFY2RhbXBlNGRFSXVud2NYSlZoVXJuVm5WeWc2bUlKTmPSAZgBQVVfeXFMTXUyaW81SEJnSDUtY05HazllZ0tONEpwNFZGbkNWODNaVTFYZDJRclZnM0lWVklONUpMZG5DazJRclMxb2xielpsOGJFTm5UNHVfd0NOLVVWRk10WDM1U2o3aGV4Z29WcWpMSzZkSHhZT3NJVTBZVXptcnZSMzFWclhmYkVhTGh1RDhXX0xfdzBVbWVVblNvSks?oc=5",
+"source": "thecentersquare.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-17",
+"title": "Coweta County residents to weigh blocking future data center project",
+"url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRUV5RlVOd2NIbUJ5U2piNTJRemxOR0Fmc1gzV1IwYmloTEw1dnBLUHV6QW15cVY2VEVhSXgxSnRNbW5WZ0dYVkRSZ0NJcklra1FSU2N5Y1BVQjBGczRqY2VaWDJJQS12UTVNbzZwcWRPeWQ1YWpZcTJfUUh3MWpCNG0wcmRobmtBeVh4MF9jd2dYUTY3WWVlM3ZYYVZ5RWpLTmNpM2VUclNGTmVBMDZJNjBNUVZqcXFFZkRWbDBQeldublVwRkFtc29leFZaTDRDNzZzWk55Z1hBWmJwQXVZOWp2djZrWG93?oc=5",
+"source": "11alive.com",
+"kind": "Paused or cancelled"
+},
+{
+"date": "2026-11-26",
+"title": "Coweta County data center referendum petition moves to special election after judge's ruling",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM3p2akhqUWV2UDBESWhJUDhRY0Zlc1M4dW44WmpuME1uUFROYmJYd2tuM1pwN1JBQnIwRm14NE1lVTd6RndfeF9HOGpyQ0x4NUxZdVB4UDM3a19aaHlRRHpTREs4SmE1S1Q4MEIzVmhxb29KRE5udThpcnJyU3lSRkJBQXlJN0l6WXVZOXZleC1mUkcxUVdsSzNPQjduTWFESWF2M1VMT0ljRV9nbVhIYml1aVRpaFozaldOWXh1X2s0TTF5YVJLWA?oc=5",
+"source": "cbsnews.com",
+"kind": "Opposition"
+}
+]
+},
+{
+"id": "el-paso-county-co",
+"name": "Data center activity in El Paso County, Colorado",
+"county": "El Paso County",
+"state": "CO",
+"lat": 38.8311,
+"lon": -104.5277,
+"status": "Proposed or planned",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-11",
+"last": "2026-12-31",
+"n": 4,
+"sites": 4,
+"ai_campuses": 0,
+"page": "data-centers-in-el-paso-county-colorado.html",
+"headlines": [
+{
+"date": "2026-12-31",
+"title": "Data breach hits platform running Colorado Springs data center survey",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNc0lzeW9DOXMzN01fYmZGRHVSRGltcU5hOHRNOVl0WlJ6VmtTMWw1OHpLM1ctMGNmZ3EtanNhamJ4WjMtbXlrWXNSWE5DRnQydFdTOEdlNVJjUVlseVZPMEU0dzQwdzZHZTFPMnVZRzhERzl6Rmw2ZmFrd1dfVEp1dmdBZDZVZUNSYkRPYjctcC1hLXR6OFhuN2F3VDhBc0kzWXhF?oc=5",
+"source": "gazette.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-30",
+"title": "Do I have any regrets? No. Colorado Springs mayoral candidate addresses data center meeting arrest",
+"url": "https://krdo.com/news/2026/12/29/candidate-faces-assault-charges/",
+"source": "krdo.com",
+"kind": "Other news"
+},
+{
+"date": "2026-12-20",
+"title": "Colorado Springs mayor: Why I said no to a data center — and yes to responsible growth (Opinion)",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3IweDh1MnlxV1l4Q2s4aVJNMXp3bEtZMmV1SDdoaTJqNzJYMkh1TTRQWkRnd0ZQOTdQX0p5M2ZyUm04WHdsaXBlam9iTTlWckZSMWJnQWtiemVGdHl1b3Vydnhfakl6TEdEeklUUW53ZkFPaVYyXzE1RWVsRllEWDFpdFFtQUdBSkswQ0ZockJVQQ?oc=5",
+"source": "denverpost.com",
+"kind": "Investment and plans"
+},
+{
+"date": "2026-12-11",
+"title": "Colorado Springs Launches Process to Develop Data Center Regulations With Resident Survey",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPczlNN2NRS3ZqTFBJVGxWVGk1VlI3T3JveUdWTHZPQkxScWtuSDF0czUxUVFNRW9TejR2TE5VTTNvRzRPbGpHT2Fka1BjT2NZXzdadFM0M2hJUXpZcS1hbFliY2tHZ0pZOTU0eW5TTGJOTXVrdjB1N1pVVi0zY194Z0Q1clpWM1VpQkxYSVZTSUkxRUEyblNEQ0lxWjhkUl9pdXl6dg?oc=5",
+"source": "wisevoter.com",
+"kind": "Rules and moratoriums"
+}
+]
+},
+{
+"id": "dekalb-county-il",
+"name": "Data center activity in DeKalb County, Illinois",
+"county": "DeKalb County",
+"state": "IL",
+"lat": 41.8946,
+"lon": -88.7689,
+"status": "Writing the rules",
+"companies": [],
+"invest_usd": null,
+"mw": null,
+"acres": null,
+"first": "2026-12-31",
+"last": "2026-12-31",
+"n": 1,
+"sites": 3,
+"ai_campuses": 0,
+"page": "data-centers-in-dekalb-county-illinois.html",
+"headlines": [
+{
+"date": "2026-12-31",
+"title": "DeKalb begins 2027 with data center rules still undecided",
+"url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVGFWdTAteDlXMHQ1a3ZNRnF4YzNaYkd0aHQ0V1RBaUMyYlY2Z0U2RDI3aktTcm1YV3k3WkRISXdNNVhjejF1RDRXQ0k5SUhQUU9sRk9URFVsYng0eWljRWxKT3FSSXVleHNTd3VnQ3VjVzR3dXNhSWpVNUtCQU43YXhaYWNHY29iQWd6Q3hFSnc4U0cxWE4xeF9IQmVWcDdmcTRUSHZpaWtsZEhudTNPMTF3SGdjZEJsUjhBR0N4cUNsWHNTdDExdjRRZlZlVDltdEd4R0xNbnJSb0pwcjY0?oc=5",
+"source": "decaturish.com",
+"kind": "Other news"
 }
 ]
 },
@@ -570,90 +808,6 @@
 ]
 },
 {
-"id": "cass-county-mi",
-"name": "Data center activity in Cass County, Michigan",
-"county": "Cass County",
-"state": "MI",
-"lat": 41.9172,
-"lon": -86.0001,
-"status": "Approved",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-04",
-"last": "2026-12-30",
-"n": 9,
-"sites": 1,
-"ai_campuses": 0,
-"page": "data-centers-in-cass-county-michigan.html",
-"headlines": [
-{
-"date": "2026-12-30",
-"title": "Hyperscale Data Receives Dowagiac Permit Approval and Provides Update on Long-Term Financing for Michigan AI Data Center",
-"url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNU1A1aGd5U0RiRWhtX2I4U1dKQy1HeHVrdWpWTnh4UzQtcUh4RlNWR29tZWZHTGVySjJoQjE3TDlQRHpNZklzQjBJNmVyN1QtSnZoNlJObjBVV0hYeVZkZnV6NGl5NEotTUV3dFduUHRGMkh3aHdONWk3M19hanlSZGE2aU9hNGtqS2w2ZUJBMFBCQWh2aW0zQ2cwQ0xwVm5iclpwbTVVek5nQXNxbldXOFFXY2ZPUmpXVTJfSGJqM0V6Q25kb3RBRy1ITnZQWjJ0amtEbFJBaVRGNWhkNV8xS1lfc0hCOVBxa2RMazJ0YXBaWW1JN19XTFF3MUwxTU5GOF9pM2hQdw?oc=5",
-"source": "prnewswire.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-22",
-"title": "Dowagiac OKs AI switch at data center, bars city water use and orders monthly sound tests",
-"url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORVRmaUdFU0h4TGZZeWF6cFVTZ24tbXRJN0ZTemNsRmd6TVV6eE9OSWI3WFB2VFhxdlpPVVJ1ZTcxSUtGS2phOWRfWHpFVFYwZmQxN2xkeGFpZHcwcGgxZ0xVWkxEVmdja0pFalg5eFFDMTZtcmRkaldjZDRiWk95dUhmWTVBcmRrbUNZWWpNWHlmdzdSUXR1MXpwa2xDTVhCOUJKa3VpSHp1LTBRWlduUm5IRmVkZw?oc=5",
-"source": "wwmt.com",
-"kind": "Water"
-},
-{
-"date": "2026-12-22",
-"title": "Dowagiac data center upgrades approved with noise, water conditions",
-"url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNRzAtRGVpQ2l0TTl0QVlmUTRiczZHOG8yZVNPdzRFbnJNeUNWbFdCWVdqSklvamJydHBWTXkyWUdRd3BrakZCbnJCTl90S25tSldVUWZ6SFRUSXJhLTB0TDNYVzl6YjRWT2FIWmpNZkFVRzdmWm9lRUd1bWNjY1JRMUhvQmk2Yjk4VUZHdTFMX003anVMY3ZFSjZhMWNHVkdxNVlxNFA5Qmk0bVk0U09aOW01TjhNUEtKNllyZ0ZYTzB0ejNVQXJkX29MMk56SGpnQmktczNicVJtZHd6aWI5cXZaYm5kZjhFbVRXZGxiYlg3SmJ0Vkdya1hSYS0tUQ?oc=5",
-"source": "heraldpalladium.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-21",
-"title": "Dowagiac issues building permit for data center upgrades",
-"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRFAzS3JmVFl0cUdiNHBJOWFFcURITHp0UURra0FlNXJhYkFGMV9wUVR2NDBTdTBZZlZJQ1liYUF4WEpKc1VpUEtremtzSVFEdDVReEloNUVybFE4X2xXTF9COGVVblJFMWNMZ3JDLURGMlgzVVljLVNYT2I1SkMwXy1ua0xXRFJrdXIxX0d3?oc=5",
-"source": "wndu.com",
-"kind": "Rules and moratoriums"
-},
-{
-"date": "2026-12-18",
-"title": "Hyperscale Data's Alliance Cloud Services Receives City Approval to Complete Its Dowagiac, Michigan AI Data Center",
-"url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOaDFTU1AzaEVYY2ZtM1ltSEc3VDNYSkxuMzNlM3NfaXhBT3ZYUlhMMXNHMm5ieXp0c3JuQlI4M1FGX3pib053SkRNOE1aQXI5SmVqYmxsc21zX2lTMmkzcmphaDJxRFdTTFQxU0ZjanNGc1lIdF9ZYzBpRUlLTUYxTDR3ZTRvY3JxQzI4bXpHTUFiWldQLWhLN2Q4Unc3Wi1TX3VSWnVZZ0xEbXNTQm1pbTQ0MHJ6bEt5R1o1dGlnVHlBNmN3TTZ4Y3gzdTFpaVZ4YXJEOGYxcnkxSXhXV25oLVNvRnBYSmpUR24xTGhFcGdpN01mZWo0OUdtUnlENFF6Q2NKMA?oc=5",
-"source": "tradingview.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "Hyperscale Data's Unit Gets City Approval To Complete Dowagiac, Michigan AI Data Center",
-"url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNY3p5ZlN3bzNPb2FHUlZJNjJxUllFYTF1dTV6dzVzUFFVQU1QNXRLZUk0ODBuWWlkVkJUdFNfMGVhOFlOV0gwR0ZCTzc4NTRVYThXcG8tUTN0LVp5S3p4MjduNWpaXzJXMHRzMTV2Z1lKay1PQ2IwdWZpQVF0NGtPR3A1OFEtVlJhbUkwZU9zUF9UaVB0RUd3MmNkWmJ4RFI2SXJncHVyM2U2cUVuUWhBS3JBUUlEUUR3SUk3TE9PRXlFR0FwSVducjF3NmdlUl90Z2lUTmQ5RWpySVF3aGhWZDRqM1Zra1RYVGpGeg?oc=5",
-"source": "tradingview.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "Dowagiac approves data center site plan application with sound, water conditions",
-"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOazJrVU5JQldXSV9hcld6aXRrRVFmYTBxY2tWeUR6R0FQVll0ay00SWQ5X25OeUNHdFZ1alctcHJfQjlqSHBqanR3MVhXbEdVQUJGNWZISy1IOHFoR0RaV1dGODRuanFxaUlicml2Rng1UkpSR1p3NW9SeTNpUk9LVlhjam1TbE5vdmV6SThPVy1hQUZ2RzBLNURseFpfS0JBQnVXZW9kX3VmclUxbC1sTnpkcHZtOUd2QWc?oc=5",
-"source": "wndu.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-18",
-"title": "Dowagiac approves data center site plan application with sound, water condit",
-"url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdkFHVG8wTWp4azF2RHNpUkpEY2YtMFlmTE1BMGh4QVVKcENlTzN0UUdVSDRsa1B6dE1BcndQdWdBMGpDWXp5cGlGRE8xbndkaW1WdE5Ld290ZGxRVjc5UGZ5eUo3M3VVQ1JPNTZBLVRiY3dqdURWSWRueDNqUHNHSFpKWkI5eUJCdGR4aEVOUUJBMk9JM2x6ZE1PNUs1VEJKSFZpSDFEQnpQV01sc01JZmdncXlydXZHcURIVjg2eVZBUzFzRlJiY1VwQTk?oc=5",
-"source": "newsbreak.com",
-"kind": "Approved"
-},
-{
-"date": "2026-12-04",
-"title": "Dowagiac data center plans face EPA review, Michigan group says",
-"url": "https://www.wndu.com/2026/12/04/dowagiac-data-center-plans-face-epa-review-michigan-group-says/",
-"source": "wndu.com",
-"kind": "Investment and plans"
-}
-]
-},
-{
 "id": "carson-city-nv",
 "name": "Data center activity in Carson City, Nevada",
 "county": "Carson City",
@@ -786,97 +940,6 @@
 "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZ0tmMGMxTWNVUXpFSG5BeFIzZUJiYUhzdHAtLTIyclFHaWYtWk45WEJqU0Q1aTZnOFg4MFh4ZjRGNTB0ZDc3QWdNUFh2eVBHTzF4bTNpdUF4czVKS2xacHJJN1ZQUHRDZjRadVBBM3htTjFzTkE2UXBCMlYyNHhSQTJpT0NDbXVOeGpJc1dlUmxLbFJ4cmlrdjRWc2RBNDhIblBpdEhhTXRUdmZsbUlHa3o3VjFRSE52X0haX05LeUo0TzNK?oc=5",
 "source": "wxyz.com",
 "kind": "Approved"
-}
-]
-},
-{
-"id": "coweta-county-ga",
-"name": "Data center activity in Coweta County, Georgia",
-"county": "Coweta County",
-"state": "GA",
-"lat": 33.3529,
-"lon": -84.7621,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-11-26",
-"last": "2026-12-30",
-"n": 4,
-"sites": 0,
-"ai_campuses": 0,
-"page": "data-centers-in-georgia.html",
-"headlines": [
-{
-"date": "2026-12-30",
-"title": "Coweta County is voting on data center proposal",
-"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbWJtNERBZGNKV0U4QnI2ZEdQLXF4Y2RxSjh0Z1pTUmVjdm45X0dkTUJBc1AxVG5WSEFkNmE3QS1jRU5PbDl3Yk9uQ2FNM25CLXE2NHNlRWdRQjE5Z2NLajZNZTBQRmplUlFyZzVjRVk3UEJMZHNkc2l2Um1XWm4tbG5QQTF6Yjk5aW15Q3BEaE5RdUU4emx5OA?oc=5",
-"source": "theaugustapress.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-23",
-"title": "Coweta County Georgia county is voting on a data center proposal",
-"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUU8xT2Y3b0RSYjRNakd0WjRWSWd1QUctbDFkMU9JdUI5UzQ4aEcxbjdVb0VheklYSV9iSm11dGcwZmxhcXpLaUo1Wkt1R2FYN3Q2NlZ4V3dzamJFSEJsYUQtMUpYUkFsWVA1ei1ZbGVtUTNFY2RhbXBlNGRFSXVud2NYSlZoVXJuVm5WeWc2bUlKTmPSAZgBQVVfeXFMTXUyaW81SEJnSDUtY05HazllZ0tONEpwNFZGbkNWODNaVTFYZDJRclZnM0lWVklONUpMZG5DazJRclMxb2xielpsOGJFTm5UNHVfd0NOLVVWRk10WDM1U2o3aGV4Z29WcWpMSzZkSHhZT3NJVTBZVXptcnZSMzFWclhmYkVhTGh1RDhXX0xfdzBVbWVVblNvSks?oc=5",
-"source": "thecentersquare.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-17",
-"title": "Coweta County residents to weigh blocking future data center project",
-"url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRUV5RlVOd2NIbUJ5U2piNTJRemxOR0Fmc1gzV1IwYmloTEw1dnBLUHV6QW15cVY2VEVhSXgxSnRNbW5WZ0dYVkRSZ0NJcklra1FSU2N5Y1BVQjBGczRqY2VaWDJJQS12UTVNbzZwcWRPeWQ1YWpZcTJfUUh3MWpCNG0wcmRobmtBeVh4MF9jd2dYUTY3WWVlM3ZYYVZ5RWpLTmNpM2VUclNGTmVBMDZJNjBNUVZqcXFFZkRWbDBQeldublVwRkFtc29leFZaTDRDNzZzWk55Z1hBWmJwQXVZOWp2djZrWG93?oc=5",
-"source": "11alive.com",
-"kind": "Paused or cancelled"
-},
-{
-"date": "2026-11-26",
-"title": "Coweta County data center referendum petition moves to special election after judge's ruling",
-"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM3p2akhqUWV2UDBESWhJUDhRY0Zlc1M4dW44WmpuME1uUFROYmJYd2tuM1pwN1JBQnIwRm14NE1lVTd6RndfeF9HOGpyQ0x4NUxZdVB4UDM3a19aaHlRRHpTREs4SmE1S1Q4MEIzVmhxb29KRE5udThpcnJyU3lSRkJBQXlJN0l6WXVZOXZleC1mUkcxUVdsSzNPQjduTWFESWF2M1VMT0ljRV9nbVhIYml1aVRpaFozaldOWXh1X2s0TTF5YVJLWA?oc=5",
-"source": "cbsnews.com",
-"kind": "Opposition"
-}
-]
-},
-{
-"id": "el-paso-county-co",
-"name": "Data center activity in El Paso County, Colorado",
-"county": "El Paso County",
-"state": "CO",
-"lat": 38.8311,
-"lon": -104.5277,
-"status": "Proposed or planned",
-"companies": [],
-"invest_usd": null,
-"mw": null,
-"acres": null,
-"first": "2026-12-11",
-"last": "2026-12-30",
-"n": 3,
-"sites": 4,
-"ai_campuses": 0,
-"page": "data-centers-in-el-paso-county-colorado.html",
-"headlines": [
-{
-"date": "2026-12-30",
-"title": "Do I have any regrets? No. Colorado Springs mayoral candidate addresses data center meeting arrest",
-"url": "https://krdo.com/news/2026/12/29/candidate-faces-assault-charges/",
-"source": "krdo.com",
-"kind": "Other news"
-},
-{
-"date": "2026-12-20",
-"title": "Colorado Springs mayor: Why I said no to a data center — and yes to responsible growth (Opinion)",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPb3IweDh1MnlxV1l4Q2s4aVJNMXp3bEtZMmV1SDdoaTJqNzJYMkh1TTRQWkRnd0ZQOTdQX0p5M2ZyUm04WHdsaXBlam9iTTlWckZSMWJnQWtiemVGdHl1b3Vydnhfakl6TEdEeklUUW53ZkFPaVYyXzE1RWVsRllEWDFpdFFtQUdBSkswQ0ZockJVQQ?oc=5",
-"source": "denverpost.com",
-"kind": "Investment and plans"
-},
-{
-"date": "2026-12-11",
-"title": "Colorado Springs Launches Process to Develop Data Center Regulations With Resident Survey",
-"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPczlNN2NRS3ZqTFBJVGxWVGk1VlI3T3JveUdWTHZPQkxScWtuSDF0czUxUVFNRW9TejR2TE5VTTNvRzRPbGpHT2Fka1BjT2NZXzdadFM0M2hJUXpZcS1hbFliY2tHZ0pZOTU0eW5TTGJOTXVrdjB1N1pVVi0zY194Z0Q1clpWM1VpQkxYSVZTSUkxRUEyblNEQ0lxWjhkUl9pdXl6dg?oc=5",
-"source": "wisevoter.com",
-"kind": "Rules and moratoriums"
 }
 ]
 },
@@ -6435,11 +6498,11 @@
 "statuses": [
 [
 "Writing the rules",
-31
+32
 ],
 [
 "Proposed or planned",
-30
+29
 ],
 [
 "Moratorium or pause",
@@ -6459,7 +6522,7 @@
 ],
 [
 "Opposition",
-11
+12
 ],
 [
 "Rejected or halted",

@@ -1,0 +1,168 @@
+/* The existing switchboard keeps its controls and geometry. */
+#odc-busbar .odc-brand:has(.odc-way-home) {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  row-gap: 1px;
+  min-height: 44px;
+}
+#odc-busbar .odc-brand:has(.odc-way-home) > svg {grid-row: 1 / span 2}
+#odc-busbar .odc-brand .odc-way-home {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 11px/1.15 ui-monospace, monospace;
+  color: #8bdfff;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+#odc-busbar .odc-brand .odc-way-home svg {width: 14px; height: 14px}
+#odc-bay-05 .odc-bank a[href="/contact.html"]:has(.odc-way-icon) {min-height: 44px}
+#odc-bay-05 .odc-bank a[href="/contact.html"] span:has(.odc-way-icon) {
+  display: inline-flex; gap: 7px; align-items: center;
+}
+#odc-bay-05 .odc-bank a[href="/contact.html"] .odc-way-icon {
+  width: 19px; height: 19px; flex: none; color: #00c7f6;
+}
+html[data-theme=light] #odc-busbar .odc-brand .odc-way-home,
+html[data-theme=light] #odc-bay-05 .odc-bank a[href="/contact.html"] .odc-way-icon {color: #005b74}
+
+.odc-wayline {
+  --way-rule: #304d65;
+  --way-text: #e7f2f9;
+  --way-link: #9edfff;
+  --way-accent: #00c7f6;
+  --way-soft: #7599ac;
+  --way-chip: #102d43;
+  background: linear-gradient(100deg, #0b1f32, #0d2539);
+  border: 1px solid var(--way-rule);
+  border-inline-start: 3px solid var(--way-accent);
+  border-radius: 7px;
+  padding: 7px 16px;
+  margin: 0 0 22px;
+  color: var(--way-text);
+  min-width: 0;
+}
+html[data-theme=light] .odc-wayline {
+  --way-rule: #b9d0d5;
+  --way-text: #182935;
+  --way-link: #005b74;
+  --way-accent: #006a86;
+  --way-soft: #4f616b;
+  --way-chip: #e8f2f4;
+  background: linear-gradient(100deg, #f5f6f3, #f3f7f7);
+}
+html body .odc-wayline nav.odc-waypoint.dc-crumbs {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.odc-wayline .odc-waypoint ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.odc-wayline .odc-waypoint li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.odc-wayline .odc-waypoint :is(.odc-waylink,.odc-way-current) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  gap: 7px;
+  color: var(--way-link);
+  padding: 4px 7px;
+  text-decoration: none;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.odc-wayline .odc-waypoint .odc-way-current {
+  background: var(--way-chip);
+  padding-inline: 10px;
+  color: var(--way-text);
+  font-weight: 700;
+  border: 1px solid var(--way-rule);
+}
+.odc-wayline .odc-waypoint .odc-waylink:is(:focus-visible,:hover) {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  background: var(--way-chip);
+}
+.odc-wayline .odc-waypoint .odc-waylink:focus-visible {
+  outline: 2px solid var(--way-accent);
+  outline-offset: 2px;
+}
+.odc-wayline :is(.odc-way-icon,.odc-family-icon) {
+  flex: none; width: 24px; height: 24px; color: var(--way-accent);
+}
+.odc-wayline .odc-family-trace {width: 32px; height: 16px; flex: none; margin-inline: 5px; overflow: visible}
+[dir=rtl] .odc-wayline .odc-family-trace {transform: scaleX(-1)}
+.odc-family-rail {stroke: var(--way-soft); stroke-width: 1.15}
+.odc-family-signal {stroke: var(--way-accent); stroke-width: 1.45; stroke-dasharray: 100}
+.odc-family-port {fill: var(--way-accent)}
+@keyframes odc-way-ink {from {stroke-dashoffset: 100} to {stroke-dashoffset: 0}}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .odc-wayline .odc-family-signal,
+  html:not([data-motion=off]) :is(.odc-wayline,.odc-way-home,#odc-bay-05) :is(.odc-family-icon,.odc-way-icon) path {
+    stroke-dasharray: 100;
+    animation: odc-way-ink .42s ease-out backwards;
+  }
+  html:not([data-motion=off]) .odc-wayline li:nth-child(3) .odc-family-signal {animation-delay: .14s}
+  html:not([data-motion=off]) .odc-wayline .odc-family-icon path:nth-child(2) {animation-delay: .09s}
+  html:not([data-motion=off]) .odc-wayline .odc-family-icon path:nth-child(3) {animation-delay: .18s}
+}
+@media (max-width:680px) {
+  .odc-wayline {padding: 4px 8px; margin-bottom: 14px}
+  html body main > .wrap:first-child:has(> .odc-wayline) {padding-top: 10px}
+  html body main .ai-read:has(> .odc-wayline) .odc-waypoint ol {font-size: 14px}
+  .odc-wayline .odc-family-trace {width: 18px; margin-inline: 3px}
+  .odc-wayline li:not(:last-child) .odc-family-icon {display: none}
+  .odc-wayline :is(.odc-way-icon,.odc-family-icon) {width: 20px; height: 20px}
+  .odc-wayline .odc-waypoint .odc-waylink {padding-inline: 4px; gap: 5px}
+  .odc-wayline .odc-waypoint .odc-way-current {padding-inline: 7px}
+}
+
+.odc-way-example {width: var(--mx-col,min(1440px,88.334%)); margin: 20px auto 0}
+.odc-way-example .odc-wayline {margin-bottom: 0}
+@media(max-width:680px) {
+  .odc-way-example {width: calc(100% - 28px)}
+}
+
+/* The existing facility profile resets the space above its parent. */
+html body main#main > .wrap:first-child:has(> .odc-wayline + .cp-profile) {
+  padding-top: 34px;
+}
+/* Older switchboards supply the same Contact link at runtime. */
+#odc-bay-05 .odc-bank a[href="/contact.html"]:not(:has(.odc-way-icon)) {
+  min-height: 44px;
+}
+#odc-bay-05 .odc-bank a[href="/contact.html"]:not([aria-current]) span:not(:has(.odc-way-icon))::before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  margin-inline-end: 7px;
+  vertical-align: middle;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.6%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20aria-hidden=%22true%22%20focusable=%22false%22%3E%3Crect%20x=%223%22%20y=%225.5%22%20width=%2218%22%20height=%2213%22%20rx=%222%22/%3E%3Cpath%20pathLength=%22100%22%20d=%22m4.5%207%207.5%206%207.5-6M5%2017l4.5-4M19%2017l-4.5-4%22/%3E%3Cpath%20pathLength=%22100%22%20d=%22M7%2021h10M12%202.5v1.3%22%20stroke-width=%221.2%22/%3E%3C/svg%3E") center / contain no-repeat;
+}

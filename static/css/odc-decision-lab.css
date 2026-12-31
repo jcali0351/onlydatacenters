@@ -41,6 +41,6 @@
 body:has(>.dl){margin:0}
 html:has(.dl){scroll-padding-top:calc(var(--dl-top,90px) + 66px)}
 .dl{background:#07111f;padding-top:0}
-.dl>section,.dl>.top,.dl>nav{margin:0}
+html body main.dl>section+section:not(.band),html body main.dl>section,.dl>.top,.dl>nav{margin:0}
 .dl .top,.dl section:not(#verdict):not(#assumptions):not(#change):not(#working){background:#fff}
 .dl #bar{top:var(--dl-top,90px)}

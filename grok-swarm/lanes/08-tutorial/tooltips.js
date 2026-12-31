@@ -98,6 +98,19 @@ export const TOOLTIPS = {
   "talent.raider": { title: "Trespasser", body: "+5% damage at rival data centers Per rank, up to 5 ranks." },
   "talent.chain": { title: "Chain reaction", body: "Enemies you finish with a blast go off too Key talent, one rank." },
 
+  // ---- wave 2: replay sets and contextual tips
+  "replay.engineer.intro": { title: "Engineer refresher", body: "A short recap of Engineer play: tools, building, repairs and contracts. You can skip it at any time." },
+  "replay.engineer.outro": { title: "Engineer refresher done", body: "Keep MW served climbing, fix faults fast, and build ahead of the next raid." },
+  "replay.security.intro": { title: "Security refresher", body: "A short recap of Security play: weapons, raids and site defence. You can skip it at any time." },
+  "replay.security.outro": { title: "Security refresher done", body: "Watch the raid countdown, switch to Security in time, and keep the halls standing." },
+  "replay.board": { title: "Contract board", body: "The story contract board from the campaign chapter. Desktop: M, or the Contracts stand at the gate. Touch: the Contracts button. Each story contract has an Engineer way and a Security way." },
+  "replay.guns": { title: "Guns", body: "Security carries the guns. Desktop: 1-0 or the mouse wheel. Touch: Gun. Controller: next/previous weapon." },
+  "replay.defense": { title: "Site defence", body: "Sentry guns ($35K) fire on raiders by themselves. Barriers ($6K) stop people and robots. Both are placed with Engineer tools." },
+  "replay.skip": { title: "Skip", body: "Leave the refresher at any step. Skipping changes no rewards." },
+  "tip.firstRaid": { title: "First raid", body: "Raids come with a 20 second warning. Switch to Security to fight, and use sentry guns and barriers to protect units and halls. A beaten raid pays cash, XP and a supply crate." },
+  "tip.firstFault": { title: "First fault", body: "Faults stop a unit from working, which can lower MW served. Fix them with the Repair torch: a fix pays $2K and 30 XP." },
+  "tip.firstContract": { title: "First contract", body: "Bring 10 MW online. MW served is limited by the lowest of load, power and cooling. The contract pays $60K." },
+
   "prog.xp": { title: "Experience", body: "Earn XP from kills, repairs, builds, contracts, raids and time on site. Fill the bar to level up." },
   "prog.points": { title: "Talent points", body: "Each level gives one point to Security and one to Engineer. Spend them on the Character screen." },
   "prog.tier": { title: "Tiers", body: "A tier opens once you have spent five points per tier in that branch." },

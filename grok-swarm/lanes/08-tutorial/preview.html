@@ -28,13 +28,17 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .walk button{background:#1a2b44;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
 </style></head>
 <body>
-<header><h1>Total Demolition · Tutorial &amp; progression (Lane 8, wave 1)</h1>
-<nav><button data-t="tut" class="on">Tutorial</button><button data-t="xp">XP curve</button><button data-t="trees">Skill trees</button><button data-t="unlocks">Unlocks</button><button data-t="tips">Tooltips</button></nav></header>
+<header><h1>Total Demolition · Tutorial &amp; progression (Lane 8, waves 1–2)</h1>
+<nav><button data-t="tut" class="on">Tutorial</button><button data-t="replay">Replay sets</button><button data-t="ctips">Contextual tips</button><button data-t="xp">XP curve</button><button data-t="trees">Skill trees</button><button data-t="unlocks">Unlocks</button><button data-t="tips">Tooltips</button></nav></header>
 <main>
 <section id="tut"><h2>First 10 minutes · Campaign</h2>
 <div class="walk card"><button id="prev">◀ Previous</button> <button id="next">Next ▶</button> <label><input type="checkbox" id="touch"> Touch prompts</label> <span id="pos" class="muted"></span><div id="cur"></div></div>
 <canvas id="gl" aria-label="XP per level bars rendered with three.js"></canvas><p class="small muted" id="glnote">three.js preview: XP needed per level, levels 1–30.</p>
 <div id="steps"></div></section>
+<section id="replay" hidden><h2>Replay tutorial · one skippable set per career path</h2>
+<div class="walk card"><label>Path <select id="rpath"><option value="engineer">Engineer</option><option value="security">Security</option></select></label> <button id="rstart">Start</button> <button id="rnext">Complete step</button> <button id="rskip">Skip</button> <span id="rstate" class="muted"></span><ol id="rlog" class="small"></ol></div>
+<div id="replaybox"></div></section>
+<section id="ctips" hidden><h2>Contextual tips</h2><div id="ctipbox"></div></section>
 <section id="xp" hidden><h2>XP curve, levels 1–30</h2><p id="formula"></p><canvas id="curve" width="1100" height="260"></canvas><table id="xpt"></table><h3>XP sources in the live game</h3><table id="xps"></table></section>
 <section id="trees" hidden><h2>Skill trees</h2><p class="muted">Mirrors the live talents in gear.js. Each level gives one Security point and one Engineer point. A tier opens after 5 points per tier in that branch.</p><div id="treebox"></div></section>
 <section id="unlocks" hidden><h2>Unlocks</h2><div id="unlockbox"></div></section>
@@ -45,6 +49,8 @@ import * as THREE from "../../live/three.module.min.js";
 import { STEPS, META } from "./tutorial.js";
 import * as P from "./progression.js";
 import { TOOLTIPS } from "./tooltips.js";
+import { REPLAY, createReplayRunner } from "./replay.js";
+import { TIPS } from "./tips.js";
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tip = id => id && TOOLTIPS[id] ? '<div class="tip small"><b>' + esc(TOOLTIPS[id].title) + ':</b> ' + esc(TOOLTIPS[id].body) + '</div>' : "";
@@ -53,7 +59,7 @@ const isProp = o => JSON.stringify(o).includes("PROPOSED");
 // tabs
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  for (const id of ["tut","xp","trees","unlocks","tips"]) document.getElementById(id).hidden = id !== b.dataset.t;
+  for (const id of ["tut","replay","ctips","xp","trees","unlocks","tips"]) document.getElementById(id).hidden = id !== b.dataset.t;
 });
 
 // tutorial
@@ -61,7 +67,7 @@ function stepHtml(s, i) {
   const c = s.camera;
   return '<div class="card step"><div><div class="id">' + (i+1) + '. ' + esc(s.id) + '</div><div class="small muted">' + esc(s.window) + '</div>' +
     (s.interrupt ? '<span class="tag">interrupt</span>' : '') + (s.skipOnTouch ? '<span class="tag">skipped on touch</span>' : '') + (isProp(s) ? '<span class="tag prop">PROPOSED</span>' : '') + '</div><div>' +
-    '<div><span class="k">Desktop</span>' + esc(s.prompt.desktop) + '</div><div><span class="k">Touch</span>' + esc(s.prompt.touch) + '</div>' +
+    '<div><span class="k">Desktop</span>' + esc(s.prompt.desktop) + '</div><div><span class="k">Touch</span>' + esc(s.prompt.touch) + '</div>' + (s.prompt.controller ? '<div><span class="k">Controller</span>' + esc(s.prompt.controller) + '</div>' : '') +
     '<div class="small"><span class="k">Trigger</span>' + esc(s.trigger.event) + (s.trigger.when ? ' · ' + esc(s.trigger.when) : '') + (s.trigger.source ? ' · <span class="muted">' + esc(s.trigger.source) + '</span>' : '') + '</div>' +
     '<div class="small"><span class="k">Success</span>' + esc(s.success.check) + ' · <span class="muted">' + esc(s.success.detail) + '</span></div>' +
     (s.fallback ? '<div class="small"><span class="k">Fallback</span>' + esc(s.fallback) + '</div>' : '') +
@@ -79,6 +85,27 @@ document.getElementById("prev").onclick = () => { at = (at + STEPS.length - 1) %
 document.getElementById("next").onclick = () => { at = (at + 1) % STEPS.length; showCur(); };
 document.getElementById("touch").onchange = showCur;
 showCur();
+
+// replay sets
+const rstep = (s, i) => '<div class="card step"><div><div class="id">' + (i+1) + '. ' + esc(s.id) + '</div><span class="tag">' + esc(s.kind) + '</span><div class="small muted">' + esc(s.window) + '</div></div><div>' +
+  '<div><span class="k">Desktop</span>' + esc(s.prompt.desktop) + '</div><div><span class="k">Touch</span>' + esc(s.prompt.touch) + '</div><div><span class="k">Controller</span>' + esc(s.prompt.controller) + '</div>' +
+  '<div class="small"><span class="k">Trigger</span>' + esc(s.trigger.event) + (s.trigger.when ? ' · ' + esc(s.trigger.when) : '') + (s.trigger.after ? ' · after ' + esc(s.trigger.after) : '') + '</div>' +
+  '<div class="small"><span class="k">Success</span>' + esc(s.success.check) + ' · <span class="muted">' + esc(s.success.detail) + '</span></div>' +
+  '<div class="small"><span class="k">Camera hint</span>' + esc(s.camera.shot) + ' → ' + esc(s.camera.target) + ' · ' + esc(s.camera.move) + (s.camera.seconds ? ' · ' + s.camera.seconds + ' s' : '') + '</div>' + tip(s.tooltip) + '</div></div>';
+document.getElementById("replaybox").innerHTML = ["engineer","security"].map(p => { const R = REPLAY[p]; return '<h3>' + esc(R.title) + '</h3><div class="card small"><b>Skip:</b> ' + esc(R.skip.prompt.desktop) + ' · ' + esc(R.skip.condition) + '<br><span class="muted">' + esc(R.skip.result) + '</span><br><b>Starts when:</b> ' + esc(R.startWhen) + '</div>' + R.steps.map(rstep).join(""); }).join("");
+let rr = null, rpath = "engineer", rnow = 0;
+const rlog = m => { const li = document.createElement("li"); li.textContent = m; document.getElementById("rlog").append(li); };
+const rstate = () => { document.getElementById("rstate").textContent = rr ? (rr.ended ? "Ended: " + rr.ended : "Current: " + rr.current.id) : "Not started"; };
+document.getElementById("rstart").onclick = () => { rpath = document.getElementById("rpath").value; document.getElementById("rlog").innerHTML = ""; rr = createReplayRunner(rpath, { snapshot: () => ({}), onStep: s => rlog("show " + s.id + " (" + s.kind + ")"), onEnd: e => rlog("end: " + e.how) }); rlog("start " + rpath); rr.update(rnow); rstate(); };
+document.getElementById("rnext").onclick = () => { if (!rr || rr.ended) return; rnow += 60000; rr.update(rnow); rstate(); };
+document.getElementById("rskip").onclick = () => { if (!rr || rr.ended) return; rr.skip(); rstate(); };
+document.getElementById("ctipbox").innerHTML = TIPS.map(t => '<div class="card"><h3>' + esc(t.title) + ' <span class="muted small">' + esc(t.id) + '</span></h3>' +
+  '<div><span class="k">Desktop</span>' + esc(t.prompt.desktop) + '</div><div><span class="k">Touch</span>' + esc(t.prompt.touch) + '</div><div><span class="k">Controller</span>' + esc(t.prompt.controller) + '</div>' +
+  '<div class="small"><span class="k">Trigger</span>' + esc(t.trigger.event) + ' · ' + esc(t.trigger.when) + ' · <span class="muted">' + esc(t.trigger.source) + '</span></div>' +
+  '<div class="small"><span class="k">Show once</span>' + esc(t.showOnce.scope) + ' · ' + esc(t.showOnce.key) + ' · ' + esc(t.showOnce.rule) + '</div>' +
+  '<div class="small"><span class="k">Dismiss</span>' + esc(t.dismiss.when) + ' · <span class="muted">' + esc(t.dismiss.detail) + '</span></div>' +
+  '<div class="small"><span class="k">Camera hint</span>' + esc(t.camera.shot) + ' → ' + esc(t.camera.target) + ' · ' + esc(t.camera.move) + '</div>' +
+  '<div class="small"><span class="k">Already covered</span><span class="muted">' + esc(t.existingCoverage) + '</span></div>' + tip(t.tooltip) + '</div>').join("");
 
 // XP
 document.getElementById("formula").innerHTML = '<code>' + esc(P.XP_FORMULA) + '</code> · total XP to reach level 30: <b>' + P.XP_TO_LEVEL_30.toLocaleString() + '</b> · live max level ' + P.LIVE_MAX_LEVEL;

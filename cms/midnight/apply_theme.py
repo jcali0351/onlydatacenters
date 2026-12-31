@@ -367,6 +367,7 @@ def build(src,output,qa):
         runpy.run_path(str(HERE/"studio.py"),init_globals={"z":z,"theme":art})
         conduit_export.studio(art)
         conduit_export.collect(art,z)
+        home_chapters=runpy.run_path(str(HERE/"hero_chapters.py"))["chapters"]
         add_film=runpy.run_path(str(HERE/"films"/"collection.py"))["catalog"](art,key)
         tools_page=runpy.run_path(str(HERE/"tools"/"build.py"))["build"](z,art,key)
         careers=runpy.run_path(str(HERE/"jobs"/"build.py"))
@@ -454,6 +455,8 @@ def build(src,output,qa):
                     if 'class="brand tc-brand"' in page:
                         page=careers["navigation"](page,name)
                         page=conduit_export.static_page(page,name)
+                        if name=="index.html":
+                            page=home_chapters(page,art,logo)
                         # Paint the background before the first stylesheet request finishes.
                         page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#07111F">\n  <style>html{color-scheme:dark;background:#07111F;color:#F1F8FF}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page

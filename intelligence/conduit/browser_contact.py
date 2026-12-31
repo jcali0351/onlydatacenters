@@ -83,6 +83,72 @@ def fetch(url):
     req=Request(url,headers={"User-Agent":"Mozilla/5.0 ODC Contact read-only QA"})
     with urlopen(req,timeout=15) as response:return response.read(),response.headers.get_content_type()
 
+def audit_dot_dock(page, surface):
+    """Run against an already loaded, isolated shell. Never submit a form or prompt."""
+    previous, controls = {
+        "contact": (".sd-hero-links > a:last-of-type", ".sd-hero-links a,.sd-replay,.tw-submit"),
+        "home": (".hero .actions > a:last-of-type", ".hero .actions a,.mx-tour button,.mx-who-replay"),
+        "twin": ("#map", "#map,#globe,#hud-toggle,#zoom button,#year,.ticks button,#layers button,#share"),
+        "forum": (".feed .bar > form[role=search] button", ".feed .bar button,.feed .bar input,.join,.discussion>summary,"
+                  ".discussion[open] .thread summary,.discussion[open] .thread button"),
+    }[surface]
+    host = page.locator(f'odc-dot[data-dock="{surface}"]')
+    assert page.locator("odc-dot").count() == host.count() == 1
+    launch = host.get_by_role("button", name="Ask Dot", exact=True)
+    assert launch.get_attribute("aria-haspopup") == "dialog"
+    assert launch.get_attribute("aria-expanded") == "false"
+    assert host.locator("style,[style]").count() == 0
+
+    def measure():
+        return host.evaluate("""(host,selector)=>{
+          const b=host.shadowRoot.querySelector('#launch').getBoundingClientRect();
+          const rects=[...document.querySelectorAll(selector)].filter(n=>n.checkVisibility());
+          const conflicts=rects.concat([...document.querySelectorAll('#totals>div,#plan')]).filter(n=>{
+            const r=n.getBoundingClientRect();
+            return b.left<r.right && r.left<b.right && b.top<r.bottom && r.top<b.bottom;
+          });
+          return {x:b.x,y:b.y,width:b.width,height:b.height,targets:rects.length,
+            overlap:conflicts.map(n=>n.id||n.className),
+            small:rects.filter(n=>n.offsetWidth<44||n.offsetHeight<44).map(n=>n.outerHTML.slice(0,92)),
+            overflow:document.documentElement.scrollWidth-innerWidth};
+        }""", controls)
+
+    top = measure()
+    assert top["targets"] and min(top["width"], top["height"]) >= 44, top
+    assert not top["overlap"] and not top["small"] and top["overflow"] <= 0, top
+    assert 0 <= top["x"] <= page.viewport_size["width"] - top["width"]
+    page.locator(previous).focus()
+    page.keyboard.press("Tab")
+    assert launch.evaluate("el=>el.matches(':focus-visible')")
+    page.keyboard.press("Enter")
+    dialog = host.locator("dialog[open]")
+    dialog.wait_for()
+    assert launch.get_attribute("aria-expanded") == "true"
+    assert dialog.evaluate("""d=>d.contains(d.getRootNode().activeElement) &&
+      d.scrollWidth<=d.clientWidth && [...d.querySelectorAll('button,#prompt,#voiceSource,#dotConsent label')]
+        .filter(n=>n.checkVisibility()).every(n=>n.offsetWidth>=44 && n.offsetHeight>=44)""")
+    # Native focus restoration can precede dispatch of the queued dialog close event.
+    def wait_closed():
+        host.locator('#launch:focus[aria-expanded=false]').wait_for()
+    page.keyboard.press("Escape")
+    wait_closed()
+    assert not dialog.count() and launch.get_attribute("aria-expanded") == "false"
+    if page.evaluate("navigator.maxTouchPoints"):
+        launch.tap()
+    else:
+        launch.click()
+    dialog.locator("#close").click()
+    wait_closed()
+    assert not dialog.count() and not host.locator("style,[style]").count()
+    page.evaluate("scrollTo({top:420,behavior:'instant'})")
+    page.wait_for_timeout(100)
+    scrolled = measure()
+    assert not scrolled["overlap"] and scrolled["overflow"] <= 0, scrolled
+    assert abs(top["y"] - scrolled["y"] - page.evaluate("scrollY")) <= 1, scrolled
+    page.evaluate("scrollTo({top:0,behavior:'instant'})")
+    return top, scrolled
+
+
 def main():
     src,_=fetch(URL);source=src.decode("utf8");html=nav_link(enhance(source))
     assert html.count('class="sd-hero"')==html.count(CSS)==html.count(JS)==1

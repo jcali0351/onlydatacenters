@@ -923,3 +923,19 @@ main>.odc-forum-film .odc-play[hidden]{display:none}
     & :focus-visible{outline-color:var(--a)}
   }
 }
+
+/* Touch targets in the rails sharing space with inline Ask Dot. */
+body.twin:has(#deck .tabs > odc-dot[data-dock=twin]) :is(.tabs button,#hud-toggle,#zoom button,#layers button,#share,.ticks button,#year){
+ min-width:44px;min-height:44px
+}
+body.twin #deck .hud:has(.tabs > odc-dot[data-dock=twin]){flex-wrap:wrap;gap:10px}
+body.twin #deck .tabs:has(> odc-dot[data-dock=twin]){align-items:center;gap:6px}
+body.twin #deck .tabs > odc-dot[data-dock=twin]{margin-inline-start:4px}
+html body main .hero:has(odc-dot[data-dock=home]) .mx-tour button,
+html body main:has(.hero odc-dot[data-dock=home]) .mx-who-replay{min-width:44px;min-height:44px}
+body.forum-signal-deck .feed:has(> .bar > odc-dot[data-dock=forum]) .thread details > summary{
+ min-height:44px;padding-block:10px
+}
+@media(max-width:359px){
+ body.twin #deck:has(odc-dot[data-dock=twin]) .axis{flex-direction:column;align-items:stretch;gap:4px}
+}

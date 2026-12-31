@@ -1282,10 +1282,14 @@ async function backdrop(){
   scene.add(new THREE.Mesh(merged(geo),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95})));
   const b=engine.geometry.boundingBox,q=engine.getWorldScale(new THREE.Vector3()).x,k=21/((b.max.x-b.min.x)*q),t=new THREE.Group();
   engine.position.set(0,0,0);engine.material.envMapIntensity=.7;t.add(engine);t.scale.setScalar(k);t.position.set(STILL?-20:-LONG,.6-b.min.y*q*k,Z);scene.add(t);scenery.train=t;
-  // The caboose follows, on the same rails.
-  const tail=await load("train-caboose");if(!tail)return;
-  const c=tail.geometry.boundingBox,w=tail.getWorldScale(new THREE.Vector3()).x,z=11.6/((c.max.x-c.min.x)*w)/k,h=new THREE.Group();
-  tail.position.set(0,0,0);tail.material.envMapIntensity=.7;h.add(tail);h.scale.setScalar(z);h.position.set(17/k,b.min.y*q-c.min.y*w*z,0);t.add(h);scenery.cars=1;
+  // The cars follow on the same rails, coupled end to end. The caboose is always last.
+  let end=10.5;scenery.cars=0;
+  for(const[n,long]of[["train-tank",12.4],["train-blue",12.6],["train-wood",12.2],["train-caboose",11.6]]){
+    const car=await load(n);if(!car)continue;
+    const c=car.geometry.boundingBox,w=car.getWorldScale(new THREE.Vector3()).x,z=long/((c.max.x-c.min.x)*w)/k,h=new THREE.Group();
+    car.position.set(0,0,0);car.material.envMapIntensity=.7;h.add(car);h.scale.setScalar(z);h.position.set((end+.4+long/2)/k,b.min.y*q-c.min.y*w*z,0);end+=.4+long;t.add(h);scenery.cars++;
+  }
+  scenery.long=end;
 }
 // Street trees. Each keeps its place, size, lean and every rule it had; only the drawing changes.
 // Trunk and branches are real geometry up close and a light version farther out. The crown is leaf
@@ -1394,7 +1398,7 @@ function drawSeen(src,wide,up,keep){
   twin.onBeforeShadow=()=>{twin.count=twin.userData.cast};twin.onBeforeRender=()=>{twin.count=twin.userData.seen};
   src.visible=false;scene.add(twin);crowds.push({src,twin,wide,up,keep});return twin;
 }
-function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-(TT*7)%420;t.visible=t.position.x>-165}
+function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-(TT*7)%420;t.visible=t.position.x>-165-(scenery.long||0)}
 // A few parked cars are drawn as a graffiti van or a dump truck. They are still the same cars to the
 // game: same spot, same hit area, same score, and they flatten the same way.
 async function fleet(){

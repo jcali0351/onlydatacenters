@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Total Demolition — Act 1 campaign preview</title>
+<title>Total Demolition — Full campaign preview</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1422;color:#edf2f8;font:15px/1.45 system-ui,sans-serif}
 header{padding:22px 28px 12px}h1{margin:0;font-size:30px}h2{margin:0 0 6px;font-size:24px}h3{margin:18px 0 6px;font-size:16px;color:#ffd065}
@@ -19,7 +19,8 @@ ul{margin:6px 0;padding-left:20px}.line{margin:7px 0}.line b{margin-right:6px}
 @media(max-width:800px){main{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><h1>Total Demolition — Campaign preview</h1><p>Act 1 · Lights On at Lantern Yard · Six missions, 10–30 MW</p></header>
+<header><h1>Total Demolition — Campaign preview</h1><p>Full campaign · Five acts · 26 missions, 10–1,000 MW</p></header>
+<nav id="actNav" aria-label="Acts"></nav>
 <nav id="nav" aria-label="Missions"></nav>
 <main>
 <section><h2 id="title"></h2><p id="brief" class="muted"></p>
@@ -61,9 +62,11 @@ function stage(m,b){
  const dark=b.at==="onFail";
  scene.background.set(dark?"#171b2b":b.at==="outro"?"#29435d":"#23405d");
  box(world,30,.3,20,0,-.3,0,"#3b4b50");
- const demolition=m.mode==="demo",rival=m.id==="a1m5"&&b.at!=="intro";
- box(world,10,4,4,-7,0,-5,rival?"#b9a27c":"#586f88");
- box(world,10,4,4,6,0,-5,rival?"#b9a27c":"#586f88");
+ const rivalObj=m.objectives.find(o=>o.type==="defeat_rival"||o.type==="capture"||o.target==="core");
+ const demolition=m.mode==="demo",rival=!!rivalObj&&b.at!=="intro";
+ const rivalColor=rivalObj&&rivalObj.rival===0?"#41658f":rivalObj&&rivalObj.rival===1?"#a94b43":"#b9a27c";
+ box(world,10,4,4,-7,0,-5,rival?rivalColor:"#586f88");
+ box(world,10,4,4,6,0,-5,rival?rivalColor:"#586f88");
  const n=Math.min(12,Math.round(m.scale/2.5));
  const racks=new THREE.InstancedMesh(new THREE.BoxGeometry(1.1,2,1.3),new THREE.MeshStandardMaterial({color:"#263545"}),n);
  const matrix=new THREE.Matrix4();
@@ -71,7 +74,7 @@ function stage(m,b){
  world.add(racks);
  box(world,2,1.4,1.6,4,0,-.5,"#55b7cf");box(world,2,1.6,1.6,7,0,-.5,"#d6a24d");
  if(demolition||rival){box(world,3.4,1.5,2.4,3,0,5.5,"#f2b84b");box(world,1.6,1.3,1.8,2.6,1.5,5.5,"#d39c35");box(world,.4,1.6,3.2,5,0,5.5,"#c9ced2");}
- if(m.id==="a1m6"&&(b.at==="midpoint"||b.at==="onFail")){box(world,2.5,4,2,10,1,4,"#c94f45");box(world,1.5,1.3,1.5,10,5,4,"#39404c");}
+ if(["a1m6","a3m5","a5m5"].includes(m.id)&&(b.at==="midpoint"||b.at==="onFail")){box(world,2.5,4,2,10,1,4,"#c94f45");box(world,1.5,1.3,1.5,10,5,4,"#39404c");}
  const speakers=[...new Set(b.lines.map(l=>l.speaker))];
  speakers.forEach((id,i)=>{const x=-9+i*2.4;const body=new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,1.5,12),new THREE.MeshStandardMaterial({color:chars[id].color}));body.position.set(x,.9,6.5);world.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.38,12,8),new THREE.MeshStandardMaterial({color:"#efd0ad"}));head.position.set(x,2,6.5);world.add(head);});
  if(b.at==="midpoint")camera.position.set(-10,8,16);else if(b.at==="outro")camera.position.set(3,18,20);else camera.position.set(11,11,19);
@@ -80,7 +83,8 @@ function stage(m,b){
 function render(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);}
 function draw(){
  const m=MISSIONS[mi],r=resolveMission(m,path),b=m.beats[bi],br=m.branch[path];
- $("nav").replaceChildren(...MISSIONS.map((x,i)=>button((i+1)+". "+x.title+" · "+x.scale+" MW",i===mi,()=>{mi=i;bi=0;draw();})));
+ $("actNav").replaceChildren(...ACTS.map(a=>button("Act "+a.id+" · "+a.title,a.id===m.act,()=>{mi=MISSIONS.findIndex(x=>x.act===a.id);bi=0;draw();})));
+ $("nav").replaceChildren(...MISSIONS.map((x,i)=>x.act===m.act?button((i+1)+". "+x.title+" · "+x.scale+" MW",i===mi,()=>{mi=i;bi=0;draw();}):null).filter(Boolean));
  $("title").textContent=m.title;$("brief").textContent=m.briefing;
  $("branches").replaceChildren(...["engineer","security"].map(p=>button(p==="engineer"?"Engineer path":"Security path",p===path,()=>{path=p;draw();})));
  $("beats").replaceChildren(...m.beats.map((x,i)=>button(x.at,i===bi,()=>{bi=i;draw();})));

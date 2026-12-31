@@ -1273,6 +1273,10 @@ async function backdrop(){
   scene.add(new THREE.Mesh(merged(geo),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95})));
   const b=engine.geometry.boundingBox,q=engine.getWorldScale(new THREE.Vector3()).x,k=21/((b.max.x-b.min.x)*q),t=new THREE.Group();
   engine.position.set(0,0,0);engine.material.envMapIntensity=.7;t.add(engine);t.scale.setScalar(k);t.position.set(STILL?-20:-LONG,.6-b.min.y*q*k,Z);scene.add(t);scenery.train=t;
+  // The caboose follows, on the same rails.
+  const tail=await load("train-caboose");if(!tail)return;
+  const c=tail.geometry.boundingBox,w=tail.getWorldScale(new THREE.Vector3()).x,z=11.6/((c.max.x-c.min.x)*w)/k,h=new THREE.Group();
+  tail.position.set(0,0,0);tail.material.envMapIntensity=.7;h.add(tail);h.scale.setScalar(z);h.position.set(17/k,b.min.y*q-c.min.y*w*z,0);t.add(h);scenery.cars=1;
 }
 // Street trees. Each keeps its place, size, lean and every rule it had; only the drawing changes.
 // Trunk and branches are real geometry up close and a light version farther out. The crown is leaf
@@ -1338,11 +1342,11 @@ function stepTrees(){
     for(const m of[s.leaf,s.near,s.far]){m.count=m.userData.cast;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
   }
   grove.stale=false;
-  for(const{src,twin,wide,up}of crowds){
+  for(const{src,twin,wide,up,keep}of crowds){
     const from=src.instanceMatrix.array,to=twin.instanceMatrix.array,tint=src.instanceColor?.array;let n=0,seen=0;
     for(let k=0;k<ks;k++){
       for(let i=0;i<src.count;i++){
-        const o=i*16,x=from[o+12],z=from[o+14];ball.center.set(x,from[o+13]+up,z);ball.radius=wide;const s=eyeF.intersectsSphere(ball);
+        if(keep&&!keep(i))continue;const o=i*16,x=from[o+12],z=from[o+14];ball.center.set(x,from[o+13]+up,z);ball.radius=wide;const s=eyeF.intersectsSphere(ball);
         if(k?s||Math.hypot(x-q.x,z-q.z)>78:!s)continue;
         for(let j=0;j<16;j++)to[n*16+j]=from[o+j];if(tint)for(let j=0;j<3;j++)twin.instanceColor.array[n*3+j]=tint[i*3+j];n++;
       }
@@ -1354,15 +1358,34 @@ function stepTrees(){
 // Cars and townspeople get the same treatment: the game keeps writing every one to its own list, and
 // a twin draws the ones that matter.
 const crowds=[];
-function drawSeen(src,wide,up){
+function drawSeen(src,wide,up,keep){
   const twin=new THREE.InstancedMesh(src.geometry,src.material,src.count);twin.count=0;twin.castShadow=src.castShadow;twin.receiveShadow=src.receiveShadow;twin.frustumCulled=false;
   if(src.instanceColor)twin.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(src.count*3),3);
   twin.onBeforeShadow=()=>{twin.count=twin.userData.cast};twin.onBeforeRender=()=>{twin.count=twin.userData.seen};
-  src.visible=false;scene.add(twin);crowds.push({src,twin,wide,up});
+  src.visible=false;scene.add(twin);crowds.push({src,twin,wide,up,keep});return twin;
 }
 function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-(TT*7)%420;t.visible=t.position.x>-165}
+// A few parked cars are drawn as a graffiti van or a dump truck. They are still the same cars to the
+// game: same spot, same hit area, same score, and they flatten the same way.
+async function fleet(){
+  const body=new Map(),jobs=[["van-graffiti",5.5,TOUCH?[3,14]:[3,9,14]],["truck-dump",6.3,TOUCH?[6]:[6,17]]];
+  for(const[n,long,at]of jobs){
+    let m=null;try{const g=(await L.loadAsync("cast/"+n+".glb")).scene;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&!m)m=o})}catch(e){}
+    if(!m){scenery.failed.push(n);continue}
+    // Un-quantize into metres, wheels on the ground, nose along the car's own forward axis.
+    const from=m.geometry,P=from.attributes.position,N=from.attributes.normal,g=new THREE.BufferGeometry(),b=new THREE.Box3().setFromObject(m),k=long/(b.max.x-b.min.x),M=new THREE.Matrix4().makeRotationY(Math.PI/2).multiply(new THREE.Matrix4().makeScale(k,k,k)).multiply(new THREE.Matrix4().makeTranslation(0,-b.min.y,0)).multiply(m.matrixWorld);
+    const p=new Float32Array(P.count*3),q=new Float32Array(P.count*3),R3=new THREE.Matrix3().getNormalMatrix(M),v=V();
+    for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(M).toArray(p,i*3);if(N)v.fromBufferAttribute(N,i).applyMatrix3(R3).normalize().toArray(q,i*3)}
+    g.setAttribute("position",new THREE.BufferAttribute(p,3));if(N)g.setAttribute("normal",new THREE.BufferAttribute(q,3));g.setAttribute("uv",from.attributes.uv);g.setIndex(from.index);if(!N)g.computeVertexNormals();
+    m.material.envMapIntensity=.7;if(m.material.map)m.material.map.anisotropy=TOUCH?1:4;
+    const own=new Set(at.filter(i=>i<cars.length));own.forEach(i=>body.set(i,n));
+    const src={geometry:g,material:m.material,count:cars.length,castShadow:true,receiveShadow:false,instanceMatrix:carMesh.instanceMatrix};
+    drawSeen(src,4.6,1.2,i=>own.has(i));
+  }
+  crowds.find(c=>c.src===carMesh).keep=i=>!body.has(i);scenery.fleet=body.size;
+}
 const dress=()=>{drawSeen(carMesh,4.2,.9);for(const r in folkMesh)drawSeen(folkMesh[r],2.6,1);return plantTrees()}
-const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(backdrop).catch(()=>{}).then(()=>scenery.done=true);
+const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(fleet).catch(()=>scenery.failed.push("fleet")).then(backdrop).catch(()=>{}).then(()=>scenery.done=true);
 if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
-window.__demo={scenery,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};
+window.__demo={scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

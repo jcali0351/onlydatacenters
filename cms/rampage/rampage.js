@@ -347,7 +347,7 @@ const tr=(g,x,y,z)=>g.translate(x,y,z),propGeo={
 const propMesh={},vmat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88});
 for(const k in propGeo){const l=props.filter(p=>p.kind===k);propMesh[k]=new THREE.InstancedMesh(propGeo[k](),vmat,l.length);propMesh[k].castShadow=true;propMesh[k].frustumCulled=false;l.forEach((p,i)=>p.i=i);scene.add(propMesh[k])}
 function setProp(p){dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();propMesh[p.kind].setMatrixAt(p.i,dummy.matrix);propMesh[p.kind].instanceMatrix.needsUpdate=true;if(p.kind==="tree")grove.stale=true}
-const grove={sets:[],stale:false,t:0,old:[]}; // the detailed trees that stand in for the simple ones, see plantTrees
+const grove={sets:[],stale:false,old:[]}; // the detailed trees that stand in for the simple ones, see plantTrees
 props.forEach(setProp);
 // A forked trunk and crossed leaf clusters share the prop's exact transform.
 function canopy(){
@@ -785,7 +785,7 @@ function step(dt,draw=true){
   else{cam.position.set(man.x,man.y+1.62+Math.abs(Math.sin(man.bob))*.045,man.z);cam.rotation.set(man.pitch,man.yaw,0,"YXZ")}
   if(shake>.01&&!STILL){const s=shake*(driving?.55:.16);cam.position.x+=R(-s,s);cam.position.y+=R(-s,s);cam.rotation.z+=R(-s,s)*.05}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
-  stepTrain();stepTrees(dt);stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
+  stepTrain();if(draw)stepTrees();stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
   seeU.value.set(dozer.x,2,dozer.z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
 }
 
@@ -1247,19 +1247,21 @@ requestAnimationFrame(frame);
 // game is playable, and a file that fails to load just leaves that piece out.
 const scenery={towers:0,train:null,failed:[]};
 async function backdrop(){
-  const load=async n=>{try{const g=await L.loadAsync("cast/"+n+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});m.geometry.computeBoundingBox();return m}catch(e){scenery.failed.push(n);return null}};
+  const load=async n=>{try{const g=await L.loadAsync("cast/"+n+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});m.geometry.computeBoundingBox();m.whole=g.scene;return m}catch(e){scenery.failed.push(n);return null}};
   // [model, bearing in degrees from straight behind the data center, distance, height, turn]; phones draw the first five
   const spots=[["sky-deco",-7,205,72,.2],["sky-glass",5,196,80,-.5],["sky-black",-19,200,55,.5],["sky-round",16,208,58,0],["sky-concrete",27,198,46,-.4],
     ["sky-glass",-28,216,62,.9],["sky-concrete",-13,232,60,.3],["sky-black",10.5,236,72,-.2],["sky-round",-36,224,44,1.2],["sky-deco",35,226,50,-.6],["sky-concrete",-1,238,66,1.6]].slice(0,TOUCH?5:11);
   for(const n of new Set(spots.map(s=>s[0]))){
     const m=await load(n);if(!m)continue;
-    const mat=m.material;mat.fog=false;mat.envMapIntensity=.7;
-    mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <opaque_fragment>","outgoingLight=mix(outgoingLight,vec3(.42,.52,.62),clamp(length(vViewPosition)/620.,.0,.55));\n#include <opaque_fragment>")};
-    const b=m.geometry.boundingBox,q=m.getWorldScale(new THREE.Vector3()).y,tall=(b.max.y-b.min.y)*q;
+    const whole=m.whole,b=new THREE.Box3().setFromObject(whole),tall=b.max.y-b.min.y;
+    whole.traverse(o=>{
+      if(!o.isMesh)return;const mat=o.material;mat.fog=false;mat.envMapIntensity=.7;if(mat.map)mat.map.anisotropy=4;
+      mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <opaque_fragment>","outgoingLight=mix(outgoingLight,vec3(.42,.52,.62),clamp(length(vViewPosition)/620.,.0,.55));\n#include <opaque_fragment>")};
+    });
     for(const[k,deg,r,h,turn]of spots){
       if(k!==n)continue;
-      const a=deg*Math.PI/180,g=new THREE.Group(),c=m.clone();c.position.set(0,0,0);g.add(c);g.scale.setScalar(h/tall);
-      g.position.set(Math.sin(a)*r,h/2-1,-Math.cos(a)*r);g.rotation.y=-a+turn;g.updateMatrixWorld(true);g.traverse(o=>o.matrixAutoUpdate=false);scene.add(g);scenery.towers++;
+      const a=deg*Math.PI/180,g=new THREE.Group();g.add(whole.clone());g.scale.setScalar(h/tall);
+      g.position.set(Math.sin(a)*r,-1-b.min.y*h/tall,-Math.cos(a)*r);g.rotation.y=-a+turn;g.updateMatrixWorld(true);g.traverse(o=>o.matrixAutoUpdate=false);scene.add(g);scenery.towers++;
     }
     await new Promise(r=>setTimeout(r,60));
   }
@@ -1289,7 +1291,7 @@ async function plantTrees(){
   for(const n in sets){
     const[near,far,leaf]=pack[n],[k,sink,r,g,b]=KINDS[n],list=sets[n];
     const map=leaf.material.map;
-    if(TOUCH){const c=document.createElement("canvas");c.width=c.height=1024;c.getContext("2d").drawImage(map.image,0,0,1024,1024);map.image=c}else map.anisotropy=4;
+    if(TOUCH){const c=document.createElement("canvas");c.width=c.height=1024;c.getContext("2d").drawImage(map.image,0,0,1024,1024);map.image=c}else map.anisotropy=2;
     const lm=new THREE.MeshLambertMaterial({map,vertexColors:true,alphaTest:.4,side:THREE.DoubleSide,color:new THREE.Color(r,g,b)});
     lm.onBeforeCompile=s=>{
       s.uniforms.uT=clockU;
@@ -1306,27 +1308,61 @@ async function plantTrees(){
         .replace("#include <emissivemap_fragment>","totalEmissiveRadiance+=diffuseColor.rgb*vec3(.34,.42,.52);");
     };
     near.material.envMapIntensity=far.material.envMapIntensity=.48;
-    const mk=(m,mat,shade)=>{const i=new THREE.InstancedMesh(m.geometry,mat,list.length);i.count=0;i.frustumCulled=false;i.castShadow=shade&&!TOUCH;i.receiveShadow=true;scene.add(i);return i};
-    grove.sets.push({list,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true)});
+    const mk=(m,mat,shade)=>{const i=new THREE.InstancedMesh(m.geometry,mat,list.length);i.count=0;i.frustumCulled=false;i.castShadow=shade&&!TOUCH;i.receiveShadow=true;const lead=m.userData.lead||Infinity;i.onBeforeShadow=()=>{i.count=i.userData.cast;m.geometry.setDrawRange(0,lead)};i.onBeforeRender=()=>{i.count=i.userData.seen;m.geometry.setDrawRange(0,Infinity)};scene.add(i);return i};
+    grove.sets.push({list,size:k,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true)});
   }
   for(const m of grove.old)m.visible=false;
   grove.stale=true;scenery.trees=all.length;scenery.kinds=Object.keys(sets);
 }
-const treeM=new THREE.Matrix4();
-function stepTrees(dt){
-  if(!grove.sets.length||((grove.t-=dt)>0&&!grove.stale))return;grove.t=.25;grove.stale=false;
-  const reach=TOUCH?11:26;
+const eyeM=new THREE.Matrix4(),eyeF=new THREE.Frustum(),ball=new THREE.Sphere();
+// Only trees in view are drawn. Trees out of view still cast shadows into it: they sit after the
+// visible ones in each list, and only the shadow pass counts that far. Crown shadows use one card
+// per leaf cluster, since the crossed ones land on the same spot.
+function stepTrees(){
+  cam.updateMatrixWorld();eyeF.setFromProjectionMatrix(eyeM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse.copy(cam.matrixWorld).invert()));
+  const reach=TOUCH?11:26,q=sun.target.position,ks=TOUCH?1:2;
   for(const s of grove.sets){
-    let a=0,b=0,c=0;
-    for(const p of s.list){
-      dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();treeM.multiplyMatrices(dummy.matrix,s.base);
-      s.leaf.setMatrixAt(c++,treeM);if(Math.hypot(p.x-cam.position.x,p.z-cam.position.z)<reach)s.near.setMatrixAt(a++,treeM);else s.far.setMatrixAt(b++,treeM);
+    if(grove.stale)for(const p of s.list){
+      dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();
+      p.look=(p.look||new THREE.Matrix4()).multiplyMatrices(dummy.matrix,s.base);p.mid=(p.mid||V()).set(0,0,0).applyMatrix4(p.look);p.wide=s.size*p.sc*1.35;
     }
-    s.near.count=a;s.far.count=b;s.leaf.count=c;s.near.instanceMatrix.needsUpdate=s.far.instanceMatrix.needsUpdate=s.leaf.instanceMatrix.needsUpdate=true;
+    const n=[0,0,0],put=(m,i,p)=>m.setMatrixAt(n[i]++,p.look);
+    for(let k=0;k<ks;k++){
+      for(const p of s.list){
+        ball.center.copy(p.mid);ball.radius=p.wide;const seen=eyeF.intersectsSphere(ball);
+        if(k?seen||Math.hypot(p.x-q.x,p.z-q.z)>78:!seen)continue;
+        put(s.leaf,0,p);if(!k&&Math.hypot(p.x-cam.position.x,p.z-cam.position.z)<reach)put(s.near,1,p);else put(s.far,2,p);
+      }
+      [s.leaf,s.near,s.far].forEach((m,i)=>{m.userData[k?"cast":"seen"]=n[i];if(!k)m.userData.cast=n[i]});
+    }
+    for(const m of[s.leaf,s.near,s.far]){m.count=m.userData.cast;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
+  }
+  grove.stale=false;
+  for(const{src,twin,wide,up}of crowds){
+    const from=src.instanceMatrix.array,to=twin.instanceMatrix.array,tint=src.instanceColor?.array;let n=0,seen=0;
+    for(let k=0;k<ks;k++){
+      for(let i=0;i<src.count;i++){
+        const o=i*16,x=from[o+12],z=from[o+14];ball.center.set(x,from[o+13]+up,z);ball.radius=wide;const s=eyeF.intersectsSphere(ball);
+        if(k?s||Math.hypot(x-q.x,z-q.z)>78:!s)continue;
+        for(let j=0;j<16;j++)to[n*16+j]=from[o+j];if(tint)for(let j=0;j<3;j++)twin.instanceColor.array[n*3+j]=tint[i*3+j];n++;
+      }
+      if(!k)seen=n;
+    }
+    twin.userData.seen=seen;twin.userData.cast=twin.count=n;twin.visible=n>0;twin.instanceMatrix.needsUpdate=true;if(tint)twin.instanceColor.needsUpdate=true;
   }
 }
+// Cars and townspeople get the same treatment: the game keeps writing every one to its own list, and
+// a twin draws the ones that matter.
+const crowds=[];
+function drawSeen(src,wide,up){
+  const twin=new THREE.InstancedMesh(src.geometry,src.material,src.count);twin.count=0;twin.castShadow=src.castShadow;twin.receiveShadow=src.receiveShadow;twin.frustumCulled=false;
+  if(src.instanceColor)twin.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(src.count*3),3);
+  twin.onBeforeShadow=()=>{twin.count=twin.userData.cast};twin.onBeforeRender=()=>{twin.count=twin.userData.seen};
+  src.visible=false;scene.add(twin);crowds.push({src,twin,wide,up});
+}
 function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-(TT*7)%420;t.visible=t.position.x>-165}
-const dress=()=>plantTrees().catch(()=>scenery.failed.push("trees")).then(backdrop).catch(()=>{}).then(()=>scenery.done=true);
-if(document.body.dataset.ready)dress();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dress()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
+const dress=()=>{drawSeen(carMesh,4.2,.9);for(const r in folkMesh)drawSeen(folkMesh[r],2.6,1);return plantTrees()}
+const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(backdrop).catch(()=>{}).then(()=>scenery.done=true);
+if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
 window.__demo={scenery,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

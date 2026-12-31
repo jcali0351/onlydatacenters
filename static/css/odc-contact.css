@@ -160,3 +160,50 @@ html[data-motion="off"] .sd-replay,.sd-hero:is([data-phase="sending"],[data-phas
 @media(prefers-reduced-motion:reduce){.sd-replay{display:none}}
 .sd-content .tw-form :is(input,textarea){scroll-margin-block:125px 160px}
 .sd-content .tw-form textarea::placeholder{color:#9fbad0;opacity:1}
+
+/* The Contact panels stay navy under the light site theme. */
+html[data-theme="light"] main .sd-hero #sd-title,
+html[data-theme="light"] main .sd-content :is(h2,h3){color:#f2fbff!important}
+
+/* Keep the PCB fixed while the two signal traces replay. */
+.sd-hero-visual:has(.sd-precision-fabric){padding:14px 14px 12px;border:1px solid #355467;border-radius:17px;background:linear-gradient(145deg,#0D2030,#081521);box-shadow:0 18px 50px #0006}
+.sd-hero-visual:has(.sd-precision-fabric) .sd-dots{display:none}
+.sd-hero-visual:has(.sd-precision-fabric) .sd-visual-tag{position:static;margin:1px 3px 10px;font-size:.63rem;letter-spacing:.13em;color:#A8C5D2}
+.sd-hero-visual:has(.sd-precision-fabric) .sd-visual-status{padding-top:9px;gap:8px;flex-wrap:wrap}
+.sd-hero-visual:has(.sd-precision-fabric) .sd-replay{border-color:#385868;color:#A8D3E0;box-shadow:none}
+.sd-hero-visual:has(.sd-precision-fabric) .sd-status-light{border-color:#00C7F6;box-shadow:none}
+.sd-map.sd-precision-fabric{isolation:isolate;pointer-events:none}
+.sd-map.sd-precision-fabric text{
+ font-size:11px;letter-spacing:.4px;fill:#c5e7f4;
+ paint-order:stroke;stroke:#081b28;stroke-width:3px;stroke-linejoin:round;
+ transform:translateY(5px)
+}
+@media(max-width:530px){
+ .sd-map.sd-precision-fabric text{font-size:14px;letter-spacing:0}
+}
+.sd-map.sd-precision-fabric .sd-station{opacity:.96;filter:none;animation:none!important}
+.sd-map.sd-precision-fabric .sd-station>path{animation:none!important;transform:none!important}
+.sd-map.sd-precision-fabric .sd-station>circle:last-child{transform:none!important}
+.sd-map.sd-precision-fabric .sdpf-led{opacity:.54}
+.sd-hero[data-phase="identity"] .sd-map.sd-precision-fabric .sd-station-one .sdpf-led,
+.sd-hero[data-phase="compose"] .sd-map.sd-precision-fabric .sd-station-two .sdpf-led,
+.sd-hero[data-phase="ready"] .sd-map.sd-precision-fabric .sdpf-led,
+.sd-hero[data-phase="sending"] .sd-map.sd-precision-fabric .sd-station-three .sdpf-led{opacity:1;filter:url(#sdpf-glow)}
+.sd-map.sd-precision-fabric .sd-upper,.sd-map.sd-precision-fabric .sd-lower{color:#00C7F6}
+.sd-map.sd-precision-fabric .sd-beam{stroke-width:1.8;opacity:.54}
+.sd-map.sd-precision-fabric .sd-tip{stroke:#D9F9FF;stroke-width:1.6;opacity:.88}
+.sd-map.sd-precision-fabric .sd-lanes{opacity:0}
+.sd-hero[data-phase="sent"] .sd-map.sd-precision-fabric :is(.sdpf-route-main,.sdpf-route-alt){stroke:#51E3B1}
+.sd-hero[data-phase="sent"] .sd-map.sd-precision-fabric .sdpf-led{fill:#51E3B1;opacity:1}
+.sd-hero[data-phase="error"] .sd-map.sd-precision-fabric :is(.sdpf-route-main,.sdpf-route-alt){stroke:#F1B17D;stroke-opacity:.64}
+.sd-hero[data-phase="error"] .sd-map.sd-precision-fabric .sdpf-led{fill:#F1B17D;opacity:1}
+.sd-hero:is([data-phase="error"],[data-phase="sent"]) .sd-map.sd-precision-fabric .sd-lanes{opacity:0!important}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="off"]) .sd-hero:not([data-phase="error"],[data-phase="sent"]) .sd-map.sd-precision-fabric.sd-in-view .sd-lanes{opacity:1}
+ html:not([data-motion="off"]) .sd-map.sd-precision-fabric.sd-in-view .sd-beam{animation:sd-flight var(--sd-cycle,3.8s) linear var(--sd-delay,0s) var(--sd-runs,1)}
+ html:not([data-motion="off"]) .sd-map.sd-precision-fabric.sd-in-view .sd-tip{animation:sd-spark var(--sd-cycle,3.8s) linear var(--sd-delay,0s) var(--sd-runs,1)}
+}
+@media(prefers-reduced-motion:reduce){.sd-map.sd-precision-fabric .sd-lanes{opacity:0!important}.sd-map.sd-precision-fabric *{animation:none!important;transition:none!important}}
+html[data-motion="off"] .sd-map.sd-precision-fabric .sd-lanes{opacity:0!important}
+@media(max-width:530px){.sd-hero-visual:has(.sd-precision-fabric){padding:9px 9px 10px}.sd-hero-visual:has(.sd-precision-fabric) .sd-visual-tag{font-size:.56rem;letter-spacing:.07em}.sd-hero-visual:has(.sd-precision-fabric) .sd-visual-status{font-size:.77rem}}
+.sd-hero:is([data-phase="sent"],[data-phase="error"]) .sd-precision-fabric .sd-lanes path{animation:none!important}

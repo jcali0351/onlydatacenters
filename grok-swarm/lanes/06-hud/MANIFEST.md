@@ -1,4 +1,4 @@
-# Total Demolition — Lane 6 HUD and inventory, wave 1
+# Total Demolition — Lane 6 HUD and inventory, waves 1 and 2
 
 Base: `github.com/jcali0351/onlydatacenters`, game source `cms/rampage/`, main commit **975581a** (`975581a0bbe0a194697ea94824be14c974aa3249`). Also reviewed `releases/README.md`, `ODC-GAME-022A-controller.zip` and `ODC-GAME-022B-missions.zip`.
 
@@ -179,7 +179,7 @@ hud.setInventory(gear.state.bag.map(toHud), 48);
 
 **GAME-022A controller compatibility.** `gamepad.js` focuses `button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex='0']`, so the HUD controls are discoverable once Claude includes the mounted container in the gamepad's active menu screen. The controller activates items with `click()`, which the HUD supports. Hotkey labels accept controller glyphs through the `hotkeys` option. Keep `hotkeysEnabled` off and let the game's existing input handling choose equipment if there is any conflict.
 
-**GAME-022B mission compatibility.** M opens the contract board. The new inventory uses M only while an inventory option has focus, to pick up and move an item. With `isolateEvents: true`, that key does not bubble; capture listeners may still see it. Claude can change or suppress this shortcut if needed, since the visible **Move selected** button provides the same action. Mission progress remains saved by the engine as `mission_ext` in `odc.total-demolition.checkpoint.v2`; this kit does not alter saves. Feed `setMission` from `missions.js` `track()`, and hide either the old mission tracker or the new one to avoid duplicates.
+**GAME-022B mission compatibility.** M opens the contract board. The inventory does not handle M and lets it propagate to the game, including when `isolateEvents` is enabled. Shift + arrows moves the focused inventory item by one slot, swapping with the destination. X picks up the focused item; arrows then choose a destination, and X or Enter drops it. Escape cancels. Mission progress remains saved by the engine as `mission_ext` in `odc.total-demolition.checkpoint.v2`; this kit does not alter saves. Feed `setMission` from `missions.js` `track()`, and hide either the old mission tracker or the new one to avoid duplicates.
 
 The game body uses `touch-action: none` and disabled page scrolling. Give any game overlay containing this HUD its own scrolling (`overflow: auto; touch-action: pan-y`) and reserve space for existing touch controls.
 
@@ -189,7 +189,7 @@ The game body uses `touch-action: none` and disabled page scrolling. Give any ga
 
 - Health, uptime and heat use `role="meter"`; growth, mission and objective progress use `role="progressbar"`. All expose min, max, current value and, where useful, readable value text.
 - Separate polite live regions announce vital-state changes, mission changes, inventory moves and loot. Toasts pause on hover or focus, can be paused with a button, and have individual dismiss buttons.
-- Inventory is a `listbox` of `option` elements with roving tabindex. Arrow keys move in two dimensions; Home and End jump to the ends; Enter or Space selects. M picks up an item, then arrows and Enter move it; Escape cancels. The **Move selected** button gives touch users an alternative to dragging. Dropping an item onto an equipment slot equips it.
+- Inventory is a `listbox` of `option` elements with roving tabindex. Arrow keys move in two dimensions; Home and End jump to the ends; Enter or Space selects. Shift + arrows moves the focused item one slot. X picks up an item, then arrows and X or Enter move it; Escape cancels. The **Move selected** button gives touch users an alternative to dragging. Dropping an item onto an equipment slot equips it.
 - Touch: tap to select; hold for about 350 ms and then drag to reorder. Normal vertical swiping still scrolls.
 - Buttons, inventory options and demo controls are at least 44×44 CSS px.
 - Rarity and status are conveyed by text and distinct symbols as well as color. Focus outlines are highly visible; forced-colors styles are included.
@@ -201,3 +201,112 @@ The game body uses `touch-action: none` and disabled page scrolling. Give any ga
 Run with `node check.cjs --three`. Headless Chrome checks at 1440 px desktop, 390 px mobile, and both widths at 200% text found no horizontal overflow and no controls smaller than 44×44 px. Tap selection, keyboard navigation and moving, mouse dragging, status thresholds, logarithmic midpoint and clamping, toast merging, toast limit, auto-dismiss, cooldown blocking, escaped text and reduced motion all passed. No browser errors were reported. Contrast for the main text and rarity colors against the principal dark backgrounds is at least 4.5:1. The optional three.js preview rendered successfully over HTTP.
 
 Testing used desktop Chrome emulation. Physical touch devices, screen readers and in-game integration have not been tested yet.
+
+## Wave 2
+
+Base: `github.com/jcali0351/onlydatacenters`, main **975581a** (`975581a0bbe0a194697ea94824be14c974aa3249`). Reviewed against `cms/rampage/` and the staged `releases/ODC-GAME-022A-controller.zip` and `releases/ODC-GAME-022B-missions.zip`.
+
+### Wave 2 files
+
+| File | Owner | Integration hook |
+|---|---|---|
+| `hud-wave2.css` | Claude, Fable | Load after `hud.css` and the game's `rampage.css`. |
+| `hud-wave2.js` | Claude | Classic script. Load after `hud.js`; adds wave 2 methods to existing and future HUD instances. |
+| `preview-wave2.js` | Fable, Claude | Preview-only demo controls. Do not ship with the game. |
+| `check-wave2.cjs` | Claude | Wave 2 checks and screenshots, loaded by `check.cjs`. Do not ship with the game. |
+| `assets/wave2-contract.svg`, `assets/wave2-fire.svg`, `assets/wave2-hand.svg`, `assets/wave2-hit-arc.svg`, `assets/wave2-pause.svg`, `assets/wave2-shield.svg`, `assets/wave2-wheel.svg` | Fable | Original SVG artwork. Each has a transparent 128×128 PNG with the same basename in `assets/png/`. |
+
+Updated for wave 2: `hud.js`, `preview.html`, `check.cjs`, `MANIFEST.md`, `LICENSES.md`, and the wave 1 screenshots. `hud.css` itself is unchanged; wave 2 styles are in the additional stylesheet.
+
+Screenshots: `screenshots/desktop-1440-large-text-wave2-character.png`, `screenshots/desktop-1440-large-text-wave2-contract.png`, `screenshots/desktop-1440-large-text-wave2-effects.png`, `screenshots/desktop-1440-large-text-wave2-touch.png`, `screenshots/desktop-1440-wave2-character.png`, `screenshots/desktop-1440-wave2-contract.png`, `screenshots/desktop-1440-wave2-effects.png`, `screenshots/desktop-1440-wave2-fullscreen.png`, `screenshots/desktop-1440-wave2-pause.png`, `screenshots/desktop-1440-wave2-touch.png`, `screenshots/mobile-390-large-text-wave2-character.png`, `screenshots/mobile-390-large-text-wave2-contract.png`, `screenshots/mobile-390-large-text-wave2-effects.png`, `screenshots/mobile-390-large-text-wave2-touch.png`, `screenshots/mobile-390-wave2-character.png`, `screenshots/mobile-390-wave2-contract.png`, `screenshots/mobile-390-wave2-effects.png`, `screenshots/mobile-390-wave2-fullscreen.png`, `screenshots/mobile-390-wave2-touch.png`.
+
+Budgets: 0 triangles for HUD components; the seven new PNGs are 128×128. Wave 2 runtime: `hud-wave2.js` about 10.2 KB gzip and `hud-wave2.css` about 4.3 KB gzip. All artwork is original; fonts and optional three.js licensing are unchanged.
+
+### Wave 2 API
+
+| API | Behavior |
+|---|---|
+| `TDHUD.create(el, { effects: true })` or `effects: { container }` | Enables screen effects immediately. `enableEffects({ container, hold })` enables or relocates them later. Without a container, effects are fixed to the viewport on `document.body`; a container should be `position: relative`. `hold: true` keeps transient effects until cleared and is used only by the static preview gallery. |
+| `damage(intensity = 1)` | Shows the damage vignette. Intensity is 0–1. |
+| `hit(angleDeg, intensity = 1)` | Shows a directional arc for 1.4 seconds and the damage vignette for 0.9 seconds. 0° is ahead/up, 90° right, 180° behind/down, 270° or −90° left. Angles wrap. Up to six arcs are shown; intensity 0 shows nothing. |
+| `setHealth(value, max)` | When effects are enabled, automatically shows the low-health vignette at 25% or below (configurable through `thresholds.critical`) and removes it after recovery. |
+| `setLowHealth(boolean)` | Manually shows or hides the low-health vignette. |
+| `clearEffects()` | Removes transient damage and hit effects. Low health remains until health recovers or `setLowHealth(false)`. |
+| `openContract(data)`, `openObjective(data)` | Opens a modal dialog. Data: `id`, `title`, `briefing`, optional `speaker`, `kicker`, `objectives` (strings or `{ text, label, done, optional }`), optional `choices` (`{ id, label, selected, disabled, objectives }`), `reward` (string or array), `note`, `disabled`, `acceptLabel`, `declineLabel`, `onAccept`, `onDecline`, `onClose`. Returns false without opening if another HUD dialog, `#msheet`, or `#padset` is already open. |
+| `openPause(data)`, `openCharacter(data)` | Opens the pause or character panel as a modal. Same blocking rules. |
+| `closeDialog()` | Closes this instance's modal. |
+| `TDHUD.renderCharacter(element, data, mode)` | Inline panel; `mode` is `character` or `pause`. Returns `{ element, update(data, mode), destroy }`. |
+| `TDHUD.characterFromGear(gear.state, gear.weapon(index), rules)` | Converts engine data into the panel format. Pass `import * as rules from './gear.js'`. Uses 100 as the default percentage-bar scale, 60 for Armor, and at least the displayed requirement for Health and Critical damage; adjust returned `max` values if the game has different caps. |
+| `TDHUD.skinContractBoard(target?)` | Adds reversible visual classes to the existing 022B `missions.sheet` / `#msheet`. Returns `{ element, destroy() }`, or null if absent. Adds no event listeners. |
+| `TDHUD.createTouch(element, options)`, instance `createTouch(element, options)` | Creates touch controls or skins existing ones. Default `mode: 'auto'`. Other options: `existing` (element or selector), `events` (false by default), `onEvent`, `fixed`, `tools` (up to 8), `selected`, `fireLabel`, `interactLabel`. Returns `{ element, mode, refresh, setMode, setStick, setPressed, setWheel, setTools, releaseAll, setLargeText, destroy }`. |
+| `TDHUD.skinTouch(target?)` | Class-only skin for the existing `#touch`, or a supplied element marked `data-tdhud-touch-existing`. Returns a reversible skin object. |
+
+Character data: `{ name, title, location, summary, level, xp, xpNext, maxLevel, maxed, security, engineer, onAction }`. Each of `security` and `engineer` contains `name`, `note`, `points`, `stats`, and optional `branches`. Each row is `{ label, value, max, display }`.
+
+Events bubble from the originating element:
+- `tdhud:contract`: `{ id, action, reason, choice }`, where `action` is `accept`, `decline`, or `dismiss`. Escape and the close button dismiss without accepting or declining.
+- `tdhud:panel`: `{ action, mode }`, with actions `resume`, `character`, `settings`, or `close`. A modal close emits from the HUD instance; an inline panel emits from its own element.
+- `tdhud:touch`: emitted only when `events: true`. `{ action: 'move', phase, x, y }` uses x right and y up, both −1 to 1. Fire and interact use `phase` `start` or `end`. Tools use `{ action: 'tool', phase: 'select', index, id, tool }`.
+
+### Damage and hit integration
+
+The engine currently sets `#hurt` opacity in the damage handler in `rampage.js` and fades it in the frame loop. Call `hud.hit(angle, intensity)` or `hud.damage(intensity)` from that same handler, and hide or stop updating the old `#hurt` visual to avoid doubling the tint. The engine supplies damage amount, not necessarily a screen-relative angle; Claude should compute the angle from the attacker's position relative to the camera. Use `damage()` when no direction is known. Enable effects on only one HUD instance. Call `clearEffects()` and `setLowHealth(false)` when leaving gameplay, or destroy the instance.
+
+The effect layer and all its children ignore pointer events. Low health pulses normally. With reduced motion, both vignettes and the hit arc are static; transient effects are removed by a timer without fading.
+
+### Contract integration with GAME-022B
+
+The 022B board is created in `missions.js` as `section#msheet[role=dialog][aria-modal=true][aria-labelledby=msh]`, appended to `document.body`. Its content is rebuilt inside `.min`: `.mbd`, `.mls` mission buttons, an `article`, `.say`, `.first`, `.ways`, `.way`, and `.mdo`. The same sheet displays puzzle dialogs with `.dial` and range inputs. The public controller exposes `missions.open(pick)`, `missions.close()`, `missions.sheet`, `missions.ledger`, and `missions.repaint()`. M opens the board through `#mBoard` and the game's key handler.
+
+Preferred integration preserves the entire 022B board:
+
+```js
+const skin = TDHUD.skinContractBoard(missions.sheet);
+// Later, to restore the original appearance:
+skin.destroy();
+```
+
+The skin styles descendants, so it survives the board replacing its contents. It does not change availability, acceptance, rewards, Escape, or M behavior.
+
+For a separate offer or objective notification, use `openContract()` / `openObjective()`. The game remains responsible for pausing and resuming. Before opening, release controller input with the existing `pad.letGo()` and freeze gameplay or release pointer lock, using the same `hold()` approach as 022B. In `onClose`, resume through the existing `go()` path. On acceptance, Claude can forward the chosen role to the existing campaign flow; the HUD never calls `ledger.accept()` or grants rewards. To let the 022A controller navigate a new modal, include `document.querySelector('dialog.tdhud-dialog[open]')` in the gamepad `screen()` hook in `rampage.js`, which currently returns only the mission sheet, character panel, or menu.
+
+### Pause and character integration
+
+`gear.js` defines the stat names in `STATS`. `panel.js` `stats(p)` displays:
+- **Security:** Health, Armor, weapon damage, Critical chance, Critical damage, Fire rate, Reload speed, Magazine, Blast size, Move speed, Recovery.
+- **Engineer:** Building cost, Unit strength, Repair speed, Sentry damage, Pod output, Power and cooling, Cash earned, Contract pay, Loot luck, Experience.
+
+`PROFILES` defines Security branches Assault, Bulwark, and Operator, and Engineer branches Infrastructure, Defense grid, and Operations. Level and XP come from `gear.state.level` and `gear.state.xp`; the next-level requirement is `need(level)`, and `MAXLEVEL` is 100. Unspent points are in `gear.state.points.security` and `gear.state.points.engineer`.
+
+The existing pause screen is `#menu`, with a dynamically created `#resume` button labelled **Carry on**. The existing character screen is `#panel`, created by `createPanel()` in `panel.js`. For the simple adoption path, render the new panel into a dedicated child container of the existing screen and forward actions to the existing pause, resume, character, and settings handlers. Remove or hide only the duplicate visual section. If using the modal helpers, handle `onAction` to integrate with the engine's own pause lifecycle; the HUD does not pause the simulation itself.
+
+### Touch controls and GAME-022A
+
+GAME-022A's `gamepad.js` polls the Gamepad API and drives the game's existing actions. When a controller becomes active it adds `body.padded`; trusted keyboard, mouse, or touch input switches it back. It does not create its own touch stick. The touch elements remain those in `rampage.html`: `#touch`, `#stick` with an `<i>` knob, `#tFire`, and in 022B `#tUse`, plus jump, gun, view, and other buttons. `rampage.js` owns their pointer listeners and captures pointers on the stick, fire, and use buttons.
+
+Modes:
+- **`auto` (default):** if `#touch` exists, even while hidden, only add skin classes to it and hide the new container. Otherwise create standalone controls. Detects at creation time; call `refresh()` if the engine creates its controls later.
+- **`skin`:** same class-only behavior; falls back to standalone if no existing controls are found.
+- **`hide`:** hide the additional controls and leave existing controls unchanged.
+- **`standalone`:** force creation of new controls. Used for the preview demo; avoid forcing this over the game's existing controls.
+
+Skinning adds no event listeners and preserves existing children, IDs, positions, and pointer capture. Call `destroy()` on the returned object to remove only the added classes.
+
+```js
+// Preferred: restyle the controls already owned by the game.
+const touchSkin = TDHUD.skinTouch();
+```
+
+The existing game has no touch tool wheel; `#tGun` cycles weapons or tools. If the existing controls are kept, keep `#tGun` or have Claude add a separate game-owned wheel control.
+
+Standalone controls capture each pointer on the stick or button that received it. They ignore additional pointers on an already active control, support simultaneous stick and button touches, release only capture they own, and end input on pointer up, cancellation, lost capture, window blur, hiding by mode change, or destruction. They never poll or listen to gamepads. Fixed standalone controls are hidden by CSS while `body.padded`; when the gamepad `changed()` hook reports controller activation, also call `releaseAll()`. If the player then uses touch, hide or show controls through the engine as appropriate.
+
+Do not enable `isolateEvents` as a substitute for this coordination. The preferred skin leaves the original control events untouched.
+
+### Accessibility and verification
+
+Dialogs use native modal `dialog` elements with labels, trap Tab and Shift+Tab, close on Escape, and restore focus to the previously focused element. Tool wheels support arrow keys and Escape. Large text changes the circular tool wheel into a wrapping grid.
+
+X is also used by the game to interact with missions, and the existing character panel uses X to salvage gear. The new inventory handles X only while one of its own slots is focused and stops that keydown from bubbling. The game registers its keyboard handler on `window`, so stopping propagation prevents it from receiving that key. Capture-phase handlers would still receive it. M is never intercepted by the inventory.
+
+`node check.cjs` exits with a nonzero status if a reported layout, interaction, reduced-motion, or browser-error check fails. Desktop 1440, mobile 390, and 200% text at both widths were checked, including open dialogs and the tool wheel. Checks cover the new keyboard controls, vignette timing and non-blocking behavior, reduced-motion static tints, dialog focus and decisions, reversible contract and touch skins, absence of listeners on skinned controls, multi-touch, pointer capture requests, and optional touch events. Physical devices and the integrated game were not tested.

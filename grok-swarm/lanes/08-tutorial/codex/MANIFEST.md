@@ -7,18 +7,19 @@ Writes: only this folder, `lanes/08-tutorial/codex/`. No engine, lane, repo or r
 
 | File | Contents | Owner |
 |---|---|---|
-| `codex.js` | `EQUIPMENT`, `BESTIARY`, `ACHIEVEMENTS`, `LORE` data | Claude (campaign/saves), UX bot for a codex screen |
+| `codex.js` | `EQUIPMENT`, `siteMachines`, `BESTIARY`, `ACHIEVEMENTS`, `LORE` data | Claude (wiring), UX bot / Lane 6 (skin) |
 | `codex-tooltips.js` | `CODEX_TOOLTIPS` keyed by id; every equipment, bestiary and achievement entry has `tooltip` | Claude |
-| `preview.html` | Optional standalone browser of the four sections (no network; plain ES modules) | Review |
+| `preview.html` | Optional standalone browser of the five sections (no network; plain ES modules) | Review |
 | `preview-codex.png` | Screenshot of preview.html, equipment tab | Review |
 | `MANIFEST.md` | This file | Review |
 
 ## Counts
 - Equipment: 28 (Lane 1: 9, Lane 2: 13, Lane 3: 6).
-- Bestiary: 25 (Lane 4: 6, engine enemies: 19).
+- Site Machines: 6 (Lane 4).
+- Bestiary: 19 (engine enemies).
 - Achievements: 31 (3 hidden, 2 PROPOSED).
-- Lore: 13 blurbs, 54 links, all resolved; every equipment and bestiary id is linked from at least one blurb.
-- Tooltips: 84.
+- Lore: 13 blurbs, 54 links, all resolved; every equipment, site machine and bestiary id is linked from at least one blurb.
+- Tooltips: 86 (84 entry tooltips and 2 section tooltips).
 
 ## Lanes present or missing
 | Lane | Status | Used for |
@@ -26,7 +27,7 @@ Writes: only this folder, `lanes/08-tutorial/codex/`. No engine, lane, repo or r
 | 01-arch-kit | Present, MANIFEST.md present | 9 piece ids from its manifest |
 | 02-server-hall | Present, **MANIFEST.md missing** | 13 ids from `server-hall.js` `ASSET_IDS`, flagged placeholder |
 | 03-cooling-plant | Present, **MANIFEST.md missing** | 6 ids from `cooling-plant-kit.js` `ASSETS`, flagged placeholder |
-| 04-robots-vehicles | Present, MANIFEST.md present | 6 asset ids and names |
+| 04-robots-vehicles | Present, MANIFEST.md present | 6 asset ids and names; in Site Machines |
 | 07-campaign | Present | Tone for lore |
 
 ## Equipment ids by lane
@@ -36,10 +37,24 @@ Writes: only this folder, `lanes/08-tutorial/codex/`. No engine, lane, repo or r
 
 ## Placeholders
 - All 19 Lane 2 and Lane 3 equipment entries have `placeholder: true` and a `placeholderReason`, because those lanes have no MANIFEST.md yet. The ids are the lanes' own module ids, so confirming them against the manifests later should only need the flag removed if they match.
-- No bestiary placeholders: Lane 4 has landed with names.
+- No bestiary or Site Machines placeholders: Lane 4 has landed with names.
+- The Lane 2 and Lane 3 placeholder flags stay until those lanes deliver their manifests (coordinator decision, wave 4).
+
+## Site Machines
+`siteMachines` holds Lane 4's six machines. The original Lane 4 id is kept in `lane4Id`. They are site machines, not enemies.
+
+| Codex id | Lane 4 id | Name |
+|---|---|---|
+| `site-maintenance-drone` | `maintenance-drone` | ODC-MD04 Spark |
+| `site-security-sentry` | `security-sentry` | ODC-SS09 Vigil |
+| `site-heavy-loader` | `heavy-loader` | ODC-HL22 Atlas |
+| `site-dozer` | `dozer` | ODC-DZ80 Breacher |
+| `site-utility-truck` | `utility-truck` | ODC-UT45 Rigmaster |
+| `site-hover-carrier` | `hover-carrier` | ODC-HC60 Stratos |
+
+Their tooltips are `codex.site.<lane4 id>`. The lore entries `lore-helpers` and `lore-fleet` link to the new ids. Every lore entry has `linkSections`, mapping each link to `equipment`, `siteMachines` or `bestiary`.
 
 ## Bestiary
-- Lane 4 (manifest ids and names): `maintenance-drone` ODC-MD04 Spark, `security-sentry` ODC-SS09 Vigil, `heavy-loader` ODC-HL22 Atlas, `dozer` ODC-DZ80 Breacher, `utility-truck` ODC-UT45 Rigmaster, `hover-carrier` ODC-HC60 Stratos. Lane 4's robots and vehicles are site machines, not enemies.
 - Engine enemies, ids `engine-<type>`, types from `rampage.js` `HPS`/`BOT`/`HUMAN`/`FLY`/`PETS` and `gear.js` `BOUNTY`: raider, rioter, rusher, rocketeer, pyro, agent, drone, bomber, marksman, riot, robot, gunner, sprinter, scrap, stalker, hound, mite, boss, tank. The engine has no display names for most types, so the name is the capitalised type; boss is "Overlord" (`rampage.js` `say("Overlord destroyed")`). The tank's boss-bar label uses a word from an existing film franchise, so the codex calls it "Tank".
 - Factions from `rivals.js` crews: Backlot Compute, Bureau Nine Cloud, Overlord Systems.
 
@@ -67,26 +82,30 @@ Each achievement trigger cites its source in `trigger.source`. Record counters a
 | ach-overlord, ach-tank (hidden) | PROPOSED: kills by enemy type are not counted anywhere saved; only `say("Overlord destroyed")` / `say("Tank destroyed")` mark them |
 
 ## PROPOSED engine needs
-- A codex screen and an achievements list in the UI.
-- Saved achievement state per character (unlocked ids, progress).
+- A codex screen and an achievements list in the UI: UX bot (Lane 6) skins it, Claude wires it into the engine.
+- Saved achievement state per character (unlocked ids, progress). Every achievement has `savedPer: "character"`.
 - Per-enemy-type kill counters for ach-overlord and ach-tank.
 - Hooks that notice record changes, level ups and mission completion, to show unlock notices.
 
 ## Lore tone
 Lane 7 is present. The lore uses its Lantern Yard / Puddlewick setting and its characters' voices: Brick's bluntness, Tavi's habit of naming machines, Marn's deadpan and Vesper's theatrical raiders. All text is original.
 
-## Validation
-- `node --check` passes for codex.js and codex-tooltips.js.
-- 97 ids across the four sections, all unique.
-- All 9 Lane 1 piece ids appear in its manifest; all 19 Lane 2/3 entries are flagged placeholder.
+## Coordinator decisions (wave 4)
+1. Keep the Lane 2 and Lane 3 placeholder flags. Their manifests will come later. The 19 entries remain flagged as placeholders.
+2. Move Lane 4's site machines into their own "Site Machines" section, separate from the bestiary. Done; lore links, tooltips and the preview are updated.
+3. Achievements are saved per character.
+4. UX bot (Lane 6) skins the codex screen, and Claude wires it into the engine.
+
+## Validation (re-run after the wave 4 move)
+- node --check passes for codex.js and codex-tooltips.js.
+- 97 ids across the five sections, all unique.
+- Site Machines has all 6 Lane 4 machines; the bestiary has no Lane 4 ids left.
+- All 9 Lane 1 piece ids appear in its manifest; all 19 Lane 2/3 entries remain flagged as placeholders.
 - Lane 4 ids and names match its manifest; all 19 engine enemy types are covered.
-- All 54 lore links resolve.
+- All 54 lore links resolve, and each lore link's section is correct.
 - Every achievement trigger cites a real engine symbol, except the 2 flagged PROPOSED.
-- All required fields are present; all 84 tooltip references resolve.
+- All required fields are present; all 84 entry tooltip references resolve.
 - preview.html renders in headless Chrome with no console errors.
 
 ## Open questions
-- When will Lanes 2 and 3 add MANIFEST.md, and will their ids match the module ids used here?
-- Should Lane 4's site machines sit in the bestiary, or in a separate "machines" section?
-- Should achievements be per character (as assumed for tutorial progress) or per browser?
-- Who builds the codex screen: Claude or UX bot (Lane 6)?
+- When Lanes 2 and 3 add their MANIFEST.md files, will their ids match the module ids used here? The other wave 3 questions are answered above.

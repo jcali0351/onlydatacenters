@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total Demolition · UI copy preview (Lane 8, wave 4)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f1c;color:#dbe6f0;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:16px 22px;border-bottom:1px solid #22344d}h1{font-size:20px;margin:0 0 8px}h2{margin:4px 0}h3{margin:0 0 6px;color:#ffd065;font-size:16px}
+button{background:#0f1b2d;color:#dbe6f0;border:1px solid #22344d;padding:6px 12px;border-radius:6px;margin:3px 4px 3px 0;cursor:pointer;font:inherit}
+nav button.on{border-color:#ffd065;color:#ffd065}main{padding:14px 22px 40px;max-width:1200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:12px 0}
+.card{background:#0f1b2d;border:1px solid #22344d;border-radius:8px;padding:12px}.muted{color:#8fa3b8;font-size:13px}
+.chip{display:inline-block;font-size:12px;border:1px solid #34506f;border-radius:10px;padding:1px 8px;margin:2px 4px 2px 0}
+ul{padding-left:18px;margin:6px 0}.cta{border-color:#ffd065;color:#ffd065}p{margin:6px 0}
+</style></head><body>
+<header><h1>Total Demolition · UI copy (Lane 8, wave 4)</h1>
+<p class="muted">Main menu and career select: shipping exemplar. Mission select and loading tips: on hold, not approved.</p>
+<nav><button data-t="menu" class="on">Main menu</button><button data-t="career">Career select</button><button data-t="missions">Mission select (on hold)</button><button data-t="tips">Loading tips (on hold)</button></nav></header>
+<main id="out"></main>
+<script type="module">
+import { MAIN_MENU as M, CAREER_SELECT as C } from "./menu-copy.js";
+import { LOADING_TIPS as T } from "./loading-tips.js";
+import { MISSION_SELECT_SCREEN as S, ACT_BANNERS as A, MISSION_SELECT as MS, visibleRewards } from "./mission-select.js";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chip=t=>'<span class="chip">'+esc(t)+'</span>';
+const views={
+ menu:()=>'<h2>'+esc(M.title)+'</h2><p class="muted">'+esc(M.subtitle)+'</p><div class="grid">'+M.modes.map(m=>'<div class="card"><h3>'+esc(m.title)+'</h3><p>'+esc(m.subtitle)+'</p><button>'+esc(m.label)+'</button></div>').join("")+'</div>'+M.buttons.map(b=>'<button>'+esc(b.label)+(b.proposed?' *':'')+'</button>'+(b.confirm?'<button>'+esc(b.confirm)+'</button>':'')).join("")+'<p class="muted">* Proposed: not in the current game.</p><div class="card" style="margin-top:12px"><h3>'+esc(M.options.title)+'</h3><p>'+Object.entries(M.options).filter(([k])=>k!=='title').map(([,v])=>chip(v)).join('')+'</p></div><div class="card" style="margin-top:10px"><h3>'+esc(M.pause.title)+'</h3><p>'+esc(M.pause.subtitle)+'</p><button>'+esc(M.pause.label)+'</button><button>'+esc(M.pause.resume.label)+'</button></div><p class="muted">'+esc(M.loading)+'</p>',
+ career:()=>'<p class="muted">Proposed: the current game has no career select screen.</p><h2>'+esc(C.title)+'</h2><p class="muted">'+esc(C.subtitle)+'</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">'+C.cards.map(c=>'<div class="card"><h3>'+esc(c.title)+'</h3><p><b>'+esc(c.tagline)+'</b></p><ul>'+c.bullets.map(b=>'<li>'+esc(b)+'</li>').join("")+'</ul><p class="muted">Desktop: '+esc(c.controls.desktop)+'<br>Touch: '+esc(c.controls.touch)+'<br>Controller: '+esc(c.controls.controller)+'</p><button class="cta">'+esc(c.cta.label)+'</button></div>').join("")+'</div><p class="muted">'+esc(C.note)+'</p><p>'+C.buttons.map(b=>'<button>'+esc(b.label)+'</button>').join('')+'</p>',
+ missions:()=>'<h2>'+esc(S.title)+'</h2><p class="muted">'+esc(S.subtitle)+'</p>'+Object.values(A).map(a=>'<div class="card" style="margin:16px 0 10px"><div class="muted">'+esc(a.kicker)+' · '+esc(a.scale)+'</div><h2>'+esc(a.title)+'</h2><p>'+esc(a.subtitle)+'</p><p class="muted">Locked: '+esc(a.locked)+'<br>Open: '+esc(a.unlocked)+'</p></div><div class="grid">'+a.missions.map(id=>{const m=MS[id];return '<div class="card"><h3>'+esc(m.title)+'</h3><div>'+chip(m.missionId)+chip(m.modeLabel)+chip(m.scaleLabel)+'</div><p>'+esc(m.summary)+'</p><p class="muted">'+esc(m.states.locked.label)+': '+esc(m.states.locked.text)+'</p><p class="muted">'+esc(m.states.unlocked.label)+': '+esc(m.states.unlocked.text)+'</p><div>'+visibleRewards(m.rewards).map(r=>chip(r.label)).join("")+'</div><div class="muted">Engineer: '+visibleRewards(m.branches.engineer.rewards).map(r=>chip(r.label)).join("")+'</div><div class="muted">Security: '+visibleRewards(m.branches.security.rewards).map(r=>chip(r.label)).join("")+'</div><button>'+esc(m.states.unlocked.button.label)+'</button></div>'}).join("")+'</div>').join(""),
+ tips:()=>'<h2>Loading tips</h2><div class="grid">'+T.map(t=>'<div class="card"><div>'+chip(t.id)+chip(t.category)+(t.career?chip(t.career):"")+'</div><p>'+esc(t.text)+'</p><div class="muted">'+esc(t.source.file)+' · '+esc(t.source.symbol)+'</div></div>').join("")+'</div>'
+};
+function show(t){document.getElementById("out").innerHTML=views[t]();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+const q=new URLSearchParams(location.search).get("view");show(views[q]?q:"menu");
+</script></body></html>

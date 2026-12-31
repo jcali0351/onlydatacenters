@@ -166,6 +166,70 @@ The following mission framework does **not** exist yet in the current game and i
 - **Lane 4 and Lane 6:** Should later waves use the new robot and vehicle names, and will the HUD show campaign mission objectives?
 - **Lane 5:** Lane 5 owns the `dozer-decals-lantern` cosmetic. Please confirm when that asset is available.
 
+## Extras
+
+`extras/` contains additional campaign text and its documentation. See `extras/README.md` for usage. All extras are original text with no geometry or textures.
+
+| File | Description |
+|---|---|
+| `extras/` | Folder for supplementary barks, briefing cards and codex lore. |
+| `extras/barks.js` | 121 short combat and ambient lines for the four main characters and the Overlord, across seven triggers, with act ranges for Vesper. |
+| `extras/briefings.js` | Briefing cards for all 26 missions, with objective icon keys and a recommended career, plus the exported `ICON_KEYS`. |
+| `extras/codex-lore.js` | 10 lore entries matching the current `LORE` format of Lane 8's codex, including `linkSections`. |
+| `extras/validate-extras.mjs` | Validator for the extras; run `node extras/validate-extras.mjs`. |
+| `extras/README.md` | Usage notes and data formats for the extras. |
+
+## Cinematics
+
+`cinematics/` contains a single Act 1 intro exemplar for Gemini/Flow: 8 shots, 36 seconds, using only game assets from `cms/cast/` at `975581a`.
+
+| File | Description |
+|---|---|
+| `cinematics/act1-intro-storyboard.md` | Director's shot list for the Act 1 intro, including the header, camera, timing, lighting, sound and dialogue references. |
+| `cinematics/shots.json` | Machine-readable version of that single sequence; each shot's `assets[]` contains exact `cms/cast/` paths. |
+| `cinematics/cast-listing.json` | Saved listing of `cms/cast/` in `jcali0351/onlydatacenters` at `975581a`. |
+| `cinematics/validate-shots.mjs` | Validator for JSON, timing continuity, dialogue references and cast asset paths; run `node cinematics/validate-shots.mjs`. |
+| `cinematics/_archive-batch/` | **SUPERSEDED — do not sync.** Archived 10-sequence batch and its supporting files, retained only for reference. |
+
+The previous 10-sequence storyboard batch is archived and superseded. **No further cinematics batches until John approves.**
+
+## Integration needs (engine / Lane 6)
+
+### Bark-playback hook (engine, Claude)
+
+Add one shared function such as `playBark(trigger)`. It should choose a speaker, call `getBarks(character, trigger, currentAct)` from `extras/barks.js`, avoid repeating the previous line, and send the result to subtitles and voice presentation (`voice-bridge.mjs`). Use a cooldown per trigger and suppress barks while paused or during cinematics. Only play Overlord barks when the Overlord or Overlord Systems is present. The call sites below are from the base commit `975581a`; the same events exist in `live/rampage.js`.
+
+| Trigger | Proposed call site |
+|---|---|
+| `raidStart` | `cms/rampage/campaign.js`, in `raid(dt)` where `s.raid={...}` is created and the raid alarm sounds; also `stepWaves()` in `rampage.js` when a new wave starts, and the future mission runner when it starts a scripted raid. |
+| `lowPower` | `cms/rampage/campaign.js`, after `tally()` in `operate()`, when `s.limit` changes to `"power"` (trigger on the transition only). |
+| `fault` | `cms/rampage/campaign.js`, where a natural fault sets `u.fault=pick(FAULTS[u.kind])`, and where `blast()` creates a damage fault; also scripted mission faults. |
+| `unitDestroyed` | `cms/rampage/campaign.js`, `drop(u,bang)`, only when `bang` is true; don't play when the player removes a unit with the Remove tool. |
+| `rivalSpotted` | `cms/rampage/rivals.js`, `defend(q,dt)`, in the branch `if(!q.seen||clock-q.seen>40)` that announces the rival campus. Use Overlord's line "YOU ARE ENTERING OVERLORD TERRITORY." only at Overlord Systems. |
+| `levelUp` | `cms/rampage/rampage.js`, `levelUp(n)`, after the level toast. |
+| `idle` | `cms/rampage/rampage.js` frame loop, or alongside `voiceAmbient()` in `voice-bridge.mjs`, when the game is running, no raid is active and the player has been idle; limit to an infrequent interval. |
+
+### ICON_KEYS to HUD art (Lane 6)
+
+`extras/briefings.js` exports 13 logical icon keys. Lane 6 should map each key to existing artwork in `lanes/06-hud/assets/` or create dedicated art. The suggested mappings below reuse existing icons; pairs marked as shared should get distinct art if the HUD wants every objective to look different.
+
+| ICON_KEYS | Objective type | Suggested Lane 6 asset | Status |
+|---|---|---|---|
+| `icon-build` | `build` | `icon-hammer.svg` | Direct match |
+| `icon-capacity` | `capacity` | `icon-power.svg` | Direct match |
+| `icon-repair` | `repair` | `icon-wrench.svg` | Direct match |
+| `icon-uptime` | `uptime` | `icon-uptime.svg` | Direct match |
+| `icon-raid` | `raid` | `wave2-shield.svg` | Direct match |
+| `icon-collect` | `collect` | `icon-crate.svg` | Direct match |
+| `icon-defeat` | `defeat` | `wave2-hit-arc.svg` | Approximate; dedicated combat icon preferred |
+| `icon-drive` | `drive` | `wave2-wheel.svg` | Direct match; `icon-dozer.svg` can be used for dozer-only objectives |
+| `icon-destroy` | `destroy` | `icon-dozer.svg` | Approximate; shared with the dozer alternative for driving |
+| `icon-score` | `score` | `emblem-demolition.svg` | Approximate |
+| `icon-defeat_rival` | `defeat_rival` | `icon-core.svg` | Shared with `icon-capture`; dedicated icon preferred |
+| `icon-capture` | `capture` | `icon-core.svg` | Shared with `icon-defeat_rival`; `icon-check.svg` is an alternative |
+| `icon-agi` | `agi` | `icon-pulse.svg` | Approximate; dedicated AGI icon preferred |
+
+
 ## Notes on RULES.md
 
 This package includes the preview and PNG required by rule 6. No one was contacted from this lane; this report returns to the parent for Absolute Boss. Wave 2 adds Acts 2–5 to the same files, as requested for this lane. The handoff describes wave 2 as having no file overlap; in this case the campaign, script and manifest are unified files, so they were updated together. The coordinator will sync this lane folder; Lane 7 has not committed or pushed anything.

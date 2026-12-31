@@ -13,19 +13,21 @@ main{padding:12px 22px 40px;display:grid;grid-template-columns:repeat(auto-fill,
 .ph{color:#ffb3b3;border-color:#6b3030}.lore{grid-column:1/-1}
 </style></head><body>
 <header><h1>Total Demolition · Codex (Lane 8, wave 3)</h1>
-<nav><button data-t="eq" class="on">Equipment</button><button data-t="be">Bestiary</button><button data-t="ac">Achievements</button><button data-t="lo">Lore</button></nav></header>
+<nav><button data-t="eq" class="on">Equipment</button><button data-t="sm">Site Machines</button><button data-t="be">Bestiary</button><button data-t="ac">Achievements</button><button data-t="lo">Lore</button></nav></header>
 <main id="out"></main>
 <script type="module">
-import { EQUIPMENT, BESTIARY, ACHIEVEMENTS, LORE } from "./codex.js";
+import { EQUIPMENT, siteMachines, BESTIARY, ACHIEVEMENTS, LORE } from "./codex.js";
 import { CODEX_TOOLTIPS } from "./codex-tooltips.js";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tip = id => CODEX_TOOLTIPS[id] ? '<div class="muted">Tooltip ' + esc(id) + '</div>' : '';
 const tag = (t, cls = "") => '<span class="tag ' + cls + '">' + esc(t) + '</span>';
+const sectionNames = { equipment: "Equipment", siteMachines: "Site Machines", bestiary: "Bestiary" };
 const views = {
   eq: () => EQUIPMENT.map(e => '<div class="card"><h3>' + esc(e.name) + '</h3><div>' + tag(e.pieceId) + tag(e.lane) + tag(e.category) + (e.placeholder ? tag("placeholder", "ph") : "") + '</div><p>' + esc(e.description) + '</p>' + (e.stats ? '<div class="muted">' + esc(e.stats.size) + '</div>' : "") + tip(e.tooltip) + '</div>').join(""),
+  sm: () => siteMachines.map(b => '<div class="card"><h3>' + esc(b.name) + '</h3><div>' + tag(b.id) + tag(b.source) + tag(b.kind) + (b.faction ? tag(b.faction) : "") + (b.placeholder ? tag("placeholder", "ph") : "") + '</div><p>' + esc(b.description) + '</p>' + tip(b.tooltip) + '</div>').join(""),
   be: () => BESTIARY.map(b => '<div class="card"><h3>' + esc(b.name) + '</h3><div>' + tag(b.id) + tag(b.source) + tag(b.kind) + (b.faction ? tag(b.faction) : "") + (b.placeholder ? tag("placeholder", "ph") : "") + '</div><p>' + esc(b.description) + '</p>' + tip(b.tooltip) + '</div>').join(""),
   ac: () => ACHIEVEMENTS.map(a => '<div class="card"><h3>' + esc(a.name) + '</h3><div>' + tag(a.id) + (a.hidden ? tag("hidden") : "") + (a.proposed ? tag("PROPOSED", "ph") : "") + '</div><p>' + esc(a.description) + '</p><div class="muted">' + esc(a.trigger.condition) + ' · threshold ' + esc(a.threshold) + '</div><div class="muted">' + esc(a.trigger.source) + '</div></div>').join(""),
-  lo: () => LORE.map(l => '<div class="card lore"><h3>' + esc(l.title) + '</h3><p>' + esc(l.text) + '</p><div>' + l.links.map(x => tag(x)).join("") + '</div></div>').join("")
+  lo: () => LORE.map(l => '<div class="card lore"><h3>' + esc(l.title) + '</h3><p>' + esc(l.text) + '</p><div>' + l.links.map(x => tag((sectionNames[l.linkSections?.[x]] ? sectionNames[l.linkSections[x]] + ": " : "") + x)).join("") + '</div></div>').join("")
 };
 function show(t) { document.getElementById("out").innerHTML = views[t](); document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.t));

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Total Demolition — Pause and character exemplar</title>
+<link rel="stylesheet" href="exemplar.css">
+<script src="exemplar.js" defer></script>
+</head>
+<body class="tdx">
+<picture class="tdx-bg" aria-hidden="true">
+  <source media="(max-width: 700px) and (orientation: portrait)" srcset="frames/live-390x844-after-start.png">
+  <img src="frames/live-1440x900-after-start.png" alt="">
+</picture>
+<div class="tdx-scrim" aria-hidden="true"></div>
+
+<main class="tdx-shell" id="tdx-shell" role="dialog" aria-modal="true" aria-labelledby="tdx-title">
+  <div class="tdx-frame">
+    <header class="tdx-head">
+      <div class="tdx-brand">
+        <span class="tdx-pause-mark" aria-hidden="true"><i></i><i></i></span>
+        <div>
+          <p class="tdx-kicker">Total Demolition <span aria-hidden="true">·</span> Campaign</p>
+          <h1 id="tdx-title">Paused</h1>
+        </div>
+      </div>
+      <nav class="tdx-tabs" aria-label="Panel sections">
+        <button type="button" class="tdx-tab" data-tdx-tab="character" aria-pressed="true">Character</button>
+        <button type="button" class="tdx-tab" data-tdx-tab="controls" aria-pressed="false">Controls</button>
+      </nav>
+      <div class="tdx-wallet" aria-label="Site cash">
+        <span class="tdx-wallet-label">Site cash</span>
+        <b>$61K</b>
+      </div>
+    </header>
+
+    <section class="tdx-body" id="tdx-character" aria-label="Character">
+      <aside class="tdx-identity">
+        <div class="tdx-level" aria-label="Level 12">
+          <span>Level</span>
+          <b>12</b>
+        </div>
+        <div class="tdx-identity-text">
+          <p class="tdx-kicker">Operator</p>
+          <h2>Site lead</h2>
+          <p class="tdx-role"><span class="tdx-role-dot" aria-hidden="true"></span>Engineer on duty</p>
+        </div>
+        <div class="tdx-xp">
+          <div class="tdx-xp-line"><span>Experience</span><b>780 <small>/ 1,144 XP</small></b></div>
+          <div class="tdx-meter tdx-meter-xp" role="progressbar" aria-label="Experience to next level" aria-valuemin="0" aria-valuemax="1144" aria-valuenow="780"><i style="--tdx-p:.682"></i></div>
+          <p class="tdx-xp-note">364 XP to level 13 · one point for each profile</p>
+        </div>
+        <dl class="tdx-points">
+          <div><dt>Security points</dt><dd>2</dd></div>
+          <div><dt>Engineer points</dt><dd>1</dd></div>
+          <div><dt>Scrap</dt><dd>146</dd></div>
+        </dl>
+      </aside>
+
+      <div class="tdx-stats">
+        <section class="tdx-group tdx-security" aria-labelledby="tdx-sec-h">
+          <header class="tdx-group-head">
+            <h3 id="tdx-sec-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg>Security</h3>
+            <span>Guns, armor and staying alive</span>
+          </header>
+          <ul class="tdx-rows" id="tdx-sec-rows"></ul>
+          <div class="tdx-branches">
+            <h4>Branches</h4>
+            <ul class="tdx-rows tdx-branch-rows" id="tdx-sec-branches"></ul>
+          </div>
+        </section>
+
+        <section class="tdx-group tdx-engineer" aria-labelledby="tdx-eng-h">
+          <header class="tdx-group-head">
+            <h3 id="tdx-eng-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2a5.5 5.5 0 0 1-7.3 7.1L6.5 18a2.2 2.2 0 0 1-3.1-3.1l6.8-6.7a5.5 5.5 0 0 1 7.1-7.3l-3.3 3.3.5 2.6 2.6.5z"/></svg>Engineer</h3>
+            <span>Building, repairing and earning</span>
+          </header>
+          <ul class="tdx-rows" id="tdx-eng-rows"></ul>
+          <div class="tdx-branches">
+            <h4>Branches</h4>
+            <ul class="tdx-rows tdx-branch-rows" id="tdx-eng-branches"></ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="tdx-body tdx-controls" id="tdx-controls" aria-label="Controls" hidden>
+      <p class="tdx-controls-lead">Keys bound by the game, the character screen and the contract board, read from the engine and the staged controller and mission releases.</p>
+      <div class="tdx-keymap" id="tdx-keymap"></div>
+    </section>
+
+    <footer class="tdx-actions">
+      <button type="button" class="tdx-btn tdx-btn-primary" data-tdx-action="resume">Carry on</button>
+      <button type="button" class="tdx-btn" data-tdx-action="talents">Talents</button>
+      <button type="button" class="tdx-btn" data-tdx-action="settings">Settings</button>
+      <button type="button" class="tdx-btn tdx-btn-quiet" data-tdx-action="menu">Main menu</button>
+      <p class="tdx-sample">Sample character values for the exemplar. Stat names match the game.</p>
+    </footer>
+  </div>
+</main>
+
+<div class="tdx-hints" id="tdx-hints" aria-label="Controller and keyboard hints">
+  <span class="tdx-hint-mode" id="tdx-hint-mode">Keyboard</span>
+  <span class="tdx-hint"><kbd data-tdx-glyph="move">↑↓←→</kbd> Move</span>
+  <span class="tdx-hint"><kbd data-tdx-glyph="confirm">Enter</kbd> Select</span>
+  <span class="tdx-hint"><kbd data-tdx-glyph="back">Esc</kbd> Carry on</span>
+  <span class="tdx-hint"><kbd data-tdx-glyph="section">Tab</kbd> Next section</span>
+  <span class="tdx-hint tdx-hint-inv"><kbd>G</kbd> Pick up / drop item</span>
+</div>
+<p class="tdx-sr" id="tdx-live" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Lane 8 wave 3 - Total Demolition in-game codex. Data only, no engine edits.
+// Lane 8 wave 3-4 - Total Demolition in-game codex. Data only, no engine edits.
 // Base commit 975581a (cms/rampage). See MANIFEST.md for sources, placeholders and PROPOSED items.
 
 export const EQUIPMENT = [
@@ -376,9 +376,9 @@ export const EQUIPMENT = [
   }
 ];
 
-export const BESTIARY = [
+export const siteMachines = [
   {
-    "id": "maintenance-drone",
+    "id": "site-maintenance-drone",
     "lane4Id": "maintenance-drone",
     "source": "lane4",
     "lane": "04-robots-vehicles",
@@ -387,10 +387,11 @@ export const BESTIARY = [
     "name": "ODC-MD04 Spark",
     "description": "A small flying maintenance drone with two tool arms.",
     "placeholder": false,
-    "tooltip": "codex.beast.maintenance-drone"
+    "tooltip": "codex.site.maintenance-drone",
+    "section": "siteMachines"
   },
   {
-    "id": "security-sentry",
+    "id": "site-security-sentry",
     "lane4Id": "security-sentry",
     "source": "lane4",
     "lane": "04-robots-vehicles",
@@ -399,10 +400,11 @@ export const BESTIARY = [
     "name": "ODC-SS09 Vigil",
     "description": "A tracked patrol sentry with a scanner lens, deterrent strobe and warning dish. It carries no weapons.",
     "placeholder": false,
-    "tooltip": "codex.beast.security-sentry"
+    "tooltip": "codex.site.security-sentry",
+    "section": "siteMachines"
   },
   {
-    "id": "heavy-loader",
+    "id": "site-heavy-loader",
     "lane4Id": "heavy-loader",
     "source": "lane4",
     "lane": "04-robots-vehicles",
@@ -411,10 +413,11 @@ export const BESTIARY = [
     "name": "ODC-HL22 Atlas",
     "description": "A two-legged loader exosuit with lift forks.",
     "placeholder": false,
-    "tooltip": "codex.beast.heavy-loader"
+    "tooltip": "codex.site.heavy-loader",
+    "section": "siteMachines"
   },
   {
-    "id": "dozer",
+    "id": "site-dozer",
     "lane4Id": "dozer",
     "source": "lane4",
     "lane": "04-robots-vehicles",
@@ -423,10 +426,11 @@ export const BESTIARY = [
     "name": "ODC-DZ80 Breacher",
     "description": "A tracked demolition dozer with a wide front blade.",
     "placeholder": false,
-    "tooltip": "codex.beast.dozer"
+    "tooltip": "codex.site.dozer",
+    "section": "siteMachines"
   },
   {
-    "id": "utility-truck",
+    "id": "site-utility-truck",
     "lane4Id": "utility-truck",
     "source": "lane4",
     "lane": "04-robots-vehicles",
@@ -435,10 +439,11 @@ export const BESTIARY = [
     "name": "ODC-UT45 Rigmaster",
     "description": "A six-wheel utility truck with a flatbed and boom crane.",
     "placeholder": false,
-    "tooltip": "codex.beast.utility-truck"
+    "tooltip": "codex.site.utility-truck",
+    "section": "siteMachines"
   },
   {
-    "id": "hover-carrier",
+    "id": "site-hover-carrier",
     "lane4Id": "hover-carrier",
     "source": "lane4",
     "lane": "04-robots-vehicles",
@@ -447,8 +452,12 @@ export const BESTIARY = [
     "name": "ODC-HC60 Stratos",
     "description": "A flat cargo platform that rides on four thruster pods.",
     "placeholder": false,
-    "tooltip": "codex.beast.hover-carrier"
-  },
+    "tooltip": "codex.site.hover-carrier",
+    "section": "siteMachines"
+  }
+];
+
+export const BESTIARY = [
   {
     "id": "engine-raider",
     "engineType": "raider",
@@ -458,7 +467,8 @@ export const BESTIARY = [
     "name": "Raider",
     "description": "An armed raider with a rifle.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-raider"
+    "tooltip": "codex.beast.engine-raider",
+    "section": "bestiary"
   },
   {
     "id": "engine-rioter",
@@ -469,7 +479,8 @@ export const BESTIARY = [
     "name": "Rioter",
     "description": "A masked rioter in dark clothing.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-rioter"
+    "tooltip": "codex.beast.engine-rioter",
+    "section": "bestiary"
   },
   {
     "id": "engine-rusher",
@@ -480,7 +491,8 @@ export const BESTIARY = [
     "name": "Rusher",
     "description": "A raider who closes in fast with a shotgun.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-rusher"
+    "tooltip": "codex.beast.engine-rusher",
+    "section": "bestiary"
   },
   {
     "id": "engine-rocketeer",
@@ -491,7 +503,8 @@ export const BESTIARY = [
     "name": "Rocketeer",
     "description": "A raider carrying a launcher.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-rocketeer"
+    "tooltip": "codex.beast.engine-rocketeer",
+    "section": "bestiary"
   },
   {
     "id": "engine-pyro",
@@ -502,7 +515,8 @@ export const BESTIARY = [
     "name": "Pyro",
     "description": "A raider with a flamethrower.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-pyro"
+    "tooltip": "codex.beast.engine-pyro",
+    "section": "bestiary"
   },
   {
     "id": "engine-agent",
@@ -513,7 +527,8 @@ export const BESTIARY = [
     "name": "Agent",
     "description": "An agent in tactical gear.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-agent"
+    "tooltip": "codex.beast.engine-agent",
+    "section": "bestiary"
   },
   {
     "id": "engine-drone",
@@ -524,7 +539,8 @@ export const BESTIARY = [
     "name": "Drone",
     "description": "A flying drone.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-drone"
+    "tooltip": "codex.beast.engine-drone",
+    "section": "bestiary"
   },
   {
     "id": "engine-bomber",
@@ -535,7 +551,8 @@ export const BESTIARY = [
     "name": "Bomber",
     "description": "A flying bomber.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-bomber"
+    "tooltip": "codex.beast.engine-bomber",
+    "section": "bestiary"
   },
   {
     "id": "engine-marksman",
@@ -546,7 +563,8 @@ export const BESTIARY = [
     "name": "Marksman",
     "description": "A long-range robot marksman.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-marksman"
+    "tooltip": "codex.beast.engine-marksman",
+    "section": "bestiary"
   },
   {
     "id": "engine-riot",
@@ -557,7 +575,8 @@ export const BESTIARY = [
     "name": "Riot",
     "description": "A heavy riot robot.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-riot"
+    "tooltip": "codex.beast.engine-riot",
+    "section": "bestiary"
   },
   {
     "id": "engine-robot",
@@ -568,7 +587,8 @@ export const BESTIARY = [
     "name": "Robot",
     "description": "A breaker robot.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-robot"
+    "tooltip": "codex.beast.engine-robot",
+    "section": "bestiary"
   },
   {
     "id": "engine-gunner",
@@ -579,7 +599,8 @@ export const BESTIARY = [
     "name": "Gunner",
     "description": "A heavy breaker robot gunner.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-gunner"
+    "tooltip": "codex.beast.engine-gunner",
+    "section": "bestiary"
   },
   {
     "id": "engine-sprinter",
@@ -590,7 +611,8 @@ export const BESTIARY = [
     "name": "Sprinter",
     "description": "A fast, small robot.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-sprinter"
+    "tooltip": "codex.beast.engine-sprinter",
+    "section": "bestiary"
   },
   {
     "id": "engine-scrap",
@@ -601,7 +623,8 @@ export const BESTIARY = [
     "name": "Scrap",
     "description": "A robot built from scrap.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-scrap"
+    "tooltip": "codex.beast.engine-scrap",
+    "section": "bestiary"
   },
   {
     "id": "engine-stalker",
@@ -612,7 +635,8 @@ export const BESTIARY = [
     "name": "Stalker",
     "description": "A small, quick machine.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-stalker"
+    "tooltip": "codex.beast.engine-stalker",
+    "section": "bestiary"
   },
   {
     "id": "engine-hound",
@@ -623,7 +647,8 @@ export const BESTIARY = [
     "name": "Hound",
     "description": "A fast four-legged machine.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-hound"
+    "tooltip": "codex.beast.engine-hound",
+    "section": "bestiary"
   },
   {
     "id": "engine-mite",
@@ -634,7 +659,8 @@ export const BESTIARY = [
     "name": "Mite",
     "description": "A tiny machine that comes in swarms.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-mite"
+    "tooltip": "codex.beast.engine-mite",
+    "section": "bestiary"
   },
   {
     "id": "engine-boss",
@@ -645,7 +671,8 @@ export const BESTIARY = [
     "name": "Overlord",
     "description": "The giant Overlord.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-boss"
+    "tooltip": "codex.beast.engine-boss",
+    "section": "bestiary"
   },
   {
     "id": "engine-tank",
@@ -656,7 +683,8 @@ export const BESTIARY = [
     "name": "Tank",
     "description": "A heavy armoured tank.",
     "placeholder": false,
-    "tooltip": "codex.beast.engine-tank"
+    "tooltip": "codex.beast.engine-tank",
+    "section": "bestiary"
   }
 ];
 
@@ -673,7 +701,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-first-build"
+    "tooltip": "codex.ach.ach-first-build",
+    "savedPer": "character"
   },
   {
     "id": "ach-builder",
@@ -687,7 +716,8 @@ export const ACHIEVEMENTS = [
     "threshold": 25,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-builder"
+    "tooltip": "codex.ach.ach-builder",
+    "savedPer": "character"
   },
   {
     "id": "ach-master-builder",
@@ -701,7 +731,8 @@ export const ACHIEVEMENTS = [
     "threshold": 100,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-master-builder"
+    "tooltip": "codex.ach.ach-master-builder",
+    "savedPer": "character"
   },
   {
     "id": "ach-first-fix",
@@ -715,7 +746,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-first-fix"
+    "tooltip": "codex.ach.ach-first-fix",
+    "savedPer": "character"
   },
   {
     "id": "ach-fixer",
@@ -729,7 +761,8 @@ export const ACHIEVEMENTS = [
     "threshold": 25,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-fixer"
+    "tooltip": "codex.ach.ach-fixer",
+    "savedPer": "character"
   },
   {
     "id": "ach-panel",
@@ -743,7 +776,8 @@ export const ACHIEVEMENTS = [
     "threshold": 10,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-panel"
+    "tooltip": "codex.ach.ach-panel",
+    "savedPer": "character"
   },
   {
     "id": "ach-first-contract",
@@ -757,7 +791,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-first-contract"
+    "tooltip": "codex.ach.ach-first-contract",
+    "savedPer": "character"
   },
   {
     "id": "ach-contracts",
@@ -771,7 +806,8 @@ export const ACHIEVEMENTS = [
     "threshold": 7,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-contracts"
+    "tooltip": "codex.ach.ach-contracts",
+    "savedPer": "character"
   },
   {
     "id": "ach-mw-10",
@@ -785,7 +821,8 @@ export const ACHIEVEMENTS = [
     "threshold": 10,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-mw-10"
+    "tooltip": "codex.ach.ach-mw-10",
+    "savedPer": "character"
   },
   {
     "id": "ach-mw-30",
@@ -799,7 +836,8 @@ export const ACHIEVEMENTS = [
     "threshold": 30,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-mw-30"
+    "tooltip": "codex.ach.ach-mw-30",
+    "savedPer": "character"
   },
   {
     "id": "ach-mw-100",
@@ -813,7 +851,8 @@ export const ACHIEVEMENTS = [
     "threshold": 100,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-mw-100"
+    "tooltip": "codex.ach.ach-mw-100",
+    "savedPer": "character"
   },
   {
     "id": "ach-earned",
@@ -827,7 +866,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1000000,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-earned"
+    "tooltip": "codex.ach.ach-earned",
+    "savedPer": "character"
   },
   {
     "id": "ach-time",
@@ -841,7 +881,8 @@ export const ACHIEVEMENTS = [
     "threshold": 60,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-time"
+    "tooltip": "codex.ach.ach-time",
+    "savedPer": "character"
   },
   {
     "id": "ach-takeover",
@@ -855,7 +896,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-takeover"
+    "tooltip": "codex.ach.ach-takeover",
+    "savedPer": "character"
   },
   {
     "id": "ach-first-raid",
@@ -869,7 +911,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-first-raid"
+    "tooltip": "codex.ach.ach-first-raid",
+    "savedPer": "character"
   },
   {
     "id": "ach-raids",
@@ -883,7 +926,8 @@ export const ACHIEVEMENTS = [
     "threshold": 10,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-raids"
+    "tooltip": "codex.ach.ach-raids",
+    "savedPer": "character"
   },
   {
     "id": "ach-rival-down",
@@ -897,7 +941,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-rival-down"
+    "tooltip": "codex.ach.ach-rival-down",
+    "savedPer": "character"
   },
   {
     "id": "ach-first-kill",
@@ -911,7 +956,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-first-kill"
+    "tooltip": "codex.ach.ach-first-kill",
+    "savedPer": "character"
   },
   {
     "id": "ach-kills-100",
@@ -925,7 +971,8 @@ export const ACHIEVEMENTS = [
     "threshold": 100,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-kills-100"
+    "tooltip": "codex.ach.ach-kills-100",
+    "savedPer": "character"
   },
   {
     "id": "ach-kills-500",
@@ -939,7 +986,8 @@ export const ACHIEVEMENTS = [
     "threshold": 500,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-kills-500"
+    "tooltip": "codex.ach.ach-kills-500",
+    "savedPer": "character"
   },
   {
     "id": "ach-crits",
@@ -953,7 +1001,8 @@ export const ACHIEVEMENTS = [
     "threshold": 100,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-crits"
+    "tooltip": "codex.ach.ach-crits",
+    "savedPer": "character"
   },
   {
     "id": "ach-hits",
@@ -967,7 +1016,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1000,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-hits"
+    "tooltip": "codex.ach.ach-hits",
+    "savedPer": "character"
   },
   {
     "id": "ach-loot",
@@ -981,7 +1031,8 @@ export const ACHIEVEMENTS = [
     "threshold": 50,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-loot"
+    "tooltip": "codex.ach.ach-loot",
+    "savedPer": "character"
   },
   {
     "id": "ach-level-5",
@@ -995,7 +1046,8 @@ export const ACHIEVEMENTS = [
     "threshold": 5,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-level-5"
+    "tooltip": "codex.ach.ach-level-5",
+    "savedPer": "character"
   },
   {
     "id": "ach-level-10",
@@ -1009,7 +1061,8 @@ export const ACHIEVEMENTS = [
     "threshold": 10,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-level-10"
+    "tooltip": "codex.ach.ach-level-10",
+    "savedPer": "character"
   },
   {
     "id": "ach-level-30",
@@ -1023,7 +1076,8 @@ export const ACHIEVEMENTS = [
     "threshold": 30,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-level-30"
+    "tooltip": "codex.ach.ach-level-30",
+    "savedPer": "character"
   },
   {
     "id": "ach-cold-start",
@@ -1037,7 +1091,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-cold-start"
+    "tooltip": "codex.ach.ach-cold-start",
+    "savedPer": "character"
   },
   {
     "id": "ach-thermal-debt",
@@ -1051,7 +1106,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": false,
     "proposed": false,
-    "tooltip": "codex.ach.ach-thermal-debt"
+    "tooltip": "codex.ach.ach-thermal-debt",
+    "savedPer": "character"
   },
   {
     "id": "ach-legendary",
@@ -1065,7 +1121,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": true,
     "proposed": false,
-    "tooltip": "codex.ach.ach-legendary"
+    "tooltip": "codex.ach.ach-legendary",
+    "savedPer": "character"
   },
   {
     "id": "ach-overlord",
@@ -1079,7 +1136,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": true,
     "proposed": true,
-    "tooltip": "codex.ach.ach-overlord"
+    "tooltip": "codex.ach.ach-overlord",
+    "savedPer": "character"
   },
   {
     "id": "ach-tank",
@@ -1093,7 +1151,8 @@ export const ACHIEVEMENTS = [
     "threshold": 1,
     "hidden": true,
     "proposed": true,
-    "tooltip": "codex.ach.ach-tank"
+    "tooltip": "codex.ach.ach-tank",
+    "savedPer": "character"
   }
 ];
 
@@ -1105,7 +1164,11 @@ export const LORE = [
     "links": [
       "wall_solid",
       "loading_dock"
-    ]
+    ],
+    "linkSections": {
+      "wall_solid": "equipment",
+      "loading_dock": "equipment"
+    }
   },
   {
     "id": "lore-walls",
@@ -1115,7 +1178,12 @@ export const LORE = [
       "wall_solid",
       "wall_window",
       "wall_door"
-    ]
+    ],
+    "linkSections": {
+      "wall_solid": "equipment",
+      "wall_window": "equipment",
+      "wall_door": "equipment"
+    }
   },
   {
     "id": "lore-high-places",
@@ -1127,7 +1195,14 @@ export const LORE = [
       "rail",
       "roof_panel",
       "column"
-    ]
+    ],
+    "linkSections": {
+      "stairs": "equipment",
+      "catwalk": "equipment",
+      "rail": "equipment",
+      "roof_panel": "equipment",
+      "column": "equipment"
+    }
   },
   {
     "id": "lore-racks",
@@ -1137,7 +1212,12 @@ export const LORE = [
       "rack42_open",
       "rack42_closed",
       "containment_blanking_panel"
-    ]
+    ],
+    "linkSections": {
+      "rack42_open": "equipment",
+      "rack42_closed": "equipment",
+      "containment_blanking_panel": "equipment"
+    }
   },
   {
     "id": "lore-aisles",
@@ -1148,7 +1228,13 @@ export const LORE = [
       "containment_roof_panel",
       "floor_tile_solid",
       "floor_tile_perforated"
-    ]
+    ],
+    "linkSections": {
+      "containment_end_door": "equipment",
+      "containment_roof_panel": "equipment",
+      "floor_tile_solid": "equipment",
+      "floor_tile_perforated": "equipment"
+    }
   },
   {
     "id": "lore-cables",
@@ -1161,7 +1247,15 @@ export const LORE = [
       "pdu_rack",
       "pdu_floor",
       "crah"
-    ]
+    ],
+    "linkSections": {
+      "cable_tray_straight": "equipment",
+      "cable_tray_corner": "equipment",
+      "cable_tray_drop": "equipment",
+      "pdu_rack": "equipment",
+      "pdu_floor": "equipment",
+      "crah": "equipment"
+    }
   },
   {
     "id": "lore-cooling",
@@ -1170,7 +1264,11 @@ export const LORE = [
     "links": [
       "chiller",
       "cooling_tower"
-    ]
+    ],
+    "linkSections": {
+      "chiller": "equipment",
+      "cooling_tower": "equipment"
+    }
   },
   {
     "id": "lore-power",
@@ -1181,27 +1279,43 @@ export const LORE = [
       "transformer",
       "switchgear",
       "substation_fence"
-    ]
+    ],
+    "linkSections": {
+      "generator": "equipment",
+      "transformer": "equipment",
+      "switchgear": "equipment",
+      "substation_fence": "equipment"
+    }
   },
   {
     "id": "lore-helpers",
     "title": "Helpful Machines",
     "text": "Spark fixes what it can reach, and Vigil watches the fence with a scanner and a stern light. Neither has ever asked for a day off.",
     "links": [
-      "maintenance-drone",
-      "security-sentry",
-      "heavy-loader"
-    ]
+      "site-maintenance-drone",
+      "site-security-sentry",
+      "site-heavy-loader"
+    ],
+    "linkSections": {
+      "site-maintenance-drone": "siteMachines",
+      "site-security-sentry": "siteMachines",
+      "site-heavy-loader": "siteMachines"
+    }
   },
   {
     "id": "lore-fleet",
     "title": "Yard Fleet",
     "text": "The Breacher does the heavy pushing, the Rigmaster lifts what needs lifting, and the Stratos floats cargo over puddles as if puddles were a personal insult.",
     "links": [
-      "dozer",
-      "utility-truck",
-      "hover-carrier"
-    ]
+      "site-dozer",
+      "site-utility-truck",
+      "site-hover-carrier"
+    ],
+    "linkSections": {
+      "site-dozer": "siteMachines",
+      "site-utility-truck": "siteMachines",
+      "site-hover-carrier": "siteMachines"
+    }
   },
   {
     "id": "lore-backlot",
@@ -1213,7 +1327,14 @@ export const LORE = [
       "engine-rusher",
       "engine-rocketeer",
       "engine-pyro"
-    ]
+    ],
+    "linkSections": {
+      "engine-raider": "bestiary",
+      "engine-rioter": "bestiary",
+      "engine-rusher": "bestiary",
+      "engine-rocketeer": "bestiary",
+      "engine-pyro": "bestiary"
+    }
   },
   {
     "id": "lore-bureau",
@@ -1225,7 +1346,14 @@ export const LORE = [
       "engine-bomber",
       "engine-marksman",
       "engine-riot"
-    ]
+    ],
+    "linkSections": {
+      "engine-agent": "bestiary",
+      "engine-drone": "bestiary",
+      "engine-bomber": "bestiary",
+      "engine-marksman": "bestiary",
+      "engine-riot": "bestiary"
+    }
   },
   {
     "id": "lore-overlord",
@@ -1241,8 +1369,19 @@ export const LORE = [
       "engine-mite",
       "engine-boss",
       "engine-tank"
-    ]
+    ],
+    "linkSections": {
+      "engine-robot": "bestiary",
+      "engine-gunner": "bestiary",
+      "engine-sprinter": "bestiary",
+      "engine-scrap": "bestiary",
+      "engine-stalker": "bestiary",
+      "engine-hound": "bestiary",
+      "engine-mite": "bestiary",
+      "engine-boss": "bestiary",
+      "engine-tank": "bestiary"
+    }
   }
 ];
 
-export default { EQUIPMENT, BESTIARY, ACHIEVEMENTS, LORE };
+export default { EQUIPMENT, siteMachines, BESTIARY, ACHIEVEMENTS, LORE };

@@ -1,0 +1,261 @@
+{
+  "title": "Total Demolition — Act 1 Intro: Welcome to the Yard",
+  "logline": "On a bright morning at the underpowered Lantern Yard, Brick hires a new worker and the crew sets out the first job: bring the site from 8 MW to 10 MW.",
+  "moodLine": "A tiny yard, a stubborn crew, and a very loud first day.",
+  "palette": [
+    {
+      "name": "Morning gold",
+      "hex": "#F2C078"
+    },
+    {
+      "name": "Sky blue",
+      "hex": "#9FC6DE"
+    },
+    {
+      "name": "Cooling cyan",
+      "hex": "#55B7CF"
+    },
+    {
+      "name": "Server green",
+      "hex": "#7BD88F"
+    },
+    {
+      "name": "Safety amber",
+      "hex": "#E8A33D"
+    },
+    {
+      "name": "Asphalt shadow",
+      "hex": "#303A43"
+    }
+  ],
+  "aspectRatio": "2.39:1",
+  "totalRuntimeSec": 36,
+  "baseCommit": "975581a",
+  "sequences": [
+    {
+      "id": "act1-intro",
+      "act": 1,
+      "kind": "intro",
+      "storyBeat": "a1m1-beat-intro",
+      "durationSec": 36,
+      "shots": [
+        {
+          "id": "act1-intro-01",
+          "startSec": 0,
+          "endSec": 5,
+          "framing": "Extreme wide aerial, 24mm equivalent, high angle looking north",
+          "camera": {
+            "move": "Descending aerial push",
+            "start": "55 m above the southern edge of Puddlewick, 90 m south of the data halls",
+            "end": "18 m above Lantern Yard's entrance, 28 m south of the data halls",
+            "easing": "Ease in for 1 s, steady glide, ease out over the final 1.5 s"
+          },
+          "subject": "Puddlewick and the two data halls of Lantern Yard",
+          "action": "Morning light spreads across the town roofs as the camera crosses the perimeter fence and reveals the small working yard between the two halls.",
+          "lighting": "Low golden sun from screen right, long soft shadows, pale blue sky haze over the distant skyline.",
+          "sound": "Birds and light wind; the hall's low hum fades in underneath as a warm plucked-string melody begins.",
+          "transition": "Cut on the rising hum to the cooling unit.",
+          "lines": [],
+          "assets": [
+            "cms/cast/town-facades.glb",
+            "cms/cast/sky-deco.glb",
+            "cms/cast/tree-oak.glb",
+            "cms/cast/tree-maple.glb",
+            "cms/cast/bld-giga.glb",
+            "cms/cast/dc-fence.glb",
+            "cms/cast/grass_ground_Diffuse.jpg",
+            "cms/cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr"
+          ],
+          "durationSec": 5
+        },
+        {
+          "id": "act1-intro-02",
+          "startSec": 5,
+          "endSec": 9,
+          "framing": "Close-up, 85mm equivalent, eye level, shallow depth of field",
+          "camera": {
+            "move": "Slow dolly in",
+            "start": "3.0 m in front of the cooling unit, 1.3 m high",
+            "end": "2.2 m in front of the cooling unit, 1.3 m high",
+            "easing": "Ease in and out, settling before the steam puff"
+          },
+          "subject": "An aging cooling unit",
+          "action": "The cooling fan turns twice, shudders to a stop, and coughs a thin white puff of steam across the frame.",
+          "lighting": "Warm rim light on the fan housing; cool blue fill inside the unit; steam catches the backlight.",
+          "sound": "The fan clatters and stops; a short hiss lands on the beat, and the music drops to a single held note.",
+          "transition": "The steam wipes across the lens; hard cut to the entrance.",
+          "lines": [
+            "a1m1:beat-intro:0"
+          ],
+          "assets": [
+            "cms/cast/site-cdu.glb",
+            "cms/cast/dc-pipes.glb"
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "act1-intro-03",
+          "startSec": 9,
+          "endSec": 13,
+          "framing": "Medium shot, 50mm equivalent, slightly low angle",
+          "camera": {
+            "move": "Lateral truck left to right",
+            "start": "4 m in front of the concrete barrier and 1.5 m to its left, 1.1 m high",
+            "end": "4 m in front of the concrete barrier and 0.5 m to its right, 1.1 m high",
+            "easing": "Constant speed through the middle, gentle ease at both ends"
+          },
+          "subject": "A new hire's boots, helmet and engineer tablet",
+          "action": "The tablet lying beside the boots and helmet on the concrete barrier lights up with a simple green bar chart.",
+          "lighting": "Bright morning sunlight stripes the barrier; the tablet adds a soft green glow from below.",
+          "sound": "Two footsteps on asphalt, a friendly tablet chime, and the plucked melody returns with a lighter rhythm.",
+          "transition": "Match cut on the tablet screen to a tighter overhead view.",
+          "lines": [
+            "a1m1:beat-intro:1"
+          ],
+          "assets": [
+            "cms/cast/site-barrier.glb",
+            "cms/cast/gear.glb",
+            "cms/cast/tool-tablet.glb",
+            "cms/cast/asphalt_02_Diffuse.jpg"
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "act1-intro-04",
+          "startSec": 13,
+          "endSec": 18,
+          "framing": "Insert close-up, 65mm equivalent, overhead",
+          "camera": {
+            "move": "Slow roll, then settle",
+            "start": "1.0 m directly above the tablet, camera level",
+            "end": "0.8 m above the tablet after a 12-degree clockwise roll",
+            "easing": "Ease in during Marn's line; quick ease out as Tavi answers"
+          },
+          "subject": "The engineer tablet",
+          "action": "The tablet displays the welcome chart upside down, and the camera tilts slightly as if trying to read it.",
+          "lighting": "Even warm daylight with a small specular highlight along the tablet's edge; keep the screen readable.",
+          "sound": "One dry pause after Marn's line, followed by a playful two-note musical sting after Tavi's reply.",
+          "transition": "Hard cut on the musical sting.",
+          "lines": [
+            "a1m1:beat-intro:2",
+            "a1m1:beat-intro:3"
+          ],
+          "assets": [
+            "cms/cast/tool-tablet.glb",
+            "cms/cast/site-barrier.glb"
+          ],
+          "durationSec": 5
+        },
+        {
+          "id": "act1-intro-05",
+          "startSec": 18,
+          "endSec": 22,
+          "framing": "Wide, 35mm equivalent, eye level",
+          "camera": {
+            "move": "Pan right",
+            "start": "Camera fixed 16 m in front of Data hall A, 1.7 m high, facing the hall door",
+            "end": "Same camera position, facing the open paved area halfway between Data hall A and Data hall B",
+            "easing": "Smooth ease in and out"
+          },
+          "subject": "The open building area in front of the two data halls",
+          "action": "The camera reveals empty asphalt pads between the existing server pods and the two data halls.",
+          "lighting": "Sun clears the roof edge and illuminates the empty pads, separating the bright work area from the shaded halls.",
+          "sound": "Hall hum returns; a muted drum pulse joins the melody.",
+          "transition": "Cut to a lower shot continuing in the same rightward direction.",
+          "lines": [
+            "a1m1:0"
+          ],
+          "assets": [
+            "cms/cast/bld-giga.glb",
+            "cms/cast/dc-sign.glb",
+            "cms/cast/dc-hall-door.glb",
+            "cms/cast/site-rack.glb",
+            "cms/cast/site-barrier.glb",
+            "cms/cast/asphalt_02_Diffuse.jpg"
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "act1-intro-06",
+          "startSec": 22,
+          "endSec": 27,
+          "framing": "Medium-wide, 40mm equivalent, low angle",
+          "camera": {
+            "move": "Tracking dolly right",
+            "start": "3.5 m in front of the generator, 0.8 m high",
+            "end": "3.5 m in front of the adjacent cooling unit, 0.8 m high",
+            "easing": "Ease in, linear middle, ease out"
+          },
+          "subject": "The yard's generator and cooling equipment",
+          "action": "The generator shudders into a steadier rhythm, and the adjacent cooling unit's fan spins up in response.",
+          "lighting": "Backlit warm dust around the generator; a clean cyan reflection appears on the cooling unit as its fan starts.",
+          "sound": "Generator coughs, then settles into a steady thump; the cooling fan adds a smooth rising whirr.",
+          "transition": "Cut to the server pods on the first matching drum beat.",
+          "lines": [
+            "a1m1:1"
+          ],
+          "assets": [
+            "cms/cast/site-generator.glb",
+            "cms/cast/site-cdu.glb",
+            "cms/cast/dc-transformer.glb",
+            "cms/cast/dc-switchgear.glb"
+          ],
+          "durationSec": 5
+        },
+        {
+          "id": "act1-intro-07",
+          "startSec": 27,
+          "endSec": 31,
+          "framing": "Medium close-up, 70mm equivalent, eye level",
+          "camera": {
+            "move": "Short orbit",
+            "start": "2.5 m from the left server pod, 30 degrees left of its front, 1.5 m high",
+            "end": "2.5 m from the left server pod, 5 degrees left of its front, 1.5 m high",
+            "easing": "Ease in and ease out"
+          },
+          "subject": "The two existing server pods",
+          "action": "A row of amber indicator lights on the left server pod flickers, then turns steadily green from top to bottom.",
+          "lighting": "Shaded foreground with green and amber indicator light; warm sunlight outlines the pod edges.",
+          "sound": "A sequence of soft server beeps resolves into the melody's main chord.",
+          "transition": "Dissolve over 0.5 s, straddling the cut, into the final wide shot.",
+          "lines": [],
+          "assets": [
+            "cms/cast/site-rack.glb",
+            "cms/cast/rack.glb",
+            "cms/cast/dc-hall-door.glb"
+          ],
+          "durationSec": 4
+        },
+        {
+          "id": "act1-intro-08",
+          "startSec": 31,
+          "endSec": 36,
+          "framing": "Wide, 28mm equivalent, low angle rising to eye level",
+          "camera": {
+            "move": "Crane up and pull back",
+            "start": "6 m inside the entrance, 1.0 m high, looking toward the halls",
+            "end": "2 m inside the entrance, 1.7 m high, looking toward the halls",
+            "easing": "Ease in slowly, then settle to a complete stop during the last 0.75 s"
+          },
+          "subject": "Lantern Yard, ready for the first build",
+          "action": "The entrance opens onto the whole yard as the new hire's view comes to rest on the empty building area.",
+          "lighting": "Full warm morning light across both halls; cool blue shadows remain beneath the equipment.",
+          "sound": "The melody ends on an open, forward-looking chord while the yard ambience continues into gameplay.",
+          "transition": "Direct handoff to gameplay control.",
+          "lines": [],
+          "assets": [
+            "cms/cast/dc-gate.glb",
+            "cms/cast/dc-fence.glb",
+            "cms/cast/bld-giga.glb",
+            "cms/cast/site-generator.glb",
+            "cms/cast/site-cdu.glb",
+            "cms/cast/site-rack.glb",
+            "cms/cast/asphalt_02_Diffuse.jpg"
+          ],
+          "durationSec": 5
+        }
+      ]
+    }
+  ],
+  "gaps": []
+}

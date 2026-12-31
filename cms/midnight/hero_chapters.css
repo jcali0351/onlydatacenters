@@ -1,0 +1,136 @@
+/* Home alone uses the three frames. Reserve the tallest copy and the Dot slot. */
+html body main > .hero.hero-background:has([data-hall-copy]) {
+  --hall-edge: clamp(24px, 4vh, 52px);
+  color-scheme: dark;
+  padding: clamp(28px, 5svh, 72px) 0 clamp(126px, 16svh, 174px);
+  min-height: calc(100svh - var(--mx-header, 94px));
+}
+.hero:has([data-hall-copy]) .mx-film::after {
+  background:linear-gradient(90deg, #020e21f5, #03142bd9 33%, #04162ebd 52%, #04162e12 78%),
+             linear-gradient(0deg, #031326fa, #05162bab 13%, transparent 40%);
+}
+html body main > .hero:has([data-hall-copy]) .hero-text {
+  width: 100%; max-width: 770px; text-align: start; min-width: 0;
+}
+html body main > .hero:has([data-hall-copy]) .kicker {
+  margin: 0 0 12px; color: #bfe8f8; font-size: .68rem; letter-spacing: .2em;
+}
+.hero .hero-text .odcm-word.hall-mark {
+  display: block; width: clamp(176px, 17vw, 252px); margin: 0 0 clamp(18px, 3.6svh, 36px);
+  background: none;
+}
+.hall-chapters {max-width: min(100%, 50vw, 730px); text-align: start;}
+.hall-chapter {min-width: 0;}
+html body main > .hero .hero-text .hall-chapter .hall-title {
+  color: #f5faff !important; font: 700 clamp(40px, 4.17vw, 68px)/1.045 Inter, system-ui, sans-serif;
+  text-wrap: balance; letter-spacing: -.045em; text-align: start; max-width: 100%; margin: 0;
+  padding: 0; text-shadow: 0 2px 18px #02102859; overflow-wrap: anywhere;
+}
+.hall-title span {white-space:nowrap}
+.hall-title em {color:#44dafe; font-style:normal}
+html body main > .hero .hero-text .hall-chapter p {
+  font: 400 clamp(17px, 1.30vw, 21px)/1.47 Inter,system-ui,sans-serif;
+  text-wrap: pretty; max-width: 30.5em; color: #e3f1fa; margin: 17px 0 0; text-align:start;
+  text-shadow: 0 1px 6px #02112c;
+}
+.hall-chapter + .hall-chapter {margin-top: 24px}
+@media (scripting: enabled) {
+  .hall-chapters {display:grid}
+  .hall-chapter {grid-area:1/1; align-self:start}
+  .hall-chapter + .hall-chapter {margin:0}
+  .hall-chapter:not([data-active]) {visibility:hidden; pointer-events:none}
+  .hall-chapter:not([data-active]) h1 {visibility:visible; clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) [data-hall-ready] [data-active] .hall-title {animation:hall-in .44s ease-out both}
+  html:not([data-motion=off]) [data-hall-ready] [data-active] p {animation:hall-in .38s .08s ease-out both}
+}
+@keyframes hall-in {from {opacity:.85;transform:translateY(6px)} to {opacity:1;transform:none}}
+html body main > .hero:has([data-hall-copy]) .actions {
+  margin: clamp(20px,3.7svh,38px) 0 0; gap:12px; min-height:54px;
+}
+html body main > .hero:has([data-hall-copy]) .actions a.btn {
+  padding:13px 17px; font-size:16px; min-height:50px; gap:8px; white-space:nowrap;
+}
+/* The shadow button is inserted one paint before its own CSS can arrive. */
+.hero:has([data-hall-copy]) .actions odc-dot[data-dock=home] {
+  display:inline-flex;flex:none;align-self:center;align-items:center;justify-content:center;
+  width:122px;height:44px;
+}
+.hero:has([data-hall-copy]) .mx-tour {bottom:var(--hall-edge)}
+html body main > .hero:has([data-hall-copy]) .mx-tour .mx-track button {min-height:46px}
+.hero:has([data-hall-copy]) .mx-track button[aria-current] span {color:#56defe}
+.hero:has([data-hall-copy]) .mx-track button::after {background:#00c7f6}
+.hero:has([data-hall-copy]) .mx-tour button:focus-visible {outline:3px solid #76ebff;outline-offset:3px}
+.hero:has([data-hall-copy]) .mx-tour .mx-play {width:46px;height:46px}
+.hero:has([data-hall-copy]) .mx-tour .mx-note {min-height:2.8em;color:#e4f2ff}
+@media(max-width:1080px) {
+  .hall-chapters {max-width:min(100%,590px)}
+  .hero:has([data-hall-copy]) .mx-film::after {
+    background:linear-gradient(90deg,#02112bf7,#05142cc9 57%,#04142c42),linear-gradient(0deg,#031428,transparent 45%);
+  }
+  html body main > .hero.hero-background:has([data-hall-copy]) {padding-bottom:158px}
+}
+@media(max-width:820px) {
+  html body main > .hero:has([data-hall-copy]) .actions a.btn {
+    padding:11px 10px; font-size:14px; min-height:46px;
+  }
+  html body main > .hero:has([data-hall-copy]) .actions {gap:8px}
+}
+@media(max-width:700px) {
+  html body main > .hero.hero-background:has([data-hall-copy]) {
+    padding:clamp(38px,12svh,145px) 0 150px;
+    --hall-edge:22px;
+    min-height:calc(100svh - var(--mx-header,115px));
+  }
+  .hero:has([data-hall-copy]) .mx-film::after {
+    background:linear-gradient(180deg,#0211273b,#041329ce 23%,#03142de5 65%,#021328fa),
+               linear-gradient(90deg,#03132984,transparent);
+  }
+  html body main > .hero:has([data-hall-copy]) .kicker {font-size:10px;margin:0 0 8px}
+  .hero .hero-text .odcm-word.hall-mark {width:164px;margin-bottom:18px}
+  .hall-chapters {max-width:100%}
+  html body main > .hero .hero-text .hall-chapter .hall-title {font-size:clamp(29px,8.65vw,42px);line-height:1.07}
+  html body main > .hero .hero-text .hall-chapter p {font-size:clamp(15px,4.05vw,17px);line-height:1.37;margin-top:12px}
+  html body main > .hero:has([data-hall-copy]) .actions:has(.mx-careers) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+    width:min(100%,400px);margin-top:18px;
+  }
+  html body main > .hero:has([data-hall-copy]) .actions a.btn {
+    min-width:0;width:100%;justify-content:center;min-height:44px;padding:10px 5px;
+    font-size:clamp(13px,3.7vw,15px);white-space:normal;
+  }
+  html body main > .hero:has([data-hall-copy]) .actions:has(.mx-careers) a.btn:first-child {grid-column:auto}
+  html body main > .hero:has([data-hall-copy]) .actions odc-dot[data-dock=home] {grid-column:auto;justify-self:center}
+  html body main > .hero:has([data-hall-copy]) .actions a.btn::before {width:16px;height:16px}
+  html body main > .hero:has([data-hall-copy]) .actions:has(.mx-careers) a.btn {
+    font-size:clamp(12.5px,3.86vw,15px);padding:10px 3px;gap:4px;letter-spacing:-.02em;
+  }
+  .hero:has([data-hall-copy]) .mx-tour .mx-play {width:46px;height:46px}
+  .hero:has([data-hall-copy]) .mx-tour:not([hidden]) {grid-template-columns:minmax(0,1fr) 46px}
+  .hero:has([data-hall-copy]) .mx-tour .mx-note {font-size:14px;line-height:1.35;min-height:4.05em}
+  .hero:has([data-hall-copy]) .mx-track button {font-size:clamp(13px,3.6vw,15px);padding:10px 0}
+}
+@media(max-width:700px) and (scripting:enabled) {
+  html body main > .hero:has([data-hall-copy]) .actions:has(.mx-careers) {grid-template-rows:auto minmax(44px,auto)}
+}
+@media(max-width:440px) and (scripting:enabled) {
+  html body main > .hero .hero-text .hall-chapter .hall-title {min-height:3.21em}
+}
+@media(max-height:710px) and (max-width:700px) {
+  .hero .hero-text .odcm-word.hall-mark {margin-bottom:11px}
+  html body main > .hero:has([data-hall-copy]) .actions:has(.mx-careers){margin-top:11px}
+  html body main > .hero.hero-background:has([data-hall-copy]) {padding:22px 0 134px;--hall-edge:12px}
+}
+@media(max-height:615px) and (max-width:700px) {
+  html body main > .hero.hero-background:has([data-hall-copy]) {padding:10px 0 121px;--hall-edge:7px}
+  html body main > .hero:has([data-hall-copy]) .kicker {margin-bottom:5px}
+  .hero .hero-text .odcm-word.hall-mark {width:137px;margin-bottom:9px}
+  html body main > .hero .hero-text .hall-chapter .hall-title {font-size:clamp(26px,7.65vw,32px)}
+  html body main > .hero .hero-text .hall-chapter p {font-size:14px;line-height:1.32;margin-top:8px}
+  .hero:has([data-hall-copy]) .mx-tour .mx-note {font-size:13px}
+}
+@media(scripting:none) {
+  html body main > .hero.hero-background:has([data-hall-copy]) {padding-block:42px}
+  html body main > .hero .hero-text .hall-chapter h2.hall-title {font-size:clamp(23px,3vw,34px)}
+}

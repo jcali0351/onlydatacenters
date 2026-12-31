@@ -784,7 +784,7 @@ function step(dt,draw=true){
   else{cam.position.set(man.x,man.y+1.62+Math.abs(Math.sin(man.bob))*.045,man.z);cam.rotation.set(man.pitch,man.yaw,0,"YXZ")}
   if(shake>.01&&!STILL){const s=shake*(driving?.55:.16);cam.position.x+=R(-s,s);cam.position.y+=R(-s,s);cam.rotation.z+=R(-s,s)*.05}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
-  stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
+  stepTrain();stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
   seeU.value.set(dozer.x,2,dozer.z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
 }
 
@@ -1240,5 +1240,38 @@ function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>
   stepFolk(.016,0);$("load").textContent="";document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=false);document.body.dataset.ready="1";
 })().catch(e=>{$("load").textContent="The game files didn't load. Reload the page to try again.";console.error(e)});
 requestAnimationFrame(frame);
+
+// ---------------------------------------------------------------- scenery beyond the fence
+// Looks only: nothing here is read by movement, aiming, damage or scoring. It loads after the
+// game is playable, and a file that fails to load just leaves that piece out.
+const scenery={towers:0,train:null,failed:[]};
+async function backdrop(){
+  const load=async n=>{try{const g=await L.loadAsync("cast/"+n+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});m.geometry.computeBoundingBox();return m}catch(e){scenery.failed.push(n);return null}};
+  // [model, bearing in degrees from straight behind the data center, distance, height, turn]; phones draw the first five
+  const spots=[["sky-deco",-7,205,72,.2],["sky-glass",5,196,80,-.5],["sky-black",-19,200,55,.5],["sky-round",16,208,58,0],["sky-concrete",27,198,46,-.4],
+    ["sky-glass",-28,216,62,.9],["sky-concrete",-13,232,60,.3],["sky-black",10.5,236,72,-.2],["sky-round",-36,224,44,1.2],["sky-deco",35,226,50,-.6],["sky-concrete",-1,238,66,1.6]].slice(0,TOUCH?5:11);
+  for(const n of new Set(spots.map(s=>s[0]))){
+    const m=await load(n);if(!m)continue;
+    const mat=m.material;mat.fog=false;mat.envMapIntensity=.7;
+    mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <opaque_fragment>","outgoingLight=mix(outgoingLight,vec3(.42,.52,.62),clamp(length(vViewPosition)/620.,.0,.55));\n#include <opaque_fragment>")};
+    const b=m.geometry.boundingBox,q=m.getWorldScale(new THREE.Vector3()).y,tall=(b.max.y-b.min.y)*q;
+    for(const[k,deg,r,h,turn]of spots){
+      if(k!==n)continue;
+      const a=deg*Math.PI/180,g=new THREE.Group(),c=m.clone();c.position.set(0,0,0);g.add(c);g.scale.setScalar(h/tall);
+      g.position.set(Math.sin(a)*r,h/2-1,-Math.cos(a)*r);g.rotation.y=-a+turn;g.updateMatrixWorld(true);g.traverse(o=>o.matrixAutoUpdate=false);scene.add(g);scenery.towers++;
+    }
+    await new Promise(r=>setTimeout(r,60));
+  }
+  // Freight line: runs behind the data center lot and into the hills at both ends.
+  const engine=await load("train-loco");if(!engine)return;
+  const Z=-117,LONG=150,geo=[[tr(new THREE.BoxGeometry(2*LONG,.35,5.2),0,.1,Z),0x6d6860]];
+  for(const d of[-.95,.95])geo.push([tr(new THREE.BoxGeometry(2*LONG,.2,.14),0,.5,Z+d),0x8b8580]);
+  for(let x=-LONG;x<LONG;x+=TOUCH?2.4:1.2)geo.push([tr(new THREE.BoxGeometry(.34,.14,3.1),x,.34,Z),0x4a3b2d]);
+  scene.add(new THREE.Mesh(merged(geo),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95})));
+  const b=engine.geometry.boundingBox,q=engine.getWorldScale(new THREE.Vector3()).x,k=21/((b.max.x-b.min.x)*q),t=new THREE.Group();
+  engine.position.set(0,0,0);engine.material.envMapIntensity=.7;t.add(engine);t.scale.setScalar(k);t.position.set(STILL?-20:-LONG,.6-b.min.y*q*k,Z);scene.add(t);scenery.train=t;
+}
+function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-(TT*7)%420;t.visible=t.position.x>-165}
+if(document.body.dataset.ready)backdrop();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();backdrop()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
-window.__demo={step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};
+window.__demo={scenery,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

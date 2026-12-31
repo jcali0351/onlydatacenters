@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Total Demolition · Architecture kit (Lane 1)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#1b2026;color:#e6e6e6;font:13px system-ui,sans-serif;overflow:hidden}
+  #ui{position:absolute;left:10px;top:10px;background:rgba(10,14,18,.72);padding:8px 10px;border-radius:6px;line-height:1.5}
+  #ui b{color:#f2c21a}
+  button{background:#2c3640;color:#eee;border:1px solid #4f6d7a;border-radius:4px;padding:3px 8px;cursor:pointer;margin-right:4px}
+  button.on{background:#4f6d7a}
+  #labels{position:absolute;inset:0;pointer-events:none}
+  .lbl{position:absolute;transform:translate(-50%,-100%);background:rgba(10,14,18,.7);padding:1px 6px;border-radius:3px;white-space:nowrap;font-size:12px}
+  .lbl small{color:#f2c21a}
+</style></head>
+<body>
+<div id="ui"><b>Modular industrial architecture kit</b> · 4 m grid · 1 unit = 1 m<br>
+  <button data-lod="0" class="on">LOD0</button><button data-lod="1">LOD1</button>
+  <button data-view="all" class="on">All</button><button data-view="kit">Kit row</button><button data-view="building">Sample building</button>
+  <div id="stats"></div></div>
+<div id="labels"></div>
+<script type="module">
+import * as THREE from '../../live/three.module.min.js';
+import { build, buildPiece, countTris, PIECE_NAMES, PIECES } from './arch-kit.js';
+
+const q = new URLSearchParams(location.search);
+let lod = q.get('lod') === '1' ? 1 : 0;
+let view = q.get('view') || 'all';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8f9aa3);
+scene.fog = new THREE.Fog(0x8f9aa3, 60, 140);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 400);
+scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x4a4640, 1.1));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.6);
+sun.position.set(18, 30, 22); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 120 });
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x5d6166, roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(160, 40, 0xf2c21a, 0x3c4248); // 4 m cells
+grid.position.y = 0.002; scene.add(grid);
+
+const labels = [];
+function addLabel(text, sub, pos) {
+  const cv = document.createElement('canvas'); const ctx = cv.getContext('2d');
+  ctx.font = '600 26px system-ui, sans-serif';
+  const t = text + (sub ? '  ' + sub : '');
+  const w = Math.ceil(ctx.measureText(t).width) + 20;
+  cv.width = w; cv.height = 40;
+  ctx.font = '600 26px system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(10,14,18,.72)'; ctx.fillRect(0, 0, w, 40);
+  ctx.fillStyle = '#eeeeee'; ctx.fillText(text, 10, 29);
+  if (sub) { ctx.fillStyle = '#f2c21a'; ctx.fillText(sub, 10 + ctx.measureText(text + '  ').width, 29); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  const hgt = 0.75; sp.scale.set(hgt * w / 40, hgt, 1);
+  sp.position.copy(pos); sp.renderOrder = 10;
+  labels.push(sp); scene.add(sp);
+}
+
+let content = new THREE.Group(); scene.add(content);
+
+function kitRow(lod, z) {
+  const row = build(THREE, { lod, spacing: 6 });
+  row.position.z = z;
+  // labels above each piece
+  row.children.forEach(g => {
+    const bb = new THREE.Box3().setFromObject(g);
+    const c = bb.getCenter(new THREE.Vector3());
+    addLabel(g.userData.piece, countTris(g) + ' tris', new THREE.Vector3(c.x, bb.max.y + 0.6, c.z));
+  });
+  return row;
+}
+
+// Sample assembled building: 12 m x 8 m hall, 4 m storey, dock on the front (+Z), stairs + catwalk inside.
+function sampleBuilding(lod) {
+  const b = new THREE.Group(); b.name = 'sample_building';
+  const put = (name, x, y, z, ry = 0) => { const p = buildPiece(THREE, name, { lod }); p.position.set(x, y, z); p.rotation.y = ry; b.add(p); return p; };
+  const W = 12, D = 8; // x: -6..6, z: -4..4
+  // back wall (z = -4)
+  for (const x of [-4, 0, 4]) put(x === 0 ? 'wall_window' : 'wall_solid', x, 0, -4);
+  // side walls
+  for (const z of [-2, 2]) { put('wall_window', -6, 0, z, Math.PI / 2); put('wall_solid', 6, 0, z, Math.PI / 2); }
+  // front wall (z = 4): door + window, middle left open for the dock bay
+  put('wall_door', -4, 0, 4); put('wall_window', 4, 0, 4);
+  // columns at corners and mid-sides
+  for (const x of [-6, 0, 6]) for (const z of [-4, 4]) put('column', x, 0, z);
+  // roof
+  for (const x of [-4, 0, 4]) for (const z of [-2, 2]) put('roof_panel', x, 4.0, z);
+  // loading dock in front of the middle bay
+  put('loading_dock', 0, 0, 6);
+  // interior: stairs to a catwalk along the back wall at 4 m? catwalk at y=4 would be roof level; place a mezzanine at y=4 over back
+  put('stairs', -7.2, 0, 1.0); // outside, along the left wall, climbing to roof level
+  for (const x of [-4, 0, 4]) put('catwalk', x, 4.0, -3.1);
+  for (const x of [-4, 0, 4]) put('rail', x, 4.0, -2.3);
+  return b;
+}
+
+function rebuild() {
+  scene.remove(content); content = new THREE.Group(); scene.add(content);
+  labels.forEach(l => scene.remove(l)); labels.length = 0;
+  if (view === 'kit' || view === 'all') content.add(kitRow(lod, view === 'all' ? 12 : 0));
+  if (view === 'building' || view === 'all') {
+    const bld = sampleBuilding(lod); bld.position.set(0, 0, view === 'all' ? -8 : 0); content.add(bld);
+    if (view === 'all') addLabel('sample building', countTris(bld) + ' tris', new THREE.Vector3(0, 6.2, -8));
+  }
+  if (view === 'lods') {
+    const a = kitRow(0, -5); content.add(a);
+    // second row LOD1
+    const row = build(THREE, { lod: 1 }); row.position.z = 6; content.add(row);
+    row.children.forEach(g => { const bb = new THREE.Box3().setFromObject(g); const c = bb.getCenter(new THREE.Vector3()); addLabel(g.userData.piece + ' LOD1', countTris(g) + ' tris', new THREE.Vector3(c.x, bb.max.y + 0.6, c.z)); });
+  }
+  let t0 = 0, t1 = 0;
+  for (const n of PIECE_NAMES) { t0 += countTris(buildPiece(THREE, n, { lod: 0 })); t1 += countTris(buildPiece(THREE, n, { lod: 1 })); }
+  document.getElementById('stats').textContent = 'Showing LOD' + lod + ' · kit total LOD0 ' + t0 + ' tris, LOD1 ' + t1 + ' tris · scene ' + countTris(content) + ' tris';
+  document.querySelectorAll('button[data-lod]').forEach(b => b.classList.toggle('on', +b.dataset.lod === lod));
+  document.querySelectorAll('button[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  frame();
+}
+
+const target = new THREE.Vector3();
+let dist = 40, yaw = 0.55, pitch = 0.5;
+function frame() {
+  if (view === 'kit') { target.set(0, 1.8, 0); dist = 50; yaw = 0.35; pitch = 0.38; }
+  else if (view === 'building') { target.set(-0.5, 2, 1.5); dist = 31; yaw = q.get('yaw') ? +q.get('yaw') : -0.6; pitch = 0.42; }
+  else if (view === 'lods') { target.set(0, 1.5, 0); dist = 52; yaw = 0.3; pitch = 0.5; }
+  else { target.set(0, 1.5, 3); dist = 60; yaw = 0.42; pitch = 0.62; }
+  if (q.get('yaw')) yaw = +q.get('yaw');
+  if (q.get('dist')) dist = +q.get('dist');
+}
+function placeCam() {
+  camera.position.set(target.x + dist * Math.sin(yaw) * Math.cos(pitch), target.y + dist * Math.sin(pitch), target.z + dist * Math.cos(yaw) * Math.cos(pitch));
+  camera.lookAt(target);
+}
+// orbit controls (minimal)
+let drag = null;
+renderer.domElement.addEventListener('pointerdown', e => drag = [e.clientX, e.clientY]);
+addEventListener('pointerup', () => drag = null);
+addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag[0]) * 0.006; pitch = Math.max(0.05, Math.min(1.5, pitch + (e.clientY - drag[1]) * 0.006)); drag = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('wheel', e => { dist = Math.max(5, Math.min(150, dist + e.deltaY * 0.03)); });
+document.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.lod) lod = +b.dataset.lod; if (b.dataset.view) view = b.dataset.view; rebuild(); });
+
+function loop() { placeCam(); renderer.render(scene, camera); requestAnimationFrame(loop); }
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+rebuild(); loop();
+window.__archKitReady = true;
+</script>
+</body></html>

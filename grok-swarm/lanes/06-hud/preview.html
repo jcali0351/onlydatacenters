@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Total Demolition — HUD component kit</title>
+<link rel="icon" href="assets/emblem-demolition.svg">
+<link rel="stylesheet" href="hud.css">
+<script src="hud.js" defer></script>
+<script src="preview.js" defer></script>
+</head>
+<body class="tdhud-preview">
+<div class="tdhud-wrap">
+<header class="tdhud-hero"><div class="tdhud-brand"><img src="assets/emblem-demolition.svg" alt=""><div>
+<p class="tdhud-kicker">ODC Matrix / Component kit / Wave 1</p>
+<h1>Total Demolition</h1>
+<p>Run the site. Grow the grid. Leave a little rubble.</p>
+</div></div></header>
+
+<main>
+<section class="tdhud tdhud-demo" aria-label="Demo controls">
+<div class="tdhud-panel">
+<h2 class="tdhud-title"><span class="tdhud-title-main">Demo controls</span><span class="tdhud-count">Interactive sample data</span></h2>
+<div class="tdhud-controls">
+<label class="tdhud-field"><span>Health <output id="tdhud-health-out">78</output></span><input id="tdhud-health" type="range" min="0" max="100" value="78"></label>
+<label class="tdhud-field"><span>Site uptime <output id="tdhud-uptime-out">92</output></span><input id="tdhud-uptime" type="range" min="0" max="100" value="92"></label>
+<label class="tdhud-field"><span>Heat <output id="tdhud-heat-out">36</output></span><input id="tdhud-heat" type="range" min="0" max="100" value="36"></label>
+<label class="tdhud-field"><span>Power <output id="tdhud-power-out">180 MW</output></span><input id="tdhud-power" type="range" min="0" max="1000" value="628"></label>
+</div>
+<div class="tdhud-actions">
+<button class="tdhud-btn" data-tdhud-demo="normal" type="button">Stable</button>
+<button class="tdhud-btn" data-tdhud-demo="warning" type="button">Warning</button>
+<button class="tdhud-btn" data-tdhud-demo="critical" type="button">Critical</button>
+<button class="tdhud-btn tdhud-btn-primary" data-tdhud-demo="loot" type="button">Pick up loot</button>
+<button class="tdhud-btn" data-tdhud-demo="burst" type="button">Loot burst</button>
+<button class="tdhud-btn" data-tdhud-demo="use" type="button">Use equipped item</button>
+<button class="tdhud-btn" data-tdhud-demo="mission" type="button">Advance mission</button>
+<button class="tdhud-btn" data-tdhud-demo="large" type="button" aria-pressed="false">200% text</button>
+<button class="tdhud-btn" data-tdhud-demo="reset" type="button">Reset</button>
+</div>
+</div>
+</section>
+
+<div id="tdhud-main"></div>
+
+<section class="tdhud-section">
+<h2>Item rarities</h2>
+<p>Every tier has its own written label and symbol.</p>
+<div id="tdhud-cards" class="tdhud-cards"></div>
+</section>
+
+<section class="tdhud-section">
+<h2>Status states</h2>
+<p>Health and site uptime warn when low. Heat warns when high.</p>
+<div id="tdhud-states" class="tdhud-gallery"></div>
+</section>
+
+<section class="tdhud-section">
+<h2>Power milestones</h2>
+<p>The growth meter is logarithmic, from the first 10 MW to a full gigawatt.</p>
+<div id="tdhud-growths" class="tdhud-gallery"></div>
+</section>
+
+<section class="tdhud-section">
+<h2>Empty and completed states</h2>
+<p>Fallback views for a cleared inventory, empty equipment and a finished mission.</p>
+<div id="tdhud-empty" class="tdhud-gallery"></div>
+</section>
+
+<section class="tdhud-section">
+<h2>Original SVG kit</h2>
+<p>Standalone SVG files are in the assets folder, with PNG exports available for canvas textures.</p>
+<div id="tdhud-icons" class="tdhud-icons"></div>
+</section>
+<footer class="tdhud-footer">Total Demolition HUD · Wave 1 · Original vector artwork · No external libraries</footer>
+<section class="tdhud-section" id="tdhud-three-section">
+<h2>Texture preview</h2>
+<p id="tdhud-three-note">The PNG exports can also be used as three.js textures.</p>
+<button type="button" id="tdhud-three-load" class="tdhud-three-button">Show emblem as a 3D texture</button>
+<div id="tdhud-three"></div>
+</section>
+</main>
+<script src="preview-three.js"></script>
+</body>
+</html>

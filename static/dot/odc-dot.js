@@ -55,7 +55,7 @@ if(!host.dataset.dock&&document.readyState==='loading')
  document.addEventListener('DOMContentLoaded',()=>{dockLauncher();settleToolDock();},{once:true});
 else settleToolDock();
 root.innerHTML=`
-<link rel="stylesheet" href="${new URL('odc-dot.css?v=012',document.currentScript?.src||location.origin+'/').href}">
+<link rel="stylesheet" href="${new URL('odc-dot.css?v=9471e1a33b',document.currentScript?.src||location.origin+'/').href}">
 <button id="launch" aria-label="Ask Dot" aria-expanded="false" aria-haspopup="dialog"><canvas class="companion" aria-hidden="true" width="80" height="80"></canvas><b>Ask Dot</b></button>
 <dialog aria-label="Dot command center"><header><canvas class="companion" aria-hidden="true" width="80" height="80"></canvas><strong>DOT</strong><small>ODC Matrix</small><nav><button id="chat">Chat</button><button id="design">Hall studio</button><button id="find">Research</button><button id="labs">Labs</button></nav><button id="close" aria-label="Close">×</button></header>
 <article><section><canvas tabindex="0" aria-label="3D scene. Drag or use arrow keys to rotate."></canvas>

@@ -171,3 +171,76 @@ html[data-motion="off"] .odc-glossary *, html[data-motion="off"] .odc-glossary *
     animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important;
   }
 }
+
+/* SEO-GLOSSARY-LEARN-001: glossary-only, static contextual guides. */
+.odc-glossary .odc-glossary-learning{
+  margin:clamp(24px,4vw,52px) 0 0;padding:clamp(16px,3vw,28px);
+  min-width:0;border:1px solid #365267;border-radius:16px;
+  background:radial-gradient(ellipse at 90% 0%,#00c7f60c,transparent 65%),#0c1a29;
+}
+.odc-glossary .odc-glossary-learning-heading{margin:0 0 18px}
+.odc-glossary .odc-glossary-learning-heading>span{
+  display:block;color:#91b6c9;font:700 .69rem/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.12em;margin:0 0 .45rem;
+}
+.odc-glossary #odc-glossary-learning-title{
+  color:var(--og-ink)!important;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.18;
+  letter-spacing:-.025em;margin:0 0 .5rem;font-weight:760;
+}
+.odc-glossary .odc-glossary-learning-heading p{
+  color:var(--og-muted);font-size:.94rem;line-height:1.6;margin:0;max-width:68ch;
+}
+.odc-glossary .odc-glossary-learning-grid{
+  margin:0;padding:3px;list-style:none;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+}
+.odc-glossary .odc-glossary-learning-grid li{
+  min-width:0;display:flex;list-style:none;margin:0;padding:0;
+}
+.odc-glossary .odc-glossary-learning-grid a{
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;
+  border:1px solid #37566a;border-radius:10px;background:#102436;
+  padding:15px 13px;color:var(--og-ink);text-decoration:none;line-height:1.4;
+  overflow-wrap:anywhere;min-height:44px;
+}
+.odc-glossary .odc-glossary-learning-grid a:hover,
+.odc-glossary .odc-glossary-learning-grid a:focus-visible{
+  border-color:#00C7F6;background:#173347;
+}
+.odc-glossary .odc-glossary-learning-grid a:focus-visible{
+  outline:3px solid #00C7F6;outline-offset:2px;
+}
+.odc-glossary .odc-glossary-learning-topic{
+  font-size:.68rem;letter-spacing:.065em;font-weight:700;color:#A2C4D3;text-transform:uppercase;
+}
+.odc-glossary .odc-glossary-learning-name{
+  font-size:1rem;font-weight:760;color:#E9F7FF;text-decoration:underline;
+  text-decoration-color:#00C7F6;text-underline-offset:.18em;
+}
+.odc-glossary .odc-glossary-learning-description{
+  color:#BCD0DD;font-size:.84rem;line-height:1.52;flex:1;
+}
+.odc-glossary .odc-glossary-learning-arrow{
+  align-self:flex-end;color:#00C7F6;font-size:1.15rem;line-height:1;font-weight:700;
+}
+/* Reserve only the part of the floating launcher that extends past the page gutter. */
+html:has(> odc-dot) .odc-glossary .odc-glossary-learning-grid{
+  --guide-clearance:165px;
+  padding-right:max(3px,calc(var(--guide-clearance) + 50% - 50vw));
+}
+@media(max-width:1240px){
+  .odc-glossary .odc-glossary-learning-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  html:has(> odc-dot) .odc-glossary .odc-glossary-learning-grid{--guide-clearance:70px}
+  .odc-glossary .odc-glossary-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .odc-glossary .odc-glossary-learning-grid{grid-template-columns:minmax(0,1fr)}
+  .odc-glossary .odc-glossary-learning{padding:13px}
+  .odc-glossary .odc-glossary-learning-grid a{padding:12px;scroll-margin-block:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  .odc-glossary .odc-glossary-learning *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html[data-motion="off"] .odc-glossary .odc-glossary-learning *{animation:none!important;transition:none!important}

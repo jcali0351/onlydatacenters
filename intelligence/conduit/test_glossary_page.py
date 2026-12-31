@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import pytest
 from .glossary_page import enhance_glossary, TOPIC_BY_TERM, ASSETS, PAIR
+from .glossary_schema import enhance_glossary_schema
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -49,6 +50,42 @@ def test_fails_closed_on_unknown_or_missing_term():
     with pytest.raises(ValueError): enhance_glossary(fixture().replace('<dt id="g-A">Accelerator</dt>', '<dt id="g-A">Different</dt>'))
     with pytest.raises(ValueError): enhance_glossary("<html><head></head></html>")
 
+
+def test_static_guides_follow_terms_without_changing_schema():
+    page = enhance_glossary(fixture())
+    section = re.search(r'</dl>(<section class="odc-glossary-learning".*?</section>)</div>', page, re.S)[1]
+    assert re.findall(r'<a href="([^"]+)">', section) == [
+        "/inside.html", "/learn-power.html", "/learn-cooling.html",
+        "/learn-chips.html", "/learn-training.html",
+    ]
+    assert not re.search(r'<(?:script|style|iframe|img)\b|\bon\w+=|\bstyle=| hidden\b', section)
+    assert section.count('<li>') == 5
+    assert section.count('<h2 id="odc-glossary-learning-title">') == 1
+    assert 'aria-labelledby="odc-glossary-learning-title"' in section
+    ids = re.findall(r'\bid="([^"]+)"', page)
+    assert len(ids) == len(set(ids))
+    previous = page.replace(section, "").replace("odc-glossary.css?v=g001-learn1", "odc-glossary.css?v=g001")
+    assert enhance_glossary(previous) == page
+    with_graph = enhance_glossary_schema(page)
+    assert enhance_glossary(enhance_glossary_schema(previous)) == with_graph
+    assert enhance_glossary(with_graph) == with_graph
+    assert len(re.findall(r'<dt id="g-[A-Z]">', page)) == 18
+
+
+@pytest.mark.parametrize("old,new", [
+    (ASSETS[0], ""),
+    (ASSETS[1], ASSETS[1] * 2),
+    ('class="odc-glossary-card"', 'class="other"'),
+    ('</dl>', '</dl><section>Unexpected content</section>'),
+    ('</main>', '<p id="odc-glossary-learning"></p></main>'),
+    ('href="/learn-power.html"', 'href="/other.html"'),
+])
+def test_existing_guide_conflicts_are_rejected(old, new):
+    page = enhance_glossary(fixture())
+    assert old in page
+    with pytest.raises(ValueError):
+        enhance_glossary(page.replace(old, new, 1))
+
 def artworks():
     files = [str(ROOT / f"static/js/odc-glossary-art-{i}.js") for i in "abc"]
     command = "global.window={};for(const file of process.argv.slice(1))require(file);process.stdout.write(JSON.stringify(window.ODCGlossaryArt))"
@@ -76,4 +113,11 @@ def test_export_hook_only_affects_glossary_route():
     enhanced = static_page(page, "glossary.html")
     assert enhanced.count('class="odc-glossary-card"') == 48
     assert "odc-busbar" in enhanced
-    assert "odc-glossary-card" not in static_page(page, "index.html")
+    assert enhanced.count('id="odc-glossary-learning"') == 1
+    # Exercise route isolation with the overview required by the homepage renderer.
+    overview = (ROOT / "cms/midnight/overview.html").read_text(encoding="utf8")
+    home = page.replace("https://odcmatrix.com/glossary.html", "https://odcmatrix.com/")
+    output = static_page(home.replace("<main>", "<main>" + overview), "index.html")
+    assert "odc-glossary-card" not in output
+    assert "odc-glossary-learning" not in output
+    assert '<dl class="ai-gloss">' in output

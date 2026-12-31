@@ -31,8 +31,9 @@ TOPICS = {
 }
 TOPIC_BY_TERM = {term: topic for topic, terms in TOPICS.items() for term in terms}
 TOPIC_ID = {topic: str(i + 1) for i, topic in enumerate(TOPICS)}
+_OLD_CSS = f'<link rel="stylesheet" href="/static/css/odc-glossary.css?v={VERSION}">'
 ASSETS = (
-    f'<link rel="stylesheet" href="/static/css/odc-glossary.css?v={VERSION}">',
+    f'<link rel="stylesheet" href="/static/css/odc-glossary.css?v={VERSION}-learn1">',
     *(f'<script defer src="/static/js/odc-glossary-art-{part}.js?v={VERSION}"></script>'
       for part in "abc"),
     f'<script defer src="/static/js/odc-glossary.js?v={VERSION}"></script>',
@@ -43,6 +44,36 @@ BLOCK = re.compile(r'(<p class="dc-kicker">[^<]*</p>\s*<h1\b[^>]*>Glossary</h1>\
                    r'(<p class="ai-gloss-nav">.*?</p>)\s*'
                    r'<dl class="ai-gloss">(.*?)</dl>', re.S | re.I)
 MARKER = '<div class="odc-glossary" data-glossary-version="g001">'
+_GRID = '<dl class="ai-gloss odc-glossary-grid">'
+_LEARN_ID = re.compile(r"""\bid\s*=\s*["']odc-glossary-learning(?:-title)?["']""", re.I)
+
+# Keep the guides outside the definition list so they remain available during filtering.
+GUIDES = (
+    ("/inside.html", "Infrastructure", "Inside a data center",
+     "Explore server racks, data halls and the systems that keep them operating."),
+    ("/learn-power.html", "Power & resilience", "Power and the grid",
+     "Understand capacity, PUE and how data centers obtain their electricity."),
+    ("/learn-cooling.html", "Cooling & water", "Cooling and water",
+     "Follow the heat from the servers through air and liquid cooling systems."),
+    ("/learn-chips.html", "Chips & compute", "AI chips, explained",
+     "Explore GPUs, TPUs, memory bandwidth and number precision."),
+    ("/learn-training.html", "AI & models", "How AI is trained",
+     "See how neural networks learn and why model training requires large computing systems."),
+)
+LEARNING = (
+    '<section class="odc-glossary-learning" id="odc-glossary-learning" aria-labelledby="odc-glossary-learning-title">'
+    '<div class="odc-glossary-learning-heading"><span aria-hidden="true">FIELD GUIDE / 05</span>'
+    '<h2 id="odc-glossary-learning-title">Put the glossary into context</h2>'
+    '<p>Continue with five practical guides to the infrastructure and technology behind these terms.</p></div>'
+    '<ul class="odc-glossary-learning-grid">'
+    + "".join(
+        f'<li><a href="{url}"><span class="odc-glossary-learning-topic">{html.escape(topic)}</span>'
+        f'<span class="odc-glossary-learning-name">{html.escape(title)}</span>'
+        f'<span class="odc-glossary-learning-description">{html.escape(detail)}</span>'
+        '<span class="odc-glossary-learning-arrow" aria-hidden="true">→</span></a></li>'
+        for url, topic, title, detail in GUIDES
+    ) + '</ul></section>'
+)
 
 def _label(raw: str) -> str:
     return html.unescape(re.sub(r'<[^>]*>', '', raw)).strip()
@@ -68,12 +99,33 @@ def _controls(count: int) -> str:
         f'{count} terms</p></div>'
     )
 
+def _with_learning(page: str) -> str:
+    """Upgrade a previously enhanced glossary, preserving the grid and source metadata."""
+    if any(page.count(item) != 1 for item in (MARKER, _GRID, "</head>", *ASSETS[1:])):
+        raise ValueError("Partial or duplicated glossary enhancement")
+    if page.count(_OLD_CSS) + page.count(ASSETS[0]) != 1:
+        raise ValueError("Unexpected glossary stylesheet")
+    start = page.index(_GRID)
+    end = page.index("</dl>", start) + len("</dl>")
+    grid = page[start:end]
+    for name in ("odc-glossary-card", "odc-glossary-definition"):
+        if grid.count(f'class="{name}"') != len(TOPIC_BY_TERM):
+            raise ValueError(f"Unexpected {name} count")
+    ids = _LEARN_ID.findall(page)
+    if page.startswith(LEARNING + "</div>", end):
+        if len(ids) != 2 or page.count(LEARNING) != 1:
+            raise ValueError("Duplicated glossary guides")
+    elif page.startswith("</div>", end) and not ids:
+        page = page[:end] + LEARNING + page[end:]
+    else:
+        raise ValueError("Unexpected content after glossary definitions")
+    return page.replace(_OLD_CSS, ASSETS[0], 1)
+
+
 def enhance_glossary(page: str) -> str:
     """Transform a validated, current static glossary once. Preserve original terms and definitions."""
     if MARKER in page:
-        if all(asset in page for asset in ASSETS):
-            return page
-        raise ValueError("Partial glossary enhancement detected")
+        return _with_learning(page)
     matches = list(BLOCK.finditer(page))
     if len(matches) != 1 or page.count("</head>") != 1:
         raise ValueError("Expected exactly one glossary block and document head")
@@ -108,10 +160,11 @@ def enhance_glossary(page: str) -> str:
         + _controls(len(terms)) + '<div class="odc-glossary-index">'
         '<span>ALPHABETICAL INDEX</span>' + alphabet + '</div>'
         '<p class="odc-glossary-empty" hidden>No matching terms. Try a different search or topic.</p>'
-        '<dl class="ai-gloss odc-glossary-grid">' + ''.join(cards) + '</dl></div>'
+        + _GRID + ''.join(cards) + '</dl></div>'
     )
     result = page[:match.start()] + feature + page[match.end():]
-    return result.replace("</head>", "\n" + "\n".join(ASSETS) + "\n</head>", 1)
+    result = result.replace("</head>", "\n" + "\n".join(ASSETS) + "\n</head>", 1)
+    return _with_learning(result)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -57,7 +57,7 @@ const at=(up,fwd,side=0)=>{const s=giant.all[0],f=1-.6*(s.fold||0);return{x:s.x+
 function tick(dt){
   lab.t+=dt;const me=game.state.driving?game.dozer:game.man;
   // Rewards: anything of the game's that has just gone down
-  for(const f of game.foes){const up=f.on&&!f.dead;if(up)known.set(f,true);else if(known.get(f)){known.set(f,false);if(f.dead){award(f.type,f);if(f.type!=="boss"&&f.type!=="raider")fx.cue("collapse",{x:f.x,y:(f.y||0)+1,z:f.z,size:f.type==="robot"?1.7:1.1});if(f.type==="raider")fx.cue("impact",{x:f.x,y:.5,z:f.z,size:.5,share:.2,quiet:true});if(f.type==="robot")fx.cue("impact",{x:f.x,y:.6,z:f.z,size:1.3,share:.5})}}}
+  for(const f of game.foes){const up=f.on&&!f.dead;if(up)known.set(f,true);else if(known.get(f)){known.set(f,false);if(f.dead){award(f.type,f);if(f.type!=="boss"&&!f.human)fx.cue("collapse",{x:f.x,y:(f.y||0)+1,z:f.z,size:f.type==="robot"?1.7:1.1});if(f.human)fx.cue("impact",{x:f.x,y:.5,z:f.z,size:.5,share:.2,quiet:true});if(f.type==="robot")fx.cue("impact",{x:f.x,y:.6,z:f.z,size:1.3,share:.5})}}}
   if(boss&&boss.on){
     const dead=boss.dead>0,s=giant.all[0];boss.crawl=false;
     if(!dead){

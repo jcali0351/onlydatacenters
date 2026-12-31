@@ -18,3 +18,6 @@ John made and supplied the ten weapon-related models and the explosion on Meshy 
 - `campaign.js`: the open campaign, both loadouts, raids and saving (this browser only, key `odc.total-demolition.site.v1`).
 - Screen flash on big blasts: at most two a second; a faint tint with reduced motion.
 - Tests: `node cms/rampage/tests/arsenal.test.cjs URL path/to/playwright-core`
+| `town-door`, `town-window`, `town-porch`, `town-light` | front door, shuttered window, porch steps, street light (John's Meshy models) | 900, 4,032, 3,610, 1,200 | fitted to the houses and streets in `townSkin` and `prop("lamp")`; each belongs to a wall or pole and goes with it |
+| `site-generator`, `site-barrier` | diesel generator, concrete barrier (Meshy) | 6,000, 1,200 | campaign power and barrier |
+| `gun-m4-lite`, `gun-m240-lite` | M4, M240 | 6,000, 5,000 | held by agents and the marksman robot |

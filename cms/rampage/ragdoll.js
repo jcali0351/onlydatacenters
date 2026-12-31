@@ -78,7 +78,7 @@ export function createRagdolls({THREE,scene,near,fx,touch}){
   function step(f,dt){
     const r=f.rag;r.t+=dt;if(!r.front){const p=r.P,d=(a,b)=>V(p[b].x-p[a].x,p[b].y-p[a].y,p[b].z-p[a].z);d3.set(0,0,1).applyQuaternion(r.torsoQ);b3.set(Math.sin(f.ry),0,Math.cos(f.ry));r.front=d3.dot(b3)<0?-1:1}
     if(r.still<.6){r.acc=Math.min(r.acc+dt,.1);while(r.acc>=H){r.acc-=H;const v=solve(r);r.still=v<9e-6&&r.t>.8?r.still+H:0}
-      if(r.thud>.05){const p=r.P.hiL;fx.thud(p.x,p.z,r.scale,f.type!=="raider")}r.thud=0;apply(r)}
+      if(r.thud>.05){const p=r.P.hiL;fx.thud(p.x,p.z,r.scale,!f.human)}r.thud=0;apply(r)}
     else if(r.sink)apply(r);
     // a fresh stump keeps pumping for a moment
     for(const s of r.stumps)if((s.t-=dt)>0&&Math.random()<dt*34){s.m.getWorldPosition(b3);c3.set(0,1,0).applyQuaternion(s.m.quaternion);fx.spurt(b3.x,b3.y,b3.z,c3.x*s.t,c3.y*s.t,c3.z*s.t)}

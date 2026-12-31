@@ -3,7 +3,7 @@
 import * as raw from "./labs/progression-engine.js";
 export const E=raw.default??globalThis.TDProgression;
 // How many of the lab's pickups each event collects, in the lab's own field order. These counts are the rehearsal's, not the lab's.
-export const PICKUPS={spider:1,raider:1,drone:1,stalker:2,sprinter:2,robot:3,tank:5,phase:4,boss:8};
+export const PICKUPS={mite:1,rusher:1,rocketeer:2,agent:2,marksman:2,bomber:2,hound:2,gunner:3,spider:1,raider:1,drone:1,stalker:2,sprinter:2,robot:3,tank:5,phase:4,boss:8};
 export function createProgression({seed=2027,fresh=false}={}){
   let s=E.fresh(seed);const res={energy:"energy",credit:"salvage",shards:"core shards"};
   const act=(cmd,p)=>{const r=E.action(s,cmd,p);if(r.ok)s=r.state;return r};

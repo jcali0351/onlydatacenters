@@ -1,5 +1,5 @@
 import {NodeIO} from "@gltf-transform/core";import {ALL_EXTENSIONS} from "@gltf-transform/extensions";import {weld,prune,dequantize} from "@gltf-transform/functions";import {MeshoptSimplifier as M} from "meshoptimizer";import fs from "fs";
-await M.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const C="/home/claude/r/rel/cms/cast/",sharp=await import("sharp").then(m=>m.default).catch(()=>null);
+await M.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const C=new URL("../cms/cast/",import.meta.url).pathname,sharp=await import("sharp").then(m=>m.default).catch(()=>null);
 for(const[n,o,T,size]of[["gore-bones","gore-bones-lite",4200,512],["gore-pile","gore-pile-lite",2600,512],["gore-pool","gore-pool-lite",700,512],["gore-pile","gore-scrap",260,256]]){const d=await io.read(C+n+".glb");await d.transform(dequantize());
  for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives()){p.setAttribute("TANGENT",null);const P=new Float32Array(p.getAttribute("POSITION").getArray()),I=new Uint32Array(p.getIndices().getArray());const[r]=M.simplifySloppy(I,P,3,null,T*3,1);p.setIndices(d.createAccessor().setType("SCALAR").setArray(new Uint32Array(r)));
   // smooth normals from the new shape, joined by position

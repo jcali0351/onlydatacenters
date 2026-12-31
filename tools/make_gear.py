@@ -1,5 +1,5 @@
 # gear3d.py: the wearable gear, sculpted like the hands, in the space of the soldier's T-pose (metres, facing +z) so each piece can hang on its bone.
-import sys;sys.argv=['x'];src=open('/home/claude/work/hands.py').read();exec(src[:src.index('def hand(P,side)')])
+import os,sys;sys.argv=["x"];src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"make_hands.py")).read();exec(src[:src.index("def hand(P,side)")])
 def norm(f,P,h=6e-4):
     g=np.stack([f(P+V(*(h*np.eye(3)[k])))-f(P-V(*(h*np.eye(3)[k]))) for k in range(3)],-1);return g/np.linalg.norm(g,axis=-1,keepdims=True).clip(1e-9)
 def rbox(P,c,h,r):
@@ -55,4 +55,4 @@ for name,(fn,lo,hi,h,_,_) in B.items():
     c=np.c_[c*ao[:,None],np.where(part==3,1.,np.where(part==4,.75,np.where(part==1,.5,np.where(part==2,.25,0.))))]
     v=v.astype(np.float32);print(name,len(F));me.append(dict(primitives=[dict(attributes=dict(POSITION=push(v,'VEC3',5126,min=v.min(0).tolist(),max=v.max(0).tolist()),NORMAL=push(N.astype(np.float32),'VEC3',5126),COLOR_0=push(c.astype(np.float32),'VEC4',5126)),indices=push(F.astype(np.uint32).ravel(),'SCALAR',5125),material=0)]));nd.append(dict(name=name,mesh=len(me)-1))
 blob+=b'\0'*(-len(blob)%4);js=json.dumps(dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=list(range(len(nd))))],nodes=nd,meshes=me,materials=[dict(pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.75))],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(blob))])).encode();js+=b' '*(-len(js)%4)
-open('/home/claude/work/ppl/gear-hi.glb','wb').write(struct.pack('<4sII',b'glTF',2,28+len(js)+len(blob))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(blob),b'BIN\0')+blob)
+open('build/gear-hi.glb','wb').write(struct.pack('<4sII',b'glTF',2,28+len(js)+len(blob))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(blob),b'BIN\0')+blob)

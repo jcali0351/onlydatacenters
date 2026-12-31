@@ -47,7 +47,17 @@ def test_xml_addition():
     updated=add_to_xml(source)
     assert updated.count('https://odcmatrix.com/sitemap.html') == 1
     assert add_to_xml(updated) == updated
-    assert len(list(ET.fromstring(updated))) == 2
+    expected = ("", "sitemap.html", "studio/architecture.html", "students.html",
+                "grants.html", "grant-writing-library.html", "legal/library.html", "quantum.html")
+    assert [loc.text for loc in ET.fromstring(updated).findall("./*/{*}loc")] == [
+        "https://odcmatrix.com/" + path for path in expected
+    ]
+    # A partial export can already include the site map and a dated resource.
+    dated = "<url><loc>https://odcmatrix.com/students.html</loc><lastmod>2026-12-31</lastmod></url>"
+    partial = source.replace("</urlset>", "<url><loc>https://odcmatrix.com/sitemap.html</loc></url>" + dated + "</urlset>")
+    filled = add_to_xml(partial)
+    assert dated in filled and filled.count("/students.html</loc>") == 1
+    assert len(ET.fromstring(filled)) == len(expected) and add_to_xml(filled) == filled
 
 def test_rack_studio_keeps_dot_dock():
     original = '<footer class="rs-bottom"><div><a href="/studio/circuit.html">Campus</a></div></footer>'

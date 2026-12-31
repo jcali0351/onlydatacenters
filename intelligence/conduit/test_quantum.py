@@ -71,7 +71,7 @@ class QuantumTests(unittest.TestCase):
         self.assertEqual(self.page.count('<h1>'),1)
         self.assertEqual(self.page.count('rel="canonical"'),1)
         self.assertIn('rel="canonical" href="https://odcmatrix.com/quantum.html"',self.page)
-        self.assertIn('name="robots" content="noindex,nofollow"',self.page)
+        self.assertIn('name="robots" content="index,follow,max-image-preview:large"',self.page)
 
     def test_versioned_assets(self):
         for k in (hub.JS,hub.CSS):

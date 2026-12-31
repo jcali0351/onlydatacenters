@@ -45,10 +45,10 @@ class StudentTests(unittest.TestCase):
         for path in [hub.CSS, hub.JS]:
             self.assertIn(path + '?v=' + sha256(self.files[path]).hexdigest()[:10], self.body)
 
-    def test_private_identity(self):
+    def test_public_identity(self):
         self.assertIn('href="https://odcmatrix.com/students.html"', self.body)
         self.assertEqual(self.body.count('rel="canonical"'), 1)
-        self.assertIn('content="noindex,nofollow"', self.body)
+        self.assertIn('content="index,follow,max-image-preview:large"', self.body)
         self.assertEqual(self.body.count('<h1>'), 1)
 
     def test_isolate_shell(self):

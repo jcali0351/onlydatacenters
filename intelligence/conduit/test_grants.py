@@ -64,7 +64,7 @@ class GrantTests(unittest.TestCase):
         for key, page in zip(hub.SCOPE, self.pages):
             self.assertEqual(page.count('<h1 '), 1)
             self.assertIn(f'rel="canonical" href="{hub.ORIGIN}{key}"', page)
-            self.assertIn('content="noindex,nofollow"', page)
+            self.assertIn('content="index,follow,max-image-preview:large"', page)
             self.assertIn('December 31, 2026', page)
             self.assertIn('cannot confirm eligibility', page)
 

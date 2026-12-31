@@ -47,8 +47,8 @@ class ArchitectureTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             arch.render(STUDIO + STUDIO)
 
-    def test_private_metadata(self):
-        self.assertIn('content="noindex,nofollow"', self.html)
+    def test_public_metadata(self):
+        self.assertIn('content="index,follow,max-image-preview:large"', self.html)
         self.assertIn('rel="canonical" href="https://odcmatrix.com/studio/architecture.html"', self.html)
         self.assertNotIn("GameApplication", self.html)
 

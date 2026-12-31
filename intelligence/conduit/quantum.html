@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum computing for data centers | ODC Matrix</title>
+<meta name="description" content="Explore quantum hardware, error correction and the role of classical computing. Browse 47 organizations and their primary sources.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="@@URL@@">
+<link rel="icon" href="/favicon.svg?v=c6846406f1" type="image/svg+xml">
+<meta property="og:title" content="Quantum computing for data centers | ODC Matrix">
+<meta property="og:description" content="Explore quantum hardware, error correction and the role of classical computing. Browse 47 organizations and their primary sources.">
+<meta property="og:url" content="@@URL@@">
+<link rel="preload" href="/fonts/inter.woff2?v=192cf7b2ee" as="font" type="font/woff2" crossorigin>
+@@HEAD@@
+@@HOOKS@@
+<link rel="stylesheet" href="@@STYLE@@">
+<script defer src="@@SCRIPT@@"></script>
+</head>
+<body id="top">
+@@NAV@@
+<main class="qh" id="main">
+<nav class="qh-nav" aria-label="Quantum computing">
+<strong>Quantum guide</strong>
+<a href="#guide">Concepts</a><a href="#catalog">Directory</a><a href="#terms">Glossary</a>
+<span class="qh-slot"></span>
+</nav>
+<section class="qh-hero">
+<div><div class="qh-code">Field guide &nbsp; / &nbsp; Computing infrastructure</div>
+<h1>Quantum computing<em>in the data center</em></h1>
+<p>What happens between sending a calculation and getting an answer? Follow a task from a classical computer to a quantum processor, then explore the equipment and teams behind it.</p>
+<div class="qh-actions"><a class="qh-primary" href="#catalog">Browse 47 organizations ↓</a><a href="#paths">Choose a learning path</a></div>
+</div>
+<figure class="qh-map" id="cooling" data-film="none">@@THERMAL@@
+<figcaption>A dilution refrigerator removes heat in stages. The coldest point holds the sample. <a href="#sources">Cooling sources</a></figcaption></figure>
+</section>
+<section id="paths" class="qh-block"><div class="qh-code">Start here</div><h2>Three ways through the guide</h2>
+<div class="qh-paths">
+<div><h3>Learn the basics</h3><p>See how a measurement becomes a result and why errors matter.</p><a href="#guide">Start with a qubit ↓</a></div>
+<div><h3>Plan a workload</h3><p>Separate work done by a host, a simulator and a quantum device.</p><a href="#workload">Trace a task ↓</a></div>
+<div><h3>Explore the hardware</h3><p>Identify the physical system before asking what a site needs.</p><a href="#technologies">Compare technologies ↓</a></div>
+</div></section>
+<section id="guide" class="qh-block"><div class="qh-code">Foundations</div>
+<h2>What does a qubit tell you?</h2>
+<p class="qh-lede">A qubit can occupy a superposition of two basis states. A gate changes the state. A measurement in that basis returns a single bit, 0 or 1. Run the same preparation many times and the distribution of results tells you about the state.</p>
+<div class="qh-pair">
+<div><h3>Physical and logical qubits</h3><p>A physical qubit lives in a device, such as a trapped ion. A logical qubit stores information using an encoding. For an error-corrected memory, the code, noise and desired reliability all affect how much hardware one logical qubit needs.</p>
+<h3>What a decoder sees</h3><p>A check can reveal that something changed without reading out the stored answer. A classical decoder combines checks to infer likely faults. Software can track the correction when interpreting later measurements.</p>
+<a href="#terms">Look up the glossary terms ↓</a></div>
+<figure class="qh-map">@@ERROR@@<figcaption>Each dot represents a role in an illustrative code. The layout omits the full measurement circuit.</figcaption></figure></div>
+</section>
+<section id="workload" class="qh-block qh-pair">
+<figure class="qh-map">@@HYBRID@@<figcaption>This workflow works across a network or at one site. The arrows show tasks and results.</figcaption></figure>
+<div><div class="qh-code">Systems</div><h2>Where does a task run?</h2>
+<h3>Gates, simulation and annealing</h3><p>A gate program specifies a sequence of operations. An analog experiment tunes a physical system to model another one. An annealer looks for low-energy solutions to a problem. The number of qubits alone cannot compare those tasks.</p>
+<h3>Cloud access and research</h3><p>A cloud platform can offer a simulator running on classical hardware alongside a quantum processing unit (QPU). Look for the specific device in the job record. A research prototype may require a separate allocation or remain inside a lab.</p>
+<a href="#cloud-amazon-braket">See the Braket device guide ↓</a></div>
+</section>
+<section class="qh-block" id="technologies"><div class="qh-code">Equipment</div>
+<h2>Seven approaches to quantum computing</h2>
+<p class="qh-lede">The first five describe what carries the information. The last two describe a research goal and a way of computing. One device can fit more than one description.</p>
+<div class="qh-pair"><dl class="qh-list">@@TOPICS@@</dl>
+<div><figure class="qh-map">@@MAP@@<figcaption>These categories overlap. The order implies no ranking of speed or energy use.</figcaption></figure>
+<h3>What belongs in a site brief?</h3><p>Ask which components need cooling, where the support equipment sits and what the power meter covers. Cooling capacity at the cold stage and electricity drawn at the wall measure different things.</p>
+<a href="#cooling">Review the cooling stages ↑</a></div></div>
+</section>
+<section id="evidence" class="qh-block"><div class="qh-code">Reading the evidence</div>
+<h2>Vendor reports and peer review</h2>
+<p class="qh-lede">A supplier can describe a processor. A peer-reviewed experiment reports a result under specific conditions. For example, Google researchers saw fewer logical errors as they enlarged a surface code memory in one experiment. That finding concerns memory performance and leaves open how well a complete application would run.</p>
+<a href="#sources">Find the Nature study in further reading ↓</a>
+</section>
+<section class="qh-block" id="catalog"><div class="qh-code">Directory &nbsp; / &nbsp; Reviewed <time datetime="2026-12-31">31 December 2026</time></div>
+<h2>Who builds and studies these systems?</h2>
+<p class="qh-lede">Each entry highlights one example. Regional tags group organizations by a location in the catalog. Projects and services may span other regions. Check the linked source for access conditions. This guide does not estimate qubit counts, service availability or facility requirements.</p>
+<dl class="qh-stats"><div><dt>Hardware</dt><dd>24</dd></div><div><dt>Cloud &amp; software</dt><dd>5</dd></div><div><dt>Enabling technology</dt><dd>9</dd></div><div><dt>Research</dt><dd>9</dd></div></dl>
+<div class="qh-filters" role="search" aria-label="Find organizations" hidden>
+<label class="qh-query">Search organizations and examples<input id="qh-query" type="search" placeholder="Try Willow or trapped ions" autocomplete="off"></label>
+<label>Sort by<select id="qh-sort"><option value="">Guide order</option><option value="up">Name A–Z</option><option value="down">Name Z–A</option><option value="focus">Technology</option><option value="region">Region</option></select></label>
+@@FILTERS@@<button type="button" id="qh-reset">Reset filters</button></div>
+<noscript><p>All entries appear below. Use Find in your browser to locate a name or topic.</p></noscript>
+<div class="qh-count"><strong id="qh-count" role="status">47 of 47 organizations</strong><a href="#limits">Coverage notes ↓</a></div>
+<div class="qh-grid">@@RECORDS@@</div></section>
+<section class="qh-block" id="terms"><div class="qh-code">Reference</div><h2>Quantum glossary</h2>
+<dl class="qh-terms">@@TERMS@@</dl></section>
+<section class="qh-block" id="sources"><h2>Further reading</h2><div class="qh-reading">@@SOURCES@@</div></section>
+<section class="qh-block" id="limits"><h2>What this guide leaves open</h2><ul>@@GAPS@@</ul></section>
+<aside class="qh-block"><h2>Explore ODC Matrix</h2><div class="qh-actions">@@RELATED@@<a href="#top">Back to top ↑</a></div></aside>
+</main>
+@@FOOTER@@
+</body>
+</html>

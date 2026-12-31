@@ -41,8 +41,51 @@ class CommunityTests(unittest.TestCase):
     def test_only_reviewed_destinations(self):
         output = nav.enhance(shell()).decode()
         self.assertEqual(re.findall('<a href="([^"]+)"', output),
-                         ['/news.html','/forum','/jobs/','/careers.html','/careers/radar'])
-        self.assertEqual(len(set(nav.icon(r[3]) for r in nav.ROUTES)), 5)
+                         ['/news.html','/blog.html','/forum','/jobs/','/careers.html','/careers/radar'])
+        self.assertEqual(len({nav.icon(r[3]) for r in (*nav.ROUTES, nav.BLOG)}), 6)
+
+    def test_upgrade_only_one_link_on_pilot(self):
+        for url in ['/', '/news.html', '/jobs/', '/careers.html', '/directory.html']:
+            with self.subTest(url=url):
+                before = shell(url).replace(b'Original', b'<a href="/blog.html">Blog</a>')
+                pilot = nav._insert(before.decode(), include_blog=False).encode()
+                self.assertEqual(nav.restore(pilot), before)
+                after = nav.enhance(pilot)
+                self.assertEqual(nav.enhance(before), after)
+                self.assertEqual(nav.enhance(after), after)
+                self.assertEqual(nav.remove_blog(after), pilot)
+                self.assertEqual(nav.restore(after), before)
+                news = nav.entry(nav.ROUTES[0], url).encode()
+                blog = nav.entry(nav.BLOG, url).encode()
+                self.assertEqual(after, pilot.replace(news, news + blog))
+                self.assertEqual(after.count(b'href="/blog.html"'), 2)
+                self.assertEqual(after.count(b'aria-current="page"'), pilot.count(b'aria-current="page"'))
+
+    def test_other_pages_keep_original_panel(self):
+        for url in ['/forum', '/careers/radar', '/blog.html', '/blog-article.html',
+                    '/jobs/index.html', '/index.html', '/tools/rack-lab', '/news.html/']:
+            with self.subTest(url=url):
+                before = nav._insert(shell(url).decode(), include_blog=False).encode()
+                self.assertEqual(nav.enhance(before), before)
+                self.assertEqual(nav.enhance(shell(url)), before)
+                self.assertNotIn(b'href="/blog.html"', before)
+                with self.assertRaises(ValueError):
+                    nav.remove_blog(before)
+
+    def test_partial_reordered_and_duplicate_links_rejected(self):
+        current = nav.enhance(shell())
+        blog = nav.entry(nav.BLOG, '/').encode()
+        news = nav.entry(nav.ROUTES[0], '/').encode()
+        for altered in [current.replace(blog, blog + blog),
+                        current.replace(news + blog, blog + news),
+                        current.replace(b'/blog.html', b'/other.html'),
+                        current.replace(b'odc-community.css?v=', b'odc-community.css?v=x')]:
+            with self.assertRaises(ValueError):
+                nav.enhance(altered)
+            with self.assertRaises(ValueError):
+                nav.remove_blog(altered)
+        with self.assertRaises(ValueError):
+            nav.remove_blog(nav.remove_blog(current))
 
     def test_aria_current_exact(self):
         for path, *_ in nav.ROUTES:

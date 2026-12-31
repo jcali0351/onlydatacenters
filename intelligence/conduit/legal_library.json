@@ -1,0 +1,833 @@
+[
+  {
+    "id": "us-va-loudoun",
+    "topic": "planning",
+    "region": "United States",
+    "jurisdiction": "Virginia · Loudoun County",
+    "type": "Adopted zoning change",
+    "title": "Data center special-exception zoning",
+    "authority": "Loudoun County Board / Planning & Zoning",
+    "version": "Phase 1 adopted March 18, 2025. Phase 2 was still underway at review.",
+    "status": "County decision",
+    "url": "https://www.loudoun.gov/6221/Phase-1-Project-Plan-for-Data-Center-Sta",
+    "summary": "The county introduced special-exception review for data centers in the IP, GI and MR-HI districts. Some applications accepted before February 12, 2025 may fall under transitional rules.",
+    "checks": [
+      "Check official parcel zoning/overlay and current adopted ordinance.",
+      "Determine whether the application falls within a grandfathering decision. Review applicable use standards and hearings."
+    ],
+    "scope": "Check zoning, overlays and the county’s transition decision for the parcel.",
+    "other": [
+      [
+        "Ongoing standards and locations project",
+        "https://www.loudoun.gov/datacenterstandards"
+      ],
+      [
+        "Official zoning map and FAQ",
+        "https://www.loudoun.gov/6201/Zoning-Ordinance---Frequently-Asked-Ques"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "uk-tcpa",
+    "topic": "planning",
+    "region": "Europe / UK",
+    "jurisdiction": "England",
+    "type": "Enacted statute",
+    "title": "Town and Country Planning Act 1990",
+    "authority": "UK Parliament / National Archives",
+    "version": "1990 Act. Portal covers changes known in force through December 23, 2026. Some effects remain outstanding.",
+    "status": "Revised text",
+    "url": "https://www.legislation.gov.uk/ukpga/1990/8/contents",
+    "summary": "Local authorities in England use this planning framework to assess development proposals. Site designations and existing planning conditions can affect the route.",
+    "checks": [
+      "Identify planning authority and application route.",
+      "Review current plan, environmental screening and listed outstanding amendments."
+    ],
+    "scope": "Planning is devolved. Check later changes and any separate national application route.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "uk-nsip",
+    "topic": "planning",
+    "region": "Europe / UK",
+    "jurisdiction": "England",
+    "type": "Regulation in force",
+    "title": "Infrastructure Planning (Business or Commercial Projects) (Amendment) Regulations 2026",
+    "authority": "UK statutory instruments · National Archives",
+    "version": "SI 2026/13 made January 7, 2026 and effective January 8, 2026.",
+    "status": "As made",
+    "url": "https://www.legislation.gov.uk/uksi/2026/13/pdfs/uksi_20260013_en.pdf",
+    "summary": "The amendment added data centers to a category of projects that can request a national infrastructure direction in England. The decision under section 35 is separate from development consent.",
+    "checks": [
+      "Check section 35 eligibility and actually issued direction.",
+      "Identify the separate decision on development consent."
+    ],
+    "scope": "A project still needs a qualifying direction. No consent decision is inferred.",
+    "other": [
+      [
+        "Government draft NPS context",
+        "https://www.gov.uk/government/publications/draft-national-policy-statement-for-data-centres/draft-national-policy-statement-for-data-centres"
+      ],
+      [
+        "Section 35",
+        "https://www.legislation.gov.uk/ukpga/2008/29/section/35"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "uk-draft-nps",
+    "topic": "planning",
+    "region": "Europe / UK",
+    "jurisdiction": "England",
+    "type": "Draft policy",
+    "title": "Draft National Policy Statement for Data Centres",
+    "authority": "UK Government",
+    "version": "Published October 28, 2026. Consultation scheduled to close January 8, 2027. Parliamentary scrutiny scheduled through February 17, 2027.",
+    "status": "Proposal",
+    "url": "https://www.gov.uk/government/publications/draft-national-policy-statement-for-data-centres/draft-national-policy-statement-for-data-centres",
+    "summary": "The draft proposes how decision makers would assess impacts of nationally significant data center projects. Designation was unconfirmed at review.",
+    "checks": [
+      "Check for designation and the final text before interpreting any threshold.",
+      "Assess whether local planning or separate national consent route applies."
+    ],
+    "scope": "The consultation and scrutiny dates are separate milestones. Check for a final designation.",
+    "other": [
+      [
+        "Consultation dates",
+        "https://www.gov.uk/government/publications/draft-national-policy-statement-for-data-centres"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "eu-eia",
+    "topic": "planning",
+    "region": "Europe / UK",
+    "jurisdiction": "European Union",
+    "type": "Directive",
+    "title": "Environmental Impact Assessment Directive",
+    "authority": "EU Parliament and Council",
+    "version": "Directive 2011/92/EU. Consolidated text dated May 15, 2014.",
+    "status": "National implementation",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=celex%3A02011L0092-20140515",
+    "summary": "Article 4 sets out screening for Annex II projects using national thresholds, case review or both. Associated infrastructure may need its own assessment.",
+    "checks": [
+      "Identify project categories, size, location, associated works and national thresholds.",
+      "Verify national implementation, screening decision and project-specific assessment scope."
+    ],
+    "scope": "The facility label alone cannot establish the environmental review required.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "us-va-code",
+    "topic": "building",
+    "region": "United States",
+    "jurisdiction": "Virginia",
+    "type": "Adopted code",
+    "title": "Virginia Uniform Statewide Building Code",
+    "authority": "Virginia DHCD / Board of Housing and Community Development",
+    "version": "Virginia adopted the 2021 I-Codes and 2020 NEC with effect from January 18, 2024.",
+    "status": "State adoption",
+    "url": "https://www.dhcd.virginia.gov/codes",
+    "summary": "Virginia incorporates specific model codes with state amendments. The 2024 code development cycle contains separate proposals.",
+    "checks": [
+      "Confirm permit date, adopted edition and state amendments with code official.",
+      "Identify occupancy, construction, fire, mechanical and electrical reviews under applicable text."
+    ],
+    "scope": "Check which edition, transition provisions and local enforcement rules apply to the permit.",
+    "other": [
+      [
+        "Adopted USBC framework",
+        "https://www.dhcd.virginia.gov/index.php/virginia-uniform-statewide-building-code-usbc"
+      ],
+      [
+        "Code development",
+        "https://www.dhcd.virginia.gov/code-development"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "ca-on-code",
+    "topic": "building",
+    "region": "Canada",
+    "jurisdiction": "Ontario",
+    "type": "Adopted regulation",
+    "title": "Ontario Building Code Regulation 163/24",
+    "authority": "Ontario Ministry of Municipal Affairs and Housing",
+    "version": "Ontario Regulation 163/24 effective January 1, 2025. Amendment 325/26 filed October 2, 2026 refers to an October 1 document.",
+    "status": "Version gap",
+    "url": "https://www.ontario.ca/laws/regulation/240163",
+    "summary": "Ontario incorporates a national model code with provincial amendments. The permit date and transition provisions matter when choosing an edition.",
+    "checks": [
+      "Check current O. Reg. 163/24 and amendment document.",
+      "Confirm permit transition, occupancy and municipal building authority requirements."
+    ],
+    "scope": "Official extracts confirm these milestones. The complete current consolidation remains unverified.",
+    "other": [
+      [
+        "2024 compendium preface",
+        "https://www.ontario.ca/document/2024-building-code-compendium/preface"
+      ],
+      [
+        "Amending regulation",
+        "https://www.ontario.ca/laws/regulation/r26325"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Limited"
+  },
+  {
+    "id": "sg-bca",
+    "topic": "building",
+    "region": "Asia Pacific",
+    "jurisdiction": "Singapore",
+    "type": "Agency guidance",
+    "title": "Building Control Act and plan submission",
+    "authority": "Building and Construction Authority",
+    "version": "Building and Construction Authority framework updated December 15, 2026. Plan submission guidance updated July 6, 2026.",
+    "status": "Revision dates",
+    "url": "https://www1.bca.gov.sg/safety-and-standards/building-control-act/",
+    "summary": "The regulator explains building-control duties and the Qualified Person’s role in submitting building plans.",
+    "checks": [
+      "Determine regulated building works and responsible qualified professionals.",
+      "Check approvals and performance/acceptable-solution documents applicable to the project."
+    ],
+    "scope": "Dates refer to the guidance pages. Check commencement and exemptions in the underlying law.",
+    "other": [
+      [
+        "Building plan submission",
+        "https://www1.bca.gov.sg/safety-and-standards/applications-and-licenses/building-plan-submission/"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "intl-icc",
+    "topic": "building",
+    "region": "Cross-jurisdiction",
+    "jurisdiction": "Model-code reference",
+    "type": "Model code",
+    "title": "International Building Code · adoption",
+    "authority": "International Code Council (publisher)",
+    "version": "No universal effective date. Editions and amendments vary by adopting authority.",
+    "status": "Adoption varies",
+    "url": "https://www.iccsafe.org/products-and-services/i-codes/ibc",
+    "summary": "The International Code Council publishes a model for jurisdictions to adopt and amend. Each jurisdiction identifies the edition it incorporates.",
+    "checks": [
+      "Locate actual state/local adopting instrument and date.",
+      "Use authorized edition of incorporated technical material. Verify amendments with code official."
+    ],
+    "scope": "Use the adopting ordinance and its effective date alongside the authorized code edition.",
+    "other": [
+      [
+        "ICC code adoption resources",
+        "https://www.iccsafe.org/code-adoption-resources/"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "us-ferc-large",
+    "topic": "energy",
+    "region": "United States",
+    "jurisdiction": "Federal / FERC jurisdiction",
+    "type": "Regulatory proceeding",
+    "title": "FERC large-load integration show-cause orders",
+    "authority": "Federal Energy Regulatory Commission",
+    "version": "Six regional orders issued June 18, 2026 under Federal Power Act §206. An October 19 explainer provides background.",
+    "status": "Agency notice",
+    "url": "https://ferc.gov/news-events/news/ferc-launches-aggressive-targeted-action-speed-large-load-integration",
+    "summary": "FERC asked regional operators and transmission providers to justify or change tariff terms for large loads. The orders establish no uniform national tariff.",
+    "checks": [
+      "Identify utility, transmission provider, RTO/ISO, and the applicable live tariff or order.",
+      "Check docket status, effective filings, study processes and cost allocation with utility."
+    ],
+    "scope": "Check subsequent filings and effective orders in each docket. The agency explainer is educational.",
+    "other": [
+      [
+        "Agency explainer",
+        "https://ferc.gov/cost-transparency-customer-protection"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "us-wi-psc",
+    "topic": "energy",
+    "region": "United States",
+    "jurisdiction": "Wisconsin",
+    "type": "Agency guidance",
+    "title": "Wisconsin PSC utility role and data centers",
+    "authority": "Public Service Commission of Wisconsin",
+    "version": "Revision date unknown. Rate decisions and authorizations have individual dates.",
+    "status": "Undated guidance",
+    "url": "https://psc.wi.gov/Pages/AboutPSC/The-Public-Service-Commission-and-Data-Centers-.aspx",
+    "summary": "The Wisconsin commission explains its role in utility rates, service and certain construction approvals. Local and other state bodies handle many facility permits.",
+    "checks": [
+      "Identify electric/water utility and existing tariff, contract or case docket.",
+      "Determine required utility construction approvals separately from land-use approvals."
+    ],
+    "scope": "An approved utility rate alone cannot establish operating permission or a connection offer.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "ie-cru",
+    "topic": "energy",
+    "region": "Europe / UK",
+    "jurisdiction": "Ireland",
+    "type": "Regulatory decision",
+    "title": "Data center electricity connection policy",
+    "authority": "Commission for Regulation of Utilities (CRU)",
+    "version": "CRU/2025236 published December 12, 2025. EirGrid’s version 3 connection process is dated May 20, 2026.",
+    "status": "Operator procedures",
+    "url": "https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/",
+    "summary": "The Irish connection policy considers network location, import capacity and the supply supporting new or additional demand. Applications already in process may follow earlier rules.",
+    "checks": [
+      "Compare the final decision and the process for the relevant network operator.",
+      "Assess location-specific network constraints and project evidence. Validate transitional scope."
+    ],
+    "scope": "Check which process governs the application. The policy alone cannot establish a connection offer.",
+    "other": [
+      [
+        "Decision (PDF)",
+        "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf"
+      ],
+      [
+        "EirGrid process (PDF)",
+        "https://www.eirgrid.ie/sites/default/files/publications/Data-Centre-Connection-Offer-Process-and-Policy-V3-May-2026.pdf"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "eu-eed",
+    "topic": "energy",
+    "region": "Europe / UK",
+    "jurisdiction": "European Union",
+    "type": "Directive",
+    "title": "Energy Efficiency Directive · Article 12",
+    "authority": "EU Parliament and Council",
+    "version": "Directive 2023/1791 in force October 10, 2023. Consolidation dated August 5, 2026.",
+    "status": "National implementation",
+    "url": "https://eur-lex.europa.eu/eli/dir/2023/1791/oj/eng",
+    "summary": "Article 12 addresses annual disclosures from May 15, 2024 for data centers with at least 500 kW of installed IT power demand. Member States implement the reporting rules.",
+    "checks": [
+      "Check the statutory definition of installed IT demand and the measurement boundary.",
+      "Check national implementing provisions, confidentiality rules, and reporting process."
+    ],
+    "scope": "Check confidentiality protections and the specific defense and civil protection exclusion. The threshold concerns reporting.",
+    "other": [
+      [
+        "Consolidated directive",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02023L1791-20260805"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "eu-sustain",
+    "topic": "energy",
+    "region": "Europe / UK",
+    "jurisdiction": "European Union",
+    "type": "Delegated regulation",
+    "title": "Data center sustainability reporting methodology",
+    "authority": "European Commission",
+    "version": "Regulation 2024/1364 effective June 6, 2024. First report due September 15, 2024, then annually on May 15.",
+    "status": "Reporting method",
+    "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj",
+    "summary": "The regulation sets out how covered operators report indicators including electricity, water, heat reuse and renewable energy to the European database.",
+    "checks": [
+      "Determine enterprise, colocation or co-hosting operator role and relevant data center boundary.",
+      "Verify measurement methods and deadlines in the applicable reporting rules."
+    ],
+    "scope": "Check later amendments separately. This record describes the original reporting methodology only.",
+    "other": [
+      [
+        "Commission overview",
+        "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "de-enefg",
+    "topic": "energy",
+    "region": "Europe / UK",
+    "jurisdiction": "Germany",
+    "type": "Enacted statute",
+    "title": "Energy Efficiency Act · data center provisions",
+    "authority": "Federal Ministry of Justice · federal law portal",
+    "version": "EnEfG of November 13, 2023. Article 1 amendment dated December 22, 2026, BGBl. I 437.",
+    "status": "Editorial update pending",
+    "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
+    "summary": "Sections 11–14 cover data center efficiency, management, information and registration. The portal incorporates the December amendment and flags unfinished editorial processing.",
+    "checks": [
+      "Confirm statutory definition, operational start date and capacity category.",
+      "Review relevant sections and updated guidance. Document potential exceptions with qualified counsel and engineers."
+    ],
+    "scope": "The amendment is enacted. Confirm provision-specific commencement in the German gazette before relying on the consolidation.",
+    "other": [
+      [
+        "Section 11",
+        "https://www.gesetze-im-internet.de/enefg/__11.html"
+      ],
+      [
+        "Section 12",
+        "https://www.gesetze-im-internet.de/enefg/__12.html"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Limited"
+  },
+  {
+    "id": "us-npdes",
+    "topic": "water",
+    "region": "United States",
+    "jurisdiction": "Federal / delegated states",
+    "type": "Statute and permits",
+    "title": "Clean Water Act §402 · NPDES",
+    "authority": "U.S. Environmental Protection Agency",
+    "version": "Clean Water Act §402. EPA updated its statutory reference December 17, 2026 and permit guide July 22, 2026.",
+    "status": "Agency reference",
+    "url": "https://www.epa.gov/cwa-404/clean-water-act-section-402-national-pollutant-discharge-elimination-system",
+    "summary": "NPDES regulates covered point-source discharges of pollutants to US waters through permits. Stormwater, sewer connections and withdrawals raise separate questions.",
+    "checks": [
+      "Map discharge route and identify EPA or delegated state authority. Assess construction and operational stormwater separately.",
+      "Determine local sewer/industrial pretreatment and withdrawal requirements where relevant."
+    ],
+    "scope": "These dates describe EPA pages. Identify the permitting authority and actual discharge route.",
+    "other": [
+      [
+        "EPA permit basics",
+        "https://www.epa.gov/npdes/npdes-permit-basics"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "us-nsr",
+    "topic": "water",
+    "region": "United States",
+    "jurisdiction": "Federal / delegated states",
+    "type": "Permit regime",
+    "title": "Clean Air Act · air permits under NSR and Title V",
+    "authority": "U.S. Environmental Protection Agency",
+    "version": "EPA revised the NSR overview October 29, 2026 and the Title V guide December 2, 2026.",
+    "status": "Agency guidance",
+    "url": "https://www.epa.gov/nsr/new-source-review-basics",
+    "summary": "New Source Review concerns construction or modification of air emission sources. Title V addresses operating permits. The programs use different applicability tests.",
+    "checks": [
+      "Inventory proposed emission sources, timing and location. Consult delegated air authority.",
+      "Assess preconstruction, operating and any other applicable permit requirements separately."
+    ],
+    "scope": "Guidance revision dates do not decide whether a particular source needs a permit.",
+    "other": [
+      [
+        "Title V operating permits",
+        "https://www.epa.gov/title-v-operating-permits/basic-information-about-operating-permits"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "eu-gdpr",
+    "topic": "privacy",
+    "region": "Europe / UK",
+    "jurisdiction": "European Union",
+    "type": "Regulation in force",
+    "title": "General Data Protection Regulation",
+    "authority": "EU Parliament and Council",
+    "version": "Regulation 2016/679 entered into force May 24, 2016. Applicable from May 25, 2018.",
+    "status": "Application date",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679",
+    "summary": "The GDPR addresses covered personal data processing. Customer records, operational information and physical access logs can involve different controllers and processors.",
+    "checks": [
+      "Map actual processing, controller/processor roles and applicable contracts.",
+      "Review Articles 28, 32 and transfer provisions alongside applicable national rules."
+    ],
+    "scope": "The hosting location alone cannot establish a processing role or transfer basis.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "eu-nis2",
+    "topic": "privacy",
+    "region": "Europe / UK",
+    "jurisdiction": "European Union",
+    "type": "Directive",
+    "title": "NIS2 cybersecurity directive",
+    "authority": "EU Parliament and Council",
+    "version": "Directive 2022/2555 in force January 16, 2023. National measures due October 17, 2024 for application October 18.",
+    "status": "National implementation",
+    "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+    "summary": "Annex I lists data center service providers among digital infrastructure entities. Duties depend on national implementation and the entity’s activities.",
+    "checks": [
+      "Determine service role, entity classification, jurisdiction and national implementation.",
+      "Check risk management, incident reporting and registration requirements with competent authority."
+    ],
+    "scope": "Check service scope and domestic law, including whether an internal facility is a covered provider.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "eu-nis-impl",
+    "topic": "privacy",
+    "region": "Europe / UK",
+    "jurisdiction": "European Union",
+    "type": "Implementing regulation",
+    "title": "NIS2 implementing regulation · data center providers",
+    "authority": "European Commission",
+    "version": "Regulation 2024/2690 adopted October 17, 2024 and in force November 7, 2024.",
+    "status": "In force",
+    "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj/eng",
+    "summary": "Article 8 sets out significant incident criteria for data center service providers alongside the general criteria in Article 3. The regulation also covers risk management.",
+    "checks": [
+      "Check whether the entity is covered by NIS2 and Article 8.",
+      "Map reporting escalation and control evidence to the actual text and competent national authority."
+    ],
+    "scope": "Verify the entity’s scope with the competent authority. No incident classification is provided here.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "us-ca-ccpa",
+    "topic": "privacy",
+    "region": "United States",
+    "jurisdiction": "California",
+    "type": "Adopted regulation",
+    "title": "California privacy rules for audits, risk and automated decisions",
+    "authority": "California Privacy Protection Agency",
+    "version": "Adopted July 24, 2025. Approved September 22, 2025 and effective January 1, 2026.",
+    "status": "Phased requirements",
+    "url": "https://cppa.ca.gov/regulations/ccpa_updates",
+    "summary": "The California agency’s regulations cover risk assessments, cybersecurity audits and automated decision-making rights for certain businesses.",
+    "checks": [
+      "Determine whether the business falls within the statute and specific phased requirements.",
+      "Read approved regulations and effective-date/transitional provisions where relevant."
+    ],
+    "scope": "Review phased dates and separately listed January 2027 changes before applying a provision.",
+    "other": [
+      [
+        "Agency law and regulations index",
+        "https://cppa.ca.gov/regulations/"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "ca-pipeda",
+    "topic": "privacy",
+    "region": "Canada",
+    "jurisdiction": "Canada · federal",
+    "type": "Enacted statute",
+    "title": "Personal Information Protection and Electronic Documents Act",
+    "authority": "Justice Laws Website, Government of Canada",
+    "version": "Section 4 indexed through December 7, 2026. Last amendment shown March 4, 2025.",
+    "status": "Version gap",
+    "url": "https://www.laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html",
+    "summary": "The federal law addresses personal information used in certain commercial activities. Provincial laws and cross-border activity can affect which provisions govern.",
+    "checks": [
+      "Identify organization, activity, data flow and province. Assess provincial rules separately.",
+      "Review actual statute and privacy commissioner guidance for roles, safeguards and transfers."
+    ],
+    "scope": "The full current consolidation was unavailable for direct confirmation. Check federal and provincial scope.",
+    "other": [
+      [
+        "Section 4",
+        "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/section-4.html?txthl=acts+act"
+      ],
+      [
+        "Provincial scope",
+        "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/r_o_p/prov-pipeda"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Limited"
+  },
+  {
+    "id": "uk-dpa",
+    "topic": "privacy",
+    "region": "Europe / UK",
+    "jurisdiction": "United Kingdom",
+    "type": "Enacted statute",
+    "title": "Data Protection Act 2018 and UK GDPR",
+    "authority": "UK Parliament / ICO",
+    "version": "2018 Act. Portal covers changes known in force through December 15, 2026 and identifies future effects.",
+    "status": "Revised text",
+    "url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
+    "summary": "The Act operates alongside the UK GDPR. For cross-border services, distinguish UK obligations from those under EU law.",
+    "checks": [
+      "Determine applicable UK GDPR and DPA provisions, roles and actual data movements.",
+      "Check outstanding legislative changes and current ICO guidance."
+    ],
+    "scope": "The revision date applies only to this Act. Verify UK GDPR amendments separately.",
+    "other": [
+      [
+        "ICO organization guidance",
+        "https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-principles-definitions-and-key-terms/"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "sg-pdpa",
+    "topic": "privacy",
+    "region": "Asia Pacific",
+    "jurisdiction": "Singapore",
+    "type": "Enacted statute",
+    "title": "Personal Data Protection Act 2012",
+    "authority": "Singapore Statutes Online / AGC",
+    "version": "2012 Act. Informal consolidation in force from October 16, 2026. Later changes need review.",
+    "status": "Informal consolidation",
+    "url": "https://sso.agc.gov.sg/Act/PDPA2012/",
+    "summary": "Sections 24–26 concern protection, retention and overseas transfers. Part 6A addresses breach notification. Duties vary by role.",
+    "checks": [
+      "Map actual personal information and intermediary/customer relationships.",
+      "Check legislation timeline, current amendments and applicable regulator guidance."
+    ],
+    "scope": "Confirm later timeline entries and the organization’s role in processing.",
+    "other": [
+      [
+        "Informal consolidation (PDF)",
+        "https://sso.agc.gov.sg/Act/PDPA2012?ViewType=Pdf&_=20260714181824#page=32"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "au-privacy",
+    "topic": "privacy",
+    "region": "Asia Pacific",
+    "jurisdiction": "Australia",
+    "type": "Enacted statute",
+    "title": "Privacy Act 1988",
+    "authority": "Federal Register of Legislation / OAIC",
+    "version": "Compilation C105, C2026C00555. Effective December 10 and registered December 17, 2026.",
+    "status": "In-force compilation",
+    "url": "https://www.legislation.gov.au/C2004A03712/latest/details",
+    "summary": "The Commonwealth Act sets out the Australian Privacy Principles for covered entities. Exclusions and other legislation can affect the result.",
+    "checks": [
+      "Determine whether the organization is an APP entity and identify exclusions or other applicable laws.",
+      "Assess actual handling, security and disclosure/transfer responsibilities using current text."
+    ],
+    "scope": "Determine whether the organization is an APP entity and which activities are covered.",
+    "other": [
+      [
+        "OAIC Privacy Act overview",
+        "https://www.oaic.gov.au/privacy/privacy-legislation/the-privacy-act"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "jp-appi",
+    "topic": "privacy",
+    "region": "Asia Pacific",
+    "jurisdiction": "Japan",
+    "type": "Enacted statute",
+    "title": "Act on the Protection of Personal Information",
+    "authority": "Personal Information Protection Commission (PPC)",
+    "version": "English reference dated April 1, 2023. Amendment enacted July 10 and promulgated July 17, 2026.",
+    "status": "Version gap",
+    "url": "https://www.ppc.go.jp/en/legal/",
+    "summary": "The Japanese regulator says most provisions of the amendment commence by cabinet order within two years of promulgation. Only the Japanese text has legal effect.",
+    "checks": [
+      "Obtain current authoritative Japanese text and relevant amendments before use.",
+      "Determine applicable entity/processing scope with qualified Japanese-language review."
+    ],
+    "scope": "Current consolidated text and individual commencement dates remain unverified. The older translation predates the amendment.",
+    "other": [
+      [
+        "Japanese law portal",
+        "https://laws.e-gov.go.jp/law/415AC0000000057"
+      ],
+      [
+        "PPC announcement",
+        "https://www.ppc.go.jp/news/press/2026/260717/"
+      ],
+      [
+        "Amending law (PDF)",
+        "https://www.ppc.go.jp/files/pdf/260717_houritsu.pdf"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Limited"
+  },
+  {
+    "id": "us-nist-csf",
+    "topic": "privacy",
+    "region": "Cross-jurisdiction",
+    "jurisdiction": "NIST voluntary guidance",
+    "type": "Voluntary framework",
+    "title": "Cybersecurity Framework 2.0",
+    "authority": "U.S. National Institute of Standards and Technology",
+    "version": "NIST CSWP 29 published February 26, 2024.",
+    "status": "Published framework",
+    "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+    "summary": "CSF 2.0 organizes cybersecurity outcomes for risk management. A contract or another instrument may incorporate selected outcomes.",
+    "checks": [
+      "Map relevant risk-management outcomes to actual contractual/statutory requirements.",
+      "Keep adoption, assessment and certification evidence distinct."
+    ],
+    "scope": "NIST offers no CSF certification. Check any adoption requirement in the controlling instrument.",
+    "other": [
+      [
+        "Framework overview",
+        "https://www.nist.gov/cyberframework"
+      ],
+      [
+        "Framework (PDF)",
+        "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+      ],
+      [
+        "NIST FAQ",
+        "https://www.nist.gov/cyberframework/faqs"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "us-osha",
+    "topic": "safety",
+    "region": "United States",
+    "jurisdiction": "United States · federal and state plans",
+    "type": "Regulation in force",
+    "title": "OSHA construction and general industry standards",
+    "authority": "Occupational Safety and Health Administration",
+    "version": "29 CFR Parts 1910 and 1926. Effective dates vary by standard.",
+    "status": "Regulation index",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926",
+    "summary": "OSHA maintains separate standards for general industry and construction. Work during construction and operations may involve different employer responsibilities.",
+    "checks": [
+      "Determine work activity, employer role and federal/state-plan jurisdiction.",
+      "Consult applicable standards and qualified safety professionals. Document specific requirements."
+    ],
+    "scope": "Check the relevant standard and state plan. This guide makes no workplace safety finding.",
+    "other": [
+      [
+        "General industry regulations",
+        "https://www.osha.gov/laws-regs/regulations/standardnumber/1910"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Qualified"
+  },
+  {
+    "id": "us-ada",
+    "topic": "safety",
+    "region": "United States",
+    "jurisdiction": "Federal",
+    "type": "Adopted standard",
+    "title": "ADA 2010 Standards for Accessible Design",
+    "authority": "U.S. Department of Justice",
+    "version": "2010 Standards published September 15, 2010. March 15, 2012 is a key transition date.",
+    "status": "Adopted design standard",
+    "url": "https://www.ada.gov/law-and-regs/design-standards/2010-stds/",
+    "summary": "The Justice Department’s design standards cover accessible construction and alterations under Titles II and III. The relevant trigger depends on the facility and activity.",
+    "checks": [
+      "Identify covered facility and scope, applicable dates and exceptions.",
+      "Coordinate accessibility review with building authority and qualified design team."
+    ],
+    "scope": "Check the applicable dates and exceptions. This entry concerns physical accessibility.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "us-far",
+    "topic": "commercial",
+    "region": "United States",
+    "jurisdiction": "Federal procurement",
+    "type": "Regulation in force",
+    "title": "Federal Acquisition Regulation",
+    "authority": "GSA / DoD / NASA FAR Council",
+    "version": "48 CFR Chapter 1. Title 48 displayed through December 28, 2026.",
+    "status": "Regulatory compilation",
+    "url": "https://www.ecfr.gov/current/title-48/chapter-1",
+    "summary": "The FAR governs federal executive acquisitions within its scope. Agency supplements and the actual solicitation and contract establish additional terms.",
+    "checks": [
+      "Check final solicitation, clauses and agency supplements.",
+      "Separate federal contracting requirements from ordinary private procurement and grants."
+    ],
+    "scope": "Check the version incorporated into the contract. Private procurement and federal grants follow different rules.",
+    "other": [
+      [
+        "FAR system and scope",
+        "https://www.acquisition.gov/far/part-1"
+      ]
+    ],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "us-grants",
+    "topic": "commercial",
+    "region": "United States",
+    "jurisdiction": "Federal financial assistance",
+    "type": "Federal award guidance",
+    "title": "Uniform Guidance · 2 CFR Part 200",
+    "authority": "Office of Management and Budget / eCFR",
+    "version": "2 CFR Part 200. Title 2 displayed through December 28, 2026.",
+    "status": "Regulatory compilation",
+    "url": "https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200",
+    "summary": "Part 200 addresses administration, cost principles and audits for federal awards. Agency implementation and award terms determine which provisions apply.",
+    "checks": [
+      "Read the actual notice of funding opportunity and award/agency terms before relying on any requirement.",
+      "Check recipient/subrecipient role, procurement, allowable costs, records, reporting and audit applicability."
+    ],
+    "scope": "Review the agency rules and individual award. This entry makes no eligibility or reimbursement determination.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  },
+  {
+    "id": "us-va-tax",
+    "topic": "commercial",
+    "region": "United States",
+    "jurisdiction": "Virginia",
+    "type": "Enacted statute",
+    "title": "Virginia data center sales/use tax exemption",
+    "authority": "Virginia Legislative Information System",
+    "version": "Virginia Code §58.1-609.3. Legislative text reviewed December 31, 2026.",
+    "status": "Legislative text",
+    "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-609.3/",
+    "summary": "Virginia provides a conditional sales and use tax exemption for certain data center equipment and software. The statute specifies time periods, investment and employment criteria.",
+    "checks": [
+      "Identify applicable subdivision, time period, equipment and qualification evidence.",
+      "Confirm requirements, certification process and possible clawbacks with Virginia tax authority."
+    ],
+    "scope": "Check exceptions, documentation and the applicable subdivision. No exemption or tax outcome is inferred.",
+    "other": [],
+    "checked": "2026-12-31",
+    "confidence": "Direct"
+  }
+]

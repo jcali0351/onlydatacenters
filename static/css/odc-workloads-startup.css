@@ -1,0 +1,74 @@
+/* Only the server-rendered title, until the native article film takes over. */
+.td-opening { display:contents }
+@media screen and (scripting:enabled) {
+  html body main > .band:first-child:has(.td-opening) { padding-top:clamp(24px,2.6vw,42px) }
+  html body main .td-opening:has(> h1) {
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+    box-sizing:border-box; gap:14px; min-height:clamp(186px,18vw,286px);
+    border:1px solid #28455d; border-radius:10px; background:#061528;
+    text-align:start; margin:0 0 clamp(28px,3vw,48px); padding:clamp(28px,3vw,48px);
+  }
+  html body main .td-opening > :is(.dc-kicker,h1) {
+    width:59%; max-width:none; min-width:0; box-sizing:border-box;
+    padding:0; margin:0; border:none;
+  }
+  html body main .td-opening > h1 {
+    color:#f7fbff!important; font:650 clamp(34px,3.55vw,56px)/1.12 var(--odc-sans);
+    letter-spacing:-.045em; text-transform:none; overflow-wrap:anywhere; text-wrap:balance;
+  }
+  html body main .td-opening > .dc-kicker {
+    order:-1; display:flex; align-items:center; gap:10px;
+    font:600 12px/1.4 var(--odc-mono); letter-spacing:.085em;
+    text-transform:uppercase; color:#81e6ff!important;
+  }
+  html body main .td-opening > .dc-kicker::before {
+    content:""; display:block; flex:0 0 24px; height:1px; margin:0; background:currentColor;
+  }
+  /* Hold the 144 by 78 emblem's aspect ratio before its SVG arrives. */
+  html body main .td-opening:has(> h1):not(:has(> .mx-emblem))::before {
+    content:""; aspect-ratio:144/78;
+  }
+  html body main .td-opening:has(> h1)::before, html body main .td-opening > svg.mx-emblem {
+    float:none; width:clamp(84px,9vw,136px); max-width:28%; margin:0;
+  }
+  @media (max-width:840px) {
+    html body main .td-opening:has(> h1) { padding:20px; min-height:166px; gap:8px }
+    html body main .td-opening > :is(.dc-kicker,h1) { width:68% }
+  }
+  @media (max-width:600px) {
+    html body main .td-opening:has(> h1) { min-height:190px; justify-content:flex-end; gap:10px }
+    html body main .td-opening > :is(.dc-kicker,h1) { width:calc(100% - 42px) }
+    html body main .td-opening > h1 { font-size:clamp(28px,7.3vw,36px) }
+    html body main .td-opening > .dc-kicker { font-size:11px }
+  }
+  /* Native picker, map and legend. Let the populated panel size itself. */
+  main .td-opening ~ .dc-whatruns:empty { min-height:calc(480px + 10rem) }
+  @media (max-width:860px) {
+    main .td-opening ~ .dc-whatruns:empty { min-height:calc(380px + 12rem) }
+    main .td-opening ~ .dc-whatruns .dc-wr-side:empty { min-height:30rem }
+  }
+}
+/* Retain the original direct-child heading style without JS. */
+@media screen and (scripting:none) {
+  html body main > .band > .wrap > .td-opening > p { max-width:1160px }
+  html body main .band > .wrap > .td-opening > h1 {
+    font:700 clamp(2rem,3.5vw,3.4rem)/1.09 Inter,sans-serif; letter-spacing:-.045em; margin-bottom:.42em;
+  }
+}
+
+/* Reserve only the part of the launcher and focus ring inside this column.
+   Leave the video frame, theatre dialog and native controls intact. */
+@media screen and (scripting:enabled) {
+  main .td-opening ~ :is(.dc-whatruns,figure.odc-film[data-film="fiber"]) {
+    --film-edge:170px;
+    --film-gap:max(0px, calc(var(--film-edge) - 50vw + 50%));
+  }
+  @media (max-width:820px) {
+    main .td-opening ~ :is(.dc-whatruns,figure.odc-film[data-film="fiber"]) { --film-edge:74px }
+  }
+  main .td-opening ~ .dc-whatruns .dc-wr-legend,
+  main .td-opening ~ figure.odc-film[data-film="fiber"] figcaption { margin-right:var(--film-gap) }
+  main .td-opening ~ figure.odc-film[data-film="fiber"] .of-panel { right:max(20px, var(--film-gap)) }
+  main .td-opening ~ figure.odc-film[data-film="fiber"] .of-library { flex:none }
+  main .td-opening ~ figure.odc-film[data-film="fiber"] .of-timeline { width:calc(100% - var(--film-gap)) }
+}

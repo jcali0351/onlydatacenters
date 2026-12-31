@@ -16,7 +16,11 @@ ROUTES = (
     ('/careers.html', 'Career guide', 'Explore eight roles in a data center.', 'book'),
     ('/careers/radar', 'Career paths', 'Match your skills to data center roles.', 'path'),
 )
+BLOG = ('/blog.html', 'Blog', 'Read the ODC Matrix Journal.', 'journal')
+BLOG_PAGES = frozenset(('/', '/news.html', '/jobs/', '/careers.html', '/directory.html'))
 ICONS = {
+    'journal': ('M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M7 8h3M7 17h4',
+                'M10 14l1-4 8-8 3 3-8 8-4 1ZM17 4l3 3'),
     'people': ('M15 20v-2a6 6 0 0 0-12 0v2M9 4a3.5 3.5 0 1 1-.01 0',
                'M16 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 4 5v2'),
     'paper': ('M5 20h14a2 2 0 0 0 2-2V8h-4M5 20a2 2 0 0 1-2-2V4h14v14a2 2 0 0 0 2 2',
@@ -49,7 +53,10 @@ def entry(route, current):
             'stroke-width="1.6" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>')
 
 
-def fragments(current):
+def fragments(current, *, include_blog=True):
+    routes = ROUTES
+    if include_blog and current in BLOG_PAGES:
+        routes = (ROUTES[0], BLOG, *ROUTES[1:])
     trigger = (f'<button type="button" class="oc-trigger" popovertarget="{PANEL}" '
                f'aria-controls="{PANEL}">{icon("people")}<span>Community</span>'
                '<svg class="oc-chevron" aria-hidden="true" width="11" height="7" viewBox="0 0 11 7">'
@@ -64,7 +71,7 @@ def fragments(current):
              'aria-label="Close Community"><svg width="16" height="16" viewBox="0 0 16 16" '
              'stroke="currentColor" stroke-width="1.7" aria-hidden="true">'
              '<path d="m3 3 10 10M3 13 13 3"/></svg></button></div>'
-             + ''.join(entry(x, current) for x in ROUTES) + '</nav>')
+             + ''.join(entry(x, current) for x in routes) + '</nav>')
     return trigger, panel
 
 
@@ -89,27 +96,31 @@ def _route(s):
 
 
 def restore(page):
-    """Only reverse an intact insert from the same build."""
+    """Validate and reverse either intact version of the Community pilot."""
     s = page.decode('utf-8')
-    trigger, panel = fragments(_route(s))
+    current = _route(s)
+    trigger, panel = fragments(current)
+    include_blog = panel in s
+    if not include_blog:
+        trigger, panel = fragments(current, include_blog=False)
     assets = _assets()
     _one(s, assets + '</head>')
     _one(s, panel)
     if s.count(trigger) != 2:
         raise ValueError('Community controls changed')
     s = s.replace(assets, '').replace(panel, '').replace(trigger, '')
-    if _insert(s) != page.decode('utf-8'):
+    if _insert(s, include_blog=include_blog) != page.decode('utf-8'):
         raise ValueError('Unexpected placement')
     return s.encode('utf-8')
 
 
-def _insert(s):
+def _insert(s, *, include_blog=True):
     if PANEL in s or 'oc-trigger' in s or '/odc-community.' in s:
         raise ValueError('Partial or older Community insert')
     _one(s, 'id="odc-busbar"')
     _one(s, '</head>')
     _one(s, 'id="odc-bay-05"')
-    trigger, panel = fragments(_route(s))
+    trigger, panel = fragments(_route(s), include_blog=include_blog)
     for i, opening in enumerate(NAV):
         start = _one(s, opening)
         end = s.index('</nav>', start)
@@ -120,12 +131,34 @@ def _insert(s):
     return s.replace('</head>', _assets() + '</head>')
 
 
+def remove_blog(page):
+    """Undo only the Journal link, leaving the original five-item menu installed."""
+    raw = restore(page)
+    current = _route(raw.decode('utf-8'))
+    if current not in BLOG_PAGES:
+        raise ValueError('Outside the Journal pilot')
+    full = fragments(current)[1].encode('utf-8')
+    original = fragments(current, include_blog=False)[1].encode('utf-8')
+    if page.count(full) != 1:
+        raise ValueError('Expected the six-item Community menu')
+    return page.replace(full, original, 1)
+
+
 def enhance(page):
     """Accept and return original UTF-8 bytes, with a checked inverse."""
     s = page.decode('utf-8')
     if PANEL in s:
         restore(page)
-        return page
+        current = _route(s)
+        if current not in BLOG_PAGES:
+            return page
+        original = fragments(current, include_blog=False)[1]
+        if original not in s:
+            return page
+        out = s.replace(original, fragments(current)[1], 1).encode('utf-8')
+        if remove_blog(out) != page:
+            raise ValueError('Blog link did not round-trip')
+        return out
     out = _insert(s).encode('utf-8')
     if restore(out) != page:
         raise ValueError('Community insert did not round-trip')

@@ -1,0 +1,375 @@
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/inter.woff2?v=192cf7b2ee") format("woff2")}
+.student-hub{color-scheme:dark;--bg:#08121a;--panel:#102231;--panel2:#0b1b28;--line:#2b4557;--line2:#243a4a;--ink:#eff9ff;--muted:#b0c6d5;--soft:#859cad;--cyan:#00c7f6;--cyan2:#8ceeff;--green:#70e9c2;--violet:#c2baff;--amber:#ffd09a;--rose:#ffb5ad;--radius:14px;--sans:Inter,Segoe UI,system-ui,sans-serif;--mono:Consolas,ui-monospace,monospace}
+.student-hub *{box-sizing:border-box}
+.student-hub{margin:0;background:radial-gradient(ellipse at 90% 0%,#18394a28,transparent 34%),var(--bg);color:var(--ink);font:15px/1.55 var(--sans);}
+.student-hub a{color:var(--cyan2)}
+.student-hub a:hover{text-decoration:underline}
+.student-hub button,.student-hub input,.student-hub select{font:inherit;color:inherit}
+.student-hub button,.student-hub input,.student-hub select{touch-action:manipulation}
+.student-hub button{cursor:pointer}
+.student-hub button:disabled{opacity:.52;cursor:not-allowed}
+.student-hub button:focus-visible,.student-hub a:focus-visible,.student-hub input:focus-visible,.student-hub select:focus-visible,.student-hub summary:focus-visible{outline:3px solid var(--cyan2);outline-offset:3px}
+.student-hub button[hidden],.student-hub a[hidden],.student-hub div[hidden],.student-hub article[hidden],.student-hub p[hidden],.student-hub span[hidden]{display:none!important}
+.student-hub fieldset{min-inline-size:0;margin:0;border:0;padding:0}
+.student-hub h1,.student-hub h2,.student-hub h3,.student-hub p,.student-hub dd{overflow-wrap:anywhere}
+.student-hub .shell{width:min(1450px,calc(100% - clamp(24px,8vw,112px)));margin-inline:auto}
+.student-hub .hero{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:clamp(22px,4vw,60px);align-items:center;padding:48px 0 28px}
+.student-hub .eyebrow{display:flex;align-items:center;gap:9px;font:700 11px/1.4 var(--mono);letter-spacing:.11em;color:var(--cyan2);text-transform:uppercase;margin:0 0 12px}
+.student-hub .signal{width:7px;height:7px;background:var(--cyan);display:inline-block;box-shadow:0 0 12px #00c7f648}
+.student-hub .hero h1{font-size:clamp(38px,4.5vw,67px);font-weight:770;line-height:1.02;letter-spacing:-.048em;margin:0 0 19px}
+.student-hub .hero h1 em{font-style:normal;color:var(--cyan2);background:linear-gradient(110deg,#e4faff,#48ddf9 50%,#00b7e5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.student-hub .lead{font-size:clamp(15px,1.4vw,19px);line-height:1.56;color:#c6dbe7;max-width:63ch;margin:0 0 23px}
+.student-hub .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.student-hub .primary,.student-hub .secondary,.student-hub .subtle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;border:1px solid transparent;border-radius:7px;font-weight:700;text-decoration:none;padding:10px 14px;font-size:13px;line-height:1.3}
+.student-hub .primary{background:linear-gradient(145deg,#8df1ff,#04c3ee);color:#071d2c;border-color:#8defff;box-shadow:0 7px 24px #00c7f626}
+.student-hub .primary:hover{text-decoration:none;filter:brightness(1.09)}
+.student-hub .secondary,.student-hub .subtle{background:#132c3e;color:#d9f7ff;border-color:#37596d}
+.student-hub .secondary:hover,.student-hub .subtle:hover{background:#1b3a50;border-color:var(--cyan);text-decoration:none}
+.student-hub .subtle{min-height:39px;padding:8px 11px;font-size:12px}
+.student-hub .mini{min-height:40px;padding:8px 12px}
+.student-hub .smallprint{color:var(--soft);font-size:12px;margin:14px 0 0}
+.student-hub .hero-art{background:linear-gradient(155deg,#102b3b,#0a1d2b);border:1px solid #36566a;border-radius:var(--radius);padding:14px;box-shadow:0 16px 46px #0002;min-width:0;overflow:hidden}
+.student-hub .art-title,.student-hub .art-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:10px/1.4 var(--mono);color:var(--muted);letter-spacing:.065em}
+.student-hub .art-title span:first-child{color:var(--cyan2);font-weight:700}
+.student-hub .hero-diagram{display:block;width:100%;height:auto;margin:12px 0;border:1px solid #28495c;background:radial-gradient(circle at 48% 48%,#154456,#0b2332 62%,#0b1c2a);border-radius:9px}
+.student-hub .art-caption{padding-top:8px;border-top:1px solid #284b5d}
+.student-hub .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:44px}
+.student-hub .stats>div{background:#122632;border:1px solid var(--line);border-left:3px solid #54d8ee;padding:14px 15px 12px;border-radius:9px;min-width:0}
+.student-hub .stats strong{display:block;color:var(--cyan2);font:750 clamp(26px,3vw,35px)/1.1 var(--mono);margin-bottom:5px}
+.student-hub .stats span{font-size:12px;color:var(--muted);line-height:1.35;display:block}
+.student-hub section[id]{scroll-margin-top:100px}
+.student-hub .directory,.student-hub .pathways,.student-hub .funding,.student-hub .plan,.student-hub .provenance{padding-top:11px;margin-bottom:48px}
+.student-hub .section-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:19px}
+.student-hub .section-head h2{font-size:clamp(26px,3vw,37px);letter-spacing:-.035em;line-height:1.13;margin:0 0 9px}
+.student-hub .section-head p:not(.eyebrow){margin:0;color:var(--muted);max-width:75ch;font-size:14px}
+.student-hub .status-chip{font:700 11px/1.4 var(--mono);letter-spacing:.02em;padding:7px 10px;color:#a9f6ef;border:1px solid #397c7c;background:#123238;border-radius:5px;white-space:nowrap}
+.student-hub .coverage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;background:linear-gradient(120deg,#132b37,#101f2b);border:1px solid #345465;border-radius:10px;padding:16px;margin-bottom:15px}
+.student-hub .coverage h3{font-size:15px;margin:0 0 5px}
+.student-hub .coverage p{font-size:13px;color:var(--muted);margin:0}
+.student-hub .coverage-tags{display:flex;flex-wrap:wrap;gap:7px;align-content:center;justify-content:flex-end}
+.student-hub .coverage-tags span{font-size:12px;display:inline-flex;gap:9px;background:#0a1c29;border:1px solid #305167;padding:6px 9px;border-radius:6px;color:#c4eaf5}
+.student-hub .coverage-tags b{color:var(--cyan2);font-family:var(--mono)}
+.student-hub .filters{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:17px;margin-bottom:15px}
+.student-hub .filters legend{float:left;width:100%;font:700 12px/1.4 var(--mono);color:var(--cyan2);letter-spacing:.05em;text-transform:uppercase;margin:0 0 13px;padding:0}
+.student-hub .search-line{clear:both;display:flex;align-items:flex-end;gap:9px;margin-bottom:12px}
+.student-hub .search-line label{flex:1;min-inline-size:0}
+.student-hub .filters label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:650;min-width:0}
+.student-hub .filters input,.student-hub .filters select{min-height:43px;width:100%;min-width:0;background:#081924;border:1px solid #36536a;color:var(--ink);padding:9px 10px;border-radius:7px;font-size:14px}
+.student-hub .filters input::placeholder{color:#8099ab}
+.student-hub .filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;clear:both}
+.student-hub .funding-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.student-hub .preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.student-hub .preset{min-height:34px;background:#102333;border:1px solid #365367;color:#c2d7e6;border-radius:7px;padding:6px 10px;font-size:12px;cursor:pointer}
+.student-hub .preset[aria-pressed=true]{border-color:#66d7ed;background:#10445a;color:#d9faff}
+.student-hub .result-count{font-size:13px;color:#c4deeb;margin:13px 0 0}
+.student-hub .filters[disabled]{opacity:.74}
+.student-hub .compare-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:#153344;border:1px solid #4e91a6;border-radius:9px;margin-bottom:14px}
+.student-hub .compare-bar p{margin:0;font-weight:650;color:#e6fcff;flex:1}
+.student-hub .notice,.student-hub .empty{background:#123141;color:#ddf5ff;border:1px dashed #45758a;padding:15px;border-radius:9px;font-size:13px}
+.student-hub .program-grid,.student-hub .pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.student-hub .funding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.student-hub .program-card,.student-hub .path-card,.student-hub .funding-card{background:linear-gradient(145deg,#142b3a,#0c1c2a 75%);border:1px solid #304b5c;border-radius:12px;padding:18px;display:flex;flex-direction:column;min-width:0;box-shadow:0 5px 16px #0001;position:relative}
+.student-hub .program-card:focus-within,.student-hub .path-card:focus-within,.student-hub .funding-card:focus-within{border-color:#6cb4c4}
+.student-hub .program-card:hover,.student-hub .path-card:hover,.student-hub .funding-card:hover{border-color:#4e8497}
+.student-hub .card-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;min-width:0}
+.student-hub .card-labels{min-width:0;display:grid;gap:5px}
+.student-hub .relevance,.student-hub .provider-type,.student-hub .fund-status,.student-hub .path-tag{font:700 10px/1.35 var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.student-hub .relevance.direct{color:var(--green)}
+.student-hub .relevance.adjacent{color:var(--violet)}
+.student-hub .provider-type{color:#a3bdce}
+.student-hub .school{font-size:12px;color:#b2d7e9;margin:0 0 6px;font-weight:650}
+.student-hub .program-card h3,.student-hub .path-card h3,.student-hub .funding-card h3{font-size:19px;line-height:1.22;letter-spacing:-.015em;margin:0 0 9px}
+.student-hub .location{font-size:12px;color:var(--muted);margin:0 0 8px}
+.student-hub .credential{font-size:14px;color:#e1f2fa;font-weight:650;margin:0 0 10px}
+.student-hub .subjects{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+.student-hub .subject-tag{font:11px/1.3 var(--sans);padding:4px 6px;color:#bae7f5;background:#102c3b;border:1px solid #2e566b;border-radius:4px}
+.student-hub .program-card details,.student-hub .path-card details{border-top:1px solid #2b4455;padding-top:11px;margin-top:auto}
+.student-hub .program-card summary,.student-hub .path-card summary{cursor:pointer;color:var(--cyan2);font-weight:700;font-size:13px;min-height:36px}
+.student-hub .program-card summary::marker,.student-hub .path-card summary::marker{color:#6bdcee}
+.student-hub dl{margin:7px 0 0;display:grid;gap:8px}
+.student-hub dl>div{border-bottom:1px solid #223c4c;padding-bottom:8px;min-width:0}
+.student-hub dt{font:700 10px/1.4 var(--mono);color:#95c3d7;letter-spacing:.045em;text-transform:uppercase;margin-bottom:4px}
+.student-hub dd{margin:0;color:#d7e9f2;font-size:13px;line-height:1.5}
+.student-hub .unknown{color:#a5b4c3;font-style:italic}
+.student-hub .evidence-line{color:#a8c5d6;font-size:11px;line-height:1.55;margin:10px 0}
+.student-hub .card-actions,.student-hub .source-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.student-hub .source-link{display:inline-flex;align-items:center;gap:7px;min-height:39px;font-size:13px;font-weight:700;color:var(--cyan2);text-decoration:underline;text-underline-offset:4px}
+.student-hub .compare-toggle{min-height:39px;border:1px solid #365568;background:#102839;color:#c6eaf4;border-radius:6px;padding:8px;font-size:12px;font-weight:650}
+.student-hub .compare-toggle[aria-pressed=true]{color:#061e23;background:#90f0e5;border-color:#90f0e5}
+.student-hub .path-card{border-top:3px solid #40677c}
+.student-hub .path-card>.glyph{margin-bottom:12px}
+.student-hub .path-tag{color:#8feaff;margin-bottom:6px}
+.student-hub .path-card>p{font-size:13px;color:var(--muted);margin:0 0 11px}
+.student-hub .path-card ol{padding-inline-start:20px;font-size:13px;color:#d4e8f2;margin:8px 0;line-height:1.65}
+.student-hub .path-card li{margin:5px 0}
+.student-hub .exercise{background:#0a2130;border:1px dashed #3d6377;padding:11px;border-radius:7px;font-size:12px;color:#c1e4f0}
+.student-hub .path-filter{margin-top:10px;align-self:flex-start}
+.student-hub .funding-callout{display:grid;grid-template-columns:130px minmax(0,1fr);gap:17px;align-items:center;background:linear-gradient(120deg,#263f43,#122a35);border:1px solid #507372;padding:15px 19px;border-radius:12px;margin-bottom:16px}
+.student-hub .funding-graphic svg{width:100%;height:auto;display:block}
+.student-hub .funding-callout h3{margin:0 0 6px;font-size:18px;color:#e4fbf4}
+.student-hub .funding-callout p{margin:0;font-size:13px;color:#cae5e3}
+.student-hub .funding-card{border-top:3px solid #c4b078}
+.student-hub .funding-card .fund-status{color:var(--amber)}
+.student-hub .funding-card .fund-status.closed{color:var(--rose)}
+.student-hub .funding-card .fund-status.upcoming{color:#a9dafe}
+.student-hub .funding-card dl{gap:9px}
+.student-hub .funding-card .funding-note{font-size:12px;color:#e1d1ac;background:#2f2d24;border:1px solid #53503b;border-radius:7px;padding:9px 11px}
+.student-hub .funding-card .source-list{margin-top:auto;justify-content:flex-start;gap:16px}
+.student-hub .step-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.student-hub .step-grid article{padding:18px;border:1px solid #2e4f62;border-radius:10px;background:#102431}
+.student-hub .step-grid b{font:700 25px var(--mono);color:var(--cyan2)}
+.student-hub .step-grid h3{font-size:17px;margin:8px 0 6px}
+.student-hub .step-grid p{font-size:13px;color:var(--muted);margin:0}
+.student-hub .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+.student-hub .resource{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;padding:14px;background:#102735;border:1px solid #35576b;border-radius:9px;color:var(--cyan2)}
+.student-hub .resource strong{font-size:14px;display:block}
+.student-hub .resource small{display:block;font-size:11px;color:var(--muted)}
+.student-hub .resource:hover{border-color:var(--cyan2);text-decoration:none}
+.student-hub .provenance{border-top:1px solid var(--line);padding-top:23px}
+.student-hub .provenance ul{padding-inline-start:21px;color:var(--muted);font-size:14px;margin:0 0 16px}
+.student-hub .provenance li{margin:8px 0}
+.student-hub .provenance>p{font-size:13px;color:var(--muted)}
+.student-hub .glyph{--glyph:#7ce6f6;display:flex;align-items:center;justify-content:center;flex:0 0 51px;width:51px;height:51px;color:var(--glyph);background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--glyph) 14%,#0a1d2b),#0a1d2b);border:1px solid color-mix(in srgb,var(--glyph),#294452 70%);border-radius:10px;overflow:hidden;min-width:0}
+.student-hub .glyph svg{display:block;width:40px;height:40px}
+.student-hub .glyph-degree,.student-hub .glyph-stamp{--glyph:#c6bcff}
+.student-hub .glyph-spin,.student-hub .glyph-wave{--glyph:#72efc8}
+.student-hub .glyph-trace,.student-hub .glyph-draft{--glyph:#fbd09e}
+.student-hub .glyph-cells,.student-hub .glyph-nodes{--glyph:#a5bfff}
+.student-hub .glyph-scan,.student-hub .glyph-fiber{--glyph:#8aeaff}
+.student-hub .glyph-base{opacity:.86}
+.student-hub .glyph-motion{transform-box:fill-box;transform-origin:center}
+.student-hub .hero-flow{stroke-dasharray:8 7;animation:edu-flow-path 2.2s ease-out 1 both}
+.student-hub .hero-air{animation-delay:.25s}
+.student-hub .hero-data{animation-delay:.5s}
+.student-hub .hero-compute{animation-delay:.75s}
+@keyframes edu-flow-path{from{stroke-dashoffset:85;opacity:.3}
+to{stroke-dashoffset:0;opacity:1}
+}
+@keyframes edu-scan-glyph{0%{transform:translateY(-3px);opacity:.5}
+70%{transform:translateY(3px);opacity:1}
+100%{transform:none}
+}
+@keyframes edu-spin-glyph{from{transform:rotate(0)}
+to{transform:rotate(180deg)}
+}
+@keyframes edu-node-glyph{0%{opacity:.3;transform:scale(.84)}
+65%{opacity:1;transform:scale(1.04)}
+100%{transform:none}
+}
+@keyframes edu-trace-glyph{0%{opacity:.38;stroke-dasharray:5 3;stroke-dashoffset:18}
+100%{opacity:1;stroke-dasharray:80 0;stroke-dashoffset:0}
+}
+@keyframes edu-stamp-glyph{0%{transform:scale(.75) translateY(-3px);opacity:.3}
+60%{transform:scale(1.1);opacity:1}
+100%{transform:none}
+}
+@keyframes edu-wave-glyph{0%{transform:translateY(-2px)}
+50%{transform:translateY(3px)}
+100%{transform:none}
+}
+@keyframes edu-cells-glyph{0%{opacity:.35;transform:translate(-2px,-2px)}
+80%{opacity:1}
+100%{transform:none}
+}
+@keyframes edu-funding-stack{from{transform:translateY(3px);opacity:.5}
+to{transform:none;opacity:1}
+}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within .glyph-scan .glyph-motion{animation:edu-scan-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within .glyph-spin .glyph-motion{animation:edu-spin-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within .glyph-nodes .glyph-motion{animation:edu-node-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within :is(.glyph-trace,.glyph-draft,.glyph-fiber,.glyph-degree) .glyph-motion{animation:edu-trace-glyph .85s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within .glyph-stamp .glyph-motion{animation:edu-stamp-glyph .75s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within .glyph-wave .glyph-motion{animation:edu-wave-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):focus-within .glyph-cells .glyph-motion{animation:edu-cells-glyph .8s ease-out 1}
+@media(hover:hover){.student-hub :is(.program-card,.path-card,.funding-card):hover .glyph-scan .glyph-motion{animation:edu-scan-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):hover .glyph-spin .glyph-motion{animation:edu-spin-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):hover .glyph-nodes .glyph-motion{animation:edu-node-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):hover :is(.glyph-trace,.glyph-draft,.glyph-fiber,.glyph-degree) .glyph-motion{animation:edu-trace-glyph .85s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):hover .glyph-stamp .glyph-motion{animation:edu-stamp-glyph .75s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):hover .glyph-wave .glyph-motion{animation:edu-wave-glyph .8s ease-out 1}
+.student-hub :is(.program-card,.path-card,.funding-card):hover .glyph-cells .glyph-motion{animation:edu-cells-glyph .8s ease-out 1}
+.student-hub .funding-callout:hover .funding-stroke{animation:edu-trace-glyph .9s ease-out 1}
+.student-hub .funding-callout:hover .funding-dot{transform-origin:104px 26px;animation:edu-funding-stack .85s ease-out 1}
+.student-hub .hero-art:hover .hero-flow{animation:edu-flow-path 1.8s ease-out 1}
+}
+.student-hub dialog{width:min(940px,calc(100% - 24px));max-height:90vh;overflow:auto;background:#132a39;color:var(--ink);border:1px solid #6b9dad;border-radius:12px;padding:20px;box-shadow:0 20px 70px #0009}
+.student-hub dialog::backdrop{background:#000b15db}
+.student-hub .dialog-head{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.student-hub .dialog-head h2{margin:0;font-size:24px}
+.student-hub .dialog-head button{font-size:22px;min-width:44px;padding:4px}
+.student-hub .dialog-head+p{font-size:13px;color:var(--muted)}
+.student-hub .compare-table-wrap{max-width:100%;overflow-x:auto}
+.student-hub .compare-table{border-collapse:collapse;width:100%;min-width:480px;font-size:13px}
+.student-hub .compare-table th,.student-hub .compare-table td{padding:10px;border:1px solid #345568;text-align:left;vertical-align:top;min-width:130px;overflow-wrap:anywhere}
+.student-hub .compare-table th{background:#19384a;color:#c8f4ff}
+.student-hub .compare-table td{color:#d8e8f2}
+.student-hub .compare-table tr th:first-child{min-width:115px}
+@media(max-width:1100px){.student-hub .hero{gap:25px}
+.student-hub .hero h1{font-size:clamp(37px,5vw,58px)}
+.student-hub .program-grid,.student-hub .pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.student-hub .filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.student-hub .stats{gap:8px}
+.student-hub .stats>div{padding:12px}
+.student-hub .step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){.student-hub .shell{width:calc(100% - 24px)}
+.student-hub .hero{padding:25px 0 15px;grid-template-columns:minmax(0,1fr);gap:20px}
+.student-hub .hero h1{font-size:clamp(34px,9vw,47px);line-height:1.03;margin-bottom:13px}
+.student-hub .lead{font-size:15px;margin-bottom:16px}
+.student-hub .eyebrow{font-size:10px}
+.student-hub .hero-actions{gap:7px}
+.student-hub .primary,.student-hub .secondary{font-size:12px;min-height:45px;padding:9px 12px}
+.student-hub .hero-art{padding:10px}
+.student-hub .art-title,.student-hub .art-caption{font-size:9px;letter-spacing:.01em}
+.student-hub .art-caption{gap:5px}
+.student-hub .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:30px;gap:7px}
+.student-hub .stats>div:last-child{grid-column:1/-1}
+.student-hub .stats strong{font-size:28px}
+.student-hub .stats span{font-size:11px}
+.student-hub .directory,.student-hub .pathways,.student-hub .funding,.student-hub .plan,.student-hub .provenance{margin-bottom:31px;scroll-margin-top:8px}
+.student-hub .section-head{display:block;margin-bottom:13px}
+.student-hub .section-head h2{font-size:28px}
+.student-hub .section-head p:not(.eyebrow){font-size:13px}
+.student-hub .status-chip{display:inline-flex;margin-top:9px;font-size:10px;max-width:100%;white-space:normal}
+.student-hub .coverage{grid-template-columns:1fr;padding:13px;gap:11px}
+.student-hub .coverage-tags{justify-content:flex-start}
+.student-hub .coverage-tags span{font-size:11px}
+.student-hub .filters{padding:12px}
+.student-hub .filter-grid,.student-hub .funding-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.student-hub .search-line{align-items:stretch;flex-direction:column;gap:7px}
+.student-hub .filters input,.student-hub .filters select{font-size:16px;min-height:44px}
+.student-hub .search-line button{align-self:flex-start}
+.student-hub .filters label{font-size:11px}
+.student-hub .program-grid,.student-hub .pathway-grid,.student-hub .funding-grid{grid-template-columns:1fr;gap:10px}
+.student-hub .program-card,.student-hub .path-card,.student-hub .funding-card{padding:14px}
+.student-hub .program-card h3,.student-hub .path-card h3,.student-hub .funding-card h3{font-size:19px}
+.student-hub .card-actions{gap:6px}
+.student-hub .source-link,.student-hub .compare-toggle{min-height:44px}
+.student-hub .funding-callout{grid-template-columns:68px minmax(0,1fr);padding:11px;gap:10px}
+.student-hub .funding-callout h3{font-size:16px}
+.student-hub .funding-callout p{font-size:12px}
+.student-hub .step-grid,.student-hub .resource-grid{grid-template-columns:1fr;gap:9px}
+.student-hub .step-grid article{padding:14px}
+.student-hub .compare-bar{align-items:stretch}
+.student-hub .compare-bar p{flex:1 1 100%}
+.student-hub .dialog-head h2{font-size:21px}
+.student-hub dialog{padding:14px}
+.student-hub .glyph{width:46px;height:46px;flex-basis:46px}
+.student-hub .glyph svg{width:36px;height:36px}
+}
+@media(max-width:340px){.student-hub .hero-actions{display:grid;grid-template-columns:1fr}
+.student-hub .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.student-hub .funding-filter-grid{grid-template-columns:1fr}
+.student-hub .card-top{gap:8px}
+.student-hub .program-card .card-actions{flex-wrap:wrap}
+.student-hub .art-caption{display:grid}
+.student-hub .program-card h3{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.student-hub *,.student-hub *::before,.student-hub *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html[data-motion=off] .student-hub *,html[data-motion=off] .student-hub *::before,html[data-motion=off] .student-hub *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media print{.student-hub .program-grid,.student-hub .funding-grid,.student-hub .pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.student-hub{color:#111;background:white}
+.student-hub .program-card,.student-hub .path-card,.student-hub .funding-card{break-inside:avoid}
+}
+
+/* Native typography, touch targets and light surfaces, restricted to this page. */
+body {margin:0;background:#07111f}
+body>.skip {position:absolute;z-index:1500;top:0;left:8px;transform:translateY(-140%);padding:12px;background:#00c7f6;color:#07111f;font:700 16px Inter,sans-serif}
+body>.skip:focus {transform:none}
+.student-hub {--soft:#a8c2d2;--bg:#07111f;padding-bottom:12px}
+.student-hub .hub-nav {display:flex;align-items:center;gap:clamp(10px,2.5vw,36px);border-bottom:1px solid var(--line);padding-block:7px}
+.student-hub .hub-nav strong {margin-right:auto;font-size:17px;letter-spacing:-.03em}
+.student-hub .hub-nav a {display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:650;min-height:44px;text-decoration:none}
+.student-hub .hub-nav a:hover {text-decoration:underline;text-underline-offset:5px}
+.student-hub .hero h1 em {display:block}
+.student-hub .link-note {font-size:13px;color:var(--amber);margin:0 0 12px}
+.student-hub .link-note a {display:inline-flex;align-items:center;min-height:44px}
+@media (scripting:none){.student-hub .filters:disabled {display:none}}
+.student-hub .filter-grid:not(.funding-filter-grid) {grid-template-columns:repeat(3,minmax(0,1fr))}
+.student-hub :is(.compare-toggle,.subtle,.mini,.preset,.source-link,.filters input,.filters select,summary) {min-height:44px}
+.student-hub :is(.compare-toggle,.subtle,.secondary,.preset,.filters input,.filters select) {border-color:#7295ac}
+.student-hub :is(.compare-toggle[aria-pressed="true"],.preset[aria-pressed="true"],.primary) {background:#00c7f6;color:#07111f;border-color:#00c7f6}
+.student-hub button:enabled:hover {border-color:var(--cyan2);text-decoration:underline;text-underline-offset:3px}
+.student-hub :is(button,a):active {filter:brightness(.92)}
+.student-hub .view-comparison {flex:1 1 100%}
+.student-hub .compare-table-wrap:focus-visible {outline:3px solid var(--cyan2);outline-offset:2px}
+.student-hub dialog {max-height:85dvh;overscroll-behavior:contain}
+.student-hub .dialog-head {position:sticky;top:0;background:inherit;z-index:1}
+.student-hub #dir-title,.student-hub section[id],.student-hub :is(a,button,summary,input,select) {scroll-margin:72px 0 32px}
+.student-hub .art-title,.student-hub .art-caption {color:#c3dbe8}
+.student-hub .art-title span:first-child {color:#8ceeff}
+.student-hub .compare-table th:first-child {position:sticky;left:0}
+.student-hub .compare-table td {min-width:min(195px,52vw)}
+.student-hub .resource-grid {grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.student-hub .status-chip {white-space:normal}
+.student-hub .card-labels {overflow-wrap:anywhere}
+.student-hub .program-card summary,.student-hub .path-card summary {padding-top:6px}
+.student-hub .source-list a {white-space:normal}
+@media(max-width:760px){
+ .student-hub .hub-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .student-hub .hub-nav strong {grid-column:1/-1;padding:4px 6px}
+ .student-hub .hub-nav a {font-size:clamp(11px,3.25vw,14px)}
+ .student-hub .filter-grid:not(.funding-filter-grid) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .student-hub .compare-table tr th:first-child {min-width:80px;width:80px;font-size:11px}
+ .student-hub .compare-table {table-layout:fixed;min-width:calc(80px + 3 * 55vw)}
+ .student-hub .compare-table th,.student-hub .compare-table td {padding:8px}
+ .student-hub .source-link {font-size:12px}
+}
+@media(max-width:440px){
+ .student-hub .filter-grid:not(.funding-filter-grid),.student-hub .funding-filter-grid {grid-template-columns:1fr}
+ .student-hub .hero-actions {display:grid}
+}
+html[data-theme=light] body {background:#f6fafc}
+html[data-theme=light] .student-hub {
+ color-scheme:light;--bg:#f6fafc;--panel:#fff;--panel2:#fff;--line:#b2c9d5;
+ --ink:#071b2b;--muted:#385169;--soft:#475d72;--cyan2:#005b74;--green:#00624d;
+ --violet:#4d4091;--amber:#754300;--rose:#992928;
+}
+html[data-theme=light] .student-hub .hero h1 em {background:none;-webkit-text-fill-color:currentColor}
+html[data-theme=light] .student-hub :is(.coverage,.stats>div,.program-card,.funding-card,.path-card,.step-grid article,.resource,dialog) {background:#fff;border-color:#adc6d3}
+html[data-theme=light] .student-hub :is(.coverage-tags span,.subject-tag,.exercise,.compare-bar,.compare-table th,.notice,.empty) {background:#e6f4fa;border-color:#90b2c1;color:#124760}
+html[data-theme=light] .student-hub :is(.subtle,.secondary,.preset,.compare-toggle,.filters input,.filters select) {background:white;color:#005b74;border-color:#58778a}
+html[data-theme=light] .student-hub :is(.primary,.preset[aria-pressed=true],.compare-toggle[aria-pressed=true]) {background:#00c7f6;color:#07111f;border-color:#005b74}
+html[data-theme=light] .student-hub :is(.lead,.provider-type,.school,.credential,.path-tag,.path-card ol,.evidence-line,.compare-bar p,.result-count,.compare-table td,dt,dd) {color:#20455f}
+html[data-theme=light] .student-hub .unknown,html[data-theme=light] .student-hub .filters input::placeholder {color:#465d6b}
+html[data-theme=light] .student-hub :is(.funding-callout,.status-chip) {background:#dfefef;color:#155958;border-color:#689899}
+html[data-theme=light] .student-hub .funding-callout :is(h3,p) {color:#174b48}
+html[data-theme=light] .student-hub .funding-card .funding-note {background:#fff5da;color:#714b0f;border-color:#ccb982}
+html[data-theme=light] .student-hub .funding-card .fund-status.upcoming {color:#1f5286}
+html[data-theme=light] .student-hub :is(dl>div,.compare-table td,.compare-table th,details) {border-color:#bed0d8}
+html[data-theme=light] .student-hub summary::marker {color:#005b74}
+html[data-theme=light] .student-hub .stats>div {border-left-color:#00708c}
+html[data-theme=light] .student-hub .compare-table td {background:#fff}
+.student-hub .hub-nav {background:var(--bg);padding-inline:4px;z-index:10}
+.student-hub .hub-assistant {display:flex;justify-content:end;width:135px;order:1;height:44px;align-items:center}
+@media(min-height:620px){
+ .student-hub .hub-nav {position:sticky;top:var(--odc-top);box-shadow:0 -3px 0 var(--bg)}
+}
+@media(max-width:760px){
+ .student-hub .hub-nav strong {grid-column:1/3;grid-row:1}
+ .student-hub .hub-assistant {grid-column:3/5;grid-row:1;justify-self:end}
+ .student-hub #dir-title,.student-hub section[id],.student-hub :is(a,button,summary,input,select) {scroll-margin-top:115px}
+}
+.student-hub {background:radial-gradient(ellipse 900px 520px at 85% 0%,#1777931a,transparent 94%),var(--bg)}
+.student-hub .shell {width:min(1272px,calc(100% - 2 * var(--odc-gutter,16px)))}
+.student-hub .stats {margin-top:0}
+.student-hub .hero-diagram text {font-size:14px}
+@media(max-width:900px){
+ .student-hub .hero-diagram text {font-size:17px}
+ .student-hub .hero-diagram text:nth-child(n+3) {transform:translateX(-8px)}
+}
+.student-hub article {scroll-margin-top:70px}
+.student-hub .evidence-line {font-size:12px}
+.student-hub .program-card .source-link {padding-inline:2px}
+@media(max-width:760px){
+ .student-hub article {scroll-margin-top:115px}
+ .student-hub .compare-table:has(thead th:nth-child(3):last-child){min-width:calc(80px + 2 * 55vw)}
+}
+@media(max-width:340px){
+ .student-hub .hub-nav a {font-size:11px}
+}
+@media print{
+ .student-hub .hub-nav,.student-hub .hero-actions,.student-hub .filters,.student-hub .compare-toggle,.student-hub .path-filter,.student-hub .compare-bar {display:none}
+}
+@media(max-width:760px){.student-hub .shell {width:calc(100% - 24px)}}

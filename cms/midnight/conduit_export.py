@@ -11,7 +11,7 @@ import conduit
 import circuit
 import rack
 from wave13 import atlas
-from conduit import sitemap_page, footer_page, glossary_page, contact_page, engineering_page
+from conduit import sitemap_page, footer_page, glossary_page, contact_page, engineering_page, glossary_schema
 
 
 def lines(code):
@@ -93,7 +93,9 @@ def static_page(page, name):
     page = footer_page.enhance(sitemap_page.footer_link(page.replace('</head>', conduit.head(path) + '</head>', 1)))
     if name == 'contact.html':
         return contact_page.enhance(page)
-    return glossary_page.enhance_glossary(page) if name == 'glossary.html' else page
+    if name == 'glossary.html':
+        return glossary_schema.enhance_glossary_schema(glossary_page.enhance_glossary(page))
+    return page
 
 
 def studio(art):

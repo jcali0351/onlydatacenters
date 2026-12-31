@@ -1,14 +1,33 @@
-// node cms/rampage/rehearsal/tests/logic.test.mjs : the stand-in progression rules, no browser needed
-import assert from "node:assert/strict";import {createProgression,XP,FINISHES} from "../progression-standin.js";
-const events=Array.from({length:300},(_,i)=>["robot","stalker","raider","drone","phase","boss","sprinter","tank"][i*7%8]),run=(seed,ev)=>{const p=createProgression({seed}),log=ev.map(e=>p.award(e));return[p,JSON.stringify([p.state(),log])]};let n=0;const t=(name,f)=>{f();n++;console.log("ok",name)};
+// node logic.test.mjs [path/to/original/lab.js] : rules and effect numbers, no browser needed.
+// With the original Impact Lab script it also runs that script beside the port and compares them step by step.
+import assert from "node:assert/strict";import fs from "node:fs";import vm from "node:vm";import {createHash} from "node:crypto";
+import {createProgression,PICKUPS,E} from "../progression-lab.js";import {createModel,CUES,LIMITS,fall} from "../impact-lab-model.js";
+const events=Array.from({length:300},(_,i)=>["robot","stalker","raider","drone","phase","boss","sprinter","spider"][i*7%8]),sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");let n=0;const t=(name,f)=>{f();n++;console.log("ok",name)};
+const run=(seed,ev)=>{const p=createProgression({seed}),log=ev.map(e=>{const r=p.award(e);if(p.state().vault>=E.CAP)for(const x of p.raw().inventory.slice(5,9))p.act("recycle",{uid:x.uid});return r});return[p,JSON.stringify([p.state(),log])]};
+// ---- Progression Lab
+t("the engine is Progression Lab's own file, byte for byte",()=>assert.equal(sha(new URL("../labs/progression-engine.js",import.meta.url)),"a3c79e774b4dc4dbdf477e0dc0e4ad0ac2b1aad15128f6983f6c83d4cc0cdcb1"));
 t("same seed and events give the same result",()=>assert.equal(run(7,events)[1],run(7,events)[1]));
 t("a different seed gives different loot",()=>assert.notEqual(run(7,events)[1],run(8,events)[1]));
-t("snapshot and restore continue identically",()=>{const a=createProgression({seed:3});events.slice(0,50).forEach(e=>a.award(e));const s=a.snapshot(),b=createProgression({seed:99});b.restore(s);events.slice(50).forEach(e=>{a.award(e);b.award(e)});assert.equal(a.snapshot(),b.snapshot())});
-t("total XP is the sum of the awards",()=>assert.equal(run(1,events)[0].state().total,events.reduce((a,e)=>a+XP[e],0)));
-t("limits hold: 12 cells, 3 surges, no duplicate finishes",()=>{const p=createProgression({seed:5});for(const e of events){p.award(e);const s=p.state();assert(s.cells<=12&&s.surge<=3&&new Set(s.owned).size===s.owned.length&&s.xp<s.need)}});
-t("surge cannot be used when empty",()=>{const p=createProgression({seed:1});assert.equal(p.useSurge(),true);assert.equal(p.useSurge(),false);assert.equal(p.state().surge,0)});
-t("four cells make one surge, never fewer",()=>{const p=createProgression({seed:1});assert.equal(p.craftSurge(),false);p.useSurge();while(p.state().cells<4)p.award("raider");p.useSurge();const c=p.state();if(c.surge<3){assert.equal(p.craftSurge(),true);assert.equal(p.state().cells,c.cells-4)}});
-t("only owned finishes can be equipped",()=>{const p=createProgression({seed:1});assert.equal(p.equip("royal"),false);assert.equal(p.equip("standard"),true);assert.equal(p.equip("nonsense"),false)});
-t("unknown events award nothing",()=>{const p=createProgression({seed:1}),a=p.snapshot();assert.equal(p.award("nonsense").xp,0);assert.equal(p.snapshot(),a)});
-t("every finish has a name",()=>assert(Object.values(FINISHES).every(f=>f[0])));
+t("snapshot and restore continue identically",()=>{const a=createProgression({seed:3});events.slice(0,50).forEach(e=>a.award(e));const b=createProgression({seed:99});assert.equal(b.restore(a.snapshot()),null);events.slice(50).forEach(e=>{a.award(e);b.award(e)});assert.equal(a.snapshot(),b.snapshot())});
+t("a damaged save is refused with a warning",()=>{const p=createProgression({seed:1});assert.match(p.restore("{bad"),/Invalid/);assert(E.valid(p.raw()))});
+t("the opening profile is a valid level 4, and ?fresh is a true level 1",()=>{const a=createProgression({seed:2027});assert(E.valid(a.raw()));assert.equal(a.state().level,4);const b=createProgression({seed:2027,fresh:true});assert.deepEqual(b.raw(),E.fresh(2027))});
+t("every state stays valid and inside the lab's caps",()=>{for(const seed of[1,5,77]){const p=createProgression({seed});for(const e of events){p.award(e);const s=p.raw();assert(E.valid(s)&&s.energy<=24&&s.inventory.length<=12)}}});
+t("a full vault never blocks XP or resources",()=>{const p=createProgression({seed:5});for(let i=0;i<40;i++)p.award("boss");assert.equal(p.state().vault,12);const x=p.state().xp;p.award("raider");assert(p.state().xp>x)});
+t("Sky Surge: locked below level 5, costs 4 energy, then needs three more pickups",()=>{const p=createProgression({seed:1});assert(p.sky().locked&&!p.useSurge());while(p.state().level<5)p.award("raider");const e=p.state().energy;assert(p.sky().ready&&p.useSurge());assert.equal(p.state().energy,e-4);assert.equal(p.sky().wait,3);assert(!p.useSurge());p.award("robot");assert(p.sky().ready)});
+t("a finish changes the look and never the rating",()=>{const p=createProgression({seed:1}),s=p.raw(),r=p.state().rating;assert(p.act("attach",{uid:s.loadout.primary,mod:s.inventory.find(x=>x.id==="cyan").uid}).ok);assert.equal(p.state().finish,"cyan");assert.equal(p.state().rating,r)});
+t("unknown events award nothing",()=>{const p=createProgression({seed:1}),a=p.snapshot();assert.equal(p.award("nonsense").xp,0);assert.equal(p.snapshot(),a);assert(Object.values(PICKUPS).every(Number.isInteger))});
+// ---- Impact Lab. Golden values were read from the original page: [signature, particles, tiles, spiders]
+const GOLD={"full":{"plasma":["b13a184b",84,0,0],"thermal":["165042db",78,0,0],"swarm":["6bc95dce",35,0,8],"impact":["e1f8d3ec",99,0,0],"flux":["91a23eb5",42,0,0],"collapse":["124348f0",23,0,0],"spider":["a1ce214b",36,0,0],"facade":["90a0aa0e",125,16,0],"flyover":["f5ce2126",56,0,0]},"reduced":{"plasma":["a1cda46f",24,0,0],"thermal":["77cbdbc0",22,0,0],"swarm":["6fe06718",9,0,4],"impact":["c72a2adc",25,0,0],"flux":["844fe73a",12,0,0],"collapse":["569ea0ed",7,0,0],"spider":["c6414522",10,0,0],"facade":["3fe07268",30,6,0],"flyover":["e885c88a",14,0,0]}};
+t("all nine cues match the original's particle signature, full and reduced",()=>{for(const tier in GOLD)for(const c in GOLD[tier]){const m=createModel({reduced:tier==="reduced",strict:true});m.cue(c);assert.deepEqual([m.signature(),m.particles.length,m.chunks.length,c==="swarm"?m.limits.swarm:0],GOLD[tier][c],tier+" "+c)}});
+t("limits are the lab's: 180/54 particles, 16/6 tiles, 8/4 spiders",()=>assert.deepEqual(LIMITS,{full:{particles:180,chunks:16,swarm:8},reduced:{particles:54,chunks:6,swarm:4}}));
+t("limits hold in a non-stop fight",()=>{for(const reduced of[false,true]){const m=createModel({reduced}),names=Object.keys(CUES);for(let i=0;i<600;i++){m.cue(names[i%9],{},.2+(i%5)*.2);m.step(.04);assert(m.particles.length<=m.limits.particles&&m.chunks.length<=m.limits.chunks&&m.rings.length<=10)}}});
+t("the fall comes to rest",()=>{assert.equal(fall(0).drop,0);assert.equal(fall(2.1).drop,1);assert(Math.abs(fall(3).settle)<1e-4)});
+t("an unknown cue is refused",()=>assert.equal(createModel().cue("nonsense"),false));
+const orig=process.argv[2];if(orig){t("the original supplied is the reviewed lab.js",()=>assert.equal(sha(orig),"d2759ccbda9c9a783f567facafc08bb5fa83239b1a781d3a9fd62a6d1db08351"));
+  t("side by side with the original: same particles and tiles through 20 seconds of overlapping cues",()=>{
+    let now=0,next=null;const any=()=>new Proxy(function(){},{get:(_,k)=>k===Symbol.toPrimitive?()=>0:k==="getBoundingClientRect"?()=>({width:1000,height:562}):k==="matches"?false:any(),set:()=>true,apply:()=>any()}),el=any(),win={};
+    const box={document:{getElementById:()=>el,querySelector:()=>el,querySelectorAll:()=>[],createElement:()=>el,addEventListener(){},hidden:false},matchMedia:()=>({matches:false}),ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{next=f;return 1},cancelAnimationFrame(){next=null},performance:{now:()=>now},devicePixelRatio:1,window:win,Math,Map,Object,JSON,Number,String,isFinite,console};
+    vm.runInNewContext(fs.readFileSync(orig,"utf8"),box);const L=win.DemolitionVFX,m=createModel({strict:true}),names=["impact","collapse","facade","flux","plasma","thermal","swarm","spider","flyover"];const tick=()=>{now+=20;const f=next;next=null;f(now)};tick();let sig=0;
+    for(let i=0;i<1000;i++){if(i%45===0){const c=names[(i/45)%9];L.triggerCue(c);m.cue(c);assert.equal(L.stats().signature,m.signature(),"cue at step "+i);sig++}tick();m.step(.02);assert.equal(L.stats().particles,m.particles.length,"step "+i);assert.equal(L.stats().chunks,m.chunks.length)}assert(sig>20)})}
+else console.log("skipped: side-by-side run (give the path to the original lab.js)");
 console.log(n+" passed");

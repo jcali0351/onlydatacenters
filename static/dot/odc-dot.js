@@ -1905,17 +1905,19 @@ scene.addEventListener('wheel',e=>{if(chatMode&&!studio){e.preventDefault();zoom
 const companionContexts=Array.from(root.querySelectorAll('.companion'),el=>el.getContext('2d'));
 function drawCompanion(ctx,time,state,profile=coreProfiles[state]){
  const active=state!=='idle';
+ // DOT-COMPANION-PALETTE: map only compact canvas colors, preserving all animation parameters.
+ const hue=state==='error'?18:Math.max(187,Math.min(213,200+(profile.hue-258)*.16));
  const {sin,cos}=Math;
  ctx.clearRect(0,0,80,80);ctx.save();ctx.translate(40,40);
  const radius=25+sin(time*2)*(1+profile.pulse*.8)+(active?2:0);
  const glow=ctx.createRadialGradient(-6,-5,1,0,0,39);
- glow.addColorStop(0,'#263e93');glow.addColorStop(.57,'#0b1556');
- glow.addColorStop(.68,'hsla('+profile.hue+',96%,66%,'+Math.min(.9,.43*profile.energy)+')');glow.addColorStop(1,'#06134200');
+ glow.addColorStop(0,'#154264');glow.addColorStop(.57,'#09233A');
+ glow.addColorStop(.68,'hsla('+hue+',96%,66%,'+Math.min(.9,.35*profile.energy)+')');glow.addColorStop(1,'#071C2F00');
  ctx.fillStyle=glow;ctx.fillRect(-40,-40,80,80);
  ctx.globalCompositeOperation='lighter';
  for(let band=0;band<12;band++){
   const tilt=band*.49+time*.23,ct=cos(tilt),st=sin(tilt);
-  ctx.fillStyle='hsl('+(profile.hue+[35,-40,12,-63][band%4])+' 100% 76%)';
+  ctx.fillStyle='hsl('+(hue+[11,-10,4,-18][band%4])+' 100% 76%)';
   for(let j=0;j<64;j++){
    let q=j*Math.PI/32+time*.47,y=.38*sin(3*q+band+time)+.14*cos(2*q+band);
    let x=cos(y)*cos(q),z=cos(y)*sin(q),h=sin(y);
@@ -1924,11 +1926,11 @@ function drawCompanion(ctx,time,state,profile=coreProfiles[state]){
    ctx.fillRect(Math.round(radius*(x*ct-h*st)),Math.round(radius*(x*st+h*ct)),size,size)
   }
  }
- ctx.rotate(-.48);ctx.globalAlpha=.65;ctx.lineWidth=1;ctx.strokeStyle='#66daff';
+ ctx.rotate(-.48);ctx.globalAlpha=.65;ctx.lineWidth=1;ctx.strokeStyle='#91E5FF';
  ctx.beginPath();ctx.ellipse(0,0,37,11,0,0,Math.PI*2);ctx.stroke();
  for(let i=0;i<3;i++){
   let a=time*1.45+i*2.094;
-  ctx.fillStyle='#ccfdff';ctx.shadowBlur=5;ctx.shadowColor='#39eaff';
+  ctx.fillStyle='#D9F6FF';ctx.shadowBlur=5;ctx.shadowColor='#4ECFFF';
   ctx.fillRect(Math.round(37*cos(a))-2,Math.round(11*sin(a))-2,4,4)
  }
  ctx.restore()

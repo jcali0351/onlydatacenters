@@ -346,7 +346,8 @@ const tr=(g,x,y,z)=>g.translate(x,y,z),propGeo={
   hydrant:()=>merged([[tr(new THREE.CylinderGeometry(.17,.2,.72,10),0,.36,0),0xc9301e],[tr(new THREE.SphereGeometry(.18,10,6),0,.74,0),0xe0452f],[tr(new THREE.BoxGeometry(.56,.15,.15),0,.52,0),0xe8c34a]])};
 const propMesh={},vmat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88});
 for(const k in propGeo){const l=props.filter(p=>p.kind===k);propMesh[k]=new THREE.InstancedMesh(propGeo[k](),vmat,l.length);propMesh[k].castShadow=true;propMesh[k].frustumCulled=false;l.forEach((p,i)=>p.i=i);scene.add(propMesh[k])}
-function setProp(p){dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();propMesh[p.kind].setMatrixAt(p.i,dummy.matrix);propMesh[p.kind].instanceMatrix.needsUpdate=true}
+function setProp(p){dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();propMesh[p.kind].setMatrixAt(p.i,dummy.matrix);propMesh[p.kind].instanceMatrix.needsUpdate=true;if(p.kind==="tree")grove.stale=true}
+const grove={sets:[],stale:false,t:0,old:[]}; // the detailed trees that stand in for the simple ones, see plantTrees
 props.forEach(setProp);
 // A forked trunk and crossed leaf clusters share the prop's exact transform.
 function canopy(){
@@ -383,7 +384,7 @@ function canopy(){
   const m=new THREE.InstancedMesh(g,leaf,propMesh.tree.count);
   m.instanceMatrix=propMesh.tree.instanceMatrix;m.frustumCulled=false;m.castShadow=!TOUCH;
   for(let i=0;i<m.count;i++)m.setColorAt(i,col.set([0xcee67b,0x9bb695,0xeebc56,0xc7c79b][i%4]));
-  scene.add(m);
+  scene.add(m);grove.old=[propMesh.tree,m];
 }
 canopy();
 
@@ -784,7 +785,7 @@ function step(dt,draw=true){
   else{cam.position.set(man.x,man.y+1.62+Math.abs(Math.sin(man.bob))*.045,man.z);cam.rotation.set(man.pitch,man.yaw,0,"YXZ")}
   if(shake>.01&&!STILL){const s=shake*(driving?.55:.16);cam.position.x+=R(-s,s);cam.position.y+=R(-s,s);cam.rotation.z+=R(-s,s)*.05}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
-  stepTrain();stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
+  stepTrain();stepTrees(dt);stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
   seeU.value.set(dozer.x,2,dozer.z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
 }
 
@@ -1271,7 +1272,61 @@ async function backdrop(){
   const b=engine.geometry.boundingBox,q=engine.getWorldScale(new THREE.Vector3()).x,k=21/((b.max.x-b.min.x)*q),t=new THREE.Group();
   engine.position.set(0,0,0);engine.material.envMapIntensity=.7;t.add(engine);t.scale.setScalar(k);t.position.set(STILL?-20:-LONG,.6-b.min.y*q*k,Z);scene.add(t);scenery.train=t;
 }
+// Street trees. Each keeps its place, size, lean and every rule it had; only the drawing changes.
+// Trunk and branches are real geometry up close and a light version farther out. The crown is leaf
+// clusters photographed from the full model.
+const KINDS={ // height scale, how far the root ball sits in the ground, leaf color balance
+  oak:[3.7,.13,.64,.72,.6],maple:[3.7,.05,.54,.6,.66],birch:[4.1,.17,.57,.64,.6],pine:[4.9,.03,1.25,1.3,1.4],cherry:[3.25,.03,.64,.68,.78]};
+async function plantTrees(){
+  const all=props.filter(p=>p.kind==="tree"),order=TOUCH?["oak","maple","pine","oak","pine"]:["oak","maple","birch","oak","pine","maple","cherry","birch","oak","maple","pine"],pack={};
+  for(const n of new Set(order)){
+    try{const g=(await L.loadAsync("cast/tree-"+n+".glb")).scene,o=k=>g.getObjectByName(k);if(!o("wood")||!o("woodFar")||!o("leaf"))throw 0;pack[n]=[o("wood"),o("woodFar"),o("leaf")]}catch(e){scenery.failed.push("tree-"+n)}
+    await new Promise(r=>setTimeout(r,40));
+  }
+  const have=order.filter(n=>pack[n]);if(!have.length)return;
+  const sets={};
+  all.forEach((p,i)=>{const n=have[(i*7+(i/5|0)*3)%have.length];(sets[n]=sets[n]||[]).push(p)});
+  for(const n in sets){
+    const[near,far,leaf]=pack[n],[k,sink,r,g,b]=KINDS[n],list=sets[n];
+    const map=leaf.material.map;
+    if(TOUCH){const c=document.createElement("canvas");c.width=c.height=1024;c.getContext("2d").drawImage(map.image,0,0,1024,1024);map.image=c}else map.anisotropy=4;
+    const lm=new THREE.MeshLambertMaterial({map,vertexColors:true,alphaTest:.4,side:THREE.DoubleSide,color:new THREE.Color(r,g,b)});
+    lm.onBeforeCompile=s=>{
+      s.uniforms.uT=clockU;
+      s.vertexShader="uniform float uT;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
+        float gust=${STILL?"0.":"(position.y+.9)*.011"};vec2 spot=instanceMatrix[3].xz;
+        transformed.x+=gust*(sin(uT*1.25+spot.x*.21+position.y*2.6)+.45*sin(uT*3.1+position.z*7.+spot.y));
+        transformed.z+=gust*(cos(uT*1.05+spot.y*.19+position.y*2.2)+.45*sin(uT*2.7+position.x*7.+spot.x));`);
+      // Mip levels thin out small leaves, so opacity rises with distance. Normals follow the crown, not each card.
+      s.fragmentShader=s.fragmentShader.replace("#include <map_fragment>",`
+        vec4 lf=texture2D(map,vMapUv,-.6);vec2 tx=vMapUv*2048.;
+        lf.a*=1.+.22*max(0.,.5*log2(max(dot(dFdx(tx),dFdx(tx)),dot(dFdy(tx),dFdy(tx)))));
+        lf.rgb*=.5+1.25*smoothstep(0.,.55,sqrt(max(lf.r,max(lf.g,lf.b))));diffuseColor*=lf;`)
+        .replace("#include <normal_fragment_begin>","vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;")
+        .replace("#include <emissivemap_fragment>","totalEmissiveRadiance+=diffuseColor.rgb*vec3(.34,.42,.52);");
+    };
+    near.material.envMapIntensity=far.material.envMapIntensity=.48;
+    const mk=(m,mat,shade)=>{const i=new THREE.InstancedMesh(m.geometry,mat,list.length);i.count=0;i.frustumCulled=false;i.castShadow=shade&&!TOUCH;i.receiveShadow=true;scene.add(i);return i};
+    grove.sets.push({list,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true)});
+  }
+  for(const m of grove.old)m.visible=false;
+  grove.stale=true;scenery.trees=all.length;scenery.kinds=Object.keys(sets);
+}
+const treeM=new THREE.Matrix4();
+function stepTrees(dt){
+  if(!grove.sets.length||((grove.t-=dt)>0&&!grove.stale))return;grove.t=.25;grove.stale=false;
+  const reach=TOUCH?11:26;
+  for(const s of grove.sets){
+    let a=0,b=0,c=0;
+    for(const p of s.list){
+      dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();treeM.multiplyMatrices(dummy.matrix,s.base);
+      s.leaf.setMatrixAt(c++,treeM);if(Math.hypot(p.x-cam.position.x,p.z-cam.position.z)<reach)s.near.setMatrixAt(a++,treeM);else s.far.setMatrixAt(b++,treeM);
+    }
+    s.near.count=a;s.far.count=b;s.leaf.count=c;s.near.instanceMatrix.needsUpdate=s.far.instanceMatrix.needsUpdate=s.leaf.instanceMatrix.needsUpdate=true;
+  }
+}
 function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-(TT*7)%420;t.visible=t.position.x>-165}
-if(document.body.dataset.ready)backdrop();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();backdrop()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
+const dress=()=>plantTrees().catch(()=>scenery.failed.push("trees")).then(backdrop).catch(()=>{}).then(()=>scenery.done=true);
+if(document.body.dataset.ready)dress();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dress()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
 window.__demo={scenery,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

@@ -1174,14 +1174,23 @@ function townSkin(kit){
       // Project the conservative building bounds toward its cast shadow.
       box.max.x+=box.max.y*1.17;box.min.z-=box.max.y;
     }
-    return {box,first:s.ids[0],end:s.ids.at(-1)+1,active:false};
+    return {box,ids:Array.from({length:s.ids.at(-1)+1-s.ids[0]},(_,i)=>s.ids[0]+i),active:false};
   });
   const attributes=m=>[m.instanceMatrix,m.instanceColor,m.geometry.attributes.aOrig,m.geometry.attributes.aSize];
   const dst=attributes(visible),src=attributes(statics);
   const frustum=new THREE.Frustum(),pv=new THREE.Matrix4();
   let version=-1;
+  // Nearest buildings first, so walls hidden behind them are skipped rather than painted over.
+  const sortedAt=V(1e9,0,0);
   return ()=>{
     shadeGround();
+    let resort=false;
+    if(sortedAt.distanceToSquared(cam.position)>16){
+      resort=true;sortedAt.copy(cam.position);
+      for(const d of districts){d.near=d.box.distanceToPoint(cam.position);if(d.near<70)d.ids.sort((a,b)=>cam.position.distanceToSquared(C[a])-cam.position.distanceToSquared(C[b]))}
+      districts.sort((a,b)=>a.near-b.near);
+      for(const {items} of batches){for(const p of items)p.near=p.bounds.center.distanceToSquared(cam.position);items.sort((a,b)=>a.near-b.near)}
+    }
     cam.updateMatrixWorld();pv.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
     frustum.setFromProjectionMatrix(pv);
     for(const {mesh,items,slots} of batches){
@@ -1199,20 +1208,20 @@ function townSkin(kit){
     }
     // Reserve a metre around projected shadow bounds to avoid edge flicker.
     for(const plane of frustum.planes)plane.constant+=1;
-    let rebuild=version!==statics.instanceMatrix.version;
+    let rebuild=resort||version!==statics.instanceMatrix.version;
     for(const d of districts){
       const active=frustum.intersectsBox(d.box);
       if(d.active!==active){d.active=active;rebuild=true}
     }
     if(!rebuild)return;
     let at=0;
-    for(const {active,first,end} of districts){
+    for(const {active,ids} of districts){
       if(!active)continue;
       for(let i=0;i<src.length;i++){
-        const n=src[i].itemSize;
-        dst[i].array.set(src[i].array.subarray(first*n,end*n),at*n);
+        const n=src[i].itemSize,from=src[i].array,to=dst[i].array;
+        for(let k=0,o=at*n;k<ids.length;k++)for(let j=0,f=ids[k]*n;j<n;j++)to[o++]=from[f+j];
       }
-      at+=end-first;
+      at+=ids.length;
     }
     visible.count=at;
     for(const a of dst)a.needsUpdate=true;
@@ -1313,12 +1322,27 @@ async function plantTrees(){
     };
     near.material.envMapIntensity=far.material.envMapIntensity=.48;
     const mk=(m,mat,shade)=>{const i=new THREE.InstancedMesh(m.geometry,mat,list.length);i.count=0;i.frustumCulled=false;i.castShadow=shade&&!TOUCH;i.receiveShadow=true;const lead=m.userData.lead||Infinity;i.onBeforeShadow=()=>{i.count=i.userData.cast;m.geometry.setDrawRange(0,lead)};i.onBeforeRender=()=>{i.count=i.userData.seen;m.geometry.setDrawRange(0,Infinity)};scene.add(i);return i};
-    grove.sets.push({list,size:k,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true)});
+    grove.sets.push({list,size:k,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true),
+      // Four leaf orders, one per side of the tree, each starting with the leaves nearest that side. Leaves
+      // behind them are then skipped instead of painted over. The plain list above only casts the shadow.
+      sides:(TOUCH?[]:[0,1,2,3]).map(d=>{
+        const from=leaf.geometry,g=new THREE.BufferGeometry(),P=from.attributes.position,I=from.index.array,x=Math.sin(d*Math.PI/2),z=Math.cos(d*Math.PI/2),t=[];
+        for(const k in from.attributes)g.setAttribute(k,from.attributes[k]);
+        for(let i=0;i<I.length;i+=3){let f=0;for(let j=0;j<3;j++)f+=P.getX(I[i+j])*x+P.getZ(I[i+j])*z;t.push([f,i])}
+        t.sort((a,b)=>b[0]-a[0]);g.setIndex(t.flatMap(q=>[I[q[1]],I[q[1]+1],I[q[1]+2]]));
+        return mk({geometry:g,material:lm,userData:{}},lm,false);
+      })});
   }
   for(const m of grove.old)m.visible=false;
   grove.stale=true;scenery.trees=all.length;scenery.kinds=Object.keys(sets);
 }
-const eyeM=new THREE.Matrix4(),eyeF=new THREE.Frustum(),ball=new THREE.Sphere();
+const eyeM=new THREE.Matrix4(),eyeF=new THREE.Frustum(),ball=new THREE.Sphere(),slid=new THREE.Sphere();
+// A shadow slides away from the sun as it falls. True if any of that path, to the ground, is in view.
+function castsIn(b){
+  slid.radius=b.radius+.5;const drop=b.center.y+b.radius,n=Math.ceil(drop/b.radius);
+  for(let i=1;i<=n;i++){const t=drop*i/n;slid.center.set(b.center.x+t*1.16,b.center.y-t,b.center.z-t*.96);if(eyeF.intersectsSphere(slid))return true}
+  return false;
+}
 // Only trees in view are drawn. Trees out of view still cast shadows into it: they sit after the
 // visible ones in each list, and only the shadow pass counts that far. Crown shadows use one card
 // per leaf cluster, since the crossed ones land on the same spot.
@@ -1326,6 +1350,8 @@ function stepTrees(){
   cam.updateMatrixWorld();eyeF.setFromProjectionMatrix(eyeM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse.copy(cam.matrixWorld).invert()));
   const reach=TOUCH?11:26,q=sun.target.position,ks=TOUCH?1:2;
   for(const s of grove.sets){
+    for(const p of s.list)p.away=Math.hypot(p.x-cam.position.x,p.z-cam.position.z);s.list.sort((a,b)=>a.away-b.away);
+    for(const m of s.sides)m.count=0;
     if(grove.stale)for(const p of s.list){
       dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();
       p.look=(p.look||new THREE.Matrix4()).multiplyMatrices(dummy.matrix,s.base);p.mid=(p.mid||V()).set(0,0,0).applyMatrix4(p.look);p.wide=s.size*p.sc*1.35;
@@ -1334,12 +1360,16 @@ function stepTrees(){
     for(let k=0;k<ks;k++){
       for(const p of s.list){
         ball.center.copy(p.mid);ball.radius=p.wide;const seen=eyeF.intersectsSphere(ball);
-        if(k?seen||Math.hypot(p.x-q.x,p.z-q.z)>78:!seen)continue;
-        put(s.leaf,0,p);if(!k&&Math.hypot(p.x-cam.position.x,p.z-cam.position.z)<reach)put(s.near,1,p);else put(s.far,2,p);
+        if(k?seen||Math.hypot(p.x-q.x,p.z-q.z)>78||!castsIn(ball):!seen)continue;
+        put(s.leaf,0,p);if(!k&&!TOUCH){const m=s.sides[Math.round((Math.atan2(cam.position.x-p.x,cam.position.z-p.z)-p.ry)/(Math.PI/2)+8)&3];m.setMatrixAt(m.count++,p.look)}
+        if(!k&&p.away<reach)put(s.near,1,p);else put(s.far,2,p);
       }
       [s.leaf,s.near,s.far].forEach((m,i)=>{m.userData[k?"cast":"seen"]=n[i];if(!k)m.userData.cast=n[i]});
     }
+    for(const m of s.sides){m.userData.seen=m.userData.cast=m.count;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
+    
     for(const m of[s.leaf,s.near,s.far]){m.count=m.userData.cast;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
+    if(!TOUCH)s.leaf.userData.seen=0;
   }
   grove.stale=false;
   for(const{src,twin,wide,up,keep}of crowds){
@@ -1347,7 +1377,7 @@ function stepTrees(){
     for(let k=0;k<ks;k++){
       for(let i=0;i<src.count;i++){
         if(keep&&!keep(i))continue;const o=i*16,x=from[o+12],z=from[o+14];ball.center.set(x,from[o+13]+up,z);ball.radius=wide;const s=eyeF.intersectsSphere(ball);
-        if(k?s||Math.hypot(x-q.x,z-q.z)>78:!s)continue;
+        if(k?s||Math.hypot(x-q.x,z-q.z)>78||!castsIn(ball):!s)continue;
         for(let j=0;j<16;j++)to[n*16+j]=from[o+j];if(tint)for(let j=0;j<3;j++)twin.instanceColor.array[n*3+j]=tint[i*3+j];n++;
       }
       if(!k)seen=n;

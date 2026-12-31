@@ -940,30 +940,30 @@ body.forum-signal-deck .feed:has(> .bar > odc-dot[data-dock=forum]) .thread deta
  body.twin #deck:has(odc-dot[data-dock=twin]) .axis{flex-direction:column;align-items:stretch;gap:4px}
 }
 
-/* Ion Alloy. Retain the native home link and the separate breadcrumb label.
+/* Original rack artwork. Retain the native home link and the separate breadcrumb label.
    Print and forced colors use the existing inline lockup. */
 @media screen and (forced-colors:none) {
   #odc-busbar .odc-brand {
-    --ion-wide:url("/static/svg/odc-ion-alloy-dark-header.svg?v=53a13774e6");
-    --ion-small:url("/static/svg/odc-ion-alloy-dark-mobile.svg?v=21a123f65f");
-    --ion-mark:url("/static/svg/odc-ion-alloy-flat-mobile-mark.svg?v=454cbcf598");
+    --ion-wide:url("/brand/logo.svg?v=4062a4793f");
+    --ion-small:url("/brand/logo.svg?v=4062a4793f");
+    --ion-mark:url("/brand/mark.svg?v=903e70c3e1");
     min-height:44px;
-  }
-  html[data-theme=light] #odc-busbar .odc-brand {
-    --ion-wide:url("/static/svg/odc-ion-alloy-light-header.svg?v=3a4cb7e1cf");
-    --ion-small:url("/static/svg/odc-ion-alloy-light-mobile.svg?v=853b09f3ca");
-    --ion-mark:url("/static/svg/odc-ion-alloy-light-mark.svg?v=07d1fbc0f6");
   }
   #odc-busbar .odc-brand > svg.odc-logo-mark {display:none}
   @media (min-width:390px) {
     #odc-busbar .odc-brand > .odc-wordmark {
       display:block;
       width:clamp(180px,14vw,206px);
-      aspect-ratio:796 / 144;
+      aspect-ratio:1224 / 189;
       background:var(--ion-wide) center / contain no-repeat;
       overflow:hidden;
       text-indent:100%;
       white-space:nowrap;
+    }
+    html[data-theme=light] #odc-busbar .odc-brand > .odc-wordmark {
+      background-color:#07111f;
+      box-shadow:0 0 0 4px #07111f;
+      border-radius:2px;
     }
     #odc-busbar .odc-rail .odc-brand:has(> .odc-way-home) {
       grid-template-columns:auto;
@@ -977,7 +977,7 @@ body.forum-signal-deck .feed:has(> .bar > odc-dot[data-dock=forum]) .thread deta
   @media (min-width:390px) and (max-width:920px) {
     #odc-busbar .odc-brand > .odc-wordmark {
       width:clamp(180px,38vw,204px);
-      aspect-ratio:784 / 127;
+      aspect-ratio:1224 / 189;
       background-image:var(--ion-small);
     }
   }

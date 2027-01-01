@@ -55,8 +55,8 @@ function findCompatibleInventory(state, slotKind, { socket = 'sim_s4', preferCom
   if (!inv.length) return null;
   if (slotKind === 'server') {
     const comm = inv.find(i => i.commissioned === true);
-    if (preferCommissionedServer && comm) return comm;
-    return inv[0];
+    if (preferCommissionedServer) return comm || null;
+    return comm || inv[0];
   }
   const compat = inv.find(i => !Array.isArray(i.socketCompat) || !i.socketCompat.length || !socket || i.socketCompat.includes(socket));
   return compat || null;
@@ -502,6 +502,30 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
 
   // 3. Active assembly is ALREADY commissioned -> guide meaningful next progression!
   if (activeAssembly?.commissioned) {
+    if (commRacks.length >= 1 && state?.pilotObjective?.eligible && Number(state?.credits) < 18930) {
+      const po = state.pilotObjective;
+      const bonusDisp = formatCredits(po.credits || 10000);
+      return {
+        tone: 'ok',
+        headline: `${po.title || 'Pilot Rack Sign-Off'} Ready (+${bonusDisp})`,
+        detail: `${po.qualifyingRackId || 'Your pilot rack'} passed pilot commissioning checks — review & confirm one-time +${bonusDisp} sign-off to fund your next rack.`,
+        ctaLabel: 'Review Pilot Sign-Off',
+        action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
+    if (state?.starterBudget?.applies && state.starterBudget.belowReserve && state?.starterReturns?.optionalCount > 0) {
+      const sr = state.starterReturns;
+      const refundDisp = formatCredits(sr.optionalRefund);
+      return {
+        tone: 'warn',
+        headline: `Return Unused Starter Spares (+${refundDisp})`,
+        detail: `Next-rack C01 budget reserve is short by ${formatCredits(state.starterBudget.shortfallCredits)} — review & return ${sr.optionalCount} unused optional part${sr.optionalCount === 1 ? '' : 's'} at verified acquisition cost.`,
+        ctaLabel: 'Review Return Spares',
+        action: { type: 'return_starter_spares', optionalOnly: true },
+        pipeline
+      };
+    }
     if (activeAssembly.kind === 'chassis_4u') {
       const openRack = fleet.racks.find(r => !r.commissioned);
       if (openRack) {
@@ -572,8 +596,12 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
       if (unclusteredCommRacks.length > 0) {
         return {
           tone: 'ok',
-          headline: `${commRacks.length} Racks Commissioned — Assemble Cluster Row`,
-          detail: 'Seat commissioned racks into Cluster Bays and compare fleet efficiency.',
+          headline: commClusters.length > 0
+            ? `${unclusteredCommRacks[0].id} Commissioned — Expand ${commClusters[0].id}`
+            : `${commRacks.length} Racks Commissioned — Assemble Cluster Row`,
+          detail: commClusters.length > 0
+            ? `Open Cluster Row to review and confirm adding ${unclusteredCommRacks[0].id} to ${commClusters[0].id}.`
+            : 'Seat commissioned racks into Cluster Bays and compare fleet efficiency.',
           ctaLabel: 'Open Cluster Row',
           action: { type: 'select_stage', stageId: 'cluster_row' },
           pipeline
@@ -588,6 +616,94 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
         pipeline
       };
     }
+
+    if (activeAssembly.kind === 'cluster_row') {
+      const fcr = state?.firstClusterRequirements || { min_racks: 2, min_servers_per_rack: 2, min_switches_per_rack: 1, min_pdus_per_rack: 1 };
+      const minSrv = Number(fcr.min_servers_per_rack) || 2;
+      const minSw = Number(fcr.min_switches_per_rack) || 1;
+      const minPdu = Number(fcr.min_pdus_per_rack) || 1;
+      const isClusterReady = r =>
+        r.commissioned
+        && Number(r.serverCount) >= minSrv
+        && Number(r.switchCount) >= minSw
+        && Number(r.pduCount) >= minPdu
+        && Number(r.powerSupplyW) >= Number(r.powerDrawW)
+        && Number(r.coolingCapW) >= Number(r.heatW)
+        && Number(r.computePts) > 0;
+
+      const readyExpandRack = unclusteredCommRacks.find(isClusterReady) || null;
+      if (readyExpandRack) {
+        return {
+          tone: 'ok',
+          headline: `Expand ${activeAssembly.id} with ${readyExpandRack.id}`,
+          detail: `${readyExpandRack.id} meets cluster specs (${readyExpandRack.serverCount} srv · ${readyExpandRack.computePts} pts). Review & confirm expansion into ${activeAssembly.id}.`,
+          ctaLabel: `Review Expand +${readyExpandRack.id}`,
+          action: { type: 'expand_cluster', clusterId: activeAssembly.id, rackId: readyExpandRack.id },
+          pipeline
+        };
+      }
+
+      const shortPoolRack = unclusteredCommRacks.find(r => !isClusterReady(r)) || null;
+      if (shortPoolRack) {
+        return {
+          tone: 'warn',
+          headline: `Upgrade ${shortPoolRack.id} before expanding ${activeAssembly.id}`,
+          detail: `${shortPoolRack.id} has ${shortPoolRack.serverCount}/${minSrv} servers — open it in 42U Rack stage to mount ${minSrv} servers and re-commission.`,
+          ctaLabel: `Open ${shortPoolRack.id}`,
+          action: { type: 'select_assembly', assemblyId: shortPoolRack.id },
+          pipeline
+        };
+      }
+
+      const wipRack = fleet.racks.find(r => !r.commissioned) || null;
+      if (wipRack) {
+        return {
+          tone: 'info',
+          headline: `Finish ${wipRack.id} to expand ${activeAssembly.id}`,
+          detail: `Complete and commission ${wipRack.id} (${minSrv} servers/rack) for ${objective?.contractId || 'the next Hall tier'}.`,
+          ctaLabel: `Resume ${wipRack.id}`,
+          action: { type: 'select_assembly', assemblyId: wipRack.id },
+          pipeline
+        };
+      }
+
+      const nextNum = String(fleet.racks.length + 1).padStart(2, '0');
+      if (unmountedReadyServers.length > 0) {
+        return {
+          tone: 'info',
+          headline: `Start rack_${nextNum} for ${activeAssembly.id}`,
+          detail: `${unmountedReadyServers.length} commissioned 4U server${unmountedReadyServers.length > 1 ? 's' : ''} ready in the pool — open a new 42U rack cabinet.`,
+          ctaLabel: `+ Start rack_${nextNum}`,
+          action: { type: 'select_assembly', assemblyId: 'bench-new-rack' },
+          pipeline
+        };
+      }
+
+      const wipSrv = unmountedServers.find(s => !s.commissioned) || null;
+      if (wipSrv) {
+        return {
+          tone: 'info',
+          headline: `Finish ${wipSrv.id} for rack_${nextNum}`,
+          detail: `Commission ${wipSrv.id} on the 4U bench before mounting it into rack_${nextNum}.`,
+          ctaLabel: `Resume ${wipSrv.id}`,
+          action: { type: 'select_assembly', assemblyId: wipSrv.id },
+          pipeline
+        };
+      }
+
+      const nextTierGoal = objective?.nextTier ? `${objective.nextTier.name} (${objective.nextTier.racks_required} racks)` : null;
+      const goalLabel = objective?.contractId
+        ? `${objective.contractId} (${targetRacks} racks)`
+        : (nextTierGoal || 'next hall tier');
+      return {
+        tone: 'info',
+        headline: `Scale ${activeAssembly.id}: Build Server for rack_${nextNum}`,
+        detail: `Next milestone: ${goalLabel}. Build ${minSrv} commissioned 4U servers and mount them in rack_${nextNum} to expand ${activeAssembly.id}.`,
+        ctaLabel: '+ Build 4U Server',
+        action: { type: 'select_assembly', assemblyId: 'bench-new-chassis' },
+        pipeline
+      };
+    }
   }
 
   // 4. Active assembly still needs required parts -> pick first unmet checklist item
@@ -595,6 +711,30 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
   if (nextMissing) {
     const act = nextMissing.action;
     const isUnaffordable = act?.type === 'procure' && !act.affordable;
+    if (isUnaffordable && state?.pilotObjective?.eligible) {
+      const po = state.pilotObjective;
+      const bonusDisp = formatCredits(po.credits || 10000);
+      return {
+        tone: 'ok',
+        headline: `${po.title || 'Pilot Rack Sign-Off'} Ready (+${bonusDisp})`,
+        detail: `${po.qualifyingRackId || 'Your pilot rack'} passed commissioning checks — review & confirm one-time +${bonusDisp} sign-off to fund ${nextMissing.label}.`,
+        ctaLabel: 'Review Pilot Sign-Off',
+        action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
+    if (isUnaffordable && state?.starterReturns?.optionalCount > 0) {
+      const sr = state.starterReturns;
+      const refundDisp = formatCredits(sr.optionalRefund);
+      return {
+        tone: 'warn',
+        headline: `Return Unused Starter Spares (+${refundDisp})`,
+        detail: `${sr.optionalCount} unused optional part${sr.optionalCount === 1 ? '' : 's'} eligible for 100% pre-C01 verified-cost return to fund ${nextMissing.label}.`,
+        ctaLabel: 'Review Return Spares',
+        action: { type: 'return_starter_spares', optionalOnly: true },
+        pipeline
+      };
+    }
     return {
       tone: isUnaffordable ? 'warn' : 'info',
       headline: isUnaffordable
@@ -611,12 +751,57 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
     };
   }
 
+  // 4b. Uncommissioned Cluster Row with seated racks missing First Cluster per-rack specs (e.g. 1-server racks)
+  if (activeAssembly?.kind === 'cluster_row' && !activeAssembly.commissioned) {
+    const fcr = state?.firstClusterRequirements || { min_servers_per_rack: 2, min_switches_per_rack: 1, min_pdus_per_rack: 1 };
+    const minSrv = Number(fcr.min_servers_per_rack) || 2;
+    const activeCl = fleet.clusters.find(c => c.id === activeAssembly.id) || null;
+    const seatedIds = activeCl?.rackIds || [];
+    const shortSeated = seatedIds
+      .map(rid => fleet.racks.find(r => r.id === rid))
+      .find(r => r && (!r.commissioned || Number(r.serverCount) < minSrv || Number(r.switchCount) < (Number(fcr.min_switches_per_rack) || 1) || Number(r.pduCount) < (Number(fcr.min_pdus_per_rack) || 1)));
+    if (shortSeated) {
+      return {
+        tone: 'warn',
+        headline: `Upgrade ${shortSeated.id} (${shortSeated.serverCount}/${minSrv} servers for First Cluster)`,
+        detail: `Open ${shortSeated.id} in 42U Rack stage, unmount a component to unlock edits if commissioned, add a 2nd 4U server, and re-commission.`,
+        ctaLabel: `Fix ${shortSeated.id}`,
+        action: { type: 'select_assembly', assemblyId: shortSeated.id },
+        pipeline
+      };
+    }
+  }
+
   // 5. All required slot counts met, but thermal/power diagnostic blocks commit
   const errDiag = (activeAssembly?.diagnostics || []).find(d => d.severity === 'error');
   if (errDiag) {
     const isThermal = errDiag.code === 'THERMAL_DEFICIT' || errDiag.code === 'INSUFFICIENT_COOLING';
     const fixSkuId = isThermal ? 'cool_manifold_1800' : (activeAssembly.kind === 'rack_42u' ? 'pdu_zero_u_20kw' : 'psu_plat_2400');
     const fixSku = findProcurementSku(state, { skuId: fixSkuId });
+    if (fixSku && !fixSku.affordable && state?.pilotObjective?.eligible) {
+      const po = state.pilotObjective;
+      const bonusDisp = formatCredits(po.credits || 10000);
+      return {
+        tone: 'ok',
+        headline: `${po.title || 'Pilot Rack Sign-Off'} Ready (+${bonusDisp})`,
+        detail: `Review & confirm one-time +${bonusDisp} Pilot Rack Sign-Off to fund ${isThermal ? 'cooling' : 'power'} hardware.`,
+        ctaLabel: 'Review Pilot Sign-Off',
+        action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
+    if (fixSku && !fixSku.affordable && state?.starterReturns?.optionalCount > 0) {
+      const sr = state.starterReturns;
+      const refundDisp = formatCredits(sr.optionalRefund);
+      return {
+        tone: 'warn',
+        headline: `Return Unused Starter Spares (+${refundDisp})`,
+        detail: `Review & return ${sr.optionalCount} unused optional part${sr.optionalCount === 1 ? '' : 's'} at verified acquisition cost to fund ${isThermal ? 'cooling' : 'power'} hardware.`,
+        ctaLabel: 'Review Return Spares',
+        action: { type: 'return_starter_spares', optionalOnly: true },
+        pipeline
+      };
+    }
     return {
       tone: 'warn',
       headline: `Resolve ${errDiag.code}`,

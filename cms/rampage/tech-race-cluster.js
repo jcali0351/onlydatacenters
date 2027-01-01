@@ -12,7 +12,7 @@ export const CLUSTER_DATA_SOURCE_NOTE =
   'All cluster membership, bay slots, servers, switches, PDUs, power, cooling, compute, efficiency, interconnect status, and Rival Scores come directly from authoritative engine snapshots. Browsing, selecting bays, or reviewing actions never mutates state, credits, or saves.';
 
 export const CLUSTER_ENGINE_LIMITS_NOTE =
-  'Optical interconnect uses engine.setClusterConnected() (cluster-level boolean flag). Commissioning uses engine.commitAssembly() (commissionFirstCluster), which computes Gemini Rival Score and permanently locks the cluster and its member racks.';
+  'Optical interconnect uses engine.setClusterConnected() (cluster-level boolean flag). Commissioning uses engine.commitAssembly() (commissionFirstCluster), locking member racks and scoring the cluster. Additive expansion uses engine.expandCluster() (expandCommissionedCluster) to append qualified commissioned racks and advance hall_tier without removing locked racks.';
 
 export const UNAVAILABLE_TOPOLOGY_FIELDS = Object.freeze([
   Object.freeze({
@@ -348,6 +348,8 @@ export function buildClusterWorkspace(state, {
   catalog = null,
   canSetConnected = false,
   canCommitCluster = false,
+  canExpandCluster = false,
+  canRepairLegacy = false,
   canInstallRack = false,
   canRemoveRack = false,
   canNavigate = true
@@ -378,6 +380,7 @@ export function buildClusterWorkspace(state, {
     rackIds: Array.isArray(targetCluster?.rackIds) ? [...targetCluster.rackIds] : [],
     connected: Boolean(targetCluster?.connected),
     commissioned: Boolean(targetCluster?.commissioned),
+    hallTier: num(targetCluster?.hallTier ?? targetCluster?.hall_tier ?? clusterAsm?.hallTier, 1),
     score: num(targetCluster?.score, 0)
   };
 
@@ -434,6 +437,7 @@ export function buildClusterWorkspace(state, {
       readyToSeat.push({
         ...r,
         canSeat: Boolean(canInstallRack && !cluster.commissioned && nextOpenBay),
+        canExpand: Boolean(canExpandCluster && cluster.commissioned && r.readyForCluster && nextOpenBay),
         targetBayId: nextOpenBay?.slotId || null,
         canInspectRack: Boolean(canNavigate)
       });
@@ -645,7 +649,8 @@ export function buildClusterWorkspace(state, {
       }
     }
   } else if (cluster.commissioned) {
-    const eligibleContract = (Array.isArray(state?.contracts) ? state.contracts : []).find(c => c.eligible);
+    const contracts = Array.isArray(state?.contracts) ? state.contracts : [];
+    const eligibleContract = contracts.find(c => c.eligible);
     if (eligibleContract) {
       fixActions.push({
         id: `review-contract-${eligibleContract.contractId}`,
@@ -655,6 +660,119 @@ export function buildClusterWorkspace(state, {
         action: { type: 'open_challenges', contractId: eligibleContract.contractId }
       });
     }
+    const readyExpand = readyToSeat.find(r => r.canExpand) || null;
+    if (readyExpand) {
+      fixActions.push({
+        id: `expand-cluster-${readyExpand.rackId}`,
+        tone: 'ok',
+        label: `Review Expand +${readyExpand.rackId}`,
+        detail: `${readyExpand.rackId} meets cluster specs (${readyExpand.serverCount} srv · ${readyExpand.computePts} pts). Confirm additive expansion into ${cluster.id}.`,
+        action: { type: 'review_expand_cluster', clusterId: cluster.id, rackId: readyExpand.rackId }
+      });
+    } else if (canNavigate) {
+      const shortPool = readyToSeat.find(r => !r.readyForCluster) || null;
+      if (shortPool) {
+        fixActions.push({
+          id: `upgrade-pool-${shortPool.rackId}`,
+          tone: 'warn',
+          label: `Upgrade ${shortPool.rackId} (${shortPool.clusterBlockers[0]})`,
+          detail: `${shortPool.rackId} needs ${req.min_servers_per_rack} servers before it can expand ${cluster.id}.`,
+          action: { type: 'select_assembly', assemblyId: shortPool.rackId }
+        });
+      } else if (inProgress.length > 0) {
+        const wip = inProgress[0];
+        fixActions.push({
+          id: `open-wip-${wip.rackId}`,
+          tone: 'info',
+          label: `Finish ${wip.rackId} [BUILDING]`,
+          detail: wip.rackCommissionBlockers[0] || `Complete and commission ${wip.rackId} to expand ${cluster.id}.`,
+          action: { type: 'select_assembly', assemblyId: wip.rackId }
+        });
+      } else {
+        const nextContract = contracts.find(c => c.status === 'available') || contracts.find(c => c.status !== 'completed') || null;
+        const nextTier = (Array.isArray(state?.hallRaceTiers) ? state.hallRaceTiers : []).find(t => memberRacks.length < num(t?.racks_required, 0)) || null;
+        const neededRacks = Math.max(
+          num(nextContract?.gates?.min_commissioned_racks, 0),
+          num(nextTier?.racks_required, 0)
+        );
+        if (memberRacks.length < neededRacks) {
+          const unmountedServers = fleetServers.filter(s => !s.mountedRackId);
+          const readySrv = unmountedServers.find(s => s.commissioned);
+          const wipSrv = unmountedServers.find(s => !s.commissioned);
+          if (readySrv) {
+            fixActions.push({
+              id: 'start-expansion-rack',
+              tone: 'info',
+              label: '+ Start Next 42U Rack',
+              detail: `${readySrv.id} is ready in the pool — build rack_${String(fleetRacks.length + 1).padStart(2, '0')} to expand ${cluster.id} (${memberRacks.length}/${neededRacks} racks).`,
+              action: { type: 'select_assembly', assemblyId: 'bench-new-rack' }
+            });
+          } else if (wipSrv) {
+            fixActions.push({
+              id: `resume-srv-${wipSrv.id}`,
+              tone: 'info',
+              label: `Resume ${wipSrv.id}`,
+              detail: `Commission ${wipSrv.id} on the 4U bench before mounting it in the next rack.`,
+              action: { type: 'select_assembly', assemblyId: wipSrv.id }
+            });
+          } else {
+            fixActions.push({
+              id: 'build-expansion-server',
+              tone: 'info',
+              label: '+ Build 4U GPU Server',
+              detail: `Build ${req.min_servers_per_rack} commissioned 4U servers and a 42U rack to expand ${cluster.id} toward ${nextContract?.contractId || nextTier?.name || 'the next Hall tier'} (${memberRacks.length}/${neededRacks} racks).`,
+              action: { type: 'select_assembly', assemblyId: 'bench-new-chassis' }
+            });
+          }
+        }
+      }
+    }
+  }
+
+  const eligibleExpansionRacks = readyToSeat.filter(r => r.canExpand);
+  const blockedExpansionRacks = cluster.commissioned ? readyToSeat.filter(r => !r.readyForCluster) : [];
+  const nextHallTier = (Array.isArray(state?.hallRaceTiers) ? state.hallRaceTiers : [])
+    .find(t => memberRacks.length < num(t?.racks_required, 0)) || null;
+  const expansionControl = {
+    supported: Boolean(canExpandCluster),
+    canExpand: Boolean(canExpandCluster && cluster.commissioned && eligibleExpansionRacks.length > 0 && nextOpenBay),
+    eligibleRackIds: eligibleExpansionRacks.map(r => r.rackId),
+    nextRack: eligibleExpansionRacks[0] || null,
+    blockedRackIds: blockedExpansionRacks.map(r => r.rackId),
+    nextHallTier: nextHallTier ? {
+      tier: num(nextHallTier.tier, 2),
+      name: nextHallTier.name || `Tier ${num(nextHallTier.tier, 2)}`,
+      racksRequired: num(nextHallTier.racks_required, 4),
+      racksRemaining: Math.max(0, num(nextHallTier.racks_required, 4) - memberRacks.length)
+    } : null
+  };
+
+  const clusterLegacyMembers = (Array.isArray(state?.legacyMaintenance?.members) ? state.legacyMaintenance.members : [])
+    .filter(m => m && m.clusterId === cluster.id);
+  const legacyRepairControl = {
+    supported: Boolean(canRepairLegacy),
+    hasIncompleteMembers: clusterLegacyMembers.length > 0,
+    canDecommissionForRepair: Boolean(canRepairLegacy && cluster.commissioned && clusterLegacyMembers.length > 0),
+    members: clusterLegacyMembers
+  };
+  if (legacyRepairControl.canDecommissionForRepair) {
+    const m0 = clusterLegacyMembers[0];
+    fixActions.unshift({
+      id: `legacy-repair-${cluster.id}`,
+      tone: 'warn',
+      label: `Review Legacy Repair (${m0.serverId} in ${m0.rackId})`,
+      detail: `${m0.serverId} is an uncommissioned legacy server (${m0.computePts} pts) locked inside ${cluster.id}. Opt-in reversible maintenance unlocks ${cluster.id} so you can unmount, finish & commission ${m0.serverId}, then re-commission.`,
+      action: { type: 'review_legacy_repair', clusterId: cluster.id }
+    });
+  } else if (!cluster.commissioned && clusterLegacyMembers.length > 0 && canNavigate) {
+    const m0 = clusterLegacyMembers[0];
+    fixActions.unshift({
+      id: `legacy-unmount-${m0.rackId}`,
+      tone: 'warn',
+      label: `Open ${m0.rackId} to Unmount ${m0.serverId}`,
+      detail: `${cluster.id} is unlocked for maintenance. Open ${m0.rackId}, remove ${m0.serverId} from ${m0.slotId}, finish & commission it on the 4U bench, remount, then re-commission.`,
+      action: { type: 'select_assembly', assemblyId: m0.rackId }
+    });
   }
 
   return {
@@ -678,6 +796,8 @@ export function buildClusterWorkspace(state, {
     gateEval,
     interconnectControl,
     commissionControl,
+    expansionControl,
+    legacyRepairControl,
     fixActions,
     unavailableFields: UNAVAILABLE_TOPOLOGY_FIELDS,
     dataSourceNote: CLUSTER_DATA_SOURCE_NOTE,

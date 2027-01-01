@@ -258,6 +258,8 @@ for path in sorted((ramp/"rehearsal").rglob("*")):
 page("rampage.html",re.sub(r'<meta name="claude:search"[^>]*>\s*',"",read(ramp/"rampage.html")),
     "Drive a bulldozer through a fully destructible town or defend a data center in a first-person action game.")
 
+put("robot-bay.js",read(ramp/"robot-bay.js"))
+put("robot-bay.html",one(read(ramp/"robot-bay.html"),'src="robot-bay.js"','src="robot-bay.js?v='+digest(files["robot-bay.js"])[:12]+'"'))
 # Standalone opt-in inspection. Keep test tooling and source manifests private.
 for asset in ("main.js","config.js","controls.js","fixedLoop.js","hallLayout.js","physicsFallback.js",
               "physicsLoader.js","physicsRapier.js","sceneBuilder.js","rapier-0.19.3.mjs","NOTICE.txt","walk.css"):

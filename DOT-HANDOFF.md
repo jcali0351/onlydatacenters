@@ -18,9 +18,32 @@ This branch:
 
 New posts, including a news series or development-journal series, drop in as `posts.json` objects. Cover images go under `static/media/`. See `data/editorial/README.md`.
 
+## Batch 1 content
+
+`data/editorial/posts.json` now has **39** posts: the original Texas story plus 38 batch-1 posts.
+
+| Group | Count | Series | Dates kept |
+| --- | ---: | --- | --- |
+| Original Issue 01 story | 1 | `issue-01` | 2026-12-31 |
+| Backdated news library | 25 | `news-series` | 2026-10-01 to 2026-12-23 |
+| December news posts | 4 | `news-series` | 2026-12-31 |
+| Development Journal | 9 | `development-journal` | milestone dates 2026-12-13 to 2026-12-31 |
+
+Images live in `static/media/blog/<slug>/` as WebP, max 1600px wide. Batch 1 image weight is 65 files, 8,155,452 bytes.
+
+Article bodies, source lists, image captions and photo credits were taken from each `post.md`. Template copy does not say a post was AI-assisted.
+
+### Schedule note
+
+- The 25 backdated library posts go live all at once, with their original October–December 2026 dates.
+- The 4 December news posts follow this schedule unless the owner prefers to publish them all at once: Jan 5 PJM shortfall, Jan 7 bring-your-own-power deals, Jan 12 cooling consolidation, Jan 14 local rules.
+- The 9 Development Journal posts follow `SCHEDULE.md` unless the owner prefers to publish them all at once: Jan 5, 8, 12, 15, 19, 22, 26, 29 and Feb 2, 2027.
+- This branch currently marks all 39 posts `published` so the local preview can render every article. If the owner wants the January/February schedule, set the 4 December posts and 9 Development Journal posts to `draft` before the production install, then publish each on its date.
+
 ## Changed files
 
-- `data/editorial/posts.json` — structured fields for the existing Texas story
+- `data/editorial/posts.json` — Texas story plus 38 batch-1 posts
+- `static/media/blog/` — compressed WebP images for the new posts
 - `data/editorial/journal.json` — hub copy, series, library cards, calculator constants, news feed URL
 - `data/editorial/README.md` — how to add a post
 - `tools/journal-render.js` — shared renderer
@@ -58,8 +81,9 @@ Do not point either script at the live CMS.
 1. Merge only when the owner decides. This PR stays draft until then.
 2. `python tools/build_pages.py`
 3. `python tools/build_sitemaps.py`
-4. Run the CMS installers, including the Journal install that publishes `blog.html`, each `/blog-<slug>.html` article, month/category/tag archive pages, `journal.xml`, `journal-index.json`, `static/css/odc-blog.css` and `static/js/odc-blog.js`.
-5. Confirm `https://odcmatrix.com/blog.html`, the Texas article, `https://odcmatrix.com/journal.xml` and `https://odcmatrix.com/journal-index.json`.
+4. Decide the schedule: publish the 25 backdated posts now; publish the December and Development Journal posts on their dates, or all at once if preferred.
+5. Run the CMS installers, including the Journal install that publishes `blog.html`, each `/blog-<slug>.html` article, month/category/tag archive pages, `journal.xml`, `journal-index.json`, `static/media/blog/`, `static/css/odc-blog.css` and `static/js/odc-blog.js`.
+6. Confirm `https://odcmatrix.com/blog.html`, a new article URL, `https://odcmatrix.com/journal.xml` and `https://odcmatrix.com/journal-index.json`.
 
 Do not run those publish commands from this agent session.
 

@@ -28,14 +28,14 @@
     {
       "id": "news-series",
       "title": "News series",
-      "status": "upcoming",
-      "dek": "Short sourced notes on reported projects, votes and power deals. New drafts can be added to posts.json with series set to news-series."
+      "status": "open",
+      "dek": "Sourced notes on reported projects, votes, financing and power deals."
     },
     {
       "id": "development-journal",
-      "title": "Development journal",
-      "status": "upcoming",
-      "dek": "Notes on how the ODC Matrix catalog, tools and pages change. New drafts can be added to posts.json with series set to development-journal."
+      "title": "Development Journal",
+      "status": "open",
+      "dek": "Notes on how the ODC Matrix catalog, tools and pages change."
     }
   ],
   "library": [

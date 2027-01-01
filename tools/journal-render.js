@@ -22,7 +22,45 @@ const format = n => Number(n).toLocaleString('en-US');
 const date = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link = (href,text,cls='') => `<a class="${cls}" href="${esc(href)}">${esc(text)}</a>`;
-const words = post => (post.sections||[]).flatMap(s => s.paragraphs||[]).join(' ').trim().split(/\s+/).filter(Boolean).length;
+function rich(text){
+  let s = esc(text);
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^\*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return s;
+}
+function renderBlocks(blocks){
+  return (blocks||[]).map(block => {
+    if (!block || typeof block === 'string') return `<p>${rich(block||'')}</p>`;
+    if (block.type === 'figure') {
+      return `<figure class="j-figure"><img src="${esc(block.src)}" alt="${esc(block.alt||'')}" width="${esc(block.width||'')}" height="${esc(block.height||'')}" loading="lazy"><figcaption>${rich(block.caption||block.alt||'')}</figcaption></figure>`;
+    }
+    if (block.type === 'list') {
+      const tag = block.ordered ? 'ol' : 'ul';
+      return `<${tag}>${(block.items||[]).map(item=>`<li>${rich(item)}</li>`).join('')}</${tag}>`;
+    }
+    if (block.type === 'table') {
+      const head = (block.headers||[]).map(h=>`<th>${rich(h)}</th>`).join('');
+      const body = (block.rows||[]).map(row=>`<tr>${row.map((cell,i)=> i===0?`<th scope="row">${rich(cell)}</th>`:`<td>${rich(cell)}</td>`).join('')}</tr>`).join('');
+      return `<table class="j-data">${block.caption?`<caption>${rich(block.caption)}</caption>`:''}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+    }
+    if (block.type === 'quote') return `<blockquote><p>${rich(block.text||'')}</p></blockquote>`;
+    return `<p>${rich(block.text||'')}</p>`;
+  }).join('');
+}
+const blockText = block => {
+  if (!block) return '';
+  if (typeof block === 'string') return block;
+  if (block.text) return block.text;
+  if (block.caption) return block.caption;
+  if (block.items) return block.items.join(' ');
+  if (block.rows) return block.rows.flat().join(' ');
+  return '';
+};
+const words = post => {
+  const chunks = [...(post.lead||[]), ...(post.sections||[]).flatMap(s => [s.title, ...(s.blocks||[]), ...(s.paragraphs||[])])];
+  return chunks.map(blockText).join(' ').trim().split(/\s+/).filter(Boolean).length;
+};
 const minutes = post => Math.max(1, Math.round(words(post) / 200) || 1);
 const slugify = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'item';
 const postFile = post => {
@@ -324,8 +362,9 @@ function story(post){
     return src ? link(src.url, src.short || src.label, 'j-source') : '';
   };
   const sections=(post.sections||[]).map(section=>{
-    const table=post.rows && post.table && post.table.section===section.id?`<table><caption>${esc(post.table.caption)}</caption><thead><tr><th>Measure</th><th>Value</th><th>What it tells us</th></tr></thead><tbody>${post.rows.map(([v,t,d])=>`<tr><th scope="row">${esc(t)}</th><td>${esc(v)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>`:'';
-    return `<section id="${esc(section.id)}"><h2>${esc(section.title)}</h2>${table}${(section.paragraphs||[]).map((p,j)=>`<p>${esc(p)}${j===(section.paragraphs||[]).length-1?' '+(section.cite||[]).map(citation).join(' '):''}</p>`).join('')}</section>`;
+    const table=post.rows && post.rows.length && post.table && post.table.section===section.id?`<table><caption>${esc(post.table.caption)}</caption><thead><tr><th>Measure</th><th>Value</th><th>What it tells us</th></tr></thead><tbody>${post.rows.map(([v,t,d])=>`<tr><th scope="row">${esc(t)}</th><td>${esc(v)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>`:'';
+    const body = section.blocks ? renderBlocks(section.blocks) : (section.paragraphs||[]).map((p,j)=>`<p>${esc(p)}${j===(section.paragraphs||[]).length-1?' '+(section.cite||[]).map(citation).join(' '):''}</p>`).join('');
+    return `<section id="${esc(section.id)}"><h2>${esc(section.title)}</h2>${table}${body}</section>`;
   });
   const tags = (post.tags||[]).map(t=>`<li><a href="/blog-tag-${esc(slugify(t))}.html">${esc(t)}</a></li>`).join('');
   return `<div class="j-grid j-detail"><article>
@@ -336,8 +375,8 @@ function story(post){
       ${tags?`<ul class="j-tags">${tags}</ul>`:''}
       ${share(post)}
     </header>
-    <figure>${image(slidesOf(post)[0],true)}<figcaption>${esc(post.caption || 'Illustrative image from the ODC Matrix film library.')}</figcaption></figure>
-    <div class="j-body">${sections.join('')}
+    <figure>${image(slidesOf(post)[0],true)}<figcaption>${rich(post.caption || slidesOf(post)[0][2] || 'Illustrative image from the ODC Matrix film library.')}</figcaption></figure>
+    <div class="j-body">${post.lead?renderBlocks(post.lead):''}${sections.join('')}
     <section id="sources"><h2>Sources and citations</h2><ol>${(post.sources||[]).map(x=>`<li>${link(x.url,x.label)}</li>`).join('')}</ol></section>
     ${related(post)}
     <a class="j-text" href="/blog.html">Back to the Journal ${icon('arrow')}</a></div>

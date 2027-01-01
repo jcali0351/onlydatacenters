@@ -1470,6 +1470,97 @@ const enh=(()=>{const lab=document.createElement("label"),box=document.createEle
 // Everything happens at the main menu and nowhere else: the three kit files (265 KB) are asked for there once the rest of the scenery is
 // in, the drawn versions are made there a slice a frame, their shaders are built there without stopping the picture, and every version is
 // drawn once there. A game asks for nothing, builds nothing and sends nothing new to the card; it only chooses which version each rack wears.
+// Cosmetic close LOD. hall-aisle.glb combines our kit-rack-orv3, kit-chassis-4u-orv3,
+// kit-gpu-fhfl and the network_switch and cooling_manifold from tools/conduit_media.
+// .60 x 2.286 x 1.068 m, bottom centre, front +Z. Never register as a game object.
+const aisle=(()=>{
+  let template=null,tried=false,blocks=[],previous=null,next=0,site=null,plot=null,fit=null;
+  const matrix=new THREE.Matrix4(),at=new THREE.Vector3(),scale=new THREE.Vector3(),rot=new THREE.Quaternion();
+  function load(){
+    tried=true;
+    L.load("cast/hall-aisle.glb",g=>{
+      const mesh=g.scene.getObjectByName("Equipment");
+      if(!mesh?.isMesh)return;
+      mesh.name="Aisle equipment";
+      mesh.material.roughness=.65;
+      mesh.material.emissive.setHex(0x090c10);
+      const batch=new THREE.InstancedMesh(mesh.geometry,mesh.material,4);
+      batch.name="Close rack row";batch.visible=false;batch.frustumCulled=false;
+      const ready=()=>{template=mesh;scene.add(batch);fit=batch};
+      if(renderer.compileAsync)renderer.compileAsync(batch,cam,scene).then(ready).catch(()=>{});
+      else ready();
+    },undefined,()=>{});
+  }
+  function reset(){
+    if(previous&&previous.c.alive&&!previous.c.mark){place(previous.i);statics.instanceMatrix.needsUpdate=true}
+    if(fit)fit.visible=false;
+    previous=null;
+  }
+  function index(){
+    blocks=[];
+    for(const h of S){
+      const row=h.ids.map(i=>({c:C[i],i})).filter(({c})=>c.kind===K.rack&&!c.rx&&!c.rz&&
+        [[2.5,2.3,.95],[2.9,2.2,.9]].some(a=>Math.abs(a[0]-c.sx)<.01&&Math.abs(a[1]-c.sy)<.01&&Math.abs(a[2]-c.sz)<.01));
+      if(!row.length)continue;
+      const mean=row.reduce((t,r)=>t+r.c.z,0)/row.length,side=Math.sign(h.z-mean)||-1;
+      const lines=[...new Set(row.map(r=>+r.c.z.toFixed(2)))].sort((a,b)=>(b-a)*side);
+      for(const r of row){r.turn=(lines.indexOf(+r.c.z.toFixed(2))%2?Math.PI:0)+(side<0?Math.PI:0);blocks.push(r)}
+    }
+  }
+  function frame(){
+    if(previous&&(!previous.c.alive||previous.c.mark||(!run&&!paused)))reset();
+    if(plot&&plot.parent?.parent!==site){plot=null;next=0}
+    if(!run||performance.now()<next||/[?&]racks=0\b/.test(location.search))return;
+    next=performance.now()+120;
+    if(!blocks.length)index();
+    site??=scene.children.find(o=>o.name==="Site");
+    const anchor=site?.getObjectByName("Fitted rack");
+    const eye=cam.position;
+    if(anchor){
+      anchor.getWorldPosition(at);
+      if(eye.distanceTo(at)<8){
+        if(!tried)load();
+        if(template&&plot?.parent!==anchor.parent){
+          plot=template.clone();
+          plot.scale.set(.997,2.06/2.286,1.098/1.068);
+          plot.position.copy(anchor.position);
+          anchor.parent.add(plot);
+        }
+      }
+      if(plot){plot.visible=eye.distanceTo(at)<9;anchor.visible=!plot.visible}
+    }
+    let closest=null,best=6;
+    for(const r of blocks){
+      const c=r.c;if(!c.alive)continue;
+      const d=Math.hypot(eye.x-c.x,eye.z-c.z,eye.y-c.y);
+      if(d<best){best=d;closest=r}
+    }
+    if(!closest){reset();return}
+    if(!tried)load();
+    if(!template)return;
+    if(closest.c.mark?.rack){
+      reset();
+      const h=racks.halls?.find(h=>h.ids.includes(closest.i));
+      if(!h||closest.owner===h)return;
+      const c=closest.c;
+      const o=template.clone();
+      o.scale.set(.997,Math.min(1,c.sy/2.286),c.sz/1.068);
+      h.rows.special(h.ids.indexOf(closest.i)*4+2,o);closest.owner=h;
+      return;
+    }
+    if(closest.c.mark||previous===closest)return;
+    reset();
+    const {c,i,turn}=closest;
+    statics.setMatrixAt(i,ZERO);statics.instanceMatrix.needsUpdate=true;
+    scale.set(.997,Math.min(1,c.sy/2.286),c.sz/1.068);
+    rot.setFromAxisAngle(at.set(0,1,0),turn);
+    for(let j=0;j<4;j++)fit.setMatrixAt(j,matrix.compose(at.set(c.x+(j-1.5)*.6,c.y-c.sy/2,c.z),rot,scale));
+    fit.instanceMatrix.needsUpdate=true;fit.visible=true;previous=closest;
+  }
+  return frame;
+})();
+
+
 const racks=(()=>{const q=location.search,ASK=/[?&]racks=1\b/.test(q),OFF=/[?&]racks=0\b/.test(q),HALL="Data hall A",STD="orv3",PITCH=.6,st={state:"off",blocks:0,racks:0,kb:0,ms:{}};let M=null,bufs=null,halls=null,built=false,busy=false,near=-1;
   const wanted=()=>!OFF&&(ASK||!TOUCH&&gfx.tier!=="low"),still=()=>!run&&!paused&&!$("menu").hidden,dressed=()=>{try{return!!scenery.done}catch{return false}};
   const FIT=[[2.5,2.3,.95],[2.9,2.2,.9]],fits=c=>!c.rx&&!c.rz&&FIT.some(([x,y,z])=>Math.abs(c.sx-x)<.01&&Math.abs(c.sy-y)<.01&&Math.abs(c.sz-z)<.01);
@@ -1584,7 +1675,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);racks.frame();renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);aisle();racks.frame();renderer.render(scene,cam)}
 }
 
 

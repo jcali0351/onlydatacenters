@@ -41,16 +41,17 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store}){
   function remove(){
     if(!hall)return;
     group.remove(hall);
-    hall.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
+    hall.traverse(o=>{if(o.name==="Aisle equipment")return;o.geometry?.dispose();o.material?.dispose()});
     hall=null;
   }
   function draw(){
     remove();
     if(!valid(plot))return;
     const {x,z}=lots[plot.lot];hall=new T.Group();hall.position.set(x,0,z);group.add(hall);
+    let parent=hall;
     const box=(a,b,c,w,h,d,color,lit=false)=>{
       const o=new T.Mesh(new T.BoxGeometry(w,h,d),lit?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,roughness:.58,metalness:.25}));
-      o.position.set(a,b,c);hall.add(o);
+      o.position.set(a,b,c);parent.add(o);
     };
     box(0,.025,0,8,.05,6,0x657786);
     box(0,3.65,0,8,.26,6,0x263946);
@@ -63,8 +64,9 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store}){
     }
     box(0,3.57,3,8,.085,.03,0x09c6f1,true);
     if(fitted){
-      box(0,1.08,-1,.6,2.06,1.1,0x101c29);
-      for(let i=0;i<12;i++)box(.19,.26+i*.14,-.44,.09,.025,.02,0x45ffd4,true);
+      parent=new T.Group();parent.name="Fitted rack";parent.position.set(0,.05,-1);hall.add(parent);
+      box(0,1.03,0,.6,2.06,1.1,0x101c29);
+      for(let i=0;i<12;i++)box(.19,.21+i*.14,.56,.09,.025,.02,0x45ffd4,true);
     }
   }
   function blocks(x,z,r,reserve=false){

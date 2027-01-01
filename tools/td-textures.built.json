@@ -382,8 +382,8 @@
    },
    "files": {
     "surf-lawn-c.jpg": {
-     "bytes": 380222,
-     "sha256": "0306660515d8774561df1e48c4051c8f65d27f628a61cf322f71d5a493fb8c80"
+     "bytes": 334147,
+     "sha256": "1e8cc128bd5babd83a6a7e0da72bcea4bd1fb0488be2e780c2d7f84c1002ff9f"
     },
     "surf-lawn-n.jpg": {
      "bytes": 1297130,
@@ -394,7 +394,7 @@
      "sha256": "d537e1e9a2140631f58f6ef87d02b7b9a76c71db58a1b8c312c39d68d0017ba1"
     }
    },
-   "steps": "2K JPEG originals reduced to 1024 px. Colour: 35% of the ambient occlusion folded in, then pulled 55% toward lawn green at the same brightness, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 35% of the ambient occlusion folded in, then pulled 85% toward lawn green at the same brightness and multiplied by 0.7, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
   },
   "turf": {
    "index": 7,
@@ -438,8 +438,8 @@
    },
    "files": {
     "surf-turf-c.jpg": {
-     "bytes": 246338,
-     "sha256": "8d108369c2fbbb86536e1a1ca25966fbfd18ecdd439115b8fba52dcf78bdb4d0"
+     "bytes": 238983,
+     "sha256": "64706a618ddbd8858b5acc81196403bb128fa8b9cda48f49c5c6214659dcd907"
     },
     "surf-turf-n.jpg": {
      "bytes": 1159760,
@@ -450,7 +450,7 @@
      "sha256": "098b998ffc02fa78727d99086c3ffc555b504ea126d882666066900553deec39"
     }
    },
-   "steps": "2K JPEG originals reduced to 1024 px. Colour: 35% of the ambient occlusion folded in, then pulled 30% toward lawn green at the same brightness, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 35% of the ambient occlusion folded in, then pulled 60% toward lawn green at the same brightness and multiplied by 1.0, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
   },
   "soil": {
    "index": 8,

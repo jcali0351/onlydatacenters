@@ -299,7 +299,9 @@ function paintGround(grass,asphalt,again=false){ // again: repaint the picture o
   for(const z of hz)for(let i=1;i<5;i++)edge(i*44-110,z,false,31.34);
   for(const x of vx)for(let i=1;i<hz.length;i++)edge(x,(hz[i-1]+hz[i])/2,true,hz[i]-hz[i-1]-12.66);
   gx.globalAlpha=.34;gx.fillStyle="#222d36";
-  hz.forEach(z=>rect(0,z,z>0?200:196,8.36));vx.forEach(x=>rect(x,30.5,8.36,139));for(const x of vx)edge(x,96,true,20);for(const s of[-1,1])for(const z of hz)if(z>0)edge(s*97.2,z,false,5.6);
+  if(asphalt){hz.forEach(z=>rect(0,z,z>0?200:196,8.36));vx.forEach(x=>rect(x,30.5,8.36,139))}
+  else{gx.beginPath();hz.forEach(z=>{const w=z>0?200:196;gx.rect(gp(-w/2),gp(z-4.18),w*GS,8.36*GS)});vx.forEach(x=>gx.rect(gp(x-4.18),gp(-39),8.36*GS,139*GS));gx.fill()} // as a plan: one shape, so a crossing is not shaded twice
+  for(const x of vx)edge(x,96,true,20);for(const s of[-1,1])for(const z of hz)if(z>0)edge(s*97.2,z,false,5.6);
   gx.globalAlpha=1;
   for(const s of S)if(["house","shop","hall","civic"].includes(s.type)){
     const slabs=s.ids.map(i=>C[i]).filter(c=>c.sy<=.61&&c.y<=.3&&c.kind===K.concrete);
@@ -310,7 +312,7 @@ function paintGround(grass,asphalt,again=false){ // again: repaint the picture o
     for(let j=0;j<7;j++)rect((x0+x1)/2,(z0+z1)/2,x1-x0+j*.24,z1-z0+j*.24);
   }
 
-  gtex.needsUpdate=true;if(!again)outland(grass,asphalt,fill,rect);
+  gtex.needsUpdate=true;if(again)outland.again?.(grass,asphalt);else outland(grass,asphalt,fill,rect);
 }
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:gtex,roughness:.95}));ground.material.onBeforeCompile=s=>{
   s.vertexShader="varying vec2 asphalt;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nasphalt=position.xz;");
@@ -322,18 +324,24 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2)
     float aa=1.-smoothstep(.015,.07,length(fwidth(asphalt)));
     diffuseColor.rgb*=.86+.35*grit*aa;
   `);
-  surf.ground(s);
+  surf.ground(s,200,gc.width/200);
 };surf.attach(ground.material);ground.receiveShadow=true;scene.add(ground);
 // The rest of the map shares one picture of a street block, drawn from road center to road center, so it stays sharp everywhere.
 function outland(grass,asphalt){
   const N=TOUCH?1024:2048,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),M=44,k=N/M,box=(x,z,w,d,f)=>{g.fillStyle=f;g.fillRect((x-w/2)*k,(z-d/2)*k,w*k,d*k)};
   const pat=(img,size,f)=>{if(!img)return f;const t=document.createElement("canvas"),q=N/Math.round(M/size);t.width=t.height=Math.round(q);t.getContext("2d").drawImage(img,0,0,t.width,t.height);return g.createPattern(t,"repeat")};
+  const block=(grass,asphalt)=>{ // GAME-MATERIALS-001: painted again in flat colours as a plan when surfaces.js takes over
   const pg=pat(grass,7.3,"#5f7d3c"),pa=pat(asphalt,5.5,"#4b4d50");box(22,22,44,44,pg);for(let i=0;i<60;i++){g.globalAlpha=R(.04,.13);g.fillStyle="#35581f";g.beginPath();g.arc(R(N),R(N),R(1,5)*k,0,7);g.fill()}g.globalAlpha=1;
-  for(const e of[0,44]){box(e,22,12.6,44,"#999587");box(22,e,44,12.6,"#999587")}for(const e of[0,44]){box(e,22,8.6,44,pa);box(22,e,44,8.6,pa)}g.globalAlpha=.34;for(const e of[0,44]){box(e,22,8.36,44,"#222d36");box(22,e,44,8.36,"#222d36")}g.globalAlpha=1;
+  for(const e of[0,44]){box(e,22,12.6,44,"#999587");box(22,e,44,12.6,"#999587")}for(const e of[0,44]){box(e,22,8.6,44,pa);box(22,e,44,8.6,pa)}g.globalAlpha=.34;if(asphalt)for(const e of[0,44]){box(e,22,8.36,44,"#222d36");box(22,e,44,8.36,"#222d36")}else{g.fillStyle="#222d36";g.beginPath();for(const e of[0,44]){g.rect((e-4.18)*k,0,8.36*k,N);g.rect(0,(e-4.18)*k,N,8.36*k)}g.fill()}g.globalAlpha=1;
   for(const e of[0,44])for(const s of[-1,1])for(const v of[0,1]){const L=(a,o,l,w,f)=>v?box(e+s*o,a,w,l,f):box(a,e+s*o,l,w,f);L(22,4.19,31.3,.28,"rgba(21,28,31,.46)");L(22,4.39,31.3,.16,"#ccc3ae");L(22,6.21,31.3,.14,"#888578");for(let i=6.4;i<38;i+=1.74){L(i,5.31,.05,1.91,"rgba(18,22,25,.54)");L(i+.08,5.31,.06,1.91,"rgba(255,247,222,.4)")}}
   for(let i=8;i<37;i+=4)for(const e of[0,44]){box(i+1,e,2,.16,"#e9c23c");box(e,i+1,.16,2,"#e9c23c")}for(const e of[0,44])for(const f of[0,44])for(let i=-3;i<=3;i++)for(const s of[-1,1]){box(e+i*1.1,f+s*5.4,.55,1.5,"#efefe8");box(e+s*5.4,f+i*1.1,1.5,.55,"#efefe8")}
+  };block(grass,asphalt);
   const tex=q=>{const t=new THREE.CanvasTexture(q);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t},flat=(quads,mat,y)=>{const P=[],U=[],I=[];quads.forEach(([a,b,x,z,u,v],i)=>{P.push(a,0,b,x,0,b,x,0,z,a,0,z);U.push(...(u?u:[0,0,1,0,1,1,0,1]).map((n,j)=>j%2?1-n:n));const o=i*4;I.push(o,o+2,o+1,o,o+3,o+2)});const f=new THREE.BufferGeometry();f.setAttribute("position",new THREE.Float32BufferAttribute(P,3));f.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));f.setIndex(I);f.computeVertexNormals();const m=new THREE.Mesh(f,mat);m.position.y=y;m.receiveShadow=true;m.renderOrder=2;scene.add(m);return m};
-  const lawn=new THREE.MeshStandardMaterial({map:(()=>{const t=document.createElement("canvas");t.width=t.height=512;const q=t.getContext("2d");if(grass)q.drawImage(grass,0,0,512,512);else{q.fillStyle="#5f7d3c";q.fillRect(0,0,512,512)}const w=tex(t);w.wrapS=w.wrapT=THREE.RepeatWrapping;return w})(),roughness:1,envMapIntensity:.48}),tile=new THREE.MeshStandardMaterial({map:tex(c),roughness:.95,envMapIntensity:.48});
+  const lc=document.createElement("canvas");lc.width=lc.height=512;const field=grass=>{const q=lc.getContext("2d");if(grass)q.drawImage(grass,0,0,512,512);else{q.fillStyle="#5f7d3c";q.fillRect(0,0,512,512)}};field(grass);
+  const lt=tex(lc);lt.wrapS=lt.wrapT=THREE.RepeatWrapping;
+  const lawn=new THREE.MeshStandardMaterial({map:lt,roughness:1,envMapIntensity:.48}),tile=new THREE.MeshStandardMaterial({map:tex(c),roughness:.95,envMapIntensity:.48});
+  lawn.onBeforeCompile=s=>{surf.ground(s,7,512/7)};tile.onBeforeCompile=s=>{surf.ground(s,M,k)};surf.attach(lawn,tile);
+  outland.again=(grass,asphalt)=>{block(grass,asphalt);field(grass);tile.map.needsUpdate=lt.needsUpdate=true};
   // streets: every block between two roads, except what the painted town already covers
   const xs=[-220,...RX,220],zs=[1,40,80,124,168,212,256,300],quads=[];for(let a=0;a+1<xs.length;a++)for(let b=0;b+1<zs.length;b++){const x=xs[a],X=xs[a+1],z=zs[b],Z=zs[b+1];if(x>=-88&&X<=88&&Z<=80)continue;const u0=a?0:.5-0,u1=a+2<xs.length?1:.5;quads.push([x,z,X,Z,[a?0:0,0,u1===1?1:1,0,1,1,0,1]])}
   flat(quads.filter(q=>q[0]>=-176&&q[2]<=176&&q[3]<=256),tile,-.012);

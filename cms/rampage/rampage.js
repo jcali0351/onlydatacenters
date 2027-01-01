@@ -23,6 +23,7 @@ import {createPad} from "./gamepad.js";
 import {createMissions} from "./missions.js";
 import {RIVALS,createRivals} from "./rivals.js";
 import {createLook} from "./look.js";
+import {createSurfaces,roofKind} from "./surfaces.js";
 const $=id=>document.getElementById(id),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const TOUCH=matchMedia("(pointer:coarse)").matches||location.hash==="#touch",STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,6 +47,10 @@ const hemi=new THREE.HemisphereLight(0xbfd9f2,0x5d5a48,1.15);scene.add(hemi);
 const flash=new THREE.PointLight(0xffa040,0,38,1.6);scene.add(flash);
 // GAME-023C: light, air, glow and quality tiers. It wraps renderer.render; see look.js. Remove this line and its import to go back.
 const gfx=createLook({THREE,renderer,scene,cam,sun,hemi,touch:TOUCH,storage:(()=>{try{return localStorage}catch{return null}})()});gfx.menu();
+// GAME-MATERIALS-001: photographed surfaces for walls, roofs and ground; see surfaces.js. Without it (or on Low) the formulas below draw as before.
+// "Enhanced visuals" is off until the player ticks it in the menu, and is kept between visits. For review: ?enhanced=1 or 0; ?mood= turns it on.
+const ENHANCED=(q=>/[?&]enhanced=1\b/.test(q)||/[?&]mood=\w/.test(q)||!/[?&]enhanced=0\b/.test(q)&&store.get("enhanced")===1)(location.search); // kept as 1 ticked, 2 unticked
+const surf=createSurfaces({THREE,renderer,gfx,scene,sun,hemi,enabled:ENHANCED,lamps:()=>props.filter(p=>p.kind==="lamp"&&!p.down).map(p=>[p.x-1.1*Math.cos(p.ry),p.z+1.1*Math.sin(p.ry)])});
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener("resize",resize);resize();
 
@@ -85,10 +90,11 @@ else diffuseColor.rgb*=mix(.4,1.,smoothstep(0.,1.55,vP.y));`)
   .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nif(vK>3.5&&vK<4.5&&e>.09){roughnessFactor=.24;}if(vK>4.5&&vK<5.5){roughnessFactor=.5;}")
   .replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\nif(vK>4.5&&vK<5.5)metalnessFactor=.35;")
   .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=led*vec3(.1,.8,1.)*2.6;");
+  surf.chunk(s);
 };
 const dummy=new THREE.Object3D(),M4=new THREE.Matrix4(),ZERO=new THREE.Matrix4().makeScale(0,0,0),Q=new THREE.Quaternion(),E3=new THREE.Euler(),col=new THREE.Color();
 // rubble never fades out for the camera, only standing walls do
-const matBits=mat.clone(),noSee={value:new THREE.Vector4()};matBits.onBeforeCompile=s=>{mat.onBeforeCompile(s);s.uniforms.uSee=noSee};
+const matBits=mat.clone(),noSee={value:new THREE.Vector4()};matBits.onBeforeCompile=s=>{mat.onBeforeCompile(s);s.uniforms.uSee=noSee};surf.attach(mat,matBits);
 function chunkMesh(n,m0=mat,shape){
   const g=shape||new THREE.BoxGeometry(1,1,1);
   g.setAttribute("aOrig",new THREE.InstancedBufferAttribute(new Float32Array(n*3),3));g.setAttribute("aSize",new THREE.InstancedBufferAttribute(new Float32Array(n*4),4));
@@ -249,7 +255,7 @@ function pieceMesh(c,parts=1){const m=c.mark,g=m.mesh.geometry,P=g.attributes.po
   return out.filter(o=>o.p.length>8).map(o=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(o.p,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(o.q,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(o.u,2));g.computeBoundingBox();const b=g.boundingBox,mid=b.getCenter(V()),size=b.getSize(V());g.translate(-mid.x,-mid.y,-mid.z);const h=new THREE.Mesh(g,torn(m.mesh.material));h.position.set(c.x+mid.x,c.y+mid.y,c.z+mid.z);h.castShadow=!TOUCH;return[h,g,Math.min(size.x,size.y,size.z)*.35+.14]})}
 const TOTAL=S.reduce((n,s)=>n+s.value,0);
 const statics=chunkMesh(C.length);
-function paint(mesh,i,c,sx,sy,sz){mesh.setColorAt(i,col.set(c.color));mesh.geometry.attributes.aOrig.setXYZ(i,c.x,c.y,c.z);mesh.geometry.attributes.aSize.setXYZW(i,sx,sy,sz,c.kind)}
+function paint(mesh,i,c,sx,sy,sz){mesh.setColorAt(i,col.set(c.color));mesh.geometry.attributes.aOrig.setXYZ(i,c.x,c.y,c.z);mesh.geometry.attributes.aSize.setXYZW(i,sx,sy,sz,roofKind(c.kind,c.rx,c.rz))}
 function place(i){const c=C[i];if(c.mark?.mesh){showPiece(c,true);statics.setMatrixAt(i,ZERO);return}dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(c.rx,0,c.rz);dummy.scale.set(c.sx,c.sy,c.sz);dummy.updateMatrix();statics.setMatrixAt(i,dummy.matrix)}
 C.forEach((c,i)=>{place(i);paint(statics,i,c,c.sx,c.sy,c.sz)});
 const CELL=2.5,NC=Math.ceil((X1-X0+30)/CELL),NR=Math.ceil((Z1-Z0+40)/CELL),grid=Array.from({length:NC*NR},()=>[]),gi=v=>clamp(Math.floor((v-X0+15)/CELL),0,NC-1),gk=v=>clamp(Math.floor((v-Z0+25)/CELL),0,NR-1);
@@ -260,7 +266,7 @@ function near(x,z,r,fn){stampN++;for(let a=gi(x-r);a<=gi(x+r);a++)for(let b=gk(z
 // ground: one painted texture, using the campaign's grass and asphalt photographs
 const gc=document.createElement("canvas");gc.width=gc.height=TOUCH?2048:4096;const gx=gc.getContext("2d"),GS=gc.width/200,gp=v=>(v+100)*GS;
 const gtex=new THREE.CanvasTexture(gc);gtex.colorSpace=THREE.SRGBColorSpace;gtex.anisotropy=8;
-function paintGround(grass,asphalt){
+function paintGround(grass,asphalt,again=false){ // again: repaint the picture only (GAME-MATERIALS-001 repaints it in flat colours as a plan for surfaces.js)
   const fill=(img,size,c)=>{if(!img){gx.fillStyle=c;return}const t=document.createElement("canvas");t.width=t.height=Math.max(8,size*GS|0);t.getContext("2d").drawImage(img,0,0,t.width,t.height);gx.fillStyle=gx.createPattern(t,"repeat")};
   const rect=(x,z,w,d)=>gx.fillRect(gp(x-w/2),gp(z-d/2),w*GS,d*GS);
   fill(grass,7,"#5f7d3c");rect(0,0,200,200);
@@ -295,7 +301,9 @@ function paintGround(grass,asphalt){
   for(const z of hz)for(let i=1;i<5;i++)edge(i*44-110,z,false,31.34);
   for(const x of vx)for(let i=1;i<hz.length;i++)edge(x,(hz[i-1]+hz[i])/2,true,hz[i]-hz[i-1]-12.66);
   gx.globalAlpha=.34;gx.fillStyle="#222d36";
-  hz.forEach(z=>rect(0,z,z>0?200:196,8.36));vx.forEach(x=>rect(x,30.5,8.36,139));for(const x of vx)edge(x,96,true,20);for(const s of[-1,1])for(const z of hz)if(z>0)edge(s*97.2,z,false,5.6);
+  if(asphalt){hz.forEach(z=>rect(0,z,z>0?200:196,8.36));vx.forEach(x=>rect(x,30.5,8.36,139))}
+  else{gx.beginPath();hz.forEach(z=>{const w=z>0?200:196;gx.rect(gp(-w/2),gp(z-4.18),w*GS,8.36*GS)});vx.forEach(x=>gx.rect(gp(x-4.18),gp(-39),8.36*GS,139*GS));gx.fill()} // as a plan: one shape, so a crossing is not shaded twice
+  for(const x of vx)edge(x,96,true,20);for(const s of[-1,1])for(const z of hz)if(z>0)edge(s*97.2,z,false,5.6);
   gx.globalAlpha=1;
   for(const s of S)if(["house","shop","hall","civic"].includes(s.type)){
     const slabs=s.ids.map(i=>C[i]).filter(c=>c.sy<=.61&&c.y<=.3&&c.kind===K.concrete);
@@ -306,7 +314,7 @@ function paintGround(grass,asphalt){
     for(let j=0;j<7;j++)rect((x0+x1)/2,(z0+z1)/2,x1-x0+j*.24,z1-z0+j*.24);
   }
 
-  gtex.needsUpdate=true;outland(grass,asphalt,fill,rect);
+  gtex.needsUpdate=true;if(again)outland.again?.(grass,asphalt);else outland(grass,asphalt,fill,rect);
 }
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:gtex,roughness:.95}));ground.material.onBeforeCompile=s=>{
   s.vertexShader="varying vec2 asphalt;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nasphalt=position.xz;");
@@ -318,17 +326,24 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2)
     float aa=1.-smoothstep(.015,.07,length(fwidth(asphalt)));
     diffuseColor.rgb*=.86+.35*grit*aa;
   `);
-};ground.receiveShadow=true;scene.add(ground);
+  surf.ground(s,200,gc.width/200);
+};surf.attach(ground.material);ground.receiveShadow=true;scene.add(ground);
 // The rest of the map shares one picture of a street block, drawn from road center to road center, so it stays sharp everywhere.
 function outland(grass,asphalt){
   const N=TOUCH?1024:2048,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),M=44,k=N/M,box=(x,z,w,d,f)=>{g.fillStyle=f;g.fillRect((x-w/2)*k,(z-d/2)*k,w*k,d*k)};
   const pat=(img,size,f)=>{if(!img)return f;const t=document.createElement("canvas"),q=N/Math.round(M/size);t.width=t.height=Math.round(q);t.getContext("2d").drawImage(img,0,0,t.width,t.height);return g.createPattern(t,"repeat")};
+  const block=(grass,asphalt)=>{ // GAME-MATERIALS-001: painted again in flat colours as a plan when surfaces.js takes over
   const pg=pat(grass,7.3,"#5f7d3c"),pa=pat(asphalt,5.5,"#4b4d50");box(22,22,44,44,pg);for(let i=0;i<60;i++){g.globalAlpha=R(.04,.13);g.fillStyle="#35581f";g.beginPath();g.arc(R(N),R(N),R(1,5)*k,0,7);g.fill()}g.globalAlpha=1;
-  for(const e of[0,44]){box(e,22,12.6,44,"#999587");box(22,e,44,12.6,"#999587")}for(const e of[0,44]){box(e,22,8.6,44,pa);box(22,e,44,8.6,pa)}g.globalAlpha=.34;for(const e of[0,44]){box(e,22,8.36,44,"#222d36");box(22,e,44,8.36,"#222d36")}g.globalAlpha=1;
+  for(const e of[0,44]){box(e,22,12.6,44,"#999587");box(22,e,44,12.6,"#999587")}for(const e of[0,44]){box(e,22,8.6,44,pa);box(22,e,44,8.6,pa)}g.globalAlpha=.34;if(asphalt)for(const e of[0,44]){box(e,22,8.36,44,"#222d36");box(22,e,44,8.36,"#222d36")}else{g.fillStyle="#222d36";g.beginPath();for(const e of[0,44]){g.rect((e-4.18)*k,0,8.36*k,N);g.rect(0,(e-4.18)*k,N,8.36*k)}g.fill()}g.globalAlpha=1;
   for(const e of[0,44])for(const s of[-1,1])for(const v of[0,1]){const L=(a,o,l,w,f)=>v?box(e+s*o,a,w,l,f):box(a,e+s*o,l,w,f);L(22,4.19,31.3,.28,"rgba(21,28,31,.46)");L(22,4.39,31.3,.16,"#ccc3ae");L(22,6.21,31.3,.14,"#888578");for(let i=6.4;i<38;i+=1.74){L(i,5.31,.05,1.91,"rgba(18,22,25,.54)");L(i+.08,5.31,.06,1.91,"rgba(255,247,222,.4)")}}
   for(let i=8;i<37;i+=4)for(const e of[0,44]){box(i+1,e,2,.16,"#e9c23c");box(e,i+1,.16,2,"#e9c23c")}for(const e of[0,44])for(const f of[0,44])for(let i=-3;i<=3;i++)for(const s of[-1,1]){box(e+i*1.1,f+s*5.4,.55,1.5,"#efefe8");box(e+s*5.4,f+i*1.1,1.5,.55,"#efefe8")}
+  };block(grass,asphalt);
   const tex=q=>{const t=new THREE.CanvasTexture(q);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t},flat=(quads,mat,y)=>{const P=[],U=[],I=[];quads.forEach(([a,b,x,z,u,v],i)=>{P.push(a,0,b,x,0,b,x,0,z,a,0,z);U.push(...(u?u:[0,0,1,0,1,1,0,1]).map((n,j)=>j%2?1-n:n));const o=i*4;I.push(o,o+2,o+1,o,o+3,o+2)});const f=new THREE.BufferGeometry();f.setAttribute("position",new THREE.Float32BufferAttribute(P,3));f.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));f.setIndex(I);f.computeVertexNormals();const m=new THREE.Mesh(f,mat);m.position.y=y;m.receiveShadow=true;m.renderOrder=2;scene.add(m);return m};
-  const lawn=new THREE.MeshStandardMaterial({map:(()=>{const t=document.createElement("canvas");t.width=t.height=512;const q=t.getContext("2d");if(grass)q.drawImage(grass,0,0,512,512);else{q.fillStyle="#5f7d3c";q.fillRect(0,0,512,512)}const w=tex(t);w.wrapS=w.wrapT=THREE.RepeatWrapping;return w})(),roughness:1,envMapIntensity:.48}),tile=new THREE.MeshStandardMaterial({map:tex(c),roughness:.95,envMapIntensity:.48});
+  const lc=document.createElement("canvas");lc.width=lc.height=512;const field=grass=>{const q=lc.getContext("2d");if(grass)q.drawImage(grass,0,0,512,512);else{q.fillStyle="#5f7d3c";q.fillRect(0,0,512,512)}};field(grass);
+  const lt=tex(lc);lt.wrapS=lt.wrapT=THREE.RepeatWrapping;
+  const lawn=new THREE.MeshStandardMaterial({map:lt,roughness:1,envMapIntensity:.48}),tile=new THREE.MeshStandardMaterial({map:tex(c),roughness:.95,envMapIntensity:.48});
+  surf.plan(lawn,7,512/7);surf.plan(tile,M,k);
+  outland.again=(grass,asphalt)=>{block(grass,asphalt);field(grass);tile.map.needsUpdate=lt.needsUpdate=true};
   // streets: every block between two roads, except what the painted town already covers
   const xs=[-220,...RX,220],zs=[1,40,80,124,168,212,256,300],quads=[];for(let a=0;a+1<xs.length;a++)for(let b=0;b+1<zs.length;b++){const x=xs[a],X=xs[a+1],z=zs[b],Z=zs[b+1];if(x>=-88&&X<=88&&Z<=80)continue;const u0=a?0:.5-0,u1=a+2<xs.length?1:.5;quads.push([x,z,X,Z,[a?0:0,0,u1===1?1:1,0,1,1,0,1]])}
   flat(quads.filter(q=>q[0]>=-176&&q[2]<=176&&q[3]<=256),tile,-.012);
@@ -375,6 +390,7 @@ function valley(){
       #include <opaque_fragment>
     `);
   };
+  surf.dim(material,.1);
   {const m=new THREE.Mesh(geo,material);m.position.z=96;scene.add(m)}
   // Silhouette of a fir, with individually tapered and irregular whorls.
   const paper=document.createElement("canvas");paper.width=192;paper.height=384;
@@ -1181,6 +1197,24 @@ function bests(){const a=store.get("demo"),b=store.get("guard");$("bdemo").textC
 $("newSite").onclick=()=>{const b=$("newSite");if(b.dataset.sure){delete b.dataset.sure;if(!camp.wipe()){b.textContent="Could not reset site";return}if(mode==="camp")mode="";paused=false;$("resume")?.remove();bests()}else{b.dataset.sure=1;b.textContent="Press again to clear the saved site"}};
 $("pause").onclick=pause;document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=true;b.onclick=()=>{$("resume")?.remove();paused=false;start(b.dataset.mode)}});
 $("oShake").onchange=e=>opt.shake=e.target.checked;$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0);voiceSync({opted:opt.sound,volume:opt.vol})};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol);voiceSync({volume:opt.vol})};$("oLook").oninput=e=>opt.look=+e.target.value;
+// GAME-MATERIALS-001: "Enhanced visuals" (photographed materials, rooms behind the windows) is the player's choice: off until ticked, kept
+// between visits. Once ticked, the mode buttons wait at the main menu while the layers (13.6 MB) load, switch on and have their shaders
+// built, so none of that lands in a game. A slow download stops holding them after LIMIT: the game starts with the standard look and the
+// layers switch on the next time the main menu is up. Unticked, none of this runs and the game is the one it was.
+const enh=(()=>{const lab=document.createElement("label"),box=document.createElement("input"),txt=document.createTextNode(" Enhanced visuals"),LIMIT=45000,PREP=20000;let open=false,until=0,timer=0,warming=0;
+  box.type="checkbox";box.id="oEnh";box.checked=ENHANCED;lab.append(box,txt);$("oPad").before(lab);
+  // due: something is still to do before a game can start with the layers (fetch, switch on, draw a frame, draw everyone once more).
+  const due=i=>i.wanted&&!i.failed&&(i.loading||!i.settled||warming>0),holds=i=>open&&due(i)&&!run&&!paused&&performance.now()<until;
+  function show(){clearTimeout(timer);if(!open)return;const i=surf.info(),d=due(i),hold=holds(i),going=!i.enabled&&i.on;
+    if(!run){txt.textContent=" Enhanced visuals"+(i.enabled&&!i.wanted&&!i.on?" (needs Medium graphics or higher)":"");document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=hold);
+      $("load").textContent=hold?(i.loading&&!i.waiting?"Loading enhanced visuals… "+Math.round(i.progress*100)+"%":"Preparing enhanced visuals…"):i.enabled&&i.failed?"Enhanced visuals did not load. The standard look is in use."
+        :d?(paused?"Enhanced visuals "+(i.on?"update":"switch on")+" after this game.":"Enhanced visuals are still loading. You can play now; they switch on at this menu.")
+        :going?"Enhanced visuals switch off after this game.":""}
+    if(d||going)timer=setTimeout(show,run?1000:200)}
+  async function rewarm(){warming++;until=Math.max(until,performance.now()+PREP);show();
+    try{const t=performance.now();while(!scenery.done&&performance.now()-t<PREP)await new Promise(q=>setTimeout(q,100));await warm()}catch(e){console.error(e)}finally{warming--;show()}}
+  const again=()=>{until=performance.now()+LIMIT;show()};box.onchange=()=>{store.set("enhanced",box.checked?1:2);surf.enable(box.checked);again()};gfx.onChange(again);
+  return{open(){open=true;again()},show,rewarm,get holding(){return holds(surf.info())}}})();
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // A light that comes on when you are under a roof, so rooms are never a black box.
@@ -1235,7 +1269,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);renderer.render(scene,cam)}
 }
 
 
@@ -1319,6 +1353,7 @@ function townSkin(kit){
       `)
       .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nif(surface>.5&&surface<1.5)roughnessFactor=.16;")
       .replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\nif(surface>.5&&surface<1.5)metalnessFactor=.44;");
+    surf.fitting(shader);
   };
   function addShape(name,g,kind=2){
     const n=g.attributes.position.count;
@@ -1332,6 +1367,7 @@ function townSkin(kit){
     // Beside a door there is no room for shutters, so keep the frame alone.
     if(/^Plain/.test(name)){g=f.g.clone();const at=f.g.index.array,x=f.g.attributes.position,keep=[];for(let i=0;i<at.length;i+=3)if([0,1,2].every(q=>{const n=at[i+q],w=Math.abs(x.getX(n));return w<.3||w<.36&&Math.abs(x.getY(n))>.4}))keep.push(at[i],at[i+1],at[i+2]);g.setIndex(keep)}
     addShape(name,g,0)}
+  surf.attach(finish,...Object.values(skins));
   // Profile in depth / height, extruded along the span. Local +Z faces the street.
   function profile(name,outline){
     const shape=new THREE.Shape(outline.map(([z,y])=>new THREE.Vector2(-z,y)));
@@ -1708,10 +1744,11 @@ function board(){return boards??=sheet(true)}
 function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s=>{s.uniforms.ink={value:signs};s.vertexShader="varying vec3 sl;varying float cell;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nsl=position;cell=mod(who+${first}.,${SIGNS.length}.);`);s.fragmentShader="varying vec3 sl;varying float cell;uniform sampler2D ink;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\nvec2 st=(sl.xy-vec2(0.,${y}))/vec2(.45,.27)+.5;if(sl.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){float cn=floor(cell+.5);vec4 p=texture2D(ink,vec2((mod(cn,${SC}.)+st.x)/${SC}.,1.-(floor(cn/${SC}.)+1.-st.y)/${SR}.));diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}`)};m.customProgramCacheKey=()=>"sign"+y+first;return m}
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
 (async()=>{
-  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);
+  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>{paintGround(on?null:grass,on?null:asphalt,true);enh.show();if(on&&!TOUCH)enh.rewarm()}); // layers come on behind the menu; everyone is then drawn once more there, so the new shaders are built before play needs them
+  {const m=new URLSearchParams(location.search).get("mood")||"";if(m)surf.mood(/wet/.test(m)?1:0,/night/.test(m)?1:0)} // for review: ?mood=wet, night or night-wet
   await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
-  {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7})}
+  {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7});surf.glow(propMesh.lamp.material)}
   drawTown=townSkin(gltf["town-facades"]);
   new RGBELoader().loadAsync("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer);scene.environment=p.fromEquirectangular(t).texture;hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
   const d=gltf["lite-crawler"].scene;d.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});d.scale.setScalar(1.12);dozer.node.add(d);
@@ -1721,7 +1758,7 @@ function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>
   for(const k of["sprinter","overlord","tank"])gltf[k].scene.traverse(o=>{if(!o.isMesh||!o.material.map)return;if(k==="tank"){o.material.metalness=.35;o.material.envMapIntensity=.8}else o.material.envMapIntensity=1.6;o.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.09,.04)*smoothstep(.12,.45,diffuseColor.r-max(diffuseColor.g,diffuseColor.b))*2.4;")}});
   for(const g of guns)if(gltf[g.file]){g.node=arms.place(g,gltf[g.file].scene.clone());hand.add(g.node)}hand.visible=false;
   for(const t in MANY)if(!HUMAN[t]?.bodies&&!/^bot-/.test(BOT[t]||""))for(let i=0;i<(t==="raider"?Math.ceil(MANY[t]/2):MANY[t]);i++)newFoe(t);
-  stepFolk(.016,0);$("load").textContent="";document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=false);document.body.dataset.ready="1";
+  stepFolk(.016,0);$("load").textContent="";document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=false);document.body.dataset.ready="1";enh.open();
 })().catch(e=>{$("load").textContent="The game files didn't load. Reload the page to try again.";console.error(e)});
 requestAnimationFrame(frame);
 
@@ -1826,6 +1863,7 @@ async function plantTrees(){
         .replace("#include <normal_fragment_begin>","vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;")
         .replace("#include <emissivemap_fragment>","totalEmissiveRadiance+=diffuseColor.rgb*vec3(.34,.42,.52);");
     };
+    surf.dim(lm,.3);
     near.material.envMapIntensity=far.material.envMapIntensity=.48;
     const mk=(m,mat,shade)=>{const i=new THREE.InstancedMesh(m.geometry,mat,list.length);i.count=0;i.frustumCulled=false;i.castShadow=shade&&!TOUCH;i.receiveShadow=true;const lead=m.userData.lead||Infinity;i.onBeforeShadow=()=>{i.count=i.userData.cast;m.geometry.setDrawRange(0,lead)};i.onBeforeRender=()=>{i.count=i.userData.seen;m.geometry.setDrawRange(0,Infinity)};scene.add(i);return i};
     grove.sets.push({list,size:k,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true),
@@ -2015,4 +2053,4 @@ function overFoe(){cam.getWorldDirection(wd);for(const f of foes)if(f.on&&!f.dea
 missions=createMissions({THREE,scene,touch:TOUCH,still:STILL,man,cam,$,load:u=>L.loadAsync(u),camp,gear,xp,say:t=>say(t),sound,puff,toast,money:n=>money(n),label,who,driving:()=>driving,running:()=>run,pad:()=>pad,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},reward:(x,z,l)=>loot.spill(x,z,l),
   using:()=>!driving&&!!(keys.KeyX||keys.tUse),sync(){if(camp.state.on)camp.store()},hold(){freeze();$("touch").hidden=$("pause").hidden=true},go(){resume()}});camp.story=missions;
 $("mBoard").onclick=()=>{if(run&&mode==="camp")missions.open()};{const b=$("tUse");b.addEventListener("pointerdown",e=>{keys.tUse=true;b.setPointerCapture(e.pointerId)});for(const q of["pointerup","pointercancel"])b.addEventListener(q,()=>keys.tUse=false)}
-window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx};
+window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx,surf};

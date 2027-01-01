@@ -1,0 +1,596 @@
+{
+ "about": "Written by tools/td_textures.py build. Hashes of the game's surface layers and of the originals they came from.",
+ "size": 1024,
+ "layers": {
+  "asphalt": {
+   "index": 0,
+   "tile_m": [
+    3.0,
+    3.0
+   ],
+   "from": {
+    "asset": "asphalt_02",
+    "page": "https://polyhaven.com/a/asphalt_02",
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "asphalt_02_diff_2k.jpg",
+      "bytes": 3075676,
+      "md5": "336af399fd98a39ab986d8b3bf73b4ff",
+      "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c"
+     },
+     "nor_gl": {
+      "file": "asphalt_02_nor_gl_2k.jpg",
+      "bytes": 4943950,
+      "md5": "77ebd1cc0b020ccaa1c6b58f103d1f75",
+      "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21"
+     },
+     "arm": {
+      "file": "asphalt_02_arm_2k.jpg",
+      "bytes": 1299186,
+      "md5": "152c0fb79ad6f33040b79779fea98664",
+      "sha256": "ed70e88640e4ed51cf1c3e57cb20db26983599b20b867c2526439e3a2c849fea"
+     },
+     "disp": {
+      "file": "asphalt_02_disp_2k.jpg",
+      "bytes": 1131595,
+      "md5": "d5f850f6c2d283be7482db3b0458a2af",
+      "sha256": "943f254ed5e1504131547b35afe3798771cdda33842b7fdc6c0288b8312a44b0"
+     }
+    }
+   },
+   "files": {
+    "surf-asphalt-c.jpg": {
+     "bytes": 421285,
+     "sha256": "317372959df5307b80359a79a0288450b291d3c12c794908a6e69bb9cdbcd3f1"
+    },
+    "surf-asphalt-n.jpg": {
+     "bytes": 1003167,
+     "sha256": "07dea7934c79bfa5faace8d1076e3f24fbdaecba88be0f5fb5199ae705fe3caa"
+    },
+    "surf-asphalt-h.jpg": {
+     "bytes": 304258,
+     "sha256": "cb25ae7f0b0ec062ba9b073d4e3beab30e920cdbd560b74607b7c28dbaa7499d"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 45% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+  },
+  "concrete": {
+   "index": 1,
+   "tile_m": [
+    3.0,
+    3.0
+   ],
+   "from": {
+    "asset": "concrete_floor_worn_001",
+    "page": "https://polyhaven.com/a/concrete_floor_worn_001",
+    "authors": [
+     "Dimitrios Savva",
+     "Rico Cilliers"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "concrete_floor_worn_001_diff_2k.jpg",
+      "bytes": 482906,
+      "md5": "6a3645f19f2ac4b7f60f43419c5d09ec",
+      "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4"
+     },
+     "nor_gl": {
+      "file": "concrete_floor_worn_001_nor_gl_2k.jpg",
+      "bytes": 870609,
+      "md5": "210fbc9fe40492177e79fdb4afda268e",
+      "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef"
+     },
+     "arm": {
+      "file": "concrete_floor_worn_001_arm_2k.jpg",
+      "bytes": 649883,
+      "md5": "ed519bf68bcf8581447a9d3fbc1e8c45",
+      "sha256": "f239a75b8b816ceb85058933b6115e0fcd92e4709e9210e2b4f834f47d9fa7c6"
+     },
+     "disp": {
+      "file": "concrete_floor_worn_001_disp_2k.jpg",
+      "bytes": 666150,
+      "md5": "6e46161e741bf9a18e8f96d1def46f03",
+      "sha256": "793a833047c28b17344ca7543c32de39fb5d86d17e33ab380cf8639040d3a637"
+     }
+    }
+   },
+   "files": {
+    "surf-concrete-c.jpg": {
+     "bytes": 113514,
+     "sha256": "355aebf034d75146437dadfcc407fc77396ad493565d2f01f29f214646f01bb8"
+    },
+    "surf-concrete-n.jpg": {
+     "bytes": 285102,
+     "sha256": "1cacf4ed22ef85ecfb586957c4ac0b856d8d561354352789ee38c19d1dc5647b"
+    },
+    "surf-concrete-h.jpg": {
+     "bytes": 424985,
+     "sha256": "c721f5dd61c20a33d7733b7449f57892c65150b982aec952c616a73915e7116b"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 40% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+  },
+  "brick": {
+   "index": 2,
+   "tile_m": [
+    1.25,
+    1.25
+   ],
+   "from": {
+    "asset": "red_brick_03",
+    "page": "https://polyhaven.com/a/red_brick_03",
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "red_brick_03_diff_2k.jpg",
+      "bytes": 2969950,
+      "md5": "df521ebe6c4eb72c3329832acfecd95d",
+      "sha256": "c37ef11bb94a533d1c758c5c7d7199264e90f19b23946766c7c59aa189c11ff6"
+     },
+     "nor_gl": {
+      "file": "red_brick_03_nor_gl_2k.jpg",
+      "bytes": 3684630,
+      "md5": "fd2d01b5e0f4de51ca4d7c2b4bcbc22c",
+      "sha256": "3bcb8714c450369915a9608a9e5318433a5e5df932184519bdbfd993dec16a9f"
+     },
+     "arm": {
+      "file": "red_brick_03_arm_2k.jpg",
+      "bytes": 697262,
+      "md5": "9a627cb7b5f7e174f6a687b35ac10f0d",
+      "sha256": "8866779a31fdda349433ed749b299bf0b4bb7c56b1ca12637ca3d17642a07982"
+     },
+     "disp": {
+      "file": "red_brick_03_disp_2k.jpg",
+      "bytes": 595929,
+      "md5": "6a451cd31000fbb8786c4538d562d0bd",
+      "sha256": "f48b733ec52e43ef35fd9285a9fd4592356cf25ec86e29d711a0ad33ef3dfc7a"
+     }
+    }
+   },
+   "files": {
+    "surf-brick-c.jpg": {
+     "bytes": 335176,
+     "sha256": "94a35d7f484d6060dee12925cb0f206297851ce62247ef90535385d7cd40853e"
+    },
+    "surf-brick-n.jpg": {
+     "bytes": 729179,
+     "sha256": "8ea078ce42ce941fbf4883797b16395aa1dcc2f18022bba932a817cf9caf314e"
+    },
+    "surf-brick-h.jpg": {
+     "bytes": 130827,
+     "sha256": "36ea5ff0411e59c228ec002281f6e4a69e5aa71ed0b8f8e00bba5ab942b279aa"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 50% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.25 times the photographed size."
+  },
+  "slate": {
+   "index": 3,
+   "tile_m": [
+    5.4,
+    5.036
+   ],
+   "from": {
+    "asset": "roof_slates_03",
+    "page": "https://polyhaven.com/a/roof_slates_03",
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "roof_slates_03_diff_2k.jpg",
+      "bytes": 2083015,
+      "md5": "ac4940aeb369dd8c8919d3233cb42023",
+      "sha256": "955eb467fc609e4509c2354f0b88755ffa137dac352b651efed95026f4a6aa5c"
+     },
+     "nor_gl": {
+      "file": "roof_slates_03_nor_gl_2k.jpg",
+      "bytes": 2741713,
+      "md5": "3d52d34312b0e44096ce0db7ad9ee3d2",
+      "sha256": "f797ad9756e6584736831cf07f79872440a6a4811c80f9bcedd3b20b05c7596d"
+     },
+     "arm": {
+      "file": "roof_slates_03_arm_2k.jpg",
+      "bytes": 3128318,
+      "md5": "bd5ccc76e0a5be82e53d7fb371128395",
+      "sha256": "d3bae518a1eb1473dc1d6636a5c9c9358e3869739de6d50453ddd9de18a98023"
+     },
+     "disp": {
+      "file": "roof_slates_03_disp_2k.jpg",
+      "bytes": 588742,
+      "md5": "1a2c1383a37d3fb927e9cad925e54224",
+      "sha256": "84e305c7d08f0de5b32de510377e01989197c4a0af22ba19a94a0b151c5075a0"
+     }
+    }
+   },
+   "files": {
+    "surf-slate-c.jpg": {
+     "bytes": 194395,
+     "sha256": "83e672d344042d8fc98a012cf8239c454c24f05e2083565a4783b4bda768e544"
+    },
+    "surf-slate-n.jpg": {
+     "bytes": 464886,
+     "sha256": "aaafd02c866da3fa641c4f0d1bbf66bfe8e1ed7c4c7a743b33e4db8dc1694b52"
+    },
+    "surf-slate-h.jpg": {
+     "bytes": 203487,
+     "sha256": "95ae7fe29c1985b885a6867f24de03f4c51d2e75916d2f9ee58175011e158ed8"
+    }
+   },
+   "steps": "2K JPEG originals, rows 136 to 2046 only, reduced to 1024 px. Colour: 50% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.8 times the photographed size."
+  },
+  "metal": {
+   "index": 4,
+   "tile_m": [
+    2.7,
+    2.7
+   ],
+   "from": {
+    "asset": "corrugated_iron_02",
+    "page": "https://polyhaven.com/a/corrugated_iron_02",
+    "authors": [
+     "Jenelle van Heerden",
+     "Sergej Majboroda"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "corrugated_iron_02_diff_2k.jpg",
+      "bytes": 2325335,
+      "md5": "88f0ec0310e41f408dd0092c8c53db58",
+      "sha256": "1bd2b9900e066d7e6cbacc5093aa4204db71c1bbe13b42a3d8ad23d04fa8075a"
+     },
+     "nor_gl": {
+      "file": "corrugated_iron_02_nor_gl_2k.jpg",
+      "bytes": 2178443,
+      "md5": "7ce1e415161ddffdf06fb1f9a80bae5c",
+      "sha256": "a7972360f64fb44beee57750b0ad6bee1f3b64268cd9f649b5e92e1de4de0632"
+     },
+     "arm": {
+      "file": "corrugated_iron_02_arm_2k.jpg",
+      "bytes": 4037544,
+      "md5": "290894c6b9198558707e9ca713010f02",
+      "sha256": "80ae7f8b9ff7521898049cb79b7cfb82a0bb95bf0cba312ffe1d0e5760f45dcb"
+     },
+     "disp": {
+      "file": "corrugated_iron_02_disp_2k.jpg",
+      "bytes": 821702,
+      "md5": "fa00e4c5677dd541fb614efe07eb6399",
+      "sha256": "9cb37271014c8f02dc8a06917b2f78ed3ee29a62ca4d571ab1914b19e6e59502"
+     }
+    }
+   },
+   "files": {
+    "surf-metal-c.jpg": {
+     "bytes": 129034,
+     "sha256": "2e3496a63d2077c11fac1c1a2f986f7d87a22ac3cdee8d79c4e863b2d5c5ad59"
+    },
+    "surf-metal-n.jpg": {
+     "bytes": 357825,
+     "sha256": "0223233ea562129988eb7c83200963fc6732ac492d96f94e27d516c868ca5d60"
+    },
+    "surf-metal-h.jpg": {
+     "bytes": 111420,
+     "sha256": "7be0977c1dbdd110f7e0d5b8f190b24a8efff1b4bfe8eba13c9efc15199d18c5"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 40% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+  },
+  "plaster": {
+   "index": 5,
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "from": {
+    "asset": "white_plaster_02",
+    "page": "https://polyhaven.com/a/white_plaster_02",
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "white_plaster_02_diff_2k.jpg",
+      "bytes": 2568315,
+      "md5": "35f9c96c16aa0d934da7884b232f6d07",
+      "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e"
+     },
+     "nor_gl": {
+      "file": "white_plaster_02_nor_gl_2k.jpg",
+      "bytes": 3379814,
+      "md5": "a9fa643c4a200686ad89598b545b2adc",
+      "sha256": "083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9"
+     },
+     "arm": {
+      "file": "white_plaster_02_arm_2k.jpg",
+      "bytes": 894383,
+      "md5": "8037fca09e797a6664834a00adbe05aa",
+      "sha256": "acdb65bfabb3613812bdad9156021400e518bdf4998c011921ce43695a5e24d4"
+     },
+     "disp": {
+      "file": "white_plaster_02_disp_2k.jpg",
+      "bytes": 1007108,
+      "md5": "4078dba6ea1f4df9602d28e243e5ab21",
+      "sha256": "7a477010377e267bbf3c650037f0659c9b5b0c7860f8056e0145600145ef66fc"
+     }
+    }
+   },
+   "files": {
+    "surf-plaster-c.jpg": {
+     "bytes": 314251,
+     "sha256": "e875b55e3f75f8e12f1c9ca15b12cb6ae6d5d7a53e0aefcc2bcb56429359e062"
+    },
+    "surf-plaster-n.jpg": {
+     "bytes": 562013,
+     "sha256": "878358f13bfa551b17e64cd57bdb75d30e031db914f310dab5bcd865223f2a26"
+    },
+    "surf-plaster-h.jpg": {
+     "bytes": 223991,
+     "sha256": "f91bcc529858b7d2d039d75034377f7b0d59680652ab2fc683d27303789a656f"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 30% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 2.0 times the photographed size."
+  },
+  "lawn": {
+   "index": 6,
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "from": {
+    "asset": "leafy_grass",
+    "page": "https://polyhaven.com/a/leafy_grass",
+    "authors": [
+     "Charlotte Baglioni"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "leafy_grass_diff_2k.jpg",
+      "bytes": 4766204,
+      "md5": "8014f4dace676a62ed71b3dd76119dae",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+     },
+     "nor_gl": {
+      "file": "leafy_grass_nor_gl_2k.jpg",
+      "bytes": 6047262,
+      "md5": "ea5e91abe01dc5e5d7028c68c3bc9194",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+     },
+     "arm": {
+      "file": "leafy_grass_arm_2k.jpg",
+      "bytes": 4116600,
+      "md5": "64f2eb364e806301df19edc7a67d65bb",
+      "sha256": "70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e"
+     },
+     "disp": {
+      "file": "leafy_grass_disp_2k.jpg",
+      "bytes": 2545281,
+      "md5": "9c0a5f6c375be590bda0c28e2c1dfa2a",
+      "sha256": "de34be0f135a3c92fe6e55cca9501a4cc40e02e84de9cc4c7fefded1da5bd3f3"
+     }
+    }
+   },
+   "files": {
+    "surf-lawn-c.jpg": {
+     "bytes": 334147,
+     "sha256": "1e8cc128bd5babd83a6a7e0da72bcea4bd1fb0488be2e780c2d7f84c1002ff9f"
+    },
+    "surf-lawn-n.jpg": {
+     "bytes": 1297130,
+     "sha256": "401a2c2911db02ee5adf42f82bed0dc14b499eda5767b6dbcf308746870aa0b8"
+    },
+    "surf-lawn-h.jpg": {
+     "bytes": 429701,
+     "sha256": "d537e1e9a2140631f58f6ef87d02b7b9a76c71db58a1b8c312c39d68d0017ba1"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 35% of the ambient occlusion folded in, then pulled 85% toward lawn green at the same brightness and multiplied by 0.7, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+  },
+  "turf": {
+   "index": 7,
+   "tile_m": [
+    2.51,
+    2.51
+   ],
+   "from": {
+    "asset": "grass_ground",
+    "page": "https://polyhaven.com/a/grass_ground",
+    "authors": [
+     "Charlotte Baglioni"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "grass_ground_diff_2k.jpg",
+      "bytes": 3787330,
+      "md5": "fd97f2402677e6686b2d9159fc3a4256",
+      "sha256": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258"
+     },
+     "nor_gl": {
+      "file": "grass_ground_nor_gl_2k.jpg",
+      "bytes": 5968024,
+      "md5": "c8b2dd95f09868c4aacb91f62c673344",
+      "sha256": "effa95c06af273c974476d9a74a234668a1c9292f60fffb4fa40348d638ee7f3"
+     },
+     "arm": {
+      "file": "grass_ground_arm_2k.jpg",
+      "bytes": 3850286,
+      "md5": "75b34cc0f86f6b7ccd7f41898963ad15",
+      "sha256": "79554d3cb2c1cbf4351960e16bc6bba004fa3112d256ff1b500ac994694b5673"
+     },
+     "disp": {
+      "file": "grass_ground_disp_2k.jpg",
+      "bytes": 2667246,
+      "md5": "4e924088734d7e63ad0badeb821b184d",
+      "sha256": "7871dd774df740647f16341196f60b6680c69f8073046ae9129f4a319685f2db"
+     }
+    }
+   },
+   "files": {
+    "surf-turf-c.jpg": {
+     "bytes": 238983,
+     "sha256": "64706a618ddbd8858b5acc81196403bb128fa8b9cda48f49c5c6214659dcd907"
+    },
+    "surf-turf-n.jpg": {
+     "bytes": 1159760,
+     "sha256": "6e2f7ff8d1532731e6eb28b73f1263ee02d550ce0cf63cdb21106b3e080bc5cc"
+    },
+    "surf-turf-h.jpg": {
+     "bytes": 437434,
+     "sha256": "098b998ffc02fa78727d99086c3ffc555b504ea126d882666066900553deec39"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 35% of the ambient occlusion folded in, then pulled 60% toward lawn green at the same brightness and multiplied by 1.0, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+  },
+  "soil": {
+   "index": 8,
+   "tile_m": [
+    1.95,
+    1.95
+   ],
+   "from": {
+    "asset": "brown_mud_03",
+    "page": "https://polyhaven.com/a/brown_mud_03",
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "brown_mud_03_diff_2k.jpg",
+      "bytes": 2133326,
+      "md5": "c3eabb7f0e13ef63091d632c03228163",
+      "sha256": "57a87dae26769677578ab53b8829fe9b1e4dfec1ae1726f2942ce99fc73f400b"
+     },
+     "nor_gl": {
+      "file": "brown_mud_03_nor_gl_2k.jpg",
+      "bytes": 3728131,
+      "md5": "dc36255da382749c33eba9288b1cab34",
+      "sha256": "4d9ea1c9321618dbde7bdb2287fae85b646e4bd7b27c294a3475096d30b33880"
+     },
+     "arm": {
+      "file": "brown_mud_03_arm_2k.jpg",
+      "bytes": 1074767,
+      "md5": "4e92d4c6b9766c4692317c8f6afa1a5e",
+      "sha256": "29dae9a0c85cb0b91bd8c9b878d184f36363472212bd6a02662f415627f06992"
+     },
+     "disp": {
+      "file": "brown_mud_03_disp_2k.jpg",
+      "bytes": 276662,
+      "md5": "16c32c178e70d043c4524a3383644197",
+      "sha256": "295bc090d6c436a84fa2e3402f37b8637ea5c6478b71f6fe892d237ab33cd2f4"
+     }
+    }
+   },
+   "files": {
+    "surf-soil-c.jpg": {
+     "bytes": 289492,
+     "sha256": "8445b4987d851f50fc63964011b3411be5f67e5d40805b4d642d0ee0b0f14a52"
+    },
+    "surf-soil-n.jpg": {
+     "bytes": 976701,
+     "sha256": "bddd2c45f24abbec776f9971c6fdf0ad6ffba6f7974a9a5f1ca2a621387595ba"
+    },
+    "surf-soil-h.jpg": {
+     "bytes": 130338,
+     "sha256": "3bce0f0d4ea5821d43bbd0917aaa5da432bccaf867945468118a9b669ff0db5a"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 40% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.5 times the photographed size."
+  },
+  "gravel": {
+   "index": 9,
+   "tile_m": [
+    2.0,
+    2.0
+   ],
+   "from": {
+    "asset": "gravel_floor_02",
+    "page": "https://polyhaven.com/a/gravel_floor_02",
+    "authors": [
+     "Dimitrios Savva",
+     "Jenelle van Heerden"
+    ],
+    "licence": "CC0 1.0 Universal",
+    "originals": {
+     "diff": {
+      "file": "gravel_floor_02_diff_2k.jpg",
+      "bytes": 4698557,
+      "md5": "db7865191e53523b2b9eabc85a7f73c3",
+      "sha256": "27c8953655dd2f289106106bb2c2c4845f77152bf1621b3d7091bd43b5083ffc"
+     },
+     "nor_gl": {
+      "file": "gravel_floor_02_nor_gl_2k.jpg",
+      "bytes": 5894173,
+      "md5": "6d1c9823f61e798fe15388e99668be7a",
+      "sha256": "90f2f22016142f5ad725f8fc5540d8c9ad347db233b7540e2ab33f25ba9298e4"
+     },
+     "arm": {
+      "file": "gravel_floor_02_arm_2k.jpg",
+      "bytes": 4204438,
+      "md5": "864559719eba2c5784390aae97f88233",
+      "sha256": "8c02781ee25054fc83303e45a4bc8e1b1fdf024a4a980dc93e071f27fc3bbe22"
+     },
+     "disp": {
+      "file": "gravel_floor_02_disp_2k.jpg",
+      "bytes": 2160182,
+      "md5": "3b1b0ad87e97f3723c48d1229eb81870",
+      "sha256": "0fdfd2961efadaba61e65c2a2557f17cdeb34c0b49b5ce82bef4824618be499f"
+     }
+    }
+   },
+   "files": {
+    "surf-gravel-c.jpg": {
+     "bytes": 490749,
+     "sha256": "a5bc284afb476bda1936af39b17644e212c087f76402ecb43add153f2933791c"
+    },
+    "surf-gravel-n.jpg": {
+     "bytes": 1379118,
+     "sha256": "5fef780821eb971da7b842364fa1da8fd8236df24b102824fc061edbb237ffba"
+    },
+    "surf-gravel-h.jpg": {
+     "bytes": 442340,
+     "sha256": "a609786bd0cd421e301d58b57b454134fc099c31287dc5ac3f3808b048f77a56"
+    }
+   },
+   "steps": "2K JPEG originals reduced to 1024 px. Colour: 45% of the ambient occlusion folded in, JPEG quality 86. Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: 1.0 times the photographed size."
+  },
+  "siding": {
+   "index": 10,
+   "tile_m": [
+    1.44,
+    1.44
+   ],
+   "from": {
+    "asset": null,
+    "made": "tools/td_textures.py siding()",
+    "licence": "Original work for this project"
+   },
+   "files": {
+    "surf-siding-c.jpg": {
+     "bytes": 32854,
+     "sha256": "cd0aee30f0292ad9cf1a8e196cdf46fd1b087b44824517ce30ec09161b1f1923"
+    },
+    "surf-siding-n.jpg": {
+     "bytes": 203006,
+     "sha256": "f194ec3c52446900e41e2e75ab5103b89ff48241a4be5fa252b7decd9ccfa9cb"
+    },
+    "surf-siding-h.jpg": {
+     "bytes": 66845,
+     "sha256": "9884c42dde46171faf0f8e4ac5637f468d8f4c3200de3af7e39859f0e008f7f0"
+    }
+   },
+   "steps": "Made in code, 1024 px."
+  }
+ }
+}

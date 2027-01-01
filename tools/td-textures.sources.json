@@ -1,0 +1,352 @@
+{
+ "about": "Pinned originals for tools/td_textures.py. Every file is CC0 1.0 from Poly Haven; sizes and MD5 are Poly Haven's own published values.",
+ "licence": "CC0 1.0 Universal",
+ "licence_url": "https://polyhaven.com/license",
+ "checked": "2026-12-31",
+ "resolution": "2k",
+ "assets": {
+  "asphalt_02": {
+   "name": "Asphalt 02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "page": "https://polyhaven.com/a/asphalt_02",
+   "use": "road surface",
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+     "bytes": 3075676,
+     "md5": "336af399fd98a39ab986d8b3bf73b4ff"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+     "bytes": 4943950,
+     "md5": "77ebd1cc0b020ccaa1c6b58f103d1f75"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_arm_2k.jpg",
+     "bytes": 1299186,
+     "md5": "152c0fb79ad6f33040b79779fea98664"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_disp_2k.jpg",
+     "bytes": 1131595,
+     "md5": "d5f850f6c2d283be7482db3b0458a2af"
+    }
+   }
+  },
+  "concrete_floor_worn_001": {
+   "name": "Concrete Floor Worn 001",
+   "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "page": "https://polyhaven.com/a/concrete_floor_worn_001",
+   "use": "sidewalks, curbs, slabs, campus yard",
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+     "bytes": 482906,
+     "md5": "6a3645f19f2ac4b7f60f43419c5d09ec"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+     "bytes": 870609,
+     "md5": "210fbc9fe40492177e79fdb4afda268e"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg",
+     "bytes": 649883,
+     "md5": "ed519bf68bcf8581447a9d3fbc1e8c45"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.jpg",
+     "bytes": 666150,
+     "md5": "6e46161e741bf9a18e8f96d1def46f03"
+    }
+   }
+  },
+  "red_brick_03": {
+   "name": "Red Brick 03",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "page": "https://polyhaven.com/a/red_brick_03",
+   "use": "brick walls and chimneys",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_diff_2k.jpg",
+     "bytes": 2969950,
+     "md5": "df521ebe6c4eb72c3329832acfecd95d"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_nor_gl_2k.jpg",
+     "bytes": 3684630,
+     "md5": "fd2d01b5e0f4de51ca4d7c2b4bcbc22c"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_arm_2k.jpg",
+     "bytes": 697262,
+     "md5": "9a627cb7b5f7e174f6a687b35ac10f0d"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_disp_2k.jpg",
+     "bytes": 595929,
+     "md5": "6a451cd31000fbb8786c4538d562d0bd"
+    }
+   }
+  },
+  "roof_slates_03": {
+   "name": "Roof Slates 03",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "page": "https://polyhaven.com/a/roof_slates_03",
+   "use": "house roofs",
+   "size_m": [
+    3.0,
+    3.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_diff_2k.jpg",
+     "bytes": 2083015,
+     "md5": "ac4940aeb369dd8c8919d3233cb42023"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_nor_gl_2k.jpg",
+     "bytes": 2741713,
+     "md5": "3d52d34312b0e44096ce0db7ad9ee3d2"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_arm_2k.jpg",
+     "bytes": 3128318,
+     "md5": "bd5ccc76e0a5be82e53d7fb371128395"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_03/roof_slates_03_disp_2k.jpg",
+     "bytes": 588742,
+     "md5": "1a2c1383a37d3fb927e9cad925e54224"
+    }
+   }
+  },
+  "corrugated_iron_02": {
+   "name": "Corrugated Iron 02",
+   "authors": [
+    "Jenelle van Heerden",
+    "Sergej Majboroda"
+   ],
+   "page": "https://polyhaven.com/a/corrugated_iron_02",
+   "use": "ribbed metal: fences, tanks, plant, rival halls",
+   "size_m": [
+    2.7,
+    2.7
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_diff_2k.jpg",
+     "bytes": 2325335,
+     "md5": "88f0ec0310e41f408dd0092c8c53db58"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_nor_gl_2k.jpg",
+     "bytes": 2178443,
+     "md5": "7ce1e415161ddffdf06fb1f9a80bae5c"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_arm_2k.jpg",
+     "bytes": 4037544,
+     "md5": "290894c6b9198558707e9ca713010f02"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron_02/corrugated_iron_02_disp_2k.jpg",
+     "bytes": 821702,
+     "md5": "fa00e4c5677dd541fb614efe07eb6399"
+    }
+   }
+  },
+  "white_plaster_02": {
+   "name": "White Plaster 02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "page": "https://polyhaven.com/a/white_plaster_02",
+   "use": "painted trim and plain surfaces",
+   "size_m": [
+    1.0,
+    1.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+     "bytes": 2568315,
+     "md5": "35f9c96c16aa0d934da7884b232f6d07"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg",
+     "bytes": 3379814,
+     "md5": "a9fa643c4a200686ad89598b545b2adc"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_arm_2k.jpg",
+     "bytes": 894383,
+     "md5": "8037fca09e797a6664834a00adbe05aa"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_disp_2k.jpg",
+     "bytes": 1007108,
+     "md5": "4078dba6ea1f4df9602d28e243e5ab21"
+    }
+   }
+  },
+  "leafy_grass": {
+   "name": "Leafy Grass",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "page": "https://polyhaven.com/a/leafy_grass",
+   "use": "lawns",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+     "bytes": 4766204,
+     "md5": "8014f4dace676a62ed71b3dd76119dae"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+     "bytes": 6047262,
+     "md5": "ea5e91abe01dc5e5d7028c68c3bc9194"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_arm_2k.jpg",
+     "bytes": 4116600,
+     "md5": "64f2eb364e806301df19edc7a67d65bb"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_disp_2k.jpg",
+     "bytes": 2545281,
+     "md5": "9c0a5f6c375be590bda0c28e2c1dfa2a"
+    }
+   }
+  },
+  "grass_ground": {
+   "name": "Grass Ground",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "page": "https://polyhaven.com/a/grass_ground",
+   "use": "dry turf and verges",
+   "size_m": [
+    2.51,
+    2.51
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_diff_2k.jpg",
+     "bytes": 3787330,
+     "md5": "fd97f2402677e6686b2d9159fc3a4256"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_nor_gl_2k.jpg",
+     "bytes": 5968024,
+     "md5": "c8b2dd95f09868c4aacb91f62c673344"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_arm_2k.jpg",
+     "bytes": 3850286,
+     "md5": "75b34cc0f86f6b7ccd7f41898963ad15"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_disp_2k.jpg",
+     "bytes": 2667246,
+     "md5": "4e924088734d7e63ad0badeb821b184d"
+    }
+   }
+  },
+  "brown_mud_03": {
+   "name": "Brown Mud 03",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "page": "https://polyhaven.com/a/brown_mud_03",
+   "use": "bare soil",
+   "size_m": [
+    1.3,
+    1.3
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_diff_2k.jpg",
+     "bytes": 2133326,
+     "md5": "c3eabb7f0e13ef63091d632c03228163"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_nor_gl_2k.jpg",
+     "bytes": 3728131,
+     "md5": "dc36255da382749c33eba9288b1cab34"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_arm_2k.jpg",
+     "bytes": 1074767,
+     "md5": "4e92d4c6b9766c4692317c8f6afa1a5e"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_mud_03/brown_mud_03_disp_2k.jpg",
+     "bytes": 276662,
+     "md5": "16c32c178e70d043c4524a3383644197"
+    }
+   }
+  },
+  "gravel_floor_02": {
+   "name": "Gravel Floor 02",
+   "authors": [
+    "Dimitrios Savva",
+    "Jenelle van Heerden"
+   ],
+   "page": "https://polyhaven.com/a/gravel_floor_02",
+   "use": "gravel driveways and plant beds",
+   "size_m": [
+    2.0,
+    2.0
+   ],
+   "files": {
+    "diff": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_diff_2k.jpg",
+     "bytes": 4698557,
+     "md5": "db7865191e53523b2b9eabc85a7f73c3"
+    },
+    "nor_gl": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_nor_gl_2k.jpg",
+     "bytes": 5894173,
+     "md5": "6d1c9823f61e798fe15388e99668be7a"
+    },
+    "arm": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_arm_2k.jpg",
+     "bytes": 4204438,
+     "md5": "864559719eba2c5784390aae97f88233"
+    },
+    "disp": {
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel_floor_02/gravel_floor_02_disp_2k.jpg",
+     "bytes": 2160182,
+     "md5": "3b1b0ad87e97f3723c48d1229eb81870"
+    }
+   }
+  }
+ }
+}

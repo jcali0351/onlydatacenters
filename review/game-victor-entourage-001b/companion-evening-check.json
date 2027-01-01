@@ -1,0 +1,298 @@
+{
+ "companion-evening-lod2": {
+  "clips": {
+   "Greet": {
+    "lowest": -0.0004,
+    "highestLowest": -0.0004,
+    "loopGap": 0,
+    "worstStretch": 0.062,
+    "edgesOver5cm": 1,
+    "edges": 2563,
+    "widest": 0.89
+   },
+   "Idle": {
+    "lowest": -0.0004,
+    "highestLowest": -0.0004,
+    "loopGap": 0,
+    "worstStretch": 0.011,
+    "edgesOver5cm": 0,
+    "edges": 2563,
+    "widest": 0.74
+   },
+   "TurnLeft": {
+    "lowest": -0.0004,
+    "highestLowest": 0.0019,
+    "loopGap": 0.441,
+    "worstStretch": 0.093,
+    "edgesOver5cm": 14,
+    "edges": 2563,
+    "widest": 0.72
+   },
+   "TurnRight": {
+    "lowest": -0.0004,
+    "highestLowest": 0.0019,
+    "loopGap": 0.441,
+    "worstStretch": 0.095,
+    "edgesOver5cm": 13,
+    "edges": 2563,
+    "widest": 0.72
+   },
+   "Walk": {
+    "lowest": -0.0005,
+    "highestLowest": 0.004,
+    "loopGap": 0.0003,
+    "worstStretch": 0.387,
+    "edgesOver5cm": 37,
+    "edges": 2563,
+    "widest": 0.76
+   }
+  },
+  "bones": [
+   "Root",
+   "Hips",
+   "SkirtB",
+   "SkirtBL",
+   "SkirtBR",
+   "SkirtF",
+   "SkirtFL",
+   "SkirtFR",
+   "SkirtL",
+   "SkirtR",
+   "Spine",
+   "Chest",
+   "ClavL",
+   "ArmL",
+   "ForeL",
+   "HandL",
+   "ClavR",
+   "ArmR",
+   "ForeR",
+   "HandR",
+   "Neck",
+   "Head",
+   "UpLegL",
+   "LegL",
+   "FootL",
+   "ToeL",
+   "UpLegR",
+   "LegR",
+   "FootR",
+   "ToeR"
+  ],
+  "tris": 1710,
+  "verts": 2110,
+  "maps": [
+   512,
+   256,
+   0
+  ],
+  "badWeights": 0,
+  "height": 1.741,
+  "rest": {
+   "w": 0.711
+  }
+ },
+ "companion-evening-lod1": {
+  "clips": {
+   "Greet": {
+    "lowest": -0.0003,
+    "highestLowest": -0.0003,
+    "loopGap": 0,
+    "worstStretch": 0.066,
+    "edgesOver5cm": 1,
+    "edges": 7951,
+    "widest": 0.89
+   },
+   "Idle": {
+    "lowest": -0.0003,
+    "highestLowest": -0.0003,
+    "loopGap": 0,
+    "worstStretch": 0.008,
+    "edgesOver5cm": 0,
+    "edges": 7951,
+    "widest": 0.74
+   },
+   "TurnLeft": {
+    "lowest": -0.0003,
+    "highestLowest": 0.0013,
+    "loopGap": 0.4407,
+    "worstStretch": 0.093,
+    "edgesOver5cm": 14,
+    "edges": 7951,
+    "widest": 0.72
+   },
+   "TurnRight": {
+    "lowest": -0.0003,
+    "highestLowest": 0.0013,
+    "loopGap": 0.4407,
+    "worstStretch": 0.095,
+    "edgesOver5cm": 13,
+    "edges": 7951,
+    "widest": 0.72
+   },
+   "Walk": {
+    "lowest": -0.0005,
+    "highestLowest": 0.0037,
+    "loopGap": 0.0003,
+    "worstStretch": 0.387,
+    "edgesOver5cm": 37,
+    "edges": 7951,
+    "widest": 0.76
+   }
+  },
+  "bones": [
+   "Root",
+   "Hips",
+   "SkirtB",
+   "SkirtBL",
+   "SkirtBR",
+   "SkirtF",
+   "SkirtFL",
+   "SkirtFR",
+   "SkirtL",
+   "SkirtR",
+   "Spine",
+   "Chest",
+   "ClavL",
+   "ArmL",
+   "ForeL",
+   "HandL",
+   "ClavR",
+   "ArmR",
+   "ForeR",
+   "HandR",
+   "Neck",
+   "Head",
+   "UpLegL",
+   "LegL",
+   "FootL",
+   "ToeL",
+   "UpLegR",
+   "LegR",
+   "FootR",
+   "ToeR"
+  ],
+  "tris": 5302,
+  "verts": 5240,
+  "maps": [
+   1024,
+   512,
+   256
+  ],
+  "badWeights": 0,
+  "height": 1.74,
+  "rest": {
+   "w": 0.712
+  }
+ },
+ "companion-evening": {
+  "clips": {
+   "Greet": {
+    "lowest": 0.0003,
+    "highestLowest": 0.0003,
+    "loopGap": 0,
+    "worstStretch": 0.014,
+    "edgesOver5cm": 0,
+    "edges": 24961,
+    "widest": 0.89
+   },
+   "Idle": {
+    "lowest": 0.0003,
+    "highestLowest": 0.0003,
+    "loopGap": 0,
+    "worstStretch": 0.01,
+    "edgesOver5cm": 0,
+    "edges": 24961,
+    "widest": 0.74
+   },
+   "TurnLeft": {
+    "lowest": 0.0003,
+    "highestLowest": 0.0005,
+    "loopGap": 0.4407,
+    "worstStretch": 0.082,
+    "edgesOver5cm": 14,
+    "edges": 24961,
+    "widest": 0.72
+   },
+   "TurnRight": {
+    "lowest": 0.0003,
+    "highestLowest": 0.0005,
+    "loopGap": 0.4407,
+    "worstStretch": 0.083,
+    "edgesOver5cm": 14,
+    "edges": 24961,
+    "widest": 0.72
+   },
+   "Walk": {
+    "lowest": 0,
+    "highestLowest": 0,
+    "loopGap": 0.0003,
+    "worstStretch": 0.327,
+    "edgesOver5cm": 133,
+    "edges": 24961,
+    "widest": 0.75
+   }
+  },
+  "bones": [
+   "Root",
+   "Hips",
+   "SkirtB",
+   "SkirtBL",
+   "SkirtBR",
+   "SkirtF",
+   "SkirtFL",
+   "SkirtFR",
+   "SkirtL",
+   "SkirtR",
+   "Spine",
+   "Chest",
+   "ClavL",
+   "ArmL",
+   "ForeL",
+   "HandL",
+   "ClavR",
+   "ArmR",
+   "ForeR",
+   "HandR",
+   "Neck",
+   "Head",
+   "UpLegL",
+   "LegL",
+   "FootL",
+   "ToeL",
+   "UpLegR",
+   "LegR",
+   "FootR",
+   "ToeR"
+  ],
+  "tris": 16639,
+  "verts": 14641,
+  "maps": [
+   2048,
+   1024,
+   512
+  ],
+  "badWeights": 0,
+  "height": 1.74,
+  "rest": {
+   "w": 0.712
+  }
+ },
+ "slide": {
+  "L": {
+   "plantedSteps": 35,
+   "airSteps": 27,
+   "slideAtKeysMm": 0.32,
+   "driftBetweenKeysMm": 3.7,
+   "driftPathMm": 8.8
+  },
+  "R": {
+   "plantedSteps": 42,
+   "airSteps": 20,
+   "slideAtKeysMm": 0.4,
+   "driftBetweenKeysMm": 1.5,
+   "driftPathMm": 9.7
+  }
+ },
+ "problems": []
+}

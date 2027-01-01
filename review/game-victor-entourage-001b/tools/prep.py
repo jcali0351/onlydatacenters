@@ -5,6 +5,7 @@ import bpy,sys,os,json,time
 import numpy as np
 from mathutils import Matrix
 src,wd,name,H=sys.argv[-4:];H=float(H);t0=time.time()
+TIGHT=name=='gala'   # hair lies close to skin: at full detail look only a few mm for the colour
 LEV=[(16000,2048),(5200,1024),(1600,512)]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)
@@ -47,6 +48,7 @@ def feed(sock):
         v=i.default_value;em.inputs['Color'].default_value=(v,)*3+(1,) if isinstance(v,float) else v
 S.render.bake.use_selected_to_active=True;S.render.bake.cage_extrusion=.012;S.render.bake.max_ray_distance=.03;S.render.bake.margin=12
 for i,o in enumerate(L):
+    near=TIGHT and i==0;S.render.bake.cage_extrusion=.004 if near else .012;S.render.bake.max_ray_distance=.009 if near else .03
     R=LEV[i][1];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
     for u in list(o.data.uv_layers):o.data.uv_layers.remove(u)
     o.data.uv_layers.new(name='UVMap')

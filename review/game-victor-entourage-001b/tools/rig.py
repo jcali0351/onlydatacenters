@@ -9,6 +9,18 @@ from people import WHO
 C=WHO[name];A=np.array;FPS=30
 bpy.ops.wm.open_mainfile(filepath=f'{wd}/{name}-prep.blend');S=bpy.context.scene;S.render.fps=FPS
 L=[bpy.data.objects[f'LOD{i}'] for i in range(3)]
+if 'shift' in C:
+    for q in L:q.data.transform(Matrix.Translation((C['shift'],0,0)))
+def parts(me):
+    """Number of the connected piece each point belongs to."""
+    p=list(range(len(me.vertices)))
+    def f(i):
+        while p[i]!=i:p[i]=p[p[i]];i=p[i]
+        return i
+    for e in me.edges:
+        a,b=f(e.vertices[0]),f(e.vertices[1])
+        if a!=b:p[a]=b
+    return np.array([f(i) for i in range(len(p))])
 def ss(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 def unit(v):v=A(v,float);return v/np.linalg.norm(v)
 def rv(a,t):return A(Matrix.Rotation(float(t),3,Vector(a)))
@@ -34,27 +46,41 @@ for b in BONES:
     if PAR[b]:e.parent=ad.edit_bones[PAR[b]]
     e.use_deform=b not in('Root',)+tuple(C.get('late',()))
 bpy.ops.object.mode_set(mode='OBJECT')
+if 'surgery' in C:
+    for q in L:C['surgery'](q,J)
 # ---- weights: bone heat on the close model, a few rules for clothing, smoothed over the surface, four per point
-o=L[0];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);arm.select_set(True);bpy.context.view_layer.objects.active=arm
-bpy.ops.object.parent_set(type='ARMATURE_AUTO')
-me=o.data;P=A([v.co[:] for v in me.vertices]);n=len(P);BI={b:i for i,b in enumerate(BONES)};Wt=np.zeros((n,len(BONES)));gi={g.index:BI.get(g.name) for g in o.vertex_groups}
-for v in me.vertices:
-    for g in v.groups:
-        if gi[g.group] is not None:Wt[v.index,gi[g.group]]=g.weight
-print('unweighted',int((Wt.sum(1)<.01).sum()))
-E=A([e.vertices[:] for e in me.edges]);deg=np.bincount(E.ravel(),minlength=n)[:,None]
-def smooth(U,k,f=.5):
-    for _ in range(k):
-        N=np.zeros_like(U);np.add.at(N,E[:,0],U[E[:,1]]);np.add.at(N,E[:,1],U[E[:,0]]);U=(1-f)*U+f*N/deg
-    return U
-Wt/=Wt.sum(1,keepdims=True).clip(1e-6);Wt=C['weights'](P,Wt,BI,ss,smooth,J);Wt=smooth(Wt,3)
-Wt=C['after'](P,Wt,BI,ss,smooth,J) if 'after' in C else Wt
-idx=np.argsort(-Wt,1)[:,:4];w4=np.take_along_axis(Wt,idx,1);w4/=w4.sum(1,keepdims=True)
-o.vertex_groups.clear();vg=[o.vertex_groups.new(name=b) for b in BONES]
-for i in range(n):
-    for b,w in zip(idx[i],w4[i]):
-        if w>.004:vg[b].add([i],float(w),'REPLACE')
+BI={b:i for i,b in enumerate(BONES)}
+RAW=[]
+def weigh(o,like=None):
+    bpy.ops.object.select_all(action='DESELECT');o.select_set(True);arm.select_set(True);bpy.context.view_layer.objects.active=arm
+    bpy.ops.object.parent_set(type='ARMATURE_AUTO' if like is None else 'ARMATURE')
+    me=o.data;P=A([v.co[:] for v in me.vertices]);n=len(P);Wt=np.zeros((n,len(BONES)));gi={g.index:BI.get(g.name) for g in o.vertex_groups}
+    for v in me.vertices:
+        for g in v.groups:
+            if gi[g.group] is not None:Wt[v.index,gi[g.group]]=g.weight
+    if like is None:RAW[:]=[P.copy(),Wt.copy()]
+    else:   # a lighter level starts from the close model's weights at the nearest point
+        from mathutils.kdtree import KDTree
+        k=KDTree(len(RAW[0]))
+        for i,c in enumerate(RAW[0]):k.insert(c,i)
+        k.balance();Wt=RAW[1][[k.find(c)[1] for c in P]].copy()
+    print('unweighted',int((Wt.sum(1)<.01).sum()));C['part']=parts(me)
+    E=A([e.vertices[:] for e in me.edges]);deg=np.bincount(E.ravel(),minlength=n)[:,None].clip(1)
+    def smooth(U,k,f=.5):
+        for _ in range(k):
+            N=np.zeros_like(U);np.add.at(N,E[:,0],U[E[:,1]]);np.add.at(N,E[:,1],U[E[:,0]]);U=(1-f)*U+f*N/deg
+        return U
+    Wt/=Wt.sum(1,keepdims=True).clip(1e-6);Wt=C['weights'](P,Wt,BI,ss,smooth,J);Wt=smooth(Wt,3)
+    Wt=C['after'](P,Wt,BI,ss,smooth,J) if 'after' in C else Wt
+    idx=np.argsort(-Wt,1)[:,:4];w4=np.take_along_axis(Wt,idx,1);w4/=w4.sum(1,keepdims=True)
+    o.vertex_groups.clear();vg=[o.vertex_groups.new(name=b) for b in BONES]
+    for i in range(n):
+        for b,w in zip(idx[i],w4[i]):
+            if w>.004:vg[b].add([i],float(w),'REPLACE')
+    return P,idx,w4
+P,idx,w4=weigh(L[0]);o=L[0];INSIDE=C['inside'](P) if 'inside' in C else None
 for q in L[1:]:
+    if C.get('own_weights'):weigh(q,L[0]);continue
     q.vertex_groups.clear();m=q.modifiers.new('t','DATA_TRANSFER');m.object=o;m.use_vert_data=True;m.data_types_verts={'VGROUP_WEIGHTS'};m.vert_mapping='POLYINTERP_NEAREST'
     for b in BONES:q.vertex_groups.new(name=b)
     bpy.ops.object.select_all(action='DESELECT');q.select_set(True);bpy.context.view_layer.objects.active=q;bpy.ops.object.modifier_apply(modifier='t')
@@ -151,7 +177,9 @@ def walk():
             G['Hand'+s]=G['Fore'+s]@rx(.05)
             for b,x,y,ty in(('UpLeg',l+'UpLeg',l+'Leg','Leg'),('Leg',l+'Leg',l+'Foot','Foot')):
                 v0=J[ty+s]-J[b+s];al=align(v0,r0[y]-r0[x]);G[b+s]=D[x][i]@al
-            G['Foot'+s]=D[l+'Foot'][i]@turn0[s];G['Toe'+s]=D[l+'ToeBase'][i]@turn0[s]
+            k_=Wc.get('stride',1)
+            for b,x in(('UpLeg','UpLeg'),('Leg','Leg')):G[b+s]=part(D[l+x][i],k_)@(D[l+x][i].T@G[b+s])
+            G['Foot'+s]=part(D[l+'Foot'][i],k_)@turn0[s];G['Toe'+s]=part(D[l+'ToeBase'][i],k_)@turn0[s]
         h=(pos['Hips'][i]-mx)*sc;F.append([G,J['Hips']+A([h[0],0,h[2]])])
     def soles():
         return{s:A([sole(G,solve(G,r),s) for G,r in F]) for s in'LR'}
@@ -237,6 +265,19 @@ for nm,(F,loop) in CL.items():
         for k in c.keyframe_points:k.interpolation='LINEAR'
     act.use_frame_range=True;act.frame_start=0;act.frame_end=len(F)-1 if nm!='Walk' else dur*FPS
 meta['Walk']['seconds']=round(dur,3)
+if INSIDE:   # do the legs stay inside the dress? From every hidden leg point a level ray outwards must meet cloth.
+    from mathutils.bvhtree import BVHTree
+    legs=np.logical_or(*INSIDE.values());tri=[tuple(f.vertices) for f in o.data.polygons if not legs[f.vertices[0]]];chk=np.nonzero(legs&(P[:,2]>.36))[0]
+    for nm,(F,_) in CL.items():
+        worst=0;tot=0;seen=[]
+        for G,root in F[::2 if nm=='Walk' else 6]:
+            pos=solve(G,root);M=A([G[b] for b in BONES]);t=A([pos[b]-G[b]@J[b] for b in BONES]);Q=np.einsum('nk,nkij,nj->ni',w4,M[idx],P)+np.einsum('nk,nki->ni',w4,t[idx])
+            tree=BVHTree.FromPolygons(Q.tolist(),tri);hem=pos['Hips']+G['Hips']@(A([0,0,.36])-J['Hips']);c=pos['Hips'];out_=0;m_=0
+            for i in chk:
+                if Q[i,2]<hem[2]:continue
+                d=A([Q[i,0]-c[0],Q[i,1]-c[1],0]);d/=max(1e-6,np.linalg.norm(d));m_+=1;hit=tree.ray_cast(Vector(Q[i]),Vector(d),.6)[0] is None;out_+=hit;seen+=[(round(float(P[i,2]),2),round(float(Q[i,2]-hem[2]),2))] if hit else []
+            worst=max(worst,out_);tot+=m_
+        meta[nm]['leg_points_outside_dress']=int(worst);print('dress',nm,'leg points outside, worst frame',worst,'tested',tot,sorted(set(seen))[:8])
 # ---- materials and export
 def repaint(q,img,rule):
     """Recolour part of a baked picture by where its triangles are on the body."""
@@ -244,7 +285,7 @@ def repaint(q,img,rule):
     for f in q.data.polygons:
         if rule['where'](f.center):
             t=A([uv[i].uv[:] for i in f.loop_indices])*[w,h];lo=np.maximum(np.floor(t.min(0)-3),0).astype(int);up=np.minimum(np.ceil(t.max(0)+3),[w,h]).astype(int)
-            if (up<=lo).any():continue
+            if (up<=lo).any() or (up-lo).max()>w*.08:continue   # never a face that spans the picture
             c=X[lo[1]:up[1],lo[0]:up[0],:3];m=rule['what'](c);hit+=int(m.sum());c[m]=rule['to'](c[m])
     img.pixels.foreach_set(X.ravel());img.update();return hit
 SIZE=[(2048,1024,512),(1024,512,256),(512,256,None)]

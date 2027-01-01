@@ -547,6 +547,29 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
   }
 
   // Loads an asset with KIT-001 native preference and graceful fallback to legacy cms/cast/*.glb when a kit GLB fails.
+  // Only the 4U close view uses the detailed card. Preserve lightweight rack rows and touch.
+  async function loadBenchCard() {
+    if (kit && assets.gpu?.useNativeKitScale && typeof matchMedia === 'function' &&
+        matchMedia('(min-width: 1024px) and (pointer: fine)').matches &&
+        !navigator.connection?.saveData && localStorageQuality() !== 'low') {
+      const url = resolveAssetUrl('cast/kit2-gpu-fhfl.glb', assetBaseUrl);
+      const root = await loadRawUrl(url);
+      if (root && !disposed) {
+        try {
+          const part = kit.partOf(root);
+          if (part?.name === 'kit2_gpu_fhfl' && kit.anchors(part)?.mount)
+            return {root, isKit:true, usedFallback:false, url, spec:assets.gpu};
+        } catch { /* use the original measured card */ }
+      }
+    }
+    return disposed ? null : loadAsset('gpu');
+  }
+  function localStorageQuality() {
+    try {
+      return /[?&]q=(low|medium|high|ultra)\b/.exec(location.search)?.[1]
+        || localStorage.getItem('td-quality') || localStorage.getItem('td-quality-auto');
+    } catch { return 'low'; }
+  }
   function loadAsset(assetKey) {
     const spec = assets[assetKey];
     if (!spec || !gltfLoader) return Promise.resolve(null);
@@ -923,7 +946,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
 
           // Case A: 4U Bench GPU -> snap real 1:1 kit-gpu-fhfl.glb onto kit-chassis-4u-eia.glb snap_gpu{k}
           if (assembly.kind === 'chassis_4u' && slot.slotKind === 'gpu') {
-            Promise.all([kitHostPromise, loadAsset('gpu')]).then(([hostChassis, gpuRes]) => {
+            Promise.all([kitHostPromise, loadBenchCard()]).then(([hostChassis, gpuRes]) => {
               if (disposed || mountedParts.get(slot.slotId) !== rec || !gpuRes) return;
               rec.url = gpuRes.url;
               rec.usedFallback = gpuRes.usedFallback;
@@ -4304,7 +4327,7 @@ export function mount(container, options = {}) {
           el('div', { class: 'trw-card-meta' },
             el('span', {}, `${item.category} · ${item.slotKind}`),
             compatTag,
-            asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : el('span', { class: 'trw-warn-tag' }, 'Unmapped GLB')
+            asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl === 'cast/kit-gpu-fhfl.glb' ? 'PCIe FHFL' : asset.glbUrl.split('/').pop()) : el('span', { class: 'trw-warn-tag' }, 'Unmapped GLB')
           ),
           specs.length ? el('div', { class: 'trw-specs' }, specs) : null,
           el('div', { class: 'trw-card-actions' }, installBtn, inspectBtn, returnBtn)
@@ -4404,7 +4427,7 @@ export function mount(container, options = {}) {
             el('span', {}, `${sku.category} · ${sku.slotKind}${rec.ownedQty > 0 ? ` · Owned ×${rec.ownedQty}` : ''}`),
             compatTag,
             reserveWarnPill,
-            asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : null
+            asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl === 'cast/kit-gpu-fhfl.glb' ? 'PCIe FHFL' : asset.glbUrl.split('/').pop()) : null
           ),
           benefitText ? el('p', { class: 'trw-benefit-line' }, benefitText) : null,
           specs.length ? el('div', { class: 'trw-specs' }, specs) : null,

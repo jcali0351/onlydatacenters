@@ -160,5 +160,1519 @@
       "section": "power",
       "caption": "Phase 1 figures from the December disclosures"
     }
+  },
+  {
+    "slug": "blog-oracle-nvidia-vera-rubin-general-availability",
+    "headline": "Oracle says Vera Rubin NVL72 and Vera CPUs are generally available on OCI",
+    "subtitle": "The 27 October 2026 announcement also describes a planned Rubin NVL8 configuration",
+    "seoTitle": "Oracle OCI Vera Rubin General Availability | ODC Matrix",
+    "deck": "Oracle said NVIDIA Vera Rubin NVL72 systems and Vera CPUs are generally available on Oracle Cloud Infrastructure.",
+    "excerpt": "Oracle dated the general-availability announcement to 27 October 2026 and said an initial 150,000 Vera CPUs would be deployed.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Oracle",
+      "Nvidia",
+      "Vera Rubin",
+      "OCI"
+    ],
+    "eventDate": "2026-10-27",
+    "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/oracle-nvidia-vera-rubin-general-availability/fig-1.webp",
+        "Cover",
+        "Server racks in a data hall",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://blogs.oracle.com/cloud-infrastructure/nvidia-vera-rubin-vera-cpus-oci",
+        "label": "Oracle Cloud Infrastructure blog · Vera Rubin and Vera CPU general availability, 27 October 2026",
+        "short": "Oracle"
+      },
+      {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-and-oracle-expand-nvidia-vera-rubin-to-multi-gigawatt-scale-and-bring-nvidia-vera-cpu-to-oracle-cloud-infrastructure",
+        "label": "NVIDIA Newsroom · Oracle Vera Rubin announcement, 27 October 2026",
+        "short": "NVIDIA"
+      }
+    ],
+    "lead": [
+      "On 27 October 2026, Oracle said NVIDIA Vera Rubin NVL72 systems and NVIDIA Vera CPUs are generally available on Oracle Cloud Infrastructure ([Oracle](https://blogs.oracle.com/cloud-infrastructure/nvidia-vera-rubin-vera-cpus-oci)).",
+      "Oracle said Vera Rubin delivers up to 30 times higher inference throughput per watt and four times the training performance of the prior Blackwell generation. Those comparisons are Oracle's."
+    ],
+    "sections": [
+      {
+        "id": "cpus",
+        "title": "Vera CPUs and a planned NVL8 system",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Oracle said the initial Vera CPU deployment is 150,000 CPUs, and that Oracle is the first hyperscaler to bring Vera CPUs to market. The blog says each Vera CPU has 88 cores and 176 threads."
+          },
+          {
+            "type": "p",
+            "text": "Oracle said it plans to introduce Rubin NVL8, an eight-GPU configuration with Intel Xeon 6 processors. The blog describes that system as planned, not generally available."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/oracle-nvidia-vera-rubin-general-availability/fig-2.webp",
+            "alt": "Transmission towers in East Texas",
+            "caption": "Transmission towers in East Texas. The photograph is not of an Oracle campus. Photo: Matthew T Rader · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transmission_towers_and_lines_at_sunset_in_East_Texas.jpg)",
+            "width": 1400,
+            "height": 1050
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/oracle-nvidia-vera-rubin-general-availability/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What the blog does not establish",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 27 October blog announces availability and planned configurations. It does not report how many Vera Rubin racks customers are already running."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/oracle-nvidia-vera-rubin-general-availability/fig-1.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-27"
+  },
+  {
+    "slug": "blog-nvidia-rubin-hpc-gpu-sc26",
+    "headline": "Nvidia announces the Rubin HPC GPU and says it is expected in 2028",
+    "subtitle": "The 16 November 2026 SC26 announcement describes a GPU for simulation, engineering, and analytics",
+    "seoTitle": "Nvidia Rubin HPC GPU Announced at SC26 | ODC Matrix",
+    "deck": "Nvidia announced Rubin HPC, a Vera Rubin GPU for scientific simulation, and said it is expected to be available in 2028.",
+    "excerpt": "Nvidia dated the Rubin HPC announcement to SC26 on 16 November 2026.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Nvidia",
+      "Rubin HPC",
+      "SC26",
+      "GPUs"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "Chicago, where Nvidia announced Rubin HPC at SC26. Photo: Z_dead from London, UK · CC BY 2.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/nvidia-rubin-hpc-gpu-sc26/fig-1.webp",
+        "Cover",
+        "Chicago skyline",
+        1280,
+        1024
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://blogs.nvidia.com/blog/rubin-hpc/",
+        "label": "NVIDIA Blog · Rubin HPC announcement, 16 November 2026",
+        "short": "NVIDIA"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, at SC26, Nvidia announced Rubin HPC, a GPU in the Vera Rubin platform for simulation and data processing in science, engineering, and analytics ([NVIDIA](https://blogs.nvidia.com/blog/rubin-hpc/)).",
+      "Nvidia said the GPU has more than 50,000 CUDA cores, sparse-data acceleration, and seventh-generation NVLink. Nvidia said Rubin HPC is expected to be available in 2028."
+    ],
+    "sections": [
+      {
+        "id": "design",
+        "title": "What Nvidia said the GPU is for",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Nvidia said Rubin HPC is meant to keep a large number of CUDA cores supplied with data for sparse matrix operations, stencil computations, sorting, and reductions. The company described those patterns as common in simulation and analytics."
+          },
+          {
+            "type": "p",
+            "text": "Ian Buck, Nvidia's vice president of hyperscale and high-performance computing, said faster simulation can shorten the loop of hypothesis, simulation, and refinement. That statement is Nvidia's."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/nvidia-rubin-hpc-gpu-sc26/fig-2.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/nvidia-rubin-hpc-gpu-sc26/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "An announcement, not a shipment",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 16 November note does not report customer shipments. Availability is stated as expected in 2028."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/nvidia-rubin-hpc-gpu-sc26/fig-1.webp",
+            "alt": "Chicago skyline",
+            "caption": "Chicago, the host city of SC26. Photo: Z_dead from London, UK · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_skyline.jpg)",
+            "width": 1280,
+            "height": 1024
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-pjm-12-month-grid-connection-proposal",
+    "headline": "PJM asks FERC to approve a 12-month Fast Energization process",
+    "subtitle": "The 16 November 2026 filing proposes studying generation and large-load transmission service together",
+    "seoTitle": "PJM Fast Energization 12-Month Proposal | ODC Matrix",
+    "deck": "PJM filed a proposal to cut its projected study timeline for new generation and large-load transmission service from two years to one.",
+    "excerpt": "PJM's 16 November 2026 filing is a proposal. It is not a FERC approval.",
+    "category": "Power & grid",
+    "tags": [
+      "PJM",
+      "FERC",
+      "interconnection",
+      "large load"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/pjm-12-month-grid-connection-proposal/fig-1.webp",
+        "Cover",
+        "500 kV transmission lines",
+        1400,
+        788
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
+        "label": "PJM Inside Lines · Fast Energization proposal, 16 November 2026",
+        "short": "PJM"
+      },
+      {
+        "url": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116%20er27-531-000.pdf",
+        "label": "PJM · FERC filing ER27-531, 16 November 2026",
+        "short": "PJM filing"
+      },
+      {
+        "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20261118/20261118-item-06c---2-november-16-large-load-and-co-located-load-filings-chart.pdf",
+        "label": "PJM · chart of 16 November 2026 large-load filings",
+        "short": "PJM chart"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, PJM filed a proposal with FERC for a Fast Energization process. PJM said the process is designed to reduce the projected study timeline from two years to one ([PJM](https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/)).",
+      "PJM said the process would study generation interconnection and transmission service for large loads together, move readiness requirements earlier, and give states clearer information on the costs of serving large loads, including data centers."
+    ],
+    "sections": [
+      {
+        "id": "filing",
+        "title": "What the filing asks for",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The filing, docketed as ER27-531, proposes to replace three System Impact Study phases with a screening phase and a single System Impact Study, inside a 12-month process. PJM asked for a 60-day comment period."
+          },
+          {
+            "type": "p",
+            "text": "A PJM chart of the 16 November filings says PJM requested a 16 March 2027 effective date for some parts of ER27-531, and an indeterminate effective date for parts dealing with new planning processes. A requested effective date is not an approval."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-12-month-grid-connection-proposal/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-12-month-grid-connection-proposal/fig-3.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A proposal under review",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "PJM said FERC is being asked to act. The 16 November materials reviewed here do not report a FERC order approving the process."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-12-month-grid-connection-proposal/fig-1.webp",
+            "alt": "500 kV transmission lines",
+            "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500kV_3-Phase_Transmission_Lines.png)",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-cbre-acquires-onnec-data-center-services",
+    "headline": "CBRE agrees to acquire Onnec for £460 million plus an earnout",
+    "subtitle": "The 20 October 2026 announcement describes a pending acquisition, not a completed purchase",
+    "seoTitle": "CBRE Agreement to Acquire Onnec | ODC Matrix",
+    "deck": "CBRE said it agreed to acquire Onnec, a London-based data center infrastructure services firm, subject to regulatory approvals.",
+    "excerpt": "CBRE's October announcement sets an initial cash price of £460 million and an earnout of up to £300 million.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "CBRE",
+      "Onnec",
+      "acquisition",
+      "data center services"
+    ],
+    "eventDate": "2026-10-20",
+    "caption": "Frankfurt skyline. Photo: Davide Lussetti · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/cbre-acquires-onnec-data-center-services/fig-1.webp",
+        "Cover",
+        "Frankfurt skyline",
+        1400,
+        534
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.cbre.com/press-releases/cbre-expands-critical-infrastructure-capabilities-europe-asia-pacific-onnec-acquisition",
+        "label": "CBRE · agreement to acquire Onnec, 20 October 2026",
+        "short": "CBRE"
+      },
+      {
+        "url": "https://ir.cbre.com/financial-reports/sec-filings/content/0001193125-26-426827/cbre-20261020.htm",
+        "label": "CBRE · Form 8-K furnishing the Onnec press release, 20 October 2026",
+        "short": "CBRE 8-K"
+      }
+    ],
+    "lead": [
+      "On 20 October 2026, CBRE said it had signed a definitive agreement to acquire Onnec Group Limited, a provider of data center infrastructure services in Europe and Asia Pacific ([CBRE](https://www.cbre.com/press-releases/cbre-expands-critical-infrastructure-capabilities-europe-asia-pacific-onnec-acquisition)).",
+      "CBRE said the initial purchase price is £460 million, about $610 million, in cash, plus a multi-year earnout of up to £300 million, about $400 million, if Onnec meets growth thresholds."
+    ],
+    "sections": [
+      {
+        "id": "terms",
+        "title": "What CBRE said about Onnec",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "CBRE said Onnec was founded in 1986, is based in London, and has about 800 employees. CBRE said Onnec is expected to generate about £370 million of revenue and more than £50 million of core EBITDA in 2027."
+          },
+          {
+            "type": "p",
+            "text": "CBRE said Onnec would operate in its Critical Infrastructure Services line, which CBRE expects to generate nearly $4.5 billion of revenue in 2027, including Onnec. The transaction is subject to customary regulatory approvals and was expected to close around the end of 2026."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cbre-acquires-onnec-data-center-services/fig-2.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cbre-acquires-onnec-data-center-services/fig-3.webp",
+            "alt": "A data center building",
+            "caption": "A Digital Realty data center in Markham, Ontario, shown as an example facility. It is not an Onnec site. Photo: Raysonho @ Open Grid Scheduler / Scalable Grid Engine · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DigitalRealtyDatacenterMarkham1.jpg)",
+            "width": 1400,
+            "height": 927
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "An agreement, not a closing report",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 20 October release describes a signed agreement. It does not report that the acquisition has closed."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cbre-acquires-onnec-data-center-services/fig-1.webp",
+            "alt": "Frankfurt skyline",
+            "caption": "Frankfurt. Onnec serves markets in the United Kingdom, continental Europe, and Asia Pacific. Photo: Davide Lussetti · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_skyline.jpg)",
+            "width": 1400,
+            "height": 534
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-20"
+  },
+  {
+    "slug": "blog-blackstone-5bn-aws-joint-venture-majority-stake",
+    "headline": "Blackstone trust agrees to buy a majority stake in two AWS data center ventures",
+    "subtitle": "The 16 November 2026 filing values the campuses at $5.0 billion and describes 647 MW of IT capacity",
+    "seoTitle": "Blackstone Digital Infrastructure Trust AWS Joint Venture | ODC Matrix",
+    "deck": "Blackstone Digital Infrastructure Trust agreed to acquire a 75.1% interest in two joint ventures that would own AWS data center campuses.",
+    "excerpt": "The November filing describes 13 data centers in northern Indiana and Mississippi. The transaction had not closed when it was announced.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Blackstone",
+      "AWS",
+      "acquisition",
+      "data centers"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "A data center building in Ashburn, Virginia. Photo: Vahurzpu · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/blackstone-5bn-aws-joint-venture-majority-stake/fig-1.webp",
+        "Cover",
+        "Data center building in Ashburn, Virginia",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm",
+        "label": "Blackstone Digital Infrastructure Trust · Form 8-K, contribution agreement, 16 November 2026",
+        "short": "BXDC 8-K"
+      },
+      {
+        "url": "https://www.blackstone.com/news/press/blackstone-digital-infrastructure-trust-announces-5-billion-acquisition-of-stabilized-data-center-portfolio/",
+        "label": "Blackstone · acquisition announcement, 16 November 2026",
+        "short": "Blackstone"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, Blackstone Digital Infrastructure Trust said it had signed a definitive agreement to acquire a majority interest in two joint ventures with Amazon Web Services, in a transaction valued at about $5 billion ([Blackstone](https://www.blackstone.com/news/press/blackstone-digital-infrastructure-trust-announces-5-billion-acquisition-of-stabilized-data-center-portfolio/)).",
+      "The Form 8-K says subsidiaries entered the contribution agreement on 11 November 2026 to acquire a 75.1% controlling interest. The tenant parties would retain 24.9%. The press release rounds those stakes to 75% and 25%."
+    ],
+    "sections": [
+      {
+        "id": "assets",
+        "title": "The campuses described in the filing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 8-K says the properties are 13 newly constructed data centers with 647 MW of aggregate IT power. One campus has nine buildings in northern Indiana, in the greater Chicago market. The other has four buildings in Mississippi."
+          },
+          {
+            "type": "p",
+            "text": "The filing says each campus would be leased back to an Amazon Data Services affiliate on triple-net leases, with a weighted average initial term of 12 years, a weighted average fully extended term of 32 years, and a 2.75% annual rent escalator. Amazon.com would guarantee the tenant's payment obligations."
+          },
+          {
+            "type": "p",
+            "text": "The company expected to contribute $1.9 billion of IPO cash. About $2.5 billion of non-recourse mortgage loans were expected to fund the rest. The filing says the transaction may not close on the contemplated terms, or at all."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/blackstone-5bn-aws-joint-venture-majority-stake/fig-2.webp",
+            "alt": "Chicago skyline",
+            "caption": "Chicago. The filing places the Indiana campus in the greater Chicago data center market. Photo: Z_dead from London, UK · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_skyline.jpg)",
+            "width": 1280,
+            "height": 1024
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/blackstone-5bn-aws-joint-venture-majority-stake/fig-3.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Announced, not reported closed",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 16 November filing and release describe an agreement. They do not report that the closing has occurred."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/blackstone-5bn-aws-joint-venture-majority-stake/fig-1.webp",
+            "alt": "Ashburn data center",
+            "caption": "A data center building in Ashburn, Virginia. The photograph is not of the Indiana or Mississippi campuses. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_3.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-johns-hopkins-us-grid-equipment-shortfall-2030",
+    "headline": "Johns Hopkins researchers project U.S. grid-equipment shortages by 2030",
+    "subtitle": "A 17 November 2026 university account describes modeled shortfalls in transformers and other grid-supporting equipment",
+    "seoTitle": "Johns Hopkins Grid Equipment Shortage Study | ODC Matrix",
+    "deck": "Johns Hopkins researchers said the United States could run short of transformers and other grid-supporting equipment as early as 2027, with larger gaps by 2030.",
+    "excerpt": "The university account attributes as much as two-thirds of expected equipment shortages to data centers.",
+    "category": "Power & grid",
+    "tags": [
+      "Johns Hopkins",
+      "transformers",
+      "grid equipment",
+      "supply chain"
+    ],
+    "eventDate": "2026-11-17",
+    "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/johns-hopkins-us-grid-equipment-shortfall-2030/fig-1.webp",
+        "Cover",
+        "High-voltage transformer",
+        1400,
+        1160
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://hub.jhu.edu/2026/11/17/transformer-shortages-loom-for-strained-us-power-grid/",
+        "label": "Johns Hopkins Hub · transformer and grid-equipment shortage study, 17 November 2026",
+        "short": "JHU Hub"
+      },
+      {
+        "url": "https://www.rtoinsider.com/wp-content/uploads/2026/11/JHU-GSE-Report.pdf",
+        "label": "Yao and Dvorkin · grid-supporting equipment supply-chain paper",
+        "short": "JHU paper"
+      }
+    ],
+    "lead": [
+      "On 17 November 2026, Johns Hopkins University published an account of a study by Yury Dvorkin and Boyu Yao on shortages of grid-supporting equipment ([Johns Hopkins Hub](https://hub.jhu.edu/2026/11/17/transformer-shortages-loom-for-strained-us-power-grid/)).",
+      "The university said the researchers found the country could run short of equipment such as transformers and converters as early as the following year, with acute shortages by 2030. The Hub said the work was published that day in Cell Reports Sustainability."
+    ],
+    "sections": [
+      {
+        "id": "findings",
+        "title": "The figures in the university account",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Under a modest-growth baseline, the Hub said the nation would likely have enough transformers by 2030 but fall about 16% short of other grid-supporting equipment. Under high power-demand growth, it said the shortfall would be almost 15% for transformers and 30% for other critical equipment."
+          },
+          {
+            "type": "p",
+            "text": "The Hub said as much as two-thirds of expected equipment shortages would be fueled by data centers. It said a trade disruption could lead to a transformer shortage of about 25% and a 36% shortage for other equipment. Dvorkin said transformer lead times had risen from six months to more than two years."
+          },
+          {
+            "type": "p",
+            "text": "The paper text reports modeled unmet grid-supporting equipment demand of 269.6 to 274.1 GVA, or about 28.5% to 28.6%, by 2030 under high-growth scenarios, and says copper first limits material access in 2027. The PDF reviewed here carries an issue date of 22 January 2027."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/johns-hopkins-us-grid-equipment-shortfall-2030/fig-2.webp",
+            "alt": "500 kV transmission lines",
+            "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500kV_3-Phase_Transmission_Lines.png)",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/johns-hopkins-us-grid-equipment-shortfall-2030/fig-3.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A modeled study, not a measured inventory",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The university account describes a modeling study. It is not a count of transformers currently unavailable for purchase."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/johns-hopkins-us-grid-equipment-shortfall-2030/fig-1.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-17"
+  },
+  {
+    "slug": "blog-blue-owl-reit-acquires-virginia-gcdc-building",
+    "headline": "Blue Owl trust completes purchase of a 54 MW Gainesville data center",
+    "subtitle": "The 10 November 2026 filing reports a purchase price of about $779.5 million",
+    "seoTitle": "Blue Owl Gainesville Data Center Acquisition | ODC Matrix",
+    "deck": "A Blue Owl Digital Infrastructure Trust subsidiary completed the acquisition of a 54 MW data center in Gainesville, Virginia.",
+    "excerpt": "The SEC filing says the property is fully leased to a hyperscaler and does not name the tenant.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Blue Owl",
+      "Virginia",
+      "acquisition",
+      "Gainesville"
+    ],
+    "eventDate": "2026-11-10",
+    "caption": "A data center building in Ashburn, Virginia. Photo: Vahurzpu · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/blue-owl-reit-acquires-virginia-gcdc-building/fig-1.webp",
+        "Cover",
+        "Data center building in Ashburn, Virginia",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/2069692/000206969226000072/osnl-20261110.htm",
+        "label": "Blue Owl Digital Infrastructure Trust · Form 8-K, Gainesville acquisition, 10 November 2026",
+        "short": "Blue Owl 8-K"
+      }
+    ],
+    "lead": [
+      "On 10 November 2026, a subsidiary of Blue Owl Digital Infrastructure Trust completed the acquisition of the membership interests in the owner of a 54-megawatt data center in Gainesville, Virginia ([Blue Owl 8-K](https://www.sec.gov/Archives/edgar/data/2069692/000206969226000072/osnl-20261110.htm)).",
+      "The filing says the aggregate purchase price was about $779.5 million, subject to closing adjustments. The property is currently 100% leased to a hyperscaler customer. The filing does not name that customer."
+    ],
+    "sections": [
+      {
+        "id": "financing",
+        "title": "How the filing says the purchase was funded",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The trust said the purchase used available cash and a mortgage loan of about $512.6 million from Citibank and Wells Fargo. The loan has an initial maturity in December 2028 and one twelve-month extension option."
+          },
+          {
+            "type": "p",
+            "text": "Interest is one-month Term SOFR plus 2.00% through 9 November 2027, then 2.25% through the initial maturity, and 2.50% during the extension. The purchase agreement was signed on 18 May 2026."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/blue-owl-reit-acquires-virginia-gcdc-building/fig-2.webp",
+            "alt": "A data center building",
+            "caption": "A Digital Realty data center in Markham, Ontario, shown as an example facility. It is not the Gainesville building. Photo: Raysonho @ Open Grid Scheduler / Scalable Grid Engine · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DigitalRealtyDatacenterMarkham1.jpg)",
+            "width": 1400,
+            "height": 927
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/blue-owl-reit-acquires-virginia-gcdc-building/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "The tenant is not named",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Later trade reports named a tenant. The 8-K reviewed here does not. This article does not add a tenant name."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/blue-owl-reit-acquires-virginia-gcdc-building/fig-1.webp",
+            "alt": "Ashburn data center",
+            "caption": "A data center building in Ashburn, Virginia. The photograph is not of the Gainesville property. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_3.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-10"
+  },
+  {
+    "slug": "blog-lambda-nvidia-photonics-switches-qscale",
+    "headline": "Lambda says it deployed Nvidia photonics switches across more than 10,000 GPUs",
+    "subtitle": "The 16 November 2026 announcement describes a co-packaged optics deployment at a Quebec campus",
+    "seoTitle": "Lambda Nvidia Photonics Switch Deployment | ODC Matrix",
+    "deck": "Lambda said it deployed NVIDIA Photonics switches with co-packaged optics to connect more than 10,000 Blackwell Ultra GPUs in Quebec.",
+    "excerpt": "Lambda's latency, temperature, and reliability figures are the company's own benchmark results.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Lambda",
+      "Nvidia",
+      "photonics",
+      "Quebec"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/lambda-nvidia-photonics-switches-qscale/fig-1.webp",
+        "Cover",
+        "Server racks in a data hall",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://lambda.com/blog/worlds-first-large-scale-deployment-of-nvidia-photonics-switches-with-cpo",
+        "label": "Lambda · photonics switch deployment, 16 November 2026",
+        "short": "Lambda"
+      },
+      {
+        "url": "https://blogs.nvidia.com/blog/lambda-photonics/",
+        "label": "NVIDIA Blog · Lambda photonics deployment, 16 November 2026",
+        "short": "NVIDIA"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, Lambda said it had deployed NVIDIA Photonics switches with co-packaged optics to connect more than 10,000 NVIDIA Blackwell Ultra GPUs at its Quebec campus ([Lambda](https://lambda.com/blog/worlds-first-large-scale-deployment-of-nvidia-photonics-switches-with-cpo)).",
+      "Lambda described the deployment as the world's first large-scale use of co-packaged optics networking. That characterization is Lambda's."
+    ],
+    "sections": [
+      {
+        "id": "results",
+        "title": "Lambda's reported benchmarks",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Lambda said the switches have 144 ports at 800 Gb/s, liquid cooling, and 18 removable external light sources. In its benchmarks, Lambda said latency was 3.8% lower at rack scale and 10.1% lower at pod scale than conventional pluggable optics, with the same throughput."
+          },
+          {
+            "type": "p",
+            "text": "Lambda said the co-packaged optics ran at a median temperature of 36°C, compared with 51°C for pluggable optics, and that cooler optics support up to 15 times higher reliability. Nvidia's blog separately said the switches deliver up to 5 times better power efficiency and up to 15 times higher reliability than conventional pluggable optics."
+          },
+          {
+            "type": "p",
+            "text": "Lambda said the Quebec campus has 142 MW of secured, nearly 100% renewable energy capacity, can use free cooling up to 80% of the year, and is guaranteed to a PUE of 1.2."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/lambda-nvidia-photonics-switches-qscale/fig-2.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/lambda-nvidia-photonics-switches-qscale/fig-3.webp",
+            "alt": "Ashburn data center",
+            "caption": "A data center building in Ashburn, Virginia. The photograph is not of the Quebec campus. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_3.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Company benchmarks",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The latency, temperature, and reliability figures are Lambda's and Nvidia's reported results. This article does not treat them as independent measurements."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/lambda-nvidia-photonics-switches-qscale/fig-1.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-ocp-mt-diablo-800vdc-sidecar-power-rack",
+    "headline": "Open Compute publishes the Mt. Diablo sidecar power-rack specification",
+    "subtitle": "Version 1.0.0, effective 8 October 2026, describes a disaggregated rack that delivers ±400 VDC",
+    "seoTitle": "OCP Mt Diablo Disaggregated Power Rack Specification | ODC Matrix",
+    "deck": "The Open Compute Project published the Mt. Diablo specification for a sidecar power rack that delivers ±400 VDC to a nearby IT rack.",
+    "excerpt": "The specification, authored by Microsoft, Meta, and Google, covers racks scalable from 800 kW.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "OCP",
+      "Mt Diablo",
+      "800 VDC",
+      "power rack"
+    ],
+    "eventDate": "2026-10-08",
+    "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/ocp-mt-diablo-800vdc-sidecar-power-rack/fig-1.webp",
+        "Cover",
+        "Electrical substation",
+        1060,
+        1400
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.opencompute.org/documents/mt-diablo-disaggregated-power-rack-specification-v1-0-0/",
+        "label": "Open Compute Project · Mt. Diablo Disaggregated Power Rack Specification v1.0.0, effective 8 October 2026",
+        "short": "OCP"
+      },
+      {
+        "url": "https://www.opencompute.org/wp-content/uploads/2026/10/OCP-Specification-Mt.-Diablo-Disaggregated-Power-Rack-Specification-v1.0.0.pdf",
+        "label": "Open Compute Project · Mt. Diablo specification PDF",
+        "short": "OCP PDF"
+      }
+    ],
+    "lead": [
+      "Open Compute released Mt. Diablo specification 1.0.0 on 8 October 2026. Microsoft, Meta, and Google are named as the authors ([OCP](https://www.opencompute.org/documents/mt-diablo-disaggregated-power-rack-specification-v1-0-0/)).",
+      "The specification describes a sidecar power rack intended to deliver ±400 VDC to a nearby IT rack. It says the rack can scale from 800 kW to 1 MW and above, including by paralleling power racks."
+    ],
+    "sections": [
+      {
+        "id": "spec",
+        "title": "What the specification requires",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The rack is designed for three-phase AC input, with nominal options including 480 V, 415 V, and 400 V. The document lists example configurations of power shelves and energy storage. It says those figures are illustrations, not a final design."
+          },
+          {
+            "type": "p",
+            "text": "For one 480 V input option, the specification lists efficiency above 97% at 100% load. Other input options list efficiency above 96.5% at full load. Rack height is listed at 2329 mm for the three contributing designs, with width and depth varying by company."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ocp-mt-diablo-800vdc-sidecar-power-rack/fig-2.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ocp-mt-diablo-800vdc-sidecar-power-rack/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A specification, not a deployment count",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The document is a base specification. It does not report how many Mt. Diablo racks have been installed."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ocp-mt-diablo-800vdc-sidecar-power-rack/fig-1.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-08"
+  },
+  {
+    "slug": "blog-coreweave-22-5mw-atnorth-denmark-lease",
+    "headline": "CoreWeave brings most of 22.5 MW online at an atNorth site in Denmark",
+    "subtitle": "The 27 October 2026 announcement is CoreWeave's first deployment in Denmark",
+    "seoTitle": "CoreWeave atNorth Denmark 22.5 MW Capacity | ODC Matrix",
+    "deck": "CoreWeave said it had brought the majority of its planned 22.5 MW of IT capacity online at atNorth's DEN01 data center in Copenhagen.",
+    "excerpt": "CoreWeave said the Denmark site uses NVIDIA Blackwell systems and has a heat-reuse agreement with the district heating network.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "CoreWeave",
+      "atNorth",
+      "Denmark",
+      "capacity"
+    ],
+    "eventDate": "2026-10-27",
+    "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/coreweave-22-5mw-atnorth-denmark-lease/fig-1.webp",
+        "Cover",
+        "Server racks in a data hall",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone",
+        "label": "CoreWeave · Denmark capacity and network expansion, 27 October 2026",
+        "short": "CoreWeave"
+      }
+    ],
+    "lead": [
+      "On 27 October 2026, CoreWeave said it had brought the majority of its planned 22.5 megawatts of IT capacity online at atNorth's DEN01 data center in Copenhagen, its first deployment in Denmark ([CoreWeave](https://coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone)).",
+      "CoreWeave said DEN01 has a heat-reuse agreement to supply surplus heat to the district heating network, and that the facility uses NVIDIA Blackwell systems connected with Quantum-X800 InfiniBand."
+    ],
+    "sections": [
+      {
+        "id": "europe",
+        "title": "European footprint and network plans",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "CoreWeave said the Denmark site brings its European footprint to nine data centers across five geographies, including the United Kingdom, Spain, Sweden, and Norway."
+          },
+          {
+            "type": "p",
+            "text": "The same announcement said CoreWeave will add network points of presence in seven places, including the United Arab Emirates, India, Singapore, and Japan. CoreWeave said that expansion starts later in the fourth quarter of 2026 and reaches a full loop in mid-2027."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coreweave-22-5mw-atnorth-denmark-lease/fig-2.webp",
+            "alt": "Frankfurt skyline",
+            "caption": "Frankfurt. The photograph is not of the Copenhagen data center. Photo: Davide Lussetti · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_skyline.jpg)",
+            "width": 1400,
+            "height": 534
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coreweave-22-5mw-atnorth-denmark-lease/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Majority online, not the full 22.5 MW",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "CoreWeave said the majority of the planned 22.5 MW was online. It did not say the full amount was in service."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coreweave-22-5mw-atnorth-denmark-lease/fig-1.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-27"
+  },
+  {
+    "slug": "blog-cheyenne-light-wyoming-microsoft-google-deals",
+    "headline": "Cheyenne Light discloses Google data center agreements and a FERC filing",
+    "subtitle": "A September 2026 Form 10-Q describes the Google project; FERC lists a 24 November filing for three campus agreements",
+    "seoTitle": "Cheyenne Light Google Data Center Agreements | ODC Matrix",
+    "deck": "A company Form 10-Q describes long-term agreements to serve a planned Google data center in Cheyenne. FERC lists a later filing of facility expansion agreements for three campuses.",
+    "excerpt": "The 10-Q describes up to 590 MW of grid-connected service and about 2.1 GW of third-party resources on a microgrid.",
+    "category": "Power & grid",
+    "tags": [
+      "Cheyenne Light",
+      "Google",
+      "Wyoming",
+      "FERC"
+    ],
+    "eventDate": "2026-11-24",
+    "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/cheyenne-light-wyoming-microsoft-google-deals/fig-1.webp",
+        "Cover",
+        "500 kV transmission lines",
+        1400,
+        788
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1130464/000119312526449130/R13.htm",
+        "label": "Bright Horizon Energy · Form 10-Q commitments note, Google data center agreements",
+        "short": "10-Q"
+      },
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=ER27-634-000",
+        "label": "FERC · docket ER27-634, Cheyenne Light load facility expansion agreements, filed 24 November 2026",
+        "short": "FERC docket"
+      },
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261124-5256",
+        "label": "FERC · public file list for accession 20261124-5256",
+        "short": "FERC files"
+      }
+    ],
+    "lead": [
+      "A Form 10-Q commitments note says that in September 2026 the company entered long-term agreements with Google and other partners to serve a planned data center in Cheyenne, Wyoming. The agreements extend through December 2048 ([10-Q](https://www.sec.gov/Archives/edgar/data/1130464/000119312526449130/R13.htm)).",
+      "The note says the project is contracted for a total resource mix of 2.7 GW, including reserve margins, with energy service expected to begin in late 2027 and ramp to peak load by the end of 2030."
+    ],
+    "sections": [
+      {
+        "id": "google",
+        "title": "What the 10-Q says about the Google project",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The company said it expects to provide up to 590 MW of grid-connected energy service and to manage about 2.1 GW of third-party contracted resources through a privately managed microgrid. It expects to construct 564 MW of new company-owned natural gas-fired generation between 2027 and 2029 through a non-regulated affiliate."
+          },
+          {
+            "type": "p",
+            "text": "The note says permitted customer advances under a generation reservation agreement were increased to $398.8 million, with repayment extended to 30 June 2027. As of 30 September 2026, that amount was recorded as a liability."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cheyenne-light-wyoming-microsoft-google-deals/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cheyenne-light-wyoming-microsoft-google-deals/fig-3.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      },
+      {
+        "id": "ferc",
+        "title": "The November FERC filing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "FERC's docket sheet for ER27-634 says Cheyenne Light, Fuel and Power Company filed load facility expansion agreements on 24 November 2026, with a requested effective date of 24 December 2026. The public file list names agreements for the Meadowlark, Equality, and Frontier campuses."
+          },
+          {
+            "type": "p",
+            "text": "The docket sheet and file list reviewed here do not name the customer. This article does not add a customer name for those three agreements. The library headline referred to Microsoft and Google deals. The Google terms above come from the 10-Q."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cheyenne-light-wyoming-microsoft-google-deals/fig-1.webp",
+            "alt": "500 kV transmission lines",
+            "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500kV_3-Phase_Transmission_Lines.png)",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-24"
+  },
+  {
+    "slug": "blog-virginia-senator-proposes-strict-data-center-regulation-package",
+    "headline": "Virginia senator prefiles four data center bills for the 2027 session",
+    "subtitle": "SB 890 through SB 893 were prefiled on 29 December 2026 and referred to Senate committees",
+    "seoTitle": "Virginia SB 890 to SB 893 Data Center Bills | ODC Matrix",
+    "deck": "Senator Richard Stuart prefiled four bills on data center siting, utility cost recovery, evaporative cooling, and the sales-tax exemption.",
+    "excerpt": "The bills were prefiled for the 2027 session. Prefiling is not enactment.",
+    "category": "Policy & community",
+    "tags": [
+      "Virginia",
+      "data centers",
+      "legislation",
+      "SB 890"
+    ],
+    "eventDate": "2026-12-29",
+    "caption": "A data center building in Ashburn, Virginia. Photo: Vahurzpu · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/virginia-senator-proposes-strict-data-center-regulation-package/fig-1.webp",
+        "Cover",
+        "Data center building in Ashburn, Virginia",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://lis.virginia.gov/bill-details/20271/SB890",
+        "label": "Virginia LIS · SB 890, local referendum for data center siting",
+        "short": "SB 890"
+      },
+      {
+        "url": "https://lis.virginia.gov/bill-details/20271/SB891",
+        "label": "Virginia LIS · SB 891, data center transmission cost recovery",
+        "short": "SB 891"
+      },
+      {
+        "url": "https://lis.virginia.gov/bill-details/20271/SB892",
+        "label": "Virginia LIS · SB 892, evaporative cooling prohibition",
+        "short": "SB 892"
+      },
+      {
+        "url": "https://lis.virginia.gov/bill-details/20271/SB893",
+        "label": "Virginia LIS · SB 893, data center sales-tax exemption",
+        "short": "SB 893"
+      }
+    ],
+    "lead": [
+      "On 29 December 2026, Virginia's legislative information system recorded four Senate bills introduced by Richard H. Stuart and referred to committees. Each bill is marked prefiled and ordered printed, with an offer date of 13 January 2027.",
+      "The bills are proposals for the 2027 session. None of the bill pages reviewed here shows enactment."
+    ],
+    "sections": [
+      {
+        "id": "bills",
+        "title": "What the introduced summaries say",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "[SB 890](https://lis.virginia.gov/bill-details/20271/SB890) would require a local voter referendum before a locality approves a rezoning, special exception, or special use permit for a data center. A locality that holds such a referendum could not hold another for the same location for three years."
+          },
+          {
+            "type": "p",
+            "text": "[SB 891](https://lis.virginia.gov/bill-details/20271/SB891) would prohibit Dominion Energy and Appalachian Power from recovering from non-data-center customers the cost of distribution or transmission infrastructure that primarily serves a data center, including related land acquisition."
+          },
+          {
+            "type": "p",
+            "text": "[SB 892](https://lis.virginia.gov/bill-details/20271/SB892) would require the Department of Environmental Quality to prohibit evaporative cooling systems at data centers on or after 1 July 2027. [SB 893](https://lis.virginia.gov/bill-details/20271/SB893) would end the data center retail sales and use tax exemption, and any extensions, on and after 1 July 2027."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/virginia-senator-proposes-strict-data-center-regulation-package/fig-2.webp",
+            "alt": "A state capitol",
+            "caption": "The Wisconsin State Capitol, shown as an example of a state capitol. The photograph is not the Virginia Capitol. Photo: Angela Bartley · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wisconsin_State_Capitol.jpg)",
+            "width": 600,
+            "height": 800
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/virginia-senator-proposes-strict-data-center-regulation-package/fig-3.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Introduced bills",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Committee referral is the status shown on the bill pages. The summaries above are the introduced summaries, not enacted law."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/virginia-senator-proposes-strict-data-center-regulation-package/fig-1.webp",
+            "alt": "Ashburn data center",
+            "caption": "A data center building in Ashburn, Virginia, 2020. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_3.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-29"
+  },
+  {
+    "slug": "blog-grid-operators-file-large-load-reforms-ferc",
+    "headline": "PJM and MISO file large-load tariff proposals with FERC",
+    "subtitle": "The 16 November 2026 filings propose study, cost, and service changes for large loads, including data centers",
+    "seoTitle": "PJM and MISO Large-Load FERC Filings | ODC Matrix",
+    "deck": "PJM and MISO filed proposed tariff changes for large loads. FERC review was still pending in the materials reviewed for this article.",
+    "excerpt": "PJM's filings include ride-through rules and a Fast Energization process. MISO said FERC is reviewing its proposed changes.",
+    "category": "Power & grid",
+    "tags": [
+      "PJM",
+      "MISO",
+      "FERC",
+      "large load"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/grid-operators-file-large-load-reforms-ferc/fig-1.webp",
+        "Cover",
+        "500 kV transmission lines",
+        1400,
+        788
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20261118/20261118-item-06c---2-november-16-large-load-and-co-located-load-filings-chart.pdf",
+        "label": "PJM · chart of 16 November 2026 large-load and co-located-load filings",
+        "short": "PJM chart"
+      },
+      {
+        "url": "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
+        "label": "PJM Inside Lines · Fast Energization filing, 16 November 2026",
+        "short": "PJM"
+      },
+      {
+        "url": "https://www.misoenergy.org/planning/large-loads---container-page/large-load-additions/",
+        "label": "MISO · large load additions page describing proposed tariff changes",
+        "short": "MISO"
+      },
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=ER27-526-000",
+        "label": "FERC · docket ER27-526, MISO large-load filing of 16 November 2026",
+        "short": "FERC MISO"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, PJM and its transmission owners submitted large-load and co-located-load filings to FERC. A PJM chart lists ER27-522 on operational requirements for large computational load, ER27-531 on Fast Energization and new transmission services, and ER27-520 on cost allocation and cost recovery ([PJM chart](https://www.pjm.com/-/media/DotCom/committees-groups/committees/mc/2026/20261118/20261118-item-06c---2-november-16-large-load-and-co-located-load-filings-chart.pdf)).",
+      "MISO's large-load page says that, in response to FERC's large-load show-cause order, MISO proposed tariff changes for faster studies, flexible service, reliability requirements, and cost transparency. MISO said FERC is reviewing those proposals ([MISO](https://www.misoenergy.org/planning/large-loads---container-page/large-load-additions/))."
+    ],
+    "sections": [
+      {
+        "id": "pjm",
+        "title": "What PJM's chart records",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The chart says ER27-522 proposes ride-through requirements for large computational load and an annual transmission-service reporting requirement, with a requested effective date of 16 January 2027. It says ER27-531 and ER27-520 requested a 16 March 2027 effective date for some revisions."
+          },
+          {
+            "type": "p",
+            "text": "PJM said separately that Fast Energization is designed to cut the projected study timeline from two years to one. These are proposals."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/grid-operators-file-large-load-reforms-ferc/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/grid-operators-file-large-load-reforms-ferc/fig-3.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      },
+      {
+        "id": "miso",
+        "title": "MISO's filing and review status",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "FERC's docket sheet for ER27-526 records MISO's 16 November 2026 filing on large-load review, cost recovery, and transmission services, with a requested effective date of 14 February 2027. A requested date is not approval."
+          },
+          {
+            "type": "p",
+            "text": "MISO said retail allocation and ratepayer protections remain within state jurisdiction, and that it would work on implementation plans for the first quarter of 2027."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/grid-operators-file-large-load-reforms-ferc/fig-1.webp",
+            "alt": "500 kV transmission lines",
+            "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500kV_3-Phase_Transmission_Lines.png)",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-aramco-acquires-49-percent-stake-humain",
+    "headline": "Aramco closes a 49% stake in HUMAIN",
+    "subtitle": "The 1 November 2026 announcement says PIF retains 51% and HUMAIN plans 3 GW of AI data center capacity by 2030",
+    "seoTitle": "Aramco 49 Percent Stake in HUMAIN | ODC Matrix",
+    "deck": "Aramco and PIF said Aramco closed a transaction acquiring 49% of HUMAIN, with PIF retaining 51%.",
+    "excerpt": "Aramco said it transferred AI assets and contributed about SAR 9.9 billion, or $2.6 billion, in cash in 2026.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Aramco",
+      "HUMAIN",
+      "PIF",
+      "Saudi Arabia"
+    ],
+    "eventDate": "2026-11-01",
+    "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/aramco-acquires-49-percent-stake-humain/fig-1.webp",
+        "Cover",
+        "Server racks in a data hall",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth",
+        "label": "Aramco · closing of the HUMAIN transaction, 1 November 2026",
+        "short": "Aramco"
+      }
+    ],
+    "lead": [
+      "On 1 November 2026, Aramco and the Public Investment Fund said they had closed a transaction in which Aramco, through a wholly owned subsidiary, acquired a 49% stake in HUMAIN. PIF retained 51% ([Aramco](https://www.aramco.com/en/news-media/news/2026/pif-and-aramco-close-humain-transaction-to-accelerate-humains-global-growth)).",
+      "Aramco said it acquired the stake by transferring key AI assets and contributing about SAR 9.9 billion, or $2.6 billion, in cash in 2026."
+    ],
+    "sections": [
+      {
+        "id": "plans",
+        "title": "What the announcement says HUMAIN is building",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The release says HUMAIN was launched in May 2025 and is building data centers, cloud platforms, AI models including ALLaM, and AI solutions. It says HUMAIN plans to deploy 3 gigawatts of AI data center capacity by 2030. That capacity figure is a plan."
+          },
+          {
+            "type": "p",
+            "text": "Amin H. Nasser, Aramco's president and chief executive, said the deal builds on Aramco's technology work. The release says Aramco has achieved $11.3 billion in Technology Realized Value since 2023."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aramco-acquires-49-percent-stake-humain/fig-2.webp",
+            "alt": "Frankfurt skyline",
+            "caption": "Frankfurt. The photograph is not of a HUMAIN data center. Photo: Davide Lussetti · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_skyline.jpg)",
+            "width": 1400,
+            "height": 534
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aramco-acquires-49-percent-stake-humain/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A closed stake, not completed capacity",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The announcement reports a closed ownership transaction. The 3 GW figure is described as planned deployment by 2030."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aramco-acquires-49-percent-stake-humain/fig-1.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-01"
+  },
+  {
+    "slug": "blog-eaton-ac-to-dc-800v-data-center-migration",
+    "headline": "Eaton launches a UL-certified medium-voltage solid-state transformer",
+    "subtitle": "The 16 December 2026 release says the NeoCore platform is intended to support emerging 800 VDC data center systems",
+    "seoTitle": "Eaton NeoCore UL-Certified Solid-State Transformer | ODC Matrix",
+    "deck": "Eaton announced commercial availability of its NeoCore medium-voltage solid-state transformer, certified by UL Solutions to UL 2877.",
+    "excerpt": "Eaton said the 15 kV platform is available now and that a 35 kV platform is in development.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Eaton",
+      "800 VDC",
+      "solid-state transformer",
+      "UL"
+    ],
+    "eventDate": "2026-12-16",
+    "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/eaton-ac-to-dc-800v-data-center-migration/fig-1.webp",
+        "Cover",
+        "High-voltage transformer",
+        1400,
+        1160
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-ul-certified-solid-state-transformer-launch.html",
+        "label": "Eaton · NeoCore solid-state transformer launch, 16 December 2026",
+        "short": "Eaton"
+      }
+    ],
+    "lead": [
+      "On 16 December 2026, Eaton announced commercial availability of its NeoCore platform, which it described as the first medium-voltage solid-state transformer certified by UL Solutions to the sixth edition of UL 2877 ([Eaton](https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-ul-certified-solid-state-transformer-launch.html)).",
+      "Eaton said the platform is a key enabler of emerging 800 VDC power systems and is designed to move power conversion closer to medium-voltage distribution."
+    ],
+    "sections": [
+      {
+        "id": "product",
+        "title": "What Eaton said is available",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Eaton said it is introducing a 15 kV technology and developing a 35 kV NeoCore platform. It said the platform is rated for indoor and outdoor installation and that several customer pilots are underway."
+          },
+          {
+            "type": "p",
+            "text": "Eaton said NeoCore is manufactured at its Youngsville, North Carolina, facility. Aidan Graham, president of Energy Solutions and Services, said DC architectures can simplify electrical infrastructure and reduce conversion steps. That statement is Eaton's."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/eaton-ac-to-dc-800v-data-center-migration/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/eaton-ac-to-dc-800v-data-center-migration/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "The library story was a different claim",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The library article centered on an earnings-call remark about AC-to-DC migration. This article uses Eaton's 16 December product release instead. The slug is unchanged. The release does not report shipment volumes."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/eaton-ac-to-dc-800v-data-center-migration/fig-1.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. The photograph is not of the NeoCore unit. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-16"
   }
 ]

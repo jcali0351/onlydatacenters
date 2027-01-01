@@ -178,10 +178,10 @@
     },
     {
      "file": "companion-evening-lod1.glb",
-     "bytes": 745284,
-     "sha256": "fb90ad0a71a373e8881569b3a583f5588e644989ce995c472f1b26de415c9a62",
+     "bytes": 745336,
+     "sha256": "606e92172cdf1d364aef277677b4a84b5e845088215b9dfd7ae5395f31fcac4f",
      "triangles": 5302,
-     "vertices": 5240,
+     "vertices": 5241,
      "colour_normal_roughness_px": [
       1024,
       512,
@@ -191,10 +191,10 @@
     },
     {
      "file": "companion-evening-lod2.glb",
-     "bytes": 409144,
-     "sha256": "d36af014cee2fe69697385a56497eb25c5d91a23605df25566a06bdececb9564",
+     "bytes": 409248,
+     "sha256": "ef56406bc18f7c87f116cfe9d52cae5209b609569502a64f65a49e44262785bb",
      "triangles": 1710,
-     "vertices": 2110,
+     "vertices": 2112,
      "colour_normal_roughness_px": [
       512,
       256,
@@ -318,8 +318,8 @@
    },
    "blend": {
     "file": "companion-evening.blend",
-    "bytes": 10714603,
-    "sha256": "7c303d5091ee0872421a7a07dad849b8561a641a1636003d1215d421b64c4055"
+    "bytes": 10712170,
+    "sha256": "232ec10fa5f933ec42d236922d811e061ed7884eb1180ea41b02bc0f0d8980de"
    }
   }
  },

@@ -43,9 +43,27 @@ Not checked: inside the game, a real phone, frame time.
 
 **What was wrong with the source, and the repair.** The two shoes were fused together, and the dress was one solid block with short leg stubs under it, so no leg could move. The shoes and legs are cut free, the hidden legs continue to just above the knee, and the underside is hollowed. Skin-coloured spots on the soles are recoloured to leather. The rest of her standing look is unchanged. Eight extra bones swing the dress; their motion is baked into the clips, so the game needs no cloth simulation.
 
-Checked as above, and: planted feet slide at most 0.4 mm at key frames and drift under 4 mm between them; on the close level, no hidden leg point comes through the dress in any sampled pose of the five clips. The lighter levels have that checked by picture only (`renders/companion-evening-lod1.jpg`, `-lod2.jpg`).
+Checked as above, and: planted feet slide at most 0.4 mm at key frames and drift under 4 mm between them; no hidden leg point is uncovered by the dress on any level, in any sampled pose of the five clips or any blend of two clips.
 
-Limits: the skirt opens wide in the walk to clear the knees and follows the clip, not wind or speed. The neckline edge is slightly ragged in a close-up. Blending Walk into another clip was not tested.
+Limits: the skirt opens wide in the walk to clear the knees and follows the clip, not wind or speed. The neckline edge is slightly ragged in a close-up. Blends were tested for dress cover only, not for foot slide.
+
+### Fix 001B2: notch in the back hem, both lighter levels
+
+Astra's hold was right, and the fault was visible: a notch in the back hem showed bare leg, even while standing. It was not a weight or swing problem. Hollowing the underside also lifted two points that, on these coarse levels, are the hem itself. The earlier check only covered the full level and missed it.
+
+Changed: those two points are back at hem height in `companion-evening-lod1.glb` and `-lod2.glb`, by one rule in `tools/people.py`. Triangle counts, bones, clips and textures are identical. `companion-evening.glb` and all Tang suit files are byte for byte those of `93edba3`.
+
+| Uncovered leg points | Before | After |
+|---|---|---|
+| Release probe `right.py`, LOD1 TurnRight, 25 samples | 24 in total, worst 6, samples 9, 12 to 16 | 0 |
+| Same test, LOD2 TurnRight | 24 in total, worst 6 | 0 |
+| Same test, other four clips, both levels | 0 | 0 |
+| Stricter test, 16 directions, 61 moments a clip, LOD1 and LOD2 | worst 15 | 0 |
+| Stricter test, all ten pairs of clips blended, LOD1 and LOD2 | worst 18 | 0 |
+
+`right.py`'s page code was run unchanged, through Node Playwright because Python Playwright is not installed here. Of Astra's other saved probes, `full`, `ray`, `edges`, `outer` and `surface` now read 0. `contain` and `skirt` still do not, before or after: `contain` skips cloth triangles that reach above 0.89 m, which the coarse dress is mostly made of (TurnLeft 33 to 30, TurnRight 27 to 30), and `skirt` counts crossings in a way that also flags the approved full level (219 or more). No threshold was changed.
+
+Pictures: `renders/companion-evening-hem-before-after.jpg`. Numbers: `companion-evening-dress-probe.json`. Repeat: `PLAYWRIGHT=... CHROME=... node review/game-victor-entourage-001b/tools/dress-probe.cjs`.
 
 ## Limits, both
 

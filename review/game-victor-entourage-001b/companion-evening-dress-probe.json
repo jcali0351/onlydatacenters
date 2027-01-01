@@ -1,0 +1,232 @@
+{
+ "ticket": "GAME-VICTOR-ENTOURAGE-ASSET-001B2-FIX",
+ "before_commit": "93edba30894e8a6c2dba328d6ce59254153bbb54",
+ "sha256": {
+  "full": {
+   "before": "722395b404aa9b11dbe48358b826931a997e0ddd8a00f60e700ac7ba4090b4f9",
+   "after": "722395b404aa9b11dbe48358b826931a997e0ddd8a00f60e700ac7ba4090b4f9"
+  },
+  "-lod1": {
+   "before": "fb90ad0a71a373e8881569b3a583f5588e644989ce995c472f1b26de415c9a62",
+   "after": "606e92172cdf1d364aef277677b4a84b5e845088215b9dfd7ae5395f31fcac4f"
+  },
+  "-lod2": {
+   "before": "d36af014cee2fe69697385a56497eb25c5d91a23605df25566a06bdececb9564",
+   "after": "ef56406bc18f7c87f116cfe9d52cae5209b609569502a64f65a49e44262785bb"
+  }
+ },
+ "before": {
+  "-lod2": {
+   "release_probe": {
+    "Greet": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Idle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnLeft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnRight": [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 6, 3, 3, 3, 6, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Walk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   },
+   "strict_worst_points": {
+    "Greet": 12,
+    "Idle": 12,
+    "TurnLeft": 15,
+    "TurnRight": 15,
+    "Walk": 12
+   },
+   "strict_frames_with_gap": {
+    "Greet": "61/61",
+    "Idle": "61/61",
+    "TurnLeft": "61/61",
+    "TurnRight": "61/61",
+    "Walk": "47/61"
+   },
+   "blends_worst_points": {
+    "Greet+Idle": 12,
+    "Greet+TurnLeft": 15,
+    "Greet+TurnRight": 18,
+    "Greet+Walk": 15,
+    "Idle+TurnLeft": 15,
+    "Idle+TurnRight": 15,
+    "Idle+Walk": 18,
+    "TurnLeft+TurnRight": 15,
+    "TurnLeft+Walk": 18,
+    "TurnRight+Walk": 12
+   }
+  },
+  "-lod1": {
+   "release_probe": {
+    "Greet": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Idle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnLeft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnRight": [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 6, 3, 3, 3, 6, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Walk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   },
+   "strict_worst_points": {
+    "Greet": 12,
+    "Idle": 12,
+    "TurnLeft": 15,
+    "TurnRight": 15,
+    "Walk": 12
+   },
+   "strict_frames_with_gap": {
+    "Greet": "61/61",
+    "Idle": "61/61",
+    "TurnLeft": "61/61",
+    "TurnRight": "61/61",
+    "Walk": "47/61"
+   },
+   "blends_worst_points": {
+    "Greet+Idle": 12,
+    "Greet+TurnLeft": 15,
+    "Greet+TurnRight": 18,
+    "Greet+Walk": 15,
+    "Idle+TurnLeft": 15,
+    "Idle+TurnRight": 15,
+    "Idle+Walk": 18,
+    "TurnLeft+TurnRight": 15,
+    "TurnLeft+Walk": 18,
+    "TurnRight+Walk": 12
+   }
+  },
+  "full": {
+   "release_probe": {
+    "Greet": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Idle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnLeft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnRight": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Walk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   },
+   "strict_worst_points": {
+    "Greet": 0,
+    "Idle": 0,
+    "TurnLeft": 0,
+    "TurnRight": 0,
+    "Walk": 0
+   },
+   "strict_frames_with_gap": {
+    "Greet": "0/61",
+    "Idle": "0/61",
+    "TurnLeft": "0/61",
+    "TurnRight": "0/61",
+    "Walk": "0/61"
+   },
+   "blends_worst_points": {
+    "Greet+Idle": 0,
+    "Greet+TurnLeft": 0,
+    "Greet+TurnRight": 0,
+    "Greet+Walk": 0,
+    "Idle+TurnLeft": 0,
+    "Idle+TurnRight": 0,
+    "Idle+Walk": 0,
+    "TurnLeft+TurnRight": 0,
+    "TurnLeft+Walk": 0,
+    "TurnRight+Walk": 0
+   }
+  }
+ },
+ "after": {
+  "-lod2": {
+   "release_probe": {
+    "Greet": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Idle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnLeft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnRight": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Walk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   },
+   "strict_worst_points": {
+    "Greet": 0,
+    "Idle": 0,
+    "TurnLeft": 0,
+    "TurnRight": 0,
+    "Walk": 0
+   },
+   "strict_frames_with_gap": {
+    "Greet": "0/61",
+    "Idle": "0/61",
+    "TurnLeft": "0/61",
+    "TurnRight": "0/61",
+    "Walk": "0/61"
+   },
+   "blends_worst_points": {
+    "Greet+Idle": 0,
+    "Greet+TurnLeft": 0,
+    "Greet+TurnRight": 0,
+    "Greet+Walk": 0,
+    "Idle+TurnLeft": 0,
+    "Idle+TurnRight": 0,
+    "Idle+Walk": 0,
+    "TurnLeft+TurnRight": 0,
+    "TurnLeft+Walk": 0,
+    "TurnRight+Walk": 0
+   }
+  },
+  "-lod1": {
+   "release_probe": {
+    "Greet": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Idle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnLeft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnRight": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Walk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   },
+   "strict_worst_points": {
+    "Greet": 0,
+    "Idle": 0,
+    "TurnLeft": 0,
+    "TurnRight": 0,
+    "Walk": 0
+   },
+   "strict_frames_with_gap": {
+    "Greet": "0/61",
+    "Idle": "0/61",
+    "TurnLeft": "0/61",
+    "TurnRight": "0/61",
+    "Walk": "0/61"
+   },
+   "blends_worst_points": {
+    "Greet+Idle": 0,
+    "Greet+TurnLeft": 0,
+    "Greet+TurnRight": 0,
+    "Greet+Walk": 0,
+    "Idle+TurnLeft": 0,
+    "Idle+TurnRight": 0,
+    "Idle+Walk": 0,
+    "TurnLeft+TurnRight": 0,
+    "TurnLeft+Walk": 0,
+    "TurnRight+Walk": 0
+   }
+  },
+  "full": {
+   "release_probe": {
+    "Greet": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Idle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnLeft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "TurnRight": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Walk": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   },
+   "strict_worst_points": {
+    "Greet": 0,
+    "Idle": 0,
+    "TurnLeft": 0,
+    "TurnRight": 0,
+    "Walk": 0
+   },
+   "strict_frames_with_gap": {
+    "Greet": "0/61",
+    "Idle": "0/61",
+    "TurnLeft": "0/61",
+    "TurnRight": "0/61",
+    "Walk": "0/61"
+   },
+   "blends_worst_points": {
+    "Greet+Idle": 0,
+    "Greet+TurnLeft": 0,
+    "Greet+TurnRight": 0,
+    "Greet+Walk": 0,
+    "Idle+TurnLeft": 0,
+    "Idle+TurnRight": 0,
+    "Idle+Walk": 0,
+    "TurnLeft+TurnRight": 0,
+    "TurnLeft+Walk": 0,
+    "TurnRight+Walk": 0
+   }
+  }
+ }
+}

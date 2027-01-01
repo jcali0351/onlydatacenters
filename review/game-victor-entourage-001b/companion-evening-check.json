@@ -42,7 +42,7 @@
     "highestLowest": 0.004,
     "loopGap": 0.0003,
     "worstStretch": 0.387,
-    "edgesOver5cm": 37,
+    "edgesOver5cm": 36,
     "edges": 2563,
     "widest": 0.76
    }
@@ -80,7 +80,7 @@
    "ToeR"
   ],
   "tris": 1710,
-  "verts": 2110,
+  "verts": 2112,
   "maps": [
    512,
    256,
@@ -135,7 +135,7 @@
     "highestLowest": 0.0037,
     "loopGap": 0.0003,
     "worstStretch": 0.387,
-    "edgesOver5cm": 37,
+    "edgesOver5cm": 36,
     "edges": 7951,
     "widest": 0.76
    }
@@ -173,7 +173,7 @@
    "ToeR"
   ],
   "tris": 5302,
-  "verts": 5240,
+  "verts": 5241,
   "maps": [
    1024,
    512,

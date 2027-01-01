@@ -83,7 +83,8 @@ def free_legs(o,J):
                 d=Vector((v.co.x-m.x,v.co.y-m.y,0));d=d.normalized()*min(.062 if h<.5 else .046,max(.042,d.length*1.03)) if d.length>1e-6 else d;v.co=Vector((c[0],c[1],h))+d
         paint({f for f in r['geom'] if isinstance(f,bmesh.types.BMFace)})
     # 3. the hollow: lift the middle of the underside, keep its outer ring at the hem
-    b.normal_update();inner=[v for v in b.verts if v.link_faces and v.normal.z<-.35 and .285<v.co.z<.40 and math.hypot(v.co.x,v.co.y)<.84*float(radius(HEM,math.degrees(math.atan2(v.co.x,-v.co.y)))) and not any(f in ls for f in v.link_faces)]
+    b.normal_update();inner=[v for v in b.verts if v.link_faces and v.normal.z<-.35 and .285<v.co.z<.40 and math.hypot(v.co.x,v.co.y)<.84*float(radius(HEM,math.degrees(math.atan2(v.co.x,-v.co.y)))) and not any(f in ls for f in v.link_faces)
+           and (o.name=='LOD0' or not any(f.normal.z>-.3 for f in v.link_faces))]      # on the coarse levels some of these points are also the hem: lifting one notches the dress
     paint({f for v in inner for f in v.link_faces},cloth)
     for v in inner:v.co.z+=.17;v.co.x*=.80;v.co.y*=.80
     bmesh.ops.triangulate(b,faces=[f for f in b.faces if len(f.verts)>3]);bmesh.ops.recalc_face_normals(b,faces=b.faces)

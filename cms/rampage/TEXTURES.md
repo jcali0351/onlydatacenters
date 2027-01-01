@@ -4,7 +4,7 @@ Every picture Total Demolition ships or makes, with where it came from and the t
 `tools/td_ledger.py` writes this file and `TEXTURES.json` (the same record, with every hash, for programs) from the files themselves.
 `node cms/rampage/tests/textures.test.mjs` fails when a texture is added, changed or removed without this record following.
 
-Covered: every picture in `cms/cast` (44 files), every picture inside a model in `cms/cast` (228 pictures in 138 models) and every texture the game's code makes while it runs (24 places).
+Covered: every picture in `cms/cast` (44 files), every picture inside a model in `cms/cast` (234 pictures in 144 models) and every texture the game's code makes while it runs (24 places).
 The Studio build publishes the whole of `cms/cast`, so files that only the campaign uses are here too.
 Not covered: the campaign's own code and its two atlases (`cms/campus3d-assets.md`), the website's pictures under `cms/midnight`, sound, and fonts.
 
@@ -14,12 +14,12 @@ Not covered: the campaign's own code and its two atlases (`cms/campus3d-assets.m
 | --- | --- | ---: | ---: | ---: |
 | Verified | Source, author and licence are on record, and the file, or the originals it was built from, matched the publisher's own hashes on 2026-12-31. | 38 | 0 | 0 |
 | Noted | Source, licence setting and hashes are written in an earlier note in this repository. Not checked again here. | 0 | 23 | 41 |
-| Own work | Made for this project, in code or by the project's owner. No outside source. | 4 | 2 | 2 |
+| Own work | Made for this project, in code or by the project's owner. No outside source. | 4 | 8 | 8 |
 | Partial | A note names the source, but the terms are incomplete. Needs John's confirmation. | 0 | 87 | 157 |
 | Missing | The repository does not say where it came from. Needs John's confirmation. | 2 | 26 | 28 |
-| Total | | 44 | 138 | 228 |
+| Total | | 44 | 144 | 234 |
 
-31 more models in `cms/cast` carry no picture at all (plain colours only), so they have nothing to record here.
+34 more models in `cms/cast` carry no picture at all (plain colours only), so they have nothing to record here.
 
 ## Needs John's confirmation
 
@@ -419,12 +419,18 @@ A model's pictures came with the model, so they carry the model's source and ter
 
 | Model | Pictures | Picture bytes | File SHA-256 |
 | --- | --- | ---: | --- |
+| `kit2-dimm-ddr5.glb` | colour 512 × 128 | 5,147 | `f5d5af9a05f51b52` |
+| `kit2-dimm-ddr5-lod1.glb` | colour 512 × 128 | 5,147 | `52b239ccb857611a` |
+| `kit2-fan-8038.glb` | colour 512 × 256 | 6,251 | `583ebfd780f5639b` |
+| `kit2-fan-8038-lod1.glb` | colour 512 × 256 | 6,251 | `d07a8975d09f0dcc` |
 | `kit2-gpu-fhfl.glb` | colour 512 × 192 | 6,775 | `49d43c4a2bdda3a4` |
 | `kit2-gpu-fhfl-lod1.glb` | colour 512 × 192 | 6,775 | `c213b24f58f69fd1` |
+| `kit2-heatsink-2u.glb` | colour 512 × 256 | 7,123 | `c0e6819366e04194` |
+| `kit2-heatsink-2u-lod1.glb` | colour 512 × 256 | 7,123 | `b0b5c55d352cfa43` |
 
 ### Models with no picture
 
-`breaker.glb`, `cab-heli.glb`, `cab-tank.glb`, `dc-chiller.glb`, `dc-core.glb`, `dc-drums.glb`, `dc-fence.glb`, `dc-gate.glb`, `dc-hall-door.glb`, `dc-mast.glb`, `dc-pipes.glb`, `dc-switchgear.glb`, `dc-tank.glb`, `dc-tower.glb`, `dc-transformer.glb`, `dc-turret.glb`, `dc-ups.glb`, `dc-vent.glb`, `gear.glb`, `gun-launcher.glb`, `gun-rifle.glb`, `gun-shotgun.glb`, `hands.glb`, `kit-chassis-4u-eia.glb`, `kit-chassis-4u-orv3.glb`, `kit-gpu-fhfl.glb`, `kit-rack-eia.glb`, `kit-rack-orv3.glb`, `kit2-gpu-fhfl-lod2.glb`, `raider-drone.glb`, `town-light.glb`.
+`breaker.glb`, `cab-heli.glb`, `cab-tank.glb`, `dc-chiller.glb`, `dc-core.glb`, `dc-drums.glb`, `dc-fence.glb`, `dc-gate.glb`, `dc-hall-door.glb`, `dc-mast.glb`, `dc-pipes.glb`, `dc-switchgear.glb`, `dc-tank.glb`, `dc-tower.glb`, `dc-transformer.glb`, `dc-turret.glb`, `dc-ups.glb`, `dc-vent.glb`, `gear.glb`, `gun-launcher.glb`, `gun-rifle.glb`, `gun-shotgun.glb`, `hands.glb`, `kit-chassis-4u-eia.glb`, `kit-chassis-4u-orv3.glb`, `kit-gpu-fhfl.glb`, `kit-rack-eia.glb`, `kit-rack-orv3.glb`, `kit2-dimm-ddr5-lod2.glb`, `kit2-fan-8038-lod2.glb`, `kit2-gpu-fhfl-lod2.glb`, `kit2-heatsink-2u-lod2.glb`, `raider-drone.glb`, `town-light.glb`.
 
 ## Textures the game makes while it runs
 

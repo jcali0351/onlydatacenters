@@ -2,6 +2,242 @@
  "version": "KIT-002",
  "blender": "5.3.0",
  "parts": {
+  "dimm-ddr5": {
+   "root": "kit2_dimm_ddr5",
+   "kind": "dimm",
+   "levels": [
+    {
+     "triangles": 6746,
+     "vertices": 12076,
+     "bytes": 490060,
+     "primitives": 8,
+     "materials": 8,
+     "sha256": "f5d5af9a05f51b52801f25fbe93a6e7e9a29be4bc616556ad276bc5ad550e554",
+     "file": "kit2-dimm-ddr5.glb",
+     "lod": 0,
+     "size_mm": [
+      133.35,
+      4.288,
+      31.75
+     ],
+     "low_mm": [
+      -66.675,
+      -1.653,
+      -0.5
+     ],
+     "high_mm": [
+      66.675,
+      2.635,
+      31.25
+     ],
+     "anchors": 3,
+     "pieces": 454,
+     "flicker": 0
+    },
+    {
+     "triangles": 454,
+     "vertices": 868,
+     "bytes": 38104,
+     "primitives": 5,
+     "materials": 5,
+     "sha256": "52b239ccb857611acc802ff181d8502499db2b092169a6d4a9299ee672d3a354",
+     "file": "kit2-dimm-ddr5-lod1.glb",
+     "lod": 1,
+     "size_mm": [
+      133.35,
+      4.27,
+      31.25
+     ],
+     "low_mm": [
+      -66.675,
+      -1.635,
+      0.0
+     ],
+     "high_mm": [
+      66.675,
+      2.635,
+      31.25
+     ],
+     "anchors": 3,
+     "pieces": 32,
+     "flicker": 0
+    },
+    {
+     "triangles": 136,
+     "vertices": 264,
+     "bytes": 11280,
+     "primitives": 4,
+     "materials": 4,
+     "sha256": "90328dbd895d9d74f13ae3e1aad98ff949d93e77d1f1e0ffd1273cfe60859c5c",
+     "file": "kit2-dimm-ddr5-lod2.glb",
+     "lod": 2,
+     "size_mm": [
+      133.35,
+      4.17,
+      31.25
+     ],
+     "low_mm": [
+      -66.675,
+      -1.535,
+      0.0
+     ],
+     "high_mm": [
+      66.675,
+      2.635,
+      31.25
+     ],
+     "anchors": 3,
+     "pieces": 10,
+     "flicker": 0
+    }
+   ],
+   "problems": [],
+   "pictures": {
+    "dimm": {
+     "pixels": [
+      512,
+      128
+     ],
+     "bytes": 5147,
+     "sha256": "ae392bb63700b696c73450e4848422bf005129d6f0145784c995b505d25a7fd0"
+    }
+   },
+   "anchors": {
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "latch_a": [
+     -66.675,
+     0.0,
+     9.5
+    ],
+    "latch_b": [
+     66.675,
+     0.0,
+     9.5
+    ]
+   }
+  },
+  "fan-8038": {
+   "root": "kit2_fan_8038",
+   "kind": "fan",
+   "levels": [
+    {
+     "triangles": 8484,
+     "vertices": 9010,
+     "bytes": 398180,
+     "primitives": 15,
+     "materials": 13,
+     "sha256": "583ebfd780f5639b51cc2d939553ec66c40b8dc28cdb45a23d1f37a7ff446930",
+     "file": "kit2-fan-8038.glb",
+     "lod": 0,
+     "size_mm": [
+      84.0,
+      46.0,
+      86.0
+     ],
+     "low_mm": [
+      -42.0,
+      0.0,
+      0.0
+     ],
+     "high_mm": [
+      42.0,
+      46.0,
+      86.0
+     ],
+     "anchors": 3,
+     "pieces": 82,
+     "flicker": 0
+    },
+    {
+     "triangles": 1980,
+     "vertices": 2047,
+     "bytes": 83200,
+     "primitives": 7,
+     "materials": 6,
+     "sha256": "d07a8975d09f0dcc141dc1dd7696d5ca7f64454216cf6d3c724ffc5ea08dcbec",
+     "file": "kit2-fan-8038-lod1.glb",
+     "lod": 1,
+     "size_mm": [
+      84.0,
+      46.0,
+      85.8
+     ],
+     "low_mm": [
+      -42.0,
+      0.0,
+      0.0
+     ],
+     "high_mm": [
+      42.0,
+      46.0,
+      85.8
+     ],
+     "anchors": 3,
+     "pieces": 36,
+     "flicker": 0
+    },
+    {
+     "triangles": 244,
+     "vertices": 341,
+     "bytes": 13740,
+     "primitives": 4,
+     "materials": 3,
+     "sha256": "efcd664f17e8ed73477127a23a07a158964cd94ceecc7f6e9bae379bd5fc0aac",
+     "file": "kit2-fan-8038-lod2.glb",
+     "lod": 2,
+     "size_mm": [
+      84.0,
+      46.0,
+      85.6
+     ],
+     "low_mm": [
+      -42.0,
+      0.0,
+      0.0
+     ],
+     "high_mm": [
+      42.0,
+      46.0,
+      85.6
+     ],
+     "anchors": 3,
+     "pieces": 13,
+     "flicker": 0
+    }
+   ],
+   "problems": [],
+   "pictures": {
+    "fan": {
+     "pixels": [
+      512,
+      256
+     ],
+     "bytes": 6251,
+     "sha256": "0d1eec9ecc393925df7e5023bfe15c4ef7a1f3f31181817705301889bf204136"
+    }
+   },
+   "anchors": {
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plug": [
+     -35.0,
+     44.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     23.0,
+     41.5
+    ]
+   }
+  },
   "gpu-fhfl": {
    "root": "kit2_gpu_fhfl",
    "kind": "gpu",
@@ -112,6 +348,134 @@
      -11.03,
      -267.0,
      75.4
+    ]
+   }
+  },
+  "heatsink-2u": {
+   "root": "kit2_heatsink_2u",
+   "kind": "heatsink",
+   "levels": [
+    {
+     "triangles": 5798,
+     "vertices": 7060,
+     "bytes": 305828,
+     "primitives": 8,
+     "materials": 8,
+     "sha256": "c0e6819366e041947107b1b11e6b464d7380ec1fa26cbf2f188cc4ecb1e2285b",
+     "file": "kit2-heatsink-2u.glb",
+     "lod": 0,
+     "size_mm": [
+      100.0,
+      110.0,
+      60.27
+     ],
+     "low_mm": [
+      -50.0,
+      -55.0,
+      0.0
+     ],
+     "high_mm": [
+      50.0,
+      55.0,
+      60.27
+     ],
+     "anchors": 5,
+     "pieces": 89,
+     "flicker": 0
+    },
+    {
+     "triangles": 1146,
+     "vertices": 1464,
+     "bytes": 62796,
+     "primitives": 7,
+     "materials": 7,
+     "sha256": "b0b5c55d352cfa432f8a78d2760bf2db53e577ceb071f81060b6ea75a7e4adb0",
+     "file": "kit2-heatsink-2u-lod1.glb",
+     "lod": 1,
+     "size_mm": [
+      100.0,
+      110.0,
+      60.05
+     ],
+     "low_mm": [
+      -50.0,
+      -55.0,
+      0.0
+     ],
+     "high_mm": [
+      50.0,
+      55.0,
+      60.05
+     ],
+     "anchors": 5,
+     "pieces": 36,
+     "flicker": 0
+    },
+    {
+     "triangles": 188,
+     "vertices": 360,
+     "bytes": 15440,
+     "primitives": 6,
+     "materials": 6,
+     "sha256": "af1dfaaf78e1dbbe53e7dc0cb5c425db402d44afd28b84964d483d7b592e4c35",
+     "file": "kit2-heatsink-2u-lod2.glb",
+     "lod": 2,
+     "size_mm": [
+      100.0,
+      110.0,
+      60.0
+     ],
+     "low_mm": [
+      -50.0,
+      -55.0,
+      0.0
+     ],
+     "high_mm": [
+      50.0,
+      55.0,
+      60.0
+     ],
+     "anchors": 5,
+     "pieces": 13,
+     "flicker": 0
+    }
+   ],
+   "problems": [],
+   "pictures": {
+    "heatsink": {
+     "pixels": [
+      512,
+      256
+     ],
+     "bytes": 7123,
+     "sha256": "3b44ddf813f79a120c150c1cc77b53aa5a811fef62858343b840f260719f16d6"
+    }
+   },
+   "anchors": {
+    "screw1": [
+     -40.0,
+     -47.0,
+     0.0
+    ],
+    "screw2": [
+     40.0,
+     47.0,
+     0.0
+    ],
+    "screw3": [
+     40.0,
+     -47.0,
+     0.0
+    ],
+    "screw4": [
+     -40.0,
+     47.0,
+     0.0
+    ],
+    "mount": [
+     0.0,
+     0.0,
+     0.0
     ]
    }
   }

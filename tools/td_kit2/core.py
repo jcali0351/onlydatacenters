@@ -86,6 +86,16 @@ class Shell:
     def face(self, idx, mat, uv=None): self.f.append((list(idx), mat, uv))
 
 
+def orient(s):
+    """Turn a closed shell's faces outward if it was put together inside out."""
+    vol = 0.0
+    for idx, _, _ in s.f:
+        a = Vector(s.v[idx[0]])
+        for i in range(1, len(idx) - 1): vol += a.dot(Vector(s.v[idx[i]]).cross(Vector(s.v[idx[i + 1]])))
+    if vol < 0: s.f = [(idx[::-1], mat, (uv[::-1] if uv else uv)) for idx, mat, uv in s.f]
+    return s
+
+
 class Part:
     def __init__(self, key, spec, lod=0, version=VERSION):
         self.key, self.spec, self.lod, self.version = key, spec, lod, version
@@ -211,7 +221,8 @@ class Part:
             return self.commit(s, smooth=smooth, closed=caps or closed_profile)
 
     def cyl(self, mat, c, axis, r, h, segs=16, bevel=0.0, smooth=True, start=0.0):
-        """A cylinder that starts at c and runs h mm along the axis."""
+        """A cylinder that starts at c and runs h mm along the axis (h < 0: back along it)."""
+        if h < 0: c = list(c); c[{"x": 0, "d": 1, "z": 2}[axis]] += h; h = -h
         b = min(bevel, r * .45, h * .45)
         prof = [(r - b, 0), (r, b), (r, h - b), (r - b, h)] if b > 1e-6 else [(r, 0), (r, h)]
         return self.revolve(mat, prof, segs, c, axis, smooth=smooth, start=start)
@@ -234,6 +245,17 @@ class Part:
             for k in range(n): s.face([a[k], a[(k + 1) % n], bb[(k + 1) % n], bb[k]], mat)
         s.face(rings[0][::-1], cm); s.face(rings[-1], cm)
         return self.commit(s, smooth=smooth)
+
+    def ring(self, mat, outer, inner, t0, t1, smooth=True, wall_mat=None):
+        """A flat piece between two outlines of the same number of (u, v) points, from t0 to t1 along the frame's Z:
+        a frame round an opening of any shape. Point k of one outline is joined to point k of the other."""
+        t0, t1 = sorted((t0, t1)); n = len(outer); assert n == len(inner) and n >= 3, (self.key, "a ring needs two outlines of one length"); s = Shell(); wm = wall_mat or mat
+        O0 = [s.vert(u, v, t0) for u, v in outer]; O1 = [s.vert(u, v, t1) for u, v in outer]; I0 = [s.vert(u, v, t0) for u, v in inner]; I1 = [s.vert(u, v, t1) for u, v in inner]
+        for k in range(n):
+            j = (k + 1) % n
+            s.face([O0[k], O0[j], O1[j], O1[k]], mat); s.face([I0[j], I0[k], I1[k], I1[j]], wm)
+            s.face([O1[k], O1[j], I1[j], I1[k]], mat); s.face([O0[j], O0[k], I0[k], I0[j]], mat)
+        return self.commit(orient(s), smooth=smooth)
 
     def sweep(self, mat, pts, r, segs=8, caps=True, smooth=True, radii=None, flat=None):
         """A round bar along a path of points (mm). radii: one radius for each point. flat: (width, height) for a flat cable."""
@@ -385,7 +407,7 @@ class Part:
     def _hex(cu, cv, R, q):
         a = math.radians((-150, -90, -30, 30, 90, 150)[q]); return cu + R * math.cos(a), cv + R * math.sin(a)
 
-    def label(self, pic, axis, at, ur, vr, uv, facing=-1, lift=0.05, mat="label", quarter=0):
+    def label(self, pic, axis, at, ur, vr, uv, facing=-1, lift=0.05, mat="label", quarter=0, round_n=0):
         """A flat picture on a surface: one quad `lift` mm proud of the plane `at`, looking along -axis (facing -1) or +axis (+1).
         uv: (u0, v0, u1, v1) of the picture's rectangle in its sheet, v measured up from the bottom. quarter: turn the picture
         by that many quarter circles. Not for use inside a mirrored frame: the picture would read backwards."""
@@ -397,6 +419,11 @@ class Part:
         if not right_handed: uvs = [uvs[1], uvs[0], uvs[3], uvs[2]]
         uvs = uvs[quarter % 4:] + uvs[:quarter % 4]
         if not right_handed: idx = idx[::-1]; uvs = uvs[::-1]
+        if round_n:                                       # a round label: the circle inside that rectangle, with round_n corners
+            P = [Vector(s.v[i]) for i in idx]; s = Shell(); idx = []; U = uvs; uvs = []
+            for k in range(round_n):
+                fu, fv = .5 + .5 * math.cos(2 * math.pi * k / round_n), .5 + .5 * math.sin(2 * math.pi * k / round_n); w = ((1 - fu) * (1 - fv), fu * (1 - fv), fu * fv, (1 - fu) * fv)
+                idx.append(s.vert(*sum((P[i] * w[i] for i in range(4)), Vector()))); uvs.append((sum(U[i][0] * w[i] for i in range(4)), sum(U[i][1] * w[i] for i in range(4))))
         s.face(idx, mat + ":" + pic, uvs)
         return self.commit(s, smooth=False, closed=False)
 
@@ -416,6 +443,11 @@ class Part:
                     sid = e.link_faces[0][nd["sid"]] if e.link_faces else 0
                     if sid not in self.open_ok: bad[sid] = bad.get(sid, 0) + 1
             if bad: self.problems.append("%s %s: %d open or doubled edges in %d pieces" % (self.key, node, sum(bad.values()), len(bad)))
+            vol = {}                                    # a closed piece put together inside out has a negative volume
+            for f in b.faces:
+                o = f.verts[0].co; vol[f[nd["sid"]]] = vol.get(f[nd["sid"]], 0.0) + sum(o.dot(f.verts[i].co.cross(f.verts[i + 1].co)) for i in range(1, len(f.verts) - 1))
+            inside = [sid for sid, v in vol.items() if v < -1e-9 and sid not in self.open_ok and sid not in bad]
+            if inside: self.problems.append("%s %s: %d pieces are inside out" % (self.key, node, len(inside)))
             # UVs: a real-size projection along the face's main direction, unless the face carries a picture
             for f in b.faces:
                 if f[nd["pic"]]: continue

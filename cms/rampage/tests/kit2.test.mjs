@@ -66,4 +66,26 @@ const box=r=>{const b=new THREE.Box3().setFromObject(r,true),lo=mm(b.min),hi=mm(
   const inner=KIT.parts["chassis-4u-eia"].inner;assert(s.length<inner[2]-218-12,"the card ends behind the fan wall");
   ok("the detailed card keeps KIT-001's measures, stays inside two slots, and kit.js seats it on all eight anchors of the live chassis")}
 
+{const p=LIST.parts["dimm-ddr5"],s=p.spec;near(p.size[0],133.35,"module length",.001);near(p.high[2],31.25,"module height",.001);near(p.low[2],-.5,"the lowered middle of the contact edge",.001);assert(p.size[1]<=5.57,"inside the published thickness limit");
+  // the key notch: a ray up into the board from below meets it 3.85 mm up at the key, and at the edge beside it
+  const r=root("dimm-ddr5"),c=new THREE.Raycaster(),up=x=>{c.set(V(x*MM,-5*MM,0),V(0,1,0));const h=c.intersectObject(r,true);return h.length?h[0].distance/MM-5:NaN};
+  near(up(s.key),s.key_depth,"key depth",.05);near(up(s.key-2),-.5,"edge beside the key",.05);near(up(-60),0,"edge at the end",.05);
+  // 144 contacts a face, counted by rays along the row
+  let count=0,was=false;for(let x=-66.6;x<66.6;x+=.02){c.set(V(x*MM,1.2*MM,5*MM),V(0,0,-1));const h=c.intersectObject(r,true),on=!!h.length&&h[0].object.material.name==="k2_gold";if(on&&!was)count++;was=on}
+  assert.equal(count,s.contacts/2);ok("the memory module has the published outline, its key 3.875 mm off the middle and 144 contacts a face")}
+
+// fins are counted 30 mm up: lower down the screw heads stand in front of some of them
+{const p=LIST.parts["heatsink-2u"],s=p.spec;near(p.size[0],s.width,"width",.001);near(p.size[1],s.depth,"depth",.001);assert(p.high[2]>=s.height&&p.high[2]<=s.height+.3,"height");
+  const r=root("heatsink-2u"),c=new THREE.Raycaster();let count=0,was=false;
+  for(let x=-50;x<50;x+=.05){c.set(V(x*MM,30*MM,80*MM),V(0,0,-1));const h=c.intersectObject(r,true),on=!!h.length&&h[0].object.material.name==="k2_alu"&&h[0].distance/MM<45;if(on&&!was)count++;was=on}
+  assert.equal(count,s.fins);const A=anchors(r),q=k=>mm(A[k].position);near(q("screw2").x-q("screw1").x,s.screws[0],"screws across",.001);near(q("screw2").d-q("screw1").d,s.screws[1],"screws along",.001);
+  ok(`the heat sink has ${s.fins} separate fins and its four screws on the ${s.screws.join(" x ")} pattern`)}
+
+{const p=LIST.parts["fan-8038"],s=p.spec;near(p.size[0],s.width,"carrier width",.001);near(p.size[1],s.depth,"carrier depth",.001);assert(p.high[2]<=s.over_handle+.001,"the handle lies flat");
+  // the rotor is a node of its own that turns about the fan's axis and touches nothing on the way round
+  for(const l of[0,1,2]){const r=root("fan-8038",l),rotor=r.getObjectByName("part_rotor");assert(rotor,"level "+l+" has a rotor");const at=mm(rotor.position);near(at.x,s.axis[0],"axis",.001);near(at.d,s.axis[1],"axis",.001);near(at.z,s.axis[2],"axis",.001);
+    let far=0;rotor.updateMatrixWorld(true);const v=V();rotor.traverse(o=>{if(!o.isMesh)return;const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);far=Math.max(far,Math.hypot(v.x,v.y)/MM)}});
+    assert(far<s.bore/2-.5,`level ${l}: the blades clear the bore (${far.toFixed(2)} of ${s.bore/2})`);assert(far>s.bore/2-2.5)}
+  ok("the fan's rotor is its own node on the fan's axis at every level, and its blades clear the bore all the way round")}
+
 console.log(n+" passed");

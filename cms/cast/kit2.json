@@ -2,6 +2,170 @@
  "version": "KIT-002",
  "units": "millimetres here; the models are in metres, +Y up, front facing +Z",
  "parts": {
+  "dimm-ddr5": {
+   "root": "kit2_dimm_ddr5",
+   "files": [
+    "kit2-dimm-ddr5.glb",
+    "kit2-dimm-ddr5-lod1.glb",
+    "kit2-dimm-ddr5-lod2.glb"
+   ],
+   "triangles": [
+    6746,
+    454,
+    136
+   ],
+   "bytes": [
+    490060,
+    38104,
+    11280
+   ],
+   "size": [
+    133.35,
+    4.288,
+    31.75
+   ],
+   "low": [
+    -66.675,
+    -1.653,
+    -0.5
+   ],
+   "high": [
+    66.675,
+    2.635,
+    31.25
+   ],
+   "anchors": {
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "latch_a": [
+     -66.675,
+     0.0,
+     9.5
+    ],
+    "latch_b": [
+     66.675,
+     0.0,
+     9.5
+    ]
+   },
+   "spec": {
+    "kind": "dimm",
+    "standard": "DDR5",
+    "origin": "the mount anchor: the middle of the module's length, the middle of its board, on its contact edge",
+    "length": 133.35,
+    "height": 31.25,
+    "board": 1.27,
+    "contacts": 288,
+    "contact_pitch": 0.85,
+    "contact_rows": [
+     75,
+     69
+    ],
+    "key": 3.875,
+    "key_width": 1.5,
+    "key_depth": 3.85,
+    "edge_step": 0.5,
+    "side_notches": [
+     [
+      8.0,
+      11.0
+     ],
+     [
+      14.6,
+      17.6
+     ]
+    ],
+    "side_notch_depth": 2.1,
+    "chips": 20,
+    "thickness": 3.47,
+    "seated_top": 33.25,
+    "mount": "stands in a 288-contact socket; two latches hold it by its lower side notches",
+    "notes": "Chip, driver and regulator sizes and places are a choice inside the published component height zones. The 1.5 mm tooling holes are drawn as dark discs, not drilled."
+   }
+  },
+  "fan-8038": {
+   "root": "kit2_fan_8038",
+   "files": [
+    "kit2-fan-8038.glb",
+    "kit2-fan-8038-lod1.glb",
+    "kit2-fan-8038-lod2.glb"
+   ],
+   "triangles": [
+    8484,
+    1980,
+    244
+   ],
+   "bytes": [
+    398180,
+    83200,
+    13740
+   ],
+   "size": [
+    84.0,
+    46.0,
+    86.0
+   ],
+   "low": [
+    -42.0,
+    0.0,
+    0.0
+   ],
+   "high": [
+    42.0,
+    46.0,
+    86.0
+   ],
+   "anchors": {
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plug": [
+     -35.0,
+     44.0,
+     0.0
+    ],
+    "axis": [
+     0.0,
+     23.0,
+     41.5
+    ]
+   },
+   "spec": {
+    "kind": "fan",
+    "standard": "80 x 80 x 38",
+    "origin": "the mount anchor: the middle of the carrier's front edge, on its underside",
+    "width": 84.0,
+    "height": 83.0,
+    "depth": 46.0,
+    "over_handle": 86.0,
+    "fan": [
+     80.0,
+     80.0,
+     38.0
+    ],
+    "hole_pitch": 71.5,
+    "bore": 77.0,
+    "flange": 4.0,
+    "blades": 5,
+    "static_blades": 9,
+    "hub": 46.0,
+    "axis": [
+     0.0,
+     23.0,
+     41.5
+    ],
+    "connector": "2 x 3 blind-mate, in the lower rear corner, opening downward",
+    "airflow": "along d, front to back",
+    "mass_g": 280,
+    "mount": "drops into a fan cage; its connector meets a header on the cooling board below",
+    "notes": "Frame, hole pitch, flange, five swept blades, the large hub and nine fixed blades are from a fan maker's sheets. Carrier size, handle, latch, connector and wire run are choices. The mounting holes are not drilled: push pins cover them."
+   }
+  },
   "gpu-fhfl": {
    "root": "kit2_gpu_fhfl",
    "files": [
@@ -70,6 +234,94 @@
     "power": "one 8-position (2 x 4) header at the far end, upper corner; the plug goes in along the card",
     "mount": "seats in a slot connector and bolts by its bracket to the rear panel",
     "notes": "The bracket stands where KIT-001's chassis expects it, 17.4 mm higher on the card than in makers' drawings. Finger position along the card is KIT-001's too."
+   }
+  },
+  "heatsink-2u": {
+   "root": "kit2_heatsink_2u",
+   "files": [
+    "kit2-heatsink-2u.glb",
+    "kit2-heatsink-2u-lod1.glb",
+    "kit2-heatsink-2u-lod2.glb"
+   ],
+   "triangles": [
+    5798,
+    1146,
+    188
+   ],
+   "bytes": [
+    305828,
+    62796,
+    15440
+   ],
+   "size": [
+    100.0,
+    110.0,
+    60.27
+   ],
+   "low": [
+    -50.0,
+    -55.0,
+    0.0
+   ],
+   "high": [
+    50.0,
+    55.0,
+    60.27
+   ],
+   "anchors": {
+    "screw1": [
+     -40.0,
+     -47.0,
+     0.0
+    ],
+    "screw2": [
+     40.0,
+     47.0,
+     0.0
+    ],
+    "screw3": [
+     40.0,
+     -47.0,
+     0.0
+    ],
+    "screw4": [
+     -40.0,
+     47.0,
+     0.0
+    ],
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "spec": {
+    "kind": "heatsink",
+    "standard": "generic 2U",
+    "origin": "the mount anchor: the middle of its footprint, on the top of the main board",
+    "width": 100.0,
+    "depth": 110.0,
+    "height": 60.0,
+    "base": 4.5,
+    "base_under": 6.0,
+    "fins": 57,
+    "fin": 0.3,
+    "fin_pitch": 1.5,
+    "fin_height": 49.5,
+    "pipes": 4,
+    "pipe": 6.0,
+    "screws": [
+     80.0,
+     94.0
+    ],
+    "patch": [
+     72.0,
+     50.0
+    ],
+    "airflow": "along d, front to back",
+    "mass_g": 560,
+    "mount": "four captive spring screws into the socket's frame",
+    "notes": "Fin thickness, pitch, base thickness and the contact patch are from makers' sheets. The footprint, the screw pattern, the pipe diameter and the socket stand-in under the base are choices. The pipes cross the fins and turn back at one side, so the fins stop 14 mm short of that side."
    }
   }
  }

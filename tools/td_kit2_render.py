@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from td_kit2 import build, studio      # noqa: E402
 
+FILL = 1.3
 VIEWS = {"front": (38, 24), "rear": (142, 22), "side": (-62, 16), "top": (20, 62), "back": (-142, 22)}
 
 
@@ -38,9 +39,9 @@ def main():
     used = studio.cycles(scene, samples, size)
     for v in views:
         if v in VIEWS:
-            meshes = fresh(); studio.stage(meshes); studio.camera(meshes, *VIEWS[v], fill=1.12); studio.shoot(out / ("%s-%s.jpg" % (key, v)))
+            meshes = fresh(); studio.stage(meshes); studio.camera(meshes, *VIEWS[v], fill=FILL); studio.shoot(out / ("%s-%s.jpg" % (key, v)))
         elif v == "wire":
-            meshes = fresh(); studio.stage(meshes); studio.camera(meshes, *VIEWS["front"], fill=1.12); studio.wire(meshes); studio.shoot(out / ("%s-wire.jpg" % key), 64)
+            meshes = fresh(); studio.stage(meshes); studio.camera(meshes, *VIEWS["front"], fill=FILL); studio.wire(meshes); studio.shoot(out / ("%s-wire.jpg" % key), 64)
         elif v == "levels":
             meshes = fresh((0, 1, 2)); studio.stage(meshes); studio.camera(meshes, 30, 26, fill=1.1); studio.shoot(out / ("%s-levels.jpg" % key))
         print("KIT2 render", key, v, used)

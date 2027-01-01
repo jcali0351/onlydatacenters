@@ -23,7 +23,7 @@ import {
 import { CATALOG_VERSION } from './dot-assets.js';
 import {
   createMockClaudeProvider,
-  createArchitect001BProvider,
+
   build001BMessagePayload,
   revealTextProgressively
 } from './dot-mock-provider.js';
@@ -328,7 +328,7 @@ function createLocalVoiceController({ onStateChange }) {
 
 export function mountDotArchitect({ container, studio, buildSection, toggleButtons = [] }) {
   const sessionId = 'da-' + Math.random().toString(36).slice(2, 10);
-  let provider = createMockClaudeProvider();
+  const provider = createMockClaudeProvider();
   let serverSession = null;
   let runtimeToken = ''; // Held strictly in memory; never written to storage or committed
   let cloudConsent = false;
@@ -350,14 +350,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   container.replaceChildren();
 
   const orb = el('span', { class: 'da-orb', 'aria-hidden': 'true' });
-  const providerPill = el('button', {
-    type: 'button',
-    class: 'da-pill da-pill-btn',
-    id: 'da-provider-pill',
-    'aria-expanded': 'false',
-    'aria-controls': 'da-conn-drawer',
-    title: 'Configure private DOT-ARCHITECT-001B preview endpoint'
-  }, 'LOCAL MOCK · 001B');
+  const providerPill = el('span', {class:'da-pill', id:'da-provider-pill'}, 'LOCAL DEMO');
   const undoBtn = el('button', { type: 'button', class: 'da-icon-btn', id: 'da-undo', title: 'Undo last change', 'aria-label': 'Undo last change' }, '↶ Undo');
   const redoBtn = el('button', { type: 'button', class: 'da-icon-btn', id: 'da-redo', title: 'Redo change', 'aria-label': 'Redo change' }, '↷ Redo');
   const closeBtn = el('button', { type: 'button', class: 'da-icon-btn da-close', id: 'da-close', title: 'Hide Dot Architect', 'aria-label': 'Hide Dot Architect' }, '×');
@@ -376,43 +369,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     el('div', { class: 'da-head-actions' }, undoBtn, redoBtn, closeBtn)
   );
 
-  // Private Preview Backend Connection Drawer (collapsed by default; zero auto-requests)
-  const endpointInput = el('input', {
-    id: 'da-endpoint',
-    type: 'text',
-    value: '/api/dot/architect',
-    autocomplete: 'off',
-    placeholder: '/api/dot/architect',
-    'aria-label': 'Architect 001B endpoint URL'
-  });
-  const tokenInput = el('input', {
-    id: 'da-token',
-    type: 'password',
-    autocomplete: 'off',
-    placeholder: 'Private preview bearer token (memory only)',
-    'aria-label': 'Private preview bearer token'
-  });
-  const consentCheckbox = el('input', {
-    id: 'da-consent',
-    type: 'checkbox'
-  });
-  const consentLabel = el('label', { class: 'da-consent-label' },
-    consentCheckbox,
-    el('span', {}, 'Consent: send my message, a text description of the current hall, the last 3 exchanges, and public catalog records to Anthropic via /api/dot/architect (IP & token are not sent to Anthropic).')
-  );
-  const connStatus = el('p', { id: 'da-conn-status', class: 'da-conn-status', role: 'status' }, 'Offline Local Mock active — zero requests sent.');
-  const connectBtn = el('button', { type: 'button', id: 'da-connect-btn', class: 'da-btn-confirm' }, 'Connect 001B');
-  const disconnectBtn = el('button', { type: 'button', id: 'da-disconnect-btn', class: 'da-btn-cancel' }, 'Use Local Mock');
-  const connDrawer = el('section', { id: 'da-conn-drawer', class: 'da-conn-drawer', 'aria-label': 'DOT-ARCHITECT-001B Private Preview Connection', hidden: true },
-    el('label', { class: 'da-field' }, el('span', {}, 'Endpoint'), endpointInput),
-    el('label', { class: 'da-field' }, el('span', {}, 'Private Preview Token'), tokenInput),
-    consentLabel,
-    el('div', { class: 'da-plan-actions' }, connectBtn, disconnectBtn),
-    connStatus
-  );
-
-  // Privacy & Disclosure bar
-  const privacyText = el('span', { id: 'da-privacy-text' }, 'Local mock active: no prompts, rack layouts, or audio leave your browser. Click the mode pill above to connect /api/dot/architect with explicit consent.');
+  const privacyText = el('span', {id:'da-privacy-text'}, 'Guided demo runs in this browser. No Claude calls.');
   const privacyBadge = el('span', { class: 'da-dot-badge', id: 'da-privacy-badge' }, 'PRIVATE');
   const privacyBar = el('div', { class: 'da-privacy', id: 'da-privacy' }, privacyBadge, privacyText);
 
@@ -502,7 +459,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   const sendBtn = el('button', { type: 'submit', id: 'da-send', class: 'da-send-btn' }, 'Send');
   const form = el('form', { id: 'da-form', class: 'da-form' }, input, stopStreamBtn, sendBtn);
 
-  container.append(header, connDrawer, privacyBar, hallBar, linkLegend, telemetry, voiceBar, captionBox, thread, quickRow, form);
+  container.append(header, privacyBar, hallBar, linkLegend, telemetry, voiceBar, captionBox, thread, quickRow, form);
 
   // Voice controller wiring
   const voice = createLocalVoiceController({
@@ -744,7 +701,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     const switchBtn = el('button', {
       type: 'button',
       class: 'da-btn-cancel',
-      onClick: () => disconnect001B('Switched to Local Guided/Mock mode.')
+      onClick: () => setOpen(true)
     }, 'Switch to Guided Local Mode');
 
     const box = el('section', { class: 'da-card da-plan-card is-blocked', role: 'alert', dataset: { fallbackStatus: status || 'error' } },
@@ -1381,85 +1338,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     }
   }
 
-  async function connect001B({ baseUrl = '', token = '', consent = false } = {}) {
-    const cleanToken = String(token || '').trim();
-    if (!cleanToken) {
-      connStatus.textContent = 'Enter a private preview bearer token first.';
-      return { ok: false, status: 'missing_token' };
-    }
-    if (!consent) {
-      connStatus.textContent = 'Check the cloud disclosure consent box before connecting.';
-      return { ok: false, status: 'missing_consent' };
-    }
-    runtimeToken = cleanToken;
-    cloudConsent = true;
-    const nextProvider = createArchitect001BProvider({
-      baseUrl,
-      getToken: () => runtimeToken,
-      getConsent: () => cloudConsent
-    });
-    connStatus.textContent = 'Checking /api/dot/architect/capabilities…';
-    try {
-      const { httpStatus, data } = await nextProvider.fetchCapabilities();
-      if (httpStatus !== 200 || data?.status !== 'ok') {
-        runtimeToken = '';
-        cloudConsent = false;
-        connStatus.textContent = `Connection rejected (HTTP ${httpStatus}: ${data?.status || 'error'}). Remaining in offline local mock mode.`;
-        renderFallbackNotice(data?.status, data, httpStatus);
-        return { ok: false, httpStatus, data };
-      }
-      provider = nextProvider;
-      serverSession = null;
-      const snap = studio.getSnapshot();
-      hallScene = snap.project.items.length ? syncRackProjectToHall(snap.project, emptyHallScene(0), activeRackId) : emptyHallScene(0);
-      renderHallSwitcher();
-      if (data.limits?.message_chars) input.maxLength = data.limits.message_chars;
-      providerPill.textContent = `001B · ${data.model || 'CONNECTED'}`;
-      privacyBadge.textContent = '001B LIVE';
-      privacyText.textContent = `Connected to ${data.model || 'DOT-ARCHITECT-001B'} (consented private preview). Message, hall summary, and last 3 exchanges are sent; audio remains local-only.`;
-      connStatus.textContent = `Connected (${data.model}; max ${data.limits?.message_chars || 900} chars, ${data.limits?.racks || 128} racks, ${data.limits?.links || 1000} links).`;
-      connDrawer.hidden = true;
-      providerPill.setAttribute('aria-expanded', 'false');
-      appendMessage('assistant', `Connected to DOT-ARCHITECT-001B (${data.model}). Proposals require preview and confirmation; audio stays browser-local.`);
-      return { ok: true, httpStatus, capabilities: data };
-    } catch (err) {
-      runtimeToken = '';
-      cloudConsent = false;
-      connStatus.textContent = `Could not reach endpoint: ${err?.message || 'network error'}. Remaining in local mock mode.`;
-      return { ok: false, error: err?.message || 'network error' };
-    }
-  }
-
-  function disconnect001B(note = 'Switched back to Offline Local Mock mode.') {
-    runtimeToken = '';
-    cloudConsent = false;
-    serverSession = null;
-    tokenInput.value = '';
-    consentCheckbox.checked = false;
-    provider = createMockClaudeProvider();
-    input.maxLength = BUDGETS.maxPromptChars;
-    providerPill.textContent = 'LOCAL MOCK · 001B';
-    privacyBadge.textContent = 'PRIVATE';
-    privacyText.textContent = 'Local mock active: no prompts, rack layouts, or audio leave your browser. Click the mode pill above to connect /api/dot/architect with explicit consent.';
-    connStatus.textContent = note;
-    connDrawer.hidden = true;
-    providerPill.setAttribute('aria-expanded', 'false');
-  }
-
-  // Event bindings
-  providerPill.addEventListener('click', () => {
-    const show = connDrawer.hidden;
-    connDrawer.hidden = !show;
-    providerPill.setAttribute('aria-expanded', String(show));
-  });
-  connectBtn.addEventListener('click', () => {
-    connect001B({
-      baseUrl: endpointInput.value,
-      token: tokenInput.value,
-      consent: consentCheckbox.checked
-    });
-  });
-  disconnectBtn.addEventListener('click', () => disconnect001B());
   form.addEventListener('submit', e => {
     e.preventDefault();
     runPrompt(input.value);
@@ -1489,7 +1367,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
 
   appendMessage(
     'assistant',
-    'Ready to build live in 3D using real ODC Matrix GLB assets. Works offline with Local Mock or connects to DOT-ARCHITECT-001B (/api/dot/architect) with preview/confirm, verified citations, Undo/Redo, and local-only voice.'
+    'Preview a rack with the local equipment catalog. Confirm to assemble it, or cancel to keep your current design.'
   );
 
   setOpen(openState);
@@ -1502,8 +1380,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     runPrompt,
     confirmPending,
     cancelPending,
-    connect001B,
-    disconnect001B,
     selectHallRack,
     getHallScene: () => serializeHallScene(hallScene),
     getServerSession: () => serverSession,
@@ -1511,13 +1387,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     getLastActionResult: () => lastActionResult,
     getLastBOM: () => lastAppliedBom,
     getVoiceController: () => voice,
-    setProvider(nextProvider) {
-      if (!nextProvider || typeof nextProvider.streamTurn !== 'function') {
-        throw new Error('Provider must implement async generator streamTurn().');
-      }
-      provider = nextProvider;
-      providerPill.textContent = nextProvider.label || nextProvider.id || 'CUSTOM PROVIDER';
-    },
     getProtocolContract: () => ({
       protocol: PROTOCOL_VERSION,
       serverContractVersion: SERVER_CONTRACT_VERSION,

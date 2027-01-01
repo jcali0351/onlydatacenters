@@ -225,10 +225,11 @@ for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export def
     if digest(clip)!=line["sha256"]:
         raise ValueError("Dialogue digest mismatch: "+asset)
     put("cast/"+asset,clip)
-# Hardware Assembly Workbench (GAME-TECH-RACE-004 / 005): exact scoped runtime modules, data and stylesheet.
+# Hardware Assembly Workbench (GAME-TECH-RACE-004 / 005 / 006): exact scoped runtime modules, data and stylesheet.
 # Tests and standalone harnesses stay out of the production site.
 for part in (
     "tech-race-kit-bridge.js",
+    "tech-race-progression.js",
     "tech-race-adapter.js",
     "tech-race-ui.js",
     "tech-race-ui.css",

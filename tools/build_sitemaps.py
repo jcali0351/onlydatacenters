@@ -21,7 +21,10 @@ BASE = os.environ.get("ODC_BASE", "https://odcmatrix.com/").rstrip("/") + "/"
 TODAY = datetime.date.today().isoformat()
 
 # the hand-made pages: (file, changefreq, priority, live) — live pages change every day with the news and the pipeline
-PAGES = [
+# Journal routes are exact renderer outputs, verified by test-journal-release.js.
+with open(os.path.join(ROOT, "data", "editorial", "journal-routes.json"), encoding="utf-8") as journal_file:
+    journal_routes = json.load(journal_file)
+PAGES = [(name, "weekly", "0.6", False) for name in journal_routes] + [
     ("", "daily", "1.0", True), ("map.html", "weekly", "0.9", False), ("command.html", "daily", "0.9", True), ("directory.html", "weekly", "0.9", False),
     ("ai.html", "weekly", "0.9", False), ("pipeline.html", "daily", "0.8", True), ("projects.html", "daily", "0.8", True), ("news.html", "daily", "0.8", True),
     ("places.html", "weekly", "0.8", False), ("companies.html", "weekly", "0.8", False), ("calculators.html", "monthly", "0.8", False),

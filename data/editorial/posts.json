@@ -13,15 +13,18 @@
     "sources": [
       {
         "url": "https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-20261222.htm",
-        "label": "New Era Energy & Digital · Form 8-K, items 7.01 and 8.01"
+        "label": "New Era Energy & Digital · Form 8-K, items 7.01 and 8.01",
+        "short": "Form 8-K"
       },
       {
         "url": "https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-ex99_1.htm",
-        "label": "New Era Energy & Digital · Exhibit 99.1"
+        "label": "New Era Energy & Digital · Exhibit 99.1",
+        "short": "Exhibit 99.1"
       },
       {
         "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
-        "label": "IEA · Key Questions on Energy and AI, executive summary"
+        "label": "IEA · Key Questions on Energy and AI, executive summary",
+        "short": "IEA outlook"
       }
     ],
     "slides": [
@@ -137,6 +140,25 @@
         "https://www.mesabitribune.com/news/local/irrr-submitted-potential-hibbing-data-center-site-to-deed/article_4bd98dd9-62cd-438d-adbe-5ae27297a563.html",
         "Hibbing site enters Minnesota’s data center discussion"
       ]
-    ]
+    ],
+    "kind": "analysis",
+    "status": "published",
+    "series": "issue-01",
+    "tags": [
+      "Texas",
+      "leases",
+      "power",
+      "AI infrastructure"
+    ],
+    "related": [
+      "learn-power",
+      "learn-cooling",
+      "learn-data-centers"
+    ],
+    "caption": "Illustrative construction scene from the ODC Matrix film library. The image does not depict the Texas project. Illustration: ODC Matrix",
+    "table": {
+      "section": "power",
+      "caption": "Phase 1 figures from the December disclosures"
+    }
   }
 ]

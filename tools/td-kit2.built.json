@@ -1,0 +1,119 @@
+{
+ "version": "KIT-002",
+ "blender": "5.3.0",
+ "parts": {
+  "gpu-fhfl": {
+   "root": "kit2_gpu_fhfl",
+   "kind": "gpu",
+   "levels": [
+    {
+     "triangles": 10762,
+     "vertices": 14069,
+     "bytes": 592648,
+     "primitives": 13,
+     "materials": 13,
+     "sha256": "49d43c4a2bdda3a4d3dd4229b15084e542a6fb6214ae8e5b1b5c199cf4720087",
+     "file": "kit2-gpu-fhfl.glb",
+     "lod": 0,
+     "size_mm": [
+      39.0,
+      278.43,
+      122.25
+     ],
+     "low_mm": [
+      -19.5,
+      -267.0,
+      -8.25
+     ],
+     "high_mm": [
+      19.5,
+      11.43,
+      114.0
+     ],
+     "anchors": 2,
+     "pieces": 268,
+     "flicker": 0
+    },
+    {
+     "triangles": 554,
+     "vertices": 976,
+     "bytes": 46808,
+     "primitives": 9,
+     "materials": 9,
+     "sha256": "c213b24f58f69fd1b8117ae20ed8442f801aa188bbbb8bba709c7dd8e4e22ab2",
+     "file": "kit2-gpu-fhfl-lod1.glb",
+     "lod": 1,
+     "size_mm": [
+      38.74,
+      278.43,
+      122.25
+     ],
+     "low_mm": [
+      -19.37,
+      -267.0,
+      -8.25
+     ],
+     "high_mm": [
+      19.37,
+      11.43,
+      114.0
+     ],
+     "anchors": 2,
+     "pieces": 34,
+     "flicker": 0
+    },
+    {
+     "triangles": 168,
+     "vertices": 332,
+     "bytes": 14460,
+     "primitives": 6,
+     "materials": 6,
+     "sha256": "09dc418b7f7a1fa183190d402589a25d256c08136a157d2d147d8da79e131939",
+     "file": "kit2-gpu-fhfl-lod2.glb",
+     "lod": 2,
+     "size_mm": [
+      38.74,
+      278.43,
+      122.25
+     ],
+     "low_mm": [
+      -19.37,
+      -267.0,
+      -8.25
+     ],
+     "high_mm": [
+      19.37,
+      11.43,
+      114.0
+     ],
+     "anchors": 2,
+     "pieces": 14,
+     "flicker": 0
+    }
+   ],
+   "problems": [],
+   "pictures": {
+    "gpu": {
+     "pixels": [
+      512,
+      192
+     ],
+     "bytes": 6775,
+     "sha256": "c42145714375e0f39ec9d762210aa1823b0477fc01ef6f713f54a8dabd492b73"
+    }
+   },
+   "anchors": {
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "power": [
+     -11.03,
+     -267.0,
+     75.4
+    ]
+   }
+  }
+ }
+}

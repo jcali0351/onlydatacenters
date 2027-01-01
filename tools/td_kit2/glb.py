@@ -90,7 +90,7 @@ def write(path, root, extras, nodes, anchors, pictures, uvs=True, generator="td_
         gnodes.append(n); children.append(len(gnodes))
     rootnode = {"name": root, "children": children}
     if extras: rootnode["extras"] = extras
-    doc = {"asset": {"version": "2.0", "generator": generator}, "scene": 0, "scenes": [{"name": root, "nodes": [0]}], "nodes": [rootnode] + gnodes, "meshes": meshes,
+    doc = {"asset": {"version": "2.0", "generator": generator}, "scene": 0, "scenes": [{"name": "Scene", "nodes": [0]}], "nodes": [rootnode] + gnodes, "meshes": meshes,
            "materials": [mats.gltf(n, used_pics) for n in used_mats], "accessors": accessors, "bufferViews": views}
     if images: doc["images"] = images; doc["textures"] = textures; doc["samplers"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}]
     while len(buf) % 4: buf.append(0)

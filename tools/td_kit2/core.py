@@ -17,6 +17,7 @@ import bpy, bmesh, math
 from contextlib import contextmanager
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import tessellate_polygon
 
 MM = 0.001
 VERSION = "KIT-002"
@@ -225,7 +226,7 @@ class Part:
         """Push a counter-clockwise outline of (u, v) points from height t0 to t1 along the frame's Z. bevel chamfers both ends."""
         t0, t1 = sorted((t0, t1)); s = Shell(); n = len(outline); b = min(bevel, (t1 - t0) * .45); cm = cap_mat or mat
         area = sum(outline[i][0] * outline[(i + 1) % n][1] - outline[(i + 1) % n][0] * outline[i][1] for i in range(n))
-        assert area > 0, (self.key, "a prism outline must run counter-clockwise")
+        if area < 0: outline = outline[::-1]
         if b > 1e-6:
             small = inset(outline, b); rings = [[s.vert(u, v, t0) for u, v in small], [s.vert(u, v, t0 + b) for u, v in outline], [s.vert(u, v, t1 - b) for u, v in outline], [s.vert(u, v, t1) for u, v in small]]
         else: rings = [[s.vert(u, v, t0) for u, v in outline], [s.vert(u, v, t1) for u, v in outline]]
@@ -500,7 +501,8 @@ class Part:
             n = Vector(key[:3]).normalized(); t1 = n.orthogonal().normalized(); t2 = n.cross(t1); flat = []
             for node, f, sid in faces:
                 pts = [(v.co.dot(t1), v.co.dot(t2)) for v in f.verts]
-                flat.append((min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts), pts, sid, node, f))
+                pieces = [pts] if len(pts) <= 4 else [[pts[i] for i in tri] for tri in tessellate_polygon([[Vector((q[0], q[1], 0)) for q in pts]])]     # an outline with a dent is compared triangle by triangle
+                flat.append((min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts), pieces, sid, node, f))
             flat.sort(key=lambda q: q[0])
             for i, a in enumerate(flat):
                 for b2 in flat[i + 1:]:
@@ -508,7 +510,7 @@ class Part:
                     if a[5] == b2[5] or b2[2] >= a[3] - 1e-6 or b2[3] <= a[2] + 1e-6: continue
                     pair = (min(id(a[7]), id(b2[7])), max(id(a[7]), id(b2[7])))
                     if pair in seen: continue
-                    area = _overlap(a[4], b2[4])
+                    area = sum(_overlap(x, y) for x in a[4] for y in b2[4])
                     if area > min_area:
                         seen.add(pair); c = a[7].calc_center_median(); found.append((a[6], (round(c.x, 2), round(c.y, 2), round(c.z, 2)), round(area, 2)))
         return found

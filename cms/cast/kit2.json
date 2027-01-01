@@ -1,0 +1,76 @@
+{
+ "version": "KIT-002",
+ "units": "millimetres here; the models are in metres, +Y up, front facing +Z",
+ "parts": {
+  "gpu-fhfl": {
+   "root": "kit2_gpu_fhfl",
+   "files": [
+    "kit2-gpu-fhfl.glb",
+    "kit2-gpu-fhfl-lod1.glb",
+    "kit2-gpu-fhfl-lod2.glb"
+   ],
+   "triangles": [
+    10762,
+    554,
+    168
+   ],
+   "bytes": [
+    592648,
+    46808,
+    14460
+   ],
+   "size": [
+    39.0,
+    278.43,
+    122.25
+   ],
+   "low": [
+    -19.5,
+    -267.0,
+    -8.25
+   ],
+   "high": [
+    19.5,
+    11.43,
+    114.0
+   ],
+   "anchors": {
+    "mount": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "power": [
+     -11.03,
+     -267.0,
+     75.4
+    ]
+   },
+   "spec": {
+    "kind": "gpu",
+    "standard": "PCIe",
+    "origin": "the mount anchor, as KIT-001: centre of its two slots, outer face of its bracket, bottom edge of the board above the contacts",
+    "length": 267.0,
+    "height": 111.15,
+    "contacts": 8.25,
+    "bracket": 120.0,
+    "tab": 11.43,
+    "slots": 2,
+    "pitch": 40.64,
+    "thickness": 39.0,
+    "bracket_sheet": 0.86,
+    "fingers": [
+     11,
+     71
+    ],
+    "finger_pitch": 1.0,
+    "fins": 42,
+    "fin_pitch": 2.0,
+    "fin": 0.3,
+    "power": "one 8-position (2 x 4) header at the far end, upper corner; the plug goes in along the card",
+    "mount": "seats in a slot connector and bolts by its bracket to the rear panel",
+    "notes": "The bracket stands where KIT-001's chassis expects it, 17.4 mm higher on the card than in makers' drawings. Finger position along the card is KIT-001's too."
+   }
+  }
+ }
+}

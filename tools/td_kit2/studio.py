@@ -85,6 +85,8 @@ def camera(objects, turn=35.0, lift=28.0, lens=85.0, fill=0.80, aim=None, fstop=
 def shoot(path, samples=None):
     scene = bpy.context.scene
     if samples: scene.cycles.samples = samples
+    jpg = str(path).lower().endswith(".jpg"); scene.render.image_settings.file_format = "JPEG" if jpg else "PNG"
+    if jpg: scene.render.image_settings.quality = 90
     scene.render.filepath = str(path); bpy.ops.render.render(write_still=True); return path
 
 

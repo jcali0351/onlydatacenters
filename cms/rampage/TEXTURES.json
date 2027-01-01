@@ -22,18 +22,18 @@
   "models_with_pictures": {
    "verified": 0,
    "noted": 23,
-   "own": 0,
+   "own": 2,
    "partial": 87,
    "missing": 26
   },
   "pictures_inside_models": {
    "verified": 0,
    "noted": 41,
-   "own": 0,
+   "own": 2,
    "partial": 157,
    "missing": 28
   },
-  "models_without_pictures": 30,
+  "models_without_pictures": 31,
   "textures_made_in_code": 24
  },
  "picture_files": [
@@ -2039,6 +2039,18 @@
     "cms/cast/v-heli.glb",
     "cms/cast/v-ifv.glb",
     "cms/cast/v-jet.glb"
+   ]
+  },
+  {
+   "id": "kit2",
+   "title": "Server parts kit, KIT-002 (GAME-ASSET-FIDELITY-003)",
+   "record": "own",
+   "source": "Modelled for this game in Blender by tools/td_kit2_build.py from the numbers in tools/td_kit2/parts. The only pictures are the printed labels, which tools/td_kit2/labels.py draws: flat colours, made-up codes from a fixed seed, and lettering set in Blender's built-in font (Bfont, which Blender ships for use in what is made with it). No photograph, scan, download or generated image goes into them. Every name and number on a label is made up for the game.",
+   "licence": "Original work for this project",
+   "evidence": "tools/td_kit2/labels.py and each part's pictures(); the hash of every label picture is in tools/td-kit2.built.json",
+   "files": [
+    "cms/cast/kit2-gpu-fhfl.glb",
+    "cms/cast/kit2-gpu-fhfl-lod1.glb"
    ]
   }
  ],
@@ -4641,6 +4653,60 @@
    "record": null
   },
   {
+   "file": "cms/cast/kit2-gpu-fhfl-lod1.glb",
+   "bytes": 46808,
+   "sha256": "c213b24f58f69fd1b8117ae20ed8442f801aa188bbbb8bba709c7dd8e4e22ab2",
+   "pictures": [
+    {
+     "index": 0,
+     "name": "k2_gpu",
+     "use": [
+      "colour"
+     ],
+     "type": "image/png",
+     "px": [
+      512,
+      192
+     ],
+     "bytes": 6775,
+     "sha256": "c42145714375e0f39ec9d762210aa1823b0477fc01ef6f713f54a8dabd492b73"
+    }
+   ],
+   "group": "kit2",
+   "record": "own"
+  },
+  {
+   "file": "cms/cast/kit2-gpu-fhfl-lod2.glb",
+   "bytes": 14460,
+   "sha256": "09dc418b7f7a1fa183190d402589a25d256c08136a157d2d147d8da79e131939",
+   "pictures": [],
+   "group": null,
+   "record": null
+  },
+  {
+   "file": "cms/cast/kit2-gpu-fhfl.glb",
+   "bytes": 592648,
+   "sha256": "49d43c4a2bdda3a4d3dd4229b15084e542a6fb6214ae8e5b1b5c199cf4720087",
+   "pictures": [
+    {
+     "index": 0,
+     "name": "k2_gpu",
+     "use": [
+      "colour"
+     ],
+     "type": "image/png",
+     "px": [
+      512,
+      192
+     ],
+     "bytes": 6775,
+     "sha256": "c42145714375e0f39ec9d762210aa1823b0477fc01ef6f713f54a8dabd492b73"
+    }
+   ],
+   "group": "kit2",
+   "record": "own"
+  },
+  {
    "file": "cms/cast/leena.glb",
    "bytes": 1111108,
    "sha256": "cbc70193ac21a6592d9d0444ad7fb654632aea015c3bfbf6a7c387d7280c3933",
@@ -6690,14 +6756,14 @@
   },
   {
    "file": "cms/rampage/campaign.js",
-   "line": 52,
+   "line": 96,
    "call": "CanvasTexture((()=>",
    "what": "Warning mark that floats over campaign equipment.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/campaign.js",
-   "line": 89,
+   "line": 133,
    "call": "CanvasTexture(tab)",
    "what": "The tablet's live screen, 512 × 336.",
    "made_from": "drawn in code, with cms/cast/odc-logo.jpg"
@@ -6795,35 +6861,35 @@
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1309,
+   "line": 1353,
    "call": "CanvasTexture(ink)",
    "what": "Shop lettering, 2048 × 1024.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1640,
+   "line": 1684,
    "call": "CanvasTexture(shade)",
    "what": "Contact shadow under vehicles and people, 96 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1742,
+   "line": 1786,
    "call": "CanvasTexture(c);t.colorSpace",
    "what": "Protest-sign lettering, one sheet for all signs (one maker, two sheets).",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1753,
+   "line": 1797,
    "call": "PMREMGenerator(renderer)",
    "what": "Blurred copies of the sky that surfaces mirror.",
    "made_from": "computed from the sky panorama"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1775,
+   "line": 1819,
    "call": "WebGLRenderTarget(Math.min(W",
    "what": "A photograph of each skyline tower, taken in the game and shown in place of the tower.",
    "made_from": "rendered from cms/cast/sky-*.glb"

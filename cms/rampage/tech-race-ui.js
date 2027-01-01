@@ -18,8 +18,11 @@ import {
   buildProgressionDashboard,
   derivePartBenefitSummary
 } from './tech-race-progression.js';
+import {
+  createWorkbenchGamepad
+} from './tech-race-gamepad.js';
 
-export const TECH_RACE_UI_VERSION = 'game-tech-race-006.v1';
+export const TECH_RACE_UI_VERSION = 'game-tech-race-007.v1';
 
 // Verified existing repository GLB registry under cms/cast/ (origin/main 4e16762).
 // Fable or the game host may inject an updated registry via options.assets without changing UI code.
@@ -1351,6 +1354,12 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
     renderAssembly,
     triggerEvent,
     setCameraPreset,
+    orbitBy(dYaw, dPitch) {
+      if (!dYaw && !dPitch) return;
+      camGoal.yaw -= dYaw;
+      camGoal.pitch = clamp(camGoal.pitch + dPitch, 0.08, 1.48);
+      invalidate();
+    },
     zoom(factor) {
       camGoal.radius = clamp(camGoal.radius * factor, 0.45, 14);
       invalidate();
@@ -1641,6 +1650,13 @@ export function mount(container, options = {}) {
     role: 'img',
     'aria-label': 'Interactive 3D component assembly stage. Drag to orbit, scroll to zoom, click a socket to select.'
   });
+  const gpBar = el('div', {
+    class: 'trw-gp-bar',
+    id: 'trw-gp-bar',
+    role: 'region',
+    'aria-label': 'Controller hints',
+    hidden: true
+  });
   const feedbackBar = el('div', { class: 'trw-feedback', id: 'trw-feedback', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
 
   const centerStage = el('main', { class: 'trw-stage', 'aria-label': '3D assembly bench' },
@@ -1650,6 +1666,7 @@ export function mount(container, options = {}) {
     ),
     comparePanel,
     el('div', { class: 'trw-canvas-wrap' }, canvas),
+    gpBar,
     feedbackBar
   );
 
@@ -2109,7 +2126,10 @@ export function mount(container, options = {}) {
     compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
     compareToggleBtn.classList.toggle('is-active', compareOpen);
     comparePanel.hidden = !compareOpen;
-    if (!compareOpen) return;
+    if (!compareOpen) {
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
 
     const { rows, totals, baselineRackId, topComputeRackId } = comp;
     if (!rows.length) {
@@ -2117,6 +2137,7 @@ export function mount(container, options = {}) {
       compareTableHost.replaceChildren(
         el('p', { class: 'trw-empty', id: 'trw-compare-caption' }, 'No commissioned 42U racks yet. Complete and commission rack_01, then build rack_02 to compare performance side-by-side.')
       );
+      gamepadCtrl?.syncFocusAfterRender();
       return;
     }
 
@@ -2200,6 +2221,7 @@ export function mount(container, options = {}) {
       tbody
     );
     compareTableHost.replaceChildren(table);
+    gamepadCtrl?.syncFocusAfterRender();
   }
 
   function renderChecklist(prog) {
@@ -2399,6 +2421,23 @@ export function mount(container, options = {}) {
     commitBtn.textContent = assembly.commitLabel || 'Commit Assembly';
   }
 
+  let gamepadCtrl = null;
+
+  function renderGamepadHints({ connected, active, family, hints }) {
+    gpBar.hidden = !connected;
+    gpBar.classList.toggle('is-active', Boolean(active));
+    if (!connected) {
+      gpBar.replaceChildren();
+      return;
+    }
+    const badge = el('span', { class: 'trw-gp-badge', id: 'trw-gp-badge' }, family === 'ps' ? 'PS Pad' : 'Gamepad');
+    const items = (hints || []).map(h => el('span', { class: 'trw-gp-item' },
+      el('kbd', { class: 'trw-gp-kbd' }, h.key),
+      el('span', { class: 'trw-gp-lbl' }, h.label)
+    ));
+    gpBar.replaceChildren(badge, ...items);
+  }
+
   function renderAll({ animateSlotId = null } = {}) {
     if (destroyed) return;
     const assembly = getActiveAssembly();
@@ -2416,6 +2455,7 @@ export function mount(container, options = {}) {
       selectedPartKind: pickedPart?.slotKind || null,
       animateSlotId
     });
+    gamepadCtrl?.syncFocusAfterRender();
   }
 
   // Subscribe to real engine events
@@ -2464,11 +2504,61 @@ export function mount(container, options = {}) {
   setFeedback(lastFeedback.tone, lastFeedback.code, lastFeedback.message);
   renderAll();
 
+  gamepadCtrl = createWorkbenchGamepad({
+    root,
+    container,
+    getGamepads: options.getGamepads || null,
+    onStageStep(delta) {
+      const availableStages = [...new Set((state?.assemblies || []).map(a => a.kind))];
+      const stages = availableStages.length ? availableStages : TECH_RACE_UI_CONTRACT.stages;
+      if (!stages.length) return;
+      const curIdx = Math.max(0, stages.indexOf(state?.activeStage));
+      const next = stages[(curIdx + delta + stages.length) % stages.length];
+      if (next) runAction(() => engine.selectStage(next), 'state');
+    },
+    onNextStep() {
+      const act = lastProgression?.nextStep?.action;
+      if (act && !nextStepBtn.hidden && !nextStepBtn.disabled) {
+        executeGuidedAction(act);
+      }
+    },
+    onToggleCompare() {
+      compareOpen = !compareOpen;
+      renderComparePanel();
+    },
+    onToggleCutaway() {
+      if (!shellToggleBtn.hidden && !shellToggleBtn.disabled) {
+        shellToggleBtn.click();
+      }
+    },
+    onBack: handleEscape,
+    onClose: typeof options.onClose === 'function' ? options.onClose : null,
+    onOrbit: (dYaw, dPitch) => viewport.orbitBy(dYaw, dPitch),
+    onZoom: factor => viewport.zoom(factor),
+    onHintsChange: renderGamepadHints,
+    onConnectionChange({ connected, family }) {
+      if (destroyed) return;
+      if (connected) {
+        setFeedback('info', 'GAMEPAD_READY', `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
+      } else {
+        setFeedback('info', 'GAMEPAD_DISCONNECTED', 'Controller disconnected — mouse, touch, and keyboard remain active.');
+      }
+    },
+    getUiState: () => ({
+      compareOpen,
+      hasPickedPart: Boolean(selectedPartId),
+      hasNextStep: Boolean(!nextStepBtn.hidden && !nextStepBtn.disabled && lastProgression?.nextStep?.action),
+      canCutaway: !shellToggleBtn.hidden
+    })
+  });
+
   const handle = {
     version: TECH_RACE_UI_VERSION,
     getState: () => state,
     getMetrics: () => viewport.getMetrics(),
     getProgression: () => lastProgression,
+    getGamepadState: () => gamepadCtrl?.getState() || null,
+    pollGamepadNow: dt => gamepadCtrl?.pollOnce(dt),
     handleEscape,
     setStage: stageId => runAction(() => engine.selectStage(stageId), 'state'),
     setCompareOpen(open) {
@@ -2486,6 +2576,8 @@ export function mount(container, options = {}) {
     unmount() {
       if (destroyed) return;
       destroyed = true;
+      try { gamepadCtrl?.dispose(); } catch {}
+      gamepadCtrl = null;
       try { unsubscribe?.(); } catch {}
       root.removeEventListener('keydown', onKeydown);
       viewport.dispose();

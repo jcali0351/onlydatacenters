@@ -26,13 +26,57 @@ export const CONTRACTS=[
 const contract=i=>CONTRACTS[i]||{text:"Bring "+(30+(i-CONTRACTS.length+1)*10)+" MW online",done:s=>s.served>=30+(i-CONTRACTS.length+1)*10-.05,pay:200000+i*40000};
 
 const ROADS=[-44,0,44]; // the streets that lead up to the site
+const SITE_CORE_KEYS=new Set(["v","cash","raids","contract","nextRaid","race","mission_ext","tech_race_ext","units"]);
+const FORBIDDEN_KEYS=new Set(["__proto__","constructor","prototype"]);
+const EXTRA_KEY_RE=/^[A-Za-z0-9_$-]{1,64}$/;
+function cloneExtra(v,depth=0){
+  if(depth>8)return undefined;
+  if(v===null||typeof v==="boolean")return v;
+  if(typeof v==="number")return Number.isFinite(v)?v:undefined;
+  if(typeof v==="string")return v.length<=32768?v:undefined;
+  if(Array.isArray(v)){
+    if(v.length>256)return undefined;
+    const out=[];
+    for(const item of v){const c=cloneExtra(item,depth+1);if(c===undefined)return undefined;out.push(c)}
+    return out;
+  }
+  if(typeof v==="object"){
+    const proto=Object.getPrototypeOf(v);
+    if(proto!==Object.prototype&&proto!==null)return undefined;
+    const keys=Object.keys(v);
+    if(keys.length>64)return undefined;
+    const out={};
+    for(const k of keys){
+      if(FORBIDDEN_KEYS.has(k)||!EXTRA_KEY_RE.test(k))return undefined;
+      const c=cloneExtra(v[k],depth+1);
+      if(c===undefined)return undefined;
+      out[k]=c;
+    }
+    return out;
+  }
+  return undefined;
+}
+function keepExtras(q){
+  if(!q||typeof q!=="object"||Array.isArray(q))return null;
+  const out={};let count=0;
+  for(const k of Object.keys(q)){
+    if(SITE_CORE_KEYS.has(k)||FORBIDDEN_KEYS.has(k)||!EXTRA_KEY_RE.test(k))continue;
+    const c=cloneExtra(q[k],0);
+    if(c===undefined)continue;
+    out[k]=c;count++;
+    if(count>32)break;
+  }
+  if(!count)return null;
+  try{if(JSON.stringify(out).length>65536)return null}catch{return null}
+  return out;
+}
 
 export function createCampaign(g){
   const {squads,crowd,THREE,scene,cam,hand,touch,$,man,C,S,foes,place,solid,spawn,hurtFoe,BLOW,explode,puff,sparks,dust,sound,say,label,cue=()=>{},money,trace,col,rayChunks,load,gear,saves,xp=()=>{},bonus,reward=()=>{},rivals:makeRivals,convoy,riding=()=>false,crewOf=t=>t}=g,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
   const s={on:false,role:"engineer",tool:0,cash:0,units:[],served:0,load:0,power:0,cooling:0,uptime:100,steady:0,raids:0,contract:0,raid:null,nextRaid:150,fault:30,spin:0,work:null,save:8,count:k=>s.units.filter(u=>u.kind===k).length};
   // What the character's gear and talents change here
   const B=()=>bonus(),has=k=>B().special.has(k),price=t=>Math.round((t.cost||0)*(t.id==="cool"&&perk("blueprint_chiller_mk1")?.8:1)*(1-B().build/100)*(has("bulk")&&(t.id==="sentry"||t.id==="wall")?.5:1)/100)*100,full=k=>HP[k]*(1+B().unit/100)*(k==="wall"?1+B().wall/100:1),note=(k,n)=>gear.note(k,n),pay=n=>{n*=1+B().cash/100;s.cash+=n;note("earned",n);return n};let mins=0;
-  let race=null,story=null,kept;const perk=u=>!!story?.has(u);
+  let race=null,story=null,kept,techRace=null,keptTech,keptExtra=null;const perk=u=>!!story?.has(u);
   const halls=S.filter(x=>x.type==="hall"),kits={},group=new THREE.Group();group.name="Site";scene.add(group);let ghost=null,ready=null,screenT=0,hint="",aimUnit=null,spot=null,holding=false;
 
   race=makeRivals?.({pay,income:mw=>pay(mw*RATE)})||null;
@@ -114,22 +158,38 @@ export function createCampaign(g){
   function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;cue("tool")}
 
   // ------------------------------------------------------------ on screen
-  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();role(b.dataset.r)});$("hud").append(bar);
+  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd><button type="button" id="trBenchBtn" data-tr="workbench" title="Open Hardware Assembly Workbench (U)">Workbench</button><kbd>U</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(b.dataset.tr==="workbench")openWorkbench();else role(b.dataset.r)});$("hud").append(bar);
   const tip=document.createElement("p");tip.id="job";tip.hidden=true;$("hud").append(tip);
-  function chips(){for(const b of bar.querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.r===s.role)}
+  function chips(){for(const b of bar.querySelectorAll("button[data-r]"))b.setAttribute("aria-pressed",b.dataset.r===s.role)}
+  let trOverlay=null,trOpening=null;
+  async function openWorkbench(){
+    if(!s.on)return null;
+    if(trOverlay)return trOverlay;
+    if(trOpening)return trOpening;
+    trOpening=import("./tech-race-adapter.js").then(m=>m.openCampaignWorkbenchOverlay({campaign:api,THREE,onClose:()=>{trOverlay=null}})).then(ov=>{trOverlay=ov;trOpening=null;return ov}).catch(err=>{trOpening=null;console.warn("Tech Race workbench unavailable:",err);return null});
+    return trOpening;
+  }
+  function closeWorkbench(){
+    if(trOverlay){try{trOverlay.close()}catch{}trOverlay=null}
+  }
+  if(typeof window!=="undefined"&&typeof window.addEventListener==="function"){
+    window.addEventListener("keydown",e=>{if(!s.on||e.repeat||e.code!=="KeyU"||trOverlay)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||""))return;const p=$("panel");if(p&&!p.hidden)return;const menu=$("menu");if(menu&&!menu.hidden&&!$("resume"))return;e.preventDefault();e.stopImmediatePropagation();openWorkbench()});
+  }
   function hud(){const n=s.nextRaid;$("score").textContent=money(s.cash);$("sub").textContent="+"+money(s.served*RATE*60).replace("$0K","$0")+" a minute";$("combo").textContent="";$("clock").textContent=s.served.toFixed(1).replace(".0","")+" MW";$("goal").textContent=s.raid?(s.raid.from?s.raid.from.v.short+" raid: ":"Raid "+s.raid.n+": ")+(s.raid.q.length+foes.filter(f=>f.on&&!f.dead&&!f.home).length)+" left":n<=20?"Raid in "+Math.ceil(n)+"s":contract(s.contract).text;$("up").style.width=s.uptime+"%";bar.classList.toggle("alert",!!s.raid||n<=20);{const h=race?.hint()||(s.role==="engineer"?hint:"");tip.hidden=!h||g.driving();tip.textContent=h}if(s.role==="engineer"&&!g.driving()){const t=TOOLS[s.tool];$("gun").textContent=t.name;$("ammo").textContent=t.cost?money(price(t)):t.id==="fix"?"Hold to use":"Click to use"}}
   function map(c,k){for(const u of s.units){c.fillStyle=u.fault?"#ffb52b":u.kind==="sentry"?"#7dffb8":u.kind==="wall"?"#9aa7b1":"#38c7ff";c.fillRect(u.x*k-2.4,u.z*k-2.4,4.8,4.8)}race?.map(c,k)}
 
   // ------------------------------------------------------------ saving. A browser that refuses storage just starts fresh.
   function store(){
     if(!s.on)return false;
-    const site={v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),race:race?.save(),mission_ext:story?story.save():kept,units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])};
+    const tech=techRace?techRace.save():keptTech;
+    const extra=keptExtra?cloneExtra(keptExtra,0):null;
+    const site={...(extra||{}),v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),race:race?.save(),mission_ext:story?story.save():kept,...(tech!==undefined?{tech_race_ext:tech}:{}),units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])};
     return saves.checkpoint(site,gear.state);
   }
   function recall(){try{const q=saves.site();if(q?.v!==1||!Array.isArray(q.units)||!Number.isFinite(q.cash))return null;q.units=q.units.filter(u=>HP[u[0]]&&[u[1],u[2],u[3],u[4]].every(Number.isFinite)&&Math.abs(u[1])<80&&Math.abs(u[2])<80).slice(0,90);return q}catch{return null}}
   function clear(){for(const u of s.units)group.remove(u.node);s.units.length=0;if(ghost)ghost.o.visible=false;s.raid=null;hint=""}
-  function stop(){if(!s.on)return;store();s.on=false;story?.stop();race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false}
-  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);kept=q?.mission_ext;story?.begin(kept);board();return!!q}
+  function stop(){if(!s.on)return;closeWorkbench();store();s.on=false;story?.stop();race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false}
+  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);kept=q?.mission_ext;story?.begin(kept);keptTech=q&&Object.prototype.hasOwnProperty.call(q,"tech_race_ext")?q.tech_race_ext:undefined;keptExtra=q?keepExtras(q):null;techRace?.begin?.(keptTech);board();return!!q}
   let wasDown=false,clock=0,boardT=0;
   // the race, always in the corner of your eye
   const raceEl=document.createElement("ol");raceEl.id="race";raceEl.hidden=true;raceEl.setAttribute("aria-label","Race to AGI");$("hud").append(raceEl);
@@ -139,5 +199,6 @@ export function createCampaign(g){
     if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);if((screenT-=dt)<0){screenT=.25;draw()}}else{hint="";if(ghost)ghost.o.visible=false}wasDown=down}
   // units are solid to walk into
   const blocks=(x,z,r)=>s.on&&s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r});
-  return{set story(v){story=v},state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  const api={set story(v){story=v},set techRace(v){techRace=v;if(s.on&&keptTech!==undefined)v?.begin?.(keptTech)},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  return api;
 }

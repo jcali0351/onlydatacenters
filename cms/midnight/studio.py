@@ -225,6 +225,20 @@ for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export def
     if digest(clip)!=line["sha256"]:
         raise ValueError("Dialogue digest mismatch: "+asset)
     put("cast/"+asset,clip)
+# Hardware Assembly Workbench (GAME-TECH-RACE-004): exact scoped runtime modules, data and stylesheet.
+# Tests and standalone harnesses stay out of the production site.
+for part in (
+    "tech-race-adapter.js",
+    "tech-race-ui.js",
+    "tech-race-ui.css",
+    "tech-race/js/tech_race_engine.mjs",
+    "tech-race/js/checkpoint_v2_adapter_v4.mjs",
+    "tech-race/js/contract_rewards_v3.mjs",
+    "tech-race/data/tech_catalog_v1.json",
+    "tech-race/data/tech_catalog_v1_001c.patch.json",
+    "tech-race/data/engineering_contracts_v1.json",
+):
+    put(part,(ramp/part).read_bytes())
 put("rampage.js",game)
 put("rampage.css",read(ramp/"rampage.css"))
 # The Colossus, the optional fourth mode. Tests, notes and the old test page stay out of the site.

@@ -1,0 +1,357 @@
+{
+ "build": "fix 1be426a",
+ "scenario": "plain",
+ "query": "?calm",
+ "phone": false,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 0,
+ "watchedMs": 330000,
+ "walkMs": 3000,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "readyMs": 95597,
+ "choice": null,
+ "openMs": 95606,
+ "clickedMs": 95814,
+ "releasedAt": null,
+ "toRunMs": 106,
+ "toMoveMs": 177,
+ "worstGapMs": 428,
+ "gaps": [
+  [
+   -8,
+   113
+  ],
+  [
+   106,
+   61
+  ],
+  [
+   177,
+   341
+  ],
+  [
+   25977,
+   141
+  ],
+  [
+   26118,
+   81
+  ],
+  [
+   65981,
+   181
+  ],
+  [
+   66326,
+   154
+  ],
+  [
+   67996,
+   428
+  ],
+  [
+   69863,
+   306
+  ],
+  [
+   151395,
+   239
+  ],
+  [
+   186609,
+   70
+  ],
+  [
+   190494,
+   199
+  ],
+  [
+   200335,
+   78
+  ],
+  [
+   210160,
+   351
+  ],
+  [
+   259700,
+   143
+  ],
+  [
+   312960,
+   122
+  ]
+ ],
+ "gapTotalMs": 3008,
+ "frames": 19623,
+ "medianMs": 16.7,
+ "builds": 32,
+ "buildMs": 2222,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 132,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -87016,
+   4,
+   false
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 65,
+ "scenery": false,
+ "moved": 12,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   131,
+   11,
+   0
+  ],
+  [
+   144,
+   12,
+   0
+  ],
+  [
+   26034,
+   11,
+   0
+  ],
+  [
+   26050,
+   61,
+   0
+  ],
+  [
+   26124,
+   8,
+   0
+  ],
+  [
+   26134,
+   7,
+   0
+  ],
+  [
+   26142,
+   16,
+   0
+  ],
+  [
+   26159,
+   5,
+   0
+  ],
+  [
+   26165,
+   11,
+   0
+  ],
+  [
+   26177,
+   18,
+   0
+  ],
+  [
+   32453,
+   5,
+   0
+  ],
+  [
+   65998,
+   162,
+   0
+  ],
+  [
+   66329,
+   149,
+   0
+  ],
+  [
+   68001,
+   158,
+   0
+  ],
+  [
+   68161,
+   139,
+   0
+  ],
+  [
+   68302,
+   120,
+   0
+  ],
+  [
+   69867,
+   141,
+   0
+  ],
+  [
+   70010,
+   157,
+   0
+  ],
+  [
+   151403,
+   24,
+   0
+  ],
+  [
+   151430,
+   201,
+   0
+  ],
+  [
+   162107,
+   6,
+   0
+  ],
+  [
+   186647,
+   15,
+   0
+  ],
+  [
+   186664,
+   14,
+   0
+  ],
+  [
+   190497,
+   6,
+   0
+  ],
+  [
+   190507,
+   179,
+   0
+  ],
+  [
+   200424,
+   6,
+   0
+  ],
+  [
+   205460,
+   6,
+   0
+  ],
+  [
+   210171,
+   147,
+   0
+  ],
+  [
+   210323,
+   169,
+   0
+  ],
+  [
+   210496,
+   13,
+   0
+  ],
+  [
+   259707,
+   132,
+   0
+  ],
+  [
+   312967,
+   113,
+   0
+  ]
+ ],
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 22.25,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 77.41,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "high",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "lightsInGame": {
+   "PointLight": 4,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight (hidden)": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 34,
+  "programsAtEnd": 65,
+  "newOnMaterialsThatHadOne": 0,
+  "newOnNewMaterials": 38,
+  "diffs": {},
+  "changed": [],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "metal on tool-tablet_1",
+   "rubber on tool-tablet_2",
+   "glass on tool-tablet_3",
+   "print on tool-tablet_4",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "SpriteMaterial on Sprite",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "ShaderMaterial on Mesh",
+   "MeshStandardMaterial on body",
+   "MeshStandardMaterial on body",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "rubber on tool-tablet_2",
+   "Material_0 on geometry_0",
+   "MeshStandardMaterial on mesh_0",
+   "Material_0 on geometry_0",
+   "Material_0 on geometry_0",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "body on dc-sign_1",
+   "glow on dc-sign_2",
+   "glow on dc-sign_2",
+   "logo on face",
+   "logo on face",
+   "shell on Mesh",
+   "shell on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

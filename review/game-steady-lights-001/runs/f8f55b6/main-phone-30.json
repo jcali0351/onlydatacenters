@@ -1,0 +1,308 @@
+{
+ "build": "main f8f55b6",
+ "scenario": "plain",
+ "query": "",
+ "phone": true,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 30000,
+ "watchedMs": 15000,
+ "walkMs": 15000,
+ "viewport": [
+  844,
+  390
+ ],
+ "readyMs": 74975,
+ "choice": null,
+ "openMs": 104979,
+ "clickedMs": 105998,
+ "releasedAt": null,
+ "toRunMs": 107,
+ "toMoveMs": 978,
+ "worstGapMs": 864,
+ "gaps": [
+  [
+   26,
+   82
+  ],
+  [
+   107,
+   864
+  ],
+  [
+   978,
+   178
+  ],
+  [
+   10637,
+   151
+  ],
+  [
+   11268,
+   152
+  ],
+  [
+   13103,
+   100
+  ]
+ ],
+ "gapTotalMs": 1527,
+ "frames": 755,
+ "medianMs": 16.7,
+ "builds": 17,
+ "buildMs": 1034,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 1,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -97820,
+   2,
+   false
+  ],
+  [
+   -30050,
+   1,
+   false
+  ],
+  [
+   977,
+   2,
+   false
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 77,
+ "scenery": false,
+ "moved": 27.1,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   125,
+   137,
+   0
+  ],
+  [
+   264,
+   7,
+   0
+  ],
+  [
+   272,
+   81,
+   0
+  ],
+  [
+   354,
+   66,
+   0
+  ],
+  [
+   422,
+   67,
+   0
+  ],
+  [
+   490,
+   78,
+   0
+  ],
+  [
+   570,
+   64,
+   0
+  ],
+  [
+   634,
+   9,
+   0
+  ],
+  [
+   644,
+   8,
+   0
+  ],
+  [
+   654,
+   69,
+   0
+  ],
+  [
+   724,
+   21,
+   0
+  ],
+  [
+   747,
+   74,
+   0
+  ],
+  [
+   822,
+   71,
+   0
+  ],
+  [
+   893,
+   69,
+   0
+  ],
+  [
+   11272,
+   66,
+   0
+  ],
+  [
+   11350,
+   66,
+   0
+  ],
+  [
+   13107,
+   81,
+   0
+  ]
+ ],
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 23.22,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 2.8,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "low",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 1
+  },
+  "lightsInGame": {
+   "PointLight": 2,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 60,
+  "programsAtEnd": 77,
+  "newOnMaterialsThatHadOne": 19,
+  "newOnNewMaterials": 14,
+  "diffs": {
+   "36:1>2": 14,
+   "38:1>2": 3,
+   "34:1>2": 2
+  },
+  "changed": [
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "38:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "38:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "38:1>2"
+   ],
+   [
+    "bark on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshLambertMaterial on Mesh",
+    "34:1>2"
+   ],
+   [
+    "bark on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshLambertMaterial on Mesh",
+    "34:1>2"
+   ]
+  ],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

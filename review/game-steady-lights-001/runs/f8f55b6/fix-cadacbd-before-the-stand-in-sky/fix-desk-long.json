@@ -1,0 +1,542 @@
+{
+ "build": "fix cadacbd",
+ "scenario": "plain",
+ "query": "?calm",
+ "phone": false,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 0,
+ "watchedMs": 330000,
+ "walkMs": 3000,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "readyMs": 94780,
+ "choice": null,
+ "openMs": 94789,
+ "clickedMs": 94930,
+ "releasedAt": null,
+ "toRunMs": 74,
+ "toMoveMs": 124,
+ "worstGapMs": 1829,
+ "gaps": [
+  [
+   -8,
+   82
+  ],
+  [
+   124,
+   206
+  ],
+  [
+   27210,
+   108
+  ],
+  [
+   27318,
+   1829
+  ],
+  [
+   66747,
+   351
+  ],
+  [
+   68127,
+   164
+  ],
+  [
+   68945,
+   459
+  ],
+  [
+   70195,
+   333
+  ],
+  [
+   178383,
+   239
+  ],
+  [
+   178633,
+   86
+  ],
+  [
+   187691,
+   253
+  ],
+  [
+   191327,
+   525
+  ],
+  [
+   191894,
+   188
+  ],
+  [
+   198891,
+   186
+  ],
+  [
+   261234,
+   151
+  ],
+  [
+   290591,
+   53
+  ],
+  [
+   310857,
+   98
+  ],
+  [
+   319481,
+   185
+  ],
+  [
+   324418,
+   59
+  ]
+ ],
+ "gapTotalMs": 5555,
+ "frames": 19476,
+ "medianMs": 16.7,
+ "builds": 47,
+ "buildMs": 4549,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 126,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -87261,
+   4,
+   false
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 80,
+ "scenery": false,
+ "moved": 12,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   92,
+   10,
+   0
+  ],
+  [
+   102,
+   8,
+   0
+  ],
+  [
+   27251,
+   9,
+   0
+  ],
+  [
+   27263,
+   52,
+   0
+  ],
+  [
+   27327,
+   11,
+   0
+  ],
+  [
+   27340,
+   9,
+   0
+  ],
+  [
+   27352,
+   270,
+   0
+  ],
+  [
+   27623,
+   13,
+   0
+  ],
+  [
+   27639,
+   183,
+   0
+  ],
+  [
+   27824,
+   148,
+   0
+  ],
+  [
+   27974,
+   137,
+   0
+  ],
+  [
+   28114,
+   154,
+   0
+  ],
+  [
+   28269,
+   172,
+   0
+  ],
+  [
+   28444,
+   155,
+   0
+  ],
+  [
+   28601,
+   171,
+   0
+  ],
+  [
+   28774,
+   153,
+   0
+  ],
+  [
+   28928,
+   148,
+   0
+  ],
+  [
+   29078,
+   21,
+   0
+  ],
+  [
+   29100,
+   6,
+   0
+  ],
+  [
+   29107,
+   12,
+   0
+  ],
+  [
+   29125,
+   17,
+   0
+  ],
+  [
+   32836,
+   5,
+   0
+  ],
+  [
+   66767,
+   167,
+   0
+  ],
+  [
+   66936,
+   159,
+   0
+  ],
+  [
+   68129,
+   159,
+   0
+  ],
+  [
+   68951,
+   149,
+   0
+  ],
+  [
+   69102,
+   154,
+   0
+  ],
+  [
+   69259,
+   143,
+   0
+  ],
+  [
+   70200,
+   161,
+   0
+  ],
+  [
+   70364,
+   162,
+   0
+  ],
+  [
+   173416,
+   6,
+   0
+  ],
+  [
+   178595,
+   11,
+   0
+  ],
+  [
+   178607,
+   12,
+   0
+  ],
+  [
+   187696,
+   7,
+   0
+  ],
+  [
+   187733,
+   158,
+   0
+  ],
+  [
+   187907,
+   17,
+   0
+  ],
+  [
+   187925,
+   16,
+   0
+  ],
+  [
+   191336,
+   158,
+   0
+  ],
+  [
+   191497,
+   155,
+   0
+  ],
+  [
+   191654,
+   179,
+   0
+  ],
+  [
+   191836,
+   11,
+   0
+  ],
+  [
+   191899,
+   8,
+   0
+  ],
+  [
+   191912,
+   162,
+   0
+  ],
+  [
+   198897,
+   173,
+   0
+  ],
+  [
+   261242,
+   139,
+   0
+  ],
+  [
+   319489,
+   172,
+   0
+  ],
+  [
+   324425,
+   47,
+   0
+  ]
+ ],
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 22.25,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 76.78,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "high",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "lightsInGame": {
+   "PointLight": 4,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight (hidden)": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 34,
+  "programsAtEnd": 80,
+  "newOnMaterialsThatHadOne": 17,
+  "newOnNewMaterials": 64,
+  "diffs": {
+   "5:false>306 6:>1024 51:15>47": 6,
+   "7:false>306 8:>1024 53:3>35": 3,
+   "5:false>306 6:>1024 51:3>35": 1,
+   "5:false>306 6:>1024 51:2055>2087": 2,
+   "5:false>306 6:>1024 51:2063>2095": 1,
+   "5:false>306 6:>1024 51:7>39": 4
+  },
+  "changed": [
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "7:false>306 8:>1024 53:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:2055>2087"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:2055>2087"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:2063>2095"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:7>39"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:7>39"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "7:false>306 8:>1024 53:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "7:false>306 8:>1024 53:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:7>39"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:7>39"
+   ]
+  ],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "metal on tool-tablet_1",
+   "rubber on tool-tablet_2",
+   "glass on tool-tablet_3",
+   "print on tool-tablet_4",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "SpriteMaterial on Sprite",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "ShaderMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "ShaderMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "ShaderMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "ShaderMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "ShaderMaterial on Mesh",
+   "MeshStandardMaterial on body",
+   "MeshStandardMaterial on body",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "rubber on tool-tablet_2",
+   "dark on torso_1",
+   "steel on torso_2",
+   "rubber on torso_3",
+   "armor on torso_4",
+   "accent on torso_5",
+   "eye on torso_6",
+   "shell on Mesh",
+   "brass on foreR_5",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "body on dc-sign_1",
+   "glow on dc-sign_2",
+   "glow on dc-sign_2",
+   "logo on face",
+   "logo on face",
+   "MeshStandardMaterial on Mesh",
+   "shell on Mesh",
+   "shell on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

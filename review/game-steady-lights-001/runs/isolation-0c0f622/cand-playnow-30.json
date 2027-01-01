@@ -1,0 +1,236 @@
+{
+ "build": "MAT-002 bfa2c8c",
+ "scenario": "playnow",
+ "query": "",
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": "surf-siding-h.jpg",
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 30000,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "readyMs": 88074,
+ "choice": "#mStandard",
+ "openMs": 118140,
+ "clickedMs": 119852,
+ "releasedAt": null,
+ "toRunMs": 127,
+ "toMoveMs": 1704,
+ "worstGapMs": 1567,
+ "gaps": [
+  [
+   -16,
+   143
+  ],
+  [
+   127,
+   1567
+  ],
+  [
+   1704,
+   328
+  ]
+ ],
+ "gapTotalMs": 2038,
+ "frames": 780,
+ "medianMs": 16.7,
+ "builds": 13,
+ "buildMs": 1507,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 0,
+ "readbacks": 0,
+ "run": true,
+ "stored": "1",
+ "box": true,
+ "programs": 85,
+ "scenery": false,
+ "moved": 27.2,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   153,
+   252,
+   0
+  ],
+  [
+   407,
+   8,
+   0
+  ],
+  [
+   418,
+   146,
+   0
+  ],
+  [
+   566,
+   142,
+   0
+  ],
+  [
+   709,
+   120,
+   0
+  ],
+  [
+   831,
+   149,
+   0
+  ],
+  [
+   982,
+   147,
+   0
+  ],
+  [
+   1131,
+   14,
+   0
+  ],
+  [
+   1146,
+   9,
+   0
+  ],
+  [
+   1158,
+   152,
+   0
+  ],
+  [
+   1313,
+   117,
+   0
+  ],
+  [
+   1432,
+   121,
+   0
+  ],
+  [
+   1555,
+   130,
+   0
+  ]
+ ],
+ "layers": {
+  "version": "MAT-002",
+  "enabled": true,
+  "on": false,
+  "later": true,
+  "loading": true,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 26.41,
+  "beforeClickLayersMB": 2.88,
+  "afterClickMB": 1.58,
+  "afterClickLayersMB": 0.88,
+  "layerFilesAfter": 2
+ },
+ "tier": "high",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 2
+  },
+  "lightsInGame": {
+   "PointLight": 3,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 72,
+  "programsAtEnd": 85,
+  "newOnMaterialsThatHadOne": 15,
+  "newOnNewMaterials": 11,
+  "diffs": {
+   "36:2>3": 12,
+   "38:2>3": 3
+  },
+  "changed": [
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "38:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "38:2>3"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "38:2>3"
+   ]
+  ],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "query": "calm&q=high",
+ "phone": false,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "tier": "high",
+ "pixels": [
+  1920,
+  1080
+ ],
+ "sceneryMs": 16247,
+ "quietMs": 22864,
+ "seconds": 6,
+ "menu": {
+  "frames": 1009,
+  "mean": 5.948,
+  "median": 5.9,
+  "p99": 9.4,
+  "max": 19.6,
+  "lights": {
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "programs": 96,
+  "calls": 1,
+  "triangles": 1
+ },
+ "vehicle": {
+  "frames": 1037,
+  "mean": 5.79,
+  "median": 5.9,
+  "p99": 9.1,
+  "max": 12.7,
+  "lights": {
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "programs": 96,
+  "calls": 1,
+  "triangles": 1,
+  "driving": true
+ },
+ "foot": {
+  "frames": 1052,
+  "mean": 5.708,
+  "median": 5.9,
+  "p99": 8.8,
+  "max": 10.7,
+  "lights": {
+   "PointLight": 4,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1
+  },
+  "programs": 96,
+  "calls": 1,
+  "triangles": 1,
+  "driving": false
+ },
+ "errors": []
+}

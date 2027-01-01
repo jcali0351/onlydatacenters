@@ -1,9 +1,10 @@
 // The open campaign: build and run a data center, and hold it when raiders come.
 // Two loadouts, one key. Engineer carries tools: repair, build, sell. Security carries the guns.
 // Nothing ends the game. Capacity earns money, faults and raids cost you, and the site is saved in this browser.
+import {campus} from "./campus-plot.js";
 export const TOOLS=[
   {id:"fix",name:"Repair torch",note:"Hold on a fault or a damaged hall"},
-  {id:"pod",name:"Server pod",cost:40000,note:"+2 MW of load to sell"},
+  {id:"pod",name:"Server pod",cost:40000,note:"Construction · H"},
   {id:"cool",name:"Cooling unit",cost:25000,note:"Cools 4 MW"},
   {id:"power",name:"Generator",cost:30000,note:"Powers 4 MW"},
   {id:"sentry",name:"Sentry gun",cost:35000,note:"Fires on raiders by itself"},
@@ -100,12 +101,26 @@ export function createCampaign(g){
 
   function add(kind,x,z,ry=0,hp=full(kind),born=true){const u={kind,x,z,ry,hp,name:TOOLS.find(t=>t.id===kind).name,down:false,fault:null,w:1.2,cd:R(1),node:model(kind),rise:born?0:1,unit:true};u.node.position.set(x,born?-2.4:0,z);u.node.rotation.y=ry;u.sign=new THREE.Sprite(signMat);u.sign.position.y=3.1;u.sign.scale.setScalar(.8);u.sign.visible=false;u.sign.renderOrder=9;u.node.add(u.sign);group.add(u.node);s.units.push(u);return u}
   function drop(u,bang){u.down=true;group.remove(u.node);s.units.splice(s.units.indexOf(u),1);if(bang){for(const f of foes)if(f.goal===u)f.goal=null;explode(u.x,1.2,u.z,u.kind==="power"?5:3.4,"foe");say(u.name+" destroyed")}}
-  const free=(k,x,z)=>Math.hypot(man.x-x,man.z-z)>R0[k]+.5&&Math.abs(x)<74&&z>-59&&z<-35.5-(k==="wall"||k==="sentry"?0:4)&&(!story||story.clearOf(x,z))&&!solid(x,z,0,R0[k]*.8,2.4,.4)&&s.units.every(u=>Math.hypot(u.x-x,u.z-z)>(R0[k]+R0[u.kind])*.94);
+  const plots=campus({THREE,group,s,man,solid,story:()=>story,tech:()=>techRace?techRace.save():keptTech,store,utility});
+  function utility(kind,origin){
+    const tool=TOOLS.find(t=>t.id===kind),cost=price(tool);
+    if(s.units.length>=90)return {reason:"Site full. Free space before installing plant."};
+    if(s.units.some(u=>u.kind===kind&&(u.fault||u.rise<1)))return {reason:"Resume and finish or repair existing equipment first."};
+    if(!(s.cash>=cost))return {reason:"Resume to earn $"+cost.toLocaleString("en-US")+" for "+tool.name+"."};
+    for(const offset of [8,-8,13,-13,18,-18,23,-23,28,-28])
+      for(const z of [-53,-48,-43,-57]){
+        const x=origin.x+offset;
+        if(free(kind,x,z))return {label:tool.name+" at "+x+" / "+z+" · $"+cost.toLocaleString("en-US"),cost,x,z,
+          install(){const u=add(kind,x,z,0,full(kind),false);u.paid=cost;return ()=>drop(u)}};
+      }
+    return {reason:"No clear pad nearby. Build the utility manually and return."};
+  }
+  const free=(k,x,z)=>!plots.blocks(x,z,R0[k],true)&&Math.hypot(man.x-x,man.z-z)>R0[k]+.5&&Math.abs(x)<74&&z>-59&&z<-35.5-(k==="wall"||k==="sentry"?0:4)&&(!story||story.clearOf(x,z))&&!solid(x,z,0,R0[k]*.8,2.4,.4)&&s.units.every(u=>Math.hypot(u.x-x,u.z-z)>(R0[k]+R0[u.kind])*.94);
 
   // ------------------------------------------------------------ running the site
   const broken=h=>h.ids.filter(i=>!C[i].alive),whole=h=>1-h.gone/h.value;
-  function tally(){let load=0,power=4,cooling=4;for(const h of halls)load+=2;const plant=4*(1+B().plant/100),pod=2*(1+B().dense/100)*(has("over")?1.25:1);for(const h of halls){const k=whole(h);power-=2*(1-k);cooling-=2*(1-k)}for(const u of s.units){if(u.kind==="pod")load+=pod;if(u.fault||u.rise<1)continue;if(u.kind==="cool")cooling+=plant;if(u.kind==="power")power+=plant}
-    let up=0;for(const h of halls)up+=2*Math.max(0,(whole(h)-.45)/.55);for(const u of s.units)if(u.kind==="pod"&&!u.fault&&u.rise>=1)up+=pod;Object.assign(s,{load,power,cooling,served:Math.max(0,Math.min(up,power,cooling)),limit:up<=Math.min(power,cooling)?"":power<cooling?"power":"cooling"})}
+  function tally(){const fitted=plots.load();let load=fitted,power=4,cooling=4;for(const h of halls)load+=2;const plant=4*(1+B().plant/100),pod=2*(1+B().dense/100)*(has("over")?1.25:1);for(const h of halls){const k=whole(h);power-=2*(1-k);cooling-=2*(1-k)}for(const u of s.units){if(u.kind==="pod")load+=pod;if(u.fault||u.rise<1)continue;if(u.kind==="cool")cooling+=plant;if(u.kind==="power")power+=plant}
+    let up=fitted;for(const h of halls)up+=2*Math.max(0,(whole(h)-.45)/.55);for(const u of s.units)if(u.kind==="pod"&&!u.fault&&u.rise>=1)up+=pod;Object.assign(s,{load,power,cooling,served:Math.max(0,Math.min(up,power,cooling)),limit:up<=Math.min(power,cooling)?"":power<cooling?"power":"cooling"})}
   function operate(dt){
     tally();pay(s.served*RATE*dt);gear.state.record.peak=Math.max(gear.state.record.peak,Math.round(s.served*10)/10);if((mins+=dt)>60){mins-=60;note("time");xp(12)}if(has("auto"))for(const u of s.units)if(u.fault&&(u.self=(u.self||0)+dt)>20){u.self=0;u.fault=null;u.hp=Math.max(u.hp,full(u.kind)*.6);say(u.name+" fixed itself");cue("fixed")}s.uptime+=(100*s.served/Math.max(.1,s.load)-s.uptime)*Math.min(1,dt*.5);s.steady=s.uptime>95?s.steady+dt:0;
     if((s.fault-=dt)<0){s.fault=R(26,48)*Math.max(.55,1-s.units.length*.012);const ok=s.units.filter(u=>FAULTS[u.kind]&&!u.fault&&u.rise>=1);if(ok.length&&!s.raid){const u=pick(ok);u.fault=pick(FAULTS[u.kind]);u.need=1.7;say(u.name+": "+u.fault.toLowerCase());sound("alarm");sparks(u.x,1.6,u.z,10)}}
@@ -134,6 +149,61 @@ export function createCampaign(g){
   const tablet=new THREE.Group();{const shape=new THREE.Shape(),w=.2,h=.138,r=.016;shape.moveTo(-w+r,-h);shape.lineTo(w-r,-h);shape.quadraticCurveTo(w,-h,w,-h+r);shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);shape.lineTo(-w+r,h);shape.quadraticCurveTo(-w,h,-w,h-r);shape.lineTo(-w,-h+r);shape.quadraticCurveTo(-w,-h,-w+r,-h);const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.016,bevelEnabled:true,bevelSize:.006,bevelThickness:.005,bevelSegments:3}),paint(0x23292e,.25,.6));body.position.z=-.021;const scr=new THREE.Mesh(new THREE.PlaneGeometry(.366,.24),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.z=.0012;tablet.add(body,scr);for(const[x,y]of[[-.2,.138],[.2,.138],[-.2,-.138],[.2,-.138]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.031,18).rotateX(Math.PI/2),paint(0xb8480a,.05,.8));c.position.set(x*.97,y*.96,-.012);tablet.add(c)}tablet.position.set(-.015,.035,-.1);tablet.rotation.set(-.3,-.16,.025);tablet.scale.setScalar(.8)}tablet.visible=false;hand.add(tablet);
   // The modelled tablet takes over from the plain one once it has loaded; the live screen stays.
   const plain=tablet.children.filter(o=>o.geometry?.type!=="PlaneGeometry"),logo=new Image();logo.src="cast/odc-logo.jpg";
+  // The display follows elapsed play time. No independent timers or input gates.
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const bootLength=3.6;
+  let bootAge=-1,lastDisplay=0;
+  function bootFrame(){
+    const c=tc,still=reduced.matches,t=still?2.9:bootAge;
+    const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    const unfold=ease((t-.62)/.86),progress=still?1:Math.min(1,t/3.25);
+    c.save();
+    if(t>3.25){draw();c.globalAlpha=1-ease((t-3.25)/.35)}
+    const bg=c.createRadialGradient(256,152,10,256,152,280);
+    bg.addColorStop(0,"#15455a");bg.addColorStop(1,"#04121e");
+    c.fillStyle=bg;c.fillRect(0,0,512,336);
+    c.fillStyle="#22556a";
+    for(let x=16;x<512;x+=24)for(let y=18;y<336;y+=24)c.fillRect(x,y,2,2);
+    c.fillStyle="#8deaff";c.textBaseline="middle";c.font="bold 17px monospace";c.textAlign="left";
+    c.fillText("MATRIX   /   FIELD OS",24,29);
+    for(let i=0;i<5;i++){
+      c.fillStyle=i<=progress*5?"#36dcff":"#215769";c.fillRect(423+i*13,34-i*3,8,6+i*3);
+    }
+    const w=168-82*unfold,x=256-w/2-165*unfold,y=144-w*.385;
+    if(logo.complete&&logo.naturalWidth){
+      c.save();
+      c.shadowColor="#00c7f6";c.shadowBlur=16-8*unfold;
+      c.drawImage(logo,0,0,164,126,x,y,w,w*.77);
+      c.restore();
+      if(unfold>0)c.drawImage(logo,164,0,652*unfold,126,x+w,y,330*unfold,w*.77);
+    }else{
+      c.textAlign="center";c.font="900 44px Arial";c.fillStyle="#eefcff";c.fillText("ODC MATRIX",256,144);
+    }
+    if(!still&&t<2.3){
+      const sx=512*ease((t-.83)/1.45);
+      const sheen=c.createLinearGradient(sx-44,0,sx+30,0);
+      sheen.addColorStop(0,"#91f5ff00");sheen.addColorStop(.65,"#b0f8ff40");sheen.addColorStop(1,"#91f5ff00");
+      c.fillStyle=sheen;c.fillRect(42,110,428,68);
+    }
+    c.fillStyle="#174459";c.fillRect(24,253,464,6);
+    c.fillStyle="#00c7f6";c.fillRect(24,253,464*progress,6);
+    c.textAlign="left";c.font="bold 20px Arial";c.fillStyle="#effcff";
+    c.fillText(still?"Opening site dashboard":["Starting display","Reading site balance","Loading utility meters","Preparing tool panel","Dashboard ready"][Math.floor(progress*4)],24,292);
+    if(!still){c.textAlign="right";c.fillStyle="#6deaff";c.font="bold 22px monospace";c.fillText(Math.floor(progress*100)+"%",488,292)}
+    c.restore();tex.needsUpdate=true;
+  }
+  function displayStep(dt){
+    const now=performance.now();
+    if(bootAge<0){bootAge=0;screenT=0;lastDisplay=now}
+    const elapsed=lastDisplay?(now-lastDisplay)/1000:0;
+    lastDisplay=now;
+    const before=bootAge;
+    bootAge=Math.min(bootLength,bootAge+elapsed);
+    if(before<bootLength&&bootAge===bootLength)screenT=0;
+    if((screenT-=bootAge<bootLength?elapsed:dt)>0)return;
+    if(bootAge<bootLength){bootFrame();screenT=reduced.matches?.25:1/30}
+    else{draw();screenT=.25}
+  }
   function draw(){const c=tc,t=TOOLS[s.tool];c.fillStyle="#07131e";c.fillRect(0,0,512,336);c.fillStyle="#0f2536";c.fillRect(0,0,512,52);c.textBaseline="middle";c.textAlign="left";c.font="700 25px Inter,Arial";c.fillStyle="#9fe8ff";if(logo.complete&&logo.naturalWidth)c.drawImage(logo,14,8,233,36);else c.fillText("ODC Matrix",18,27);c.textAlign="right";c.fillStyle="#ffd166";c.fillText(money(s.cash),494,27);
     const bar=(y,n,v,m,k)=>{c.textAlign="left";c.font="600 21px Inter,Arial";c.fillStyle="#cfe0ea";c.fillText(n,18,y);c.fillStyle="#1b3345";c.fillRect(132,y-10,250,20);c.fillStyle=k;c.fillRect(132,y-10,250*Math.max(0,Math.min(1,v/m)),20);c.textAlign="right";c.fillStyle="#fff";c.fillText(v.toFixed(1)+" MW",494,y)},top=Math.max(8,s.load,s.power,s.cooling);
     bar(80,"Serving",s.served,top,s.served>=s.load-.05?"#4dffa0":"#ffb52b");bar(112,"Power",s.power,top,"#ffd166");bar(144,"Cooling",s.cooling,top,"#4cc9f0");
@@ -146,7 +216,7 @@ export function createCampaign(g){
   function ghostly(kind,ok){if(!ghost||ghost.kind!==kind){if(ghost)scene.remove(ghost.o);const g2=model(kind),m=new THREE.MeshBasicMaterial({color:0x55ffb0,transparent:true,opacity:.42,depthWrite:false});g2.traverse(q=>{if(q.isMesh){q.material=m;q.castShadow=q.receiveShadow=false}});scene.add(g2);ghost={kind,o:g2,m}}ghost.o.visible=true;ghost.o.position.set(spot.x,.02,spot.z);ghost.o.rotation.y=s.spin;ghost.m.color.set(ok?0x55ffb0:0xff5a3a)}
   function weld(x,y,z){for(let i=0;i<2;i++)puff(x+R(-.1,.1),y+R(-.1,.1),z+R(-.1,.1),R(-3,3),R(0,4),R(-3,3),R(.02,.05),0,R(.2,.5),pick([0xbfe9ff,0xfff0c8,0xffc266]),1,1,12);puff(x,y,z,0,0,0,.34,0,.05,0xaee4ff,.8,1);sound("weld",x,z)}
   function useTool(dt,down,press){
-    look();const t=TOOLS[s.tool];hint="";const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
+    look();const t=TOOLS[s.tool];hint="";if(t.id==="pod"){if(ghost)ghost.o.visible=false;hint="Construction · H to build a hall";return}const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
     if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),cost=price(t),rich=s.cash>=cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=cost;add(t.id,x,z,s.spin).paid=cost;note("built");xp(25);store();dust(x,.2,z,10,1.4);cue("build");say(t.name+" going up")}else if(press)cue("denied");return}
     if(t.id==="sell"){if(aimUnit){hint=(touch?"Fire":"Click")+" to remove this "+aimUnit.name.toLowerCase()+", +"+money((aimUnit.paid??price(TOOLS.find(q=>q.id===aimUnit.kind)))/2);if(press){s.cash+=(aimUnit.paid??price(TOOLS.find(q=>q.id===aimUnit.kind)))/2;dust(aimUnit.x,.4,aimUnit.z,12,1.5);drop(aimUnit)}}else hint="Point at something you built";return}
     // repair: a unit first, then whatever is missing from a hall
@@ -154,15 +224,23 @@ export function createCampaign(g){
     let near=null,dn=9;const p=V(o.x+d.x*4.5,Math.max(.4,o.y+d.y*4.5),o.z+d.z*4.5);for(const h of halls){if(Math.hypot(h.x-p.x,h.z-p.z)>30)continue;for(const i of broken(h)){const c=C[i],q=Math.hypot(c.x-p.x,(c.y-p.y)*.7,c.z-p.z)+c.y*.12;if(q<dn){dn=q;near=[h,i]}}}
     if(near){const[h,i]=near,c=C[i];hint="Hold to rebuild "+h.name;if(down){weld(c.x,c.y,c.z);s.work=(s.work||0)+dt*(1+B().repair/100)*(perk("tool_phase_wrench_or_pulse_baton")&&story.ledger.state.role_choices.M01==="engineer"?1.2:1);if(s.work>.1){s.work=0;const cost=250;if(s.cash<cost){hint="Out of money";return}s.cash-=cost;note("panels");xp(2);c.alive=true;c.hp=c.hp0;place(i);g.dirty();h.gone=Math.max(0,h.gone-c.val);if(h.gone<h.value*.5)h.down=false}}}
     else hint=s.units.some(u=>u.fault)?"Find the warning sign":"Nothing to repair here"}
-  function role(r){if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
+  function role(r){leaveBuild();if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;bootAge=-1;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
   function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;cue("tool")}
 
   // ------------------------------------------------------------ on screen
-  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd><button type="button" id="trBenchBtn" data-tr="workbench" title="Open Hardware Assembly Workbench (U)">Workbench</button><kbd>U</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(b.dataset.tr==="workbench")openWorkbench();else role(b.dataset.r)});$("hud").append(bar);
+  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd><button type="button" data-r="construction" title="Construction (H / D-pad left)">Construction</button><kbd>H</kbd><button type="button" id="trBenchBtn" data-tr="workbench" title="Open Hardware Assembly Workbench (U)">Workbench</button><kbd>U</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(b.dataset.tr==="workbench")openWorkbench();else if(b.dataset.r==="construction")buildMode();else role(b.dataset.r)});$("hud").append(bar);
   const tip=document.createElement("p");tip.id="job";tip.hidden=true;$("hud").append(tip);
-  function chips(){for(const b of bar.querySelectorAll("button[data-r]"))b.setAttribute("aria-pressed",b.dataset.r===s.role)}
+  function leaveBuild(){if(plots.building){plots.leave();chips()}}
+  function buildMode(){
+    if(!s.on||g.driving()||$("hud").hidden||trOverlay||trOpening)return;
+    if(plots.building)return leaveBuild();
+    role("engineer");plots.open(true);chips();
+  }
+  bar.addEventListener("click",e=>{if(e.detail===0&&e.target.matches("button"))e.target.dispatchEvent(new Event("pointerdown"))});
+  function chips(){for(const b of bar.querySelectorAll("button[data-r]"))b.setAttribute("aria-pressed",b.dataset.r===(plots.building?"construction":s.role))}
   let trOverlay=null,trOpening=null;
   async function openWorkbench(){
+    leaveBuild();
     if(!s.on)return null;
     if(trOverlay)return trOverlay;
     if(trOpening)return trOpening;
@@ -183,22 +261,26 @@ export function createCampaign(g){
     if(!s.on)return false;
     const tech=techRace?techRace.save():keptTech;
     const extra=keptExtra?cloneExtra(keptExtra,0):null;
-    const site={...(extra||{}),v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),race:race?.save(),mission_ext:story?story.save():kept,...(tech!==undefined?{tech_race_ext:tech}:{}),units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])};
-    return saves.checkpoint(site,gear.state);
+    const site={...(extra||{}),...(plots.save()!==undefined?{campus_plot:plots.save()}:{}),v:1,cash:Math.round(s.cash),raids:s.raids,contract:s.contract,nextRaid:s.raid?40:Math.max(40,s.nextRaid),race:race?.save(),mission_ext:story?story.save():kept,...(tech!==undefined?{tech_race_ext:tech}:{}),units:s.units.map(u=>[u.kind,u.x,u.z,+u.ry.toFixed(3),Math.round(u.hp)])};
+    const ok=saves.checkpoint(site,gear.state);if(ok){plots.refresh(tech);tally()}return ok;
   }
   function recall(){try{const q=saves.site();if(q?.v!==1||!Array.isArray(q.units)||!Number.isFinite(q.cash))return null;q.units=q.units.filter(u=>HP[u[0]]&&[u[1],u[2],u[3],u[4]].every(Number.isFinite)&&Math.abs(u[1])<80&&Math.abs(u[2])<80).slice(0,90);return q}catch{return null}}
-  function clear(){for(const u of s.units)group.remove(u.node);s.units.length=0;if(ghost)ghost.o.visible=false;s.raid=null;hint=""}
-  function stop(){if(!s.on)return;closeWorkbench();store();s.on=false;story?.stop();race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false}
-  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);kept=q?.mission_ext;story?.begin(kept);keptTech=q&&Object.prototype.hasOwnProperty.call(q,"tech_race_ext")?q.tech_race_ext:undefined;keptExtra=q?keepExtras(q):null;techRace?.begin?.(keptTech);board();return!!q}
+  function clear(){plots.clear();for(const u of s.units)group.remove(u.node);s.units.length=0;if(ghost)ghost.o.visible=false;s.raid=null;hint=""}
+  function stop(){if(!s.on)return;closeWorkbench();store();s.on=false;story?.stop();race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1}
+  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);bootAge=-1;tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);kept=q?.mission_ext;story?.begin(kept);keptTech=q&&Object.prototype.hasOwnProperty.call(q,"tech_race_ext")?q.tech_race_ext:undefined;keptExtra=q?keepExtras(q):null;if(techRace){try{techRace.begin?.(keptTech)}catch{techRace=null}}plots.begin(q?.campus_plot);tally();board();return!!q}
   let wasDown=false,clock=0,boardT=0;
   // the race, always in the corner of your eye
   const raceEl=document.createElement("ol");raceEl.id="race";raceEl.hidden=true;raceEl.setAttribute("aria-label","Race to AGI");$("hud").append(raceEl);
   function board(){if(!race)return;raceEl.hidden=!s.on;raceEl.replaceChildren(...race.standing().map(q=>{const li=document.createElement("li"),a=document.createElement("b"),b=document.createElement("span"),i=document.createElement("i"),u=document.createElement("u");li.style.setProperty("--c",q.color);if(q.you)li.className="you";a.textContent=q.name;b.textContent=q.state||q.agi.toFixed(1)+"%";u.style.width=q.agi+"%";i.append(u);li.append(a,b,i);return li}))}
   function step(dt,down){if(!s.on)return;clock+=dt;operate(dt);raid(dt);sentries(dt);race?.step(dt,s.served);if((boardT-=dt)<0){boardT=.5;board()}
     for(const u of s.units){if(u.rise<1){u.rise=Math.min(1,u.rise+dt/1.1*(1+B().rise/100));const e=1-Math.pow(1-u.rise,3);u.node.position.y=-2.4*(1-e);if(Math.random()<dt*16)dust(u.x+R(-1.4,1.4),.1,u.z+R(-1,1),1,.6)}if(u.node.fan&&!u.fault)u.node.fan.rotation.z+=dt*11;const l=u.node.lamp;if(l)l.material=u.fault?(clock*3%1<.5?lampBad:M.dark):lampOn;u.sign.visible=!!u.fault;if(u.fault){u.sign.position.y=(u.kind==="pod"?3.35:2.65)+Math.sin(clock*3)*.08;if(Math.random()<dt*3)puff(u.x+R(-.8,.8),1.8,u.z,R(-.2,.2),1.3,R(-.2,.2),.25,.8,1.3,u.kind==="cool"?0xdff4ff:0x3a3633,.35)}else if(u.node.stack&&Math.random()<dt*5){const p=u.node.stack.clone().applyAxisAngle(V(0,1,0),u.ry);puff(u.x+p.x,p.y,u.z+p.z,R(-.1,.1)+.2,1.3,R(-.1,.1),.12,.5,1.1,0x5a5652,.25)}}
-    if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);if((screenT-=dt)<0){screenT=.25;draw()}}else{hint="";if(ghost)ghost.o.visible=false}wasDown=down}
+    if(g.driving())leaveBuild();
+    if(s.role==="engineer"&&!g.driving()){
+      if(plots.building){plots.update(dt);hint="";if(ghost)ghost.o.visible=false}
+      else useTool(dt,down,down&&!wasDown);
+      displayStep(dt)}else{bootAge=-1;hint="";if(ghost)ghost.o.visible=false}wasDown=down}
   // units are solid to walk into
-  const blocks=(x,z,r)=>s.on&&s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r});
-  const api={set story(v){story=v},set techRace(v){techRace=v;if(s.on&&keptTech!==undefined)v?.begin?.(keptTech)},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  const blocks=(x,z,r)=>s.on&&(plots.blocks(x,z,r)||s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r}));
+  const api={buildMode,advanceBuild:plots.advance,get building(){return plots.building},suspendDisplay(){leaveBuild();lastDisplay=0},openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
   return api;
 }

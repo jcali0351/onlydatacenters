@@ -22,19 +22,19 @@
   "models_with_pictures": {
    "verified": 0,
    "noted": 23,
-   "own": 8,
+   "own": 0,
    "partial": 87,
    "missing": 26
   },
   "pictures_inside_models": {
    "verified": 0,
    "noted": 41,
-   "own": 8,
+   "own": 0,
    "partial": 157,
    "missing": 28
   },
-  "models_without_pictures": 34,
-  "textures_made_in_code": 24
+  "models_without_pictures": 30,
+  "textures_made_in_code": 25
  },
  "picture_files": [
   {
@@ -2039,24 +2039,6 @@
     "cms/cast/v-heli.glb",
     "cms/cast/v-ifv.glb",
     "cms/cast/v-jet.glb"
-   ]
-  },
-  {
-   "id": "kit2",
-   "title": "Server parts kit, KIT-002 (GAME-ASSET-FIDELITY-003)",
-   "record": "own",
-   "source": "Modelled for this game in Blender by tools/td_kit2_build.py from the numbers in tools/td_kit2/parts. The only pictures are the printed labels, which tools/td_kit2/labels.py draws: flat colours, made-up codes from a fixed seed, and lettering set in Blender's built-in font (Bfont, which Blender ships for use in what is made with it). No photograph, scan, download or generated image goes into them. Every name and number on a label is made up for the game.",
-   "licence": "Original work for this project",
-   "evidence": "tools/td_kit2/labels.py and each part's pictures(); the hash of every label picture is in tools/td-kit2.built.json",
-   "files": [
-    "cms/cast/kit2-dimm-ddr5.glb",
-    "cms/cast/kit2-dimm-ddr5-lod1.glb",
-    "cms/cast/kit2-fan-8038.glb",
-    "cms/cast/kit2-fan-8038-lod1.glb",
-    "cms/cast/kit2-gpu-fhfl.glb",
-    "cms/cast/kit2-gpu-fhfl-lod1.glb",
-    "cms/cast/kit2-heatsink-2u.glb",
-    "cms/cast/kit2-heatsink-2u-lod1.glb"
    ]
   }
  ],
@@ -4659,222 +4641,6 @@
    "record": null
   },
   {
-   "file": "cms/cast/kit2-dimm-ddr5-lod1.glb",
-   "bytes": 38104,
-   "sha256": "52b239ccb857611acc802ff181d8502499db2b092169a6d4a9299ee672d3a354",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_dimm",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      128
-     ],
-     "bytes": 5147,
-     "sha256": "ae392bb63700b696c73450e4848422bf005129d6f0145784c995b505d25a7fd0"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-dimm-ddr5-lod2.glb",
-   "bytes": 11280,
-   "sha256": "90328dbd895d9d74f13ae3e1aad98ff949d93e77d1f1e0ffd1273cfe60859c5c",
-   "pictures": [],
-   "group": null,
-   "record": null
-  },
-  {
-   "file": "cms/cast/kit2-dimm-ddr5.glb",
-   "bytes": 490060,
-   "sha256": "f5d5af9a05f51b52801f25fbe93a6e7e9a29be4bc616556ad276bc5ad550e554",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_dimm",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      128
-     ],
-     "bytes": 5147,
-     "sha256": "ae392bb63700b696c73450e4848422bf005129d6f0145784c995b505d25a7fd0"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-fan-8038-lod1.glb",
-   "bytes": 83200,
-   "sha256": "d07a8975d09f0dcc141dc1dd7696d5ca7f64454216cf6d3c724ffc5ea08dcbec",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_fan",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      256
-     ],
-     "bytes": 6251,
-     "sha256": "0d1eec9ecc393925df7e5023bfe15c4ef7a1f3f31181817705301889bf204136"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-fan-8038-lod2.glb",
-   "bytes": 13740,
-   "sha256": "efcd664f17e8ed73477127a23a07a158964cd94ceecc7f6e9bae379bd5fc0aac",
-   "pictures": [],
-   "group": null,
-   "record": null
-  },
-  {
-   "file": "cms/cast/kit2-fan-8038.glb",
-   "bytes": 398180,
-   "sha256": "583ebfd780f5639b51cc2d939553ec66c40b8dc28cdb45a23d1f37a7ff446930",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_fan",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      256
-     ],
-     "bytes": 6251,
-     "sha256": "0d1eec9ecc393925df7e5023bfe15c4ef7a1f3f31181817705301889bf204136"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-gpu-fhfl-lod1.glb",
-   "bytes": 46808,
-   "sha256": "c213b24f58f69fd1b8117ae20ed8442f801aa188bbbb8bba709c7dd8e4e22ab2",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_gpu",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      192
-     ],
-     "bytes": 6775,
-     "sha256": "c42145714375e0f39ec9d762210aa1823b0477fc01ef6f713f54a8dabd492b73"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-gpu-fhfl-lod2.glb",
-   "bytes": 14460,
-   "sha256": "09dc418b7f7a1fa183190d402589a25d256c08136a157d2d147d8da79e131939",
-   "pictures": [],
-   "group": null,
-   "record": null
-  },
-  {
-   "file": "cms/cast/kit2-gpu-fhfl.glb",
-   "bytes": 592648,
-   "sha256": "49d43c4a2bdda3a4d3dd4229b15084e542a6fb6214ae8e5b1b5c199cf4720087",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_gpu",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      192
-     ],
-     "bytes": 6775,
-     "sha256": "c42145714375e0f39ec9d762210aa1823b0477fc01ef6f713f54a8dabd492b73"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-heatsink-2u-lod1.glb",
-   "bytes": 62796,
-   "sha256": "b0b5c55d352cfa432f8a78d2760bf2db53e577ceb071f81060b6ea75a7e4adb0",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_heatsink",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      256
-     ],
-     "bytes": 7123,
-     "sha256": "3b44ddf813f79a120c150c1cc77b53aa5a811fef62858343b840f260719f16d6"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
-   "file": "cms/cast/kit2-heatsink-2u-lod2.glb",
-   "bytes": 15440,
-   "sha256": "af1dfaaf78e1dbbe53e7dc0cb5c425db402d44afd28b84964d483d7b592e4c35",
-   "pictures": [],
-   "group": null,
-   "record": null
-  },
-  {
-   "file": "cms/cast/kit2-heatsink-2u.glb",
-   "bytes": 305828,
-   "sha256": "c0e6819366e041947107b1b11e6b464d7380ec1fa26cbf2f188cc4ecb1e2285b",
-   "pictures": [
-    {
-     "index": 0,
-     "name": "k2_heatsink",
-     "use": [
-      "colour"
-     ],
-     "type": "image/png",
-     "px": [
-      512,
-      256
-     ],
-     "bytes": 7123,
-     "sha256": "3b44ddf813f79a120c150c1cc77b53aa5a811fef62858343b840f260719f16d6"
-    }
-   ],
-   "group": "kit2",
-   "record": "own"
-  },
-  {
    "file": "cms/cast/leena.glb",
    "bytes": 1111108,
    "sha256": "cbc70193ac21a6592d9d0444ad7fb654632aea015c3bfbf6a7c387d7280c3933",
@@ -6973,91 +6739,98 @@
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 268,
+   "line": 49,
+   "call": "DataTexture(new Uint8Array(12*SKY*SKY)",
+   "what": "A black sky light, 768 × 1024 at one byte a pixel, that stands in until the sky panorama has arrived and is then freed. It lights nothing: with it the shaders built before the sky comes are the ones used after it. Numbers, not a picture.",
+   "made_from": "made in code: every byte is zero"
+  },
+  {
+   "file": "cms/rampage/rampage.js",
+   "line": 274,
    "call": "CanvasTexture(gc)",
    "what": "The town's ground, 4096 px (2048 on a phone). With material layers on it is a flat plan the ground shader reads; otherwise the grass and asphalt photos are painted into it.",
    "made_from": "drawn in code, with cms/cast/grass_ground_Diffuse.jpg and asphalt_02_Diffuse.jpg"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 341,
+   "line": 347,
    "call": "CanvasTexture(q)",
    "what": "The street block and the field outside the town, made the same way as the town's ground (one maker, two pictures).",
    "made_from": "drawn in code, with the same two photos"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 407,
+   "line": 413,
    "call": "CanvasTexture(paper)",
    "what": "Fir outlines for the far tree line, 192 × 384.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 467,
+   "line": 473,
    "call": "CanvasTexture(sheet)",
    "what": "Twigs and leaf clusters for the crowns of the code-built trees, 256 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 511,
+   "line": 517,
    "call": "CanvasTexture(blot)",
    "what": "Ground stain shape, 128 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 514,
+   "line": 520,
    "call": "CanvasTexture(tc)",
    "what": "Tread marks, 64 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 609,
+   "line": 615,
    "call": "DataTexture(data,nb*3",
    "what": "Table of bone positions for the crowd, baked from the townspeople's animation clips. Numbers, not a picture.",
    "made_from": "computed from cms/cast/town-*.glb"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 914,
+   "line": 926,
    "call": "CanvasTexture(c);t.flipY",
    "what": "New clothes for an enemy: a copy of the model's own colour picture with the uniform and cap re-dyed.",
    "made_from": "each enemy model's own picture"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1353,
+   "line": 1366,
    "call": "CanvasTexture(ink)",
    "what": "Shop lettering, 2048 × 1024.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1684,
+   "line": 1697,
    "call": "CanvasTexture(shade)",
    "what": "Contact shadow under vehicles and people, 96 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1786,
+   "line": 1799,
    "call": "CanvasTexture(c);t.colorSpace",
    "what": "Protest-sign lettering, one sheet for all signs (one maker, two sheets).",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1797,
+   "line": 1810,
    "call": "PMREMGenerator(renderer)",
    "what": "Blurred copies of the sky that surfaces mirror.",
    "made_from": "computed from the sky panorama"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1819,
+   "line": 1832,
    "call": "WebGLRenderTarget(Math.min(W",
    "what": "A photograph of each skyline tower, taken in the game and shown in place of the tower.",
    "made_from": "rendered from cms/cast/sky-*.glb"

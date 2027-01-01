@@ -185,7 +185,6 @@ RUNTIME = [
     ("cms/rampage/surfaces.js", "DataArrayTexture(data,size,size,n)", "The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks).",
         "the 33 cms/cast/surf-*.jpg files"),
 ]
-NOT_EVERYWHERE = {"DataTexture(new Uint8Array(12*SKY*SKY)"}      # made by STEADY-LIGHTS-001; a tree without that change has no such call, and that is not a fault
 MAKERS = re.compile(r"\bnew\s+(?:[A-Za-z_$][\w$]*\.)?((?:CanvasTexture|DataTexture|DataArrayTexture|Data3DTexture|CompressedTexture|CompressedArrayTexture|VideoTexture|DepthTexture|FramebufferTexture|CubeTexture|WebGLRenderTarget|WebGLCubeRenderTarget|WebGL3DRenderTarget|WebGLArrayRenderTarget|PMREMGenerator)\()")
 PICTURES = {".jpg", ".jpeg", ".png", ".webp", ".hdr", ".exr", ".ktx2", ".basis", ".gif", ".bmp", ".tga", ".avif", ".svg"}
 USES = [("pbrMetallicRoughness.baseColorTexture", "colour"), ("pbrMetallicRoughness.metallicRoughnessTexture", "metal and roughness"), ("normalTexture", "normal"),
@@ -355,7 +354,7 @@ def gather():
         runtime.append({"file": s["file"], "line": s["line"], "call": hit[0][1], "what": hit[0][2], "made_from": hit[0][3]})
     for r in RUNTIME:
         n = sum(1 for s in found if s["file"] == r[0] and s["call"].startswith(r[1]))
-        if n != 1 and not (n == 0 and r[1] in NOT_EVERYWHERE):
+        if n != 1:
             problems.append(f"{r[0]}: expected one texture made by “{r[1]}”, found {n}")
     if problems:
         raise SystemExit("The record cannot be written:\n  " + "\n  ".join(problems))

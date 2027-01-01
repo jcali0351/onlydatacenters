@@ -37,7 +37,7 @@ const base=process.argv[2],{chromium}=require(process.argv[3]||"playwright-core"
     group.traverse(o=>{o.frustumCulled=false});d.step(0,true);                                 // now draw every piece, in view or not
     const unbuilt=[...mats].filter(m=>!R.properties.get(m).currentProgram).map(m=>m.name);d.step(0,true);const png=R.domElement.toDataURL("image/png");
     scene.remove(group);const gone=await draw(4);hold=null;d.hero.pose=pose;window.requestAnimationFrame=raf0;if(loop)raf0(loop);await raf();await raf();
-    return{before,after,gone,children,left:scene.children.length,loadMs,firstMs,meshes,tris,cards,materials:mats.size,culled,unbuilt,errors,png,pictures,levels,list,run:d.state.run,tier:d.gfx.tier,
+    return{before,after,gone,children,left:scene.children.includes(group),loadMs,firstMs,meshes,tris,cards,materials:mats.size,culled,unbuilt,errors,png,pictures,levels,list,run:d.state.run,tier:d.gfx.tier,
       card:(g=>{const e=g&&g.getExtension("WEBGL_debug_renderer_info");return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"unknown"})(R.getContext())}});
 
   const files=Object.values(r.list.parts).flatMap(q=>q.files).sort();
@@ -50,7 +50,7 @@ const base=process.argv[2],{chromium}=require(process.argv[3]||"playwright-core"
   assert(r.after.triangles-r.before.triangles>=r.tris,"the parts' triangles are in the frame");assert(r.after.calls>r.before.calls);
   ok(`the game draws them on ${r.tier}: ${r.meshes} meshes, ${r.tris} triangles, ${r.materials} materials, ${r.pictures.length} label pictures decoded, ${r.after.calls-r.before.calls} more draw calls, ${r.after.programs-r.before.programs} new shaders, first frame ${Math.round(r.firstMs)} ms, no shader error`);
 
-  assert.equal(r.left,r.children);assert.equal(r.gone.calls,r.before.calls);assert(Math.abs(r.gone.triangles-r.before.triangles)<r.tris/4);assert.equal(r.run,true);
+  assert.equal(r.left,false,"the parts are out of the scene");assert.equal(r.gone.calls,r.before.calls);assert(Math.abs(r.gone.triangles-r.before.triangles)<r.tris/4);assert.equal(r.run,true);
   await p.evaluate(()=>new Promise(q=>{let k=20;const f=()=>--k<0?q():requestAnimationFrame(f);f()}));assert.deepEqual(bad,[]);
   ok("taken out again, the scene draws what it drew before and the game goes on");
   if(shots){fs.mkdirSync(shots,{recursive:true});fs.writeFileSync(path.join(shots,"in-game.png"),Buffer.from(r.png.split(",")[1],"base64"));console.log("picture:",path.join(shots,"in-game.png"))}

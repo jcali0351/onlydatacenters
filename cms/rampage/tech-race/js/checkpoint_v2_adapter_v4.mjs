@@ -14,9 +14,11 @@ function isPlainObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
 }
 
+export const SUPPORTED_SCHEMA_VER = '1.0';
+
 export function defaultTechRaceExt() {
   return {
-    schema_ver: '1.0',
+    schema_ver: SUPPORTED_SCHEMA_VER,
     credits: 60000,
     inventory: [],
     servers: {},
@@ -33,20 +35,25 @@ export function validateTechRaceExt(ext) {
   if (!isPlainObject(ext)) {
     throw new Error('MALFORMED_SAVE: tech_race_ext must be a plain non-null object');
   }
-  if (!Array.isArray(ext.inventory)) {
-    throw new Error('MALFORMED_SAVE: tech_race_ext.inventory must be an array');
+  if (ext.schema_ver !== undefined) {
+    if (typeof ext.schema_ver !== 'string' || ext.schema_ver !== SUPPORTED_SCHEMA_VER) {
+      throw new Error(`UNSUPPORTED_SAVE_VERSION: unsupported tech_race_ext.schema_ver (${String(ext.schema_ver)})`);
+    }
   }
-  if (!isPlainObject(ext.servers)) {
+  if (!Array.isArray(ext.inventory) || !ext.inventory.every(isPlainObject)) {
+    throw new Error('MALFORMED_SAVE: tech_race_ext.inventory must be an array of plain objects');
+  }
+  if (!isPlainObject(ext.servers) || !Object.values(ext.servers).every(isPlainObject)) {
     throw new Error('MALFORMED_SAVE: tech_race_ext.servers must be a plain non-null object');
   }
-  if (!isPlainObject(ext.racks)) {
+  if (!isPlainObject(ext.racks) || !Object.values(ext.racks).every(isPlainObject)) {
     throw new Error('MALFORMED_SAVE: tech_race_ext.racks must be a plain non-null object');
   }
-  if (!isPlainObject(ext.clusters)) {
+  if (!isPlainObject(ext.clusters) || !Object.values(ext.clusters).every(isPlainObject)) {
     throw new Error('MALFORMED_SAVE: tech_race_ext.clusters must be a plain non-null object');
   }
-  if (!Array.isArray(ext.claimed_drops)) {
-    throw new Error('MALFORMED_SAVE: tech_race_ext.claimed_drops must be an array');
+  if (!Array.isArray(ext.claimed_drops) || !ext.claimed_drops.every((k) => typeof k === 'string' && k.length > 0)) {
+    throw new Error('MALFORMED_SAVE: tech_race_ext.claimed_drops must be an array of non-empty strings');
   }
   if (!Array.isArray(ext.events_log)) {
     throw new Error('MALFORMED_SAVE: tech_race_ext.events_log must be an array');
@@ -56,6 +63,9 @@ export function validateTechRaceExt(ext) {
   }
   if (typeof ext.current_tick !== 'number' || !Number.isInteger(ext.current_tick) || ext.current_tick < 0) {
     throw new Error('MALFORMED_SAVE: tech_race_ext.current_tick must be a non-negative integer');
+  }
+  if (ext.noncombat_mode !== undefined && typeof ext.noncombat_mode !== 'boolean') {
+    throw new Error('MALFORMED_SAVE: tech_race_ext.noncombat_mode must be a boolean');
   }
   return ext;
 }

@@ -20,7 +20,7 @@ export const GUNS=[
 ];
 export const HEAVY=new Set(["gun-m249","gun-m240","gun-m2"]);
 
-export function createArsenal({shotSound,THREE,scene,cam,hand,touch,still,clockR,puff,sparks,dust,burst,tone,flame,pick,col,ground}){
+export function createArsenal({contactSound,shotSound,THREE,scene,cam,hand,touch,still,clockR,puff,sparks,dust,burst,tone,flame,pick,col,ground}){
   const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),D=new THREE.Object3D(),K=new THREE.Color(),t1=V(),t2=V(),t3=V(),N=touch?.45:1;
   const canvas=(s,f)=>{const c=document.createElement("canvas");c.width=c.height=s;f(c.getContext("2d"),s);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
   const add={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false};
@@ -41,7 +41,7 @@ export function createArsenal({shotSound,THREE,scene,cam,hand,touch,still,clockR
   function eject(g,from,right,up,fwd,vx,vz){const[l,r,c]=g.shell,p=t1.copy(from);brass[si]={x:p.x,y:p.y,z:p.z,vx:right.x*R(1.7,2.9)+up.x*1.2-fwd.x*R(.2,.9)+vx,vy:R(1.6,2.8),vz:right.z*R(1.7,2.9)-fwd.z*R(.2,.9)+vz,l,r,a:V(R(-1,1),R(-1,1),R(-1,1)).normalize(),w:R(14,34),q:new THREE.Quaternion().setFromUnitVectors(V(0,0,1),fwd),rest:0,rung:0};cases.setColorAt(si,K.set(c||0xd9a441));cases.instanceColor.needsUpdate=true;si=(si+1)%SN;cases.count=Math.max(cases.count,si||SN)}
   const qq=new THREE.Quaternion();
   function stepBrass(dt){let any=false;for(let i=0;i<cases.count;i++){const b=brass[i];if(!b||b.rest>.4)continue;any=true;b.vy-=15*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;if(b.y<b.r){b.y=b.r;if(b.vy<-1){b.vy*=-.36;if(!b.rung++)ting(b.l)}else b.vy=0;b.vx*=.6;b.vz*=.6;b.w*=.55;if(b.w<1)b.rest+=dt*4}b.q.premultiply(qq.setFromAxisAngle(b.a,b.w*dt));D.position.set(b.x,b.y,b.z);D.quaternion.copy(b.q);D.scale.set(b.r,b.r,b.l);D.updateMatrix();cases.setMatrixAt(i,D.matrix)}if(any)cases.instanceMatrix.needsUpdate=true}
-  let tingT=0;function ting(l){const n=performance.now();if(n-tingT<55)return;tingT=n;tone(.09,l>.07?2300:3900+R(900),l>.07?1700:3000,.022,"triangle")}
+  function ting(){contactSound?.()}
   // ------------------------------------------------------------ bullet holes
   const HN=touch?40:180,marks=Array.from({length:HN},()=>null);let hi=0;
   const holeMap=canvas(64,(g,s)=>{g.translate(s/2,s/2);g.fillStyle="rgba(40,34,30,.35)";g.beginPath();for(let i=0;i<18;i++){const a=i/18*6.283,r=s*(.3+.16*Math.sin(i*4.1)*Math.sin(i*2.3));g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();const r=g.createRadialGradient(0,0,0,0,0,s*.2);r.addColorStop(0,"rgba(4,4,5,1)");r.addColorStop(.6,"rgba(12,11,11,.95)");r.addColorStop(1,"rgba(60,54,48,0)");g.fillStyle=r;g.fillRect(-s/2,-s/2,s,s)});

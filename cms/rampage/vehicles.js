@@ -45,7 +45,6 @@ export function createVehicles(g){
   async function prepare(){const get=n=>load("cast/"+n+".glb").then(m=>{m.scene.traverse(o=>{if(o.isMesh){o.castShadow=!touch;o.receiveShadow=true;o.material.envMapIntensity=.8}});return m.scene}).catch(()=>{scenery.failed.push(n);return null});
     const[a,b,j,ca,cb]=await Promise.all(["v-ifv","v-heli","v-jet","cab-tank","cab-heli"].map(get));
     for(const[v,c]of[[ifv,ca],[heli,cb]])if(c){v.cab=c;c.visible=false;c.traverse(o=>{if(o.isMesh){o.castShadow=false;o.frustumCulled=false;if(o.material.name==="glow")o.material.toneMapped=false;else o.material.envMapIntensity=1.5}});scene.add(c);v.parts={};for(const n of["yoke","breech","stick","lever","needle1","needle2","needle3"]){const q=c.getObjectByName(n);if(q)v.parts[n]=[q,q.position.clone()]}}
-    if(!touch){lamp=new THREE.PointLight(0xffe2c0,0,3,1.2);scene.add(lamp)}
     if(a){ifv.node.add(a);ifv.turret=a.getObjectByName("turret");ifv.gun=a.getObjectByName("gun");ifv.gun.rotation.order="YXZ";ifv.gz=ifv.gun.position.z}
     if(b){heli.node.add(b);heli.rotor=b.getObjectByName("rotor");heli.tail=b.getObjectByName("tail");heli.blades=[];
       const disc=(r,o)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,40),new THREE.MeshBasicMaterial({color:0x14171a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));o.add(m);blur.push(m);return m};disc(6,heli.rotor).rotation.x=-Math.PI/2;disc(1.05,heli.tail).rotation.y=Math.PI/2}
@@ -136,6 +135,9 @@ export function createVehicles(g){
     noise.chop?.(heli.ok&&on?heli.rpm*clamp(1.2-Math.hypot(heli.x-cam.position.x,heli.y-cam.position.y,heli.z-cam.position.z)/110,0,1)*(seat===heli?.8:1):0,heli.push||0);stepBombs(dt);stepJet(dt)}
   // ------------------------------------------------------------ where you see it from
   const eye=V(),pivot=V(),flip=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI);let far=0,lamp=null;
+  // The cab's lamp is in the picture from the start, dark until someone sits inside. It used to be added when the vehicle models had
+  // arrived, which on a slow line is in the middle of a game: one light more made every material in view build its shader again.
+  if(!touch){lamp=new THREE.PointLight(0xffe2c0,0,3,1.2);scene.add(lamp)}
   function inside(){const v=seat;if(!v?.cab)return;v.in=!v.in;sound("clang",v.x,v.z)}
   function dress(){for(const v of list){if(!v.cab)continue;const on=seat===v&&v.in&&!v.dead;v.cab.visible=on;for(const o of v.node.children[0]?.children||[])if(o!==v.rotor)o.visible=!on}if(lamp)lamp.intensity=seat?.in&&seat.cab?2.2:0}
   // Sitting in it. The helicopter's cockpit leans with the machine and you look around inside it; the turret turns with your eyes.

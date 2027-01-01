@@ -4,7 +4,7 @@ Every picture Total Demolition ships or makes, with where it came from and the t
 `tools/td_ledger.py` writes this file and `TEXTURES.json` (the same record, with every hash, for programs) from the files themselves.
 `node cms/rampage/tests/textures.test.mjs` fails when a texture is added, changed or removed without this record following.
 
-Covered: every picture in `cms/cast` (44 files), every picture inside a model in `cms/cast` (234 pictures in 144 models) and every texture the game's code makes while it runs (24 places).
+Covered: every picture in `cms/cast` (44 files), every picture inside a model in `cms/cast` (226 pictures in 136 models) and every texture the game's code makes while it runs (25 places).
 The Studio build publishes the whole of `cms/cast`, so files that only the campaign uses are here too.
 Not covered: the campaign's own code and its two atlases (`cms/campus3d-assets.md`), the website's pictures under `cms/midnight`, sound, and fonts.
 
@@ -14,12 +14,12 @@ Not covered: the campaign's own code and its two atlases (`cms/campus3d-assets.m
 | --- | --- | ---: | ---: | ---: |
 | Verified | Source, author and licence are on record, and the file, or the originals it was built from, matched the publisher's own hashes on 2026-12-31. | 38 | 0 | 0 |
 | Noted | Source, licence setting and hashes are written in an earlier note in this repository. Not checked again here. | 0 | 23 | 41 |
-| Own work | Made for this project, in code or by the project's owner. No outside source. | 4 | 8 | 8 |
+| Own work | Made for this project, in code or by the project's owner. No outside source. | 4 | 0 | 0 |
 | Partial | A note names the source, but the terms are incomplete. Needs John's confirmation. | 0 | 87 | 157 |
 | Missing | The repository does not say where it came from. Needs John's confirmation. | 2 | 26 | 28 |
-| Total | | 44 | 144 | 234 |
+| Total | | 44 | 136 | 226 |
 
-34 more models in `cms/cast` carry no picture at all (plain colours only), so they have nothing to record here.
+30 more models in `cms/cast` carry no picture at all (plain colours only), so they have nothing to record here.
 
 ## Needs John's confirmation
 
@@ -411,26 +411,9 @@ A model's pictures came with the model, so they carry the model's source and ter
 | `v-ifv.glb` | colour 2048 px | 1,049,142 | `8db28ae4e338d805` |
 | `v-jet.glb` | colour 2048 px | 764,921 | `1f670c62d224ae60` |
 
-### Server parts kit, KIT-002 (GAME-ASSET-FIDELITY-003)
-
-- Record: **Own work**. Modelled for this game in Blender by tools/td_kit2_build.py from the numbers in tools/td_kit2/parts. The only pictures are the printed labels, which tools/td_kit2/labels.py draws: flat colours, made-up codes from a fixed seed, and lettering set in Blender's built-in font (Bfont, which Blender ships for use in what is made with it). No photograph, scan, download or generated image goes into them. Every name and number on a label is made up for the game.
-- Licence: Original work for this project.
-- Written in: tools/td_kit2/labels.py and each part's pictures(); the hash of every label picture is in tools/td-kit2.built.json.
-
-| Model | Pictures | Picture bytes | File SHA-256 |
-| --- | --- | ---: | --- |
-| `kit2-dimm-ddr5.glb` | colour 512 × 128 | 5,147 | `f5d5af9a05f51b52` |
-| `kit2-dimm-ddr5-lod1.glb` | colour 512 × 128 | 5,147 | `52b239ccb857611a` |
-| `kit2-fan-8038.glb` | colour 512 × 256 | 6,251 | `583ebfd780f5639b` |
-| `kit2-fan-8038-lod1.glb` | colour 512 × 256 | 6,251 | `d07a8975d09f0dcc` |
-| `kit2-gpu-fhfl.glb` | colour 512 × 192 | 6,775 | `49d43c4a2bdda3a4` |
-| `kit2-gpu-fhfl-lod1.glb` | colour 512 × 192 | 6,775 | `c213b24f58f69fd1` |
-| `kit2-heatsink-2u.glb` | colour 512 × 256 | 7,123 | `c0e6819366e04194` |
-| `kit2-heatsink-2u-lod1.glb` | colour 512 × 256 | 7,123 | `b0b5c55d352cfa43` |
-
 ### Models with no picture
 
-`breaker.glb`, `cab-heli.glb`, `cab-tank.glb`, `dc-chiller.glb`, `dc-core.glb`, `dc-drums.glb`, `dc-fence.glb`, `dc-gate.glb`, `dc-hall-door.glb`, `dc-mast.glb`, `dc-pipes.glb`, `dc-switchgear.glb`, `dc-tank.glb`, `dc-tower.glb`, `dc-transformer.glb`, `dc-turret.glb`, `dc-ups.glb`, `dc-vent.glb`, `gear.glb`, `gun-launcher.glb`, `gun-rifle.glb`, `gun-shotgun.glb`, `hands.glb`, `kit-chassis-4u-eia.glb`, `kit-chassis-4u-orv3.glb`, `kit-gpu-fhfl.glb`, `kit-rack-eia.glb`, `kit-rack-orv3.glb`, `kit2-dimm-ddr5-lod2.glb`, `kit2-fan-8038-lod2.glb`, `kit2-gpu-fhfl-lod2.glb`, `kit2-heatsink-2u-lod2.glb`, `raider-drone.glb`, `town-light.glb`.
+`breaker.glb`, `cab-heli.glb`, `cab-tank.glb`, `dc-chiller.glb`, `dc-core.glb`, `dc-drums.glb`, `dc-fence.glb`, `dc-gate.glb`, `dc-hall-door.glb`, `dc-mast.glb`, `dc-pipes.glb`, `dc-switchgear.glb`, `dc-tank.glb`, `dc-tower.glb`, `dc-transformer.glb`, `dc-turret.glb`, `dc-ups.glb`, `dc-vent.glb`, `gear.glb`, `gun-launcher.glb`, `gun-rifle.glb`, `gun-shotgun.glb`, `hands.glb`, `kit-chassis-4u-eia.glb`, `kit-chassis-4u-orv3.glb`, `kit-gpu-fhfl.glb`, `kit-rack-eia.glb`, `kit-rack-orv3.glb`, `raider-drone.glb`, `town-light.glb`.
 
 ## Textures the game makes while it runs
 
@@ -447,19 +430,20 @@ None of these is a file. Each is drawn or computed by the game's own code, so ea
 | `cms/rampage/loot.js:5` | `CanvasTexture(c)` | Loot beam, its ground ring and the banknote face (one maker, three pictures). | drawn in code |
 | `cms/rampage/missions.js:37` | `CanvasTexture(c)` | The screen of the mission tablet, 512 × 336. | drawn in code, with cms/cast/odc-logo.jpg |
 | `cms/rampage/panel.js:25` | `CanvasTexture(c)` | Soft shadow under the figure in the character panel. | drawn in code |
-| `cms/rampage/rampage.js:268` | `CanvasTexture(gc)` | The town's ground, 4096 px (2048 on a phone). With material layers on it is a flat plan the ground shader reads; otherwise the grass and asphalt photos are painted into it. | drawn in code, with cms/cast/grass_ground_Diffuse.jpg and asphalt_02_Diffuse.jpg |
-| `cms/rampage/rampage.js:341` | `CanvasTexture(q)` | The street block and the field outside the town, made the same way as the town's ground (one maker, two pictures). | drawn in code, with the same two photos |
-| `cms/rampage/rampage.js:407` | `CanvasTexture(paper)` | Fir outlines for the far tree line, 192 × 384. | drawn in code |
-| `cms/rampage/rampage.js:467` | `CanvasTexture(sheet)` | Twigs and leaf clusters for the crowns of the code-built trees, 256 px. | drawn in code |
-| `cms/rampage/rampage.js:511` | `CanvasTexture(blot)` | Ground stain shape, 128 px. | drawn in code |
-| `cms/rampage/rampage.js:514` | `CanvasTexture(tc)` | Tread marks, 64 px. | drawn in code |
-| `cms/rampage/rampage.js:609` | `DataTexture(data,nb*3` | Table of bone positions for the crowd, baked from the townspeople's animation clips. Numbers, not a picture. | computed from cms/cast/town-*.glb |
-| `cms/rampage/rampage.js:914` | `CanvasTexture(c);t.flipY` | New clothes for an enemy: a copy of the model's own colour picture with the uniform and cap re-dyed. | each enemy model's own picture |
-| `cms/rampage/rampage.js:1353` | `CanvasTexture(ink)` | Shop lettering, 2048 × 1024. | drawn in code |
-| `cms/rampage/rampage.js:1684` | `CanvasTexture(shade)` | Contact shadow under vehicles and people, 96 px. | drawn in code |
-| `cms/rampage/rampage.js:1786` | `CanvasTexture(c);t.colorSpace` | Protest-sign lettering, one sheet for all signs (one maker, two sheets). | drawn in code |
-| `cms/rampage/rampage.js:1797` | `PMREMGenerator(renderer)` | Blurred copies of the sky that surfaces mirror. | computed from the sky panorama |
-| `cms/rampage/rampage.js:1819` | `WebGLRenderTarget(Math.min(W` | A photograph of each skyline tower, taken in the game and shown in place of the tower. | rendered from cms/cast/sky-*.glb |
+| `cms/rampage/rampage.js:49` | `DataTexture(new Uint8Array(12*SKY*SKY)` | A black sky light, 768 × 1024 at one byte a pixel, that stands in until the sky panorama has arrived and is then freed. It lights nothing: with it the shaders built before the sky comes are the ones used after it. Numbers, not a picture. | made in code: every byte is zero |
+| `cms/rampage/rampage.js:274` | `CanvasTexture(gc)` | The town's ground, 4096 px (2048 on a phone). With material layers on it is a flat plan the ground shader reads; otherwise the grass and asphalt photos are painted into it. | drawn in code, with cms/cast/grass_ground_Diffuse.jpg and asphalt_02_Diffuse.jpg |
+| `cms/rampage/rampage.js:347` | `CanvasTexture(q)` | The street block and the field outside the town, made the same way as the town's ground (one maker, two pictures). | drawn in code, with the same two photos |
+| `cms/rampage/rampage.js:413` | `CanvasTexture(paper)` | Fir outlines for the far tree line, 192 × 384. | drawn in code |
+| `cms/rampage/rampage.js:473` | `CanvasTexture(sheet)` | Twigs and leaf clusters for the crowns of the code-built trees, 256 px. | drawn in code |
+| `cms/rampage/rampage.js:517` | `CanvasTexture(blot)` | Ground stain shape, 128 px. | drawn in code |
+| `cms/rampage/rampage.js:520` | `CanvasTexture(tc)` | Tread marks, 64 px. | drawn in code |
+| `cms/rampage/rampage.js:615` | `DataTexture(data,nb*3` | Table of bone positions for the crowd, baked from the townspeople's animation clips. Numbers, not a picture. | computed from cms/cast/town-*.glb |
+| `cms/rampage/rampage.js:926` | `CanvasTexture(c);t.flipY` | New clothes for an enemy: a copy of the model's own colour picture with the uniform and cap re-dyed. | each enemy model's own picture |
+| `cms/rampage/rampage.js:1366` | `CanvasTexture(ink)` | Shop lettering, 2048 × 1024. | drawn in code |
+| `cms/rampage/rampage.js:1697` | `CanvasTexture(shade)` | Contact shadow under vehicles and people, 96 px. | drawn in code |
+| `cms/rampage/rampage.js:1799` | `CanvasTexture(c);t.colorSpace` | Protest-sign lettering, one sheet for all signs (one maker, two sheets). | drawn in code |
+| `cms/rampage/rampage.js:1810` | `PMREMGenerator(renderer)` | Blurred copies of the sky that surfaces mirror. | computed from the sky panorama |
+| `cms/rampage/rampage.js:1832` | `WebGLRenderTarget(Math.min(W` | A photograph of each skyline tower, taken in the game and shown in place of the tower. | rendered from cms/cast/sky-*.glb |
 | `cms/rampage/robot-bay.js:52` | `PMREMGenerator(renderer)` | The same blurred sky, in the Robot Bay viewer. | computed from the sky panorama |
 | `cms/rampage/surfaces.js:275` | `DataArrayTexture(data,size,size,n)` | The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks). | the 33 cms/cast/surf-*.jpg files |
 

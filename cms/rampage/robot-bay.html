@@ -1,7 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Robot Bay</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Robot Bay · Total Demolition</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0f14;color:#eef3f8;font:600 15px/1.35 Inter,system-ui,sans-serif;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-header{position:fixed;left:24px;top:20px;pointer-events:none;text-shadow:0 1px 8px #000a}h1{margin:0;font-size:30px;letter-spacing:-.02em}#line{margin:4px 0 0;font-weight:500;opacity:.86;max-width:40ch}
-nav{position:fixed;left:0;right:0;bottom:0;padding:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{font:inherit;color:inherit;background:#0d141ccc;border:1px solid #ffffff2e;border-radius:6px;padding:11px 16px;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:#ffd166;color:#14181d;border-color:#ffd166}button:focus-visible{outline:3px solid #7fd0ff;outline-offset:2px}
-#load{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;pointer-events:none}
-</style></head><body><canvas id="view"></canvas><header><h1 id="name">Robot Bay</h1><p id="line"></p></header><div id="load">Waking the robots…</div><nav id="nav" aria-label="Choose a robot"></nav><script type="module" src="robot-bay.js"></script></body></html>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}body{margin:0;background:#08131e;color:#eef8ff;font:16px system-ui;min-height:100svh;display:flex;flex-direction:column}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,footer{justify-content:space-between;padding:12px 4vw;background:#0c1b29;border-block:1px solid #243c50}
+h1{font-size:clamp(20px,3vw,32px);margin:0}a,button{font:600 14px system-ui;color:#effaff;text-decoration:none;border:1px solid #486278;background:#112737;border-radius:9px;min-height:44px;padding:11px 14px;cursor:pointer}button:hover,a:hover{border-color:#74eaff}button[aria-pressed=true]{color:#021821;background:#6de7ff}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid #ffc16a;outline-offset:2px}
+main{display:flex;flex:1;flex-direction:column;background:radial-gradient(ellipse at 50% 55%,#254961,transparent 65%),linear-gradient(#07111f,#122535);text-align:center}
+nav{justify-content:center;padding:12px 8px}section{flex:1;min-height:310px;position:relative}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#info{color:#9deeff;font:600 13px monospace;letter-spacing:.09em;margin:6px 0}#hint{margin:12px;color:#c6dae7;font-size:14px}footer{justify-content:center}small{color:#91e7ff;font:600 12px monospace;letter-spacing:.12em}
+@media(max-width:650px){button,a{padding:10px}nav{gap:5px}header{padding:8px 12px}footer{gap:5px;padding:10px 4px}small{display:none}#hint{font-size:13px}}
+</style></head>
+<body><header><a href="rampage.html" id="back">← Back to game</a><h1>Robot Bay</h1><small>ODC MATRIX / TOTAL DEMOLITION</small></header>
+<main><nav id="nav" aria-label="Choose model"></nav><p id="info" role="status">Loading viewer…</p>
+<section><canvas tabindex="0" id="view" aria-label="3D model" aria-describedby="hint"></canvas></section>
+<p id="hint">Drag or use arrow keys to rotate. Use + and − to zoom.</p></main>
+<footer><button id="spin" aria-pressed="false">Auto rotate</button><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset view</button></footer>
+<script type="module" src="robot-bay.js"></script></body></html>

@@ -1,0 +1,67 @@
+{
+  "author": "Joseph Sardin / BigSoundBank",
+  "license": "CC0 1.0",
+  "terms": "https://bigsoundbank.com/licenses.html",
+  "cuts": {
+    "body": {
+      "source": [
+        "https://bigsoundbank.com/door-slamming-4-s1501.html",
+        "https://bigsoundbank.com/UPLOAD/mp3/1501.mp3?v=d",
+        39588,
+        "268911edf64d78fd21d2d9e1f57f58c42eb7bd4b417b7832a5b02863d14036a5"
+      ],
+      "start": 0.157,
+      "duration": 0.31,
+      "lowpass": 940,
+      "speed": 0.92,
+      "sha256": "f582e03319d154aac771ac7a4ad81bfacb94dc59fd35e2ab158e60efa85ce218",
+      "peak": 0.6364113688468933,
+      "size": 4364
+    },
+    "steel": {
+      "source": [
+        "https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html",
+        "https://bigsoundbank.com/UPLOAD/mp3/1771.mp3?v=d",
+        44388,
+        "aa69b15788794ecfe5513bf6cf3f509cefa72b1897abd367acc8edebb9008419"
+      ],
+      "start": 0.047,
+      "duration": 0.21,
+      "lowpass": 3900,
+      "speed": 0.82,
+      "sha256": "5053aca592c22189bd1c2c16796eb7c689b3637b7966285075485f8f3b88c6ef",
+      "peak": 0.6479396224021912,
+      "size": 3404
+    },
+    "stone1": {
+      "source": [
+        "https://bigsoundbank.com/fall-of-stone-s1022.html",
+        "https://bigsoundbank.com/UPLOAD/mp3/1022.mp3?v=d",
+        1175268,
+        "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb"
+      ],
+      "start": 0.185,
+      "duration": 0.28,
+      "lowpass": 3600,
+      "speed": 0.96,
+      "sha256": "677c8cd666a91f720a2dc3751fd08c40e62c5e538549193d39c9b2d16614bb43",
+      "peak": 0.6368668079376221,
+      "size": 3884
+    },
+    "stone2": {
+      "source": [
+        "https://bigsoundbank.com/fall-of-stone-s1022.html",
+        "https://bigsoundbank.com/UPLOAD/mp3/1022.mp3?v=d",
+        1175268,
+        "6a6dc3a460ac04616c2d038f04a6416a76821018b5024960bcd32cf0b43350bb"
+      ],
+      "start": 1.704,
+      "duration": 0.26,
+      "lowpass": 3300,
+      "speed": 0.91,
+      "sha256": "a23333d56d3a8f70c2c332a1a58b11a88e896d59884afd0b3e4ce2a0444e687d",
+      "peak": 0.6385468244552612,
+      "size": 3644
+    }
+  }
+}

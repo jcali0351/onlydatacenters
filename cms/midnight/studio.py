@@ -46,7 +46,7 @@ css=css.split(start)[0]+read(cms/"campus3d.css")+css.split(end)[1]
 for name in ["district-surfaces.webp","district-joinery.webp"]:
     put(name,(cms/name).read_bytes())
 for path in sorted((cms/"cast").iterdir()):
-    if path.suffix in {".glb",".js",".hdr",".jpg",".mp3"} or path.name=="LICENSE.txt":
+    if path.suffix in {".glb",".js",".hdr",".jpg",".mp3"} or path.name in {"LICENSE.txt","cloud25.png","billow25.webp"}:
         put("cast/"+path.name,path.read_bytes())
 credits=read(cms/"campus3d-assets.md")
 # Serve embedded GLB images through the Three.js HTML image fallback. The site
@@ -211,13 +211,17 @@ page('arcade.html',"""<!doctype html>
 ramp=cms/"rampage"
 # The game's own modules carry their hash in the import, so a browser never mixes an old one with a new game.
 game=read(ramp/"rampage.js")
+put("campus-plot.js",read(ramp/"campus-plot.js"))
 for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js","landmarks.js","rivals.js","doors.js","rubble.js","vehicles.js","hero.js","gamepad.js","missions.js","look.js","surfaces.js"):
     put(part,read(ramp/part))
+    if part=="campaign.js": files[part]=files[part].replace(b'./campus-plot.js"',b'./campus-plot.js?v='+digest(files["campus-plot.js"])[:12].encode()+b'"')
     game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
 # Publish only dialogue listed in the game's local voice inventory.
-for part in ("mission-data.js","voice-cast.js","voice-data.mjs","voice-bridge.mjs"):
+for part in ("mission-data.js","voice-cast.js","voice-data.mjs","voice-radio.mjs","voice-bridge.mjs"):
     put(part,(ramp/part).read_bytes())
-for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export default ").strip().rstrip(";")):
+game=one(game,'from "./voice-bridge.mjs"','from "./voice-bridge.mjs?v='+digest(files["voice-bridge.mjs"])[:12]+'"')
+for line in (line for source in ("voice-data.mjs","voice-radio.mjs")
+             for line in json.loads(files[source].decode().removeprefix("export default ").strip().rstrip(";"))):
     asset=line["asset"]
     if not re.fullmatch(r"voice/[a-z0-9-]{1,64}\.wav",asset):
         raise ValueError("Invalid dialogue path")
@@ -253,6 +257,14 @@ for path in sorted((ramp/"rehearsal").rglob("*")):
         put("rehearsal/"+path.relative_to(ramp/"rehearsal").as_posix(),path.read_bytes())
 page("rampage.html",re.sub(r'<meta name="claude:search"[^>]*>\s*',"",read(ramp/"rampage.html")),
     "Drive a bulldozer through a fully destructible town or defend a data center in a first-person action game.")
+
+put("robot-bay.js",read(ramp/"robot-bay.js"))
+put("robot-bay.html",one(read(ramp/"robot-bay.html"),'src="robot-bay.js"','src="robot-bay.js?v='+digest(files["robot-bay.js"])[:12]+'"'))
+# Standalone opt-in inspection. Keep test tooling and source manifests private.
+for asset in ("main.js","config.js","controls.js","fixedLoop.js","hallLayout.js","physicsFallback.js",
+              "physicsLoader.js","physicsRapier.js","sceneBuilder.js","rapier-0.19.3.mjs","NOTICE.txt","walk.css"):
+    put("inspection/"+asset,(ramp/"inspection"/asset).read_bytes())
+put("inspection.html",read(ramp/"inspection"/"index.html"))
 
 class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):

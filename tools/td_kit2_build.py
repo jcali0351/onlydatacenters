@@ -41,6 +41,9 @@ def main():
             listing["parts"][key] = {"root": e["root"], "files": [l["file"] for l in e["levels"]], "triangles": [l["triangles"] for l in e["levels"]], "bytes": [l["bytes"] for l in e["levels"]],
                                      "size": e["levels"][0]["size_mm"], "low": e["levels"][0]["low_mm"], "high": e["levels"][0]["high_mm"], "anchors": e.get("anchors", {}), "spec": spec}
         (repo / "cms" / "cast" / "kit2.json").write_text(json.dumps(listing, indent=1) + "\n", encoding="utf-8", newline="\n")
+        # the same list, without the specifications, as a module: Studio publishes .js from cast, not .json
+        short = {k: {"root": p["root"], "files": p["files"], "triangles": p["triangles"], "bytes": p["bytes"], "size": p["size"], "anchors": p["anchors"]} for k, p in listing["parts"].items()}
+        (repo / "cms" / "cast" / "kit2.js").write_text("// The KIT-002 server parts, written by tools/td_kit2_build.py: do not edit by hand. Owner: Fable. Sizes and anchors in mm.\n// files: close, middle and far level. Full figures and sources: cast/kit2.json.\nexport const KIT2=" + json.dumps({"version": core.VERSION, "parts": short}, separators=(",", ":")) + ";\n", encoding="utf-8", newline="\n")
         blend = blend or str(repo / "cms" / "cast" / "source" / "kit2-server-parts.blend")
     if blend:
         Path(blend).parent.mkdir(parents=True, exist_ok=True)

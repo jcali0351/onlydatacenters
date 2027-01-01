@@ -369,9 +369,12 @@ export function computeEiaChassisBenchSlotPose(slotType, slotIndex, totalSlotsOf
     return {
       standard: profile.standard,
       profileId: profile.id,
-      position3d: toWorld(-0.154 + slotIndex * 0.044, 0.056, -0.22),
+      // KIT-002 (GAME-ASSET-FIDELITY-003): the free strip of main board between the two heat sinks, at the chassis's own
+      // 7.5 mm memory pitch. The true-size module stands on kit2Seat; the box marks the part of it above the rail zone.
+      position3d: toWorld((slotIndex - (totalSlotsOfType - 1) / 2) * 0.0075, 0.036, -0.3545),
+      kit2Seat: toWorld((slotIndex - (totalSlotsOfType - 1) / 2) * 0.0075, 0.016, -0.3545),
       rotation3d: [0, Math.PI / 2, 0],
-      fitBox: [0.016, 0.040, 0.115],
+      fitBox: [0.0064, 0.0225, 0.1335],
       isKitPart: false,
       kitPartKey: null
     };

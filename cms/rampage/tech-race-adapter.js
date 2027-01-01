@@ -22,7 +22,18 @@ import {
   commissionRack,
   createCluster as engineCreateCluster,
   commissionFirstCluster,
-  computeRivalScore
+  expandCommissionedCluster,
+  computeRivalScore,
+  PILOT_RACK_SIGNOFF,
+  evaluatePilotRackSignoff,
+  claimPilotRackSignoff,
+  findLegacyUncommissionedMembers,
+  decommissionLegacyClusterForRepair,
+  OPTIONAL_STARTER_ITEM_TYPES,
+  evaluateStarterInventoryReturns,
+  returnStarterPart as engineReturnStarterPart,
+  returnUnusedStarterParts as engineReturnUnusedStarterParts,
+  computePreC01BudgetReserve
 } from './tech-race/js/tech_race_engine.mjs';
 
 import {
@@ -670,6 +681,16 @@ export function createNativeTechRaceAdapter({
     }
     if (srv.commissioned) {
       diags.push({ code: 'SERVER_COMMISSIONED', severity: 'ok', message: `${srv.id} commissioned (${stats.computePts} compute pts)${stats.mountedRackId ? ` · mounted in ${stats.mountedRackId}` : ' · ready for 42U rack'}.` });
+    } else if (stats.mountedRackId) {
+      const mRack = ext.racks[stats.mountedRackId];
+      const inLockedCluster = Boolean(mRack?.cluster_id && ext.clusters[mRack.cluster_id]?.commissioned);
+      diags.push({
+        code: 'LEGACY_MOUNTED_SERVER',
+        severity: 'info',
+        message: inLockedCluster
+          ? `${srv.id} is mounted in locked cluster rack ${stats.mountedRackId} (read-only hardware; metrics preserved).`
+          : `${srv.id} is mounted in ${stats.mountedRackId}. Unmount from ${stats.mountedRackId} to edit components, or commission if checks pass.`
+      });
     }
 
     const canCommit = !srv.commissioned
@@ -923,6 +944,7 @@ export function createNativeTechRaceAdapter({
       name: cluster ? `Cluster · ${cluster.id}${cluster.commissioned ? ` [SCORE ${cluster.score}]` : ''}` : 'First Cluster Row · Hall Tier 1',
       commissioned: Boolean(cluster?.commissioned),
       connected: Boolean(cluster?.connected),
+      hallTier: Number(cluster?.hall_tier) || 1,
       score: cluster?.score || 0,
       commitLabel: cluster?.commissioned ? `Cluster Commissioned (Score ${cluster.score})` : 'Commission First Cluster (Gemini Rules)',
       canCommit,
@@ -939,6 +961,8 @@ export function createNativeTechRaceAdapter({
 
   function buildInventoryView() {
     const out = [];
+    const returnsEval = evaluateStarterInventoryReturns(ext, catalog);
+    const returnByUid = new Map(returnsEval.eligibleParts.map(e => [e.uid, e]));
     // Group physical parts from ext.inventory by item_id + rarity
     const grouped = new Map();
     for (const part of ext.inventory) {
@@ -950,9 +974,13 @@ export function createNativeTechRaceAdapter({
       const sample = list[0];
       const def = itemById.get(sample.item_id);
       if (!def) continue;
+      const returnableEntries = list.map(p => returnByUid.get(p.uid)).filter(Boolean);
       out.push({
         partId: sample.item_id,
         uids: list.map(p => p.uid),
+        returnableUids: returnableEntries.map(e => e.uid),
+        returnRefundEach: returnableEntries[0]?.verifiedCost ?? 0,
+        returnableCount: returnableEntries.length,
         rarity: sample.rarity,
         assetKey: assetKeyForItem(def),
         name: sample.rarity === 'common' ? def.name : `${def.name} (${sample.rarity.toUpperCase()})`,
@@ -1007,9 +1035,12 @@ export function createNativeTechRaceAdapter({
   }
 
   function buildProcurementView() {
+    const budget = computePreC01BudgetReserve(ext, catalog);
     return catalog.items.map(def => {
       const cost = Math.round(def.base_cost * (catalog.rarities.common?.cost_mult ?? 1));
       const affordable = ext.credits >= cost;
+      const isOptionalStarter = OPTIONAL_STARTER_ITEM_TYPES.includes(def.type) || def.id === 'cpu_legacy_s1';
+      const exceedsStarterReserve = Boolean(budget.applies && isOptionalStarter && cost > budget.discretionaryHeadroom);
       return {
         skuId: def.id,
         assetKey: assetKeyForItem(def),
@@ -1020,6 +1051,11 @@ export function createNativeTechRaceAdapter({
         costDisplay: `${cost.toLocaleString('en-US')} cr`,
         affordable,
         unavailableReason: affordable ? null : `Need ${cost.toLocaleString('en-US')} cr`,
+        isOptionalStarter,
+        exceedsStarterReserve,
+        reserveWarning: exceedsStarterReserve
+          ? `Exceeds C01 next-rack reserve (${budget.discretionaryHeadroom.toLocaleString('en-US')} cr discretionary headroom); unused parts return 100% before C01.`
+          : null,
         socketCompat: def.socket_compat ? [...def.socket_compat] : null,
         computePts: def.compute_pts || 0,
         powerW: def.power_w || 0,
@@ -1120,6 +1156,7 @@ export function createNativeTechRaceAdapter({
       rackIds: [...cl.rack_ids],
       connected: Boolean(cl.connected),
       commissioned: Boolean(cl.commissioned),
+      hallTier: Number(cl.hall_tier) || 1,
       score: cl.score || 0
     }));
     return { servers, racks, clusters };
@@ -1136,7 +1173,7 @@ export function createNativeTechRaceAdapter({
     }
     const clusters = {};
     for (const cl of Object.values(ext.clusters)) {
-      if (cl.commissioned) clusters[cl.id] = { id: cl.id, score: cl.score, rack_ids: [...cl.rack_ids], connected: cl.connected };
+      if (cl.commissioned) clusters[cl.id] = { id: cl.id, score: cl.score, hall_tier: Number(cl.hall_tier) || 1, rack_ids: [...cl.rack_ids], connected: cl.connected };
     }
     return {
       servers,
@@ -1185,6 +1222,16 @@ export function createNativeTechRaceAdapter({
       inventory: buildInventoryView(),
       procurement: buildProcurementView(),
       contracts: buildContractsView(),
+      pilotObjective: evaluatePilotRackSignoff(ext, catalog),
+      legacyMaintenance: (() => {
+        const members = findLegacyUncommissionedMembers(ext, catalog);
+        return {
+          members,
+          hasLockedIncompleteMember: members.some(m => m.clusterCommissioned)
+        };
+      })(),
+      starterReturns: evaluateStarterInventoryReturns(ext, catalog),
+      starterBudget: computePreC01BudgetReserve(ext, catalog),
       committed: buildCommittedMap(),
       clusterMetrics: computeClusterContractMetrics(),
       eventCount: ext.events_log.length,
@@ -1391,6 +1438,9 @@ export function createNativeTechRaceAdapter({
       const cid = clusterId || activeClusterId;
       const cluster = cid ? ext.clusters[cid] : null;
       if (!cluster) throw new Error(`CLUSTER_NOT_FOUND: ${String(cid)}`);
+      if (cluster.commissioned) {
+        throw new Error(`CLUSTER_COMMISSIONED: cannot change optical interconnect on commissioned cluster ${cluster.id}`);
+      }
       if (connected) {
         if (cluster.rack_ids.length < catalog.first_cluster_requirements.min_racks) {
           throw new Error(`CLUSTER_TOO_SMALL: need >= ${catalog.first_cluster_requirements.min_racks} racks to interconnect`);
@@ -1404,6 +1454,41 @@ export function createNativeTechRaceAdapter({
       return {
         cluster,
         payload: { clusterId: cluster.id, connected: cluster.connected, message: `Optical interconnect ${cluster.connected ? 'ENABLED' : 'DISABLED'} on ${cluster.id}.` }
+      };
+    });
+  }
+
+  function expandCluster({ clusterId = null, rackId } = {}) {
+    return runAtomic('assembly_committed', () => {
+      if (typeof rackId !== 'string' || !rackId) {
+        throw new Error('INVALID_RACK_ID: expandCluster requires rackId');
+      }
+      const cid = clusterId || activeClusterId || Object.keys(ext.clusters)[0] || null;
+      if (!cid || !ext.clusters[cid]) {
+        throw new Error(`CLUSTER_NOT_FOUND: ${String(cid)}`);
+      }
+      const result = expandCommissionedCluster(ext, catalog, cid, rackId);
+      activeClusterId = cid;
+      activeStage = 'cluster_row';
+      if (activeRackId === rackId) {
+        activeRackId = Object.keys(ext.racks).find(id => !ext.racks[id].cluster_id) || null;
+      }
+      const slotId = `bay-${result.cluster.rack_ids.length}`;
+      return {
+        assemblyId: cid,
+        slotId,
+        ...result,
+        payload: {
+          assemblyId: cid,
+          clusterId: cid,
+          rackId,
+          slotId,
+          kind: 'cluster_row',
+          rackCount: result.cluster.rack_ids.length,
+          hallTier: result.hallTier,
+          score: result.score,
+          message: `Expanded ${cid} with ${rackId} (${result.cluster.rack_ids.length} racks · Hall Tier ${result.hallTier} · Score ${result.score}).`
+        }
       };
     });
   }
@@ -1431,6 +1516,10 @@ export function createNativeTechRaceAdapter({
       if (ext.servers[assemblyId]) {
         const srv = ext.servers[assemblyId];
         if (srv.commissioned) throw new Error(`SERVER_LOCKED: ${assemblyId} is already commissioned`);
+        const mountedRack = findMountedRackForServer(assemblyId);
+        if (mountedRack) {
+          throw new Error(`SERVER_MOUNTED_IN_RACK: unmount ${assemblyId} from ${mountedRack.id} before editing components`);
+        }
         const m = /^([a-z_]+)-(\d+)$/.exec(slotId);
         if (!m) throw new Error(`INVALID_SLOT_ID: ${slotId}`);
         const [, slotType, idxStr] = m;
@@ -1667,6 +1756,69 @@ export function createNativeTechRaceAdapter({
     });
   }
 
+  function claimPilotObjective() {
+    return runAtomic('contract_updated', () => {
+      const reward = claimPilotRackSignoff(ext, catalog);
+      return {
+        reward,
+        payload: {
+          objectiveId: reward.objectiveId,
+          claimKey: reward.claimKey,
+          rackId: reward.rackId,
+          credits: reward.credits,
+          message: `Pilot Rack Sign-Off completed (${reward.rackId})! +${reward.credits.toLocaleString('en-US')} cr.`
+        }
+      };
+    });
+  }
+
+  function repairLegacyCluster({ clusterId } = {}) {
+    return runAtomic('assembly_committed', () => {
+      const cid = clusterId || activeClusterId || Object.keys(ext.clusters)[0];
+      const res = decommissionLegacyClusterForRepair(ext, catalog, cid);
+      activeClusterId = cid;
+      const firstMember = res.legacyMembers[0];
+      return {
+        repair: res,
+        payload: {
+          clusterId: cid,
+          legacyMembers: res.legacyMembers,
+          message: `Decommissioned ${cid} for legacy repair — unmount ${firstMember.serverId} from ${firstMember.rackId} (${firstMember.slotId}), finish & commission it, remount, then re-commission ${cid}.`
+        }
+      };
+    });
+  }
+
+  function returnStarterPart({ partUid } = {}) {
+    return runAtomic('part_returned', () => {
+      const res = engineReturnStarterPart(ext, catalog, partUid);
+      return {
+        returned: res,
+        payload: {
+          uid: res.uid,
+          itemId: res.itemId,
+          refund: res.refund,
+          message: `Returned unused ${res.itemId} at verified pre-C01 acquisition cost (+${res.refund.toLocaleString('en-US')} cr).`
+        }
+      };
+    });
+  }
+
+  function returnUnusedStarterParts({ optionalOnly = true } = {}) {
+    return runAtomic('part_returned', () => {
+      const res = engineReturnUnusedStarterParts(ext, catalog, { optionalOnly });
+      return {
+        returned: res,
+        payload: {
+          returnedCount: res.returnedCount,
+          totalRefund: res.totalRefund,
+          returnedUids: res.returnedUids,
+          message: `Returned ${res.returnedCount} unused starter part${res.returnedCount === 1 ? '' : 's'} at verified acquisition cost (+${res.totalRefund.toLocaleString('en-US')} cr).`
+        }
+      };
+    });
+  }
+
   // ===========================================================================
   // Campaign Persistence Hook & True mount/unmount Lifecycle
   // ===========================================================================
@@ -1679,9 +1831,14 @@ export function createNativeTechRaceAdapter({
     if (savedExt === undefined) {
       ext = engineDefaultTechRaceExt();
     } else {
-      // Strictly validates via Gemini 001E validateTechRaceExt; throws on malformed save with zero corruption.
-      const validated = validateTechRaceExt(structuredClone(savedExt));
-      ext = validated;
+      try {
+        // Strictly validates via Gemini 001E/001F validateTechRaceExt; throws on malformed/future save with zero corruption.
+        const validated = validateTechRaceExt(structuredClone(savedExt));
+        ext = validated;
+      } catch (err) {
+        boundCampaign = null;
+        throw err;
+      }
     }
     activeServerId = Object.keys(ext.servers)[0] || null;
     activeRackId = Object.keys(ext.racks)[0] || null;
@@ -1706,8 +1863,10 @@ export function createNativeTechRaceAdapter({
     if (!targetCampaign || typeof targetCampaign !== 'object') {
       throw new Error('INVALID_CAMPAIGN: expected campaign API object');
     }
-    boundCampaign = targetCampaign;
+    // Validate-before-bind: campaign.js setter calls adapter.begin(keptTech) BEFORE binding.
+    // Only record boundCampaign if validation & assignment succeed so rejected saves stay untouched.
     targetCampaign.techRace = adapter;
+    boundCampaign = targetCampaign;
     return () => {
       if (boundCampaign === targetCampaign) {
         if (targetCampaign.techRace === adapter) targetCampaign.techRace = null;
@@ -1758,11 +1917,16 @@ export function createNativeTechRaceAdapter({
     // Optional & campaign/progression methods
     acceptContract,
     claimContract: acceptContract,
+    claimPilotObjective,
+    repairLegacyCluster,
+    returnStarterPart,
+    returnUnusedStarterParts,
     salvagePart,
     createServer,
     createRack,
     createCluster,
     setClusterConnected,
+    expandCluster,
     computeClusterContractMetrics,
     validateRackAssetAnchors: (slots) => validateRackAssetAnchors(slots || buildRackAssemblyView().slots.filter(s => s.occupied)),
     validateChassisInterior: (slots) => validateEiaChassisInterior(slots || buildChassisAssemblyView().slots),
@@ -1791,6 +1955,8 @@ export function createNativeTechRaceAdapter({
 }
 
 export {
+  PILOT_RACK_SIGNOFF,
+  OPTIONAL_STARTER_ITEM_TYPES,
   loadTechRaceFromCheckpoint,
   writeTechRaceToCheckpoint,
   preserveTechRaceOnSiteSave,
@@ -1805,6 +1971,133 @@ export {
   checkProfileMountCompatibility,
   validateEiaChassisInterior
 };
+
+function renderProtectedStateOverlay({ err, pausedByOverlay, onClose }) {
+  const { code, message } = extractErrorCode(err);
+  const modal = document.createElement('div');
+  modal.id = 'trBenchModal';
+  modal.setAttribute('role', 'alertdialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'trBenchProtectedTitle');
+  modal.setAttribute('aria-describedby', 'trBenchProtectedBody');
+  Object.assign(modal.style, {
+    position: 'fixed',
+    inset: '0',
+    zIndex: '44',
+    background: 'rgba(4, 13, 24, 0.94)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '16px',
+    boxSizing: 'border-box',
+    pointerEvents: 'auto',
+    touchAction: 'auto'
+  });
+
+  const card = document.createElement('section');
+  card.id = 'trBenchProtectedAlert';
+  Object.assign(card.style, {
+    maxWidth: '560px',
+    width: '100%',
+    borderRadius: '12px',
+    border: '1px solid #f0b429',
+    background: 'linear-gradient(155deg, #071b30, #04111f)',
+    boxShadow: '0 18px 48px rgba(0, 0, 0, 0.55)',
+    color: '#e6f7ff',
+    padding: '18px 20px',
+    font: '500 13.5px/1.5 Inter, system-ui, sans-serif'
+  });
+
+  const badge = document.createElement('div');
+  badge.id = 'trBenchProtectedCode';
+  badge.textContent = `PROTECTED SAVE · ${code}`;
+  Object.assign(badge.style, {
+    display: 'inline-block',
+    padding: '2px 8px',
+    borderRadius: '6px',
+    background: '#3d2a08',
+    border: '1px solid #f0b429',
+    color: '#ffe394',
+    fontSize: '11px',
+    fontWeight: '800',
+    letterSpacing: '.04em',
+    marginBottom: '8px'
+  });
+
+  const heading = document.createElement('h2');
+  heading.id = 'trBenchProtectedTitle';
+  heading.textContent = 'Hardware Workbench Protected — Existing Save Preserved';
+  Object.assign(heading.style, { margin: '0 0 8px', fontSize: '17px', fontWeight: '800', color: '#ffffff' });
+
+  const body = document.createElement('p');
+  body.id = 'trBenchProtectedBody';
+  body.textContent =
+    'This browser checkpoint contains tech_race_ext data from an unsupported future schema or a corrupted record. ' +
+    'To prevent data loss, the Hardware Workbench did NOT bind or overwrite it. Your original saved extension will remain preserved verbatim across autosaves, resume, reload, save slots, and portable backups.';
+  Object.assign(body.style, { margin: '0 0 10px', color: '#cbe6f7' });
+
+  const detail = document.createElement('p');
+  detail.id = 'trBenchProtectedDetail';
+  detail.textContent = `Reason: ${message}`;
+  Object.assign(detail.style, {
+    margin: '0 0 14px',
+    padding: '8px 10px',
+    borderRadius: '8px',
+    background: '#051526',
+    border: '1px solid #1b4b6e',
+    color: '#9ee3ff',
+    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+    fontSize: '12px',
+    wordBreak: 'break-word'
+  });
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.id = 'trBenchClose';
+  closeBtn.textContent = 'Return to Campaign (Esc)';
+  Object.assign(closeBtn.style, {
+    padding: '8px 14px',
+    borderRadius: '8px',
+    border: '1px solid #6be8ff',
+    background: 'linear-gradient(135deg, #0d3b5c, #07223a)',
+    color: '#eaf9ff',
+    fontWeight: '700',
+    fontSize: '13px',
+    cursor: 'pointer'
+  });
+
+  card.append(badge, heading, body, detail, closeBtn);
+  modal.append(card);
+  document.body.append(modal);
+
+  let closed = false;
+  const onWinKey = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+    }
+  };
+  function close() {
+    if (closed) return;
+    closed = true;
+    if (typeof window !== 'undefined') window.removeEventListener('keydown', onWinKey, true);
+    modal.remove();
+    if (typeof onClose === 'function') onClose();
+  }
+  if (typeof window !== 'undefined') window.addEventListener('keydown', onWinKey, true);
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('pointerdown', e => e.stopPropagation());
+  modal.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Escape') close();
+  });
+  try { closeBtn.focus({ preventScroll: true }); } catch {}
+
+  const overlay = { modal, protected: true, errorCode: code, errorMessage: message, adapter: null, handle: null, kit: null, close, pausedByOverlay };
+  if (typeof window !== 'undefined') window.__odcTechRaceOverlay = overlay;
+  return overlay;
+}
 
 // Lazy, isolated in-game overlay for real rampage.html Campaign HUD (#trBenchBtn / #mBench / KeyU).
 // Zero auto-fetching outside Workbench: cast/kit.js and kit-*.glb only load after the player opens Workbench.
@@ -1833,7 +2126,13 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
 
   let adapter = campaign?.techRace || null;
   if (!adapter) {
-    adapter = createNativeTechRaceAdapter({ ...pkg, campaign });
+    try {
+      adapter = createNativeTechRaceAdapter({ ...pkg, campaign });
+    } catch (err) {
+      // Save was rejected by strict validation (future schema_ver / malformed credits / explicit null).
+      // campaign.techRace stayed unbound (null) so keptTech stays preserved verbatim on every future save.
+      return renderProtectedStateOverlay({ err, pausedByOverlay, onClose });
+    }
   }
 
   // Auto-resolve cast/loader.js and Fable cast/kit.js ONLY inside Workbench (published ./cast/* or repo ../cast/*)

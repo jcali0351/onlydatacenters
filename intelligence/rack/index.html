@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/static/rack/studio.css?v=2">
 <link rel="stylesheet" href="/static/rack/power.css">
 <link rel="stylesheet" href="/static/rack/xray.css">
+<link rel="stylesheet" href="/static/rack/dot-bridge.css?v=1">
 <script type="module" src="/static/rack/studio.js?v=2"></script>
 </head><body>
 @@BAR@@
@@ -21,9 +22,9 @@
 <button data-tab="thermal" aria-pressed="false"><span data-icon="thermal"></span>Thermal</button>
 </nav>
 <div class="rs-actions"><button data-act="undo" title="Undo" aria-label="Undo"><span data-icon="undo"></span></button><button data-act="redo" title="Redo" aria-label="Redo"><span data-icon="redo"></span></button>
-<button data-act="project"><span data-icon="folder"></span>Project</button><button class="rs-primary" data-act="share"><span data-icon="share"></span>Share</button></div>
+<button data-act="architect" aria-pressed="false" aria-controls="rs-dot" class="rs-dot-toggle"><span data-icon="spark"></span>Dot Architect</button><button data-act="project"><span data-icon="folder"></span>Project</button><button class="rs-primary" data-act="share"><span data-icon="share"></span>Share</button></div>
 </header>
-<div class="rs-jumps"><button data-act="add-list">+ Equipment</button><button data-act="item-info">Inspect device</button><button data-act="case">Rack settings</button></div>
+<div class="rs-jumps"><button data-act="add-list">+ Equipment</button><button data-act="item-info">Inspect device</button><button data-act="architect" aria-controls="rs-dot">Dot Architect</button><button data-act="case">Rack settings</button></div>
 <section id="rs-build" class="rs-work">
 <aside id="rs-library">
 <div class="rs-line"><h2>Equipment</h2><span id="rs-count" class="rs-tag">09</span></div>
@@ -56,6 +57,7 @@
 <input type="range" id="rs-load" min="0" max="100" value="80" step="1">
 <div id="rs-check"></div>
 </aside>
+<aside id="rs-dot" class="rs-dot-panel" aria-label="Dot 3D Architect" hidden></aside>
 </section>
 <section id="rs-power" hidden></section>
 <section id="rs-thermal" hidden></section>

@@ -24,6 +24,7 @@ if(hash){
 let selected,view='angle',mode='real',tab='build',scene,sceneFailed=false,preview=null,previewList=null,pending=null;
 let releasePane,releaseDialog,delay,slide,unitId=100,sessionTime=null,drag=null,dotBridge=null;
 const bridgeListeners=new Set(),rotations={};
+let hallVisuals={links:[],racks:[],activeRackId:'r1'};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const motion=()=>!reduced.matches&&document.documentElement.dataset.motion!=='off'&&document.documentElement.dataset.odcMotion!=='off';
 const current=()=>rows(project).find(x=>x.id===selected);
@@ -140,7 +141,7 @@ function draw(){
  canvas.hidden=isPlan;$('#rs-plan').hidden=!isPlan;
  const sample=sampleAt();
  if(isPlan)plan(sample.heat);
- if(scene)scene.update({units:project.units,items:rows(project),selected,view:isPlan?'front':view,mode,heat:sample.heat,motion:motion()&&!isPlan&&tab==='build',preview,previewList,rotations});
+ if(scene)scene.update({units:project.units,items:rows(project),selected,view:isPlan?'front':view,mode,heat:sample.heat,motion:motion()&&!isPlan&&tab==='build',preview,previewList,rotations,hallLinks:hallVisuals.links,hallRacks:hallVisuals.racks,activeRackId:hallVisuals.activeRackId});
  renderRail();
  $('#rs-meta').textContent=mode==='heat'&&!pending?'Heat · '+(sessionTime??0)+' s':pending?'Choose U · '+parts[pending.type].h+'U':isPlan?'Front elevation':mode==='heat'?(sessionTime===null?'Heat · Normal':'Heat · '+sessionTime+' s'):mode==='power'?'Feed diagram':project.units+'U  /  19″';
  for(const el of all('#rs [data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
@@ -464,6 +465,10 @@ function createBridgeApi(){
    getSnapshot:()=>({project,selected,view,mode,tab,canUndo:undo.length>0,canRedo:redo.length>0,undoDepth:undo.length,redoDepth:redo.length,rotations:{...rotations},metrics:scene?.getMetrics?.()||null}),
    subscribe(fn){bridgeListeners.add(fn);return ()=>bridgeListeners.delete(fn)},
    setPreviewList(list){previewList=list&&list.length?list:null;if(tab!=='build'&&previewList)show('build');draw()},
+   setHallVisuals({links=[],racks=[],activeRackId='r1'}={}){
+     hallVisuals={links:Array.isArray(links)?links:[],racks:Array.isArray(racks)?racks:[],activeRackId:activeRackId||'r1'};
+     draw();emitBridge();
+   },
    commitDraft(nextProject,{animatedIds=[],rotations:nextRotations=null,viewportOps=[]}={}){
      previewList=null;
      if(nextRotations){

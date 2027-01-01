@@ -416,8 +416,9 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   const privacyBadge = el('span', { class: 'da-dot-badge', id: 'da-privacy-badge' }, 'PRIVATE');
   const privacyBar = el('div', { class: 'da-privacy', id: 'da-privacy' }, privacyBadge, privacyText);
 
-  // Multi-rack Hall Switcher (shown automatically when hall has >1 rack, e.g. replicate_row)
+  // Multi-rack Hall Switcher & 3D Cable Legend
   const hallBar = el('div', { id: 'da-hall-bar', class: 'da-hall-bar', role: 'group', 'aria-label': 'Hall racks', hidden: true });
+  const linkLegend = el('div', { id: 'da-link-legend', class: 'da-link-legend', role: 'status', 'aria-label': 'Active 3D interconnect cables', hidden: true });
 
   // Live Telemetry Strip
   const statU = el('strong', { id: 'da-stat-u' }, '0/42U');
@@ -473,6 +474,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   // Quick Prompt Chips
   const quickPrompts = [
     { label: 'Build 42U AI Rack', prompt: 'Build a 42U AI rack with catalog-compatible GPUs, storage, network and cooling' },
+    { label: 'Replicate 4-Rack Row', prompt: 'Replicate a 4-rack AI pod row with fiber, copper, coolant, and power links' },
     { label: 'Modify: Dual Host + Focus CDU', prompt: 'Modify the rack: move the host server, add a redundant 2U host server, rotate view and focus the CDU' },
     { label: 'Cooling CDU Lookup', prompt: 'Which cooling CDU is in the catalog?' },
     { label: 'Test Validation Guard', prompt: 'Test validation: add a conflicting 4th GPU at U27' },
@@ -500,7 +502,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   const sendBtn = el('button', { type: 'submit', id: 'da-send', class: 'da-send-btn' }, 'Send');
   const form = el('form', { id: 'da-form', class: 'da-form' }, input, stopStreamBtn, sendBtn);
 
-  container.append(header, connDrawer, privacyBar, hallBar, telemetry, voiceBar, captionBox, thread, quickRow, form);
+  container.append(header, connDrawer, privacyBar, hallBar, linkLegend, telemetry, voiceBar, captionBox, thread, quickRow, form);
 
   // Voice controller wiring
   const voice = createLocalVoiceController({
@@ -524,23 +526,47 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   voicePauseBtn.addEventListener('click', () => voice.togglePause());
   voiceStopBtn.addEventListener('click', () => voice.stop('Playback stopped. Voice stays enabled for new replies.'));
 
+  function renderLinkLegend() {
+    linkLegend.replaceChildren();
+    const activeLinks = (hallScene.links || []).filter(l => l.a_rack === activeRackId || l.b_rack === activeRackId);
+    if (!activeLinks.length) {
+      linkLegend.hidden = true;
+      return;
+    }
+    linkLegend.hidden = false;
+    const counts = { fiber: 0, copper: 0, coolant: 0, power: 0 };
+    for (const l of activeLinks) {
+      if (Object.hasOwn(counts, l.medium)) counts[l.medium]++;
+    }
+    linkLegend.append(el('span', { class: 'da-hall-label' }, `3D Cables (${activeLinks.length}):`));
+    for (const [medium, qty] of Object.entries(counts)) {
+      if (!qty) continue;
+      linkLegend.append(el('span', { class: `da-link-pill da-link-${medium}` },
+        el('i', { class: 'da-link-dot', 'aria-hidden': 'true' }),
+        `${qty} ${medium}`
+      ));
+    }
+  }
+
   function renderHallSwitcher() {
     hallBar.replaceChildren();
     if (!hallScene.racks || hallScene.racks.length <= 1) {
       hallBar.hidden = true;
-      return;
+    } else {
+      hallBar.hidden = false;
+      hallBar.append(el('span', { class: 'da-hall-label' }, `Hall (${hallScene.racks.length} racks · rev ${hallScene.revision}):`));
+      for (const r of hallScene.racks) {
+        const btn = el('button', {
+          type: 'button',
+          class: 'da-hall-btn',
+          'aria-pressed': String(r.id === activeRackId),
+          onClick: () => selectHallRack(r.id)
+        }, `${r.id.toUpperCase()} (R${r.row}B${r.bay})`);
+        hallBar.append(btn);
+      }
     }
-    hallBar.hidden = false;
-    hallBar.append(el('span', { class: 'da-hall-label' }, `Hall (${hallScene.racks.length} racks · rev ${hallScene.revision}):`));
-    for (const r of hallScene.racks) {
-      const btn = el('button', {
-        type: 'button',
-        class: 'da-hall-btn',
-        'aria-pressed': String(r.id === activeRackId),
-        onClick: () => selectHallRack(r.id)
-      }, `${r.id.toUpperCase()} (R${r.row}B${r.bay})`);
-      hallBar.append(btn);
-    }
+    renderLinkLegend();
+    studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId });
   }
 
   function selectHallRack(rackId) {
@@ -642,6 +668,24 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
       )
     );
 
+    const csvBtn = el('button', {
+      type: 'button',
+      class: 'da-bom-export',
+      onClick: () => {
+        const hdr = ['ID', 'Type', 'SKU', 'Name', 'Category', 'U', 'HeightU', 'PeakKW', 'ModeledKW', 'MassKg', 'GLB'];
+        const csvLines = [hdr.join(',')].concat(
+          (bom.lines || []).map(l => [l.id, l.type, l.skuId, `"${String(l.name || '').replace(/"/g, '""')}"`, l.category, l.u, l.h, l.peakKW, l.modeledKW, l.massKg, l.glbUrl || ''].join(','))
+        );
+        const blob = new Blob([csvLines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `odc-dot-architect-bom-rev${bom.hallRevision || 0}.csv`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }, 'Export BOM CSV');
+
     const jsonDetails = el('details', { class: 'da-json-details' },
       el('summary', {}, 'Inspect returned protocol JSON (001A / 001B)'),
       el('pre', { class: 'da-json-pre' }, JSON.stringify(sceneResult, null, 2))
@@ -654,6 +698,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
       ),
       summaryGrid,
       catList,
+      csvBtn,
       jsonDetails
     );
     thread.append(box);
@@ -922,6 +967,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     });
     hallScene = syncRackProjectToHall(snap.project, hallScene, activeRackId);
     hallScene.revision += 1;
+    renderHallSwitcher();
     syncTelemetry(snap);
 
     const result = makeActionResult({ planId: current.planId, status: 'applied', sim: current.simulation, snapshot: snap });
@@ -1171,6 +1217,58 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
       return presentLocalPlan({ planId: 'client-redo', title: 'Redo', requireConfirm: false, actions: [{ type: 'redo' }] });
     }
 
+    // Offline multi-rack row + 3D interconnect showcase using exact 001B proposal schema
+    if (provider.kind !== 'architect_001b' && /\b(replicate|4-rack|four rack|pod row|multi-rack)\b/i.test(prompt)) {
+      const baseRev = hallScene.revision;
+      const actions = [];
+      for (const existing of hallScene.racks) {
+        actions.push({ action: 'remove_rack', rack_id: existing.id });
+      }
+      for (let bay = 1; bay <= 4; bay++) {
+        const rid = `r${bay}`;
+        actions.push(
+          { action: 'create_rack', rack_id: rid, units: 42, row: 1, bay, sku_id: '' },
+          { action: 'place_item', rack_id: rid, item_id: 'patch', type: 'patch', u: 42, sku_id: '', h: 1 },
+          { action: 'place_item', rack_id: rid, item_id: 'sw1', type: 'switch', u: 41, sku_id: 'cisco-n9k-c93180yc-ex', h: 1 },
+          { action: 'place_item', rack_id: rid, item_id: 'sw2', type: 'switch', u: 40, sku_id: '', h: 1 },
+          { action: 'place_item', rack_id: rid, item_id: 'srv', type: 'server', u: 38, sku_id: 'cisco-ucs-c220-m6', h: 1 },
+          { action: 'place_item', rack_id: rid, item_id: 'gpu1', type: 'gpu', u: 30, sku_id: '', h: 8 },
+          { action: 'place_item', rack_id: rid, item_id: 'gpu2', type: 'gpu', u: 22, sku_id: '', h: 8 },
+          { action: 'place_item', rack_id: rid, item_id: 'gpu3', type: 'gpu', u: 14, sku_id: '', h: 8 },
+          { action: 'place_item', rack_id: rid, item_id: 'nvme', type: 'storage', u: 10, sku_id: '', h: 4 },
+          { action: 'place_item', rack_id: rid, item_id: 'blank', type: 'blank', u: 9, sku_id: '', h: 1 },
+          { action: 'place_item', rack_id: rid, item_id: 'cdu', type: 'cdu', u: 5, sku_id: 'coolit-chx200', h: 4 },
+          { action: 'place_item', rack_id: rid, item_id: 'pdu', type: 'pdu', u: 1, sku_id: '', h: 2 },
+          { action: 'connect', link_id: `${rid}-f1`, medium: 'fiber', a_rack: rid, a_item: 'gpu1', b_rack: rid, b_item: 'sw1' },
+          { action: 'connect', link_id: `${rid}-f2`, medium: 'fiber', a_rack: rid, a_item: 'gpu2', b_rack: rid, b_item: 'sw1' },
+          { action: 'connect', link_id: `${rid}-f3`, medium: 'fiber', a_rack: rid, a_item: 'gpu3', b_rack: rid, b_item: 'sw2' },
+          { action: 'connect', link_id: `${rid}-c1`, medium: 'copper', a_rack: rid, a_item: 'srv', b_rack: rid, b_item: 'sw2' },
+          { action: 'connect', link_id: `${rid}-w1`, medium: 'coolant', a_rack: rid, a_item: 'cdu', b_rack: rid, b_item: 'gpu1' },
+          { action: 'connect', link_id: `${rid}-p1`, medium: 'power', a_rack: rid, a_item: 'pdu', b_rack: rid, b_item: 'gpu1' }
+        );
+      }
+      actions.push(
+        { action: 'connect', link_id: 'pod-trunk-12', medium: 'fiber', a_rack: 'r1', a_item: 'sw1', b_rack: 'r2', b_item: 'sw1' },
+        { action: 'connect', link_id: 'pod-trunk-23', medium: 'fiber', a_rack: 'r2', a_item: 'sw1', b_rack: 'r3', b_item: 'sw1' },
+        { action: 'connect', link_id: 'pod-trunk-34', medium: 'fiber', a_rack: 'r3', a_item: 'sw1', b_rack: 'r4', b_item: 'sw1' }
+      );
+      const reply = {
+        v: 1,
+        status: 'proposed',
+        request_id: 'mock-row-4',
+        message: 'Proposed a 4-rack liquid-cooled AI training row (R1–R4 in Row 1, Bays 1–4) with 27 color-coded fiber, copper, coolant, and power links including inter-rack overhead fabric trunks. Confirm to render the full 3D row and switch between racks.',
+        proposal: {
+          proposal_id: 'mock-4rack-row',
+          base_revision: baseRev,
+          actions,
+          preview_totals: { racks: 4, items: 44, u_used: 156, u_total: 168, it_kw_profile: 142.8, links: 27, verified_sku_items: 12, cdu_capacity_kw_known: 800, basis: 'Local mock preview using 001B multi-rack primitive schema.' }
+        }
+      };
+      appendMessage('assistant', reply.message);
+      if (voice.isEnabled()) voice.speakReply(reply.message);
+      return present001BProposal(reply);
+    }
+
     // A new message abandons any unanswered proposal cleanly (per 001B spec)
     if (pendingPlan) cancelPending(false);
 
@@ -1314,6 +1412,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
       serverSession = null;
       const snap = studio.getSnapshot();
       hallScene = snap.project.items.length ? syncRackProjectToHall(snap.project, emptyHallScene(0), activeRackId) : emptyHallScene(0);
+      renderHallSwitcher();
       if (data.limits?.message_chars) input.maxLength = data.limits.message_chars;
       providerPill.textContent = `001B · ${data.model || 'CONNECTED'}`;
       privacyBadge.textContent = '001B LIVE';

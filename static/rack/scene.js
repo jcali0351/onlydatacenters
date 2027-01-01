@@ -78,11 +78,13 @@ export function mount(canvas,{onSelect,onView}={}){
   world.environment=envTarget.texture;
   const previewGroup=new T.Group();
   const realAssetsGroup=new T.Group();
-  world.add(studio(),realAssetsGroup,mark.group,ghost.group,previewGroup);
+  const linksGroup=new T.Group();
+  const siblingsGroup=new T.Group();
+  world.add(studio(),siblingsGroup,realAssetsGroup,linksGroup,mark.group,ghost.group,previewGroup);
   mark.mark(null);ghost.mark(null);
   const priorTouch=canvas.style.touchAction;
   canvas.style.touchAction='none';
-  const state={units:42,items:[],selected:null,mode:'real',view:'angle',motion:true,preview:null,previewList:null,heat:{},rotations:{}};
+  const state={units:42,items:[],selected:null,mode:'real',view:'angle',motion:true,preview:null,previewList:null,heat:{},rotations:{},hallLinks:[],hallRacks:[],activeRackId:'r1'};
   const goal={yaw:views.angle[0],pitch:views.angle[1],zoom:1,panX:0,panY:0},pose={...goal};
   const raycaster=new T.Raycaster(),pointer=new T.Vector2(),hit=V();
   const pickBox=new T.Box3(V(-240,plinth,-445),V(240,plinth+42*U,488));
@@ -99,8 +101,8 @@ export function mount(canvas,{onSelect,onView}={}){
   const pendingAnims=new Map();  // item.id -> { start, duration, fromZ }
   const previewPool=[];
 
-  let w=1,h=1,rack,modelKey='',frame=0,timer=0,previous=0,interacting=false,visible=true,disposed=false,lost=false;
-  let glbEpoch=0;
+  let w=1,h=1,rack,modelKey='',linksKey='',siblingsKey='',frame=0,timer=0,previous=0,interacting=false,visible=true,disposed=false,lost=false;
+  let glbEpoch=0,activeLinkCount=0,activeSiblingCount=0;
 
   function size(){
     w=Math.max(1,canvas.clientWidth);h=Math.max(1,canvas.clientHeight);
@@ -203,6 +205,119 @@ export function mount(canvas,{onSelect,onView}={}){
     rack=nextRack;world.add(rack.root);
     pickBox.max.y=plinth+units*U;
     rack.paint(mode,heat);
+  }
+  function clearGroup(group){
+    while(group.children.length){
+      const c=group.children[0];
+      group.remove(c);
+      freeTree(c);
+    }
+  }
+  function rebuildLinks(){
+    clearGroup(linksGroup);
+    activeLinkCount=0;
+    const links=Array.isArray(state.hallLinks)?state.hallLinks:[];
+    if(!links.length)return;
+    const rackId=state.activeRackId||'r1';
+    const byId=new Map(state.items.map(i=>[i.id,i]));
+    const palette={
+      fiber:{color:0x00e5ff,emissive:0x007fa8,radius:6,side:-1,zOff:front-28},
+      copper:{color:0xf59e0b,emissive:0x784008,radius:6.5,side:-1,zOff:front-52},
+      coolant:{color:0x38bdf8,emissive:0x0c5482,radius:11,side:1,zOff:back-22},
+      power:{color:0xf43f5e,emissive:0x7f1328,radius:8.5,side:1,zOff:back-50}
+    };
+    const topTrayY=plinth+state.units*U+72;
+    let laneIdx=0;
+    for(const link of links){
+      const involvesA=link.a_rack===rackId;
+      const involvesB=link.b_rack===rackId;
+      if(!involvesA&&!involvesB)continue;
+      const itemA=involvesA?byId.get(link.a_item):null;
+      const itemB=involvesB?byId.get(link.b_item):null;
+      if(!itemA&&!itemB)continue;
+      const spec=palette[link.medium]||palette.fiber;
+      const lane=(laneIdx%5)*16;
+      laneIdx++;
+      const chX=spec.side*(264+lane);
+      const yOf=it=>plinth+(it.u-1+(it.h||1)/2)*U;
+      const pts=[];
+      if(itemA&&itemB){
+        const ya=yOf(itemA),yb=yOf(itemB);
+        const portXa=spec.side*226,portXb=spec.side*226;
+        pts.push(
+          V(portXa,ya,spec.zOff),
+          V(chX,ya,spec.zOff+spec.side*18),
+          V(chX,(ya+yb)/2,spec.zOff+spec.side*34),
+          V(chX,yb,spec.zOff+spec.side*18),
+          V(portXb,yb,spec.zOff)
+        );
+      }else{
+        const anchor=itemA||itemB;
+        const ya=yOf(anchor);
+        pts.push(
+          V(spec.side*226,ya,spec.zOff),
+          V(chX,ya,spec.zOff+spec.side*22),
+          V(chX,topTrayY,spec.zOff+spec.side*22),
+          V(spec.side*410,topTrayY,spec.zOff)
+        );
+      }
+      const curve=new T.CatmullRomCurve3(pts,false,'catmullrom',0.35);
+      const geom=new T.TubeGeometry(curve,24,spec.radius,8,false);
+      const mat=new T.MeshStandardMaterial({
+        color:spec.color,
+        emissive:spec.emissive,
+        emissiveIntensity:0.55,
+        roughness:0.35,
+        metalness:0.25
+      });
+      const tube=new T.Mesh(geom,mat);
+      linksGroup.add(tube);
+      const plugGeo=new T.CylinderGeometry(spec.radius*1.45,spec.radius*1.45,18,8);
+      const plugMat=new T.MeshStandardMaterial({color:0xd8f3ff,roughness:0.3,metalness:0.7});
+      for(const ep of [pts[0],pts[pts.length-1]]){
+        const plug=new T.Mesh(plugGeo,plugMat);
+        plug.rotation.z=Math.PI/2;
+        plug.position.copy(ep);
+        linksGroup.add(plug);
+      }
+      activeLinkCount++;
+    }
+  }
+  function rebuildSiblings(){
+    clearGroup(siblingsGroup);
+    activeSiblingCount=0;
+    const racks=Array.isArray(state.hallRacks)?state.hallRacks:[];
+    if(racks.length<=1)return;
+    const active=racks.find(r=>r.id===state.activeRackId)||racks[0];
+    if(!active)return;
+    const bayPitch=660;
+    const rowPitch=2350;
+    const neighbors=racks
+      .filter(r=>r.id!==active.id)
+      .sort((a,b)=>Math.hypot(a.bay-active.bay,a.row-active.row)-Math.hypot(b.bay-active.bay,b.row-active.row))
+      .slice(0,8);
+    const frameMat=new T.MeshStandardMaterial({color:0x0b1f38,roughness:0.55,metalness:0.45,transparent:true,opacity:0.46});
+    const edgeMat=new T.LineBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.45});
+    const slotMat=new T.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.32});
+    for(const sib of neighbors){
+      const g=new T.Group();
+      const H=plinth+sib.units*U+70;
+      const bodyGeo=new T.BoxGeometry(600,H,1020);
+      const mesh=new T.Mesh(bodyGeo,frameMat);
+      mesh.position.set(0,H/2,0);
+      const wire=new T.LineSegments(new T.EdgesGeometry(bodyGeo),edgeMat);
+      wire.position.copy(mesh.position);
+      g.add(mesh,wire);
+      for(const it of (sib.items||[])){
+        const ih=(it.type==='gpu'?8:it.type==='storage'||it.type==='cdu'?4:it.type==='ups'?3:it.type==='server'||it.type==='pdu'?2:1)*U-4;
+        const bar=new T.Mesh(new T.BoxGeometry(470,Math.max(20,ih),920),slotMat);
+        bar.position.set(0,plinth+(it.u-1+ih/(2*U))*U,12);
+        g.add(bar);
+      }
+      g.position.set((sib.bay-active.bay)*bayPitch,0,(sib.row-active.row)*rowPitch);
+      siblingsGroup.add(g);
+      activeSiblingCount++;
+    }
   }
   function stepAssetAnimations(now,dt){
     let active=false;
@@ -333,7 +448,7 @@ export function mount(canvas,{onSelect,onView}={}){
     if(disposed)return;
     const oldView=state.view;
     Object.assign(state,next);
-    const {items,selected,units,mode,heat,preview,previewList,view}=state;
+    const {items,selected,units,mode,heat,preview,previewList,view,hallLinks,hallRacks,activeRackId}=state;
     ensureRealTypes(items);
     const key=units+':'+glbEpoch+':'+items.map(i=>[i.id,i.type,i.u,i.h,i.kw].join('/')).join(',');
     if(!rack||key!==modelKey){
@@ -341,6 +456,16 @@ export function mount(canvas,{onSelect,onView}={}){
       modelKey=key;
     }else{
       rack.paint(mode,heat);
+    }
+    const nextLinksKey=activeRackId+':'+key+':'+(hallLinks||[]).map(l=>[l.link_id,l.medium,l.a_rack,l.a_item,l.b_rack,l.b_item].join('/')).join(',');
+    if(nextLinksKey!==linksKey){
+      rebuildLinks();
+      linksKey=nextLinksKey;
+    }
+    const nextSibKey=activeRackId+':'+(hallRacks||[]).map(r=>[r.id,r.row,r.bay,r.units,(r.items||[]).length].join('/')).join(',');
+    if(nextSibKey!==siblingsKey){
+      rebuildSiblings();
+      siblingsKey=nextSibKey;
     }
     mark.mark(items.find(item=>item.id===selected));
     ghost.mark(preview,preview?.valid?0x65ffd0:0xff6447,true);
@@ -441,6 +566,8 @@ export function mount(canvas,{onSelect,onView}={}){
       totalItems:state.items.length,
       uniqueGlbUrls:[...urls],
       loadedTypes:[...loadedTypes.keys()],
+      linkCount:activeLinkCount,
+      siblingRackCount:activeSiblingCount,
       animating,
       pose:{
         yawDeg:Number((pose.yaw*180/Math.PI).toFixed(1)),

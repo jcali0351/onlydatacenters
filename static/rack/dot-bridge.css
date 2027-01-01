@@ -731,3 +731,50 @@
     min-width:calc(50% - 4px);
   }
 }
+
+/* 3D Interconnect Cable Legend & BOM CSV Export */
+.da-link-legend{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  padding:5px 11px;
+  background:#04111f;
+  border-bottom:1px solid #163b59;
+  flex:none;
+}
+.da-link-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:700;
+  color:#d9f3ff;
+  background:#092136;
+  border:1px solid #225474;
+}
+.da-link-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  display:inline-block;
+}
+.da-link-fiber .da-link-dot{background:#00e5ff}
+.da-link-copper .da-link-dot{background:#f59e0b}
+.da-link-coolant .da-link-dot{background:#38bdf8}
+.da-link-power .da-link-dot{background:#f43f5e}
+#rs #rs-dot .da-bom-export{
+  margin-top:6px;
+  min-height:24px;
+  padding:2px 8px;
+  font-size:10.5px;
+  border-radius:6px;
+  background:#0b2a42;
+  border:1px solid #2b6e94;
+  color:#ccefff;
+  cursor:pointer;
+}
+#rs #rs-dot .da-bom-export:hover{border-color:#58e8ff;color:#fff}
+

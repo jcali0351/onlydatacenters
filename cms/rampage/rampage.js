@@ -1675,13 +1675,116 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);aisle();racks.frame();renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawLounge();drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);aisle();racks.frame();renderer.render(scene,cam)}
 }
 
 
 // Architectural skins use the existing standing panels as their sole owners.
 // Neither the model nor any mesh in this pass participates in the simulation.
-let drawTown=null;
+// One walk-in model home. Retain the original wall and furnishing collision cells.
+const isLounge=s=>s.type==="house"&&s.face===1&&Math.abs(s.x+57.27)<.2&&Math.abs(s.z+11.7)<.1;
+const loungePane=(s,c)=>isLounge(s)&&c.kind===K.glass&&c.y<3;
+function loungeScene(){
+  const home=S.find(isLounge);
+  if(!home)return ()=>{};
+  const trim=new THREE.MeshStandardMaterial({color:0xf6e7c9,roughness:.58});
+  const bronze=new THREE.MeshStandardMaterial({color:0x27343b,roughness:.47});
+  const glass=new THREE.MeshBasicMaterial({color:0x8fcdda,side:THREE.DoubleSide,transparent:true,opacity:.115,depthWrite:false});
+  const room=new THREE.Group();room.name="Model home";scene.add(room);
+  const cube=new THREE.BoxGeometry(),frame=[],props=[],floor=[];
+  function box(parent,material,x,y,z,w,h,d){
+    const m=new THREE.Mesh(cube,material);m.position.set(x,y,z);m.scale.set(w,h,d);parent.add(m);return m;
+  }
+  for(const i of home.ids){
+    const c=C[i];
+    if(c.y<.3&&c.kind===6)floor.push(c);
+    if(loungePane(home,c)){
+      const g=new THREE.Group(),w=Math.max(c.sx,c.sz),h=c.sy;
+      g.position.set(c.x,c.y,c.z);
+      if(c.sz>c.sx)g.rotation.y=c.x>home.x?Math.PI/2:-Math.PI/2;
+      else if(c.z<home.z)g.rotation.y=Math.PI;
+      for(const sign of [-1,1]){
+        box(g,trim,sign*(w/2-.035),0,0,.074,h,.312);
+        box(g,trim,0,sign*(h/2-.035),0,w-.068,.074,.32);
+        box(g,bronze,sign*(w/2-.089),0,0,.031,h-.15,.12);
+        box(g,bronze,0,sign*(h/2-.089),0,w-.18,.031,.12);
+      }
+      box(g,bronze,0,0,0,.038,h-.17,.128);
+      box(g,bronze,0,h*.18,0,w-.17,.026,.118);
+      box(g,trim,0,-h/2-.035,.08,w+.145,.066,.46);
+      const pane=new THREE.Mesh(new THREE.PlaneGeometry(w-.16,h-.16),glass);g.add(pane);
+      for(const mat of [trim,bronze]){
+        const bars=g.children.filter(b=>b.material===mat);
+        const batch=new THREE.InstancedMesh(cube,mat,bars.length);
+        bars.forEach((b,i)=>{b.updateMatrix();batch.setMatrixAt(i,b.matrix);g.remove(b)});
+        g.add(batch);
+      }
+      scene.add(g);frame.push({g,i,c});
+    }
+  }
+  const layout=[
+    ["Sofa",-2.7,-1.6,0,0],["Chair",-2.6,1.4,Math.PI,.22],
+    ["Lamp",-2.6,1.4,0,-.55],["Console",2.6,1.5,Math.PI,0],["Shelf",2.8,-1.8,0,0]
+  ];
+  let tried=false,ready=false;
+  room.visible=false;
+  function load(){
+    tried=true;
+    L.load("cast/lounge.glb",({scene:model})=>{
+      for(const [name,x,z,turn,dx] of layout){
+        const i=home.ids.find(i=>Math.abs(C[i].x-home.x-x)<.01&&Math.abs(C[i].z-home.z-z)<.01&&C[i].sx===1.5);
+        const o=model.getObjectByName(name);
+        if(i===undefined||!o?.isMesh)return;
+        o.material.emissiveMap=o.material.map;
+        o.material.emissive.setRGB(.44,.315,.21);
+        o.rotation.y=turn;o.position.set(home.x+x+dx,.317,home.z+z);
+        room.add(o);props.push({i,c:C[i],g:o});
+        if(name==="Lamp"){
+          const bulb=new THREE.Mesh(new THREE.SphereGeometry(.073,10,6),new THREE.MeshBasicMaterial({color:0xffd597}));
+          bulb.position.set(0,1.23,0);o.add(bulb);
+        }
+      }
+      const felt=new THREE.MeshStandardMaterial({color:0x884d31,emissive:0x28160f,roughness:1});
+      box(room,felt,home.x-2.6,.314,home.z-.1,2.2,.005,3.8);
+      const seam=new THREE.MeshBasicMaterial({color:0xd8ad7b});
+      for(const sign of [-1,1]){
+        box(room,seam,home.x-2.6+sign*.99,.317,home.z-.1,.02,.002,3.58);
+        box(room,seam,home.x-2.6,.317,home.z-.1+sign*1.79,2,.002,.02);
+      }
+      box(room,trim,home.x,3.211,home.z,9.54,.065,7.58);
+      const warm=new THREE.MeshBasicMaterial({color:0xffe4b5});
+      for(const x of [-2.3,2.3])box(room,warm,home.x+x,3.155,home.z,.84,.05,.39);
+      // Local contact shade. No dynamic lights or additional shadow pass.
+      const canvas=document.createElement("canvas");canvas.width=canvas.height=64;
+      const ctx=canvas.getContext("2d"),fade=ctx.createRadialGradient(32,32,4,32,32,32);
+      fade.addColorStop(0,"#241508bc");fade.addColorStop(.56,"#23160784");fade.addColorStop(1,"#23160700");
+      ctx.fillStyle=fade;ctx.fillRect(0,0,64,64);
+      const shade=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthWrite:false});
+      for(const {g} of props){
+        const shadow=new THREE.Mesh(new THREE.PlaneGeometry(g.name==="Lamp"?.5:2.03,1.18),shade);
+        shadow.rotation.x=-Math.PI/2;shadow.position.y=.004;g.add(shadow);
+      }
+      ready=true;
+    },undefined,()=>{});
+  }
+  return ()=>{
+    const d=Math.hypot(cam.position.x-home.x,cam.position.z-home.z);
+    if(!tried&&run&&d<24)load();
+    const show=ready&&!home.down&&floor.every(c=>c.alive)&&d<(TOUCH?17:23);
+    room.visible=show;
+    for(const set of [frame,props])for(const p of set){
+      const on=p.c.alive&&(set===frame?d<55:show);
+      if(on===p.on)continue;
+      p.g.visible=p.on=on;
+      if(on){statics.setMatrixAt(p.i,ZERO);statics.instanceMatrix.needsUpdate=true}
+      else if(p.c.alive){place(p.i);statics.instanceMatrix.needsUpdate=true}
+    }
+
+  };
+}
+
+
+let drawTown=null;const drawLounge=loungeScene();
 // A supplied model turned into plain metres. 0: unit box standing on its back face. 1: unit box about its middle. 2: a light pole, 5.4 m tall, foot at zero.
 function fitting(gl,mode){
   let m;gl.scene.updateMatrixWorld(true);gl.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const from=m.geometry,n=from.attributes.position.count,P=new Float32Array(n*3),N=new Float32Array(n*3),v=V(),nm=new THREE.Matrix3().getNormalMatrix(m.matrixWorld);
@@ -1854,7 +1957,7 @@ function townSkin(kit){
       const store=shop&&!side&&dir===face;
       const next=()=>parts.find(p=>p.x===c.x&&p.z===c.z&&Math.abs(p.y-c.y-c.sy)<.01);
       if(c.kind===K.glass){
-        if(store&&c.y>1.5)continue;
+        if(loungePane(s,c)||store&&c.y>1.5)continue;
         const height=store?2.48:house?1.52:shop?1.95:hall?1.91:2.1;
         const y=store?1.62:c.y,width=w*(store?.99:house?1.10:1.02);
         const variant=store?"Store":house?(s.ids[0]%3?"Bay":"Sash"):"Mill";

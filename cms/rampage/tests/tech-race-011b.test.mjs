@@ -17,6 +17,7 @@ import {
 import {
   defaultTechRaceExt,
   hydrateCheckpointWithTechRace,
+  addPart,
   procurePart,
   createServerFromChassis,
   installComponent,
@@ -26,7 +27,11 @@ import {
   expandCommissionedCluster,
   computeHallTierForRacks,
   evaluatePilotRackSignoff,
-  claimPilotRackSignoff
+  claimPilotRackSignoff,
+  findLegacyUncommissionedMembers,
+  decommissionLegacyClusterForRepair,
+  evaluateStarterInventoryReturns,
+  computePreC01BudgetReserve
 } from '../tech-race/js/tech_race_engine.mjs';
 import {
   defaultTechRaceExt as codecDefaultTechRaceExt,
@@ -42,7 +47,8 @@ import {
 import { buildProgressionDashboard } from '../tech-race-progression.js';
 import { buildChallengeBoard } from '../tech-race-contracts.js';
 import { buildClusterWorkspace } from '../tech-race-cluster.js';
-import { createSaves, CURRENT as SAVES_CURRENT } from '../saves.js';
+import { createCampaign, startingSite } from '../campaign.js';
+import { createSaves, CURRENT as SAVES_CURRENT, SLOT as SAVES_SLOT } from '../saves.js';
 import { createGear } from '../gear.js';
 import * as GEAR_RULES from '../gear.js';
 
@@ -609,16 +615,550 @@ test('GAME-TECH-RACE-011B: Pilot Rack Sign-Off & expandCluster enforce every eng
   assert.throws(() => expandCommissionedCluster(adapter.exportExt(), pkg.catalog, 'missing_cl', rSolo), /CLUSTER_NOT_FOUND/);
 });
 
-test('GAME-TECH-RACE-011B: UI two-step confirmation guards enforce single nonce-checked confirm call site for BOTH expandCluster and claimPilotObjective', () => {
+function createRealCampaignHarness({ storage, initialSite = null, initialCharacter = null } = {}) {
+  const map = storage || new Map();
+  const box = {
+    writes: 0,
+    getItem: k => map.get(k) ?? null,
+    setItem(k, v) { this.writes++; map.set(k, String(v)); },
+    removeItem: k => map.delete(k)
+  };
+  if (initialSite !== null || initialCharacter !== null) {
+    map.set(SAVES_CURRENT, JSON.stringify([
+      initialSite ? JSON.stringify(initialSite) : null,
+      initialCharacter ? JSON.stringify(initialCharacter) : null
+    ]));
+  }
+  const saves = createSaves({ storage: box, rules: GEAR_RULES, startingSite });
+  const gear = GEAR_RULES.createGear({ storage: saves.character });
+  if (initialCharacter) {
+    gear.recall();
+  } else {
+    gear.take(gear.make({ kind: 'helmet', l: 2, r: 1 }));
+    gear.gain(120);
+  }
+
+  const prevDoc = globalThis.document;
+  const prevImg = globalThis.Image;
+  const mkNode = tag => ({
+    tagName: String(tag || 'div').toUpperCase(),
+    id: '',
+    hidden: false,
+    textContent: '',
+    innerHTML: '',
+    style: { setProperty() {} },
+    dataset: {},
+    classList: { toggle() {}, add() {} },
+    children: [],
+    setAttribute() {},
+    addEventListener() {},
+    querySelectorAll: () => [],
+    append(...xs) { this.children.push(...xs); },
+    replaceChildren(...xs) { this.children = xs; },
+    getContext: () => ({
+      beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, stroke() {}, fill() {},
+      fillRect() {}, fillText() {}, drawImage() {}
+    })
+  });
+  const hud = mkNode('div');
+  const nodes = { hud, score: mkNode('span'), sub: mkNode('span'), combo: mkNode('span'), clock: mkNode('span'), goal: mkNode('span'), up: mkNode('div'), gun: mkNode('span'), ammo: mkNode('span') };
+  globalThis.document = { createElement: tag => mkNode(tag) };
+  globalThis.Image = class { constructor() { this.src = ''; this.complete = false; } };
+
+  class Vec3 {
+    constructor(x = 0, y = 0, z = 0) { this.x = x; this.y = y; this.z = z; }
+    set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
+    copy(v) { return this.set(v.x, v.y, v.z); }
+    clone() { return new Vec3(this.x, this.y, this.z); }
+    sub(v) { this.x -= v.x; this.y -= v.y; this.z -= v.z; return this; }
+    length() { return Math.hypot(this.x, this.y, this.z); }
+    divideScalar(s) { this.x /= s; this.y /= s; this.z /= s; return this; }
+    addScaledVector(v, s) { this.x += v.x * s; this.y += v.y * s; this.z += v.z * s; return this; }
+    applyAxisAngle() { return this; }
+  }
+  class Obj3D {
+    constructor() {
+      this.position = new Vec3();
+      this.rotation = new Vec3();
+      this.scale = { setScalar() {} };
+      this.children = [];
+      this.visible = true;
+    }
+    add(...xs) { this.children.push(...xs); }
+    remove(x) { const i = this.children.indexOf(x); if (i >= 0) this.children.splice(i, 1); }
+    traverse(fn) { fn(this); this.children.forEach(c => c.traverse?.(fn)); }
+  }
+  class Geo { rotateX() { return this; } }
+  const THREE = {
+    Vector3: Vec3,
+    Group: Obj3D,
+    Mesh: class extends Obj3D { constructor(g, m) { super(); this.geometry = g; this.material = m; this.isMesh = true; } },
+    Sprite: class extends Obj3D { constructor(m) { super(); this.material = m; } },
+    BoxGeometry: Geo,
+    CylinderGeometry: Geo,
+    TorusGeometry: Geo,
+    SphereGeometry: Geo,
+    PlaneGeometry: Geo,
+    ExtrudeGeometry: Geo,
+    Shape: class { moveTo() {} lineTo() {} quadraticCurveTo() {} },
+    MeshStandardMaterial: class { constructor(o) { Object.assign(this, o); } },
+    MeshBasicMaterial: class { constructor(o) { Object.assign(this, o); this.color = { set() {} }; } },
+    SpriteMaterial: class { constructor(o) { Object.assign(this, o); } },
+    CanvasTexture: class { constructor() { this.needsUpdate = false; } },
+    SRGBColorSpace: 'srgb'
+  };
+
+  const campaign = createCampaign({
+    squads: () => [],
+    crowd: 10,
+    THREE,
+    scene: new Obj3D(),
+    cam: { position: new Vec3(), getWorldDirection: v => v.set(0, 0, -1) },
+    hand: new Obj3D(),
+    touch: false,
+    $: id => nodes[id] || mkNode('div'),
+    man: { x: 0, z: 0 },
+    C: [],
+    S: [],
+    foes: [],
+    place() {},
+    solid: () => false,
+    spawn: () => null,
+    hurtFoe() {},
+    BLOW: {},
+    explode() {},
+    puff() {},
+    sparks() {},
+    dust() {},
+    sound() {},
+    say() {},
+    label() {},
+    money: n => `$${Math.round(n)}`,
+    trace() {},
+    col: () => false,
+    rayChunks: () => ({ i: -1 }),
+    load: () => Promise.resolve({ scene: new Obj3D() }),
+    gear,
+    saves,
+    bonus: () => ({ special: new Set(), build: 0, unit: 0, wall: 0, cash: 0, plant: 0, dense: 0, pay: 0, warn: 0, srange: 0, srate: 0, sentry: 0, reach: 0, repair: 0, rise: 0 }),
+    driving: () => false,
+    roleChanged() {},
+    dirty() {}
+  });
+
+  const cleanup = () => {
+    globalThis.document = prevDoc;
+    globalThis.Image = prevImg;
+  };
+  return { map, box, saves, gear, campaign, cleanup };
+}
+
+test('GAME-TECH-RACE-011B (HOLD-1): campaign validate-before-bind preserves rejected future schema_ver 9.9 and corrupt credits -1 tech_race_ext verbatim across autosave, store(), retry, reload, slots, and portable export', async () => {
+  const pkg = await loadTechRacePackageData();
+  const baseChar = GEAR_RULES.createGear({ storage: makeMemStorage() }).state;
+  const charStr = JSON.stringify(baseChar);
+
+  // Case A: Future schema_ver '9.9' with 55,800 cr + chassis_4u_gpu_1_1 + future payload field
+  const futureExt = {
+    ...defaultTechRaceExt(),
+    schema_ver: '9.9',
+    credits: 55800,
+    inventory: [{ uid: 'chassis_4u_gpu_1_1', item_id: 'chassis_4u_gpu', rarity: 'common', durability: 100 }],
+    future_flag: { proof: 99 }
+  };
+  const futureSite = { ...startingSite(), cash: 64200, tech_race_ext: futureExt };
+  const hA = createRealCampaignHarness({ initialSite: futureSite, initialCharacter: baseChar });
+  try {
+    assert.equal(hA.campaign.begin(), true);
+    assert.equal(hA.campaign.techRace, null);
+
+    // First Workbench open / bind attempt MUST throw BEFORE binding campaign.techRace
+    assert.throws(
+      () => createNativeTechRaceAdapter({ ...pkg, campaign: hA.campaign }),
+      /UNSUPPORTED_SAVE_VERSION/
+    );
+    assert.equal(hA.campaign.techRace, null, 'campaign.techRace MUST stay null on rejected future save');
+
+    // Explicit store() immediately after rejected bind: BOTH futureExt AND character bytes stay byte-identical!
+    assert.equal(hA.campaign.store(), true);
+    const afterImmediatePair = JSON.parse(hA.map.get(SAVES_CURRENT));
+    assert.deepEqual(JSON.parse(afterImmediatePair[0]).tech_race_ext, futureExt);
+    assert.equal(afterImmediatePair[1], charStr, 'Character bytes MUST remain exact on explicit store()');
+
+    // Simulate >10s live campaign autosave (operate(dt) calls store() every 10s) AND explicit store()
+    const writesBeforeAuto = hA.box.writes;
+    for (let i = 0; i < 12; i++) hA.campaign.step(1, false);
+    assert.ok(hA.box.writes > writesBeforeAuto, '10s campaign autosave must have executed');
+    assert.equal(hA.campaign.store(), true);
+
+    // Check raw stored checkpoint: rejected future tech_race_ext MUST still be preserved verbatim!
+    const afterAutoPair = JSON.parse(hA.map.get(SAVES_CURRENT));
+    const afterAutoSite = JSON.parse(afterAutoPair[0]);
+    assert.deepEqual(afterAutoSite.tech_race_ext, futureExt, '10s autosave & store() MUST NOT overwrite future schema_ver 9.9 with default 1.0/60k');
+    assert.equal(afterAutoPair[1], JSON.stringify(hA.gear.state), 'Live campaign character state remains intact during autosave');
+
+    // Retry Workbench bind -> STILL rejects without binding or corrupting!
+    assert.throws(
+      () => createNativeTechRaceAdapter({ ...pkg, campaign: hA.campaign }),
+      /UNSUPPORTED_SAVE_VERSION/
+    );
+    assert.equal(hA.campaign.techRace, null);
+
+    // Save to slots 0..2 and portable export -> verify verbatim preservation across hard reload!
+    assert.equal(hA.saves.save(0), true);
+    assert.equal(hA.saves.save(1), true);
+    assert.equal(hA.saves.save(2), true);
+    const portable = hA.saves.text();
+    const portableSite = JSON.parse(JSON.parse(portable).data[0]);
+    assert.deepEqual(portableSite.tech_race_ext, futureExt, 'Portable export MUST preserve opaque rejected future save verbatim');
+
+    // Hard reload into a brand-new campaign instance
+    const hA2 = createRealCampaignHarness({ storage: new Map(hA.map) });
+    try {
+      assert.equal(hA2.campaign.begin(), true);
+      assert.equal(hA2.campaign.store(), true);
+      const reloadedSite = JSON.parse(JSON.parse(hA2.map.get(SAVES_CURRENT))[0]);
+      assert.deepEqual(reloadedSite.tech_race_ext, futureExt);
+    } finally {
+      hA2.cleanup();
+    }
+  } finally {
+    hA.cleanup();
+  }
+
+  // Case B: Corrupt credits: -1
+  const corruptExt = { ...defaultTechRaceExt(), credits: -1 };
+  const corruptSite = { ...startingSite(), tech_race_ext: corruptExt };
+  const hB = createRealCampaignHarness({ initialSite: corruptSite, initialCharacter: baseChar });
+  try {
+    assert.equal(hB.campaign.begin(), true);
+    assert.throws(
+      () => createNativeTechRaceAdapter({ ...pkg, campaign: hB.campaign }),
+      /MALFORMED_SAVE/
+    );
+    assert.equal(hB.campaign.techRace, null, 'campaign.techRace MUST stay null on corrupt credits: -1');
+    for (let i = 0; i < 12; i++) hB.campaign.step(1, false);
+    assert.equal(hB.campaign.store(), true);
+    const storedB = JSON.parse(JSON.parse(hB.map.get(SAVES_CURRENT))[0]);
+    assert.deepEqual(storedB.tech_race_ext, corruptExt, 'Explicit store() and autosave MUST preserve corrupt tech_race_ext verbatim');
+  } finally {
+    hB.cleanup();
+  }
+
+  // Case C: Already-bound valid adapter detaches cleanly when loading a slot with future schema_ver 9.9!
+  const validSite = { ...startingSite(), tech_race_ext: defaultTechRaceExt() };
+  const hC = createRealCampaignHarness({ initialSite: validSite, initialCharacter: baseChar });
+  try {
+    assert.equal(hC.campaign.begin(), true);
+    const validAdapter = createNativeTechRaceAdapter({ ...pkg, campaign: hC.campaign });
+    assert.equal(hC.campaign.techRace, validAdapter);
+    // Write future save into slot 1 and load it into the active campaign
+    hC.map.set(SAVES_SLOT + 1, JSON.stringify({
+      kind: PORTABLE_KIND,
+      v: PORTABLE_VERSION,
+      when: 1767225600000,
+      data: [JSON.stringify(futureSite), charStr]
+    }));
+    assert.equal(hC.saves.load(1), true);
+    assert.equal(hC.campaign.begin(), true);
+    assert.equal(hC.campaign.techRace, null, 'Bound adapter MUST detach when begin() loads an incompatible future save');
+    assert.equal(hC.campaign.store(), true);
+    const storedC = JSON.parse(JSON.parse(hC.map.get(SAVES_CURRENT))[0]);
+    assert.deepEqual(storedC.tech_race_ext, futureExt, 'Detached previous adapter MUST NOT overwrite newly loaded future save');
+  } finally {
+    hC.cleanup();
+  }
+});
+
+test('GAME-TECH-RACE-011B (HOLD-2): authentic pre-011B legacy locked cluster with empty srv_01 supports opt-in reversible maintenance and full recovery with zero hot-edit loophole or duplicate rewards', async () => {
+  const pkg = await loadTechRacePackageData();
+
+  // 1. Construct Native's EXACT authentic pre-011B live save:
+  //    empty srv_01 (4,200 cr, commissioned: false) + 3 complete commissioned servers (3 * 12,530 = 37,590 cr)
+  //    + 2 commissioned racks (2 * 6,400 = 12,800 cr) + commissioned cluster_01 -> 5,410 cr remaining!
+  const legacyExt = defaultTechRaceExt();
+  const ch1 = procurePart(legacyExt, pkg.catalog, 'chassis_4u_gpu').part;
+  createServerFromChassis(legacyExt, pkg.catalog, 'srv_01', ch1.uid); // intentionally empty & uncommissioned!
+
+  const makeCompleteServer = (sid) => {
+    const ch = procurePart(legacyExt, pkg.catalog, 'chassis_4u_gpu').part;
+    createServerFromChassis(legacyExt, pkg.catalog, sid, ch.uid);
+    for (const skuId of ['cpu_nexus_x8', 'gpu_tensor_a4', 'psu_plat_2400', 'cool_manifold_1800']) {
+      const p = procurePart(legacyExt, pkg.catalog, skuId).part;
+      installComponent(legacyExt, pkg.catalog, sid, p.uid, 0);
+    }
+    legacyExt.servers[sid].commissioned = true;
+  };
+  makeCompleteServer('srv_02');
+  makeCompleteServer('srv_03');
+  makeCompleteServer('srv_04');
+
+  // Create rack_01 (with legacy empty srv_01 at u03 and complete srv_02 at u07) and rack_02 (srv_03, srv_04)
+  for (const [rid, sA, sB] of [['rack_01', 'srv_01', 'srv_02'], ['rack_02', 'srv_03', 'srv_04']]) {
+    const fr = procurePart(legacyExt, pkg.catalog, 'rack_42u_frame').part;
+    const pdu = procurePart(legacyExt, pkg.catalog, 'pdu_zero_u_20kw').part;
+    const sw = procurePart(legacyExt, pkg.catalog, 'switch_tor_1u').part;
+    legacyExt.inventory = legacyExt.inventory.filter(p => ![fr.uid, pdu.uid, sw.uid].includes(p.uid));
+    createRack(legacyExt, rid, 42);
+    legacyExt.racks[rid].placements.push(
+      { kind: 'pdu', ref_id: 'pdu_zero_u_20kw', asset_id: 'asset_pdu_2u_20kw', u_start: 1, u_height: 2, inventory_uid: pdu.uid },
+      { kind: 'server', ref_id: sA, asset_id: 'asset_chassis_4u_gpu_meshy', u_start: 3, u_height: 4 },
+      { kind: 'server', ref_id: sB, asset_id: 'asset_chassis_4u_gpu_meshy', u_start: 7, u_height: 4 },
+      { kind: 'switch', ref_id: 'switch_tor_1u', asset_id: 'asset_switch_tor_1u_meshy', u_start: 42, u_height: 1, inventory_uid: sw.uid }
+    );
+    legacyExt.racks[rid].commissioned = true;
+    legacyExt.racks[rid].cluster_id = 'cluster_01';
+  }
+  legacyExt.clusters.cluster_01 = {
+    id: 'cluster_01',
+    rack_ids: ['rack_01', 'rack_02'],
+    connected: true,
+    commissioned: true,
+    hall_tier: 1,
+    score: 888
+  };
+  assert.equal(legacyExt.credits, 5410, 'Exact Native authentic pre-011B balance must be 5,410 cr');
+
+  // 2. Load unchanged on candidate: verify exact pre-repair brick barriers & detection
+  const ad = createNativeTechRaceAdapter(pkg);
+  ad.begin(legacyExt);
+  assert.equal(ad.getState().credits, 5410);
+  const legacyList = findLegacyUncommissionedMembers(ad.exportExt(), pkg.catalog, 'cluster_01');
+  assert.equal(legacyList.length, 1);
+  assert.equal(legacyList[0].serverId, 'srv_01');
+  assert.equal(legacyList[0].rackId, 'rack_01');
+  assert.equal(legacyList[0].slotId, 'u03');
+  assert.equal(ad.getState().legacyMaintenance.hasLockedIncompleteMember, true);
+
+  // Pre-repair barriers confirmed intact (zero silent auto-mutation)
+  const preRepairSnap = JSON.stringify(ad.exportExt());
+  assert.equal(ad.removePart({ assemblyId: 'rack_01', slotId: 'u03' }).code, 'CLUSTER_COMMISSIONED');
+  const tmpPsu = ad.procurePart({ skuId: 'psu_plat_2400', qty: 1 });
+  assert.equal(tmpPsu.ok, true);
+  assert.equal(ad.installPart({ assemblyId: 'srv_01', slotId: 'psu-0', partId: tmpPsu.part.uid }).code, 'SERVER_MOUNTED_IN_RACK');
+  assert.equal(ad.commitAssembly({ assemblyId: 'srv_01' }).code, 'EMPTY_SERVER');
+  // Return the test PSU to get back to exact 5,410 cr before starting repair flow
+  assert.equal(ad.returnStarterPart({ partUid: tmpPsu.part.uid }).ok, true);
+  assert.equal(ad.getState().credits, 5410);
+
+  // Cluster Workspace projection surfaces opt-in legacy repair action cleanly
+  const wsBefore = buildClusterWorkspace(ad.getState(), {
+    catalog: pkg.catalog,
+    canSetConnected: true,
+    canCommitCluster: true,
+    canExpandCluster: true,
+    canRepairLegacy: true,
+    canInstallRack: true,
+    canRemoveRack: true,
+    canNavigate: true
+  });
+  assert.equal(wsBefore.legacyRepairControl.canDecommissionForRepair, true);
+  assert.equal(wsBefore.fixActions[0].action.type, 'review_legacy_repair');
+
+  // 3. Test REVERSIBILITY: opt-in unlock preserves all IDs/racks/connected/credits & immediately re-commissions cleanly!
+  const unlock1 = ad.repairLegacyCluster({ clusterId: 'cluster_01' });
+  assert.equal(unlock1.ok, true);
+  assert.equal(ad.exportExt().clusters.cluster_01.commissioned, false);
+  assert.deepEqual(ad.exportExt().clusters.cluster_01.rack_ids, ['rack_01', 'rack_02']);
+  assert.equal(ad.exportExt().clusters.cluster_01.connected, true);
+  assert.equal(ad.getState().credits, 5410);
+  const relock = ad.commitAssembly({ assemblyId: 'cluster_01' });
+  assert.equal(relock.ok, true, 'Unlocking legacy cluster MUST be 100% reversible before unmounting');
+  assert.equal(ad.exportExt().clusters.cluster_01.commissioned, true);
+
+  // 4. Test FULL RECOVERY: unlock -> unmount srv_01 -> claim Pilot Sign-Off (rack_02) -> buy 4 real parts (8,330 cr)
+  //    -> commission srv_01 (600 pts) -> remount -> re-commission rack_01 (1,200 pts) -> re-commission cluster_01 (2,400 pts)!
+  assert.equal(ad.repairLegacyCluster({ clusterId: 'cluster_01' }).ok, true);
+  // Zero hot-edit loophole: srv_01 and srv_02 are STILL mounted in rack_01, so editing either while mounted MUST reject!
+  assert.equal(ad.removePart({ assemblyId: 'srv_02', slotId: 'cpu-0' }).code, 'SERVER_MOUNTED_IN_RACK');
+
+  // Unmount empty srv_01 from rack_01/u03 (rack_02 & srv_02..04 preserved verbatim)
+  const unm = ad.removePart({ assemblyId: 'rack_01', slotId: 'u03' });
+  assert.equal(unm.ok, true);
+  assert.equal(ad.exportExt().racks.rack_01.commissioned, false);
+  assert.equal(ad.exportExt().racks.rack_02.commissioned, true);
+
+  // Claim Pilot Rack Sign-Off (+10,000 cr via rack_02 -> 15,410 cr), zero free parts!
+  const po = ad.claimPilotObjective();
+  assert.equal(po.ok, true);
+  assert.equal(po.reward.rackId, 'rack_02');
+  assert.equal(ad.getState().credits, 15410);
+
+  // Buy & install all 4 required real components (1,600 + 5,400 + 590 + 740 = 8,330 cr -> 7,080 cr left)
+  for (const [slotId, skuId] of [['cpu-0', 'cpu_nexus_x8'], ['gpu-0', 'gpu_tensor_a4'], ['psu-0', 'psu_plat_2400'], ['cooling-0', 'cool_manifold_1800']]) {
+    const p = ad.procurePart({ skuId, qty: 1 });
+    assert.equal(p.ok, true);
+    assert.equal(ad.installPart({ assemblyId: 'srv_01', slotId, partId: p.part.uid }).ok, true);
+  }
+  assert.equal(ad.getState().credits, 7080);
+  const cmSrv = ad.commitAssembly({ assemblyId: 'srv_01' });
+  assert.equal(cmSrv.ok, true);
+  assert.equal(cmSrv.metrics.computePts, 600);
+
+  // Remount commissioned srv_01 at u03, re-commission rack_01 (1,200 pts), re-commission cluster_01 (2,400 pts)
+  assert.equal(ad.installPart({ assemblyId: 'rack_01', slotId: 'u03', partId: 'srv_01' }).ok, true);
+  const cmRk1 = ad.commitAssembly({ assemblyId: 'rack_01' });
+  assert.equal(cmRk1.ok, true);
+  assert.equal(cmRk1.metrics.computePts, 1200);
+
+  const cmCl = ad.commitAssembly({ assemblyId: 'cluster_01' });
+  assert.equal(cmCl.ok, true);
+  assert.equal(cmCl.metrics.computePts, 2400);
+  assert.equal(cmCl.score, 1138);
+
+  // 5. After recovery (and on any normal commissioned cluster), repairLegacyCluster MUST reject NO_LEGACY_INCOMPLETE_MEMBER!
+  assert.deepEqual(findLegacyUncommissionedMembers(ad.exportExt(), pkg.catalog, 'cluster_01'), []);
+  const normalSnap = JSON.stringify(ad.exportExt());
+  assert.equal(ad.repairLegacyCluster({ clusterId: 'cluster_01' }).code, 'NO_LEGACY_INCOMPLETE_MEMBER');
+  assert.throws(() => decommissionLegacyClusterForRepair(ad.exportExt(), pkg.catalog, 'cluster_01'), /NO_LEGACY_INCOMPLETE_MEMBER/);
+  assert.equal(JSON.stringify(ad.exportExt()), normalSnap);
+
+  // 6. Pre-claimed C01 case: legacy repair MUST preserve claimed_drops and prevent duplicate C01 or retroactive Pilot Sign-Off!
+  const preClaimedExt = structuredClone(legacyExt);
+  preClaimedExt.claimed_drops.push('contract_c01_first_light');
+  preClaimedExt.credits = 17410; // 5,410 + 12,000 already claimed
+  const adPre = createNativeTechRaceAdapter(pkg);
+  adPre.begin(preClaimedExt);
+  assert.equal(adPre.repairLegacyCluster({ clusterId: 'cluster_01' }).ok, true);
+  assert.equal(adPre.removePart({ assemblyId: 'rack_01', slotId: 'u03' }).ok, true);
+  for (const [slotId, skuId] of [['cpu-0', 'cpu_nexus_x8'], ['gpu-0', 'gpu_tensor_a4'], ['psu-0', 'psu_plat_2400'], ['cooling-0', 'cool_manifold_1800']]) {
+    const p = adPre.procurePart({ skuId, qty: 1 });
+    assert.equal(adPre.installPart({ assemblyId: 'srv_01', slotId, partId: p.part.uid }).ok, true);
+  }
+  assert.equal(adPre.commitAssembly({ assemblyId: 'srv_01' }).ok, true);
+  assert.equal(adPre.installPart({ assemblyId: 'rack_01', slotId: 'u03', partId: 'srv_01' }).ok, true);
+  assert.equal(adPre.commitAssembly({ assemblyId: 'rack_01' }).ok, true);
+  assert.equal(adPre.commitAssembly({ assemblyId: 'cluster_01' }).ok, true);
+  assert.equal(adPre.acceptContract({ contractId: 'C01' }).code, 'DUPLICATE_CLAIM', 'C01 MUST NOT be claimable twice after legacy repair');
+  assert.equal(adPre.claimPilotObjective().code, 'STARTER_SUPERSEDED', 'Pilot Sign-Off MUST stay closed when C01 was already claimed');
+});
+
+test('GAME-TECH-RACE-011B (HOLD-3): exact overstock repro (16 DIMMs, 16 SSDs, 4 NICs) recovers cleanly via pre-C01 verified acquisition return through C01->C04 with zero unbounded mint', async () => {
+  const pkg = await loadTechRacePackageData();
+  const ad = createNativeTechRaceAdapter(pkg);
+  assert.equal(ad.getState().credits, 60000);
+
+  // 1. Reproduce Native's EXACT overstock spend: 16 DIMMs (320) + 16 SSDs (480) + 4 NICs (650) = 15,400 cr -> 44,600 cr left
+  for (let i = 0; i < 16; i++) assert.equal(ad.procurePart({ skuId: 'dimm_ecc_64', qty: 1 }).ok, true);
+  for (let i = 0; i < 16; i++) assert.equal(ad.procurePart({ skuId: 'ssd_nvme_4t', qty: 1 }).ok, true);
+  for (let i = 0; i < 4; i++) assert.equal(ad.procurePart({ skuId: 'nic_opt_200', qty: 1 }).ok, true);
+  assert.equal(ad.getState().credits, 44600);
+
+  // Verify raw 45% salvage math reproduces Native's exact shortfall (30,072 < 31,460)
+  const rawSalvage = 16 * Math.round(320 * 0.45) + 16 * Math.round(480 * 0.45) + 4 * Math.round(650 * 0.45);
+  assert.equal(rawSalvage, 6932);
+  assert.equal(44600 - 31460 + 10000 + rawSalvage, 30072);
+
+  // 2. Build minimum rack_01 (31,460 cr) -> 13,140 cr left; claim Pilot Rack Sign-Off (+10,000 cr) -> 23,140 cr left
+  const r1 = buildCommissioned2ServerRack(ad);
+  assert.equal(ad.getState().credits, 13140);
+  assert.equal(ad.claimPilotObjective().ok, true);
+  assert.equal(ad.getState().credits, 23140);
+
+  // 3. Budget reserve warning + procurement warnings + guided next step surface verified acquisition return
+  const stWarn = ad.getState();
+  assert.equal(stWarn.starterBudget.applies, true);
+  assert.equal(stWarn.starterBudget.belowReserve, true);
+  assert.equal(stWarn.starterBudget.minRemainingRequiredSpend, 31460);
+  assert.equal(stWarn.starterBudget.shortfallCredits, 8320);
+  assert.equal(stWarn.starterReturns.optionalCount, 36);
+  assert.equal(stWarn.starterReturns.optionalRefund, 15400);
+  assert.equal(stWarn.procurement.find(p => p.skuId === 'dimm_ecc_64').exceedsStarterReserve, true);
+
+  const progWarn = buildProgressionDashboard(stWarn, stWarn.assemblies.find(a => a.id === r1));
+  assert.equal(progWarn.nextStep.action.type, 'return_starter_spares');
+
+  // 4. Test single-part verified return (+320 cr) followed by optional batch return (+15,080 cr -> 38,540 cr total; net mint <= 0!)
+  const firstDimmUid = stWarn.starterReturns.optionalParts.find(p => p.itemId === 'dimm_ecc_64').uid;
+  const singleRet = ad.returnStarterPart({ partUid: firstDimmUid });
+  assert.equal(singleRet.ok, true);
+  assert.equal(singleRet.returned.refund, 320);
+  assert.equal(ad.getState().credits, 23460);
+  // Duplicate return of same UID must reject
+  assert.equal(ad.returnStarterPart({ partUid: firstDimmUid }).code, 'PART_NOT_FOUND');
+
+  const batchRet = ad.returnUnusedStarterParts({ optionalOnly: true });
+  assert.equal(batchRet.ok, true);
+  assert.equal(batchRet.returned.returnedCount, 35);
+  assert.equal(batchRet.returned.totalRefund, 15080);
+  assert.equal(ad.getState().credits, 38540, '100% verified acquisition return restores exact 38,540 cr (zero net mint)');
+  assert.equal(ad.getState().starterBudget.belowReserve, false);
+  assert.equal(ad.getState().starterReturns.optionalCount, 0);
+
+  // 5. Complete rack_02 (31,460 cr -> 7,080 cr left), cluster_01, C01->C03, rack_03->expand->C04, rack_04->Tier 2 Hall A!
+  const r2 = buildCommissioned2ServerRack(ad);
+  assert.equal(ad.getState().credits, 7080);
+  assert.equal(ad.installPart({ assemblyId: 'cluster_01', slotId: 'bay-1', partId: r1 }).ok, true);
+  assert.equal(ad.installPart({ assemblyId: 'cluster_01', slotId: 'bay-2', partId: r2 }).ok, true);
+  assert.equal(ad.commitAssembly({ assemblyId: 'cluster_01' }).ok, true);
+  assert.equal(ad.acceptContract({ contractId: 'C01' }).ok, true);
+  assert.equal(ad.acceptContract({ contractId: 'C02' }).ok, true);
+  assert.equal(ad.acceptContract({ contractId: 'C03' }).ok, true);
+
+  // Post-C01: starter return window MUST close permanently!
+  const postDimm = ad.procurePart({ skuId: 'dimm_ecc_64', qty: 1 });
+  assert.equal(postDimm.ok, true);
+  assert.equal(ad.returnStarterPart({ partUid: postDimm.part.uid }).code, 'STARTER_RETURN_CLOSED');
+  assert.equal(ad.returnUnusedStarterParts({ optionalOnly: true }).code, 'STARTER_RETURN_CLOSED');
+  assert.equal(ad.getState().starterBudget.applies, false);
+
+  // Continue through C04 & Tier 2 Hall A
+  const r3 = buildCommissioned2ServerRack(ad);
+  assert.equal(ad.expandCluster({ clusterId: 'cluster_01', rackId: r3 }).ok, true);
+  assert.equal(ad.acceptContract({ contractId: 'C04' }).ok, true);
+  const r4 = buildCommissioned2ServerRack(ad);
+  const exp4 = ad.expandCluster({ clusterId: 'cluster_01', rackId: r4 });
+  assert.equal(exp4.ok, true);
+  assert.equal(exp4.hallTier, 2);
+
+  // 6. Anti-minting guards: loot, fabricated/unprocured items, rare items, and damaged items MUST ALL reject atomically!
+  const guardExt = defaultTechRaceExt();
+  // Fabricated item (no PART_PROCURED event)
+  const fab = addPart(guardExt, pkg.catalog, 'dimm_ecc_64', 'common', 'fab_dimm_1');
+  // Loot-dropped item (LOOT_DROPPED event)
+  const loot = addPart(guardExt, pkg.catalog, 'ssd_nvme_4t', 'common', 'loot_ssd_1');
+  guardExt.events_log.push({ tick: 2, type: 'LOOT_DROPPED', uid: loot.uid, contract_key: 'fake_drop', rarity: 'common' });
+  // Rare procured item (not starter common)
+  const rare = procurePart(guardExt, pkg.catalog, 'dimm_ecc_64', 'rare', 'rare_dimm_1').part;
+  // Damaged procured item (durability < base_durability)
+  const dmg = procurePart(guardExt, pkg.catalog, 'nic_opt_200', 'common', 'dmg_nic_1').part;
+  dmg.durability = 85;
+  // Inflated-cost event cap proof (even if event had higher cost, capped by catalog common price)
+  const capped = procurePart(guardExt, pkg.catalog, 'dimm_ecc_64', 'common', 'cap_dimm_1').part;
+  const capEvt = guardExt.events_log.find(e => e.type === 'PART_PROCURED' && e.uid === capped.uid);
+  capEvt.cost = 99999;
+
+  const adGuard = createNativeTechRaceAdapter(pkg);
+  adGuard.begin(guardExt);
+  const beforeGuard = JSON.stringify(adGuard.exportExt());
+  assert.equal(adGuard.returnStarterPart({ partUid: fab.uid }).code, 'UNVERIFIED_ACQUISITION_COST');
+  assert.equal(adGuard.returnStarterPart({ partUid: loot.uid }).code, 'LOOT_NOT_RETURNABLE');
+  assert.equal(adGuard.returnStarterPart({ partUid: rare.uid }).code, 'PART_NOT_STARTER_COMMON');
+  assert.equal(adGuard.returnStarterPart({ partUid: dmg.uid }).code, 'PART_NOT_UNUSED');
+  assert.equal(JSON.stringify(adGuard.exportExt()), beforeGuard, 'Rejected returns MUST leave state untouched');
+
+  const capRes = adGuard.returnStarterPart({ partUid: capped.uid });
+  assert.equal(capRes.ok, true);
+  assert.equal(capRes.returned.refund, 320, 'Verified refund MUST be capped by catalog common cost (zero minting)');
+  assert.equal(evaluateStarterInventoryReturns(adGuard.exportExt(), pkg.catalog).eligibleCount, 0);
+  assert.equal(computePreC01BudgetReserve(adGuard.exportExt(), pkg.catalog).applies, true);
+});
+
+test('GAME-TECH-RACE-011B: UI two-step confirmation guards enforce single nonce-checked confirm call site for expandCluster, claimPilotObjective, repairLegacyCluster, and starter returns', () => {
   const uiSrc = fs.readFileSync(path.join(REPO_ROOT, 'cms/rampage/tech-race-ui.js'), 'utf8');
-  const expandCalls = uiSrc.match(/engine\.expandCluster\s*\(/g) || [];
-  assert.equal(expandCalls.length, 1, 'UI must only call engine.expandCluster() inside confirmPendingClusterAction');
-  const pilotCalls = uiSrc.match(/engine\.claimPilotObjective\s*\(/g) || [];
-  assert.equal(pilotCalls.length, 1, 'UI must only call engine.claimPilotObjective() inside confirmPendingPilotClaim');
+  assert.equal((uiSrc.match(/engine\.expandCluster\s*\(/g) || []).length, 1, 'UI must only call engine.expandCluster() inside confirmPendingClusterAction');
+  assert.equal((uiSrc.match(/engine\.claimPilotObjective\s*\(/g) || []).length, 1, 'UI must only call engine.claimPilotObjective() inside confirmPendingPilotClaim');
+  assert.equal((uiSrc.match(/engine\.repairLegacyCluster\s*\(/g) || []).length, 1, 'UI must only call engine.repairLegacyCluster() inside confirmPendingClusterAction');
+  assert.equal((uiSrc.match(/engine\.returnUnusedStarterParts\s*\(/g) || []).length, 1, 'UI must only call engine.returnUnusedStarterParts() inside confirmPendingStarterReturn');
+  assert.equal((uiSrc.match(/engine\.returnStarterPart\s*\(/g) || []).length, 1, 'UI must only call engine.returnStarterPart() inside confirmPendingStarterReturn');
   assert.ok(uiSrc.includes("requestClusterActionReview('expand'"));
+  assert.ok(uiSrc.includes("requestClusterActionReview('legacy_repair'"));
   assert.ok(uiSrc.includes('requestPilotClaimReview('));
+  assert.ok(uiSrc.includes('requestStarterReturnReview('));
   assert.ok(uiSrc.includes("'aria-describedby': 'trw-cluster-confirm-prompt'"));
   assert.ok(uiSrc.includes("'aria-describedby': 'trw-pilot-confirm-prompt'"));
+  assert.ok(uiSrc.includes("'aria-describedby': 'trw-return-confirm-prompt'"));
   assert.ok(uiSrc.includes("action.type === 'expand_cluster'"));
   assert.ok(uiSrc.includes("action.type === 'claim_pilot_objective'"));
+  assert.ok(uiSrc.includes("action.type === 'return_starter_spares'"));
 });

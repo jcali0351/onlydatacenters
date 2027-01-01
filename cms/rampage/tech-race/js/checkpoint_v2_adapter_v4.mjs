@@ -40,8 +40,8 @@ export function validateTechRaceExt(ext) {
       throw new Error(`UNSUPPORTED_SAVE_VERSION: unsupported tech_race_ext.schema_ver (${String(ext.schema_ver)})`);
     }
   }
-  if (!Array.isArray(ext.inventory)) {
-    throw new Error('MALFORMED_SAVE: tech_race_ext.inventory must be an array');
+  if (!Array.isArray(ext.inventory) || !ext.inventory.every(isPlainObject)) {
+    throw new Error('MALFORMED_SAVE: tech_race_ext.inventory must be an array of plain objects');
   }
   if (!isPlainObject(ext.servers) || !Object.values(ext.servers).every(isPlainObject)) {
     throw new Error('MALFORMED_SAVE: tech_race_ext.servers must be a plain non-null object');

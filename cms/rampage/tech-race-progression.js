@@ -514,6 +514,18 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
         pipeline
       };
     }
+    if (state?.starterBudget?.applies && state.starterBudget.belowReserve && state?.starterReturns?.optionalCount > 0) {
+      const sr = state.starterReturns;
+      const refundDisp = formatCredits(sr.optionalRefund);
+      return {
+        tone: 'warn',
+        headline: `Return Unused Starter Spares (+${refundDisp})`,
+        detail: `Next-rack C01 budget reserve is short by ${formatCredits(state.starterBudget.shortfallCredits)} — review & return ${sr.optionalCount} unused optional part${sr.optionalCount === 1 ? '' : 's'} at verified acquisition cost.`,
+        ctaLabel: 'Review Return Spares',
+        action: { type: 'return_starter_spares', optionalOnly: true },
+        pipeline
+      };
+    }
     if (activeAssembly.kind === 'chassis_4u') {
       const openRack = fleet.racks.find(r => !r.commissioned);
       if (openRack) {
@@ -711,6 +723,18 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
         pipeline
       };
     }
+    if (isUnaffordable && state?.starterReturns?.optionalCount > 0) {
+      const sr = state.starterReturns;
+      const refundDisp = formatCredits(sr.optionalRefund);
+      return {
+        tone: 'warn',
+        headline: `Return Unused Starter Spares (+${refundDisp})`,
+        detail: `${sr.optionalCount} unused optional part${sr.optionalCount === 1 ? '' : 's'} eligible for 100% pre-C01 verified-cost return to fund ${nextMissing.label}.`,
+        ctaLabel: 'Review Return Spares',
+        action: { type: 'return_starter_spares', optionalOnly: true },
+        pipeline
+      };
+    }
     return {
       tone: isUnaffordable ? 'warn' : 'info',
       headline: isUnaffordable
@@ -763,6 +787,18 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
         detail: `Review & confirm one-time +${bonusDisp} Pilot Rack Sign-Off to fund ${isThermal ? 'cooling' : 'power'} hardware.`,
         ctaLabel: 'Review Pilot Sign-Off',
         action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
+    if (fixSku && !fixSku.affordable && state?.starterReturns?.optionalCount > 0) {
+      const sr = state.starterReturns;
+      const refundDisp = formatCredits(sr.optionalRefund);
+      return {
+        tone: 'warn',
+        headline: `Return Unused Starter Spares (+${refundDisp})`,
+        detail: `Review & return ${sr.optionalCount} unused optional part${sr.optionalCount === 1 ? '' : 's'} at verified acquisition cost to fund ${isThermal ? 'cooling' : 'power'} hardware.`,
+        ctaLabel: 'Review Return Spares',
+        action: { type: 'return_starter_spares', optionalOnly: true },
         pipeline
       };
     }

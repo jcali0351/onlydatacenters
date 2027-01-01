@@ -242,7 +242,7 @@ export function evaluateRackReadinessForContract(fleetRacks, contractGates, eval
 /**
  * Builds the complete read-only Challenge Board & Performance Scoreboard projection from `engine.getState()`.
  */
-export function buildChallengeBoard(state, { contractsPack = null, canSubmit = false, canClaimPilot = false } = {}) {
+export function buildChallengeBoard(state, { contractsPack = null, canSubmit = false, canClaimPilot = false, canReturnStarter = false } = {}) {
   const rawContracts = Array.isArray(state?.contracts) ? state.contracts : [];
   const cm = state?.clusterMetrics && typeof state.clusterMetrics === 'object'
     ? {
@@ -442,9 +442,22 @@ export function buildChallengeBoard(state, { contractsPack = null, canSubmit = f
     canClaimNow: Boolean(canClaimPilot && rawPilot.eligible)
   } : null;
 
+  const rawReturns = state?.starterReturns && typeof state.starterReturns === 'object' ? state.starterReturns : null;
+  const starterReturns = rawReturns ? {
+    ...rawReturns,
+    optionalRefundDisplay: `+${formatCredits(rawReturns.optionalRefund || 0)}`,
+    totalRefundDisplay: `+${formatCredits(rawReturns.totalRefund || 0)}`,
+    canReturnMethod: Boolean(canReturnStarter),
+    canReturnOptionalNow: Boolean(canReturnStarter && rawReturns.optionalCount > 0),
+    canReturnAnyNow: Boolean(canReturnStarter && rawReturns.eligibleCount > 0)
+  } : null;
+  const starterBudget = state?.starterBudget && typeof state.starterBudget === 'object' ? { ...state.starterBudget } : null;
+
   return {
     version: TECH_RACE_CONTRACTS_VERSION,
     pilotObjective,
+    starterReturns,
+    starterBudget,
     scoreboard: {
       completedCount,
       totalContracts: contracts.length,

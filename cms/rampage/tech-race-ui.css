@@ -1493,6 +1493,34 @@
   gap:6px;
 }
 .trw-badge-superseded{background:#182a3b;border-color:#3a5870;color:#9eb9cc}
+.trw-pilot-card.is-warn{
+  border-color:#d89c2b;
+  background:linear-gradient(135deg, rgba(56, 39, 9, .86), rgba(14, 24, 38, .94));
+}
+.trw-budget-banner{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:7px 9px;
+  margin-bottom:6px;
+  border-radius:8px;
+  border:1px solid #1b4f74;
+  background:#05182b;
+  font-size:11px;
+  color:#bfe8ff;
+}
+.trw-budget-banner.is-warn{
+  border-color:#d89c2b;
+  background:#241908;
+  color:#ffe394;
+}
+.trw-budget-banner strong{
+  font-size:11.5px;
+  color:#e8f8ff;
+}
+.trw-budget-banner.is-warn strong{
+  color:#ffdf85;
+}
 /* GAME-TECH-RACE-010 — Cluster Row Topology, Readiness & Connectivity Workspace */
 .trw-cluster-toggle.is-active{
   border-color:var(--trw-cyan);

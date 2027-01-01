@@ -349,6 +349,7 @@ export function buildClusterWorkspace(state, {
   canSetConnected = false,
   canCommitCluster = false,
   canExpandCluster = false,
+  canRepairLegacy = false,
   canInstallRack = false,
   canRemoveRack = false,
   canNavigate = true
@@ -746,6 +747,34 @@ export function buildClusterWorkspace(state, {
     } : null
   };
 
+  const clusterLegacyMembers = (Array.isArray(state?.legacyMaintenance?.members) ? state.legacyMaintenance.members : [])
+    .filter(m => m && m.clusterId === cluster.id);
+  const legacyRepairControl = {
+    supported: Boolean(canRepairLegacy),
+    hasIncompleteMembers: clusterLegacyMembers.length > 0,
+    canDecommissionForRepair: Boolean(canRepairLegacy && cluster.commissioned && clusterLegacyMembers.length > 0),
+    members: clusterLegacyMembers
+  };
+  if (legacyRepairControl.canDecommissionForRepair) {
+    const m0 = clusterLegacyMembers[0];
+    fixActions.unshift({
+      id: `legacy-repair-${cluster.id}`,
+      tone: 'warn',
+      label: `Review Legacy Repair (${m0.serverId} in ${m0.rackId})`,
+      detail: `${m0.serverId} is an uncommissioned legacy server (${m0.computePts} pts) locked inside ${cluster.id}. Opt-in reversible maintenance unlocks ${cluster.id} so you can unmount, finish & commission ${m0.serverId}, then re-commission.`,
+      action: { type: 'review_legacy_repair', clusterId: cluster.id }
+    });
+  } else if (!cluster.commissioned && clusterLegacyMembers.length > 0 && canNavigate) {
+    const m0 = clusterLegacyMembers[0];
+    fixActions.unshift({
+      id: `legacy-unmount-${m0.rackId}`,
+      tone: 'warn',
+      label: `Open ${m0.rackId} to Unmount ${m0.serverId}`,
+      detail: `${cluster.id} is unlocked for maintenance. Open ${m0.rackId}, remove ${m0.serverId} from ${m0.slotId}, finish & commission it on the 4U bench, remount, then re-commission.`,
+      action: { type: 'select_assembly', assemblyId: m0.rackId }
+    });
+  }
+
   return {
     version: TECH_RACE_CLUSTER_VERSION,
     cluster: {
@@ -768,6 +797,7 @@ export function buildClusterWorkspace(state, {
     interconnectControl,
     commissionControl,
     expansionControl,
+    legacyRepairControl,
     fixActions,
     unavailableFields: UNAVAILABLE_TOPOLOGY_FIELDS,
     dataSourceNote: CLUSTER_DATA_SOURCE_NOTE,

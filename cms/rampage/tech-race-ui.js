@@ -1469,6 +1469,8 @@ export function mount(container, options = {}) {
   let pendingClaimNonce = 0;
   let pendingPilotClaim = false;
   let pendingPilotNonce = 0;
+  let pendingStarterReturn = null; // null | { mode: 'optional_batch' | 'single', partUid?: string, label?: string, refund?: number, count?: number }
+  let pendingStarterReturnNonce = 0;
   let clusterPanelOpen = false;
   let pendingClusterAction = null; // null | { kind: 'interconnect_enable' | 'interconnect_disable' | 'commission', clusterId: string }
   let pendingClusterNonce = 0;
@@ -1860,6 +1862,8 @@ export function mount(container, options = {}) {
       pendingClaimNonce++;
       pendingPilotClaim = false;
       pendingPilotNonce++;
+      pendingStarterReturn = null;
+      pendingStarterReturnNonce++;
       renderLeftPane();
       renderContractsPanel();
     }
@@ -2213,6 +2217,8 @@ export function mount(container, options = {}) {
       pendingClaimNonce++;
       pendingPilotClaim = false;
       pendingPilotNonce++;
+      pendingStarterReturn = null;
+      pendingStarterReturnNonce++;
       renderContractsPanel();
     }
     if (clusterPanelOpen) {
@@ -2486,7 +2492,8 @@ export function mount(container, options = {}) {
     lastChallengeBoard = buildChallengeBoard(state, {
       contractsPack: engine.contractsPack || null,
       canSubmit: typeof engine.acceptContract === 'function',
-      canClaimPilot: typeof engine.claimPilotObjective === 'function'
+      canClaimPilot: typeof engine.claimPilotObjective === 'function',
+      canReturnStarter: typeof engine.returnUnusedStarterParts === 'function' || typeof engine.returnStarterPart === 'function'
     });
     return lastChallengeBoard;
   }
@@ -2533,6 +2540,112 @@ export function mount(container, options = {}) {
     return true;
   }
 
+  function isPendingStarterReturnValid(board, pending) {
+    const sr = board?.starterReturns;
+    if (!sr || !sr.available || sr.blockReason === 'STARTER_RETURN_CLOSED' || !pending) return false;
+    if (pending.mode === 'single') {
+      return Boolean(
+        typeof engine.returnStarterPart === 'function'
+        && pending.partUid
+        && Array.isArray(sr.eligibleParts)
+        && sr.eligibleParts.some(p => p.uid === pending.partUid)
+      );
+    }
+    return Boolean(typeof engine.returnUnusedStarterParts === 'function' && sr.optionalCount > 0);
+  }
+
+  function cancelPendingStarterReturn({ restoreFocus = true, reasonMessage = null, rerender = true } = {}) {
+    if (!pendingStarterReturn) return false;
+    pendingStarterReturn = null;
+    pendingStarterReturnNonce++;
+    if (reasonMessage) setFeedback('info', 'STARTER_RETURN_CANCELED', reasonMessage);
+    if (rerender && contractsBoardOpen) {
+      renderContractsPanel();
+      if (restoreFocus) {
+        focusChallengeControl(
+          contractsBody.querySelector('#trw-return-review-btn')
+          || contractsBody.querySelector('#trw-pilot-review-claim')
+          || contractsPanel.querySelector('#trw-contract-select')
+          || contractsPanel.querySelector('#trw-contracts-close')
+        );
+      }
+    }
+    return true;
+  }
+
+  function requestStarterReturnReview({ mode = 'optional_batch', partUid = null, focusPanel = true } = {}) {
+    if (destroyed) return { ok: false, mutated: false, pendingReview: false };
+    const board = refreshChallengeBoardSnapshot();
+    const candidate = mode === 'single'
+      ? { mode: 'single', partUid: String(partUid || '') }
+      : { mode: 'optional_batch', partUid: null };
+    if (!isPendingStarterReturnValid(board, candidate)) {
+      openChallengeBoard(selectedContractId || board.activeContractId || null, {
+        focusPanel,
+        startConfirm: false,
+        startPilotConfirm: false,
+        startReturnConfirm: null
+      });
+      const closed = board.starterReturns?.blockReason === 'STARTER_RETURN_CLOSED';
+      const code = closed ? 'STARTER_RETURN_CLOSED' : 'NO_RETURNABLE_STARTER_PARTS';
+      setFeedback('warn', code, closed
+        ? 'Pre-C01 starter inventory return window is closed after C01 completion.'
+        : 'No eligible unused starter parts with verified acquisition cost are available to return.');
+      return { ok: false, mutated: false, pendingReview: false, code };
+    }
+
+    // Repeated review trigger (e.g. pressing Gamepad Y or clicking Next Step while pending review is ALREADY open)
+    // MUST NEVER confirm or mutate — keep explicit review open until deliberate Confirm activation.
+    if (
+      contractsBoardOpen
+      && pendingStarterReturn
+      && pendingStarterReturn.mode === candidate.mode
+      && pendingStarterReturn.partUid === candidate.partUid
+    ) {
+      setFeedback('info', 'CONFIRM_REQUIRED', 'Review pre-C01 starter inventory return above — press Confirm Return to execute, or Cancel.');
+      if (focusPanel) {
+        focusChallengeControl(contractsBody.querySelector('#trw-return-confirm-btn'));
+      }
+      return { ok: true, mutated: false, pendingReview: true, ...candidate };
+    }
+
+    openChallengeBoard(selectedContractId || board.activeContractId || null, {
+      focusPanel,
+      startConfirm: false,
+      startPilotConfirm: false,
+      startReturnConfirm: candidate
+    });
+    const sr = board.starterReturns;
+    const refundSummary = candidate.mode === 'single'
+      ? (() => {
+        const entry = sr.eligibleParts.find(p => p.uid === candidate.partUid);
+        return entry ? `${entry.name} (+${entry.verifiedCost.toLocaleString('en-US')} cr)` : 'unused starter part';
+      })()
+      : `${sr.optionalCount} unused optional spare${sr.optionalCount === 1 ? '' : 's'} (${sr.optionalRefundDisplay})`;
+    setFeedback('info', 'REVIEW_STARTER_RETURN', `Review returning ${refundSummary} at verified acquisition cost — press Confirm Return, or Cancel.`);
+    return { ok: true, mutated: false, pendingReview: true, ...candidate };
+  }
+
+  function confirmPendingStarterReturn(expectedNonce) {
+    if (destroyed || busy) return { ok: false, mutated: false, code: 'BUSY' };
+    if (!contractsBoardOpen || !pendingStarterReturn || expectedNonce !== pendingStarterReturnNonce) {
+      return { ok: false, mutated: false, code: 'CONFIRM_REQUIRED' };
+    }
+    const board = refreshChallengeBoardSnapshot();
+    const target = { ...pendingStarterReturn };
+    const stillValid = isPendingStarterReturnValid(board, target);
+    pendingStarterReturn = null;
+    pendingStarterReturnNonce++;
+    if (!stillValid) {
+      renderContractsPanel();
+      return { ok: false, mutated: false, code: 'NO_RETURNABLE_STARTER_PARTS' };
+    }
+    if (target.mode === 'single') {
+      return runAction(() => engine.returnStarterPart({ partUid: target.partUid }), 'state');
+    }
+    return runAction(() => engine.returnUnusedStarterParts({ optionalOnly: true }), 'state');
+  }
+
   function requestPilotClaimReview({ focusPanel = true } = {}) {
     if (destroyed) return { ok: false, mutated: false, pendingReview: false };
     const board = refreshChallengeBoardSnapshot();
@@ -2540,7 +2653,7 @@ export function mount(container, options = {}) {
     if (!po) return { ok: false, mutated: false, pendingReview: false, code: 'UNAVAILABLE' };
 
     if (!po.canClaimNow) {
-      openChallengeBoard(selectedContractId || board.activeContractId || null, { focusPanel, startConfirm: false, startPilotConfirm: false });
+      openChallengeBoard(selectedContractId || board.activeContractId || null, { focusPanel, startConfirm: false, startPilotConfirm: false, startReturnConfirm: null });
       return { ok: false, mutated: false, pendingReview: false, code: po.blockReason || 'NOT_ELIGIBLE' };
     }
 
@@ -2554,7 +2667,7 @@ export function mount(container, options = {}) {
       return { ok: true, mutated: false, pendingReview: true, objectiveId: po.id };
     }
 
-    openChallengeBoard(selectedContractId || board.activeContractId || null, { focusPanel, startConfirm: false, startPilotConfirm: true });
+    openChallengeBoard(selectedContractId || board.activeContractId || null, { focusPanel, startConfirm: false, startPilotConfirm: true, startReturnConfirm: null });
     setFeedback('info', 'REVIEW_PILOT_SIGNOFF', `Review Pilot Rack Sign-Off (${po.rewardDisplay}) — press Confirm Pilot Sign-Off to claim, or Cancel.`);
     return { ok: true, mutated: false, pendingReview: true, objectiveId: po.id };
   }
@@ -2584,7 +2697,7 @@ export function mount(container, options = {}) {
     if (!chosen) return { ok: false, mutated: false, pendingReview: false, code: 'UNKNOWN_CONTRACT_ID' };
 
     if (!chosen.actionSupport?.canClaimNow) {
-      openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: false });
+      openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: false, startPilotConfirm: false, startReturnConfirm: null });
       return { ok: false, mutated: false, pendingReview: false, contractId: chosen.contractId, code: chosen.blockReason || 'NOT_ELIGIBLE' };
     }
 
@@ -2598,7 +2711,7 @@ export function mount(container, options = {}) {
       return { ok: true, mutated: false, pendingReview: true, contractId: chosen.contractId };
     }
 
-    openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: true });
+    openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: true, startPilotConfirm: false, startReturnConfirm: null });
     setFeedback('info', 'REVIEW_CONTRACT', `Review ${chosen.contractId} (${chosen.rewardDisplay}) — press Confirm & Claim to submit, or Cancel.`);
     return { ok: true, mutated: false, pendingReview: true, contractId: chosen.contractId };
   }
@@ -2619,7 +2732,7 @@ export function mount(container, options = {}) {
     return runAction(() => engine.acceptContract({ contractId }), 'contract_updated');
   }
 
-  function openChallengeBoard(contractId = null, { focusPanel = true, startConfirm = false, startPilotConfirm = false } = {}) {
+  function openChallengeBoard(contractId = null, { focusPanel = true, startConfirm = false, startPilotConfirm = false, startReturnConfirm = null } = {}) {
     if (compareOpen) {
       compareOpen = false;
       renderComparePanel();
@@ -2641,19 +2754,24 @@ export function mount(container, options = {}) {
       || board.contracts[0]
       || null;
     selectedContractId = chosen ? chosen.contractId : null;
-    const armPilot = Boolean(startPilotConfirm && board.pilotObjective?.canClaimNow);
-    const armConfirm = Boolean(!armPilot && startConfirm && chosen?.actionSupport?.canClaimNow);
+    const armReturn = Boolean(startReturnConfirm && isPendingStarterReturnValid(board, startReturnConfirm));
+    const armPilot = Boolean(!armReturn && startPilotConfirm && board.pilotObjective?.canClaimNow);
+    const armConfirm = Boolean(!armReturn && !armPilot && startConfirm && chosen?.actionSupport?.canClaimNow);
     pendingClaimContractId = armConfirm ? chosen.contractId : null;
     pendingClaimNonce++;
     pendingPilotClaim = armPilot;
     pendingPilotNonce++;
+    pendingStarterReturn = armReturn ? { mode: startReturnConfirm.mode, partUid: startReturnConfirm.partUid || null } : null;
+    pendingStarterReturnNonce++;
     contractsBoardOpen = true;
     renderLeftPane();
     renderContractsPanel();
     if (focusPanel) {
-      const focusTarget = (armPilot ? contractsBody.querySelector('#trw-pilot-confirm-claim') : null)
+      const focusTarget = (armReturn ? contractsBody.querySelector('#trw-return-confirm-btn') : null)
+        || (armPilot ? contractsBody.querySelector('#trw-pilot-confirm-claim') : null)
         || (armConfirm ? contractsActions.querySelector('#trw-contract-confirm-claim') : null)
         || contractsBody.querySelector('#trw-pilot-review-claim')
+        || contractsBody.querySelector('#trw-return-review-btn')
         || contractsActions.querySelector('#trw-contract-review-claim')
         || contractsPanel.querySelector('#trw-contract-select')
         || contractsPanel.querySelector('#trw-contracts-close');
@@ -2669,6 +2787,8 @@ export function mount(container, options = {}) {
     pendingClaimNonce++;
     pendingPilotClaim = false;
     pendingPilotNonce++;
+    pendingStarterReturn = null;
+    pendingStarterReturnNonce++;
     renderLeftPane();
     renderContractsPanel();
     if (restoreFocus) {
@@ -2686,7 +2806,12 @@ export function mount(container, options = {}) {
     contractsToggleBtn.textContent = `Challenges (${sb.completedCount}/${sb.totalContracts})`;
     contractsToggleBtn.setAttribute('aria-expanded', String(contractsBoardOpen));
     contractsToggleBtn.classList.toggle('is-active', contractsBoardOpen);
-    contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0 || Boolean(board.pilotObjective?.eligible));
+    contractsToggleBtn.classList.toggle(
+      'has-ready',
+      sb.readyCount > 0
+      || Boolean(board.pilotObjective?.eligible)
+      || Boolean(board.starterBudget?.applies && board.starterBudget.belowReserve && board.starterReturns?.canReturnOptionalNow)
+    );
     contractsPanel.hidden = !contractsBoardOpen;
     if (!contractsBoardOpen) {
       gamepadCtrl?.syncFocusAfterRender();
@@ -2705,6 +2830,10 @@ export function mount(container, options = {}) {
     if (pendingPilotClaim && !board.pilotObjective?.canClaimNow) {
       pendingPilotClaim = false;
       pendingPilotNonce++;
+    }
+    if (pendingStarterReturn && !isPendingStarterReturnValid(board, pendingStarterReturn)) {
+      pendingStarterReturn = null;
+      pendingStarterReturnNonce++;
     }
 
     contractsHeadingEl.textContent = chosen
@@ -2863,6 +2992,82 @@ export function mount(container, options = {}) {
         el('p', { class: 'trw-contract-sum', id: 'trw-pilot-reason' }, po.reasonText),
         pilotGates,
         pilotActions
+      ));
+    }
+
+    // Pre-C01 Next-Rack Budget Reserve & Verified Acquisition Return (explicit two-step confirmation; zero unbounded mint)
+    const sr = board.starterReturns;
+    const sbud = board.starterBudget;
+    if ((sbud?.applies && (sbud.belowReserve || (sr && sr.eligibleCount > 0))) || pendingStarterReturn) {
+      const returnActions = el('div', { class: 'trw-pilot-actions', id: 'trw-return-actions' });
+      if (pendingStarterReturn && sr) {
+        const armedReturnNonce = pendingStarterReturnNonce;
+        const singleEntry = pendingStarterReturn.mode === 'single'
+          ? (sr.eligibleParts || []).find(p => p.uid === pendingStarterReturn.partUid) || null
+          : null;
+        const promptText = singleEntry
+          ? `Confirm returning unused ${singleEntry.name} (${singleEntry.uid}) at verified acquisition cost (+${singleEntry.verifiedCost.toLocaleString('en-US')} cr)?`
+          : `Confirm returning ${sr.optionalCount} unused optional starter spare${sr.optionalCount === 1 ? '' : 's'} at verified acquisition cost (${sr.optionalRefundDisplay})?`;
+        const confirmLabel = singleEntry
+          ? `Confirm Return (+${singleEntry.verifiedCost.toLocaleString('en-US')} cr)`
+          : `Confirm Return Spares (${sr.optionalRefundDisplay})`;
+        returnActions.append(
+          el('span', { class: 'trw-confirm-prompt', id: 'trw-return-confirm-prompt' }, promptText),
+          el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-primary',
+            id: 'trw-return-confirm-btn',
+            'aria-describedby': 'trw-return-confirm-prompt',
+            onKeydown: e => {
+              if (e.repeat) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            },
+            onClick: () => confirmPendingStarterReturn(armedReturnNonce)
+          }, confirmLabel),
+          el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-ghost',
+            id: 'trw-return-cancel-btn',
+            onClick: () => cancelPendingStarterReturn({
+              restoreFocus: true,
+              reasonMessage: 'Canceled pre-C01 starter inventory return — no parts or credits changed.'
+            })
+          }, 'Cancel')
+        );
+      } else if (sr?.canReturnOptionalNow) {
+        returnActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-primary',
+          id: 'trw-return-review-btn',
+          onClick: () => requestStarterReturnReview({ mode: 'optional_batch', focusPanel: true })
+        }, `Review Return ${sr.optionalCount} Optional Spare${sr.optionalCount === 1 ? '' : 's'} · ${sr.optionalRefundDisplay}`));
+      } else if (sr && sr.eligibleCount > 0) {
+        returnActions.append(el('span', { class: 'trw-compat-pill' }, `${sr.eligibleCount} unused part${sr.eligibleCount === 1 ? '' : 's'} eligible for verified return in Inventory (${sr.totalRefundDisplay})`));
+      }
+
+      const summaryLine = sbud?.belowReserve
+        ? `C01 next-rack reserve requires ${Number(sbud.minRemainingRequiredSpend || 0).toLocaleString('en-US')} cr remaining (available w/ pilot bonus: ${Number(sbud.availableRunway || 0).toLocaleString('en-US')} cr; short ${Number(sbud.shortfallCredits || 0).toLocaleString('en-US')} cr). Return unused procured starter parts at 100% verified acquisition cost before C01 (no loot, no minting).`
+        : `C01 next-rack reserve healthy (${Number(sbud?.discretionaryHeadroom || 0).toLocaleString('en-US')} cr discretionary headroom). Unused procured common starter parts remain 100% returnable at verified acquisition cost before C01.`;
+
+      contractsBody.append(el('section', {
+        class: `trw-pilot-card ${sbud?.belowReserve ? 'is-warn' : 'is-available'}`,
+        id: 'trw-starter-return-card',
+        'aria-label': 'Pre-C01 Budget Reserve & Verified Starter Inventory Return'
+      },
+        el('div', { class: 'trw-pilot-head' },
+          el('strong', { class: 'trw-pilot-title' }, 'Pre-C01 Budget Reserve & Verified Acquisition Return'),
+          el('div', { class: 'trw-contract-meta-row' },
+            el('span', { class: `trw-badge ${sbud?.belowReserve ? 'trw-badge-locked' : 'trw-badge-available'}`, id: 'trw-return-badge' },
+              sbud?.belowReserve ? `SHORT ${sbud.shortfallCredits.toLocaleString('en-US')} CR` : 'RESERVE OK'),
+            sr && sr.optionalCount > 0
+              ? el('span', { class: 'trw-pill trw-pill-reward' }, `${sr.optionalCount} spares · ${sr.optionalRefundDisplay}`)
+              : null
+          )
+        ),
+        el('p', { class: 'trw-contract-sum', id: 'trw-return-summary' }, summaryLine),
+        returnActions
       ));
     }
 
@@ -3140,6 +3345,7 @@ export function mount(container, options = {}) {
       canSetConnected: typeof engine.setClusterConnected === 'function',
       canCommitCluster: typeof engine.commitAssembly === 'function',
       canExpandCluster: typeof engine.expandCluster === 'function',
+      canRepairLegacy: typeof engine.repairLegacyCluster === 'function',
       canInstallRack: typeof engine.installPart === 'function',
       canRemoveRack: typeof engine.removePart === 'function',
       canNavigate: typeof engine.selectAssembly === 'function'
@@ -3158,6 +3364,7 @@ export function mount(container, options = {}) {
     if (pending.kind === 'interconnect_enable') return Boolean(ws.interconnectControl?.canEnable);
     if (pending.kind === 'interconnect_disable') return Boolean(ws.interconnectControl?.canDisable);
     if (pending.kind === 'commission') return Boolean(ws.commissionControl?.canCommission);
+    if (pending.kind === 'legacy_repair') return Boolean(ws.legacyRepairControl?.canDecommissionForRepair);
     if (pending.kind === 'expand') {
       return Boolean(
         pending.rackId
@@ -3177,7 +3384,8 @@ export function mount(container, options = {}) {
       renderClusterPanel();
       if (restoreFocus) {
         focusClusterControl(
-          clusterActions.querySelector('#trw-cluster-review-expand')
+          clusterActions.querySelector('#trw-cluster-review-legacy-repair')
+          || clusterActions.querySelector('#trw-cluster-review-expand')
           || clusterActions.querySelector('#trw-cluster-review-commission')
           || clusterActions.querySelector('#trw-cluster-review-link')
           || clusterPanel.querySelector('#trw-cluster-close')
@@ -3198,14 +3406,18 @@ export function mount(container, options = {}) {
       openClusterPanel({ focusPanel, pendingAction: null });
       const code = kind === 'commission'
         ? (ws.commissionControl.blockReason || 'NOT_ELIGIBLE')
-        : kind === 'expand'
-          ? (!ws.cluster.commissioned ? 'CLUSTER_NOT_COMMISSIONED' : 'NOT_ELIGIBLE')
-          : (ws.interconnectControl.blockReason || 'NOT_ELIGIBLE');
+        : kind === 'legacy_repair'
+          ? (!ws.cluster.commissioned ? 'CLUSTER_NOT_COMMISSIONED' : 'NO_LEGACY_INCOMPLETE_MEMBER')
+          : kind === 'expand'
+            ? (!ws.cluster.commissioned ? 'CLUSTER_NOT_COMMISSIONED' : 'NOT_ELIGIBLE')
+            : (ws.interconnectControl.blockReason || 'NOT_ELIGIBLE');
       const msg = kind === 'commission'
         ? (ws.commissionControl.blockMessage || 'Cluster is not ready to commission yet.')
-        : kind === 'expand'
-          ? 'No cluster-ready commissioned 42U rack is available to expand this cluster.'
-          : (ws.interconnectControl.blockMessage || 'Optical interconnect cannot be toggled right now.');
+        : kind === 'legacy_repair'
+          ? 'No legacy uncommissioned member server is locked inside this commissioned cluster.'
+          : kind === 'expand'
+            ? 'No cluster-ready commissioned 42U rack is available to expand this cluster.'
+            : (ws.interconnectControl.blockMessage || 'Optical interconnect cannot be toggled right now.');
       setFeedback('warn', code, msg);
       return { ok: false, mutated: false, pendingReview: false, clusterId: targetId, rackId: targetRackId, code };
     }
@@ -3226,13 +3438,16 @@ export function mount(container, options = {}) {
     }
 
     openClusterPanel({ focusPanel, pendingAction: candidate });
+    const legacyTarget = ws.legacyRepairControl?.members?.[0] || null;
     const desc = kind === 'commission'
       ? `Review commissioning ${targetId} (${ws.totals.rackCount} racks · ${ws.totals.computeDisplay}) — press Confirm to lock & score, or Cancel.`
-      : kind === 'expand'
-        ? `Review expanding ${targetId} with ${targetRackId} (${ws.totals.rackCount} → ${ws.totals.rackCount + 1} racks) — press Confirm to lock rack into cluster, or Cancel.`
-        : kind === 'interconnect_enable'
-          ? `Review enabling optical ToR interconnect on ${targetId} (${ws.totals.switchCount} switches) — press Confirm or Cancel.`
-          : `Review disabling optical ToR interconnect on ${targetId} — press Confirm or Cancel.`;
+      : kind === 'legacy_repair'
+        ? `Review opening reversible legacy maintenance on ${targetId} (${legacyTarget ? `${legacyTarget.serverId} in ${legacyTarget.rackId}` : 'incomplete legacy member'}) — preserves all IDs, claims & rewards; press Confirm or Cancel.`
+        : kind === 'expand'
+          ? `Review expanding ${targetId} with ${targetRackId} (${ws.totals.rackCount} → ${ws.totals.rackCount + 1} racks) — press Confirm to lock rack into cluster, or Cancel.`
+          : kind === 'interconnect_enable'
+            ? `Review enabling optical ToR interconnect on ${targetId} (${ws.totals.switchCount} switches) — press Confirm or Cancel.`
+            : `Review disabling optical ToR interconnect on ${targetId} — press Confirm or Cancel.`;
     setFeedback('info', 'REVIEW_CLUSTER_ACTION', desc);
     return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId, rackId: targetRackId };
   }
@@ -3264,6 +3479,13 @@ export function mount(container, options = {}) {
         return { ok: false, mutated: false, code: 'UNSUPPORTED' };
       }
       return runAction(() => engine.commitAssembly({ assemblyId: expectedClusterId }), 'assembly_committed');
+    }
+    if (expectedKind === 'legacy_repair') {
+      if (typeof engine.repairLegacyCluster !== 'function') {
+        renderClusterPanel();
+        return { ok: false, mutated: false, code: 'UNSUPPORTED' };
+      }
+      return runAction(() => engine.repairLegacyCluster({ clusterId: expectedClusterId }), 'state');
     }
     if (expectedKind === 'expand') {
       if (typeof engine.expandCluster !== 'function' || !rackToExpand) {
@@ -3308,6 +3530,8 @@ export function mount(container, options = {}) {
       pendingClaimNonce++;
       pendingPilotClaim = false;
       pendingPilotNonce++;
+      pendingStarterReturn = null;
+      pendingStarterReturnNonce++;
       renderContractsPanel();
     }
     const ws = refreshClusterWorkspaceSnapshot();
@@ -3319,6 +3543,7 @@ export function mount(container, options = {}) {
     renderClusterPanel();
     if (focusPanel) {
       const focusTarget = (pendingClusterAction ? clusterActions.querySelector('#trw-cluster-confirm-action') : null)
+        || clusterActions.querySelector('#trw-cluster-review-legacy-repair')
         || clusterActions.querySelector('#trw-cluster-review-expand')
         || clusterActions.querySelector('#trw-cluster-review-commission')
         || clusterActions.querySelector('#trw-cluster-review-link')
@@ -3344,7 +3569,7 @@ export function mount(container, options = {}) {
     const cl = ws.cluster;
     const tot = ws.totals;
     const isReadyAction = (!cl.commissioned && (ws.commissionControl.canCommission || ws.interconnectControl.canEnable))
-      || (cl.commissioned && Boolean(ws.expansionControl?.canExpand));
+      || (cl.commissioned && (Boolean(ws.expansionControl?.canExpand) || Boolean(ws.legacyRepairControl?.canDecommissionForRepair)));
     clusterToggleBtn.textContent = `Topology (${tot.rackCount}/${tot.minRacks})`;
     clusterToggleBtn.setAttribute('aria-expanded', String(clusterPanelOpen));
     clusterToggleBtn.classList.toggle('is-active', clusterPanelOpen);
@@ -3361,7 +3586,11 @@ export function mount(container, options = {}) {
     }
 
     const stateTag = cl.commissioned
-      ? (ws.expansionControl?.canExpand ? `COMMISSIONED · TIER ${cl.hallTier} · EXPANDABLE` : `COMMISSIONED · TIER ${cl.hallTier}`)
+      ? (ws.legacyRepairControl?.canDecommissionForRepair
+        ? `COMMISSIONED · TIER ${cl.hallTier} · LEGACY REPAIR`
+        : ws.expansionControl?.canExpand
+          ? `COMMISSIONED · TIER ${cl.hallTier} · EXPANDABLE`
+          : `COMMISSIONED · TIER ${cl.hallTier}`)
       : ws.commissionControl.canCommission
         ? 'READY TO COMMISSION'
         : 'BUILDING';
@@ -3611,6 +3840,8 @@ export function mount(container, options = {}) {
                 );
               } else if (act.type === 'review_expand_cluster') {
                 requestClusterActionReview('expand', act.clusterId, { rackId: act.rackId, focusPanel: true });
+              } else if (act.type === 'review_legacy_repair') {
+                requestClusterActionReview('legacy_repair', act.clusterId, { focusPanel: true });
               } else if (act.type === 'open_challenges') {
                 openChallengeBoard(act.contractId, { focusPanel: true });
               }
@@ -3751,7 +3982,7 @@ export function mount(container, options = {}) {
       )
     ));
 
-    // 7. Pinned Action Footer: Explicit Two-Step Review -> Confirm / Cancel for Interconnect, Commission & Expansion!
+    // 7. Pinned Action Footer: Explicit Two-Step Review -> Confirm / Cancel for Interconnect, Commission, Expansion & Legacy Repair!
     if (pendingClusterAction) {
       const armedNonce = pendingClusterNonce;
       const actKind = pendingClusterAction.kind;
@@ -3760,20 +3991,27 @@ export function mount(container, options = {}) {
       const expandRackInfo = actKind === 'expand'
         ? ws.rackPool.readyToSeat.find(r => r.rackId === actRackId) || null
         : null;
+      const legacyTarget = actKind === 'legacy_repair'
+        ? ws.legacyRepairControl?.members?.[0] || null
+        : null;
       const promptText = actKind === 'commission'
         ? `Confirm permanently commissioning ${actClusterId} (${ws.commissionControl.summaryText})? Locks cluster & member racks.`
-        : actKind === 'expand'
-          ? `Confirm permanently expanding ${actClusterId} with ${actRackId}${expandRackInfo ? ` (${expandRackInfo.serverCount} srv · +${expandRackInfo.computePts} pts)` : ''}? Locks ${actRackId} into ${actClusterId} (${tot.rackCount} → ${tot.rackCount + 1} racks) and updates Hall Tier.`
-          : actKind === 'interconnect_enable'
-            ? `Confirm enabling optical ToR interconnect on ${actClusterId} across ${tot.rackCount} racks (${tot.switchCount} ToR switches)?`
-            : `Confirm disabling optical ToR interconnect on ${actClusterId}? Commissioning requires optical interconnect.`;
+        : actKind === 'legacy_repair'
+          ? `Confirm opening reversible legacy maintenance on ${actClusterId} (${legacyTarget ? `${legacyTarget.serverId} in ${legacyTarget.rackId}` : 'uncommissioned member'})? Unlocks ${actClusterId} for legal unmount/finish/remount while preserving all IDs, claims, rewards & other racks.`
+          : actKind === 'expand'
+            ? `Confirm permanently expanding ${actClusterId} with ${actRackId}${expandRackInfo ? ` (${expandRackInfo.serverCount} srv · +${expandRackInfo.computePts} pts)` : ''}? Locks ${actRackId} into ${actClusterId} (${tot.rackCount} → ${tot.rackCount + 1} racks) and updates Hall Tier.`
+            : actKind === 'interconnect_enable'
+              ? `Confirm enabling optical ToR interconnect on ${actClusterId} across ${tot.rackCount} racks (${tot.switchCount} ToR switches)?`
+              : `Confirm disabling optical ToR interconnect on ${actClusterId}? Commissioning requires optical interconnect.`;
       const confirmLabel = actKind === 'commission'
         ? `Confirm & Commission ${actClusterId}`
-        : actKind === 'expand'
-          ? `Confirm Expand ${actClusterId} +${actRackId}`
-          : actKind === 'interconnect_enable'
-            ? `Confirm Enable Interconnect · ${actClusterId}`
-            : `Confirm Disable Interconnect · ${actClusterId}`;
+        : actKind === 'legacy_repair'
+          ? `Confirm Unlock ${actClusterId} for Legacy Repair`
+          : actKind === 'expand'
+            ? `Confirm Expand ${actClusterId} +${actRackId}`
+            : actKind === 'interconnect_enable'
+              ? `Confirm Enable Interconnect · ${actClusterId}`
+              : `Confirm Disable Interconnect · ${actClusterId}`;
 
       clusterActions.append(
         el('span', { class: 'trw-confirm-prompt', id: 'trw-cluster-confirm-prompt' }, promptText),
@@ -3801,7 +4039,7 @@ export function mount(container, options = {}) {
           id: 'trw-cluster-cancel-action',
           onClick: () => cancelPendingClusterAction({
             restoreFocus: true,
-            reasonMessage: `Canceled ${actClusterId} review — no cluster link, expansion, or commission state changed.`
+            reasonMessage: `Canceled ${actClusterId} review — no cluster link, expansion, maintenance, or commission state changed.`
           })
         }, 'Cancel')
       );
@@ -3900,6 +4138,16 @@ export function mount(container, options = {}) {
           id: 'trw-cluster-commission-disabled',
           disabled: true
         }, cc.mode === 'unavailable' ? 'Commission Read-Only' : `Commission Locked (${cc.blockReason || 'NO_CLUSTER'})`));
+      }
+
+      if (ws.legacyRepairControl?.canDecommissionForRepair) {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-accent',
+          id: 'trw-cluster-review-legacy-repair',
+          dataset: { reviewLegacyRepair: cl.id },
+          onClick: () => requestClusterActionReview('legacy_repair', cl.id, { focusPanel: true })
+        }, `Review Legacy Repair · ${cl.id}`));
       }
 
       clusterActions.append(el('button', {
@@ -4029,6 +4277,16 @@ export function mount(container, options = {}) {
           onClick: () => openInspector(rec.key)
         }, 'Inspect');
 
+        const returnBtn = (item.returnableCount > 0 && Array.isArray(item.returnableUids) && item.returnableUids.length > 0 && typeof engine.returnStarterPart === 'function')
+          ? el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-ghost',
+            dataset: { returnPartUid: item.returnableUids[0], returnPartId: item.partId },
+            'aria-label': `Review returning unused ${item.name} at verified acquisition cost (+${Number(item.returnRefundEach || 0).toLocaleString('en-US')} cr)`,
+            onClick: () => requestStarterReturnReview({ mode: 'single', partUid: item.returnableUids[0], focusPanel: true })
+          }, `Return · +${Number(item.returnRefundEach || 0).toLocaleString('en-US')} cr`)
+          : null;
+
         const card = el('article', {
           class: `trw-card ${isPicked ? 'is-selected' : ''} ${isInspected ? 'is-inspected' : ''}`,
           dataset: { partId: item.partId, slotKind: item.slotKind, recordKey: rec.key },
@@ -4049,7 +4307,7 @@ export function mount(container, options = {}) {
             asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : el('span', { class: 'trw-warn-tag' }, 'Unmapped GLB')
           ),
           specs.length ? el('div', { class: 'trw-specs' }, specs) : null,
-          el('div', { class: 'trw-card-actions' }, installBtn, inspectBtn)
+          el('div', { class: 'trw-card-actions' }, installBtn, inspectBtn, returnBtn)
         );
         leftList.append(card);
       }
@@ -4067,6 +4325,28 @@ export function mount(container, options = {}) {
       });
       lastFilteredCount = skus.length;
       filterCountEl.textContent = `${skus.length}/${allCat.length}`;
+      const sbud = state?.starterBudget;
+      const sret = state?.starterReturns;
+      if (sbud?.applies) {
+        const bannerText = sbud.belowReserve
+          ? `C01 Next-Rack Reserve Warning: need ${Number(sbud.minRemainingRequiredSpend || 0).toLocaleString('en-US')} cr remaining (${Number(sbud.shortfallCredits || 0).toLocaleString('en-US')} cr short even with Pilot Sign-Off). Optional spares are 100% returnable before C01.`
+          : `C01 Next-Rack Budget Reserve: ${Number(sbud.minRemainingRequiredSpend || 0).toLocaleString('en-US')} cr reserved for core 2-rack C01 build · ${Number(sbud.discretionaryHeadroom || 0).toLocaleString('en-US')} cr discretionary headroom.`;
+        leftList.append(el('div', {
+          class: `trw-budget-banner ${sbud.belowReserve ? 'is-warn' : ''}`,
+          id: 'trw-starter-budget-banner',
+          role: 'status'
+        },
+          el('span', {}, bannerText),
+          (sbud.belowReserve && sret?.optionalCount > 0 && typeof engine.returnUnusedStarterParts === 'function')
+            ? el('button', {
+              type: 'button',
+              class: 'trw-btn trw-btn-chip trw-btn-primary',
+              id: 'trw-budget-review-return',
+              onClick: () => requestStarterReturnReview({ mode: 'optional_batch', focusPanel: true })
+            }, `Review Return Spares (+${sret.optionalRefund.toLocaleString('en-US')} cr)`)
+            : null
+        ));
+      }
       if (!skus.length) {
         leftList.append(el('p', { class: 'trw-empty' }, allCat.length
           ? 'No catalog parts match the active search/filter criteria.'
@@ -4088,6 +4368,13 @@ export function mount(container, options = {}) {
             : rec.compat.status === 'stage_mismatch'
               ? rec.compat.requiredStageLabel
               : 'Restricted');
+        const reserveWarnPill = sku.exceedsStarterReserve
+          ? el('span', {
+            class: 'trw-compat-pill trw-tone-warn',
+            dataset: { reserveWarn: sku.skuId },
+            title: sku.reserveWarning || 'Exceeds C01 next-rack budget reserve.'
+          }, 'Reserve Warning')
+          : null;
         const orderBtn = el('button', {
           type: 'button',
           class: 'trw-btn trw-btn-primary',
@@ -4116,6 +4403,7 @@ export function mount(container, options = {}) {
           el('div', { class: 'trw-card-meta' },
             el('span', {}, `${sku.category} · ${sku.slotKind}${rec.ownedQty > 0 ? ` · Owned ×${rec.ownedQty}` : ''}`),
             compatTag,
+            reserveWarnPill,
             asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : null
           ),
           benefitText ? el('p', { class: 'trw-benefit-line' }, benefitText) : null,
@@ -4299,6 +4587,11 @@ export function mount(container, options = {}) {
       // MUST route through the explicit two-step Challenge Board review confirmation.
       return requestPilotClaimReview({ focusPanel: true });
     }
+    if (action.type === 'return_starter_spares') {
+      // Every pre-C01 starter inventory return path (including mission-bar CTA and Gamepad Y shortcut)
+      // MUST route through the explicit two-step Challenge Board review confirmation.
+      return requestStarterReturnReview({ mode: 'optional_batch', focusPanel: true });
+    }
     if (action.type === 'accept_contract') {
       // Every contract claim path (including mission-bar CTA and Gamepad Y shortcut)
       // MUST route through the explicit two-step Challenge Board review confirmation.
@@ -4362,9 +4655,11 @@ export function mount(container, options = {}) {
         ? `Review & Claim ${ns.action.contractId}`
         : ns.action?.type === 'claim_pilot_objective'
           ? 'Review Pilot Sign-Off'
-          : ns.action?.type === 'commit' && isClusterAssemblyId(ns.action.assemblyId)
-            ? 'Review & Commission'
-            : ns.ctaLabel;
+          : ns.action?.type === 'return_starter_spares'
+            ? 'Review Return Spares'
+            : ns.action?.type === 'commit' && isClusterAssemblyId(ns.action.assemblyId)
+              ? 'Review & Commission'
+              : ns.ctaLabel;
       nextStepBtn.disabled = !ns.action;
     } else {
       nextStepBtn.hidden = true;
@@ -4382,7 +4677,12 @@ export function mount(container, options = {}) {
       contractsToggleBtn.textContent = `Challenges (${sb.completedCount}/${sb.totalContracts})`;
       contractsToggleBtn.setAttribute('aria-expanded', String(contractsBoardOpen));
       contractsToggleBtn.classList.toggle('is-active', contractsBoardOpen);
-      contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0 || Boolean(lastChallengeBoard?.pilotObjective?.eligible));
+      contractsToggleBtn.classList.toggle(
+        'has-ready',
+        sb.readyCount > 0
+        || Boolean(lastChallengeBoard?.pilotObjective?.eligible)
+        || Boolean(lastChallengeBoard?.starterBudget?.applies && lastChallengeBoard.starterBudget.belowReserve && lastChallengeBoard.starterReturns?.canReturnOptionalNow)
+      );
     }
   }
 
@@ -4398,6 +4698,8 @@ export function mount(container, options = {}) {
       pendingClaimNonce++;
       pendingPilotClaim = false;
       pendingPilotNonce++;
+      pendingStarterReturn = null;
+      pendingStarterReturnNonce++;
       contractsPanel.hidden = true;
       contractsToggleBtn.setAttribute('aria-expanded', 'false');
       contractsToggleBtn.classList.remove('is-active');
@@ -4773,6 +5075,10 @@ export function mount(container, options = {}) {
         pendingPilotClaim = false;
         pendingPilotNonce++;
       }
+      if (pendingStarterReturn) {
+        pendingStarterReturn = null;
+        pendingStarterReturnNonce++;
+      }
       if (ev?.payload?.message) {
         setFeedback('ok', (ev.type || 'EVENT').toUpperCase(), ev.payload.message);
       }
@@ -4786,6 +5092,13 @@ export function mount(container, options = {}) {
 
   function handleEscape() {
     if (destroyed) return false;
+    if (contractsBoardOpen && pendingStarterReturn) {
+      cancelPendingStarterReturn({
+        restoreFocus: true,
+        reasonMessage: 'Canceled pre-C01 starter inventory return — no parts or credits changed.'
+      });
+      return true;
+    }
     if (contractsBoardOpen && pendingPilotClaim) {
       cancelPendingPilotClaim({
         restoreFocus: true,
@@ -4808,7 +5121,7 @@ export function mount(container, options = {}) {
       const cid = pendingClusterAction.clusterId;
       cancelPendingClusterAction({
         restoreFocus: true,
-        reasonMessage: `Canceled ${cid} review — no cluster link or commission state changed.`
+        reasonMessage: `Canceled ${cid} review — no cluster link, expansion, maintenance, or commission state changed.`
       });
       return true;
     }
@@ -4884,10 +5197,11 @@ export function mount(container, options = {}) {
     onHintsChange: renderGamepadHints,
     onConnectionChange({ connected, family }) {
       if (destroyed) return;
+      const canceledReturn = cancelPendingStarterReturn({ restoreFocus: false, rerender: true });
       const canceledPilot = cancelPendingPilotClaim({ restoreFocus: false, rerender: true });
       const canceledClaim = cancelPendingContractClaim({ restoreFocus: false, rerender: true });
       const canceledCluster = cancelPendingClusterAction({ restoreFocus: false, rerender: true });
-      const canceledPending = canceledPilot || canceledClaim || canceledCluster;
+      const canceledPending = canceledReturn || canceledPilot || canceledClaim || canceledCluster;
       if (connected) {
         setFeedback('info', 'GAMEPAD_READY', canceledPending
           ? `${family === 'ps' ? 'PlayStation' : 'Standard'} controller connected — pending confirmation canceled safely; review again to confirm.`
@@ -4929,6 +5243,7 @@ export function mount(container, options = {}) {
       selectedContractId,
       pendingClaimContractId,
       pendingPilotClaim,
+      pendingStarterReturn: pendingStarterReturn ? { ...pendingStarterReturn } : null,
       filteredCount: lastFilteredContractsCount,
       filter: { tier: contractFilterTier, status: contractFilterStatus, query: searchQuery },
       board: lastChallengeBoard

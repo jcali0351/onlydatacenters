@@ -715,3 +715,360 @@ export function claimPilotRackSignoff(ext, catalog) {
   };
 }
 
+// =============================================================================
+// GAME-TECH-RACE-011B (HOLD-2 Fix): Legacy Incomplete Locked Cluster Member Repair
+// =============================================================================
+// Pre-011B live saves could legitimately commission a cluster containing a rack with an
+// uncommissioned/incomplete mounted server (e.g. an empty 4U chassis alongside 3 complete servers).
+// Normal commissioned clusters (where every mounted server is commissioned) stay 100% locked;
+// ONLY clusters containing a legacy uncommissioned mounted server qualify for opt-in reversible
+// maintenance decommission (preserving all IDs, racks, servers, claimed_drops, and rewards;
+// zero free parts; zero hot-edit loophole).
+export function findLegacyUncommissionedMembers(ext, catalog, clusterId = null) {
+  const out = [];
+  const clusters = clusterId
+    ? (ext?.clusters?.[clusterId] ? [ext.clusters[clusterId]] : [])
+    : Object.values(ext?.clusters || {});
+  for (const cl of clusters) {
+    if (!cl || !Array.isArray(cl.rack_ids)) continue;
+    for (const rid of cl.rack_ids) {
+      const rack = ext?.racks?.[rid];
+      if (!rack || !Array.isArray(rack.placements)) continue;
+      for (const p of rack.placements) {
+        if (p?.kind !== 'server') continue;
+        const srv = ext?.servers?.[p.ref_id];
+        if (!srv || srv.commissioned) continue;
+        let computePts = 0;
+        for (const c of (srv.installed || [])) {
+          const def = catalog?.items?.find((i) => i.id === c.item_id);
+          const mult = catalog?.rarities?.[c.rarity]?.stat_mult ?? 1.0;
+          computePts += Math.round((def?.compute_pts || 0) * mult);
+        }
+        const uNum = Number(p.u_start) || 3;
+        out.push({
+          clusterId: cl.id,
+          clusterCommissioned: Boolean(cl.commissioned),
+          rackId: rack.id,
+          rackCommissioned: Boolean(rack.commissioned),
+          serverId: srv.id,
+          uStart: uNum,
+          slotId: `u${String(uNum).padStart(2, '0')}`,
+          installedCount: Array.isArray(srv.installed) ? srv.installed.length : 0,
+          computePts,
+          commissioned: false,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+export function decommissionLegacyClusterForRepair(ext, catalog, clusterId) {
+  const cluster = ext?.clusters?.[clusterId];
+  if (!cluster) throw new Error(`CLUSTER_NOT_FOUND: ${clusterId}`);
+  if (!cluster.commissioned) {
+    throw new Error(`CLUSTER_NOT_COMMISSIONED: ${clusterId} is already open for staging/repair`);
+  }
+  const legacyMembers = findLegacyUncommissionedMembers(ext, catalog, clusterId);
+  if (!legacyMembers.length) {
+    throw new Error(`NO_LEGACY_INCOMPLETE_MEMBER: ${clusterId} has no legacy uncommissioned servers; commissioned clusters remain locked`);
+  }
+  // Mutate ONLY after all eligibility validations pass.
+  // Preserves cluster.id, rack_ids, connected, hall_tier, score, claimed_drops, credits, inventory,
+  // and all rack/server placements verbatim. Fully reversible via commissionFirstCluster() if aborted
+  // before unmounting, or allows legal unmount -> buy/install/commission -> remount -> re-commission.
+  cluster.commissioned = false;
+  emitEvent(ext, 'LEGACY_CLUSTER_REPAIR_OPENED', {
+    cluster_id: clusterId,
+    legacy_members: legacyMembers.map((m) => ({ rack_id: m.rackId, server_id: m.serverId, slot_id: m.slotId })),
+  });
+  return {
+    clusterId,
+    legacyMembers,
+    rackIds: [...cluster.rack_ids],
+  };
+}
+
+// =============================================================================
+// GAME-TECH-RACE-011B (HOLD-2 Fix): Pre-C01 Unused Starter Inventory Return
+// (Verified Acquisition Cost Only) & Next-Rack C01 Budget Reserve Calculator
+// =============================================================================
+export const OPTIONAL_STARTER_ITEM_TYPES = Object.freeze(['dimm', 'ssd', 'nic', 'rails']);
+
+function hasAnyEngineeringContractClaimed(ext) {
+  const drops = Array.isArray(ext?.claimed_drops) ? ext.claimed_drops : [];
+  return drops.some((k) => typeof k === 'string' && (k === PILOT_RACK_SIGNOFF.superseding_claim_key || /^contract_c\d{2}_/.test(k)));
+}
+
+function getVerifiedProcurementCost(ext, catalog, part) {
+  if (!part || typeof part.uid !== 'string' || !part.uid) return { ok: false, code: 'PART_NOT_FOUND', cost: 0 };
+  const def = catalog?.items?.find((i) => i.id === part.item_id);
+  if (!def) return { ok: false, code: 'UNKNOWN_ITEM_ID', cost: 0 };
+  if (part.rarity !== 'common') {
+    return { ok: false, code: 'PART_NOT_STARTER_COMMON', cost: 0 };
+  }
+  if (part.durability !== def.base_durability) {
+    return { ok: false, code: 'PART_NOT_UNUSED', cost: 0 };
+  }
+  const events = Array.isArray(ext?.events_log) ? ext.events_log : [];
+  if (events.some((e) => e && e.type === 'LOOT_DROPPED' && e.uid === part.uid)) {
+    return { ok: false, code: 'LOOT_NOT_RETURNABLE', cost: 0 };
+  }
+  if (events.some((e) => e && e.type === 'PART_RETURNED' && e.uid === part.uid)) {
+    return { ok: false, code: 'DUPLICATE_RETURN', cost: 0 };
+  }
+  const procureEvt = events.find(
+    (e) => e && e.type === 'PART_PROCURED' && e.uid === part.uid && typeof e.cost === 'number' && Number.isInteger(e.cost) && e.cost > 0
+  );
+  if (!procureEvt) {
+    return { ok: false, code: 'UNVERIFIED_ACQUISITION_COST', cost: 0 };
+  }
+  const catalogCommonCost = Math.round(def.base_cost * (catalog?.rarities?.common?.cost_mult ?? 1));
+  const verifiedCost = Math.min(procureEvt.cost, catalogCommonCost);
+  if (verifiedCost <= 0) {
+    return { ok: false, code: 'UNVERIFIED_ACQUISITION_COST', cost: 0 };
+  }
+  return { ok: true, code: null, cost: verifiedCost, def };
+}
+
+export function evaluateStarterInventoryReturns(ext, catalog) {
+  if (hasAnyEngineeringContractClaimed(ext)) {
+    return {
+      available: false,
+      blockReason: 'STARTER_RETURN_CLOSED',
+      reasonText: 'Pre-C01 vendor return window closes once C01 is completed; standard salvage applies.',
+      eligibleParts: [],
+      optionalParts: [],
+      eligibleCount: 0,
+      optionalCount: 0,
+      totalRefund: 0,
+      optionalRefund: 0,
+    };
+  }
+  const eligibleParts = [];
+  const optionalParts = [];
+  let totalRefund = 0;
+  let optionalRefund = 0;
+
+  for (const part of (ext?.inventory || [])) {
+    const check = getVerifiedProcurementCost(ext, catalog, part);
+    if (!check.ok) continue;
+    const isOptional = OPTIONAL_STARTER_ITEM_TYPES.includes(check.def.type) || check.def.id === 'cpu_legacy_s1';
+    const entry = {
+      uid: part.uid,
+      itemId: part.item_id,
+      name: check.def.name,
+      type: check.def.type,
+      verifiedCost: check.cost,
+      isOptional,
+    };
+    eligibleParts.push(entry);
+    totalRefund += check.cost;
+    if (isOptional) {
+      optionalParts.push(entry);
+      optionalRefund += check.cost;
+    }
+  }
+
+  return {
+    available: eligibleParts.length > 0,
+    blockReason: eligibleParts.length > 0 ? null : 'NO_RETURNABLE_STARTER_PARTS',
+    reasonText: optionalParts.length > 0
+      ? `${optionalParts.length} unused optional starter part${optionalParts.length === 1 ? '' : 's'} eligible for 100% pre-C01 verified-cost return (+${optionalRefund.toLocaleString('en-US')} cr).`
+      : eligibleParts.length > 0
+        ? `${eligibleParts.length} unused starter part${eligibleParts.length === 1 ? '' : 's'} eligible for 100% pre-C01 verified-cost return (+${totalRefund.toLocaleString('en-US')} cr).`
+        : 'No unused procured starter inventory available to return.',
+    eligibleParts,
+    optionalParts,
+    eligibleCount: eligibleParts.length,
+    optionalCount: optionalParts.length,
+    totalRefund,
+    optionalRefund,
+  };
+}
+
+export function returnStarterPart(ext, catalog, partUid) {
+  if (hasAnyEngineeringContractClaimed(ext)) {
+    throw new Error('STARTER_RETURN_CLOSED: Pre-C01 vendor return is closed after completing C01');
+  }
+  const idx = (ext?.inventory || []).findIndex((p) => p && p.uid === partUid);
+  if (idx === -1) throw new Error(`PART_NOT_FOUND: ${partUid}`);
+  const part = ext.inventory[idx];
+  const check = getVerifiedProcurementCost(ext, catalog, part);
+  if (!check.ok) {
+    throw new Error(`${check.code}: part ${partUid} is not eligible for pre-C01 verified-cost return`);
+  }
+  // Mutate ONLY after every validation passes
+  ext.inventory.splice(idx, 1);
+  ext.credits += check.cost;
+  emitEvent(ext, 'PART_RETURNED', {
+    asset_id: check.def.asset_id,
+    uid: part.uid,
+    item_id: part.item_id,
+    refund: check.cost,
+  });
+  return {
+    uid: part.uid,
+    itemId: part.item_id,
+    refund: check.cost,
+    balanceAfter: ext.credits,
+  };
+}
+
+export function returnUnusedStarterParts(ext, catalog, { optionalOnly = true } = {}) {
+  const ev = evaluateStarterInventoryReturns(ext, catalog);
+  if (ev.blockReason === 'STARTER_RETURN_CLOSED') {
+    throw new Error('STARTER_RETURN_CLOSED: Pre-C01 vendor return is closed after completing C01');
+  }
+  const targets = optionalOnly ? ev.optionalParts : ev.eligibleParts;
+  if (!targets.length) {
+    throw new Error('NO_RETURNABLE_STARTER_PARTS: No eligible unused procured starter parts in inventory');
+  }
+  const uidSet = new Set(targets.map((t) => t.uid));
+  const costByUid = new Map(targets.map((t) => [t.uid, t]));
+  const returnedUids = [];
+  let totalRefund = 0;
+
+  // Mutate ONLY after full set is validated above
+  const remaining = [];
+  for (const part of ext.inventory) {
+    if (uidSet.has(part.uid)) {
+      const info = costByUid.get(part.uid);
+      const def = getItemDef(catalog, part.item_id);
+      totalRefund += info.verifiedCost;
+      returnedUids.push(part.uid);
+      emitEvent(ext, 'PART_RETURNED', {
+        asset_id: def.asset_id,
+        uid: part.uid,
+        item_id: part.item_id,
+        refund: info.verifiedCost,
+      });
+    } else {
+      remaining.push(part);
+    }
+  }
+  ext.inventory = remaining;
+  ext.credits += totalRefund;
+  emitEvent(ext, 'STARTER_INVENTORY_RETURNED', {
+    optional_only: Boolean(optionalOnly),
+    returned_count: returnedUids.length,
+    total_refund: totalRefund,
+  });
+  return {
+    optionalOnly: Boolean(optionalOnly),
+    returnedCount: returnedUids.length,
+    totalRefund,
+    returnedUids,
+    balanceAfter: ext.credits,
+  };
+}
+
+export function computePreC01BudgetReserve(ext, catalog) {
+  if (hasAnyEngineeringContractClaimed(ext)) {
+    return {
+      applies: false,
+      credits: Number(ext?.credits) || 0,
+      pilotRunwayCredits: 0,
+      availableRunway: Number(ext?.credits) || 0,
+      minRemainingRequiredSpend: 0,
+      discretionaryHeadroom: Number(ext?.credits) || 0,
+      belowReserve: false,
+      shortfallCredits: 0,
+      optionalReturnableRefund: 0,
+      recoverableWithReturns: true,
+    };
+  }
+
+  const priceOf = (id) => {
+    const def = catalog?.items?.find((i) => i.id === id);
+    return def ? Math.round(def.base_cost * (catalog?.rarities?.common?.cost_mult ?? 1)) : 0;
+  };
+  const req = catalog?.first_cluster_requirements || { min_racks: 2, min_servers_per_rack: 2, min_switches_per_rack: 1, min_pdus_per_rack: 1 };
+  const targetRacks = Number(req.min_racks) || 2;
+  const targetServers = targetRacks * (Number(req.min_servers_per_rack) || 2);
+
+  // Count required parts still missing across the target 2 racks / 4 servers
+  const need = { chassis: 0, cpu: 0, gpu: 0, psu: 0, cooling: 0, rack_frame: 0, pdu: 0, switch: 0 };
+  const servers = Object.values(ext?.servers || {});
+  const countedServers = servers.slice(0, targetServers);
+  for (const srv of countedServers) {
+    if (srv.commissioned) continue;
+    const installed = Array.isArray(srv.installed) ? srv.installed : [];
+    const hasType = (t) => installed.some((c) => c.slot_type === t);
+    if (!hasType('cpu')) need.cpu++;
+    if (!hasType('gpu')) need.gpu++;
+    if (!hasType('psu')) need.psu++;
+    if (!hasType('cooling')) need.cooling++;
+  }
+  const missingServers = Math.max(0, targetServers - countedServers.length);
+  need.chassis += missingServers;
+  need.cpu += missingServers;
+  need.gpu += missingServers;
+  need.psu += missingServers;
+  need.cooling += missingServers;
+
+  const racks = Object.values(ext?.racks || {});
+  const countedRacks = racks.slice(0, targetRacks);
+  for (const rk of countedRacks) {
+    const pls = Array.isArray(rk.placements) ? rk.placements : [];
+    if (!pls.some((p) => p.kind === 'pdu')) need.pdu++;
+    if (!pls.some((p) => p.kind === 'switch')) need.switch++;
+  }
+  const missingRacks = Math.max(0, targetRacks - countedRacks.length);
+  need.rack_frame += missingRacks;
+  need.pdu += missingRacks;
+  need.switch += missingRacks;
+
+  // Subtract compatible required parts already owned in ext.inventory
+  const owned = { chassis: 0, cpu: 0, gpu: 0, psu: 0, cooling: 0, rack_frame: 0, pdu: 0, switch: 0 };
+  for (const p of (ext?.inventory || [])) {
+    const def = catalog?.items?.find((i) => i.id === p.item_id);
+    if (!def) continue;
+    if (def.type === 'cpu' && (!def.socket_compat || !def.socket_compat.includes('sim_s4'))) continue;
+    if (def.type in owned) owned[def.type]++;
+  }
+  const net = {
+    chassis: Math.max(0, need.chassis - owned.chassis),
+    cpu: Math.max(0, need.cpu - owned.cpu),
+    gpu: Math.max(0, need.gpu - owned.gpu),
+    psu: Math.max(0, need.psu - owned.psu),
+    cooling: Math.max(0, need.cooling - owned.cooling),
+    rack_frame: Math.max(0, need.rack_frame - owned.rack_frame),
+    pdu: Math.max(0, need.pdu - owned.pdu),
+    switch: Math.max(0, need.switch - owned.switch),
+  };
+
+  const minRemainingRequiredSpend =
+    net.chassis * priceOf('chassis_4u_gpu') +
+    net.cpu * priceOf('cpu_nexus_x8') +
+    net.gpu * priceOf('gpu_tensor_a4') +
+    net.psu * priceOf('psu_plat_2400') +
+    net.cooling * priceOf('cool_manifold_1800') +
+    net.rack_frame * priceOf('rack_42u_frame') +
+    net.pdu * priceOf('pdu_zero_u_20kw') +
+    net.switch * priceOf('switch_tor_1u');
+
+  const pilotEval = evaluatePilotRackSignoff(ext, catalog);
+  const pilotRunwayCredits = (!pilotEval.claimed && !pilotEval.superseded) ? PILOT_RACK_SIGNOFF.credits : 0;
+  const credits = Number(ext?.credits) || 0;
+  const availableRunway = credits + pilotRunwayCredits;
+  const discretionaryHeadroom = availableRunway - minRemainingRequiredSpend;
+  const returnsEval = evaluateStarterInventoryReturns(ext, catalog);
+  const shortfallCredits = Math.max(0, -discretionaryHeadroom);
+
+  return {
+    applies: true,
+    credits,
+    pilotRunwayCredits,
+    availableRunway,
+    minRemainingRequiredSpend,
+    discretionaryHeadroom,
+    belowReserve: discretionaryHeadroom < 0,
+    shortfallCredits,
+    optionalReturnableRefund: returnsEval.optionalRefund,
+    totalReturnableRefund: returnsEval.totalRefund,
+    recoverableWithReturns: discretionaryHeadroom + returnsEval.totalRefund >= 0,
+  };
+}
+
+

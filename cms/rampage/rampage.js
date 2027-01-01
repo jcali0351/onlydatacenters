@@ -782,8 +782,8 @@ let gi2=0,cool=0;const hand=new THREE.Group();cam.add(hand);
 // each number of lights in the picture, so every material needed a second shader the first time it was drawn with the hand showing: a
 // stall at the start of a game on foot whenever the menu had not yet drawn it that way (a slow line, layers that came on late). A dark
 // light stands in for the flash light while the hand is hidden, so the number never changes and the shader the menu builds is the one a
-// game uses. Not on touch, which is left as it was until it can be measured on a device.
-const spare=TOUCH?null:new THREE.PointLight(0,0,1);if(spare){scene.add(spare);scene.onBeforeRender=()=>{spare.visible=!hand.visible}}
+// game uses. Not on touch, which is left as it was until it can be measured on a phone: there ?steady=1 asks for it. ?steady=0 keeps it off anywhere.
+const STEADY=/[?&]steady=1\b/.test(location.search)||!TOUCH&&!/[?&]steady=0\b/.test(location.search),spare=STEADY?new THREE.PointLight(0,0,1):null;if(spare){scene.add(spare);scene.onBeforeRender=()=>{spare.visible=!hand.visible}}
 let smawMesh=null;const rockets=[],tracers=[];const tracerMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.018,.018,1),new THREE.MeshBasicMaterial({color:0xffe0a0,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}),60);tracerMesh.frustumCulled=false;tracerMesh.count=0;scene.add(tracerMesh);
 const rocketMesh=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.09,.4,4,8).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x4b5258,emissive:0xff5a10,emissiveIntensity:.8}),20);rocketMesh.frustumCulled=false;rocketMesh.count=0;scene.add(rocketMesh);
 function trace(a,b,t=.07){tracers.push({a:a.clone(),b:b.clone(),t})}

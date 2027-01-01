@@ -1,0 +1,280 @@
+{
+ "companion-tang-lod2": {
+  "clips": {
+   "Greet": {
+    "lowest": 0.003,
+    "highestLowest": 0.003,
+    "loopGap": 0,
+    "worstStretch": 0.039,
+    "edgesOver5cm": 0,
+    "edges": 2400,
+    "widest": 1.04
+   },
+   "Idle": {
+    "lowest": 0.003,
+    "highestLowest": 0.003,
+    "loopGap": 0.0001,
+    "worstStretch": 0.017,
+    "edgesOver5cm": 0,
+    "edges": 2400,
+    "widest": 0.85
+   },
+   "TurnLeft": {
+    "lowest": 0.0022,
+    "highestLowest": 0.0032,
+    "loopGap": 0.4704,
+    "worstStretch": 0.046,
+    "edgesOver5cm": 0,
+    "edges": 2400,
+    "widest": 0.83
+   },
+   "TurnRight": {
+    "lowest": 0.0023,
+    "highestLowest": 0.0032,
+    "loopGap": 0.4704,
+    "worstStretch": 0.041,
+    "edgesOver5cm": 0,
+    "edges": 2400,
+    "widest": 0.83
+   },
+   "Walk": {
+    "lowest": 0.0004,
+    "highestLowest": 0.009,
+    "loopGap": 0.0013,
+    "worstStretch": 0.094,
+    "edgesOver5cm": 11,
+    "edges": 2400,
+    "widest": 0.85
+   }
+  },
+  "bones": [
+   "Root",
+   "Hips",
+   "SashA",
+   "SashB",
+   "Spine",
+   "Chest",
+   "ClavL",
+   "ArmL",
+   "ForeL",
+   "HandL",
+   "ClavR",
+   "ArmR",
+   "ForeR",
+   "HandR",
+   "Neck",
+   "Head",
+   "UpLegL",
+   "LegL",
+   "FootL",
+   "ToeL",
+   "UpLegR",
+   "LegR",
+   "FootR",
+   "ToeR"
+  ],
+  "tris": 1600,
+  "verts": 2021,
+  "maps": [
+   512,
+   256,
+   0
+  ],
+  "badWeights": 0,
+  "height": 1.84,
+  "rest": {
+   "w": 0.814
+  }
+ },
+ "companion-tang-lod1": {
+  "clips": {
+   "Greet": {
+    "lowest": -0.0002,
+    "highestLowest": -0.0002,
+    "loopGap": 0,
+    "worstStretch": 0.035,
+    "edgesOver5cm": 0,
+    "edges": 7800,
+    "widest": 1.04
+   },
+   "Idle": {
+    "lowest": -0.0003,
+    "highestLowest": 0.0003,
+    "loopGap": 0.0001,
+    "worstStretch": 0.017,
+    "edgesOver5cm": 0,
+    "edges": 7800,
+    "widest": 0.85
+   },
+   "TurnLeft": {
+    "lowest": 0,
+    "highestLowest": 0.0024,
+    "loopGap": 0.4718,
+    "worstStretch": 0.049,
+    "edgesOver5cm": 0,
+    "edges": 7800,
+    "widest": 0.83
+   },
+   "TurnRight": {
+    "lowest": -0.0002,
+    "highestLowest": 0.0024,
+    "loopGap": 0.4718,
+    "worstStretch": 0.045,
+    "edgesOver5cm": 0,
+    "edges": 7800,
+    "widest": 0.84
+   },
+   "Walk": {
+    "lowest": -0.0009,
+    "highestLowest": 0.0076,
+    "loopGap": 0.0014,
+    "worstStretch": 0.098,
+    "edgesOver5cm": 21,
+    "edges": 7800,
+    "widest": 0.86
+   }
+  },
+  "bones": [
+   "Root",
+   "Hips",
+   "SashA",
+   "SashB",
+   "Spine",
+   "Chest",
+   "ClavL",
+   "ArmL",
+   "ForeL",
+   "HandL",
+   "ClavR",
+   "ArmR",
+   "ForeR",
+   "HandR",
+   "Neck",
+   "Head",
+   "UpLegL",
+   "LegL",
+   "FootL",
+   "ToeL",
+   "UpLegR",
+   "LegR",
+   "FootR",
+   "ToeR"
+  ],
+  "tris": 5200,
+  "verts": 5843,
+  "maps": [
+   1024,
+   512,
+   256
+  ],
+  "badWeights": 0,
+  "height": 1.84,
+  "rest": {
+   "w": 0.825
+  }
+ },
+ "companion-tang": {
+  "clips": {
+   "Greet": {
+    "lowest": -0.0001,
+    "highestLowest": -0.0001,
+    "loopGap": 0,
+    "worstStretch": 0.015,
+    "edgesOver5cm": 0,
+    "edges": 24000,
+    "widest": 1.04
+   },
+   "Idle": {
+    "lowest": -0.0001,
+    "highestLowest": -0.0001,
+    "loopGap": 0.0001,
+    "worstStretch": 0.011,
+    "edgesOver5cm": 0,
+    "edges": 24000,
+    "widest": 0.85
+   },
+   "TurnLeft": {
+    "lowest": 0,
+    "highestLowest": 0.0001,
+    "loopGap": 0.4718,
+    "worstStretch": 0.041,
+    "edgesOver5cm": 0,
+    "edges": 24000,
+    "widest": 0.84
+   },
+   "TurnRight": {
+    "lowest": 0,
+    "highestLowest": 0.0001,
+    "loopGap": 0.4718,
+    "worstStretch": 0.037,
+    "edgesOver5cm": 0,
+    "edges": 24000,
+    "widest": 0.84
+   },
+   "Walk": {
+    "lowest": -0.0001,
+    "highestLowest": 0.0001,
+    "loopGap": 0.0014,
+    "worstStretch": 0.08,
+    "edgesOver5cm": 49,
+    "edges": 24000,
+    "widest": 0.86
+   }
+  },
+  "bones": [
+   "Root",
+   "Hips",
+   "SashA",
+   "SashB",
+   "Spine",
+   "Chest",
+   "ClavL",
+   "ArmL",
+   "ForeL",
+   "HandL",
+   "ClavR",
+   "ArmR",
+   "ForeR",
+   "HandR",
+   "Neck",
+   "Head",
+   "UpLegL",
+   "LegL",
+   "FootL",
+   "ToeL",
+   "UpLegR",
+   "LegR",
+   "FootR",
+   "ToeR"
+  ],
+  "tris": 16000,
+  "verts": 14220,
+  "maps": [
+   2048,
+   1024,
+   512
+  ],
+  "badWeights": 0,
+  "height": 1.84,
+  "rest": {
+   "w": 0.823
+  }
+ },
+ "slide": {
+  "L": {
+   "plantedSteps": 31,
+   "airSteps": 31,
+   "slideAtKeysMm": 0.29,
+   "driftBetweenKeysMm": 8.7,
+   "driftPathMm": 30.4
+  },
+  "R": {
+   "plantedSteps": 35,
+   "airSteps": 27,
+   "slideAtKeysMm": 0.34,
+   "driftBetweenKeysMm": 9.8,
+   "driftPathMm": 42
+  }
+ },
+ "problems": []
+}

@@ -48,7 +48,7 @@ const flash=new THREE.PointLight(0xffa040,0,38,1.6);scene.add(flash);
 // GAME-023C: light, air, glow and quality tiers. It wraps renderer.render; see look.js. Remove this line and its import to go back.
 const gfx=createLook({THREE,renderer,scene,cam,sun,hemi,touch:TOUCH,storage:(()=>{try{return localStorage}catch{return null}})()});gfx.menu();
 // GAME-MATERIALS-001: photographed surfaces for walls, roofs and ground; see surfaces.js. Without it (or on Low) the formulas below draw as before.
-const surf=createSurfaces({THREE,renderer,gfx});
+const surf=createSurfaces({THREE,renderer,gfx,scene,sun,hemi,lamps:()=>props.filter(p=>p.kind==="lamp"&&!p.down).map(p=>[p.x-1.1*Math.cos(p.ry),p.z+1.1*Math.sin(p.ry)])});
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener("resize",resize);resize();
 
@@ -388,6 +388,7 @@ function valley(){
       #include <opaque_fragment>
     `);
   };
+  surf.dim(material,.1);
   {const m=new THREE.Mesh(geo,material);m.position.z=96;scene.add(m)}
   // Silhouette of a fir, with individually tapered and irregular whorls.
   const paper=document.createElement("canvas");paper.width=192;paper.height=384;
@@ -1248,7 +1249,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position);renderer.render(scene,cam)}
 }
 
 
@@ -1724,9 +1725,10 @@ function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
 (async()=>{
   const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>paintGround(on?null:grass,on?null:asphalt,true));
+  {const m=new URLSearchParams(location.search).get("mood")||"";if(m)surf.mood(/wet/.test(m)?1:0,/night/.test(m)?1:0)} // for review: ?mood=wet, night or night-wet
   await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
-  {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7})}
+  {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7});surf.glow(propMesh.lamp.material)}
   drawTown=townSkin(gltf["town-facades"]);
   new RGBELoader().loadAsync("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer);scene.environment=p.fromEquirectangular(t).texture;hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
   const d=gltf["lite-crawler"].scene;d.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});d.scale.setScalar(1.12);dozer.node.add(d);
@@ -1841,6 +1843,7 @@ async function plantTrees(){
         .replace("#include <normal_fragment_begin>","vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;")
         .replace("#include <emissivemap_fragment>","totalEmissiveRadiance+=diffuseColor.rgb*vec3(.34,.42,.52);");
     };
+    surf.dim(lm,.3);
     near.material.envMapIntensity=far.material.envMapIntensity=.48;
     const mk=(m,mat,shade)=>{const i=new THREE.InstancedMesh(m.geometry,mat,list.length);i.count=0;i.frustumCulled=false;i.castShadow=shade&&!TOUCH;i.receiveShadow=true;const lead=m.userData.lead||Infinity;i.onBeforeShadow=()=>{i.count=i.userData.cast;m.geometry.setDrawRange(0,lead)};i.onBeforeRender=()=>{i.count=i.userData.seen;m.geometry.setDrawRange(0,Infinity)};scene.add(i);return i};
     grove.sets.push({list,size:k,base:new THREE.Matrix4().makeTranslation(0,k*(.95-sink),0).scale(new THREE.Vector3(k,k,k)),near:mk(near,near.material,true),far:mk(far,far.material,true),leaf:mk(leaf,lm,true),

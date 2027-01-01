@@ -27,6 +27,14 @@ export const LAYERS=[
 export const SIZES={low:0,medium:512,high:1024,ultra:1024};
 const at=k=>LAYERS.findIndex(l=>l.key===k);
 
+// ---- street lamps at night. The sixteen nearest standing lamps light walls and ground by hand, as a warm pool under each head.
+const LAMPS=16;
+const LAMP_F=`
+uniform vec3 uLamp[${LAMPS}];
+vec3 surfLamps(vec3 P,vec3 N){vec3 sum=vec3(0.);
+  for(int i=0;i<${LAMPS};i++){if(uLamp[i].z<=0.)continue;vec3 L=vec3(uLamp[i].x,5.1,uLamp[i].y)-P;float d2=dot(L,L);sum+=uLamp[i].z*max(0.,dot(N,L))*inversesqrt(d2)/(1.+d2*.05);}
+  return sum*vec3(1.,.72,.4)*uSurf.z*3.;}
+`;
 // ---- windows. Glass is left to mirror the sky map; behind it is a room, drawn from where the eye's ray ends up inside it,
 // so it has depth and shifts as you walk past. Curtains or a blind hang at the glass. At night (uSurf.z) some rooms have a lamp on.
 // uv runs 0 to 1 across the opening, size is the opening in metres, id picks the room's furnishing.
@@ -110,6 +118,7 @@ const parsF=n=>`
 uniform sampler2DArray uSC;uniform sampler2DArray uSN;uniform vec4 uSurf;uniform vec3 uSMean[${n}];uniform vec4 uSInfo[${n}];
 varying vec3 vTl;varying vec3 vBl;varying vec3 vT3;varying vec3 vB3;varying vec3 vO;
 vec2 surfN=vec2(0.);float surfR=-1.,surfM=0.,surfGlass=0.;
+${LAMP_F}
 #endif
 `;
 // Runs where the formulas ran. q and e are the game's own: the face's two axes in metres and the distance to the chunk's edge.
@@ -121,7 +130,8 @@ const colorF=L=>`
   float hi=max(sc.r,max(sc.g,sc.b)),lo=min(sc.r,min(sc.g,sc.b)),tint=si.z;if(sl==${L.brick})tint*=smoothstep(.1,.3,(hi-lo)/max(hi,.02)); // mortar stays grey
   diffuseColor.rgb=mix(sc.rgb,own*rel,tint)*(.91+.18*ns(q*.31+vec2(3.1,7.7)));
   if(sk<.5)diffuseColor.rgb*=mix(.78,1.,smoothstep(0.,.05,e));else if(sk>5.5)diffuseColor.rgb*=mix(.76,1.,smoothstep(0.,.03,e));
-  surfN=sn.xy*2.-1.;surfR=sn.z;surfM=si.w;}
+  surfN=sn.xy*2.-1.;surfR=sn.z;surfM=si.w;
+  if(uSurf.y>.001){float up=sk>2.5&&sk<3.5?1.:smoothstep(.2,.8,an.y);diffuseColor.rgb*=mix(1.,mix(.86,.64,up),uSurf.y);surfR*=mix(1.,mix(.8,.36,up),uSurf.y);}} // rain: darker and glossier, most of all on what faces the sky
  else if(sk<4.5){diffuseColor.rgb=vec3(.03,.034,.038);surfGlass=e>.09?1.:0.;} // glass in a dark frame; the pane itself is drawn once the normal is known
  else{float row=floor(q.y/.16);float f=fract(q.y/.16);diffuseColor.rgb*=mix(.4,1.,step(.12,f));vec2 c=vec2(floor(q.x/.09),row);
   led=step(.72,h2(c))*step(.4,f)*step(f,.7)*step(fract(q.x/.09),.55)*step(.35,h2(c+floor(uT*(2.+3.*h2(c)))));}
@@ -140,6 +150,7 @@ if(surfR>=0.)metalnessFactor=surfM;if(surfGlass>.5)metalnessFactor=1.;
 const GLASS_F=`
 #ifdef SURFACES
 if(surfGlass>.5){vec3 f0;vec3 room=surfWindow(vWin,vWsz,vWid,nonPerturbedNormal,f0);diffuseColor.rgb=f0;roughnessFactor=.05;metalnessFactor=1.;normal=nonPerturbedNormal;totalEmissiveRadiance+=room;}
+else if(uSurf.z>.001)totalEmissiveRadiance+=diffuseColor.rgb*(1.-metalnessFactor)*surfLamps(vP,normalize(vN2));
 #endif
 `;
 const NORMAL_F=`
@@ -175,6 +186,7 @@ float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i)
 vec4 gC(int l,vec2 w,vec2 wx,vec2 wy){vec2 t=uSInfo[l].xy;return textureGrad(uSC,vec3(w/t,float(l)),wx/t,wy/t);}
 vec4 gN(int l,vec2 w,vec2 wx,vec2 wy){vec2 t=uSInfo[l].xy;return textureGrad(uSN,vec3(w/t,float(l)),wx/t,wy/t);}
 const vec3 GL=vec3(.2126,.7152,.0722);const mat2 GR=mat2(.788,.616,-.616,.788);
+${LAMP_F}
 #endif
 `;
 const groundF=L=>`
@@ -185,7 +197,7 @@ const groundF=L=>`
  float wG=smoothstep(.02,.05,soft.g-max(soft.r,soft.b*1.5)+(lC.a-.5)*.07);
  float wP=max(smoothstep(.2,.42,base.r-base.b*2.5-.1),smoothstep(.6,.78,lum))*(1.-wG);
  float wA=(1.-smoothstep(.1,.17,lum))*(1.-wG)*(1.-wP),wC=max(0.,1.-wG-wA-wP);
- vec3 col=vec3(0.);vec2 nn=vec2(0.);float ro=0.;
+ vec3 col=vec3(0.);vec2 nn=vec2(0.);float ro=0.,hgt=.5;
  if(wG>.004){vec4 lN=gN(${L.lawn},w,wx,wy),tC=gC(${L.turf},w,wx,wy),tN=gN(${L.turf},w,wx,wy);
   float m1=gn(w*.11+7.),m2=gn(w*.031+19.),k=.6*smoothstep(.35,.75,m1*.6+m2*.4+(tC.a-.5)*.25); // where drier turf shows through the lawn
   vec3 g=mix(mix(lC.rgb,uSMean[${L.lawn}],far*.85),mix(tC.rgb,uSMean[${L.turf}],far*.85)*1.25,k);vec2 gx=mix(lN.xy,tN.xy,k)*2.-1.;float gr=mix(lN.z,tN.z,k);
@@ -201,33 +213,38 @@ const groundF=L=>`
   vec3 a=mix(aC.rgb,vec3(dot(aC.rgb,GL)),.6)*vec3(.94,.99,1.07)*.85;
   float worn=.4*smoothstep(.55,.9,aC.a+(gn(w*3.1)-.5)*.5); // paint wears off the high stones
   vec3 pt=mix(base*mix(vec3(1.),aC.rgb/uSMean[${L.asphalt}],.55),a*1.7,worn);
-  col+=a*mix(1.,clamp(lum/.054,.25,1.5),.85)*(.9+.2*gn(w*.045+11.))*wA+pt*wP;nn+=an.xy*(wA+wP*.6);ro+=an.z*wA+mix(an.z,.55,.5)*wP;}
+  col+=a*mix(1.,clamp(lum/.054,.25,1.5),.85)*(.9+.2*gn(w*.045+11.))*wA+pt*wP;nn+=an.xy*(wA+wP*.6);ro+=an.z*wA+mix(an.z,.55,.5)*wP;hgt=mix(hgt,aC.a-(1.-clamp(lum/.054,0.,1.))*.9,wA+wP);}
  if(wC>.004){vec4 cC=gC(${L.concrete},w,wx,wy),cN=gN(${L.concrete},w,wx,wy);
   vec3 pave=mix(base,vec3(.2,.165,.12),smoothstep(0.,.05,base.g-max(base.r,base.b*1.5))); // bare earth where a lawn thins out at its edge
   float stain=smoothstep(.45,.85,gn(w*.083+3.)*.6+gn(w*.41+9.)*.4),streak=smoothstep(.55,.9,gn(vec2(w.x*.045,w.y*.9)+23.));
-  col+=pave*mix(vec3(1.),cC.rgb/uSMean[${L.concrete}],.8)*(.93+.14*gn(w*.23+5.))*(1.-.13*stain-.07*streak)*wC;nn+=(cN.xy*2.-1.)*wC;ro+=mix(cN.z,.85,.45)*wC;}
- diffuseColor.rgb=col;gRo=clamp(ro,.1,1.);
- vec2 step=vec2(lx-sl,lz-sl)/.14*(1.-smoothstep(.42,.6,max(sl,max(lx,lz))))*(1.-wG)*.3; // the curb: pale stands higher than dark
+  col+=pave*mix(vec3(1.),cC.rgb/uSMean[${L.concrete}],.8)*(.93+.14*gn(w*.23+5.))*(1.-.13*stain-.07*streak)*wC;nn+=(cN.xy*2.-1.)*wC;ro+=mix(cN.z,.85,.45)*wC;hgt=mix(hgt,cC.a+.12,wC);}
+ float pud=0.;
+ if(uSurf.y>.001){float hard=1.-wG; // rain: everything darker and glossier, and water standing in the low places of road and paving
+  pud=hard*uSurf.y*smoothstep(.5,.64,gn(w*.13+3.)*.6+gn(w*.41+11.)*.4+(.5-hgt)*.34);
+  col*=mix(1.,mix(.86,.7,hard),uSurf.y);col=mix(col,col*.6,pud);ro=mix(mix(ro,ro*.45,uSurf.y),.03,pud);nn*=1.-pud;}
+ diffuseColor.rgb=col;gRo=clamp(ro,.03,1.);
+ vec2 step=vec2(lx-sl,lz-sl)/.14*(1.-smoothstep(.42,.6,max(sl,max(lx,lz))))*(1.-wG)*.3*(1.-pud); // the curb: pale stands higher than dark
  nn=nn*uSurf.x-step;gNw=normalize(vec3(nn.x,1.,nn.y));}
 `;
-export const GROUND_ANCHORS={grit:"diffuseColor.rgb*=.86+.35*grit*aa;",vertex:"asphalt=position.xz;",map:"#include <map_fragment>",begin:"#include <begin_vertex>",rough:"#include <roughnessmap_fragment>",normal:"#include <normal_fragment_maps>"};
+export const GROUND_ANCHORS={grit:"diffuseColor.rgb*=.86+.35*grit*aa;",vertex:"asphalt=position.xz;",map:"#include <map_fragment>",begin:"#include <begin_vertex>",rough:"#include <roughnessmap_fragment>",normal:"#include <normal_fragment_maps>",emissive:"#include <emissivemap_fragment>"};
 // The town's ground plane has its own grit formula, kept for when surfaces are off; the outer map's materials have none.
 export function patchGround(vertex,fragment,layers=LAYERS){
   const A=GROUND_ANCHORS,L=Object.fromEntries(["lawn","turf","soil","asphalt","concrete"].map(k=>[k,layers.findIndex(l=>l.key===k)]));
-  if(Object.values(L).some(i=>i<0)||[A.rough,A.normal].some(a=>!fragment.includes(a)))return null;
+  if(Object.values(L).some(i=>i<0)||[A.rough,A.normal,A.emissive].some(a=>!fragment.includes(a)))return null;
   const own=fragment.includes(A.grit)&&vertex.includes(A.vertex);
   if(!own){if(!fragment.includes(A.map)||!vertex.includes(A.begin)||fragment.includes("varying vec2 asphalt;"))return null;
     vertex="varying vec2 asphalt;\n"+vertex.replace(A.begin,A.begin+"\nasphalt=position.xz;");fragment="varying vec2 asphalt;\n"+fragment}
   const body="\n#ifdef SURFACES\n"+groundF(L)+(own?"#else\n"+A.grit+"\n":"")+"#endif\n";
   return{vertex,fragment:groundParsF(layers.length)+(own?fragment.replace(A.grit,body):fragment.replace(A.map,A.map+body))
     .replace(A.rough,A.rough+"\n#ifdef SURFACES\nif(gRo>=0.)roughnessFactor=gRo;\n#endif\n")
-    .replace(A.normal,A.normal+"\n#ifdef SURFACES\nif(gRo>=0.)normal=normalize(mat3(viewMatrix)*gNw);\n#endif\n")}}
+    .replace(A.normal,A.normal+"\n#ifdef SURFACES\nif(gRo>=0.)normal=normalize(mat3(viewMatrix)*gNw);\n#endif\n")
+    .replace(A.emissive,A.emissive+"\n#ifdef SURFACES\nif(gRo>=0.&&uSurf.z>.001)totalEmissiveRadiance+=diffuseColor.rgb*surfLamps(vec3(asphalt.x,0.,asphalt.y),gNw);\n#endif\n")}}
 // A roof chunk's fall line, packed into its kind for the shader. rx and rz are the chunk's tilt, as the game stores them.
 export const roofKind=(kind,rx=0,rz=0)=>kind!==3?kind:rz?(rz>0?3:3.1):rx?(rx<0?3.2:3.3):3.4;
 
-export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>console.warn(m)}){
+export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>console.warn(m),scene=null,sun=null,hemi=null,lamps=null}){
   const n=LAYERS.length,mats=new Set(),state={size:0,ready:false,loading:0,failed:null,bytes:0,ms:0,patched:0,skipped:0};
-  const uniforms={uSC:{value:null},uSN:{value:null},uSurf:{value:new THREE.Vector4(1,0,0,0)}, // x relief strength, y wet, z night
+  const uniforms={uSC:{value:null},uSN:{value:null},uSurf:{value:new THREE.Vector4(1,0,0,0)},uLamp:{value:new Float32Array(LAMPS*3)}, // uSurf: x relief strength, y wet, z night
     uSMean:{value:new Float32Array(LAYERS.flatMap(l=>l.mean))},uSInfo:{value:new Float32Array(LAYERS.flatMap(l=>[l.tile[0],l.tile[1],l.tint,l.metal]))}};
   const want=()=>SIZES[gfx?.tier||"high"]||0;
   const watchers=new Set();let shown=false;
@@ -259,9 +276,33 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
   function fitting(shader){const p=patchFitting(shader.vertexShader,shader.fragmentShader);if(!p){warn("Surfaces: the fittings shader has changed, keeping the painted panes");return false}
     shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;shader.uniforms.uSurf=uniforms.uSurf;state.patched++;return true}
   function attach(...list){for(const m of list)mats.add(m);if(state.ready)flag(true)}
-  function mood(wet=0,night=0){uniforms.uSurf.value.y=wet;uniforms.uSurf.value.z=night}
+  // ---- moods. Wet is all in the shaders. Night also turns the sun into a moon and dims the sky, the fog and what every material mirrors.
+  // Whatever the game or the look module set is kept as the day value: a value that is no longer the one written here is theirs, and becomes the new day value.
+  const kept={},MOON=new THREE.Color(.56,.68,1),DUSK=new THREE.Color(.35,.45,.75),DARK=new THREE.Color(.05,.06,.09),tmp=new THREE.Color();
+  const day=(key,now,same=(a,b)=>a===b,copy=v=>v)=>{const k=kept[key];if(!k||!same(k.wrote,now))kept[key]={base:copy(now)};return kept[key].base},wrote=(key,v)=>{kept[key].wrote=v;return v};
+  const eq=(a,b)=>a&&a.equals(b),cl=c=>c.clone();
+  function lights(night){
+    if(sun){const c=day("sunC",sun.color,eq,cl),i=day("sunI",sun.intensity);sun.color.copy(c).lerp(MOON,night);wrote("sunC",sun.color.clone());sun.intensity=wrote("sunI",i*(1-.89*night))}
+    if(hemi){const c=day("skyC",hemi.color,eq,cl),g=day("gndC",hemi.groundColor,eq,cl),i=day("skyI",hemi.intensity);hemi.color.copy(c).lerp(DUSK,night);wrote("skyC",hemi.color.clone());hemi.groundColor.copy(g).lerp(DARK,night);wrote("gndC",hemi.groundColor.clone());hemi.intensity=wrote("skyI",i*(1-.68*night))}
+    if(scene){const b=day("back",scene.backgroundIntensity??1);scene.backgroundIntensity=wrote("back",b*(1-.94*night));
+      if(scene.fog?.color){const f=day("fog",scene.fog.color,eq,cl);scene.fog.color.copy(f).multiply(tmp.setRGB(1-.95*night,1-.935*night,1-.9*night));wrote("fog",scene.fog.color.clone())}
+      scene.traverse(o=>{const m=o.material;if(!m)return;for(const q of Array.isArray(m)?m:[m])if(typeof q.envMapIntensity==="number"){const u=q.userData;if(u.surfEnvWrote!==q.envMapIntensity)u.surfEnv=q.envMapIntensity;q.envMapIntensity=u.surfEnvWrote=u.surfEnv*(1-.9*night)}
+        else if(q.isMeshBasicMaterial&&q.color&&q.blending!==THREE.AdditiveBlending&&q.toneMapped!==false&&!q.userData.surfDim){const u=q.userData; // unlit things (far ridges, leaf cards, the skyline boards) have no light to lose, so their colour is dimmed
+          if(u.surfColWrote!==q.color.getHex())u.surfCol=q.color.getHex();q.color.setHex(u.surfCol).multiply(tmp.setRGB(1-.9*night,1-.88*night,1-.82*night));u.surfColWrote=q.color.getHex()}})}}
+  const spot=new THREE.Vector3(),last=new THREE.Vector3();let tick=0,lit=false;
+  function near(){const a=uniforms.uLamp.value,night=uniforms.uSurf.value.z;a.fill(0);last.copy(spot);if(night<=0||!lamps)return;
+    const list=lamps().map(([x,z])=>[x,z,(x-spot.x)**2+(z-spot.z)**2]).sort((p,q)=>p[2]-q[2]).slice(0,LAMPS);list.forEach(([x,z],i)=>{a[i*3]=x;a[i*3+1]=z;a[i*3+2]=1})}
+  function mood(wet=0,night=0){uniforms.uSurf.value.y=Math.min(1,Math.max(0,wet));uniforms.uSurf.value.z=night=Math.min(1,Math.max(0,night));if(night>0||lit)lights(night);lit=night>0;near()}
+  // Once a frame from the game: at night, keep the nearest lamps and anything the game has changed or added since.
+  function frame(at){if(at)spot.copy(at);if(!lit)return;const moved=(spot.x-last.x)**2+(spot.z-last.z)**2>36;if(tick++%30&&!moved)return;near();if(tick%120===1)lights(uniforms.uSurf.value.z)}
+  // For a material that makes some of its own light (the haze on the far ridges, the glow through tree leaves): at night, what it finally draws is turned down to k.
+  function dim(material,k=.1){const own=material.onBeforeCompile;material.userData.surfDim=true;
+    material.onBeforeCompile=(sh,r)=>{own?.call(material,sh,r);sh.uniforms.uSurf=uniforms.uSurf;sh.fragmentShader="uniform vec4 uSurf;\n"+sh.fragmentShader.replace("#include <tonemapping_fragment>",`gl_FragColor.rgb*=mix(vec3(1.),vec3(.85,.95,1.25)*${k.toFixed(3)},uSurf.z);\n#include <tonemapping_fragment>`)};
+    material.customProgramCacheKey=()=>"surf-dim"+k+(own?own.toString():"");material.needsUpdate=true}
+  // A lamp head: the pale part of a vertex-coloured model shines at night.
+  function glow(material){material.onBeforeCompile=sh=>{sh.uniforms.uSurf=uniforms.uSurf;sh.fragmentShader="uniform vec4 uSurf;\n"+sh.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance+=step(.85,vColor.r)*vColor.rgb*uSurf.z*9.;\n#endif")};material.needsUpdate=true}
   const info=()=>({version:SURF_VERSION,layers:n,size:state.size,ready:state.ready,failed:state.failed,patched:state.patched,downloadMB:+(state.bytes/1048576).toFixed(2),loadMs:state.ms,
     textureMB:state.ready?+(2*n*state.size*state.size*4*4/3/1048576).toFixed(1):0,wet:uniforms.uSurf.value.y,night:uniforms.uSurf.value.z});
   gfx?.onChange?.(()=>{load()});
-  return{uniforms,load,chunk,ground,fitting,attach,mood,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
+  return{uniforms,load,chunk,ground,fitting,attach,mood,frame,glow,dim,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
 }

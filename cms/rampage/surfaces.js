@@ -101,6 +101,53 @@ export function patchChunk(vertex,fragment,layers=LAYERS){
   return{vertex:PARS_V+vertex.replace(A.vertex,A.vertex+MAIN_V),
     fragment:parsF(layers.length)+fragment.replace(A.formulas,"#ifdef SURFACES\n"+colorF(L)+"#else\n"+A.formulas).replace(A.after,"\n#endif\n"+A.after)
       .replace(A.rough,A.rough+ROUGH_F).replace(A.metal,A.metal+METAL_F).replace(A.normal,A.normal+NORMAL_F)}}
+// ---- the ground. The game paints one picture of the town's ground: lawn, asphalt, sidewalks, curbs, markings, joints, stains.
+// With surfaces on, that picture is painted in flat colours and read here as a plan: what it shows as lawn takes the grass layers,
+// asphalt the asphalt layer, everything pale the concrete layer, and paint stays paint, worn by the road under it. The plan is also
+// read blurred, so lawn meets paving along a ragged edge set by the grass itself, and a curb gets a lit and a shaded side.
+const groundParsF=n=>`
+#ifdef SURFACES
+uniform sampler2DArray uSC;uniform sampler2DArray uSN;uniform vec4 uSurf;uniform vec3 uSMean[${n}];uniform vec4 uSInfo[${n}];
+vec3 gNw=vec3(0.,1.,0.);float gRo=-1.;
+float gh(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}
+vec4 gC(int l,vec2 w,vec2 wx,vec2 wy){vec2 t=uSInfo[l].xy;return textureGrad(uSC,vec3(w/t,float(l)),wx/t,wy/t);}
+vec4 gN(int l,vec2 w,vec2 wx,vec2 wy){vec2 t=uSInfo[l].xy;return textureGrad(uSN,vec3(w/t,float(l)),wx/t,wy/t);}
+const vec3 GL=vec3(.2126,.7152,.0722);
+#endif
+`;
+const groundF=L=>`
+{vec3 base=diffuseColor.rgb;vec2 w=asphalt,wx=dFdx(w),wy=dFdy(w);float lum=dot(base,GL),du=.14/200.;
+ vec3 soft=texture2D(map,vMapUv,2.6).rgb;float sl=dot(soft,GL),lx=dot(texture2D(map,vMapUv+vec2(du,0.),2.).rgb,GL),lz=dot(texture2D(map,vMapUv-vec2(0.,du),2.).rgb,GL);
+ vec4 lC=gC(${L.lawn},w,wx,wy);
+ float wG=smoothstep(-.012,.03,soft.g-max(soft.r,soft.b*1.5)+(lC.a-.5)*.07);
+ float wP=max(smoothstep(.2,.42,base.r-base.b*2.5-.1),smoothstep(.6,.78,lum))*(1.-wG);
+ float wA=(1.-smoothstep(.1,.17,lum))*(1.-wG)*(1.-wP),wC=max(0.,1.-wG-wA-wP);
+ vec3 col=vec3(0.);vec2 nn=vec2(0.);float ro=0.;
+ if(wG>.004){vec4 lN=gN(${L.lawn},w,wx,wy),tC=gC(${L.turf},w,wx,wy),tN=gN(${L.turf},w,wx,wy);
+  float m1=gn(w*.11+7.),m2=gn(w*.031+19.),k=.55*smoothstep(.35,.75,m1*.6+m2*.4+(tC.a-.5)*.25); // where rougher turf shows through the lawn
+  vec3 g=mix(lC.rgb,tC.rgb*1.25,k);vec2 gx=mix(lN.xy,tN.xy,k)*2.-1.;float gr=mix(lN.z,tN.z,k);
+  float bare=.8*smoothstep(.71,.8,gn(w*.21+31.)*.55+gn(w*.057+3.)*.45+(lC.a-.5)*.2); // worn patches of soil
+  if(bare>.004){vec4 sC=gC(${L.soil},w,wx,wy),sN=gN(${L.soil},w,wx,wy);g=mix(g,sC.rgb*1.5,bare);gx=mix(gx,sN.xy*2.-1.,bare);gr=mix(gr,sN.z,bare);}
+  g*=(.86+.28*m2)*clamp(lum/.17,.55,1.15);col+=g*wG;nn+=gx*wG;ro+=gr*wG;}
+ if(wA+wP>.004){vec4 aC=gC(${L.asphalt},w,wx,wy),aN=gN(${L.asphalt},w,wx,wy);
+  vec3 a=aC.rgb*1.12*mix(1.,clamp(lum/.058,.25,1.5),.85)*(.9+.2*gn(w*.045+11.));
+  float worn=.4*smoothstep(.55,.9,aC.a+(gn(w*3.1)-.5)*.5); // paint wears off the high stones
+  vec3 pt=mix(base*mix(vec3(1.),aC.rgb/uSMean[${L.asphalt}],.55),aC.rgb*1.8,worn);
+  col+=a*wA+pt*wP;nn+=(aN.xy*2.-1.)*(wA+wP*.6);ro+=aN.z*wA+mix(aN.z,.55,.5)*wP;}
+ if(wC>.004){vec4 cC=gC(${L.concrete},w,wx,wy),cN=gN(${L.concrete},w,wx,wy);
+  col+=base*mix(vec3(1.),cC.rgb/uSMean[${L.concrete}],.8)*(.93+.14*gn(w*.23+5.))*wC;nn+=(cN.xy*2.-1.)*wC;ro+=mix(cN.z,.85,.45)*wC;}
+ diffuseColor.rgb=col;gRo=clamp(ro,.1,1.);
+ vec2 step=vec2(lx-sl,lz-sl)/.14*(1.-smoothstep(.42,.6,max(sl,max(lx,lz))))*(1.-wG)*.3; // the curb: pale stands higher than dark
+ nn=nn*uSurf.x-step;gNw=normalize(vec3(nn.x,1.,nn.y));}
+`;
+export const GROUND_ANCHORS={grit:"diffuseColor.rgb*=.86+.35*grit*aa;",rough:"#include <roughnessmap_fragment>",normal:"#include <normal_fragment_maps>",vertex:"asphalt=position.xz;"};
+export function patchGround(vertex,fragment,layers=LAYERS){
+  const A=GROUND_ANCHORS,L=Object.fromEntries(["lawn","turf","soil","asphalt","concrete"].map(k=>[k,layers.findIndex(l=>l.key===k)]));
+  if(Object.values(L).some(i=>i<0)||!vertex.includes(A.vertex)||[A.grit,A.rough,A.normal].some(a=>!fragment.includes(a)))return null;
+  return{vertex,fragment:groundParsF(layers.length)+fragment.replace(A.grit,"\n#ifdef SURFACES\n"+groundF(L)+"#else\n"+A.grit+"\n#endif\n")
+    .replace(A.rough,A.rough+"\n#ifdef SURFACES\nif(gRo>=0.)roughnessFactor=gRo;\n#endif\n")
+    .replace(A.normal,A.normal+"\n#ifdef SURFACES\nif(gRo>=0.)normal=normalize(mat3(viewMatrix)*gNw);\n#endif\n")}}
 // A roof chunk's fall line, packed into its kind for the shader. rx and rz are the chunk's tilt, as the game stores them.
 export const roofKind=(kind,rx=0,rz=0)=>kind!==3?kind:rz?(rz>0?3:3.1):rx?(rx<0?3.2:3.3):3.4;
 
@@ -109,7 +156,8 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
   const uniforms={uSC:{value:null},uSN:{value:null},uSurf:{value:new THREE.Vector4(1,0,0,0)}, // x relief strength, y wet, z night
     uSMean:{value:new Float32Array(LAYERS.flatMap(l=>l.mean))},uSInfo:{value:new Float32Array(LAYERS.flatMap(l=>[l.tile[0],l.tile[1],l.tint,l.metal]))}};
   const want=()=>SIZES[gfx?.tier||"high"]||0;
-  function flag(on){for(const m of mats){const has=m.defines&&"SURFACES"in m.defines;if(on===has)continue;m.defines={...(m.defines||{})};if(on)m.defines.SURFACES="";else delete m.defines.SURFACES;m.needsUpdate=true}}
+  const watchers=new Set();let shown=false;
+  function flag(on){if(on!==shown){shown=on;for(const f of watchers)try{f(on)}catch(e){warn(String(e))}}for(const m of mats){const has=m.defines&&"SURFACES"in m.defines;if(on===has)continue;m.defines={...(m.defines||{})};if(on)m.defines.SURFACES="";else delete m.defines.SURFACES;m.needsUpdate=true}}
   function drop(){flag(false);for(const k of["uSC","uSN"]){uniforms[k].value?.dispose();uniforms[k].value=null}state.ready=false;state.size=0}
   const picture=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+" "+r.status);const b=await r.blob();state.bytes+=b.size;return createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})};
   // Fetch, decode and pack: colour with height in alpha, and normal x, y with roughness. Rows are turned so up in a picture is up on a wall.
@@ -129,10 +177,13 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
   // Called from the chunk material's onBeforeCompile, after the game's own edits.
   function chunk(shader){const p=patchChunk(shader.vertexShader,shader.fragmentShader);if(!p){state.skipped++;if(state.skipped===1)warn("Surfaces: the chunk shader has changed, keeping the painted look");return false}
     shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;Object.assign(shader.uniforms,uniforms);state.patched++;return true}
+  // The same, for the ground material.
+  function ground(shader){const p=patchGround(shader.vertexShader,shader.fragmentShader);if(!p){warn("Surfaces: the ground shader has changed, keeping the painted ground");return false}
+    shader.fragmentShader=p.fragment;Object.assign(shader.uniforms,uniforms);state.patched++;return true}
   function attach(...list){for(const m of list)mats.add(m);if(state.ready)flag(true)}
   function mood(wet=0,night=0){uniforms.uSurf.value.y=wet;uniforms.uSurf.value.z=night}
   const info=()=>({version:SURF_VERSION,layers:n,size:state.size,ready:state.ready,failed:state.failed,patched:state.patched,downloadMB:+(state.bytes/1048576).toFixed(2),loadMs:state.ms,
     textureMB:state.ready?+(2*n*state.size*state.size*4*4/3/1048576).toFixed(1):0,wet:uniforms.uSurf.value.y,night:uniforms.uSurf.value.z});
   gfx?.onChange?.(()=>{load()});
-  return{uniforms,load,chunk,attach,mood,info,layer:at};
+  return{uniforms,load,chunk,ground,attach,mood,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
 }

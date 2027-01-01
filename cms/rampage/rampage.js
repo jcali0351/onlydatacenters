@@ -264,7 +264,7 @@ function near(x,z,r,fn){stampN++;for(let a=gi(x-r);a<=gi(x+r);a++)for(let b=gk(z
 // ground: one painted texture, using the campaign's grass and asphalt photographs
 const gc=document.createElement("canvas");gc.width=gc.height=TOUCH?2048:4096;const gx=gc.getContext("2d"),GS=gc.width/200,gp=v=>(v+100)*GS;
 const gtex=new THREE.CanvasTexture(gc);gtex.colorSpace=THREE.SRGBColorSpace;gtex.anisotropy=8;
-function paintGround(grass,asphalt){
+function paintGround(grass,asphalt,again=false){ // again: repaint the picture only (GAME-MATERIALS-001 repaints it in flat colours as a plan for surfaces.js)
   const fill=(img,size,c)=>{if(!img){gx.fillStyle=c;return}const t=document.createElement("canvas");t.width=t.height=Math.max(8,size*GS|0);t.getContext("2d").drawImage(img,0,0,t.width,t.height);gx.fillStyle=gx.createPattern(t,"repeat")};
   const rect=(x,z,w,d)=>gx.fillRect(gp(x-w/2),gp(z-d/2),w*GS,d*GS);
   fill(grass,7,"#5f7d3c");rect(0,0,200,200);
@@ -310,7 +310,7 @@ function paintGround(grass,asphalt){
     for(let j=0;j<7;j++)rect((x0+x1)/2,(z0+z1)/2,x1-x0+j*.24,z1-z0+j*.24);
   }
 
-  gtex.needsUpdate=true;outland(grass,asphalt,fill,rect);
+  gtex.needsUpdate=true;if(!again)outland(grass,asphalt,fill,rect);
 }
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:gtex,roughness:.95}));ground.material.onBeforeCompile=s=>{
   s.vertexShader="varying vec2 asphalt;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nasphalt=position.xz;");
@@ -322,7 +322,8 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2)
     float aa=1.-smoothstep(.015,.07,length(fwidth(asphalt)));
     diffuseColor.rgb*=.86+.35*grit*aa;
   `);
-};ground.receiveShadow=true;scene.add(ground);
+  surf.ground(s);
+};surf.attach(ground.material);ground.receiveShadow=true;scene.add(ground);
 // The rest of the map shares one picture of a street block, drawn from road center to road center, so it stays sharp everywhere.
 function outland(grass,asphalt){
   const N=TOUCH?1024:2048,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),M=44,k=N/M,box=(x,z,w,d,f)=>{g.fillStyle=f;g.fillRect((x-w/2)*k,(z-d/2)*k,w*k,d*k)};
@@ -1712,7 +1713,7 @@ function board(){return boards??=sheet(true)}
 function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s=>{s.uniforms.ink={value:signs};s.vertexShader="varying vec3 sl;varying float cell;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nsl=position;cell=mod(who+${first}.,${SIGNS.length}.);`);s.fragmentShader="varying vec3 sl;varying float cell;uniform sampler2D ink;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\nvec2 st=(sl.xy-vec2(0.,${y}))/vec2(.45,.27)+.5;if(sl.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){float cn=floor(cell+.5);vec4 p=texture2D(ink,vec2((mod(cn,${SC}.)+st.x)/${SC}.,1.-(floor(cn/${SC}.)+1.-st.y)/${SR}.));diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}`)};m.customProgramCacheKey=()=>"sign"+y+first;return m}
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
 (async()=>{
-  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();
+  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>paintGround(on?null:grass,on?null:asphalt,true));
   await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
   {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7})}

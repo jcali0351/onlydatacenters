@@ -21,8 +21,15 @@ import {
 import {
   createWorkbenchGamepad
 } from './tech-race-gamepad.js';
+import {
+  buildInspectionCatalog,
+  deriveCategoryOptions,
+  filterCatalogRecords,
+  buildPartComparison,
+  CATALOG_TRUTH_NOTICE
+} from './tech-race-inspect.js';
 
-export const TECH_RACE_UI_VERSION = 'game-tech-race-007.v1';
+export const TECH_RACE_UI_VERSION = 'game-tech-race-008.v1';
 
 // Verified existing repository GLB registry under cms/cast/ (origin/main 4e16762).
 // Fable or the game host may inject an updated registry via options.assets without changing UI code.
@@ -1436,9 +1443,17 @@ export function mount(container, options = {}) {
   let state = engine.getState();
   let leftTab = 'inventory'; // 'inventory' | 'procurement' | 'contracts'
   let searchQuery = '';
+  let filterCategory = 'All';
+  let filterFitsOnly = false;
+  let filterOwnedOnly = false;
   let selectedSlotId = null;
   let selectedPartId = null;
   let compareOpen = false;
+  let inspectOpen = false;
+  let inspectPartKey = null;
+  let comparePartKey = null;
+  let lastCatalogIndex = [];
+  let lastFilteredCount = 0;
   let lastProgression = null;
   let lastFeedback = { tone: 'info', code: 'READY', message: 'Follow the Guided Build strip or select any slot to assemble EIA-310 servers and 42U racks.' };
   let busy = false;
@@ -1554,6 +1569,63 @@ export function mount(container, options = {}) {
     searchQuery = searchInput.value.trim().toLowerCase();
     renderLeftPane();
   });
+  const filterCatSelect = el('select', {
+    id: 'trw-cat-filter',
+    class: 'trw-select trw-filter-select',
+    'aria-label': 'Filter parts by category',
+    onChange: () => {
+      filterCategory = filterCatSelect.value || 'All';
+      renderLeftPane();
+    }
+  });
+  const filterFitsBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-filter-chip',
+    id: 'trw-filter-fits',
+    'aria-pressed': 'false',
+    onClick: () => {
+      filterFitsOnly = !filterFitsOnly;
+      filterFitsBtn.setAttribute('aria-pressed', String(filterFitsOnly));
+      filterFitsBtn.classList.toggle('is-active', filterFitsOnly);
+      renderLeftPane();
+    }
+  }, 'Fits Bench');
+  const filterOwnedBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-filter-chip',
+    id: 'trw-filter-owned',
+    'aria-pressed': 'false',
+    hidden: true,
+    onClick: () => {
+      filterOwnedOnly = !filterOwnedOnly;
+      filterOwnedBtn.setAttribute('aria-pressed', String(filterOwnedOnly));
+      filterOwnedBtn.classList.toggle('is-active', filterOwnedOnly);
+      renderLeftPane();
+    }
+  }, 'Owned');
+  const filterResetBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-ghost trw-filter-reset',
+    id: 'trw-filter-reset',
+    hidden: true,
+    onClick: () => {
+      searchQuery = '';
+      searchInput.value = '';
+      filterCategory = 'All';
+      filterFitsOnly = false;
+      filterOwnedOnly = false;
+      filterFitsBtn.setAttribute('aria-pressed', 'false');
+      filterFitsBtn.classList.remove('is-active');
+      filterOwnedBtn.setAttribute('aria-pressed', 'false');
+      filterOwnedBtn.classList.remove('is-active');
+      renderLeftPane();
+    }
+  }, 'Clear');
+  const filterCountEl = el('span', { class: 'trw-filter-count', id: 'trw-filter-count' }, '');
+  const filterBar = el('div', { class: 'trw-filter-bar', id: 'trw-filter-bar', role: 'group', 'aria-label': 'Catalog filters' },
+    el('div', { class: 'trw-filter-row' }, filterCatSelect, filterCountEl),
+    el('div', { class: 'trw-filter-row' }, filterFitsBtn, filterOwnedBtn, filterResetBtn)
+  );
   const leftList = el('div', { class: 'trw-list', id: 'trw-left-list', role: 'tabpanel' });
   const leftPane = el('aside', { class: 'trw-pane trw-left', 'aria-label': 'Inventory and procurement' },
     leftTablist,
@@ -1561,10 +1633,11 @@ export function mount(container, options = {}) {
       el('label', { for: searchId, class: 'trw-sr-only' }, 'Filter parts and SKUs'),
       searchInput
     ),
+    filterBar,
     leftList
   );
 
-  // Center Column: 3D Assembly Stage + Collapsible Commissioned Racks Comparison Panel
+  // Center Column: 3D Assembly Stage + Collapsible Commissioned Racks Comparison & Component Inspector Panels
   const assemblyTitle = el('h2', { class: 'trw-stage-title', id: 'trw-assembly-title' }, '—');
   const glbBadge = el('span', { class: 'trw-pill trw-pill-glb', id: 'trw-glb-badge' }, '0 Real GLBs');
   let cutawayOn = false;
@@ -1643,6 +1716,45 @@ export function mount(container, options = {}) {
     compareTableHost
   );
 
+  // Component Inspector & Read-Only Two-Part Comparison Drawer (zero auto-mutation or hidden purchase)
+  const inspectHeadingEl = el('h3', { class: 'trw-compare-title', id: 'trw-inspect-heading' }, 'Component Inspector');
+  const inspectSubtitleEl = el('div', { class: 'trw-compare-summary', id: 'trw-inspect-subtitle' }, '');
+  const partCompareSelect = el('select', {
+    id: 'trw-part-compare-select',
+    class: 'trw-select trw-inspect-select',
+    'aria-label': 'Compare with another owned or catalog part',
+    onChange: () => {
+      comparePartKey = partCompareSelect.value || null;
+      renderInspectPanel();
+    }
+  });
+  const inspectCloseBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-ghost',
+    id: 'trw-inspect-close',
+    'aria-label': 'Close component inspector',
+    onClick: () => closeInspector()
+  }, 'Close');
+  const inspectBody = el('div', { class: 'trw-inspect-body', id: 'trw-inspect-body' });
+  const inspectActions = el('div', { class: 'trw-inspect-actions', id: 'trw-inspect-actions' });
+  const inspectPanel = el('section', {
+    class: 'trw-inspect-panel',
+    id: 'trw-inspect-panel',
+    'aria-labelledby': 'trw-inspect-heading',
+    hidden: true
+  },
+    el('div', { class: 'trw-inspect-head' },
+      el('div', { class: 'trw-inspect-titles' }, inspectHeadingEl, inspectSubtitleEl),
+      el('div', { class: 'trw-inspect-head-ops' },
+        el('label', { for: 'trw-part-compare-select', class: 'trw-sr-only' }, 'Compare against second part'),
+        partCompareSelect,
+        inspectCloseBtn
+      )
+    ),
+    inspectBody,
+    inspectActions
+  );
+
   const canvas = el('canvas', {
     class: 'trw-canvas',
     id: 'trw-canvas',
@@ -1665,7 +1777,10 @@ export function mount(container, options = {}) {
       camBar
     ),
     comparePanel,
-    el('div', { class: 'trw-canvas-wrap' }, canvas),
+    el('div', { class: 'trw-stage-body' },
+      inspectPanel,
+      el('div', { class: 'trw-canvas-wrap' }, canvas)
+    ),
     gpBar,
     feedbackBar
   );
@@ -1891,30 +2006,352 @@ export function mount(container, options = {}) {
     if (keepFocus && activeTabNode) activeTabNode.focus?.();
   }
 
+  function getCatalogRecordByKey(key) {
+    if (!key) return null;
+    const direct = lastCatalogIndex.find(r => r.key === key);
+    if (direct) return direct;
+    // Fallback cleanly if an inventory item was consumed and its catalog SKU still exists
+    if (key.startsWith('inv::')) {
+      const partId = key.split('::')[1];
+      return lastCatalogIndex.find(r => r.source === 'inventory' && r.partId === partId)
+        || lastCatalogIndex.find(r => r.source === 'catalog' && r.skuId === partId)
+        || null;
+    }
+    return null;
+  }
+
+  function openInspector(partKey, { focusPanel = true } = {}) {
+    if (!partKey) return;
+    if (compareOpen) {
+      compareOpen = false;
+      renderComparePanel();
+    }
+    inspectPartKey = partKey;
+    if (comparePartKey === partKey) comparePartKey = null;
+    inspectOpen = true;
+    renderLeftPane();
+    renderInspectPanel();
+    if (focusPanel) {
+      const focusTarget = inspectPanel.querySelector('#trw-inspect-install:not(:disabled), #trw-inspect-select:not(:disabled), #trw-part-compare-select, #trw-inspect-close');
+      if (focusTarget) {
+        if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(focusTarget, { markGamepad: true });
+        else try { focusTarget.focus({ preventScroll: true }); } catch {}
+      }
+    }
+  }
+
+  function closeInspector({ restoreFocus = true } = {}) {
+    if (!inspectOpen) return false;
+    const lastKey = inspectPartKey;
+    inspectOpen = false;
+    renderLeftPane();
+    renderInspectPanel();
+    if (restoreFocus && lastKey) {
+      const esc = typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(lastKey) : lastKey;
+      const trigger = leftList.querySelector(`button[data-inspect-part="${esc}"]`);
+      if (trigger) {
+        if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(trigger, { markGamepad: true });
+        else try { trigger.focus({ preventScroll: true }); } catch {}
+      }
+    }
+    return true;
+  }
+
+  function renderInspectPanel() {
+    inspectPanel.hidden = !inspectOpen;
+    if (!inspectOpen) {
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+    const assembly = getActiveAssembly();
+    lastCatalogIndex = buildInspectionCatalog(state, assembly, assets);
+    const recA = getCatalogRecordByKey(inspectPartKey);
+    if (!recA) {
+      inspectOpen = false;
+      inspectPanel.hidden = true;
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+    inspectPartKey = recA.key;
+    let recB = comparePartKey ? getCatalogRecordByKey(comparePartKey) : null;
+    if (recB && recB.key === recA.key) recB = null;
+    comparePartKey = recB ? recB.key : null;
+
+    inspectHeadingEl.textContent = recB ? `Compare Parts · ${recA.name} vs ${recB.name}` : `Inspect · ${recA.name}`;
+    const srcLabel = recA.source === 'inventory'
+      ? `Owned ×${recA.ownedQty}${recA.rarity ? ` (${recA.rarity})` : ''}`
+      : `Catalog SKU · ${recA.ownedQty} owned`;
+    inspectSubtitleEl.textContent = `${recA.skuId || recA.partId} · ${recA.category} · Slot: ${recA.slotKind} · ${srcLabel}${recA.seatedOnBench ? ` · ${recA.seatedOnBench} seated on bench` : ''}`;
+
+    // Populate Compare-With <select> grouped into Owned Inventory and Hardware Catalog
+    partCompareSelect.replaceChildren();
+    const noneOpt = el('option', { value: '' }, 'Compare with… (Single View)');
+    noneOpt.value = '';
+    noneOpt.selected = !recB;
+    partCompareSelect.append(noneOpt);
+
+    const ownedChoices = lastCatalogIndex.filter(r => r.source === 'inventory' && r.key !== recA.key);
+    const catalogChoices = lastCatalogIndex.filter(r => r.source === 'catalog' && r.key !== recA.key);
+    if (ownedChoices.length) {
+      const og = el('optgroup', { label: 'Owned Inventory' });
+      for (const r of ownedChoices) {
+        const opt = el('option', { value: r.key }, `${r.name} (×${r.ownedQty})`);
+        opt.value = r.key;
+        opt.selected = recB?.key === r.key;
+        og.append(opt);
+      }
+      partCompareSelect.append(og);
+    }
+    if (catalogChoices.length) {
+      const cg = el('optgroup', { label: 'Hardware Catalog' });
+      for (const r of catalogChoices) {
+        const opt = el('option', { value: r.key }, `${r.name} (${r.fields.cost.display})`);
+        opt.value = r.key;
+        opt.selected = recB?.key === r.key;
+        cg.append(opt);
+      }
+      partCompareSelect.append(cg);
+    }
+    partCompareSelect.value = recB?.key || '';
+
+    inspectBody.replaceChildren();
+    inspectActions.replaceChildren();
+
+    if (recB) {
+      const cmp = buildPartComparison(recA, recB);
+      const tbody = el('tbody');
+      for (const row of cmp.rows) {
+        tbody.append(el('tr', { dataset: { inspectMetric: row.key } },
+          el('th', { scope: 'row' }, row.label),
+          el('td', { class: row.aAvailable ? 'trw-num' : 'trw-unavail' }, row.aDisplay),
+          el('td', { class: row.bAvailable ? 'trw-num' : 'trw-unavail' }, row.bDisplay),
+          el('td', { class: 'trw-num' },
+            row.deltaDisplay
+              ? el('span', { class: `trw-delta ${row.deltaTone === 'pos' ? 'is-pos' : row.deltaTone === 'warn' ? 'is-warn' : ''}` }, row.deltaDisplay)
+              : el('span', { class: 'trw-unavail' }, '—')
+          )
+        ));
+      }
+      const cmpTable = el('table', {
+        class: 'trw-compare-table trw-part-compare-table',
+        id: 'trw-part-compare-table',
+        style: `--col-2:${JSON.stringify(recA.name)};--col-3:${JSON.stringify(recB.name)};--col-4:"Delta (B vs A)"`
+      },
+        el('caption', { id: 'trw-part-compare-caption', class: 'trw-sr-only' }, `Side-by-side read-only comparison of ${recA.name} and ${recB.name} using engine catalog metrics.`),
+        el('thead', {},
+          el('tr', {},
+            el('th', { scope: 'col' }, 'Attribute'),
+            el('th', { scope: 'col' }, recA.name),
+            el('th', { scope: 'col' }, recB.name),
+            el('th', { scope: 'col' }, 'Delta (B vs A)')
+          )
+        ),
+        tbody
+      );
+      inspectBody.append(
+        el('div', { class: 'trw-table-wrap trw-inspect-table-wrap', tabindex: '0', role: 'region', 'aria-labelledby': 'trw-part-compare-caption' }, cmpTable),
+        el('p', { class: 'trw-inspect-note' }, cmp.unavailableNotice)
+      );
+    } else {
+      const f = recA.fields;
+      const statEntries = [
+        ['Catalog Cost', f.cost],
+        ['Compute Output', f.computePts],
+        ['Compute / 1k cr', f.ptsPer1kCr],
+        ['Power Draw', f.powerW],
+        ['Power Supply', f.powerSupplyW],
+        ['Heat Output', f.heatW],
+        ['Cooling Capacity', f.coolingCapW],
+        ['Efficiency', f.efficiency],
+        ['Rack Height', f.uHeight],
+        ['Socket Support', f.socket],
+        ['3D GLB Asset', recA.assetFile ? { available: true, display: recA.assetFile } : { available: false, display: 'Unavailable' }],
+        ['Additional Specs', f.extraSpecs]
+      ];
+      const grid = el('dl', { class: 'trw-inspect-grid', id: 'trw-inspect-grid' },
+        statEntries.map(([label, item]) => el('div', { class: `trw-inspect-stat ${item.available ? '' : 'is-unavail'}` },
+          el('dt', {}, label),
+          el('dd', {}, item.display)
+        ))
+      );
+      const compatBox = el('div', {
+        class: `trw-inspect-compat trw-tone-${recA.compat.tone}`,
+        id: 'trw-inspect-compat'
+      },
+        el('strong', {}, `Compatibility (${recA.compat.requiredStageLabel}): `),
+        recA.compat.summary
+      );
+      const tipBox = el('p', { class: 'trw-inspect-tip' },
+        recA.tooltip.available ? recA.tooltip.display : 'Engineering note: Unavailable (not in catalog).'
+      );
+      inspectBody.append(compatBox, grid, tipBox, el('p', { class: 'trw-inspect-note' }, CATALOG_TRUTH_NOTICE));
+    }
+
+    // Actionable footer — strictly explicit clicks only (ZERO auto-mutation or hidden purchase)
+    const targetSlotId = recA.compat.firstOpenSlotId;
+    if (recA.ownedQty > 0 && recA.partId) {
+      const isPicked = selectedPartId === recA.partId;
+      inspectActions.append(el('button', {
+        type: 'button',
+        class: `trw-btn trw-btn-chip ${isPicked ? 'trw-btn-accent' : 'trw-btn-ghost'}`,
+        id: 'trw-inspect-select',
+        onClick: () => {
+          selectedPartId = isPicked ? null : recA.partId;
+          setFeedback('info', selectedPartId ? 'PART_SELECTED' : 'SELECTION_CLEARED',
+            selectedPartId
+              ? `Selected ${recA.name} (${recA.slotKind}). Click a highlighted slot or Install to seat it.`
+              : 'Cleared selected component.');
+          renderLeftPane();
+          renderInspectPanel();
+          viewport.renderAssembly(assembly, { selectedSlotId, selectedPartKind: selectedPartId ? recA.slotKind : null });
+        }
+      }, isPicked ? 'Selected in Bench' : 'Select for Slot'));
+
+      if (recA.compat.canInstallNow && targetSlotId) {
+        inspectActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-primary',
+          id: 'trw-inspect-install',
+          dataset: { inspectInstallPart: recA.partId, targetSlot: targetSlotId },
+          onClick: () => {
+            selectedPartId = recA.partId;
+            selectedSlotId = targetSlotId;
+            runAction(
+              () => engine.installPart({ assemblyId: assembly.id, slotId: targetSlotId, partId: recA.partId }),
+              'part_installed',
+              { slotId: targetSlotId, animateSlotId: targetSlotId }
+            );
+          }
+        }, `Install → ${targetSlotId}`));
+      } else if (recA.compat.canTestEngineReject && targetSlotId) {
+        inspectActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-danger',
+          id: 'trw-inspect-install',
+          dataset: { inspectInstallPart: recA.partId, targetSlot: targetSlotId },
+          onClick: () => {
+            selectedSlotId = targetSlotId;
+            runAction(
+              () => engine.installPart({ assemblyId: assembly.id, slotId: targetSlotId, partId: recA.partId }),
+              'part_installed',
+              { slotId: targetSlotId }
+            );
+          }
+        }, `Attempt Install → ${targetSlotId} (Socket Mismatch)`));
+      } else {
+        inspectActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost',
+          id: 'trw-inspect-install',
+          disabled: true
+        }, recA.compat.status === 'stage_mismatch' ? `Switch to ${recA.compat.requiredStageLabel}` : 'No Compatible Open Slot'));
+      }
+    } else if (recA.skuId) {
+      inspectActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-primary',
+        id: 'trw-inspect-order',
+        disabled: !recA.affordable,
+        dataset: { inspectOrderSku: recA.skuId },
+        onClick: () => runAction(() => engine.procurePart({ skuId: recA.skuId, qty: 1 }), 'part_procured')
+      }, recA.affordable ? `Order · ${recA.fields.cost.display}` : (recA.unavailableReason || `Unavailable · ${recA.fields.cost.display}`)));
+    }
+
+    if (recB) {
+      inspectActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-ghost',
+        id: 'trw-inspect-swap',
+        onClick: () => {
+          const prevA = inspectPartKey;
+          inspectPartKey = comparePartKey;
+          comparePartKey = prevA;
+          renderLeftPane();
+          renderInspectPanel();
+          const nextSwap = inspectActions.querySelector('#trw-inspect-swap');
+          if (nextSwap) {
+            if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(nextSwap, { markGamepad: true });
+            else try { nextSwap.focus({ preventScroll: true }); } catch {}
+          }
+        }
+      }, 'Swap A ↔ B'));
+    }
+
+    inspectActions.append(el('button', {
+      type: 'button',
+      class: 'trw-btn trw-btn-chip trw-btn-ghost',
+      id: 'trw-inspect-cancel',
+      onClick: () => closeInspector()
+    }, 'Cancel'));
+
+    gamepadCtrl?.syncFocusAfterRender();
+  }
+
   function renderLeftPane() {
     leftList.replaceChildren();
     const assembly = getActiveAssembly();
     const slots = assembly?.slots || [];
     const selectedSlot = slots.find(s => s.slotId === selectedSlotId) || null;
     const matchesSearch = text => !searchQuery || String(text || '').toLowerCase().includes(searchQuery);
+    lastCatalogIndex = buildInspectionCatalog(state, assembly, assets);
+
+    const isContracts = leftTab === 'contracts';
+    filterBar.hidden = isContracts;
+    if (!isContracts) {
+      const source = leftTab === 'inventory' ? 'inventory' : 'catalog';
+      const cats = deriveCategoryOptions(lastCatalogIndex, source);
+      if (!cats.includes(filterCategory)) filterCategory = 'All';
+      filterCatSelect.replaceChildren();
+      for (const c of cats) {
+        const opt = el('option', { value: c }, c === 'All' ? 'All Categories' : c);
+        opt.value = c;
+        opt.selected = c === filterCategory;
+        filterCatSelect.append(opt);
+      }
+      filterCatSelect.value = filterCategory;
+      filterOwnedBtn.hidden = source !== 'catalog';
+      const hasActiveFilters = Boolean(searchQuery || filterCategory !== 'All' || filterFitsOnly || (source === 'catalog' && filterOwnedOnly));
+      filterResetBtn.hidden = !hasActiveFilters;
+    }
 
     if (leftTab === 'inventory') {
-      const items = (state?.inventory || []).filter(i => matchesSearch(`${i.name} ${i.category} ${i.slotKind} ${i.partId}`));
+      const allInv = lastCatalogIndex.filter(r => r.source === 'inventory');
+      const items = filterCatalogRecords(lastCatalogIndex, {
+        source: 'inventory',
+        query: searchQuery,
+        category: filterCategory,
+        fitsOnly: filterFitsOnly
+      });
+      lastFilteredCount = items.length;
+      filterCountEl.textContent = `${items.length}/${allInv.length}`;
       if (!items.length) {
-        leftList.append(el('p', { class: 'trw-empty' }, 'No matching parts in inventory. Switch to Procure to order verified components.'));
+        leftList.append(el('p', { class: 'trw-empty' }, allInv.length
+          ? 'No owned parts match the active filters. Clear filters to show all inventory.'
+          : 'No matching parts in inventory. Switch to Procure to order verified components.'));
         return;
       }
-      for (const item of items) {
+      for (const rec of items) {
+        const item = rec.raw;
         const asset = assets[item.assetKey];
         const targetSlot = (selectedSlot && !selectedSlot.occupied && selectedSlot.slotKind === item.slotKind)
           ? selectedSlot
           : slots.find(s => !s.occupied && s.slotKind === item.slotKind) || null;
         const canInstall = Number(item.qty) > 0 && Boolean(assembly && targetSlot);
         const isPicked = selectedPartId === item.partId;
+        const isInspected = inspectOpen && inspectPartKey === rec.key;
         const specs = (item.specs || []).map(sp => el('span', { class: 'trw-spec' }, `${sp.label}: ${sp.value}`));
+        const compatTag = el('span', {
+          class: `trw-compat-pill trw-tone-${rec.compat.tone}`
+        }, rec.compat.status === 'compatible'
+          ? `Fits ${targetSlot?.slotId || rec.compat.firstOpenSlotId}`
+          : rec.compat.status === 'incompatible_socket'
+            ? 'Socket Mismatch'
+            : rec.compat.status === 'stage_mismatch'
+              ? rec.compat.requiredStageLabel
+              : 'Restricted');
         const installBtn = el('button', {
           type: 'button',
-          class: 'trw-btn trw-btn-accent',
+          class: `trw-btn ${rec.compat.status === 'incompatible_socket' ? 'trw-btn-danger' : 'trw-btn-accent'}`,
           disabled: !canInstall,
           'aria-label': `Install ${item.name}${targetSlot ? ' into ' + targetSlot.label : ''}`,
           dataset: { installPart: item.partId, targetSlot: targetSlot?.slotId || '' },
@@ -1930,9 +2367,18 @@ export function mount(container, options = {}) {
           }
         }, targetSlot ? `Install → ${targetSlot.slotId}` : 'No Open Slot');
 
+        const inspectBtn = el('button', {
+          type: 'button',
+          class: `trw-btn trw-btn-ghost trw-inspect-btn ${isInspected ? 'is-active' : ''}`,
+          dataset: { inspectPart: rec.key },
+          'aria-expanded': String(isInspected),
+          'aria-label': `Inspect ${item.name}`,
+          onClick: () => openInspector(rec.key)
+        }, 'Inspect');
+
         const card = el('article', {
-          class: `trw-card ${isPicked ? 'is-selected' : ''}`,
-          dataset: { partId: item.partId, slotKind: item.slotKind },
+          class: `trw-card ${isPicked ? 'is-selected' : ''} ${isInspected ? 'is-inspected' : ''}`,
+          dataset: { partId: item.partId, slotKind: item.slotKind, recordKey: rec.key },
           onClick: e => {
             if (e.target.closest('button')) return;
             selectedPartId = isPicked ? null : item.partId;
@@ -1946,10 +2392,11 @@ export function mount(container, options = {}) {
           ),
           el('div', { class: 'trw-card-meta' },
             el('span', {}, `${item.category} · ${item.slotKind}`),
+            compatTag,
             asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : el('span', { class: 'trw-warn-tag' }, 'Unmapped GLB')
           ),
           specs.length ? el('div', { class: 'trw-specs' }, specs) : null,
-          el('div', { class: 'trw-card-actions' }, installBtn)
+          el('div', { class: 'trw-card-actions' }, installBtn, inspectBtn)
         );
         leftList.append(card);
       }
@@ -1957,15 +2404,37 @@ export function mount(container, options = {}) {
     }
 
     if (leftTab === 'procurement') {
-      const skus = (state?.procurement || []).filter(p => matchesSearch(`${p.name} ${p.category} ${p.slotKind} ${p.skuId}`));
+      const allCat = lastCatalogIndex.filter(r => r.source === 'catalog');
+      const skus = filterCatalogRecords(lastCatalogIndex, {
+        source: 'catalog',
+        query: searchQuery,
+        category: filterCategory,
+        fitsOnly: filterFitsOnly,
+        ownedOnly: filterOwnedOnly
+      });
+      lastFilteredCount = skus.length;
+      filterCountEl.textContent = `${skus.length}/${allCat.length}`;
       if (!skus.length) {
-        leftList.append(el('p', { class: 'trw-empty' }, 'No procurement SKUs provided by the engine.'));
+        leftList.append(el('p', { class: 'trw-empty' }, allCat.length
+          ? 'No catalog parts match the active search/filter criteria.'
+          : 'No procurement SKUs provided by the engine.'));
         return;
       }
-      for (const sku of skus) {
+      for (const rec of skus) {
+        const sku = rec.raw;
         const asset = assets[sku.assetKey];
         const specs = (sku.specs || []).map(sp => el('span', { class: 'trw-spec' }, `${sp.label}: ${sp.value}`));
         const benefitText = derivePartBenefitSummary(sku);
+        const isInspected = inspectOpen && inspectPartKey === rec.key;
+        const compatTag = el('span', {
+          class: `trw-compat-pill trw-tone-${rec.compat.tone}`
+        }, rec.compat.status === 'compatible'
+          ? 'Fits Bench'
+          : rec.compat.status === 'incompatible_socket'
+            ? 'Socket Mismatch'
+            : rec.compat.status === 'stage_mismatch'
+              ? rec.compat.requiredStageLabel
+              : 'Restricted');
         const orderBtn = el('button', {
           type: 'button',
           class: 'trw-btn trw-btn-primary',
@@ -1974,18 +2443,31 @@ export function mount(container, options = {}) {
           onClick: () => runAction(() => engine.procurePart({ skuId: sku.skuId, qty: 1 }), 'part_procured')
         }, sku.affordable ? `Order · ${sku.costDisplay}` : (sku.unavailableReason || `Unavailable · ${sku.costDisplay}`));
 
-        leftList.append(el('article', { class: 'trw-card', dataset: { skuId: sku.skuId } },
+        const inspectBtn = el('button', {
+          type: 'button',
+          class: `trw-btn trw-btn-ghost trw-inspect-btn ${isInspected ? 'is-active' : ''}`,
+          dataset: { inspectPart: rec.key },
+          'aria-expanded': String(isInspected),
+          'aria-label': `Inspect ${sku.name}`,
+          onClick: () => openInspector(rec.key)
+        }, 'Inspect');
+
+        leftList.append(el('article', {
+          class: `trw-card ${isInspected ? 'is-inspected' : ''}`,
+          dataset: { skuId: sku.skuId, recordKey: rec.key }
+        },
           el('div', { class: 'trw-card-head' },
             el('strong', {}, sku.name),
             el('span', { class: 'trw-price' }, sku.costDisplay)
           ),
           el('div', { class: 'trw-card-meta' },
-            el('span', {}, `${sku.category} · ${sku.slotKind}${sku.stock != null ? ` · Stock ${sku.stock}` : ''}`),
+            el('span', {}, `${sku.category} · ${sku.slotKind}${rec.ownedQty > 0 ? ` · Owned ×${rec.ownedQty}` : ''}`),
+            compatTag,
             asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : null
           ),
           benefitText ? el('p', { class: 'trw-benefit-line' }, benefitText) : null,
           specs.length ? el('div', { class: 'trw-specs' }, specs) : null,
-          el('div', { class: 'trw-card-actions' }, orderBtn)
+          el('div', { class: 'trw-card-actions' }, orderBtn, inspectBtn)
         ));
       }
       return;
@@ -1993,6 +2475,7 @@ export function mount(container, options = {}) {
 
     // Contracts tab (rendered strictly from engine.getState().contracts)
     const contracts = (state?.contracts || []).filter(c => matchesSearch(`${c.title} ${c.summary} ${c.status}`));
+    lastFilteredCount = contracts.length;
     if (!contracts.length) {
       leftList.append(el('p', { class: 'trw-empty' }, 'No contracts injected by game engine.'));
       return;
@@ -2123,6 +2606,10 @@ export function mount(container, options = {}) {
 
   function renderComparePanel() {
     const comp = lastProgression?.comparison || { rows: [], totals: { rackCount: 0, serverCount: 0, computePts: 0, totalCost: 0 }, baselineRackId: null };
+    if (compareOpen && inspectOpen) {
+      inspectOpen = false;
+      inspectPanel.hidden = true;
+    }
     compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
     compareToggleBtn.classList.toggle('is-active', compareOpen);
     comparePanel.hidden = !compareOpen;
@@ -2441,12 +2928,18 @@ export function mount(container, options = {}) {
   function renderAll({ animateSlotId = null } = {}) {
     if (destroyed) return;
     const assembly = getActiveAssembly();
+    if (selectedPartId) {
+      const picked = (state?.inventory || []).find(i => i.partId === selectedPartId && Number(i.qty) > 0) || null;
+      const fitsStage = picked && (assembly?.slots || []).some(s => s.slotKind === picked.slotKind);
+      if (!picked || !fitsStage) selectedPartId = null;
+    }
     lastProgression = buildProgressionDashboard(state, assembly);
     renderHeader();
     renderMissionBar(lastProgression);
     renderComparePanel();
     renderLeftTabs();
     renderLeftPane();
+    if (inspectOpen) renderInspectPanel();
     renderChecklist(lastProgression);
     renderRightPane();
     const pickedPart = (state?.inventory || []).find(i => i.partId === selectedPartId) || null;
@@ -2474,6 +2967,10 @@ export function mount(container, options = {}) {
 
   function handleEscape() {
     if (destroyed) return false;
+    if (inspectOpen) {
+      closeInspector({ restoreFocus: true });
+      return true;
+    }
     if (compareOpen) {
       compareOpen = false;
       renderComparePanel();
@@ -2545,7 +3042,7 @@ export function mount(container, options = {}) {
       }
     },
     getUiState: () => ({
-      compareOpen,
+      compareOpen: compareOpen || inspectOpen,
       hasPickedPart: Boolean(selectedPartId),
       hasNextStep: Boolean(!nextStepBtn.hidden && !nextStepBtn.disabled && lastProgression?.nextStep?.action),
       canCutaway: !shellToggleBtn.hidden
@@ -2557,6 +3054,19 @@ export function mount(container, options = {}) {
     getState: () => state,
     getMetrics: () => viewport.getMetrics(),
     getProgression: () => lastProgression,
+    getInspection: () => {
+      const recA = inspectOpen ? getCatalogRecordByKey(inspectPartKey) : null;
+      const recB = inspectOpen && comparePartKey ? getCatalogRecordByKey(comparePartKey) : null;
+      return {
+        open: inspectOpen,
+        partA: recA,
+        partB: recB,
+        comparison: recA && recB ? buildPartComparison(recA, recB) : null,
+        catalogCount: lastCatalogIndex.length,
+        filteredCount: lastFilteredCount,
+        filter: { tab: leftTab, query: searchQuery, category: filterCategory, fitsOnly: filterFitsOnly, ownedOnly: filterOwnedOnly }
+      };
+    },
     getGamepadState: () => gamepadCtrl?.getState() || null,
     pollGamepadNow: dt => gamepadCtrl?.pollOnce(dt),
     handleEscape,

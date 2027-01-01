@@ -1746,7 +1746,7 @@ function locals(dt){if(CALM||mode!=="free"&&mode!=="camp"||(mobT-=dt)>0)return;c
 // ---------------------------------------------------------------- frame
 let last=performance.now(),slow=0,frames=0;
 function frame(now){
-  requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;pad?.poll(dt);if(panel.on){panel.step(dt);return}step(dt)
+  requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;if(!victor.controls())pad?.poll(dt);if(panel.on){panel.step(dt);return}step(dt)
 }
 // Independent street vendor. Stock and prices come exclusively from the Workbench.
 const victor=(()=>{
@@ -1770,7 +1770,7 @@ const victor=(()=>{
     if(active&&run&&!loading&&distance<35)load();
     root.visible=!!(active&&mesh&&distance<48&&(run||paused));
     near=root.visible&&run&&!camp?.building&&!driving&&distance<3.6&&man.y<2;
-    prompt.hidden=!near;
+    prompt.hidden=!near||!!shop;
     if(!root.visible||!run)return;
     const walk=!near&&turn<=0;
     if(walk){
@@ -1791,18 +1791,75 @@ const victor=(()=>{
       weights[k*2+1]=walk?lift:weights[k*2+1]*Math.max(0,1-dt*12);
     }
   }
+  let controlsHeld=false,lastPad=null,down=[],locked=false;
+  const heldKeys=new Set();
+  const inRange=()=>run&&mode==="camp"&&camp.state.on&&!camp.building&&!driving&&man.y<2&&Math.hypot(man.x-x,man.z+38.4)<3.6;
+  function clearInput(){
+    pad?.letGo();drag=null;stick.x=stick.y=0;tJump=false;firing=aiming=false;
+    for(const k in keys)keys[k]=false;
+    $("stick").firstElementChild.style.transform="";
+  }
+  function finish(d,next="street"){
+    if(shop!==d)return;
+    shop=null;controlsHeld=true;clearInput();d.close();d.remove();
+    if(!run||mode!=="camp")return;
+    if(next==="pause"){pause();return}
+    if(next==="bench"){camp.openWorkbench();return}
+    view.focus({preventScroll:true});
+    if(locked&&!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}
+  }
+  // Consume modal controls until sticks and buttons have returned to neutral.
+  tick.controls=()=>{
+    if(!shop&&!controlsHeld)return false;
+    const p=Array.from(navigator.getGamepads?.()||[]).find(v=>v?.connected&&v.mapping==="standard");
+    const pressed=p?p.buttons.map(b=>b.pressed||b.value>.35):[];
+    const id=p?p.index+"/"+p.id:null;
+    const hit=i=>id===lastPad&&pressed[i]&&!down[i];
+    const close=hit(1),pauseKey=hit(9),go=hit(0),dir=hit(12)?-1:hit(13)?1:0;
+    lastPad=id;down=pressed;
+    if(!shop){
+      controlsHeld=pressed.some(Boolean)||!!p?.axes.some(v=>Math.abs(v)>.2);
+      return true;
+    }
+    if(!inRange()||close||pauseKey){finish(shop,pauseKey?"pause":"street");return true}
+    const buttons=Array.from(shop.querySelectorAll("button:enabled"));
+    if(dir)buttons[(Math.max(0,buttons.indexOf(document.activeElement))+dir+buttons.length)%buttons.length]?.focus();
+    else if(go&&buttons.includes(document.activeElement))document.activeElement.click();
+    return true;
+  };
+  window.addEventListener("keydown",e=>{
+    if(!shop){
+      if(heldKeys.has(e.code)&&e.repeat){e.preventDefault();e.stopImmediatePropagation()}
+      return;
+    }
+    heldKeys.add(e.code);e.stopImmediatePropagation();
+    if(e.repeat||!["Tab","Enter","Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();
+    if(!e.repeat&&(e.code==="Escape"||e.code==="KeyP"))finish(shop,e.code==="KeyP"?"pause":"street");
+  },true);
+  window.addEventListener("keyup",e=>heldKeys.delete(e.code),true);
+  for(const key of ["wheel","pointermove"])window.addEventListener(key,e=>{
+    if(shop&&!shop.contains(e.target))e.stopImmediatePropagation();
+    if(shop&&key==="wheel")e.stopImmediatePropagation();
+  },true);
   let data;
   async function open(){
-    if(!near||!run||shop)return;
-    pause();prompt.hidden=true;
+    if(!near||!inRange()||shop)return;
+    locked=document.pointerLockElement===view;wasLocked=false;
+    if(locked)document.exitPointerLock();
+    for(const code in keys)if(keys[code])heldKeys.add(code);
+    clearInput();prompt.hidden=true;lastPad=null;down=[];
     const d=shop=document.createElement("dialog");d.id="victor";
-    d.style.cssText="width:min(440px,92vw);max-height:86dvh;box-sizing:border-box;padding:22px 20px;background:linear-gradient(155deg,#10394a,#06141f 55%);color:#e9fbff;border:1px solid #289eb7;border-radius:20px;font:15px/1.45 system-ui";
+    d.style.cssText="position:fixed;inset:auto 3vw 4dvh auto;margin:0;width:min(352px,94vw);max-height:66dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:14px 16px;background:linear-gradient(155deg,#10394a,#06141f 55%);color:#e9fbff;border:1px solid #289eb7;border-radius:16px;font:14px/1.3 system-ui";
     d.innerHTML='<small style="color:#60e6ff;letter-spacing:2px">STREET EXCHANGE</small><h2 style="margin:4px 0">Victor Wang</h2><div role="status">Checking Workbench inventory…</div><section></section><button type="button">Return to street</button>';
     const body=d.querySelector("section"),status=d.querySelector("div"),exit=d.querySelector("button");
-    const style="display:block;width:100%;text-align:left;min-height:46px;margin:8px 0;padding:11px 13px;font:bold 14px system-ui;border-radius:10px;border:1px solid #33657a;background:#133345;color:#ecfcff;cursor:pointer";
-    exit.style.cssText=style+";text-align:center;background:transparent";exit.onclick=()=>d.close();
-    d.onclose=()=>{shop=null;d.remove();if(paused&&mode==="camp")$("resume")?.click()};
-    d.addEventListener("keydown",e=>{e.stopPropagation();if(e.repeat)e.preventDefault()});
+    const style="display:block;width:100%;text-align:left;min-height:44px;margin:5px 0;padding:7px 10px;font:bold 13px system-ui;border-radius:10px;border:1px solid #33657a;background:#133345;color:#ecfcff;cursor:pointer";
+    exit.style.cssText=style+";text-align:center;background:transparent";exit.onclick=()=>finish(d);
+    d.setAttribute("aria-label","Trade with Victor Wang");
+    const pauseButton=exit.cloneNode();pauseButton.textContent="Pause";pauseButton.onclick=()=>finish(d,"pause");
+    exit.style.width="64%";pauseButton.style.width="33%";pauseButton.style.marginLeft="3%";
+    pauseButton.style.display=exit.style.display="inline-block";d.append(pauseButton);
+    d.oncancel=e=>{e.preventDefault();finish(d)};
+    d.onclose=()=>finish(d);
     document.body.append(d);d.showModal();
     function item(label,fn,id){
       const b=document.createElement("button");b.type="button";b.style.cssText=style;
@@ -1811,7 +1868,7 @@ const victor=(()=>{
     try{
       const m=await import("./tech-race-adapter.js");
       data??=camp.techRace?{catalog:camp.techRace.catalog,contractsPack:camp.techRace.contractsPack,assets:camp.techRace.assets}:await m.loadTechRacePackageData();
-      if(!d.open||!paused||mode!=="camp")return;
+      if(shop!==d||!d.open||!inRange())return;
       const a=camp.techRace||m.createNativeTechRaceAdapter({...data,campaign:camp});
       function list(){
         const state=a.getState();body.replaceChildren();
@@ -1827,7 +1884,7 @@ const victor=(()=>{
         status.textContent="One "+sku.name+" · "+sku.costDisplay+". Balance after purchase "+(prev.credits-sku.cost).toLocaleString("en-US")+" cr. "+(sku.reserveWarning||"");
         const cancel=item("Cancel",list);cancel.focus();
         const buy=item("Confirm purchase",()=>{
-          if(buy.disabled||!buy.isConnected||!d.open||!paused||camp.techRace!==a)return;
+          if(buy.disabled||!buy.isConnected||shop!==d||!d.open||!inRange()||camp.techRace!==a)return;
           buy.disabled=true;
           try{
             if(JSON.stringify(a.exportExt())!==JSON.stringify(prev))throw Error();
@@ -1837,7 +1894,7 @@ const victor=(()=>{
             if(!result.ok||next.credits!==prev.credits-sku.cost)throw Error();
             try{a.begin(next);if(!camp.store())throw Error()}catch(e){a.begin(prev);throw e}
             body.replaceChildren();status.textContent=sku.name+" saved to Workbench inventory. "+next.credits.toLocaleString("en-US")+" cr remaining.";
-            item("Install in Hardware Workbench",()=>{d.onclose=()=>{shop=null;d.remove();camp.openWorkbench()};d.close()},"bench").focus();
+            item("Install in Hardware Workbench",()=>finish(d,"bench"),"bench").focus();
             item("Browse more parts",list);
           }catch{body.replaceChildren();status.textContent="Order unavailable. No credits spent.";item("Refresh listings",list)}
         },"confirm");
@@ -1847,7 +1904,7 @@ const victor=(()=>{
     }catch{status.textContent="Workbench unavailable. No order placed."}
   }
   prompt.onclick=open;
-  window.addEventListener("keydown",e=>{if(e.code==="KeyJ"&&!e.repeat&&near&&run){e.preventDefault();open()}});
+  window.addEventListener("keydown",e=>{if(e.code==="KeyJ"&&!e.repeat&&near&&run&&!shop){e.preventDefault();open()}});
   return tick;
 })();
 

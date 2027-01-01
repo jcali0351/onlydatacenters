@@ -1,8 +1,7 @@
-// DOT-ARCHITECT-CAMPUS-001A — Campus & Hall 3D Builder Client Bridge
-// Speaks the exact DOT-ARCHITECT-001B v1 wire contract (GET /api/dot/architect/capabilities,
-// POST /api/dot/architect message + action_result) with zero committed tokens/secrets,
-// Offline Local Mock / Guided Preview by default, Preview/Confirm, Undo/Redo, grounded citations,
-// and strictly browser-local speech (localService === true) + live captions.
+// DOT-ARCHITECT-CAMPUS-001A — Campus & Hall 3D Builder Client Bridge (Public Local / Guided Preview)
+// Uses the converged DOT-ARCHITECT-001B v1 hall scene schema (serializeHallScene, apply001BProposal)
+// strictly locally in the browser — zero remote fetches, zero token/endpoint controls on the public site,
+// Preview/Confirm, Undo, and opt-in browser-local-only speech (localService === true) + live captions.
 
 const HALL_ACTIONS = new Set(['create_rack', 'place_item', 'move_item', 'remove_item', 'remove_rack', 'connect', 'disconnect']);
 const HALL_MEDIA = new Set(['fiber', 'copper', 'power', 'coolant']);
@@ -33,10 +32,6 @@ function hasUnsafeKeys(v) {
     if (UNSAFE_KEYS.has(k) || hasUnsafeKeys(v[k])) return true;
   }
   return false;
-}
-
-function isSafeHttpsUrl(u) {
-  return typeof u === 'string' && /^https:\/\/[^\s<>"']{4,500}$/.test(u);
 }
 
 export function serializeHallScene(hall) {
@@ -128,8 +123,11 @@ export function apply001BProposal(currentHall, proposal) {
   };
 }
 
-function build8RackPodProposal(baseRev) {
+function build8RackPodProposal(currentHall) {
   const actions = [];
+  for (const r of (currentHall.racks || [])) {
+    actions.push({ action: 'remove_rack', rack_id: r.id });
+  }
   for (let row = 1; row <= 2; row++) {
     for (let bay = 1; bay <= 4; bay++) {
       const rid = `r${row}-${bay}`;
@@ -148,10 +146,10 @@ function build8RackPodProposal(baseRev) {
     }
   }
   return {
-    proposal_id: 'campus-mock-8pod',
-    base_revision: baseRev,
+    proposal_id: 'campus-local-8pod',
+    base_revision: currentHall.revision,
     actions,
-    preview_totals: { racks: 8, items: 56, links: 16, it_kw_profile: 285.6, basis: 'Local mock campus hall pod using DOT-ARCHITECT-001B v1 schema.' }
+    preview_totals: { racks: 8, items: 56, links: 16, it_kw_profile: 285.6, basis: 'Local guided preview using DOT-ARCHITECT-001B v1 schema.' }
   };
 }
 
@@ -186,13 +184,7 @@ export function mountCampusDotArchitect({ host, campus }) {
 
   let open = false;
   let voiceOn = false;
-  let mode = 'local_mock';
-  let endpointBase = '';
-  let runtimeToken = ''; // Strictly memory only
-  let cloudConsent = false;
-  let serverSession = null;
   let hallScene = { revision: 0, racks: [], links: [] };
-  let pending = null;
   const undoHalls = [];
 
   const toggleBtn = el('button', {
@@ -202,23 +194,8 @@ export function mountCampusDotArchitect({ host, campus }) {
     'aria-expanded': 'false'
   }, '✦ Dot Architect (Hall 3D)');
 
-  const pill = el('button', { type: 'button', id: 'dca-pill', class: 'dca-pill' }, 'LOCAL MOCK · 001B');
+  const pill = el('span', { id: 'dca-pill', class: 'dca-pill' }, 'LOCAL DEMO');
   const closeBtn = el('button', { type: 'button', id: 'dca-close', class: 'dca-close', 'aria-label': 'Close Dot Architect' }, '×');
-  const endpointInput = el('input', { id: 'dca-endpoint', type: 'text', value: '/api/dot/architect', placeholder: '/api/dot/architect' });
-  const tokenInput = el('input', { id: 'dca-token', type: 'password', autocomplete: 'off', placeholder: 'Private preview token (memory only)' });
-  const consentBox = el('input', { id: 'dca-consent', type: 'checkbox' });
-  const connStatus = el('p', { id: 'dca-conn-status', class: 'dca-status' }, 'Offline Local Mock active — zero requests sent.');
-  const connDrawer = el('div', { id: 'dca-conn', class: 'dca-conn', hidden: true },
-    el('label', {}, 'Endpoint', endpointInput),
-    el('label', {}, 'Private Preview Token', tokenInput),
-    el('label', { class: 'dca-check' }, consentBox, el('span', {}, 'Consent: send message, hall summary & last 3 turns to /api/dot/architect (audio stays local).')),
-    el('div', { class: 'dca-row' },
-      el('button', { type: 'button', id: 'dca-connect', class: 'dca-primary', onClick: () => connect001B() }, 'Connect 001B'),
-      el('button', { type: 'button', id: 'dca-disconnect', class: 'dca-muted', onClick: () => disconnect001B() }, 'Local Mock')
-    ),
-    connStatus
-  );
-
   const voiceBtn = el('button', { type: 'button', id: 'dca-voice', class: 'dca-muted', 'aria-pressed': 'false' }, 'Voice: Off');
   const undoBtn = el('button', { type: 'button', id: 'dca-undo', class: 'dca-muted', onClick: () => doUndo() }, '↶ Undo');
   const captionBar = el('p', { id: 'dca-captions', class: 'dca-captions', hidden: true, 'aria-live': 'polite' }, '');
@@ -238,8 +215,7 @@ export function mountCampusDotArchitect({ host, campus }) {
 
   const panel = el('aside', { id: 'dca-panel', class: 'dca-panel', hidden: true, 'aria-label': 'Dot Campus 3D Architect' },
     el('header', { class: 'dca-head' }, el('strong', {}, 'Dot Campus Architect'), pill, closeBtn),
-    connDrawer,
-    el('div', { class: 'dca-tools' }, voiceBtn, undoBtn, el('span', { class: 'dca-note' }, 'Mock / Guided Preview · Local audio only')),
+    el('div', { class: 'dca-tools' }, voiceBtn, undoBtn, el('span', { class: 'dca-note' }, 'Local Guided Preview · Audio stays in browser')),
     captionBar,
     thread,
     quick,
@@ -263,7 +239,6 @@ export function mountCampusDotArchitect({ host, campus }) {
 
   toggleBtn.addEventListener('click', () => setOpen(!open));
   closeBtn.addEventListener('click', () => setOpen(false));
-  pill.addEventListener('click', () => { connDrawer.hidden = !connDrawer.hidden; });
   voiceBtn.addEventListener('click', () => {
     voiceOn = !voiceOn;
     voiceBtn.setAttribute('aria-pressed', String(voiceOn));
@@ -271,52 +246,6 @@ export function mountCampusDotArchitect({ host, campus }) {
     if (!voiceOn) { try { window.speechSynthesis?.cancel(); } catch {} captionBar.hidden = true; }
   });
   form.addEventListener('submit', e => { e.preventDefault(); runPrompt(input.value); });
-
-  async function connect001B() {
-    const tok = tokenInput.value.trim();
-    if (!tok || !consentBox.checked) {
-      connStatus.textContent = 'Enter private preview token and check cloud consent first.';
-      return { ok: false };
-    }
-    const base = endpointInput.value.trim().replace(/\/+$/, '').replace(/\/api\/dot\/architect$/, '');
-    try {
-      const res = await fetch(`${base}/api/dot/architect/capabilities`, {
-        method: 'GET',
-        credentials: 'omit',
-        headers: { Authorization: 'Bearer ' + tok }
-      });
-      const data = await res.json();
-      if (res.status !== 200 || data?.status !== 'ok') {
-        connStatus.textContent = `Rejected (HTTP ${res.status}: ${data?.status || 'unauthorized'}). Staying in Local Mock.`;
-        return { ok: false, status: res.status };
-      }
-      mode = '001b';
-      endpointBase = base;
-      runtimeToken = tok;
-      cloudConsent = true;
-      serverSession = null;
-      pill.textContent = `001B · ${data.model || 'LIVE'}`;
-      connStatus.textContent = `Connected to ${data.model}.`;
-      connDrawer.hidden = true;
-      addMsg('bot', `Connected to DOT-ARCHITECT-001B (${data.model}). Proposals preview before modifying the 3D Data Hall.`);
-      return { ok: true, capabilities: data };
-    } catch (err) {
-      connStatus.textContent = `Connection failed: ${err?.message || 'network error'}.`;
-      return { ok: false };
-    }
-  }
-
-  function disconnect001B() {
-    mode = 'local_mock';
-    runtimeToken = '';
-    cloudConsent = false;
-    serverSession = null;
-    tokenInput.value = '';
-    consentBox.checked = false;
-    pill.textContent = 'LOCAL MOCK · 001B';
-    connStatus.textContent = 'Offline Local Mock active — zero requests sent.';
-    connDrawer.hidden = true;
-  }
 
   function doUndo() {
     if (campus.undo()) {
@@ -328,31 +257,14 @@ export function mountCampusDotArchitect({ host, campus }) {
     return false;
   }
 
-  async function send001BActionResult(proposalId, outcome) {
-    if (mode !== '001b' || !serverSession || !proposalId) return null;
-    const res = await fetch(`${endpointBase}/api/dot/architect`, {
-      method: 'POST',
-      credentials: 'omit',
-      headers: { Authorization: 'Bearer ' + runtimeToken, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ v: 1, type: 'action_result', session: serverSession, proposal_id: proposalId, outcome, scene: serializeHallScene(hallScene) })
-    });
-    const reply = await res.json();
-    if (reply?.session) serverSession = reply.session;
-    if (reply?.message) {
-      addMsg('bot', reply.message);
-      if (voiceOn) speakLocalOnly(reply.speech?.text || reply.message, captionBar);
-    }
-    return reply;
-  }
-
-  function presentProposal(proposal, is001B) {
+  function presentProposal(proposal) {
     const sim = apply001BProposal(hallScene, proposal);
     const pt = proposal.preview_totals || {};
     const confirmBtn = el('button', {
       type: 'button',
       class: 'dca-primary',
       disabled: !sim.ok,
-      onClick: async () => {
+      onClick: () => {
         confirmBtn.disabled = true;
         cancelBtn.disabled = true;
         if (!sim.ok) return;
@@ -361,17 +273,15 @@ export function mountCampusDotArchitect({ host, campus }) {
         campus.apply001BHallScene(hallScene);
         campus.explain(`Dot Campus Architect applied ${hallScene.racks.length} racks (${hallScene.links.length} links · rev ${hallScene.revision}).`);
         addMsg('bot', `Applied ${hallScene.racks.length} racks inside the 3D Data Hall (rev ${hallScene.revision}).`);
-        if (is001B) await send001BActionResult(proposal.proposal_id, 'applied');
       }
     }, sim.ok ? 'Confirm & Build in 3D Hall' : 'Blocked');
     const cancelBtn = el('button', {
       type: 'button',
       class: 'dca-muted',
-      onClick: async () => {
+      onClick: () => {
         confirmBtn.disabled = true;
         cancelBtn.disabled = true;
         addMsg('bot', 'Preview cancelled; 3D hall unchanged.');
-        if (is001B) await send001BActionResult(proposal.proposal_id, 'rejected');
       }
     }, 'Cancel');
     const card = el('div', { class: 'dca-card' },
@@ -381,10 +291,9 @@ export function mountCampusDotArchitect({ host, campus }) {
     );
     thread.append(card);
     thread.scrollTop = thread.scrollHeight;
-    pending = { proposal, sim };
   }
 
-  async function runPrompt(raw) {
+  function runPrompt(raw) {
     const q = String(raw || '').trim();
     if (!q) return null;
     if (!open) setOpen(true);
@@ -393,37 +302,6 @@ export function mountCampusDotArchitect({ host, campus }) {
 
     if (/^\s*undo\b/i.test(q)) return doUndo();
 
-    if (mode === '001b' && cloudConsent && runtimeToken) {
-      try {
-        const res = await fetch(`${endpointBase}/api/dot/architect`, {
-          method: 'POST',
-          credentials: 'omit',
-          headers: { Authorization: 'Bearer ' + runtimeToken, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ v: 1, type: 'message', session: serverSession, message: q.slice(0, 900), scene: serializeHallScene(hallScene), consent: { cloud: true } })
-        });
-        const reply = await res.json();
-        if (reply?.session) serverSession = reply.session;
-        if (reply?.message) {
-          addMsg('bot', reply.message);
-          if (voiceOn) speakLocalOnly(reply.speech?.text || reply.message, captionBar);
-        }
-        if (Array.isArray(reply?.citations) && reply.citations.length) {
-          const list = el('div', { class: 'dca-cites' },
-            reply.citations.map(c => isSafeHttpsUrl(c.url)
-              ? el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, `[${c.n}] ${c.title}`)
-              : el('span', {}, `[${c.n}] ${c.title}`))
-          );
-          thread.append(list);
-        }
-        if (reply?.status === 'proposed' && reply.proposal) presentProposal(reply.proposal, true);
-        return reply;
-      } catch (err) {
-        addMsg('bot', `001B unreachable (${err?.message || 'network error'}); local mock remains available.`);
-        return null;
-      }
-    }
-
-    // Offline Local Mock Campus/Hall scenarios
     if (/\bthermal|airflow|heat\b/i.test(q)) {
       campus.enterHall(0);
       campus.setOverlay('thermal');
@@ -440,15 +318,14 @@ export function mountCampusDotArchitect({ host, campus }) {
       if (voiceOn) speakLocalOnly(msg, captionBar);
       return { ok: true };
     }
-    // Default: propose an 8-rack liquid-cooled AI hall pod using exact 001B schema
-    const prop = build8RackPodProposal(hallScene.revision);
+    const prop = build8RackPodProposal(hallScene);
     const msg = 'Proposed an 8-rack (2×4) 48U direct-liquid AI pod with 24 GPU trays, NVMe storage, Cisco fabric switches, and CoolIT CDUs. Click Confirm to build inside the 3D Data Hall.';
     addMsg('bot', msg);
     if (voiceOn) speakLocalOnly(msg, captionBar);
-    presentProposal(prop, false);
+    presentProposal(prop);
     return { ok: true, proposal: prop };
   }
 
-  addMsg('bot', 'Dot Campus 3D Architect ready (Offline Mock / 001B v1 compatible). Build multi-rack AI pods inside the live 3D Data Hall or switch to Thermal / Campus views.');
-  return { open: () => setOpen(true), close: () => setOpen(false), runPrompt, connect001B, disconnect001B, getHallScene: () => serializeHallScene(hallScene) };
+  addMsg('bot', 'Preview multi-rack AI pods inside the 3D Data Hall using the local catalog. Confirm to assemble, or cancel to keep your current layout.');
+  return { open: () => setOpen(true), close: () => setOpen(false), runPrompt, getHallScene: () => serializeHallScene(hallScene) };
 }

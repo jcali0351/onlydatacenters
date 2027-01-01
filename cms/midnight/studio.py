@@ -215,9 +215,11 @@ for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js
     put(part,read(ramp/part))
     game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
 # Publish only dialogue listed in the game's local voice inventory.
-for part in ("mission-data.js","voice-cast.js","voice-data.mjs","voice-bridge.mjs"):
+for part in ("mission-data.js","voice-cast.js","voice-data.mjs","voice-radio.mjs","voice-bridge.mjs"):
     put(part,(ramp/part).read_bytes())
-for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export default ").strip().rstrip(";")):
+game=one(game,'from "./voice-bridge.mjs"','from "./voice-bridge.mjs?v='+digest(files["voice-bridge.mjs"])[:12]+'"')
+for line in (line for source in ("voice-data.mjs","voice-radio.mjs")
+             for line in json.loads(files[source].decode().removeprefix("export default ").strip().rstrip(";"))):
     asset=line["asset"]
     if not re.fullmatch(r"voice/[a-z0-9-]{1,64}\.wav",asset):
         raise ValueError("Invalid dialogue path")

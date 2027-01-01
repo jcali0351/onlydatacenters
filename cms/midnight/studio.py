@@ -211,8 +211,10 @@ page('arcade.html',"""<!doctype html>
 ramp=cms/"rampage"
 # The game's own modules carry their hash in the import, so a browser never mixes an old one with a new game.
 game=read(ramp/"rampage.js")
+put("campus-plot.js",read(ramp/"campus-plot.js"))
 for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js","landmarks.js","rivals.js","doors.js","rubble.js","vehicles.js","hero.js","gamepad.js","missions.js","look.js","surfaces.js"):
     put(part,read(ramp/part))
+    if part=="campaign.js": files[part]=files[part].replace(b'./campus-plot.js"',b'./campus-plot.js?v='+digest(files["campus-plot.js"])[:12].encode()+b'"')
     game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
 # Publish only dialogue listed in the game's local voice inventory.
 for part in ("mission-data.js","voice-cast.js","voice-data.mjs","voice-radio.mjs","voice-bridge.mjs"):

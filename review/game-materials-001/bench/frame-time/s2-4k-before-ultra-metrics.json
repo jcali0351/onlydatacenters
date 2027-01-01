@@ -1,0 +1,214 @@
+{
+ "label": "s2-4k-before-ultra",
+ "query": "?calm&q=ultra",
+ "set": "street",
+ "staged": false,
+ "viewport": [
+  3840,
+  2160
+ ],
+ "readyMs": 3423,
+ "heroMs": 5365,
+ "settled": {
+  "sceneryMs": 15568,
+  "quietMs": 21128,
+  "programs": 194
+ },
+ "scenes": {
+  "s01-street-day-dry": {
+   "calls": 177,
+   "triangles": 1155913,
+   "geometries": 370,
+   "textures": 181,
+   "programs": 197
+  },
+  "s08-roofs-day-dry": {
+   "calls": 130,
+   "triangles": 907523,
+   "geometries": 373,
+   "textures": 181,
+   "programs": 199
+  },
+  "s11-block-aerial-day-dry": {
+   "calls": 160,
+   "triangles": 1171616,
+   "geometries": 374,
+   "textures": 182,
+   "programs": 199
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "look": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 41,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 3.4,
+   "p95": 4.6,
+   "n": 120
+  }
+ },
+ "surfaces": null,
+ "gl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pixelRatio": 1,
+  "shadows": true,
+  "maxLayers": 2048,
+  "maxTexture": 16384,
+  "buffer": [
+   3840,
+   2160
+  ]
+ },
+ "bench": {
+  "s01-street-day-dry": {
+   "median": 7.6,
+   "mean": 7.78,
+   "p95": 9.1,
+   "p99": 10,
+   "worst": 11.9,
+   "frames": 400,
+   "tier": "ultra",
+   "sync": true,
+   "long": []
+  },
+  "s08-roofs-day-dry": {
+   "median": 8.1,
+   "mean": 8.21,
+   "p95": 9.5,
+   "p99": 10.5,
+   "worst": 10.9,
+   "frames": 400,
+   "tier": "ultra",
+   "sync": true,
+   "long": []
+  },
+  "s11-block-aerial-day-dry": {
+   "median": 9,
+   "mean": 9.15,
+   "p95": 10.4,
+   "p99": 11.7,
+   "worst": 14,
+   "frames": 400,
+   "tier": "ultra",
+   "sync": true,
+   "long": []
+  }
+ },
+ "lookAfter": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 41,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 9,
+   "p95": 10.4,
+   "n": 120
+  }
+ },
+ "heapMB": 303.6,
+ "requests": 196,
+ "payloadMB": 112.52,
+ "notFound": [
+  "/favicon.ico",
+  "/favicon.ico"
+ ],
+ "byType": {
+  "html": 0,
+  "css": 0.04,
+  "js": 1.34,
+  "mjs": 0.03,
+  "jpg": 1.57,
+  "glb": 107.63,
+  "hdr": 1.37,
+  "mp3": 0.25,
+  "wav": 0.31
+ },
+ "surfaceFiles": [],
+ "largest": [
+  [
+   "/cast/bot-spider.glb",
+   3.81
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/v-ifv.glb",
+   2.7
+  ],
+  [
+   "/cast/tank.glb",
+   2.6
+  ],
+  [
+   "/cast/bld-office.glb",
+   2.36
+  ],
+  [
+   "/cast/bld-hq.glb",
+   2.06
+  ],
+  [
+   "/cast/bld-giga.glb",
+   2.02
+  ],
+  [
+   "/cast/overlord.glb",
+   1.98
+  ],
+  [
+   "/cast/bot-scrap.glb",
+   1.94
+  ],
+  [
+   "/cast/tree-birch.glb",
+   1.9
+  ],
+  [
+   "/cast/tree-oak.glb",
+   1.7
+  ]
+ ]
+}

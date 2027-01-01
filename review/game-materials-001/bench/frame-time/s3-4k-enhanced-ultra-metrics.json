@@ -1,0 +1,367 @@
+{
+ "label": "s3-4k-enhanced-ultra",
+ "query": "?calm&q=ultra&enhanced=1",
+ "set": "street",
+ "staged": false,
+ "viewport": [
+  3840,
+  2160
+ ],
+ "readyMs": 5329,
+ "heroMs": 8418,
+ "settled": {
+  "sceneryMs": 25844,
+  "quietMs": 35247,
+  "programs": 203
+ },
+ "scenes": {
+  "s01-street-day-dry": {
+   "calls": 173,
+   "triangles": 1078077,
+   "geometries": 370,
+   "textures": 184,
+   "programs": 206
+  },
+  "s08-roofs-day-dry": {
+   "calls": 126,
+   "triangles": 835527,
+   "geometries": 373,
+   "textures": 184,
+   "programs": 208
+  },
+  "s11-block-aerial-day-dry": {
+   "calls": 164,
+   "triangles": 1207696,
+   "geometries": 374,
+   "textures": 185,
+   "programs": 208
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "look": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 41,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 6.1,
+   "p95": 8.3,
+   "n": 120
+  }
+ },
+ "surfaces": {
+  "version": "MAT-001",
+  "layers": 11,
+  "size": 1024,
+  "enabled": true,
+  "wanted": true,
+  "loading": false,
+  "waiting": false,
+  "progress": 1,
+  "ready": true,
+  "on": true,
+  "settled": true,
+  "failed": null,
+  "patched": 44,
+  "downloadMB": 13.56,
+  "loadMs": 6958,
+  "textureMB": 117.3,
+  "wet": 0,
+  "night": 0,
+  "mood": false
+ },
+ "gl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pixelRatio": 1,
+  "shadows": true,
+  "maxLayers": 2048,
+  "maxTexture": 16384,
+  "buffer": [
+   3840,
+   2160
+  ]
+ },
+ "bench": {
+  "s01-street-day-dry": {
+   "median": 11.2,
+   "mean": 11.12,
+   "p95": 13.2,
+   "p99": 15.3,
+   "worst": 46.2,
+   "frames": 400,
+   "tier": "ultra",
+   "sync": true,
+   "long": []
+  },
+  "s08-roofs-day-dry": {
+   "median": 10.7,
+   "mean": 10.88,
+   "p95": 13.3,
+   "p99": 15.2,
+   "worst": 15.7,
+   "frames": 400,
+   "tier": "ultra",
+   "sync": true,
+   "long": []
+  },
+  "s11-block-aerial-day-dry": {
+   "median": 12.8,
+   "mean": 12.66,
+   "p95": 15.2,
+   "p99": 16,
+   "worst": 19.3,
+   "frames": 400,
+   "tier": "ultra",
+   "sync": true,
+   "long": []
+  }
+ },
+ "lookAfter": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 41,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 12.8,
+   "p95": 15,
+   "n": 120
+  }
+ },
+ "heapMB": 383.9,
+ "requests": 229,
+ "payloadMB": 125.96,
+ "notFound": [
+  "/favicon.ico",
+  "/favicon.ico"
+ ],
+ "byType": {
+  "html": 0,
+  "css": 0.04,
+  "js": 1.38,
+  "mjs": 0.03,
+  "jpg": 15.14,
+  "glb": 107.63,
+  "hdr": 1.37,
+  "mp3": 0.25,
+  "wav": 0.15
+ },
+ "surfaceFiles": [
+  [
+   "/cast/surf-asphalt-h.jpg",
+   304258
+  ],
+  [
+   "/cast/surf-asphalt-c.jpg",
+   421285
+  ],
+  [
+   "/cast/surf-asphalt-n.jpg",
+   1003167
+  ],
+  [
+   "/cast/surf-concrete-c.jpg",
+   113514
+  ],
+  [
+   "/cast/surf-concrete-n.jpg",
+   285102
+  ],
+  [
+   "/cast/surf-concrete-h.jpg",
+   424985
+  ],
+  [
+   "/cast/surf-brick-c.jpg",
+   335176
+  ],
+  [
+   "/cast/surf-brick-h.jpg",
+   130827
+  ],
+  [
+   "/cast/surf-brick-n.jpg",
+   729179
+  ],
+  [
+   "/cast/surf-slate-c.jpg",
+   194395
+  ],
+  [
+   "/cast/surf-slate-h.jpg",
+   203487
+  ],
+  [
+   "/cast/surf-slate-n.jpg",
+   464886
+  ],
+  [
+   "/cast/surf-metal-c.jpg",
+   129034
+  ],
+  [
+   "/cast/surf-metal-n.jpg",
+   357825
+  ],
+  [
+   "/cast/surf-metal-h.jpg",
+   111420
+  ],
+  [
+   "/cast/surf-plaster-c.jpg",
+   314251
+  ],
+  [
+   "/cast/surf-plaster-h.jpg",
+   223991
+  ],
+  [
+   "/cast/surf-plaster-n.jpg",
+   562013
+  ],
+  [
+   "/cast/surf-lawn-c.jpg",
+   334147
+  ],
+  [
+   "/cast/surf-lawn-h.jpg",
+   429701
+  ],
+  [
+   "/cast/surf-lawn-n.jpg",
+   1297130
+  ],
+  [
+   "/cast/surf-turf-c.jpg",
+   238983
+  ],
+  [
+   "/cast/surf-turf-h.jpg",
+   437434
+  ],
+  [
+   "/cast/surf-turf-n.jpg",
+   1159760
+  ],
+  [
+   "/cast/surf-soil-c.jpg",
+   289492
+  ],
+  [
+   "/cast/surf-soil-h.jpg",
+   130338
+  ],
+  [
+   "/cast/surf-soil-n.jpg",
+   976701
+  ],
+  [
+   "/cast/surf-gravel-h.jpg",
+   442340
+  ],
+  [
+   "/cast/surf-gravel-c.jpg",
+   490749
+  ],
+  [
+   "/cast/surf-gravel-n.jpg",
+   1379118
+  ],
+  [
+   "/cast/surf-siding-c.jpg",
+   32854
+  ],
+  [
+   "/cast/surf-siding-n.jpg",
+   203006
+  ],
+  [
+   "/cast/surf-siding-h.jpg",
+   66845
+  ]
+ ],
+ "largest": [
+  [
+   "/cast/bot-spider.glb",
+   3.81
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/v-ifv.glb",
+   2.7
+  ],
+  [
+   "/cast/tank.glb",
+   2.6
+  ],
+  [
+   "/cast/bld-office.glb",
+   2.36
+  ],
+  [
+   "/cast/bld-hq.glb",
+   2.06
+  ],
+  [
+   "/cast/bld-giga.glb",
+   2.02
+  ],
+  [
+   "/cast/overlord.glb",
+   1.98
+  ],
+  [
+   "/cast/bot-scrap.glb",
+   1.94
+  ],
+  [
+   "/cast/tree-birch.glb",
+   1.9
+  ],
+  [
+   "/cast/tree-oak.glb",
+   1.7
+  ]
+ ]
+}

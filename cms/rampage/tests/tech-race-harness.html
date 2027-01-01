@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAME-TECH-RACE-003 · Isolated Workbench Visual Dev Harness (Synthetic Fixture)</title>
+  <link rel="stylesheet" href="../tech-race-ui.css">
+  <style>
+    html,body{margin:0;padding:0;width:100%;height:100%;background:#04101d;color:#e8f6ff}
+    #app{width:100%;min-height:100dvh}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import * as THREE from '/studio/vendor/three.module.min.js';
+    import { factory } from '/studio/cast/loader.js';
+    import { mount, unmount, DEFAULT_VERIFIED_ASSET_REGISTRY } from '../tech-race-ui.js';
+    import { createSyntheticVisualFixture } from './tech-race-synthetic-fixture.mjs';
+
+    const { GLTFLoader } = factory(THREE);
+    const engine = createSyntheticVisualFixture();
+    const root = document.getElementById('app');
+
+    const handle = mount(root, {
+      engine,
+      assets: DEFAULT_VERIFIED_ASSET_REGISTRY,
+      assetBaseUrl: '/studio',
+      three: THREE,
+      gltfLoader: new GLTFLoader()
+    });
+
+    window.__techRaceHarness = {
+      handle,
+      engine,
+      unmount: () => unmount(handle),
+      remount: () => mount(root, {
+        engine,
+        assets: DEFAULT_VERIFIED_ASSET_REGISTRY,
+        assetBaseUrl: '/studio',
+        three: THREE,
+        gltfLoader: new GLTFLoader()
+      })
+    };
+  </script>
+</body>
+</html>

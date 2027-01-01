@@ -2,8 +2,10 @@ const lots=[-6,0,6,12,16,-38,-44,44,-58,58].map(x=>({x,z:-53})).sort((a,b)=>Math
 const price=40000;
 // One fitted hall replaces one 2 MW game pod. Never add the rack itself as a second load.
 function valid(plot){
-  return !!(plot?.v===1&&Number.isInteger(plot.lot)&&lots[plot.lot]&&
-    Object.keys(plot).every(k=>["v","lot","rack","indoor"].includes(k))&&
+  return !!((plot?.v===1&&!Object.hasOwn(plot,"phase")||plot?.v===2&&
+    (plot.rack===null?["lot","shell"]:["mounted","power","cooling","online"]).includes(plot.phase)&&
+    (plot.phase==="online"||plot.indoor===undefined))&&Number.isInteger(plot.lot)&&lots[plot.lot]&&
+    Object.keys(plot).every(k=>["v","lot","rack","indoor","phase"].includes(k))&&
     (plot.rack===null||typeof plot.rack==="string"&&plot.rack.length>0)&&
     (plot.indoor===undefined||Number.isSafeInteger(plot.indoor)&&plot.indoor>=0&&plot.indoor<=90&&plot.rack!==null));
 }
@@ -11,7 +13,8 @@ export function indoor(site,plot,tech){
   if(!valid(plot)||!online(plot,tech)||!(site.cash>=price)||(plot.indoor||0)>=90)return null;
   return {label:"Add indoor load · 2 MW · $40,000",cost:price,next:{...plot,indoor:(plot.indoor||0)+1}};
 }
-export function online(plot,tech){
+export function online(plot,tech){return mounted(plot,tech)&&(plot.v===1||plot.phase==="online")}
+function mounted(plot,tech){
   return !!(valid(plot)&&typeof plot.rack==="string"&&
     tech?.schema_ver==="1.0"&&Object.hasOwn(tech.racks||{},plot.rack)&&tech.racks[plot.rack]?.commissioned===true);
 }
@@ -21,16 +24,27 @@ export function plan(site,plot,tech,available){
   if(!plot){
     const lot=lots.findIndex(available);
     if(lot<0)return {reason:"No clear lot near the site"};
-    if(!Number.isFinite(site.cash)||site.cash<price)return {reason:"Need $40,000 site cash"};
-    return {label:"Build Hall 01 · $40,000",cost:price,next:{v:1,lot,rack:null}};
+    return {label:"Prepare lot · no charge",cost:0,next:{v:2,phase:"lot",lot,rack:null}};
   }
-  if(plot.rack!==null)return {reason:online(plot,tech)?"Installed · "+plot.rack:"Assigned rack unavailable"};
-  if(!(site.power>=site.load&&site.cooling>=site.load))return {reason:"Add power and cooling to meet site load"};
+  if(plot.phase==="lot"){
+    if(!available(lots[plot.lot]))return {reason:"Stand outside the lot and check that the pad is clear."};
+    if(!(site.cash>=price))return {reason:"Need $40,000 site cash"};
+    return {label:"Build Hall 01 · $40,000",cost:price,next:{...plot,phase:"shell"}};
+  }
+  if(plot.rack!==null){
+    if(!mounted(plot,tech))return {reason:"Assigned rack unavailable"};
+    if(online(plot,tech))return {reason:"Online · "+plot.rack+" · Resume to collect normal site income."};
+    const target=site.load+2;
+    if(plot.phase==="mounted"||site.power<target)return {kind:"power",short:site.power<target};
+    if(plot.phase==="power"||site.cooling<target)return {kind:"cool",short:site.cooling<target};
+    return {label:"Commission Hall 01 · +2 MW",cost:0,next:{...plot,phase:"online"}};
+  }
+  if(!(site.power>=site.load&&site.cooling>=site.load))return {reason:"Restore existing site utilities first"};
   const rack=Object.keys(tech?.racks||{}).sort().find(id=>id&&tech.racks[id]?.commissioned===true);
-  return rack?{label:"Install "+rack,cost:0,next:{...plot,rack}}:{reason:"Commission a rack in Hardware Workbench"};
+  return rack?{label:"Install "+rack,cost:0,next:{...plot,v:2,phase:"mounted",rack}}:{reason:"Commission a rack in Hardware Workbench"};
 }
 
-export function campus({THREE:T,group,s,man,solid,story,tech,store}){
+export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
   let plot,hall,dialog,fitted=false;
   const free=({x,z})=>{
     if(Math.abs(x)===44||Math.abs(man.x-x)<5&&Math.abs(man.z-z)<4)return false;
@@ -54,6 +68,15 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store}){
       o.position.set(a,b,c);parent.add(o);
     };
     box(0,.025,0,8,.05,6,0x657786);
+    if(plot.phase==="lot"){
+      for(const i of [-1,1])for(const j of [-1,1])box(i*3.9,.45,j*2.9,.09,.9,.09,0xffc75c,true);
+      return;
+    }
+    if(!fitted){
+      const ghost=new T.Mesh(new T.BoxGeometry(.6,2.06,1.1),new T.MeshBasicMaterial({color:0x46eaff,transparent:true,opacity:.25,depthWrite:false}));
+      ghost.position.set(0,1.08,-1);hall.add(ghost);
+      for(const i of [-1,1])box(i*.3,1.08,-.45,.025,2.06,.025,0x46eaff,true);
+    }
     box(0,3.65,0,8,.26,6,0x263946);
     box(0,1.8,-2.9,8,3.6,.2,0x496074);
     for(const sign of [-1,1]){
@@ -73,7 +96,19 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store}){
     if(!hall)return false;
     const a=Math.abs(x-hall.position.x),b=z-hall.position.z;
     if(a>=4+r||Math.abs(b)>=3+r)return false;
+    if(plot.phase==="lot")return reserve;
     return reserve||a>3.8-r||b< -2.8+r||(b>2.8-r&&a>1.6-r)||!!(fitted&&a<.3+r&&Math.abs(b+1)<.55+r);
+  }
+  function proposal(t){
+    const p=plan(s,plot,t,free);
+    if(p.kind){
+      const power=p.kind==="power";
+      const link=p.short?utility(p.kind,lots[plot.lot]):{cost:0,label:power?"Connect power":"Connect cooling"};
+      return link.reason?link:{...link,next:{...plot,phase:power?"power":"cooling"}};
+    }
+    if(p.next?.phase==="mounted"&&(!hall||man.y>1.6||Math.abs(man.x-hall.position.x)>3.2||Math.abs(man.z-hall.position.z)>2.35))
+      return {reason:"Enter the cyan doorway from the +Z side. Pause inside, facing the rack preview."};
+    return p;
   }
   function open(){
     if(!s.on||dialog)return;
@@ -82,32 +117,45 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store}){
     d.innerHTML='<small style="color:#65dcff">CAMPUS / 01</small><h2>Site construction</h2><p></p><p></p><p role="status"></p><button type="button"></button> <button type="button">Back</button>';
     const [balance,details,status]=d.querySelectorAll("p"),[action,back]=d.querySelectorAll("button");
     for(const b of [action,back])b.style.cssText="padding:12px;border-radius:8px;margin-top:8px;background:#7be4ff;color:#062134;font-weight:bold;min-height:44px";
+    d.style.maxHeight="85dvh";d.style.overflow="auto";
     d.onclose=()=>{d.remove();if(dialog===d)dialog=null};
     back.onclick=()=>d.close();
     d.addEventListener("keydown",e=>{e.stopPropagation();if(e.repeat)e.preventDefault()});
     function show(review=false){
-      const t=tech(),base=plan(s,plot,t,free),upgrade=indoor(s,plot,t),p=upgrade||base;
+      const t=tech(),base=proposal(t),upgrade=indoor(s,plot,t),p=upgrade||base;
       balance.textContent="Site cash $"+Math.floor(s.cash).toLocaleString("en-US")+" · Workbench "+(t?.credits??"unopened")+(t?" credits":"");
       details.textContent=plot&&hall?"Hall 01 · X "+hall.position.x+" / Z "+hall.position.z+" · "+s.power.toFixed(1)+" MW power / "+s.cooling.toFixed(1)+" MW cooling / "+s.load.toFixed(1)+" MW load. A fitted hall adds one 2 MW game load. Add power and cooling to serve it.":"Reserve the nearest clear 8 × 6 m lot. Existing pods stay online. Site cash pays for construction.";
-      status.textContent=review?"Confirm this change to your saved site.":(base.reason||"")+(fitted?" · Indoor additions: "+(plot.indoor||0)+(s.cash<price?" · $40,000 per additional 2 MW":""):"");
+      status.textContent=review?"Confirm this change to your saved site.":(base.reason||"")+(online(plot,t)?" · Indoor additions: "+(plot.indoor||0)+(s.cash<price?" · $40,000 per additional 2 MW":""):"");
+      const phase=plot?.phase||(fitted?"online":hall?"shell":"start");
+      d.querySelector("small").textContent="HALL 01  /  "+({start:"01  PREPARE",lot:"02  ENCLOSE",shell:"03  FIT OUT",mounted:"04  POWER",power:"04  COOLING",cooling:"05  COMMISSION",online:"ONLINE"}[phase]||"CHECK SAVE");
+      if(phase==="shell"){
+        const dx=hall.position.x-man.x,dz=hall.position.z+3-man.z;
+        const angle=Math.atan2(dx,-dz)+man.yaw;
+        const turn=Math.round(Math.atan2(Math.sin(angle),Math.cos(angle))*180/Math.PI);
+        details.textContent="Cyan entrance · "+Math.round(Math.hypot(dx,dz))+" m away · "+(Math.abs(turn)<8?"ahead":Math.abs(turn)+"° "+(turn>0?"right":"left"))+". Pause inside to fit the rack.";
+      }
+      if(phase==="shell"&&!p.next)details.textContent+=" Use Hardware Workbench to seat and commit two 4U servers, then a 42U frame with PDU, servers and switch. Commit the rack before fitting.";
+      if(phase==="online")details.textContent+=" Serving "+s.served.toFixed(1)+" MW across the site.";
       action.hidden=!p.next;
+      action.disabled=!p.next;
+      if(p.install)status.textContent=review?"Install and link this utility using site cash?":"Additional site capacity required.";
       if(!p.next)return;
       action.textContent=(review?"Confirm · ":"")+p.label;
       action.onclick=()=>{
         if(!review)return show(true);
-        const check=upgrade?indoor(s,plot,tech()):plan(s,plot,tech(),free);
+        const check=upgrade?indoor(s,plot,tech()):proposal(tech());
         if(!s.on||!d.open||JSON.stringify(check)!==JSON.stringify(p))return show();
-        if(hall&&!fitted&&Math.abs(man.x-hall.position.x)<.85&&Math.abs(man.z-hall.position.z+1)<1.1){
+        if(p.next.phase==="mounted"&&Math.abs(man.x-hall.position.x)<.85&&Math.abs(man.z-hall.position.z+1)<1.1){
           status.textContent="Step clear of the rack position first.";return;
         }
         const old=plot,cash=s.cash;
-        plot=p.next;s.cash-=p.cost;
+        const undo=p.install?.();plot=p.next;s.cash-=p.cost;
         let saved=false;
-        try{saved=store()}finally{if(!saved){plot=old;s.cash=cash;status.textContent="Save failed. No changes made."}}
-        if(saved){if(!hall)draw();show()}
+        try{saved=store()}finally{if(!saved){undo?.();plot=old;s.cash=cash;status.textContent="Save failed. No changes made."}}
+        if(saved){if(!hall||old?.phase==="lot")draw();show()}
       };
     }
     show();document.body.append(d);d.showModal();
   }
-  return {open,blocks,load:()=>fitted?2*(1+(plot.indoor||0)):0,refresh(t){const next=online(plot,t);if(next!==fitted){fitted=next;draw()}},save:()=>plot,begin(value){plot=value;fitted=online(plot,tech());draw()},clear(){dialog?.close();plot=undefined;fitted=false;remove()}};
+  return {open,blocks,load:()=>fitted&&(plot.v===1||plot.phase==="online")?2*(1+(plot.indoor||0)):0,refresh(t){const next=mounted(plot,t);if(next!==fitted){fitted=next;draw()}},save:()=>plot,begin(value){plot=value;fitted=mounted(plot,tech());draw()},clear(){dialog?.close();plot=undefined;fitted=false;remove()}};
 }

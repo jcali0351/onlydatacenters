@@ -1,0 +1,19 @@
+{
+  "name": "game-babylon-prototype-001",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GAME-BABYLON-PROTOTYPE-001: Playable standalone Total Demolition benchmark prototype built with official Babylon.js 9.40.0 + @babylonjs/havok 1.3.14 (MIT). Read-only ODC asset reuse.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@babylonjs/core": "9.40.0",
+    "@babylonjs/havok": "1.3.14",
+    "@babylonjs/loaders": "9.40.0"
+  },
+  "devDependencies": {
+    "vite": "6.2.0"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

@@ -2915,6 +2915,13 @@
         el(".save-state").textContent="Saved on this device";
       } catch { el(".save-state").textContent="Export to keep your work"; }
     }
+    let bridgeRevision=0, bridgeTxHooks=null;
+    const bridgeListeners=new Set();
+    function notifyBridgeChange(reason, detail={}) {
+      bridgeRevision++;
+      const ev={revision:bridgeRevision, reason, activeHall:state.activeHall, selectedHall, ...detail};
+      bridgeListeners.forEach(fn=>{try{fn(ev)}catch{}});
+    }
     function restore(data) {
       restoring=true;
       setFields(data.design);
@@ -2927,16 +2934,18 @@
       state.tod=light.value=data.light;
       state.ov=data.overlay;
       restoring=false;
+      notifyBridgeChange("restore");
     }
     function stack() {
       if (!history.has(state.activeHall)) history.set(state.activeHall,{undo:[],redo:[]});
       return history.get(state.activeHall);
     }
-    function pushUndo() {
+    function pushUndo({silent=false}={}) {
       const h=stack();
-      h.undo.push(serializeWS());
+      h.undo.push({ws:serializeWS(), hallMeta:bridgeTxHooks?.capture?bridgeTxHooks.capture():null});
       if(h.undo.length>30) h.undo.shift();
       h.redo.length=0;
+      if(!silent) notifyBridgeChange("scene");
     }
     function explain(message) { tip.textContent=message; }
     function panes(tab) {
@@ -8944,10 +8953,11 @@
       camState.tween = { sr: camState.radius, st: camState.theta, sp: camState.phi, sc: camState.target.clone(), er: r, et: theta, ep: phi, ec: tgt.clone(), t: 0, dur };
     }
 
-    function enterHall(idx) {
+    function enterHall(idx, {silent=false}={}) {
       setOrbit(false);
       walking=false;
       if (!state.hallEntries.length) return;
+      const prevHall = state.activeHall;
       if (state.activeHall >= 0) state.hallLayouts.set(state.activeHall, serializeWS());
       state.activeHall = Math.max(0, Math.min(idx, state.hallEntries.length - 1));
       selectedHall=state.activeHall;
@@ -8963,6 +8973,7 @@
       const hp = state.hallEntries[state.activeHall].position;
       flyTo(new THREE.Vector3(hp.x - 7.5, hp.y + 9.8, hp.z + 7.5), new THREE.Vector3(hp.x - 1.5, hp.y + 1.2, hp.z - 3.2), 0.9);
       updateReadouts();
+      if (!silent && prevHall !== state.activeHall) notifyBridgeChange("hall_switch", { prevHall, activeHall: state.activeHall });
     }
 
 
@@ -9153,6 +9164,7 @@
     function refresh() {
       if (!f.checkValidity()) {explain("Enter valid design values. The scene shows your last valid settings.");return;}
       remember();
+      const prevDesignJson = savedConfig ? JSON.stringify(savedConfig) : null;
       const p=settings();
       if (tip.textContent.startsWith("Enter valid"))explain("Design updated.");
       selectedHall=Math.min(selectedHall,p.halls-1);
@@ -9165,6 +9177,9 @@
       if(rebuild) buildCampus();
       else { state.specs=next;updateReadouts(); }
       if(reposition && state.activeHall<0) overview();
+      if(prevDesignJson !== null && prevDesignJson !== JSON.stringify(p)) {
+        notifyBridgeChange("design", { design: { ...p } });
+      }
     }
     const quickTool=el(".tool-picker select");
     all("[data-tool]").forEach(b=>quickTool.add(new Option($("strong",b)?.textContent || b.textContent,b.dataset.tool)));
@@ -9179,16 +9194,26 @@
     function action(act) {
       const h=stack();
       if(act==="undo"||act==="redo") {
-        const snap=h[act].pop();
-        if(!snap) return;
-        h[act==="undo"?"redo":"undo"].push(serializeWS());
+        const entry=h[act].pop();
+        if(!entry) return false;
+        h[act==="undo"?"redo":"undo"].push({ws:serializeWS(), hallMeta:bridgeTxHooks?.capture?bridgeTxHooks.capture():null});
+        const snap = entry && entry.ws ? entry.ws : entry;
         loadSnapshot(snap);
+        if(bridgeTxHooks?.restore && entry && Object.prototype.hasOwnProperty.call(entry,"hallMeta")) {
+          bridgeTxHooks.restore(entry.hallMeta, {action:act});
+        }
+        updateReadouts();
+        storeProject();
+        notifyBridgeChange(act);
+        return true;
       } else {
         pushUndo();
         if(act==="fill") seedSampleLayout(f.cooling.value);
         if(act==="clear") loadSnapshot({rails:[],racks:[],busways:[],trays:[],cdus:[],containments:[],selectedRackKey:null});
+        updateReadouts();
+        storeProject();
+        return true;
       }
-      updateReadouts();
     }
     function applyOverlayUI(ov) {
       if(ov==="thermal" && state.activeHall<0) enterHall(selectedHall);
@@ -9469,6 +9494,135 @@
     camState.tween.t=camState.tween.dur;
     el(".dc-c3-load").remove();
     requestAnimationFrame(frame);
+    // DOT-ARCHITECT-CAMPUS-001A: clean client bridge API for Campus & White-Space 3D Builder
+    const campusBridgeApi = {
+      getRevision: () => bridgeRevision,
+      subscribeChange(fn) {
+        if (typeof fn !== "function") return () => {};
+        bridgeListeners.add(fn);
+        return () => bridgeListeners.delete(fn);
+      },
+      setTransactionHooks(hooks) {
+        bridgeTxHooks = hooks || null;
+      },
+      getState() {
+        const h = stack();
+        return {
+          revision: bridgeRevision,
+          activeHall: state.activeHall,
+          selectedHall,
+          hallCount: state.hallEntries.length,
+          overlay: state.ov,
+          tod: state.tod,
+          design: savedConfig ? { ...savedConfig } : null,
+          specs: state.specs ? { ...state.specs } : null,
+          whiteSpace: serializeWS(),
+          canUndo: h.undo.length > 0,
+          canRedo: h.redo.length > 0,
+          undoDepth: h.undo.length,
+          redoDepth: h.redo.length
+        };
+      },
+      enterHall(idx = selectedHall) {
+        const target = Math.max(0, Math.min(Math.max(0, state.hallEntries.length - 1), Number(idx) || 0));
+        enterHall(target);
+        return this.getState();
+      },
+      visit(where) {
+        visit(where);
+        return this.getState();
+      },
+      setOverlay(ov) {
+        if (["pbr", "power", "thermal"].includes(ov)) applyOverlayUI(ov);
+        return this.getState();
+      },
+      setDesign(patch = {}) {
+        if (!savedConfig) return this.getState();
+        const next = { ...savedConfig };
+        if (Number.isFinite(patch.mw)) next.mw = Math.max(1, Math.min(2000, Math.round(patch.mw)));
+        if (Number.isInteger(patch.halls)) next.halls = Math.max(1, Math.min(12, patch.halls));
+        if (["air", "evap", "liquid"].includes(patch.cooling)) next.cooling = patch.cooling;
+        setFields(next);
+        f.preset.value = "custom";
+        refresh();
+        return this.getState();
+      },
+      apply001BHallScene(hallScene, { expectedRevision = null, afterTrack = null } = {}) {
+        // Hard stale-revision guard: reject with ZERO mutation if design or scene changed since preview
+        if (Number.isInteger(expectedRevision) && expectedRevision !== bridgeRevision) {
+          return { ok: false, stale: true, mutated: false, revision: bridgeRevision, expectedRevision };
+        }
+        if (state.activeHall < 0) enterHall(selectedHall, { silent: true });
+        pushUndo({ silent: true });
+        if (typeof afterTrack === "function") afterTrack();
+        const snap = { rails: [], racks: [], busways: [], trays: [], cdus: [], containments: [], selectedRackKey: null };
+        const seenRails = new Set(), seenBus = new Set(), seenTrays = new Set(), seenCdus = new Set(), seenCont = new Set();
+        const mapType = t => (t === "gpu" ? "srv8u" : t === "storage" ? "srv4u" : (t === "server" || t === "pdu" || t === "ups") ? "srv2u" : "srv1u");
+        for (const r of (hallScene?.racks || [])) {
+          const col = Math.max(0, Math.min(21, (Number(r.bay) || 1) + 2));
+          const row = Math.max(0, Math.min(5, (Number(r.row) || 1) - 1));
+          const k = cellKey(col, row);
+          const hasLiq = r.units === 48 || (r.items || []).some(i => i.type === "gpu" || i.type === "cdu");
+          const rackType = hasLiq ? "rack48liq" : "rack42";
+          const maxU = rackType === "rack48liq" ? 48 : 42;
+          const used = new Uint8Array(maxU + 2);
+          const servers = [];
+          for (const it of (r.items || []).slice().sort((a, b) => a.u - b.u)) {
+            if (it.type === "cdu") {
+              const ck = cellKey(Math.max(0, col - 1), row);
+              if (!seenCdus.has(ck)) { seenCdus.add(ck); snap.cdus.push(ck); }
+              if (!seenRails.has(ck)) { seenRails.add(ck); snap.rails.push(ck); }
+              continue;
+            }
+            const st = mapType(it.type);
+            const hU = SERVER_SPECS[st]?.uHeight || 1;
+            let startU = Math.max(1, Math.min(maxU - hU + 1, Number(it.u) || 1));
+            while (startU <= maxU - hU + 1) {
+              let ok = true;
+              for (let u = startU; u < startU + hU; u++) if (used[u]) { ok = false; break; }
+              if (ok) break;
+              startU++;
+            }
+            if (startU <= maxU - hU + 1) {
+              for (let u = startU; u < startU + hU; u++) used[u] = 1;
+              servers.push({ type: st, startU });
+            }
+          }
+          if (!seenRails.has(k)) { seenRails.add(k); snap.rails.push(k); }
+          if (!seenBus.has(k)) { seenBus.add(k); snap.busways.push(k); }
+          if (!seenTrays.has(k)) { seenTrays.add(k); snap.trays.push(k); }
+          const contK = `${col},${Math.floor(row / 2) * 2}`;
+          if (!seenCont.has(contK)) { seenCont.add(contK); snap.containments.push(contK); }
+          snap.racks.push({ key: k, col, row, type: rackType, servers });
+          if (!snap.selectedRackKey) snap.selectedRackKey = k;
+        }
+        loadSnapshot(snap);
+        updateReadouts();
+        storeProject();
+        dirty = true;
+        notifyBridgeChange("apply_proposal");
+        return { ok: true, stale: false, mutated: true, revision: bridgeRevision, state: this.getState() };
+      },
+      undo() {
+        const ok = Boolean(action("undo"));
+        if (ok) dirty = true;
+        return ok;
+      },
+      redo() {
+        const ok = Boolean(action("redo"));
+        if (ok) dirty = true;
+        return ok;
+      },
+      explain(msg) { explain(String(msg || "")); }
+    };
+    window.odcCampusStudio = campusBridgeApi;
+    if (!location.pathname.includes("arcade.html") && !["#campaign", "#engineer"].includes(location.hash)) {
+      import("/static/rack/dot-campus-bridge.js").then(m => {
+        if (m && typeof m.mountCampusDotArchitect === "function") {
+          window.odcCampusDotArchitect = m.mountCampusDotArchitect({ host: studio, campus: campusBridgeApi });
+        }
+      }).catch(() => {});
+    }
     if(location.hash==="#campaign")openCampaign();else if(location.hash==="#engineer")beginShift();
   }
 

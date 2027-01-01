@@ -1,6 +1,6 @@
 // Everything you hear in Total Demolition that is not a single hit: the mixing desk, the recorded shots and blasts,
 // and the air of the place. Server halls hum and chatter, coolers and generators run, wind, birds, the city, drones,
-// fires and your own boots. The recordings are CC0 (see WEAPON-ASSETS.md); every other sound is made here, live.
+// fires and your own boots. The recordings are CC0 (see FOLEY.json and WEAPON-ASSETS.md); every other sound is made here, live.
 // Nothing in this file can stop the game: without audio, or without a recording, the older synthesised sound plays.
 const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const SCALE=[0,3,5,7,10,12,15,17,19,22,24]; // minor pentatonic, so any two beeps get along
@@ -24,10 +24,25 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
   const clips={};let asked=false,loaded=0;
   function load(){if(asked||!fetchFile)return;asked=true;for(const k in recordings)for(const f of recordings[k])fetchFile(f).then(b=>ac.decodeAudioData(b)).then(b=>{(clips[k]??=[]).push(b);loaded++}).catch(()=>{})}
   const last={};
-  function play(k,v=1,{rate=1,x,z,wetness=.5,to=fx,at=0}={}){
+  // Contact feedback is local to the effects bus. Never queue missed cues.
+  const contacts=new Set(),due=new Map();
+  let quiet=false,muted=false;
+  function silence(){for(const s of contacts)s.stop();contacts.clear()}
+  function feedback(k,x,z){
+    if(quiet||muted||document.hidden||ac.state!=="running")return;
+    const group=k==="hurt"?"body":k==="clang"||k==="ping"?"steel":"stone";
+    const time=now();
+    if(time<(due.get(group)||0)||contacts.size>=4)return;
+    due.set(group,time+(group==="body"?.24:group==="steel"?.14:.115));
+    const v=({hurt:.44,clang:.24,ping:.12,bonk:.21,thud:.32,crack:.23,crash:.34})[k]??.18;
+    if(!play(group,v,{x,z,wetness:0,rate:k==="ping"?1.12:k==="thud"?.84:1,contact:true})){
+      puff(.095,group==="steel"?1350:520,110,v*.48,{type:"lowpass",to:fx});
+    }
+  }
+  function play(k,v=1,{rate=1,x,z,wetness=.5,to=fx,at=0,contact=false}={}){
     const set=clips[k];if(!set?.length||v<.012)return false;let i=Math.random()*set.length|0;if(set.length>1&&i===last[k])i=(i+1)%set.length;last[k]=i;
     let pan=0,lp=0,vol=v;if(x!==undefined){const w=where(x,z);pan=w.pan;vol*=1/(1+(w.d/17)**1.5);lp=w.d>9?clamp(17000*Math.exp(-w.d/34),900,17000):0;if(vol<.012)return true}
-    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=set[i];s.playbackRate.value=rate*R(.965,1.035);g.gain.value=vol;s.connect(g);g.connect(strip(to,pan,lp));if(wetness){const q=ac.createGain();q.gain.value=wetness;g.connect(q);q.connect(tail)}s.start(now()+at);return true}
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=set[i];s.playbackRate.value=rate*R(.965,1.035);g.gain.value=vol;s.connect(g);g.connect(strip(to,pan,lp));if(wetness){const q=ac.createGain();q.gain.value=wetness;g.connect(q);q.connect(tail)}if(contact){contacts.add(s);s.onended=()=>contacts.delete(s)}s.start(now()+at);return true}
 
   // ------------------------------------------------------------ small synthesised things
   function blip(f,t,v,{type="sine",to=duck,at=0,slide=1,echoes=.0,pan=0}={}){const o=ac.createOscillator(),g=ac.createGain(),n=now()+at;o.type=type;o.frequency.setValueAtTime(f,n);if(slide!==1)o.frequency.exponentialRampToValueAtTime(f*slide,n+t);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.004);g.gain.setValueAtTime(v,n+t*.55);g.gain.exponentialRampToValueAtTime(.0004,n+t);o.connect(g);const p=strip(to,pan);g.connect(p);if(echoes){const e=ac.createGain();e.gain.value=echoes;g.connect(e);e.connect(echo)}o.start(n);o.stop(n+t+.02)}
@@ -86,6 +101,6 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
   // The site speaking to you, not to itself
   const cue={tool:()=>{blip(1174,.045,.05,{type:"triangle",to:fx});blip(1568,.05,.045,{type:"triangle",to:fx,at:.05})},build:()=>{puff(.35,300,90,.35,{type:"lowpass",to:fx});[0,2,3,5].forEach((n,i)=>blip(note(n,523),.1,.05,{type:"triangle",at:.18+i*.07,echoes:.5,to:fx}))},fixed:()=>[3,5,8].forEach((n,i)=>blip(note(n,523),.12,.055,{type:"triangle",at:i*.08,echoes:.5,to:fx})),contract:()=>[0,2,3,5,3,5,8].forEach((n,i)=>blip(note(n,523),i===6?.5:.1,.07,{type:"triangle",at:i*.1,echoes:.6,to:fx})),pickup:()=>{blip(1318,.05,.04,{type:"triangle",to:fx});blip(1760,.07,.035,{type:"triangle",to:fx,at:.045})},land:()=>puff(.09,700,180,.12,{type:"lowpass",to:fx}),loot:()=>[0,3,5].forEach((n,i)=>blip(note(n,784),.09,.05,{type:"triangle",at:i*.055,echoes:.35,to:fx})),epic:()=>[0,3,5,8].forEach((n,i)=>blip(note(n,523),.22,.06,{type:"triangle",at:i*.07,echoes:.7,to:fx})),legend:()=>{[0,2,3,5,7,8].forEach((n,i)=>blip(note(n,523),i>4?.7:.16,.07,{type:"triangle",at:i*.075,echoes:.8,to:fx}));blip(130,.9,.12,{type:"sine",to:fx})},level:()=>{[0,3,5,8,5,8].forEach((n,i)=>blip(note(n,392),i===5?.9:.14,.08,{type:"triangle",at:i*.09,echoes:.8,to:fx}));blip(98,.8,.14,{type:"sine",to:fx})},equip:()=>{puff(.06,1800,500,.16,{type:"bandpass",to:fx});blip(660,.05,.04,{type:"triangle",to:fx,at:.05})},learn:()=>[0,5].forEach((n,i)=>blip(note(n,659),.14,.055,{type:"triangle",at:i*.07,echoes:.5,to:fx})),denied:()=>{blip(220,.1,.06,{type:"square",to:fx});blip(174,.16,.06,{type:"square",to:fx,at:.11})}};
   function loud(k=1){const n=now();duck.gain.cancelScheduledValues(n);duck.gain.setTargetAtTime(clamp(1-.75*k,.15,1),n,.015);duck.gain.setTargetAtTime(1,n+.12+.35*k,.5+.5*k)}
-  return{fx,air,tail,load,play,step,boot,cue:k=>cue[k]?.(),loud,talk,bird,horn,has:k=>!!clips[k]?.length,get loaded(){return loaded},
-    volume(v){glide(master.gain,.9*v,.05)},hush(q){glide(air.gain,q?0:1.4,q?.08:.4)}};
+  return{fx,air,tail,load,play,feedback,step,boot,cue:k=>cue[k]?.(),loud,talk,bird,horn,has:k=>!!clips[k]?.length,get loaded(){return loaded},
+    volume(v){muted=v<=0;if(muted)silence();glide(master.gain,.9*v,.05)},hush(q){quiet=q;if(q)silence();glide(air.gain,q?0:1.4,q?.08:.4)}};
 }

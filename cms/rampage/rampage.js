@@ -1221,6 +1221,50 @@ const enh=(()=>{const lab=document.createElement("label"),box=document.createEle
     try{const t=performance.now();while(!scenery.done&&performance.now()-t<PREP)await new Promise(q=>setTimeout(q,100));await warm()}catch(e){console.error(e)}finally{warming--;show()}}
   const again=()=>{until=performance.now()+LIMIT;show()};box.onchange=()=>{store.set("enhanced",box.checked?1:2);surf.enable(box.checked);again()};gfx.onChange(again);
   return{open(){open=true;again()},show,rewarm,get holding(){return holds(surf.info())}}})();
+// GAME-ASSET-FIDELITY-002: Data hall A's server room stands in the measured racks of the kit. Each rack block there becomes a bay of four
+// ORv3 racks, fully fitted, drawn by cast/kit-rows.js: five instanced meshes for the whole room, nearer racks in more detail.
+// Looks only: the blocks stay what is hit, walked round, broken, scored and saved, and a bay shows exactly while its block stands.
+// Not on Low graphics or touch, where nothing of it is fetched; ?racks=0 keeps it off anywhere and ?racks=1 asks for it anywhere.
+// Everything happens at the main menu and nowhere else: the three kit files (265 KB) are asked for there once the rest of the scenery is
+// in, the drawn versions are made there a slice a frame, their shaders are built there without stopping the picture, and every version is
+// drawn once there. A game asks for nothing, builds nothing and sends nothing new to the card; it only chooses which version each rack wears.
+const racks=(()=>{const q=location.search,ASK=/[?&]racks=1\b/.test(q),OFF=/[?&]racks=0\b/.test(q),HALL="Data hall A",STD="orv3",st={state:"off",blocks:0,racks:0,kb:0,ms:{}};let M=null,bufs=null,rows=null,built=false,ids=[],busy=false;
+  const wanted=()=>!OFF&&(ASK||!TOUCH&&gfx.tier!=="low"),still=()=>!run&&!paused&&!$("menu").hidden,dressed=()=>{try{return!!scenery.done}catch{return false}};
+  const blocks=()=>{const s=S.find(s=>s.name===HALL);return s?s.ids.filter(i=>{const c=C[i];return c.kind===K.rack&&!c.mark&&Math.abs(c.sx-2.5)<.01&&Math.abs(c.sz-.95)<.01}):[]};
+  async function get(){st.state="fetching";const t=performance.now();M=await import("./cast/kit-rows.js");
+    bufs=await Promise.all(Object.values(M.files(STD)).map(f=>fetch("cast/"+f).then(r=>{if(!r.ok)throw new Error(f+" "+r.status);return r.arrayBuffer()})));
+    st.kb=Math.round(bufs.reduce((n,b)=>n+b.byteLength,0)/1024);st.ms.fetch=Math.round(performance.now()-t);st.state="fetched"}
+  // Everything up to the moment the room changes: read the files, make the drawn versions, build their shaders. A game that begins meanwhile stops it until the next main menu.
+  async function make(){let t=performance.now(),k=0;const parts={},ms=st.ms,lap=name=>{const n=performance.now(),d=n-t;ms[name]=Math.round(((ms[name]||0)+d)*10)/10;ms.slice=Math.max(ms.slice||0,Math.round(d));t=n},
+      rest=async()=>{await new Promise(r=>{const late=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(late);setTimeout(r,0)})});t=performance.now();return still()}; // let a frame be drawn, then go on
+    if(!rows){for(const key of["read","fill","versions","rows","slice"])delete ms[key];
+      for(const key of Object.keys(M.files(STD)))parts[key]=(await new Promise((res,rej)=>new GLTFLoader().parse(bufs[k++],"",res,rej))).scene;lap("read");if(!await rest())return false;
+      const full=M.populate(THREE,parts);lap("fill");if(!await rest())return false;
+      const work=M.stages(THREE,full);let v;for(;;){const s=work.next();lap("versions");if(!await rest())return false;if(s.done){v=s.value;break}}
+      ids=blocks();if(!ids.length){st.state="none";return false}
+      rows=M.createRows(THREE,v,{count:ids.length*4,tier:gfx.tier,shadows:!TOUCH,range:(scene.fog?.far||255)+5});bufs=null; // past the fog nothing shows
+      const line=[...new Set(ids.map(i=>+C[i].z.toFixed(2)))].sort((a,b)=>b-a); // the row nearest the doors faces them; the row behind turns its back to it, so the aisle between is the hot one
+      ids.forEach((i,n)=>{const c=C[i],turn=line.indexOf(+c.z.toFixed(2))%2?Math.PI:0;for(let j=0;j<4;j++)rows.place(n*4+j,c.x+(j-1.5)*.6,c.y-c.sy/2,c.z,turn)});lap("rows");if(!await rest())return false}
+    // Shaders differ by where the picture goes and by the number of lights in it. The look's own target behaves as the screen does (look.js),
+    // so they are built as for the screen. And the game has two numbers of lights: the gun's flash light hangs on the hand, which is hidden at
+    // the menu and in a vehicle. Both sets are started here, the menu's last so it is the one in use, and waited for without stopping the picture.
+    const keep=renderer.getRenderTarget(),had=renderer.info.programs.length,shown=hand.visible,wait=new Set();renderer.setRenderTarget(null);
+    try{for(const on of[!shown,shown]){hand.visible=on;for(const m of renderer.compile(rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{hand.visible=shown;renderer.setRenderTarget(keep)}lap("compile");
+    for(const until=t+20000;performance.now()<until&&[...wait].some(p=>!p.isReady());)await new Promise(r=>setTimeout(r,20));
+    ms.shaders=Math.round(performance.now()-t);st.built=renderer.info.programs.length-had;built=true;return still()}
+  function attach(){const t=performance.now();scene.add(rows.group);
+    ids.forEach((i,n)=>{const c=C[i];c.mark={whole:true,rack:true,ids:[i],mesh:{get visible(){return rows.shown(n*4)},set visible(on){for(let j=0;j<4;j++)rows.show(n*4+j,on)}}};if(c.alive)place(i);else c.mark.mesh.visible=false});
+    statics.instanceMatrix.needsUpdate=true;rows.setTier(gfx.tier);look();const had=renderer.info.programs.length,t1=performance.now();rows.warm(()=>renderer.render(scene,cam));st.ms.warm=Math.round(performance.now()-t1);st.late=renderer.info.programs.length-had;look();
+    st.blocks=ids.length;st.racks=ids.length*4;st.ms.attach=Math.round(performance.now()-t);st.state="on"}
+  function look(){cam.updateWorldMatrix(true,false);rows.update(cam.position,cam)} // the camera as this frame will have it
+  function detach(){for(const i of ids){const c=C[i];delete c.mark;if(c.alive)place(i)}statics.instanceMatrix.needsUpdate=true;rows.group.removeFromParent();built=false;st.state="fetched"}
+  async function tick(){if(busy||st.state==="failed"||st.state==="none")return;busy=true;
+    try{if(!wanted()){if(st.state==="on"&&still())detach();return}
+      if(!M){if(!dressed()||!still())return;await get()}
+      if(st.state!=="on"&&still()&&(built||await make())&&still())attach()}
+    catch(e){console.error(e);st.state="failed";st.error=String(e&&e.message||e);try{scenery.failed.push("racks")}catch{}}finally{busy=false}}
+  setInterval(tick,400);gfx.onChange(()=>rows?.setTier(gfx.tier));
+  return{tick,frame(){if(st.state==="on")look()},get rows(){return rows},info:()=>({...st,wanted:wanted(),rows:rows&&st.state==="on"?rows.info():null})}})();
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // A light that comes on when you are under a roof, so rooms are never a black box.
@@ -1275,7 +1319,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);racks.frame();renderer.render(scene,cam)}
 }
 
 
@@ -2059,4 +2103,4 @@ function overFoe(){cam.getWorldDirection(wd);for(const f of foes)if(f.on&&!f.dea
 missions=createMissions({THREE,scene,touch:TOUCH,still:STILL,man,cam,$,load:u=>L.loadAsync(u),camp,gear,xp,say:t=>say(t),sound,puff,toast,money:n=>money(n),label,who,driving:()=>driving,running:()=>run,pad:()=>pad,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},reward:(x,z,l)=>loot.spill(x,z,l),
   using:()=>!driving&&!!(keys.KeyX||keys.tUse),sync(){if(camp.state.on)camp.store()},hold(){freeze();$("touch").hidden=$("pause").hidden=true},go(){resume()}});camp.story=missions;
 $("mBoard").onclick=()=>{if(run&&mode==="camp")missions.open()};{const b=$("tUse");b.addEventListener("pointerdown",e=>{keys.tUse=true;b.setPointerCapture(e.pointerId)});for(const q of["pointerup","pointercancel"])b.addEventListener(q,()=>keys.tUse=false)}
-window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx,surf};
+window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx,surf,racks};

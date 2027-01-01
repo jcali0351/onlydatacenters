@@ -470,15 +470,17 @@ export function createNativeTechRaceAdapter({
   let activeServerId = Object.keys(ext.servers)[0] || null;
   let activeRackId = Object.keys(ext.racks)[0] || null;
   let activeClusterId = Object.keys(ext.clusters)[0] || null;
+  let wantNewChassis = false;
+  let wantNewRack = false;
   let boundCampaign = null;
   let mountedUiHandle = null;
   let mountedContainer = null;
 
   function pickDefaultSelection() {
-    if (!activeServerId || !ext.servers[activeServerId]) {
+    if (!wantNewChassis && (!activeServerId || !ext.servers[activeServerId])) {
       activeServerId = Object.keys(ext.servers)[0] || null;
     }
-    if (!activeRackId || !ext.racks[activeRackId]) {
+    if (!wantNewRack && (!activeRackId || !ext.racks[activeRackId])) {
       activeRackId = Object.keys(ext.racks)[0] || null;
     }
     if (!activeClusterId || !ext.clusters[activeClusterId]) {
@@ -500,6 +502,7 @@ export function createNativeTechRaceAdapter({
     let heatW = 0;
     let coolingCapW = ch?.base_cooling_w || 0;
     let computePts = 0;
+    let totalCost = ch?.base_cost || 0;
     let effSum = 0;
     let effCount = 0;
     const counts = {};
@@ -507,23 +510,28 @@ export function createNativeTechRaceAdapter({
     for (const c of srv.installed) {
       const d = itemById.get(c.item_id);
       const mult = catalog.rarities[c.rarity]?.stat_mult ?? 1.0;
+      const costMult = catalog.rarities[c.rarity]?.cost_mult ?? 1.0;
       counts[c.slot_type] = (counts[c.slot_type] || 0) + 1;
       powerDrawW += d?.power_w || 0;
       powerSupplyW += d?.power_supply_w || 0;
       heatW += d?.heat_w || 0;
       coolingCapW += d?.cooling_cap_w || 0;
       computePts += Math.round((d?.compute_pts || 0) * mult);
+      totalCost += Math.round((d?.base_cost || 0) * costMult);
       if (d?.efficiency) {
         effSum += d.efficiency;
         effCount++;
       }
     }
+    const maxSlots = Object.values(srv.slots || {}).reduce((s, n) => s + (Number(n) || 0), 0);
     return {
       powerDrawW,
       powerSupplyW,
       heatW,
       coolingCapW,
       computePts,
+      totalCost,
+      maxSlots,
       avgEfficiency: effCount ? Number((effSum / effCount).toFixed(3)) : 0,
       counts,
       mountedRackId: findMountedRackForServer(srv.id)
@@ -676,6 +684,7 @@ export function createNativeTechRaceAdapter({
     return {
       id: srv.id,
       kind: 'chassis_4u',
+      socket: srv.socket,
       kitProfile: EIA_PROFILE.id,
       standard: EIA_PROFILE.standard,
       hasChassis: true,
@@ -950,6 +959,13 @@ export function createNativeTechRaceAdapter({
         category: categoryForItem(def),
         slotKind: def.type,
         qty: list.length,
+        socketCompat: def.socket_compat ? [...def.socket_compat] : null,
+        computePts: Math.round((def.compute_pts || 0) * (catalog.rarities[sample.rarity]?.stat_mult ?? 1.0)),
+        powerW: def.power_w || 0,
+        powerSupplyW: def.power_supply_w || def.power_capacity_w || 0,
+        heatW: def.heat_w || 0,
+        coolingCapW: def.cooling_cap_w || 0,
+        efficiency: def.efficiency || 0,
         specs: itemSpecs(def)
       });
     }
@@ -963,6 +979,8 @@ export function createNativeTechRaceAdapter({
           name: `4U Server · ${srv.id}${srv.commissioned ? ' ✓' : ''}`,
           category: 'Assembled Server',
           slotKind: 'server',
+          commissioned: Boolean(srv.commissioned),
+          computePts: stats.computePts,
           qty: 1,
           specs: [{ label: 'Height', value: `${srv.u_height}U` }, { label: 'Compute', value: `${stats.computePts} pts` }]
         });
@@ -978,6 +996,8 @@ export function createNativeTechRaceAdapter({
           name: `Commissioned 42U Rack · ${rack.id}`,
           category: 'Commissioned Rack',
           slotKind: 'commissioned_rack',
+          commissioned: true,
+          computePts: m.computePts,
           qty: 1,
           specs: [{ label: 'Servers', value: `${m.serverCount}` }, { label: 'Compute', value: `${m.computePts} pts` }]
         });
@@ -1000,6 +1020,14 @@ export function createNativeTechRaceAdapter({
         costDisplay: `${cost.toLocaleString('en-US')} cr`,
         affordable,
         unavailableReason: affordable ? null : `Need ${cost.toLocaleString('en-US')} cr`,
+        socketCompat: def.socket_compat ? [...def.socket_compat] : null,
+        computePts: def.compute_pts || 0,
+        powerW: def.power_w || 0,
+        powerSupplyW: def.power_supply_w || def.power_capacity_w || 0,
+        heatW: def.heat_w || 0,
+        coolingCapW: def.cooling_cap_w || 0,
+        efficiency: def.efficiency || 0,
+        uHeight: def.u_height || def.u_total || 0,
         tooltip: contractsPack.educational_tooltips?.[def.id] || null,
         specs: itemSpecs(def)
       };
@@ -1034,6 +1062,11 @@ export function createNativeTechRaceAdapter({
         eligible,
         blockReason,
         summary: c.objective_summary,
+        successCriteria: c.success_criteria || '',
+        rewardCredits: c.rewards.credits,
+        guaranteedRarity: c.rewards.guaranteed_rarity,
+        recommendedItems: [...(c.recommended_items || [])],
+        gates: { ...g },
         rewardDisplay: `+${c.rewards.credits.toLocaleString('en-US')} cr · ${c.rewards.guaranteed_rarity.toUpperCase()} part`,
         requirements: [
           { label: 'Commissioned Racks', met: cm.commissioned_racks >= g.min_commissioned_racks, progressText: `${cm.commissioned_racks}/${g.min_commissioned_racks}` },
@@ -1044,6 +1077,52 @@ export function createNativeTechRaceAdapter({
         ]
       };
     });
+  }
+
+  function buildFleetProjection() {
+    const servers = Object.values(ext.servers).map(srv => {
+      const stats = computeServerStats(srv);
+      return {
+        id: srv.id,
+        socket: srv.socket,
+        uHeight: srv.u_height,
+        commissioned: Boolean(srv.commissioned),
+        mountedRackId: stats.mountedRackId,
+        installedCount: srv.installed.length,
+        maxSlots: stats.maxSlots,
+        counts: { ...stats.counts },
+        computePts: stats.computePts,
+        totalCost: stats.totalCost,
+        powerDrawW: stats.powerDrawW,
+        powerSupplyW: stats.powerSupplyW,
+        heatW: stats.heatW,
+        coolingCapW: stats.coolingCapW,
+        avgEfficiency: stats.avgEfficiency
+      };
+    });
+    const racks = Object.values(ext.racks).map(rack => {
+      const m = computeRackMetrics(ext, catalog, rack.id);
+      const uUsed = rack.placements.reduce((sum, p) => sum + (Number(p.u_height) || 0), 0);
+      const serverIds = rack.placements.filter(p => p.kind === 'server').map(p => p.ref_id);
+      return {
+        id: rack.id,
+        commissioned: Boolean(rack.commissioned),
+        clusterId: rack.cluster_id || null,
+        uTotal: rack.u_total,
+        uUsed,
+        placementsCount: rack.placements.length,
+        serverIds,
+        ...m
+      };
+    });
+    const clusters = Object.values(ext.clusters).map(cl => ({
+      id: cl.id,
+      rackIds: [...cl.rack_ids],
+      connected: Boolean(cl.connected),
+      commissioned: Boolean(cl.commissioned),
+      score: cl.score || 0
+    }));
+    return { servers, racks, clusters };
   }
 
   function buildCommittedMap() {
@@ -1100,6 +1179,9 @@ export function createNativeTechRaceAdapter({
       activeRackId,
       activeClusterId,
       assemblies: [chassisAsm, rackAsm, clusterAsm],
+      fleet: buildFleetProjection(),
+      firstClusterRequirements: { ...catalog.first_cluster_requirements },
+      hallRaceTiers: (catalog.hall_race_tiers || []).map(t => ({ ...t })),
       inventory: buildInventoryView(),
       procurement: buildProcurementView(),
       contracts: buildContractsView(),
@@ -1131,7 +1213,7 @@ export function createNativeTechRaceAdapter({
   // Transactional atomic wrapper: guarantees ZERO mutation on any validation or Gemini engine throw.
   function runAtomic(eventType, work) {
     const snapExt = structuredClone(ext);
-    const snapSel = { activeStage, activeServerId, activeRackId, activeClusterId };
+    const snapSel = { activeStage, activeServerId, activeRackId, activeClusterId, wantNewChassis, wantNewRack };
     try {
       const result = work();
       pickDefaultSelection();
@@ -1144,6 +1226,8 @@ export function createNativeTechRaceAdapter({
       activeServerId = snapSel.activeServerId;
       activeRackId = snapSel.activeRackId;
       activeClusterId = snapSel.activeClusterId;
+      wantNewChassis = snapSel.wantNewChassis;
+      wantNewRack = snapSel.wantNewRack;
       const { code, message } = extractErrorCode(err);
       const state = emit('action_rejected', { code, message });
       return { ok: false, mutated: false, code, message, state };
@@ -1183,18 +1267,22 @@ export function createNativeTechRaceAdapter({
       }
       if (ext.servers[assemblyId]) {
         activeServerId = assemblyId;
+        wantNewChassis = false;
         activeStage = 'chassis_4u';
       } else if (ext.racks[assemblyId]) {
         activeRackId = assemblyId;
+        wantNewRack = false;
         activeStage = 'rack_42u';
       } else if (ext.clusters[assemblyId]) {
         activeClusterId = assemblyId;
         activeStage = 'cluster_row';
       } else if (assemblyId === 'bench-new-chassis') {
         activeServerId = null;
+        wantNewChassis = true;
         activeStage = 'chassis_4u';
       } else if (assemblyId === 'bench-new-rack') {
         activeRackId = null;
+        wantNewRack = true;
         activeStage = 'rack_42u';
       } else {
         throw new Error(`ASSEMBLY_NOT_FOUND: unknown assembly '${assemblyId}'`);
@@ -1253,6 +1341,7 @@ export function createNativeTechRaceAdapter({
       const sid = serverId || nextId('srv', ext.servers);
       const server = createServerFromChassis(ext, catalog, sid, chPart.uid);
       activeServerId = server.id;
+      wantNewChassis = false;
       activeStage = 'chassis_4u';
       return {
         server,
@@ -1275,6 +1364,7 @@ export function createNativeTechRaceAdapter({
       const rack = engineCreateRack(ext, rid, uTotal, rackDef?.asset_id || 'asset_rack_42u_existing');
       if (frameUid) rack.frame_uid = frameUid;
       activeRackId = rack.id;
+      wantNewRack = false;
       activeStage = 'rack_42u';
       return {
         rack,
@@ -1333,6 +1423,7 @@ export function createNativeTechRaceAdapter({
         const sid = nextId('srv', ext.servers);
         const server = createServerFromChassis(ext, catalog, sid, chPart.uid);
         activeServerId = server.id;
+        wantNewChassis = false;
         activeStage = 'chassis_4u';
         return { server, payload: { assemblyId: server.id, slotId, partId: chPart.uid, message: `Seated 4U chassis as ${server.id}.` } };
       }
@@ -1352,6 +1443,7 @@ export function createNativeTechRaceAdapter({
         }
         const entry = installComponent(ext, catalog, assemblyId, invPart.uid, slotIndex);
         activeServerId = assemblyId;
+        wantNewChassis = false;
         return { entry, payload: { assemblyId, slotId, partId: entry.uid, message: `Installed ${def.name} into ${assemblyId}/${slotId}.` } };
       }
 
@@ -1370,6 +1462,7 @@ export function createNativeTechRaceAdapter({
         const rack = engineCreateRack(ext, rid, def.u_total || 42, def.asset_id || 'asset_rack_42u_existing');
         rack.frame_uid = frame.uid;
         activeRackId = rack.id;
+        wantNewRack = false;
         activeStage = 'rack_42u';
         return { rack, payload: { assemblyId: rack.id, slotId, partId: frame.uid, message: `Built 42U rack ${rack.id}.` } };
       }
@@ -1593,6 +1686,8 @@ export function createNativeTechRaceAdapter({
     activeServerId = Object.keys(ext.servers)[0] || null;
     activeRackId = Object.keys(ext.racks)[0] || null;
     activeClusterId = Object.keys(ext.clusters)[0] || null;
+    wantNewChassis = false;
+    wantNewRack = false;
     emit('state', { hydrated: savedExt !== undefined, message: 'Hydrated tech_race_ext from campaign checkpoint.' });
     return getState();
   }
@@ -1602,6 +1697,8 @@ export function createNativeTechRaceAdapter({
     activeServerId = null;
     activeRackId = null;
     activeClusterId = null;
+    wantNewChassis = false;
+    wantNewRack = false;
     emit('state', { reset: true, message: 'Cleared in-memory tech_race_ext after campaign site wipe.' });
   }
 
@@ -1772,7 +1869,7 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
     zIndex: '44',
     background: 'rgba(4, 13, 24, 0.94)',
     overflow: 'auto',
-    padding: '12px',
+    padding: '8px 12px',
     boxSizing: 'border-box',
     pointerEvents: 'auto',
     touchAction: 'auto'
@@ -1781,17 +1878,17 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
   const bar = document.createElement('div');
   Object.assign(bar.style, {
     maxWidth: '1440px',
-    margin: '0 auto 10px',
+    margin: '0 auto 6px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: '12px',
-    padding: '8px 12px',
+    padding: '5px 12px',
     borderRadius: '10px',
     background: '#071b30',
     border: '1px solid #266a94',
     color: '#e6f7ff',
-    font: '600 13px/1.3 Inter, system-ui, sans-serif'
+    font: '600 12.5px/1.3 Inter, system-ui, sans-serif'
   });
   const title = document.createElement('span');
   title.textContent = 'Total Demolition · Hardware Assembly Workbench (Authoritative Tech Race · EIA-310 Kit)';
@@ -1800,12 +1897,13 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
   closeBtn.id = 'trBenchClose';
   closeBtn.textContent = 'Return to Campaign (Esc)';
   Object.assign(closeBtn.style, {
-    padding: '7px 14px',
+    padding: '5px 12px',
     borderRadius: '8px',
     border: '1px solid #6be8ff',
     background: 'linear-gradient(135deg, #0d3b5c, #07223a)',
     color: '#eaf9ff',
     fontWeight: '700',
+    fontSize: '12px',
     cursor: 'pointer'
   });
   bar.append(title, closeBtn);
@@ -1818,10 +1916,12 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
   document.body.append(modal);
 
   let closed = false;
+  let handle = null;
   const onWinKey = (e) => {
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (handle && typeof handle.handleEscape === 'function' && handle.handleEscape()) return;
       close();
     }
   };
@@ -1838,10 +1938,13 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
   modal.addEventListener('pointerdown', e => e.stopPropagation());
   modal.addEventListener('keydown', e => {
     e.stopPropagation();
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') {
+      if (handle && typeof handle.handleEscape === 'function' && handle.handleEscape()) return;
+      close();
+    }
   });
 
-  const handle = adapter.mountWorkbench(host, {
+  handle = adapter.mountWorkbench(host, {
     three: THREE,
     gltfLoader,
     kit: kitMod,

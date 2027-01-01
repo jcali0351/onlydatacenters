@@ -14,8 +14,15 @@ import {
   seatKitGpuInChassis,
   gpuSlotIndexToKitAnchorNumber
 } from './tech-race-kit-bridge.js';
+import {
+  buildProgressionDashboard,
+  derivePartBenefitSummary
+} from './tech-race-progression.js';
+import {
+  createWorkbenchGamepad
+} from './tech-race-gamepad.js';
 
-export const TECH_RACE_UI_VERSION = 'game-tech-race-005.v1';
+export const TECH_RACE_UI_VERSION = 'game-tech-race-007.v1';
 
 // Verified existing repository GLB registry under cms/cast/ (origin/main 4e16762).
 // Fable or the game host may inject an updated registry via options.assets without changing UI code.
@@ -340,12 +347,14 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
         drawCalls: 0,
         triangles: 0,
         programs: 0,
+        renderCount: 0,
         kitActive: false,
         kitVersion: kit?.KIT_VERSION || null,
         kitStageLoaded: false,
         kitMountedCount: 0,
         fallbackCount: 0,
         maxSnapErrorM: 0,
+        maxMountedHalfWidthM: 0,
         activeStandard: EIA_PROFILE.standard
       }),
       dispose() {}
@@ -372,12 +381,14 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
         drawCalls: 0,
         triangles: 0,
         programs: 0,
+        renderCount: 0,
         kitActive: false,
         kitVersion: kit?.KIT_VERSION || null,
         kitStageLoaded: false,
         kitMountedCount: 0,
         fallbackCount: 0,
         maxSnapErrorM: 0,
+        maxMountedHalfWidthM: 0,
         activeStandard: EIA_PROFILE.standard
       }),
       dispose() {}
@@ -421,6 +432,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
   let disposed = false;
   let rafId = 0;
   let lastTime = 0;
+  let renderCount = 0;
   let activeStageKind = '';
   let activeHostStateKey = '';
   let activeKitHostRoot = null;
@@ -430,7 +442,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
   let fallbackHostActive = false;
   let lastAssembly = null;
   let showRackShell = false;
-  let w = 1, h = 1;
+  let w = 0, h = 0;
 
   // Spherical orbit camera state
   const camTarget = new THREE.Vector3(0, 0.12, 0);
@@ -1127,8 +1139,11 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
   }
 
   function size() {
-    w = Math.max(1, canvas.clientWidth);
-    h = Math.max(1, canvas.clientHeight);
+    const nextW = Math.max(1, canvas.clientWidth);
+    const nextH = Math.max(1, canvas.clientHeight);
+    if (nextW === w && nextH === h) return;
+    w = nextW;
+    h = nextH;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -1204,6 +1219,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
     );
     camera.lookAt(camTarget);
     renderer.render(scene, camera);
+    renderCount++;
     if (active) invalidate();
   }
 
@@ -1320,6 +1336,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
       drawCalls: renderer.info?.render?.calls ?? 0,
       triangles: renderer.info?.render?.triangles ?? 0,
       programs: renderer.info?.programs?.length ?? 0,
+      renderCount,
       rackShellVisible: showRackShell,
       kitActive: Boolean(kit && (activeKitHostRoot || kitMountedCount > 0)),
       kitVersion: kit?.KIT_VERSION || null,
@@ -1337,6 +1354,12 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
     renderAssembly,
     triggerEvent,
     setCameraPreset,
+    orbitBy(dYaw, dPitch) {
+      if (!dYaw && !dPitch) return;
+      camGoal.yaw -= dYaw;
+      camGoal.pitch = clamp(camGoal.pitch + dPitch, 0.08, 1.48);
+      invalidate();
+    },
     zoom(factor) {
       camGoal.radius = clamp(camGoal.radius * factor, 0.45, 14);
       invalidate();
@@ -1415,7 +1438,9 @@ export function mount(container, options = {}) {
   let searchQuery = '';
   let selectedSlotId = null;
   let selectedPartId = null;
-  let lastFeedback = { tone: 'info', code: 'READY', message: 'Select a slot and install an inventoried component, or procure parts from the supply catalog.' };
+  let compareOpen = false;
+  let lastProgression = null;
+  let lastFeedback = { tone: 'info', code: 'READY', message: 'Follow the Guided Build strip or select any slot to assemble EIA-310 servers and 42U racks.' };
   let busy = false;
   let destroyed = false;
 
@@ -1442,6 +1467,79 @@ export function mount(container, options = {}) {
     closeBtn
   );
 
+  // Guided Mission & Progression Dashboard Bar (strictly derived from existing engine/catalog state)
+  const objTitleEl = el('strong', { class: 'trw-obj-title', id: 'trw-objective-title' }, '—');
+  const objMetaEl = el('span', { class: 'trw-obj-meta', id: 'trw-objective-meta' }, '');
+  const objRewardEl = el('span', { class: 'trw-pill trw-pill-reward', id: 'trw-objective-reward', hidden: true }, '');
+  const pipelineList = el('ol', { class: 'trw-pipeline', id: 'trw-pipeline', 'aria-label': 'Hardware progression stages' });
+
+  const assemblySelectId = 'trw-assembly-select';
+  const assemblySelect = el('select', {
+    id: assemblySelectId,
+    class: 'trw-select',
+    onChange: () => {
+      const targetId = assemblySelect.value;
+      if (targetId && typeof engine.selectAssembly === 'function') {
+        runAction(() => engine.selectAssembly(targetId), 'state');
+      }
+    }
+  });
+  const newAssemblyBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-accent',
+    id: 'trw-new-assembly',
+    onClick: () => {
+      const newId = lastProgression?.selector?.newAssemblyId;
+      if (newId && typeof engine.selectAssembly === 'function') {
+        runAction(() => engine.selectAssembly(newId), 'state');
+      }
+    }
+  }, '+ New Server');
+  const occupancyPill = el('span', { class: 'trw-pill trw-pill-occ', id: 'trw-occupancy-pill' }, '0/1');
+
+  const nextHeadlineEl = el('strong', { class: 'trw-next-head', id: 'trw-next-headline' }, '—');
+  const nextDetailEl = el('span', { class: 'trw-next-detail', id: 'trw-next-detail' }, '');
+  const nextStepBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-primary trw-next-btn',
+    id: 'trw-next-step-btn',
+    onClick: () => {
+      const act = lastProgression?.nextStep?.action;
+      if (act) executeGuidedAction(act);
+    }
+  }, 'Next Step');
+  const compareToggleBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-compare-toggle',
+    id: 'trw-compare-toggle',
+    'aria-expanded': 'false',
+    'aria-controls': 'trw-compare-panel',
+    onClick: () => {
+      compareOpen = !compareOpen;
+      renderComparePanel();
+    }
+  }, 'Compare Racks (0)');
+
+  const missionBar = el('section', { class: 'trw-mission-bar', id: 'trw-mission-bar', 'aria-label': 'Guided build progression dashboard' },
+    el('div', { class: 'trw-mission-obj' },
+      el('div', { class: 'trw-obj-row' },
+        el('span', { class: 'trw-obj-kicker' }, 'Objective'),
+        objTitleEl,
+        objMetaEl,
+        objRewardEl
+      ),
+      pipelineList
+    ),
+    el('div', { class: 'trw-mission-sel' },
+      el('label', { for: assemblySelectId, class: 'trw-sel-label' }, 'Selected Rack / Server'),
+      el('div', { class: 'trw-sel-controls' }, assemblySelect, newAssemblyBtn, occupancyPill)
+    ),
+    el('div', { class: 'trw-mission-cta' },
+      el('div', { class: 'trw-next-copy' }, nextHeadlineEl, nextDetailEl),
+      el('div', { class: 'trw-next-actions' }, nextStepBtn, compareToggleBtn)
+    )
+  );
+
   // Left Column: Inventory / Procurement / Contracts
   const leftTablist = el('div', { class: 'trw-subtabs', role: 'tablist', 'aria-label': 'Parts and contracts' });
   const searchId = 'trw-search-' + Math.random().toString(36).slice(2, 7);
@@ -1466,7 +1564,7 @@ export function mount(container, options = {}) {
     leftList
   );
 
-  // Center Column: 3D Assembly Stage
+  // Center Column: 3D Assembly Stage + Collapsible Commissioned Racks Comparison Panel
   const assemblyTitle = el('h2', { class: 'trw-stage-title', id: 'trw-assembly-title' }, '—');
   const glbBadge = el('span', { class: 'trw-pill trw-pill-glb', id: 'trw-glb-badge' }, '0 Real GLBs');
   let cutawayOn = false;
@@ -1511,6 +1609,40 @@ export function mount(container, options = {}) {
     shellToggleBtn
   );
 
+  const compareSummaryEl = el('div', { class: 'trw-compare-summary', id: 'trw-compare-summary' });
+  const compareTableHost = el('div', {
+    class: 'trw-table-wrap',
+    tabindex: '0',
+    role: 'region',
+    'aria-labelledby': 'trw-compare-caption'
+  });
+  const compareCloseBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-ghost',
+    id: 'trw-compare-close',
+    'aria-label': 'Hide commissioned racks comparison',
+    onClick: () => {
+      compareOpen = false;
+      renderComparePanel();
+      compareToggleBtn.focus?.();
+    }
+  }, 'Hide');
+  const comparePanel = el('section', {
+    class: 'trw-compare-panel',
+    id: 'trw-compare-panel',
+    'aria-labelledby': 'trw-compare-heading',
+    hidden: true
+  },
+    el('div', { class: 'trw-compare-head' },
+      el('div', {},
+        el('h3', { class: 'trw-compare-title', id: 'trw-compare-heading' }, 'Commissioned Racks Comparison'),
+        compareSummaryEl
+      ),
+      compareCloseBtn
+    ),
+    compareTableHost
+  );
+
   const canvas = el('canvas', {
     class: 'trw-canvas',
     id: 'trw-canvas',
@@ -1518,18 +1650,39 @@ export function mount(container, options = {}) {
     role: 'img',
     'aria-label': 'Interactive 3D component assembly stage. Drag to orbit, scroll to zoom, click a socket to select.'
   });
-  const feedbackBar = el('div', { class: 'trw-feedback', id: 'trw-feedback', role: 'status', 'aria-live': 'polite' });
+  const gpBar = el('div', {
+    class: 'trw-gp-bar',
+    id: 'trw-gp-bar',
+    role: 'region',
+    'aria-label': 'Controller hints',
+    hidden: true
+  });
+  const feedbackBar = el('div', { class: 'trw-feedback', id: 'trw-feedback', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
 
   const centerStage = el('main', { class: 'trw-stage', 'aria-label': '3D assembly bench' },
     el('div', { class: 'trw-stage-head' },
       el('div', { class: 'trw-stage-meta' }, assemblyTitle, glbBadge),
       camBar
     ),
+    comparePanel,
     el('div', { class: 'trw-canvas-wrap' }, canvas),
+    gpBar,
     feedbackBar
   );
 
-  // Right Column: Slots, Engine Telemetry, Diagnostics, Commit
+  // Right Column: Guided Build Checklist, Slots, Engine Telemetry, Diagnostics, Commit
+  const checklistCountPill = el('span', { class: 'trw-pill trw-pill-check', id: 'trw-checklist-pill' }, '0/1');
+  const checklistList = el('ul', { class: 'trw-checklist', id: 'trw-checklist', role: 'list' });
+  const upgradeRow = el('div', { class: 'trw-upgrades', id: 'trw-upgrades', hidden: true });
+  const checklistSection = el('div', { class: 'trw-pane-section trw-checklist-section' },
+    el('div', { class: 'trw-section-head' },
+      el('h2', { class: 'trw-pane-title' }, 'Build Checklist'),
+      checklistCountPill
+    ),
+    checklistList,
+    upgradeRow
+  );
+
   const slotHeading = el('h2', { class: 'trw-pane-title' }, 'Component Slots');
   const slotList = el('ul', { class: 'trw-slots', id: 'trw-slots', role: 'list' });
   const telemetryGrid = el('div', { class: 'trw-telemetry', id: 'trw-telemetry', 'aria-label': 'Engine assembly telemetry' });
@@ -1549,7 +1702,8 @@ export function mount(container, options = {}) {
     }, 'Clear Bench')
     : null;
 
-  const rightPane = el('aside', { class: 'trw-pane trw-right', 'aria-label': 'Slots and engineering telemetry' },
+  const rightPane = el('aside', { class: 'trw-pane trw-right', 'aria-label': 'Guided checklist, slots and engineering telemetry' },
+    checklistSection,
     el('div', { class: 'trw-pane-section trw-slots-section' }, slotHeading, slotList),
     el('div', { class: 'trw-pane-section' }, el('h3', { class: 'trw-sub-title' }, 'Engine Telemetry'), telemetryGrid),
     el('div', { class: 'trw-pane-section' }, el('h3', { class: 'trw-sub-title' }, 'Diagnostics'), diagBox),
@@ -1557,7 +1711,7 @@ export function mount(container, options = {}) {
   );
 
   const grid = el('div', { class: 'trw-grid' }, leftPane, centerStage, rightPane);
-  root.append(fixtureBanner, header, grid);
+  root.append(fixtureBanner, header, missionBar, grid);
   container.replaceChildren(root);
 
   // Initialize 3D Viewport (strictly injected THREE + GLTFLoader + optional Fable cast/kit.js, zero hidden global coupling)
@@ -1811,6 +1965,7 @@ export function mount(container, options = {}) {
       for (const sku of skus) {
         const asset = assets[sku.assetKey];
         const specs = (sku.specs || []).map(sp => el('span', { class: 'trw-spec' }, `${sp.label}: ${sp.value}`));
+        const benefitText = derivePartBenefitSummary(sku);
         const orderBtn = el('button', {
           type: 'button',
           class: 'trw-btn trw-btn-primary',
@@ -1828,6 +1983,7 @@ export function mount(container, options = {}) {
             el('span', {}, `${sku.category} · ${sku.slotKind}${sku.stock != null ? ` · Stock ${sku.stock}` : ''}`),
             asset ? el('code', { class: 'trw-glb-tag' }, asset.glbUrl.split('/').pop()) : null
           ),
+          benefitText ? el('p', { class: 'trw-benefit-line' }, benefitText) : null,
           specs.length ? el('div', { class: 'trw-specs' }, specs) : null,
           el('div', { class: 'trw-card-actions' }, orderBtn)
         ));
@@ -1850,22 +2006,282 @@ export function mount(container, options = {}) {
       const acceptBtn = typeof engine.acceptContract === 'function' && c.status === 'available'
         ? el('button', {
           type: 'button',
-          class: 'trw-btn trw-btn-accent',
+          class: `trw-btn ${c.eligible ? 'trw-btn-primary' : 'trw-btn-accent'}`,
           dataset: { acceptContract: c.contractId },
           onClick: () => runAction(() => engine.acceptContract({ contractId: c.contractId }), 'contract_updated')
-        }, 'Accept Contract')
+        }, c.eligible ? `Claim Reward · ${c.contractId}` : 'Accept Contract')
         : null;
 
-      leftList.append(el('article', { class: `trw-card trw-contract is-${c.status}`, dataset: { contractId: c.contractId } },
+      leftList.append(el('article', { class: `trw-card trw-contract is-${c.status}${c.eligible ? ' is-eligible' : ''}`, dataset: { contractId: c.contractId } },
         el('div', { class: 'trw-card-head' },
           el('strong', {}, c.title),
-          el('span', { class: `trw-badge trw-badge-${c.status}` }, String(c.status || '').toUpperCase())
+          el('span', { class: `trw-badge trw-badge-${c.eligible ? 'ready' : c.status}` }, c.eligible ? 'READY' : String(c.status || '').toUpperCase())
         ),
         el('p', { class: 'trw-contract-sum' }, c.summary),
         c.rewardDisplay ? el('p', { class: 'trw-contract-reward' }, `Reward: ${c.rewardDisplay}`) : null,
         reqs.length ? el('ul', { class: 'trw-reqs' }, reqs) : null,
         acceptBtn ? el('div', { class: 'trw-card-actions' }, acceptBtn) : null
       ));
+    }
+  }
+
+  function executeGuidedAction(action) {
+    if (!action || destroyed) return null;
+    if (action.type === 'procure') {
+      return runAction(() => engine.procurePart({ skuId: action.skuId, qty: 1 }), 'part_procured');
+    }
+    if (action.type === 'install') {
+      selectedSlotId = action.slotId;
+      return runAction(
+        () => engine.installPart({ assemblyId: action.assemblyId, slotId: action.slotId, partId: action.partId }),
+        'part_installed',
+        { slotId: action.slotId, animateSlotId: action.slotId }
+      );
+    }
+    if (action.type === 'commit') {
+      return runAction(() => engine.commitAssembly({ assemblyId: action.assemblyId }), 'assembly_committed');
+    }
+    if (action.type === 'select_stage') {
+      return runAction(() => engine.selectStage(action.stageId), 'state');
+    }
+    if (action.type === 'select_assembly') {
+      if (typeof engine.selectAssembly === 'function') {
+        return runAction(() => engine.selectAssembly(action.assemblyId), 'state');
+      }
+      return null;
+    }
+    if (action.type === 'accept_contract' && typeof engine.acceptContract === 'function') {
+      return runAction(() => engine.acceptContract({ contractId: action.contractId }), 'contract_updated');
+    }
+    return null;
+  }
+
+  function renderMissionBar(prog) {
+    const obj = prog.objective;
+    objTitleEl.textContent = obj.title;
+    objMetaEl.textContent = obj.totalCount > 0
+      ? `${obj.metCount}/${obj.totalCount} gates · ${obj.completedCount}/${obj.totalContracts} contracts`
+      : `${obj.completedCount}/${obj.totalContracts} contracts`;
+    if (obj.rewardDisplay) {
+      objRewardEl.hidden = false;
+      objRewardEl.textContent = obj.rewardDisplay;
+    } else {
+      objRewardEl.hidden = true;
+    }
+
+    const stageMap = { server: 'chassis_4u', rack: 'rack_42u', cluster: 'cluster_row' };
+    pipelineList.replaceChildren();
+    for (const step of prog.nextStep.pipeline) {
+      const targetStage = stageMap[step.id];
+      const stepBtn = el('button', {
+        type: 'button',
+        class: `trw-pipe-btn ${step.done ? 'is-done' : ''} ${step.active ? 'is-active' : ''}`,
+        'aria-current': step.active ? 'step' : undefined,
+        dataset: { pipeStage: targetStage },
+        onClick: () => runAction(() => engine.selectStage(targetStage), 'state')
+      },
+        el('span', { class: 'trw-pipe-mark', 'aria-hidden': 'true' }, step.done ? '✓' : '●'),
+        el('span', { class: 'trw-pipe-label' }, step.label),
+        el('span', { class: 'trw-pipe-detail' }, step.detail)
+      );
+      pipelineList.append(el('li', { class: 'trw-pipe-item' }, stepBtn));
+    }
+
+    // Selected assembly dropdown + New Server / New Rack button
+    const sel = prog.selector;
+    assemblySelect.replaceChildren();
+    for (const opt of sel.options) {
+      const optNode = el('option', { value: opt.id, selected: opt.id === sel.activeId }, opt.label);
+      optNode.value = opt.id;
+      optNode.selected = opt.id === sel.activeId;
+      assemblySelect.append(optNode);
+    }
+    assemblySelect.value = sel.activeId;
+    newAssemblyBtn.hidden = !sel.canCreateNew;
+    if (sel.newButtonLabel) newAssemblyBtn.textContent = sel.newButtonLabel;
+    occupancyPill.textContent = prog.checklist.occupancyLabel;
+
+    // Guided Next Step CTA
+    const ns = prog.nextStep;
+    nextHeadlineEl.textContent = ns.headline;
+    nextDetailEl.textContent = ns.detail;
+    if (ns.ctaLabel) {
+      nextStepBtn.hidden = false;
+      nextStepBtn.textContent = ns.ctaLabel;
+      nextStepBtn.disabled = !ns.action;
+    } else {
+      nextStepBtn.hidden = true;
+    }
+
+    // Commissioned Racks Comparison toggle button
+    const compCount = prog.comparison.rows.length;
+    compareToggleBtn.textContent = `Compare Racks (${compCount})`;
+    compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
+    compareToggleBtn.classList.toggle('is-active', compareOpen);
+    compareToggleBtn.classList.toggle('has-racks', compCount >= 2);
+  }
+
+  function renderComparePanel() {
+    const comp = lastProgression?.comparison || { rows: [], totals: { rackCount: 0, serverCount: 0, computePts: 0, totalCost: 0 }, baselineRackId: null };
+    compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
+    compareToggleBtn.classList.toggle('is-active', compareOpen);
+    comparePanel.hidden = !compareOpen;
+    if (!compareOpen) {
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+
+    const { rows, totals, baselineRackId, topComputeRackId } = comp;
+    if (!rows.length) {
+      compareSummaryEl.textContent = 'Commission one or more 42U racks to compare actual engine compute, cost, power, thermal load, efficiency, and uptime.';
+      compareTableHost.replaceChildren(
+        el('p', { class: 'trw-empty', id: 'trw-compare-caption' }, 'No commissioned 42U racks yet. Complete and commission rack_01, then build rack_02 to compare performance side-by-side.')
+      );
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+
+    compareSummaryEl.textContent =
+      `Fleet Totals: ${totals.rackCount} commissioned rack${totals.rackCount > 1 ? 's' : ''} · ${totals.serverCount} servers · ${totals.computePts.toLocaleString('en-US')} compute pts · ${totals.totalCost.toLocaleString('en-US')} cr equip cost` +
+      (rows.length >= 2 && baselineRackId ? ` · Deltas vs ${baselineRackId}` : '');
+
+    const fmtDelta = (val, suffix) => {
+      if (!val) return '';
+      return ` (${val > 0 ? '+' : ''}${val.toLocaleString('en-US')}${suffix})`;
+    };
+
+    const tbody = el('tbody');
+    for (const r of rows) {
+      const badges = [];
+      if (r.isBaseline && rows.length >= 2) badges.push(el('span', { class: 'trw-cmp-tag' }, 'Baseline'));
+      if (r.id === topComputeRackId && rows.length >= 2) badges.push(el('span', { class: 'trw-cmp-tag trw-cmp-tag-hi' }, 'Top Compute'));
+
+      const inspectBtn = el('button', {
+        type: 'button',
+        class: `trw-btn trw-btn-chip ${r.isSelected ? 'trw-btn-accent' : 'trw-btn-ghost'}`,
+        dataset: { inspectRack: r.id },
+        'aria-label': `Inspect ${r.id} on 3D stage`,
+        onClick: () => {
+          if (typeof engine.selectAssembly === 'function') {
+            runAction(() => engine.selectAssembly(r.id), 'state');
+          }
+        }
+      }, r.isSelected ? 'Viewing' : 'Inspect');
+
+      tbody.append(el('tr', { class: r.isSelected ? 'is-selected' : '', dataset: { compareRack: r.id } },
+        el('th', { scope: 'row' },
+          el('div', { class: 'trw-cmp-rack' }, el('strong', {}, r.id), ...badges),
+          el('div', { class: 'trw-sub-metric' }, r.statusLabel)
+        ),
+        el('td', { class: 'trw-num' },
+          el('div', {}, `${r.uUsed}/${r.uTotal}U`),
+          el('div', { class: 'trw-sub-metric' }, `${r.serverCount} srv`)
+        ),
+        el('td', { class: 'trw-num' },
+          el('div', {}, `${r.computePts.toLocaleString('en-US')} pts`),
+          r.deltaComputePts ? el('div', { class: `trw-delta ${r.deltaComputePts > 0 ? 'is-pos' : 'is-neg'}` }, fmtDelta(r.deltaComputePts, '').trim()) : null
+        ),
+        el('td', { class: 'trw-num' },
+          el('div', {}, `${r.totalCost.toLocaleString('en-US')} cr`),
+          r.ptsPer1kCr ? el('div', { class: 'trw-sub-metric' }, `${r.ptsPer1kCr} pts/1k`) : null
+        ),
+        el('td', { class: 'trw-num' },
+          el('div', {}, `${r.powerDrawW.toLocaleString('en-US')} / ${r.powerSupplyW.toLocaleString('en-US')} W`),
+          el('div', { class: 'trw-sub-metric' }, `${r.powerPct}% draw`)
+        ),
+        el('td', { class: 'trw-num' },
+          el('div', {}, `${r.heatW.toLocaleString('en-US')} / ${r.coolingCapW.toLocaleString('en-US')} W`),
+          el('div', { class: 'trw-sub-metric' },
+            `${r.thermalPct}% load`,
+            r.deltaThermalPct ? el('span', { class: `trw-delta ${r.deltaThermalPct < 0 ? 'is-pos' : 'is-warn'}` }, fmtDelta(r.deltaThermalPct, '%')) : null
+          )
+        ),
+        el('td', { class: 'trw-num' },
+          el('div', {}, `${r.avgEfficiencyPct}% eff`),
+          el('div', { class: 'trw-sub-metric' }, `${r.uptimePct}% up`)
+        ),
+        el('td', {}, inspectBtn)
+      ));
+    }
+
+    const table = el('table', { class: 'trw-compare-table', id: 'trw-compare-table' },
+      el('caption', { id: 'trw-compare-caption', class: 'trw-sr-only' }, 'Commissioned 42U racks compared by actual engine compute points, equipment cost, power draw, thermal load, efficiency, and uptime.'),
+      el('thead', {},
+        el('tr', {},
+          el('th', { scope: 'col' }, 'Rack'),
+          el('th', { scope: 'col' }, 'Occ'),
+          el('th', { scope: 'col' }, 'Compute'),
+          el('th', { scope: 'col' }, 'Equip Cost'),
+          el('th', { scope: 'col' }, 'Power'),
+          el('th', { scope: 'col' }, 'Thermal'),
+          el('th', { scope: 'col' }, 'Eff / Up'),
+          el('th', { scope: 'col' }, 'Stage')
+        )
+      ),
+      tbody
+    );
+    compareTableHost.replaceChildren(table);
+    gamepadCtrl?.syncFocusAfterRender();
+  }
+
+  function renderChecklist(prog) {
+    const cl = prog.checklist;
+    checklistList.replaceChildren();
+    upgradeRow.replaceChildren();
+    const allMet = cl.requiredTotal > 0 && cl.requiredMet >= cl.requiredTotal;
+    checklistCountPill.textContent = allMet
+      ? `${cl.requiredMet}/${cl.requiredTotal} Ready`
+      : `${cl.requiredMet}/${cl.requiredTotal} Required`;
+    checklistCountPill.classList.toggle('is-ready', allMet);
+
+    for (const item of cl.items) {
+      const act = item.action;
+      const isUnaffordable = act?.type === 'procure' && !act.affordable;
+      const actBtn = act
+        ? el('button', {
+          type: 'button',
+          class: `trw-btn trw-btn-chip ${act.type === 'install' ? 'trw-btn-primary' : 'trw-btn-accent'}`,
+          disabled: isUnaffordable,
+          dataset: { checklistAction: item.id, actionType: act.type },
+          'aria-label': `${act.label} for ${item.label}`,
+          onClick: () => executeGuidedAction(act)
+        }, act.label)
+        : null;
+
+      checklistList.append(el('li', { class: `trw-check-row ${item.met ? 'is-met' : ''}`, dataset: { checkId: item.id } },
+        el('div', { class: 'trw-check-info' },
+          el('div', { class: 'trw-check-top' },
+            el('span', { class: 'trw-check-mark', 'aria-hidden': 'true' }, item.met ? '✓' : '○'),
+            el('strong', {}, item.label),
+            el('span', { class: 'trw-check-ratio' }, `${item.seatedCount}/${item.minCount}`)
+          ),
+          item.benefit ? el('span', { class: 'trw-check-benefit' }, item.benefit) : null
+        ),
+        actBtn
+      ));
+    }
+
+    if (allMet && cl.upgrades.length) {
+      upgradeRow.hidden = false;
+      upgradeRow.append(el('span', { class: 'trw-upgrades-label' }, 'Optional Upgrades (Catalog Impact):'));
+      const chipBox = el('div', { class: 'trw-upgrades-grid' });
+      for (const up of cl.upgrades.slice(0, 4)) {
+        const isUnaff = up.action?.type === 'procure' && !up.action.affordable;
+        chipBox.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost trw-up-chip',
+          disabled: isUnaff,
+          dataset: { upgradeId: up.id },
+          'aria-label': `${up.label}: ${up.benefit || up.costDisplay}`,
+          onClick: () => executeGuidedAction(up.action)
+        },
+          el('span', { class: 'trw-up-name' }, `${up.label} · ${up.action?.label || ''}`),
+          up.benefit ? el('span', { class: 'trw-up-benefit' }, up.benefit) : null
+        ));
+      }
+      upgradeRow.append(chipBox);
+    } else {
+      upgradeRow.hidden = true;
     }
   }
 
@@ -2005,19 +2421,41 @@ export function mount(container, options = {}) {
     commitBtn.textContent = assembly.commitLabel || 'Commit Assembly';
   }
 
+  let gamepadCtrl = null;
+
+  function renderGamepadHints({ connected, active, family, hints }) {
+    gpBar.hidden = !connected;
+    gpBar.classList.toggle('is-active', Boolean(active));
+    if (!connected) {
+      gpBar.replaceChildren();
+      return;
+    }
+    const badge = el('span', { class: 'trw-gp-badge', id: 'trw-gp-badge' }, family === 'ps' ? 'PS Pad' : 'Gamepad');
+    const items = (hints || []).map(h => el('span', { class: 'trw-gp-item' },
+      el('kbd', { class: 'trw-gp-kbd' }, h.key),
+      el('span', { class: 'trw-gp-lbl' }, h.label)
+    ));
+    gpBar.replaceChildren(badge, ...items);
+  }
+
   function renderAll({ animateSlotId = null } = {}) {
     if (destroyed) return;
+    const assembly = getActiveAssembly();
+    lastProgression = buildProgressionDashboard(state, assembly);
     renderHeader();
+    renderMissionBar(lastProgression);
+    renderComparePanel();
     renderLeftTabs();
     renderLeftPane();
+    renderChecklist(lastProgression);
     renderRightPane();
-    const assembly = getActiveAssembly();
     const pickedPart = (state?.inventory || []).find(i => i.partId === selectedPartId) || null;
     viewport.renderAssembly(assembly, {
       selectedSlotId,
       selectedPartKind: pickedPart?.slotKind || null,
       animateSlotId
     });
+    gamepadCtrl?.syncFocusAfterRender();
   }
 
   // Subscribe to real engine events
@@ -2034,13 +2472,28 @@ export function mount(container, options = {}) {
     renderAll({ animateSlotId: ev?.type === 'part_installed' ? ev.payload?.slotId || null : null });
   });
 
+  function handleEscape() {
+    if (destroyed) return false;
+    if (compareOpen) {
+      compareOpen = false;
+      renderComparePanel();
+      compareToggleBtn.focus?.();
+      return true;
+    }
+    if (selectedPartId) {
+      selectedPartId = null;
+      renderAll();
+      return true;
+    }
+    return false;
+  }
+
   // Global keyboard shortcuts scoped cleanly to workbench
   function onKeydown(e) {
     if (destroyed) return;
     if (e.key === 'Escape') {
-      if (selectedPartId) {
-        selectedPartId = null;
-        renderAll();
+      if (handleEscape()) {
+        e.stopPropagation();
       } else if (typeof options.onClose === 'function') {
         options.onClose();
       }
@@ -2051,11 +2504,67 @@ export function mount(container, options = {}) {
   setFeedback(lastFeedback.tone, lastFeedback.code, lastFeedback.message);
   renderAll();
 
+  gamepadCtrl = createWorkbenchGamepad({
+    root,
+    container,
+    getGamepads: options.getGamepads || null,
+    onStageStep(delta) {
+      const availableStages = [...new Set((state?.assemblies || []).map(a => a.kind))];
+      const stages = availableStages.length ? availableStages : TECH_RACE_UI_CONTRACT.stages;
+      if (!stages.length) return;
+      const curIdx = Math.max(0, stages.indexOf(state?.activeStage));
+      const next = stages[(curIdx + delta + stages.length) % stages.length];
+      if (next) runAction(() => engine.selectStage(next), 'state');
+    },
+    onNextStep() {
+      const act = lastProgression?.nextStep?.action;
+      if (act && !nextStepBtn.hidden && !nextStepBtn.disabled) {
+        executeGuidedAction(act);
+      }
+    },
+    onToggleCompare() {
+      compareOpen = !compareOpen;
+      renderComparePanel();
+    },
+    onToggleCutaway() {
+      if (!shellToggleBtn.hidden && !shellToggleBtn.disabled) {
+        shellToggleBtn.click();
+      }
+    },
+    onBack: handleEscape,
+    onClose: typeof options.onClose === 'function' ? options.onClose : null,
+    onOrbit: (dYaw, dPitch) => viewport.orbitBy(dYaw, dPitch),
+    onZoom: factor => viewport.zoom(factor),
+    onHintsChange: renderGamepadHints,
+    onConnectionChange({ connected, family }) {
+      if (destroyed) return;
+      if (connected) {
+        setFeedback('info', 'GAMEPAD_READY', `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
+      } else {
+        setFeedback('info', 'GAMEPAD_DISCONNECTED', 'Controller disconnected — mouse, touch, and keyboard remain active.');
+      }
+    },
+    getUiState: () => ({
+      compareOpen,
+      hasPickedPart: Boolean(selectedPartId),
+      hasNextStep: Boolean(!nextStepBtn.hidden && !nextStepBtn.disabled && lastProgression?.nextStep?.action),
+      canCutaway: !shellToggleBtn.hidden
+    })
+  });
+
   const handle = {
     version: TECH_RACE_UI_VERSION,
     getState: () => state,
     getMetrics: () => viewport.getMetrics(),
+    getProgression: () => lastProgression,
+    getGamepadState: () => gamepadCtrl?.getState() || null,
+    pollGamepadNow: dt => gamepadCtrl?.pollOnce(dt),
+    handleEscape,
     setStage: stageId => runAction(() => engine.selectStage(stageId), 'state'),
+    setCompareOpen(open) {
+      compareOpen = Boolean(open);
+      renderComparePanel();
+    },
     focusSlot(slotId) {
       selectedSlotId = slotId;
       renderAll();
@@ -2067,6 +2576,8 @@ export function mount(container, options = {}) {
     unmount() {
       if (destroyed) return;
       destroyed = true;
+      try { gamepadCtrl?.dispose(); } catch {}
+      gamepadCtrl = null;
       try { unsubscribe?.(); } catch {}
       root.removeEventListener('keydown', onKeydown);
       viewport.dispose();

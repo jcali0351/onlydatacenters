@@ -731,6 +731,8 @@ test('GAME-TECH-RACE-004: studio.py publishes exact scoped Tech Race runtime fil
 
   const requiredPublished = [
     'tech-race-kit-bridge.js',
+    'tech-race-progression.js',
+    'tech-race-gamepad.js',
     'tech-race-adapter.js',
     'tech-race-ui.js',
     'tech-race-ui.css',

@@ -64,16 +64,63 @@ addEventListener("resize",resize);resize();
 const K={plain:0,brick:1,siding:2,shingle:3,glass:4,ribs:5,concrete:6,rack:7};
 const mat=new THREE.MeshStandardMaterial({roughness:.86,metalness:0});
 const clockU={value:0},seeU={value:new THREE.Vector4()}; // seeU: the dozer, w=1 while driving
+// GAME-RACK-VISUAL-COVERAGE-001: a rack block (kind 7) is painted as real gear wherever it shows as a block: Low graphics, touch, ?racks=0,
+// before the kit's racks arrive, if they never do, and its rubble. Measured in the block's own metres, the front (+z) is a row of 600 mm
+// bays between punched rails: 2U servers with drive caddies and honeycomb bezels, 4U GPU boxes with pull handles, blanking plates, small
+// status lights that dim with distance instead of blowing out; the rear (-z) is ports, PSU fan grilles and bundled cables; the sides are
+// steel panels with a louvre, the top a perforated grille. Only the look changes: no texture, no new material, the same shader count.
+const RACK_F=`
+if(vK>6.5){vec3 L=vL+vSz*.5,A=abs(vN2),c0=vP-vL;float W=vSz.x,H=vSz.y,px=max(length(fwidth(vP)),1e-4),fine=smoothstep(.014,.005,px);
+ vec3 col=vec3(.06,.064,.07),lc=vec3(0.);float ro=.5,me=.45;led=0.;
+ if(A.z>.5){float fr=step(0.,vN2.z),u=mix(W-L.x,L.x,fr),v=L.y;
+  float nb=max(1.,floor(W/.6+.5)),bw=W/nb,bi=floor(min(u/bw,nb-.001)),bu=u-bi*bw,ix=bu-.045,iw=bw-.09,vv=v-.08;
+  if(v<.08){col=vec3(.02,.021,.023);ro=.8;me=.1;}
+  else if(v>H-.1){col=vec3(.05,.054,.06);ro=.5;me=.5;}
+  else if(ix<0.||ix>iw){float pu=ix<0.?bu:bw-bu;col=vec3(.085,.09,.096);me=.7;ro=.38;
+   col*=1.-.8*step(abs(fract(v/.0445)-.5),.16)*step(abs(pu-.0225),.0075)*fine;}
+  else{float x=ix/iw,h4=h2(c0.xz*1.7+vec2(bi*3.7,floor(vv/.178)));float mh=h4<.3?.178:.089;
+   float mi=floor(vv/mh),mv=vv-mi*mh,mk=h2(c0.xz*.61+vec2(bi*5.3+mi*.37,mh*31.));vec2 pp=vec2(ix,mv);
+   if(fr>.5){
+    if(mk<.14){col=vec3(.07,.074,.08);ro=.55;me=.45;}
+    else{col=vec3(.045,.048,.053);ro=.5;me=.35;
+     vec2 hp=pp/vec2(.0064,.0056);hp.x+=.5*mod(floor(hp.y),2.);float perf=smoothstep(.36,.29,length(fract(hp)-.5));
+     float zone=mh>.1?step(.1,x)*step(x,.9):step(.47,x)*step(x,.94);
+     col=mix(col,vec3(.006,.007,.008),zone*(perf*fine+.45*(1.-fine)));
+     if(mh<.1&&x>.05&&x<.44){float dx=(x-.05)/.0325,cx=fract(dx),cy=fract(mv/.0445),inC=step(.08,cx)*step(cx,.92)*step(.12,cy)*step(cy,.88);
+      col=mix(col,vec3(.16,.165,.17),inC);col=mix(col,vec3(.035),inC*step(.3,cy)*step(cy,.7)*step(.2,cx)*step(cx,.6)*fine);
+      lc+=inC*step(abs(cx-.78),.07)*step(abs(cy-.5),.12)*vec3(.1,.9,.3)*step(.45,fract(uT*(.6+2.*h2(vec2(floor(dx),mi+bi*9.)))+mk*9.));}
+     if(mh>.1){float hx=min(abs(x-.055),abs(x-.945)),hb=step(hx,.014)*step(.18,mv/mh)*step(mv/mh,.82);col=mix(col,vec3(.42,.43,.44),hb);me=mix(me,.9,hb);ro=mix(ro,.3,hb);}
+     float r=h2(vec2(mk*13.,mi+bi)),on=smoothstep(.0045,.0025,length(pp-vec2(iw*.03+.004,mh*.5)));
+     lc+=on*(r<.74?vec3(.12,1.,.35):r<.93?vec3(.2,.55,1.):vec3(1.,.5,.08))*step(.12,fract(uT*.21+r*5.));}
+    float ear=step(x,.028)+step(.972,x);col=mix(col,vec3(.32,.33,.34),ear);me=mix(me,.85,ear);ro=mix(ro,.33,ear);}
+   else{col=vec3(.04,.042,.046);ro=.6;me=.3;
+    if(mk<.14)col=vec3(.06,.063,.068);
+    else{float pw=min(.08,mh*.86),fd=length(pp-vec2(iw-pw*.62,mh*.5));
+     if(fd<pw*.46){col=mix(vec3(.012),vec3(.11,.115,.12),step(.62,fract(fd/.0065))*fine+.35*(1.-fine));me=.6;}
+     vec2 pc=vec2(ix/.019,(mv-mh*.5)/.014+.5);float band=step(0.,pc.y)*step(pc.y,1.)*step(.1,x)*step(x,.62),pf=step(.15,fract(pc.x))*step(fract(pc.x),.85)*step(.15,pc.y)*step(pc.y,.85);
+     col=mix(col,mix(vec3(.2,.21,.22),vec3(.008),pf),band*step(.08,fract(pc.x))*step(fract(pc.x),.92));
+     lc+=band*pf*step(fract(pc.x),.3)*step(.7,pc.y)*(h2(vec2(floor(pc.x),mi+bi*7.))<.6?vec3(.1,.8,.25):vec3(.9,.45,.05))*step(.3,fract(uT*1.7+h2(vec2(floor(pc.x),mi))*7.));}
+    float cl=min(ix,iw-ix);if(cl<.055){float k=floor(ix/.009),t=h2(vec2(k,bi+c0.x));col=(t<.3?vec3(.03,.08,.26):t<.5?vec3(.3,.24,.03):t<.7?vec3(.012):t<.9?vec3(.1,.105,.11):vec3(.25,.03,.03))*(.55+.45*sin(fract(ix/.009)*3.1416));ro=.55;me=0.;}}
+   col*=mix(1.,.2,(1.-smoothstep(.0015,.0035,min(mv,mh-mv)))*fine);}}
+ else if(A.x>.5){float u=L.z,v=L.y,D=vSz.z;col=vec3(.06,.063,.069);me=.55;ro=.45;
+  col*=mix(.5,1.,smoothstep(0.,.012,min(min(u,D-u),min(v-.08,H-.1-v))));if(v<.08)col=vec3(.02);
+  float lv=step(H-.55,v)*step(v,H-.22)*step(.12,u)*step(u,D-.12);col*=1.-lv*(.55*step(.5,fract(v/.022))*fine+.28*(1.-fine));
+  float lt=step(abs(u-D*.5),.02)*step(abs(v-H*.5),.07);col=mix(col,vec3(.3,.31,.32),lt);}
+ else if(vN2.y>.5){vec2 t=fract(L.xz/.025);col=vec3(.055,.058,.064)*(1.-.6*step(length(t-.5),.3)*fine-.25*(1.-fine));}
+ else col=vec3(.02);
+ col*=mix(.6,1.,smoothstep(0.,.006,e))*mix(.62,1.,smoothstep(.25,1.6,vP.y));lc*=min(1.,pow(.008/px,2.));
+ float kp=1.-raw;diffuseColor.rgb=mix(diffuseColor.rgb,col,kp);roughnessFactor=mix(roughnessFactor,ro,kp);rkM=me*kp;ledC=lc*kp;}
+`;
 mat.onBeforeCompile=s=>{
   s.uniforms.uT=clockU;s.uniforms.uSee=seeU;
-  s.vertexShader="attribute vec3 aOrig;attribute vec4 aSize;varying vec3 vP;varying vec3 vN2;varying float vK;varying vec3 vE;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position*aSize.xyz+aOrig;vE=(.5-abs(position))*aSize.xyz;vN2=normal;vK=aSize.w;");
-  s.fragmentShader=`varying vec3 vP;varying vec3 vN2;varying float vK;varying vec3 vE;uniform float uT;uniform vec4 uSee;
+  s.vertexShader="attribute vec3 aOrig;attribute vec4 aSize;varying vec3 vP;varying vec3 vN2;varying float vK;varying vec3 vE;varying vec3 vL;varying vec3 vSz;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvP=position*aSize.xyz+aOrig;vE=(.5-abs(position))*aSize.xyz;vN2=normal;vK=aSize.w;\nvL=position*aSize.xyz;vSz=aSize.xyz;");
+  s.fragmentShader=`varying vec3 vP;varying vec3 vN2;varying float vK;varying vec3 vE;varying vec3 vL;varying vec3 vSz;uniform float uT;uniform vec4 uSee;
 float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 `+s.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
 if(uSee.w>.5){vec3 sd=uSee.xyz-cameraPosition;float sl=dot(sd,sd),su=dot(vP-cameraPosition,sd)/sl;if(su<.93&&vP.y>.5){float sq=length(vP-cameraPosition-sd*clamp(su,0.,1.));if(sq<mix(2.4,3.6,su)&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)>smoothstep(2.,3.6,sq)*.9+.1)discard;}}
 vec3 an=abs(vN2);vec2 q=an.y>.5?vP.xz:an.x>.5?vP.zy:vP.xy;
-float e=an.y>.5?min(vE.x,vE.z):an.x>.5?min(vE.z,vE.y):min(vE.x,vE.y);float led=0.;
+float e=an.y>.5?min(vE.x,vE.z):an.x>.5?min(vE.z,vE.y):min(vE.x,vE.y);float led=0.;vec3 ledC=vec3(0.);float rkM=-1.;
 diffuseColor.rgb*=.84+.24*ns(q*1.7)+.08*ns(q*9.);
 if(vK<.5){diffuseColor.rgb*=mix(.72,1.,smoothstep(0.,.05,e));}
 else if(vK<1.5&&an.y<.5){
@@ -89,13 +136,11 @@ else if(vK>2.5&&vK<3.5){vec2 b=q/vec2(.4,.32);b.x+=.5*mod(floor(b.y),2.);vec2 f=
 else if(vK>3.5&&vK<4.5){diffuseColor.rgb=vec3(.031,.062,.084);}
 else if(vK>4.5&&vK<5.5&&an.y<.5){float f=abs(fract(q.x/.34)-.5);diffuseColor.rgb*=mix(.6,1.06,smoothstep(.06,.2,f));}
 else if(vK>5.5&&vK<6.5){diffuseColor.rgb*=mix(.7,1.,smoothstep(0.,.03,e));}
-else if(vK>6.5){float row=floor(q.y/.16);float f=fract(q.y/.16);diffuseColor.rgb*=mix(.4,1.,step(.12,f));vec2 c=vec2(floor(q.x/.09),row);
- led=step(.72,h2(c))*step(.4,f)*step(f,.7)*step(fract(q.x/.09),.55)*step(.35,h2(c+floor(uT*(2.+3.*h2(c)))));}
 float raw=smoothstep(.985,.9,max(an.x,max(an.y,an.z)));if(raw>0.){vec3 rk=vK>.5&&vK<1.5?vec3(.33,.13,.085):vK>4.5&&vK<5.5?diffuseColor.rgb*.8:vK>1.5&&vK<3.5?vec3(.45,.3,.17):vec3(.36,.335,.3);diffuseColor.rgb=mix(diffuseColor.rgb,rk*(.55+.5*ns(vP.xy*7.+vP.z*5.)+.3*ns(vP.zy*23.)),raw*.85);}
 else diffuseColor.rgb*=mix(.4,1.,smoothstep(0.,1.55,vP.y));`)
-  .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nif(vK>3.5&&vK<4.5&&e>.09){roughnessFactor=.24;}if(vK>4.5&&vK<5.5){roughnessFactor=.5;}")
-  .replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\nif(vK>4.5&&vK<5.5)metalnessFactor=.35;")
-  .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=led*vec3(.1,.8,1.)*2.6;");
+  .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nif(vK>3.5&&vK<4.5&&e>.09){roughnessFactor=.24;}if(vK>4.5&&vK<5.5){roughnessFactor=.5;}"+RACK_F)
+  .replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\nif(vK>4.5&&vK<5.5)metalnessFactor=.35;\nif(rkM>=0.)metalnessFactor=rkM;")
+  .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=led*vec3(.1,.8,1.)*2.6+ledC;");
   surf.chunk(s);
 };
 const dummy=new THREE.Object3D(),M4=new THREE.Matrix4(),ZERO=new THREE.Matrix4().makeScale(0,0,0),Q=new THREE.Quaternion(),E3=new THREE.Euler(),col=new THREE.Color();
@@ -1242,49 +1287,77 @@ const enh=(()=>{const lab=document.createElement("label"),box=document.createEle
   return{open(){open=true;again()},show,rewarm,get holding(){return holds(surf.info())}}})();
 // GAME-ASSET-FIDELITY-002: Data hall A's server room stands in the measured racks of the kit. Each rack block there becomes a bay of four
 // ORv3 racks, fully fitted, drawn by cast/kit-rows.js: five instanced meshes for the whole room, nearer racks in more detail.
+// GAME-RACK-VISUAL-COVERAGE-001: and so does every other room of rack blocks in town: Data hall B, Overlord Systems HQ and the two halls of
+// each rival campus (Bureau Nine Cloud, Backlot Compute). One set of rows per room, all sharing the kit's geometry, materials and shadow
+// material, so the room count adds no shader. A rack is scaled down where its block is smaller than the rack (depth, and height in the rival
+// halls) and centred on it, so nothing pokes out of the block that is hit. Only the room the camera is nearest gets near and mid detail, with
+// the tier's budget, the others wear the far version: the whole town never costs more than one room in detail did.
 // Looks only: the blocks stay what is hit, walked round, broken, scored and saved, and a bay shows exactly while its block stands.
-// Not on Low graphics or touch, where nothing of it is fetched; ?racks=0 keeps it off anywhere and ?racks=1 asks for it anywhere.
+// Not on Low graphics or touch, where nothing of it is fetched; ?racks=0 keeps it off anywhere and ?racks=1 asks for it anywhere. There, and
+// whenever the kit is missing, the blocks themselves are painted as racks by the chunk shader (RACK_F above).
 // Everything happens at the main menu and nowhere else: the three kit files (265 KB) are asked for there once the rest of the scenery is
 // in, the drawn versions are made there a slice a frame, their shaders are built there without stopping the picture, and every version is
 // drawn once there. A game asks for nothing, builds nothing and sends nothing new to the card; it only chooses which version each rack wears.
-const racks=(()=>{const q=location.search,ASK=/[?&]racks=1\b/.test(q),OFF=/[?&]racks=0\b/.test(q),HALL="Data hall A",STD="orv3",st={state:"off",blocks:0,racks:0,kb:0,ms:{}};let M=null,bufs=null,rows=null,built=false,ids=[],busy=false;
+const racks=(()=>{const q=location.search,ASK=/[?&]racks=1\b/.test(q),OFF=/[?&]racks=0\b/.test(q),HALL="Data hall A",STD="orv3",PITCH=.6,st={state:"off",blocks:0,racks:0,kb:0,ms:{}};let M=null,bufs=null,halls=null,built=false,busy=false,near=-1;
   const wanted=()=>!OFF&&(ASK||!TOUCH&&gfx.tier!=="low"),still=()=>!run&&!paused&&!$("menu").hidden,dressed=()=>{try{return!!scenery.done}catch{return false}};
-  const blocks=()=>{const s=S.find(s=>s.name===HALL);return s?s.ids.filter(i=>{const c=C[i];return c.kind===K.rack&&!c.mark&&Math.abs(c.sx-2.5)<.01&&Math.abs(c.sz-.95)<.01}):[]};
+  const FIT=[[2.5,2.3,.95],[2.9,2.2,.9]],fits=c=>!c.rx&&!c.rz&&FIT.some(([x,y,z])=>Math.abs(c.sx-x)<.01&&Math.abs(c.sy-y)<.01&&Math.abs(c.sz-z)<.01);
+  // every room of rack blocks: the standing, unmarked blocks of one structure. Data hall A first, so rows and the tests' room stay the same.
+  const rooms=()=>{const out=[];S.forEach((s,k)=>{const ids=s.ids.filter(i=>{const c=C[i];return c.kind===K.rack&&!c.mark&&fits(c)});if(ids.length)out.push({name:s.name||s.type,s:k,ids})});
+    return out.sort((a,b)=>(b.name===HALL)-(a.name===HALL))};
+  const FAR={near:[0,0],mid:[0,0]},tier=()=>M.BUDGET[gfx.tier]||M.BUDGET.high;
   async function get(){st.state="fetching";const t=performance.now();M=await import("./cast/kit-rows.js");
     bufs=await Promise.all(Object.values(M.files(STD)).map(f=>fetch("cast/"+f).then(r=>{if(!r.ok)throw new Error(f+" "+r.status);return r.arrayBuffer()})));
     st.kb=Math.round(bufs.reduce((n,b)=>n+b.byteLength,0)/1024);st.ms.fetch=Math.round(performance.now()-t);st.state="fetched"}
-  // Everything up to the moment the room changes: read the files, make the drawn versions, build their shaders. A game that begins meanwhile stops it until the next main menu.
+  // one room's rows. The row nearest its doors faces them; the row behind turns its back to it, so the aisle between is the hot one.
+  function room(h,v,shade){const b=v.box,bw=b.max.x-b.min.x,bh=b.max.y-b.min.y,bd=b.max.z-b.min.z,mx=(b.min.x+b.max.x)/2,mz=(b.min.z+b.max.z)/2,ids=h.ids;
+    const mean=ids.reduce((a,i)=>a+C[i].z,0)/ids.length,side=Math.sign(S[h.s].z-mean)||-1,line=[...new Set(ids.map(i=>+C[i].z.toFixed(2)))].sort((a,b)=>(b-a)*side);
+    h.rows=M.createRows(THREE,v,{count:ids.length*4,tier:gfx.tier,shadows:!TOUCH,range:(scene.fog?.far||255)+5,shadeMaterial:shade}); // past the fog nothing shows
+    let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+    ids.forEach((i,n)=>{const c=C[i],turn=(line.indexOf(+c.z.toFixed(2))%2?Math.PI:0)+(side<0?Math.PI:0),sc=new THREE.Vector3(Math.min(1,PITCH/bw),Math.min(1,c.sy/bh),Math.min(1,c.sz/bd)),
+        cs=Math.cos(turn),sn=Math.sin(turn),ox=-mx*sc.x,oz=-mz*sc.z;
+      for(let j=0;j<4;j++)h.rows.place(n*4+j,c.x+(j-1.5)*PITCH+ox*cs+oz*sn,c.y-c.sy/2-b.min.y*sc.y,c.z-ox*sn+oz*cs,turn,sc);
+      x0=Math.min(x0,c.x-c.sx/2);x1=Math.max(x1,c.x+c.sx/2);z0=Math.min(z0,c.z-c.sz/2);z1=Math.max(z1,c.z+c.sz/2)});
+    Object.assign(h,{cx:(x0+x1)/2,cz:(z0+z1)/2,hx:(x1-x0)/2,hz:(z1-z0)/2});return h.rows.shadeMaterial}
+  // Everything up to the moment the rooms change: read the files, make the drawn versions, build their shaders. A game that begins meanwhile stops it until the next main menu.
   async function make(){let t=performance.now(),k=0;const parts={},ms=st.ms,lap=name=>{const n=performance.now(),d=n-t;ms[name]=Math.round(((ms[name]||0)+d)*10)/10;ms.slice=Math.max(ms.slice||0,Math.round(d));t=n},
       rest=async()=>{await new Promise(r=>{const late=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(late);setTimeout(r,0)})});t=performance.now();return still()}; // let a frame be drawn, then go on
-    if(!rows){for(const key of["read","fill","versions","rows","slice"])delete ms[key];
+    if(!halls){for(const key of["read","fill","versions","rows","slice"])delete ms[key];
       for(const key of Object.keys(M.files(STD)))parts[key]=(await new Promise((res,rej)=>new GLTFLoader().parse(bufs[k++],"",res,rej))).scene;lap("read");if(!await rest())return false;
       const full=M.populate(THREE,parts);lap("fill");if(!await rest())return false;
       const work=M.stages(THREE,full);let v;for(;;){const s=work.next();lap("versions");if(!await rest())return false;if(s.done){v=s.value;break}}
-      ids=blocks();if(!ids.length){st.state="none";return false}
-      rows=M.createRows(THREE,v,{count:ids.length*4,tier:gfx.tier,shadows:!TOUCH,range:(scene.fog?.far||255)+5});bufs=null; // past the fog nothing shows
-      const line=[...new Set(ids.map(i=>+C[i].z.toFixed(2)))].sort((a,b)=>b-a); // the row nearest the doors faces them; the row behind turns its back to it, so the aisle between is the hot one
-      ids.forEach((i,n)=>{const c=C[i],turn=line.indexOf(+c.z.toFixed(2))%2?Math.PI:0;for(let j=0;j<4;j++)rows.place(n*4+j,c.x+(j-1.5)*.6,c.y-c.sy/2,c.z,turn)});lap("rows");if(!await rest())return false}
+      const found=rooms();if(!found.length){st.state="none";return false}
+      let shade;for(const h of found){shade=room(h,v,shade);lap("rows");if(!await rest())return false}halls=found;bufs=null}
     // Shaders differ by where the picture goes and by the number of lights in it. The look's own target behaves as the screen does (look.js),
     // so they are built as for the screen. And the game has two numbers of lights: the gun's flash light hangs on the hand, which is hidden at
     // the menu and in a vehicle. Both sets are started here, the menu's last so it is the one in use, and waited for without stopping the picture.
     // The scene is told before each, as it is before a frame, so anything that evens the number of lights out has its say: then both are one.
+    // Every room shares the same materials, so the first room's shaders are every room's.
     const keep=renderer.getRenderTarget(),had=renderer.info.programs.length,shown=hand.visible,wait=new Set(),as=on=>{hand.visible=on;scene.onBeforeRender(renderer,scene,cam,null)};renderer.setRenderTarget(null);
-    try{for(const on of[!shown,shown]){as(on);for(const m of renderer.compile(rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{as(shown);renderer.setRenderTarget(keep)}lap("compile");
+    try{for(const on of[!shown,shown]){as(on);for(const m of renderer.compile(halls[0].rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{as(shown);renderer.setRenderTarget(keep)}lap("compile");
     for(const until=t+20000;performance.now()<until&&[...wait].some(p=>!p.isReady());)await new Promise(r=>setTimeout(r,20));
     ms.shaders=Math.round(performance.now()-t);st.built=renderer.info.programs.length-had;built=true;return still()}
-  function attach(){const t=performance.now();scene.add(rows.group);
-    ids.forEach((i,n)=>{const c=C[i];c.mark={whole:true,rack:true,ids:[i],mesh:{get visible(){return rows.shown(n*4)},set visible(on){for(let j=0;j<4;j++)rows.show(n*4+j,on)}}};if(c.alive)place(i);else c.mark.mesh.visible=false});
-    statics.instanceMatrix.needsUpdate=true;rows.setTier(gfx.tier);look();const had=renderer.info.programs.length,t1=performance.now();rows.warm(()=>renderer.render(scene,cam));st.ms.warm=Math.round(performance.now()-t1);st.late=renderer.info.programs.length-had;look();
-    st.blocks=ids.length;st.racks=ids.length*4;st.ms.attach=Math.round(performance.now()-t);st.state="on"}
-  function look(){cam.updateWorldMatrix(true,false);rows.update(cam.position,cam)} // the camera as this frame will have it
-  function detach(){for(const i of ids){const c=C[i];delete c.mark;if(c.alive)place(i)}statics.instanceMatrix.needsUpdate=true;rows.group.removeFromParent();built=false;st.state="fetched"}
+  function attach(){const t=performance.now();
+    for(const h of halls){const rows=h.rows;scene.add(rows.group);
+      h.ids.forEach((i,n)=>{const c=C[i];c.mark={whole:true,rack:true,ids:[i],mesh:{get visible(){return rows.shown(n*4)},set visible(on){for(let j=0;j<4;j++)rows.show(n*4+j,on)}}};if(c.alive)place(i);else c.mark.mesh.visible=false})}
+    statics.instanceMatrix.needsUpdate=true;near=-1;look();const had=renderer.info.programs.length,t1=performance.now();
+    halls.reduceRight((draw,h)=>()=>h.rows.warm(draw),()=>renderer.render(scene,cam))(); // every room's every version in one frame
+    st.ms.warm=Math.round(performance.now()-t1);st.late=renderer.info.programs.length-had;look();
+    st.blocks=halls.reduce((a,h)=>a+h.ids.length,0);st.racks=st.blocks*4;st.ms.attach=Math.round(performance.now()-t);st.state="on"}
+  // the camera as this frame will have it; the room it is nearest (or in) takes the tier's budget, the rest show far versions only
+  function look(){cam.updateWorldMatrix(true,false);const e=cam.position;let k=0,best=1e9;
+    halls.forEach((h,i)=>{const d=Math.hypot(Math.max(0,Math.abs(e.x-h.cx)-h.hx),Math.max(0,Math.abs(e.z-h.cz)-h.hz));if(d<best){best=d;k=i}});
+    if(k!==near){near=k;halls.forEach((h,i)=>h.rows.setTier(i===k?tier():FAR))}for(const h of halls)h.rows.update(e,cam)}
+  function detach(){for(const h of halls){for(const i of h.ids){const c=C[i];delete c.mark;if(c.alive)place(i)}h.rows.group.removeFromParent()}statics.instanceMatrix.needsUpdate=true;built=false;st.state="fetched"}
   async function tick(){if(busy||st.state==="failed"||st.state==="none")return;busy=true;
     try{if(!wanted()){if(st.state==="on"&&still())detach();return}
       if(!M){if(!dressed()||!still())return;await get()}
       if(st.state!=="on"&&still()&&(built||await make())&&still())attach()}
     catch(e){console.error(e);st.state="failed";st.error=String(e&&e.message||e);try{scenery.failed.push("racks")}catch{}}finally{busy=false}}
-  setInterval(tick,400);gfx.onChange(()=>rows?.setTier(gfx.tier));
-  return{tick,frame(){if(st.state==="on")look()},get rows(){return rows},info:()=>({...st,wanted:wanted(),rows:rows&&st.state==="on"?rows.info():null})}})();
+  setInterval(tick,400);gfx.onChange(()=>{near=-1});
+  const on=()=>!!halls&&st.state==="on";
+  return{tick,frame(){if(st.state==="on")look()},get rows(){return halls?halls[0].rows:null},get halls(){return halls},get budget(){return M?tier():null},
+    info:()=>({...st,wanted:wanted(),rows:on()?halls[0].rows.info():null,
+      halls:halls?halls.map((h,i)=>{const r=on()?h.rows.info():null;return{name:h.name,blocks:h.ids.length,racks:h.ids.length*4,detail:on()&&i===near,...(r?{on:r.on,visible:r.visible,near:r.near,mid:r.mid,far:r.far,draws:r.draws,triangles:r.triangles}:{})}}):[]})}})();
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // A light that comes on when you are under a roof, so rooms are never a black box.

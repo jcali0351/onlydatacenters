@@ -185,7 +185,10 @@ export function mountCampusDotArchitect({ host, campus }) {
   let open = false;
   let voiceOn = false;
   let hallScene = { revision: 0, racks: [], links: [] };
-  const undoHalls = [];
+  let pendingProposal = null;
+  let lastResult = null;
+
+  const getSceneRev = () => (typeof campus.getRevision === 'function' ? campus.getRevision() : 0);
 
   const toggleBtn = el('button', {
     type: 'button',
@@ -198,6 +201,7 @@ export function mountCampusDotArchitect({ host, campus }) {
   const closeBtn = el('button', { type: 'button', id: 'dca-close', class: 'dca-close', 'aria-label': 'Close Dot Architect' }, '×');
   const voiceBtn = el('button', { type: 'button', id: 'dca-voice', class: 'dca-muted', 'aria-pressed': 'false' }, 'Voice: Off');
   const undoBtn = el('button', { type: 'button', id: 'dca-undo', class: 'dca-muted', onClick: () => doUndo() }, '↶ Undo');
+  const redoBtn = el('button', { type: 'button', id: 'dca-redo', class: 'dca-muted', onClick: () => doRedo() }, '↷ Redo');
   const captionBar = el('p', { id: 'dca-captions', class: 'dca-captions', hidden: true, 'aria-live': 'polite' }, '');
   const thread = el('div', { id: 'dca-thread', class: 'dca-thread', role: 'log', 'aria-live': 'polite' });
   const input = el('input', { id: 'dca-input', type: 'text', maxlength: '900', placeholder: 'Build an 8-rack AI hall pod, switch thermal, or undo…' });
@@ -215,7 +219,7 @@ export function mountCampusDotArchitect({ host, campus }) {
 
   const panel = el('aside', { id: 'dca-panel', class: 'dca-panel', hidden: true, 'aria-label': 'Dot Campus 3D Architect' },
     el('header', { class: 'dca-head' }, el('strong', {}, 'Dot Campus Architect'), pill, closeBtn),
-    el('div', { class: 'dca-tools' }, voiceBtn, undoBtn, el('span', { class: 'dca-note' }, 'Local Guided Preview · Audio stays in browser')),
+    el('div', { class: 'dca-tools' }, voiceBtn, undoBtn, redoBtn, el('span', { class: 'dca-note' }, 'Local Guided · Browser Only')),
     captionBar,
     thread,
     quick,
@@ -231,10 +235,64 @@ export function mountCampusDotArchitect({ host, campus }) {
     return node;
   }
 
+  function syncHistoryButtons() {
+    const st = campus.getState?.();
+    undoBtn.disabled = !st?.canUndo;
+    redoBtn.disabled = !st?.canRedo;
+  }
+
+  function invalidatePending(reason = 'cancelled', notice = null) {
+    if (!pendingProposal) return false;
+    const prev = pendingProposal;
+    pendingProposal = null;
+    prev.confirmBtn.disabled = true;
+    prev.cancelBtn.disabled = true;
+    const isStale = reason === 'stale' || reason === 'design' || reason === 'scene' || reason === 'hall_switch' || reason === 'undo' || reason === 'redo' || reason === 'restore';
+    if (isStale) {
+      prev.card.classList.add('is-stale');
+      prev.statusBadge.textContent = 'STALE · REVISED';
+      prev.statusBadge.className = 'dca-badge dca-badge-stale';
+    } else {
+      prev.statusBadge.textContent = reason === 'superseded' ? 'REPLACED' : 'CANCELLED';
+      prev.statusBadge.className = 'dca-badge dca-badge-muted';
+    }
+    if (notice) addMsg('bot', notice);
+    lastResult = { ok: false, status: isStale ? 'stale' : 'cancelled', mutated: false, reason, revision: getSceneRev() };
+    return true;
+  }
+
+  // Register unified transactional undo/redo hooks so Campus Studio undo/redo & Dot undo/redo
+  // always restore BOTH 3D white-space layout AND Dot's hallScene revision together.
+  campus.setTransactionHooks?.({
+    capture: () => serializeHallScene(hallScene),
+    restore(savedHall) {
+      if (savedHall) hallScene = serializeHallScene(savedHall);
+      syncHistoryButtons();
+    }
+  });
+
+  // Auto-cancel / revise any open preview immediately on ANY manual design or scene change.
+  campus.subscribeChange?.(ev => {
+    syncHistoryButtons();
+    if (!pendingProposal) return;
+    if (ev.reason === 'apply_proposal') return;
+    const reasonLabel =
+      ev.reason === 'design' ? 'campus design settings changed' :
+      ev.reason === 'hall_switch' ? 'active data hall changed' :
+      ev.reason === 'undo' || ev.reason === 'redo' ? 'hall history changed' :
+      ev.reason === 'restore' ? 'project was restored' :
+      '3D hall scene was manually edited';
+    invalidatePending(
+      ev.reason,
+      `Pending proposal cancelled because ${reasonLabel} (rev ${ev.revision}). Request a fresh preview to build on the current scene.`
+    );
+  });
+
   function setOpen(next) {
     open = Boolean(next);
     panel.hidden = !open;
     toggleBtn.setAttribute('aria-expanded', String(open));
+    syncHistoryButtons();
   }
 
   toggleBtn.addEventListener('click', () => setOpen(!open));
@@ -248,49 +306,140 @@ export function mountCampusDotArchitect({ host, campus }) {
   form.addEventListener('submit', e => { e.preventDefault(); runPrompt(input.value); });
 
   function doUndo() {
+    invalidatePending('undo');
     if (campus.undo()) {
-      if (undoHalls.length) hallScene = undoHalls.pop();
-      addMsg('bot', `Undid last 3D Hall layout change (rev ${hallScene.revision}).`);
+      syncHistoryButtons();
+      addMsg('bot', `Undid last 3D Hall layout change (hall rev ${hallScene.revision} · scene rev ${getSceneRev()}).`);
+      lastResult = { ok: true, status: 'undone', mutated: true, revision: getSceneRev() };
       return true;
     }
+    syncHistoryButtons();
     addMsg('bot', 'Nothing to undo in active hall history.');
     return false;
   }
 
+  function doRedo() {
+    invalidatePending('redo');
+    if (campus.redo()) {
+      syncHistoryButtons();
+      addMsg('bot', `Redid 3D Hall layout change (hall rev ${hallScene.revision} · scene rev ${getSceneRev()}).`);
+      lastResult = { ok: true, status: 'redone', mutated: true, revision: getSceneRev() };
+      return true;
+    }
+    syncHistoryButtons();
+    addMsg('bot', 'Nothing to redo in active hall history.');
+    return false;
+  }
+
+  function confirmProposalEntry(entry) {
+    if (!entry) return { ok: false, stale: false, mutated: false, reason: 'no_pending' };
+    const currentSceneRev = getSceneRev();
+    const isActive = pendingProposal === entry;
+    const isStale = !isActive || entry.baseSceneRevision !== currentSceneRev || entry.proposal.base_revision !== hallScene.revision;
+    if (isStale) {
+      entry.confirmBtn.disabled = true;
+      entry.cancelBtn.disabled = true;
+      entry.card.classList.add('is-stale');
+      entry.statusBadge.textContent = 'STALE · REJECTED';
+      entry.statusBadge.className = 'dca-badge dca-badge-stale';
+      if (pendingProposal === entry) pendingProposal = null;
+      addMsg('bot', `Rejected stale proposal (${entry.proposal.proposal_id}): scene moved from rev ${entry.baseSceneRevision} to rev ${currentSceneRev}. No changes applied.`);
+      lastResult = { ok: false, stale: true, mutated: false, expectedRevision: entry.baseSceneRevision, revision: currentSceneRev };
+      return lastResult;
+    }
+
+    const sim = apply001BProposal(hallScene, entry.proposal);
+    if (!sim.ok) {
+      entry.confirmBtn.disabled = true;
+      entry.cancelBtn.disabled = true;
+      entry.statusBadge.textContent = sim.stale ? 'STALE · REJECTED' : 'BLOCKED';
+      entry.statusBadge.className = 'dca-badge dca-badge-stale';
+      pendingProposal = null;
+      addMsg('bot', `Rejected proposal (${entry.proposal.proposal_id}): ${sim.errors?.[0]?.message || 'validation failed'}. No changes applied.`);
+      lastResult = { ok: false, stale: Boolean(sim.stale), mutated: false, errors: sim.errors, revision: currentSceneRev };
+      return lastResult;
+    }
+
+    const res = campus.apply001BHallScene(sim.hall, {
+      expectedRevision: entry.baseSceneRevision,
+      afterTrack() {
+        hallScene = sim.hall;
+      }
+    });
+    pendingProposal = null;
+    entry.confirmBtn.disabled = true;
+    entry.cancelBtn.disabled = true;
+
+    if (res && res.ok === false) {
+      entry.card.classList.add('is-stale');
+      entry.statusBadge.textContent = res.stale ? 'STALE · REJECTED' : 'FAILED';
+      entry.statusBadge.className = 'dca-badge dca-badge-stale';
+      addMsg('bot', `Rejected stale proposal (${entry.proposal.proposal_id}): scene changed before confirm. No changes applied.`);
+      lastResult = { ok: false, stale: Boolean(res.stale), mutated: false, revision: getSceneRev() };
+      return lastResult;
+    }
+
+    entry.statusBadge.textContent = `APPLIED · REV ${getSceneRev()}`;
+    entry.statusBadge.className = 'dca-badge dca-badge-ok';
+    syncHistoryButtons();
+    campus.explain(`Dot Campus Architect applied ${hallScene.racks.length} racks (${hallScene.links.length} links · hall rev ${hallScene.revision}).`);
+    addMsg('bot', `Applied ${hallScene.racks.length} racks inside the 3D Data Hall (hall rev ${hallScene.revision} · scene rev ${getSceneRev()}).`);
+    lastResult = { ok: true, stale: false, mutated: true, revision: getSceneRev(), hallRevision: hallScene.revision };
+    return lastResult;
+  }
+
   function presentProposal(proposal) {
+    if (pendingProposal) invalidatePending('superseded');
+    const baseSceneRevision = getSceneRev();
+    const baseHallRevision = hallScene.revision;
     const sim = apply001BProposal(hallScene, proposal);
     const pt = proposal.preview_totals || {};
+
+    const statusBadge = el('span', {
+      class: sim.ok ? 'dca-badge' : 'dca-badge dca-badge-stale'
+    }, sim.ok ? `PREVIEW · REV ${baseSceneRevision}` : 'BLOCKED');
+
     const confirmBtn = el('button', {
       type: 'button',
       class: 'dca-primary',
-      disabled: !sim.ok,
-      onClick: () => {
-        confirmBtn.disabled = true;
-        cancelBtn.disabled = true;
-        if (!sim.ok) return;
-        undoHalls.push(serializeHallScene(hallScene));
-        hallScene = sim.hall;
-        campus.apply001BHallScene(hallScene);
-        campus.explain(`Dot Campus Architect applied ${hallScene.racks.length} racks (${hallScene.links.length} links · rev ${hallScene.revision}).`);
-        addMsg('bot', `Applied ${hallScene.racks.length} racks inside the 3D Data Hall (rev ${hallScene.revision}).`);
-      }
+      disabled: !sim.ok
     }, sim.ok ? 'Confirm & Build in 3D Hall' : 'Blocked');
+
     const cancelBtn = el('button', {
       type: 'button',
-      class: 'dca-muted',
-      onClick: () => {
-        confirmBtn.disabled = true;
-        cancelBtn.disabled = true;
-        addMsg('bot', 'Preview cancelled; 3D hall unchanged.');
-      }
+      class: 'dca-muted'
     }, 'Cancel');
+
     const card = el('div', { class: 'dca-card' },
-      el('strong', {}, `Hall Proposal · ${proposal.proposal_id} (Rev ${proposal.base_revision}→${proposal.base_revision + 1})`),
-      el('p', {}, `Racks: ${pt.racks ?? sim.hall?.racks.length ?? 0} · Items: ${pt.items ?? 0} · Links: ${pt.links ?? 0}`),
+      el('div', { class: 'dca-card-head' },
+        el('strong', {}, `Hall Proposal · ${proposal.proposal_id}`),
+        statusBadge
+      ),
+      el('p', {}, `Base rev ${baseSceneRevision} (hall ${baseHallRevision}→${baseHallRevision + 1}) · Racks: ${pt.racks ?? sim.hall?.racks.length ?? 0} · Items: ${pt.items ?? 0} · Links: ${pt.links ?? 0}`),
       el('div', { class: 'dca-row' }, confirmBtn, cancelBtn)
     );
+
+    const entry = {
+      proposal,
+      baseSceneRevision,
+      baseHallRevision,
+      card,
+      statusBadge,
+      confirmBtn,
+      cancelBtn
+    };
+
+    confirmBtn.addEventListener('click', () => confirmProposalEntry(entry));
+    cancelBtn.addEventListener('click', () => {
+      if (pendingProposal === entry) {
+        invalidatePending('cancelled', 'Preview cancelled; 3D hall unchanged.');
+      }
+    });
+
+    if (sim.ok) pendingProposal = entry;
     thread.append(card);
     thread.scrollTop = thread.scrollHeight;
+    return entry;
   }
 
   function runPrompt(raw) {
@@ -301,6 +450,7 @@ export function mountCampusDotArchitect({ host, campus }) {
     input.value = '';
 
     if (/^\s*undo\b/i.test(q)) return doUndo();
+    if (/^\s*redo\b/i.test(q)) return doRedo();
 
     if (/\bthermal|airflow|heat\b/i.test(q)) {
       campus.enterHall(0);
@@ -322,10 +472,29 @@ export function mountCampusDotArchitect({ host, campus }) {
     const msg = 'Proposed an 8-rack (2×4) 48U direct-liquid AI pod with 24 GPU trays, NVMe storage, Cisco fabric switches, and CoolIT CDUs. Click Confirm to build inside the 3D Data Hall.';
     addMsg('bot', msg);
     if (voiceOn) speakLocalOnly(msg, captionBar);
-    presentProposal(prop);
-    return { ok: true, proposal: prop };
+    const entry = presentProposal(prop);
+    return { ok: true, proposal: prop, baseSceneRevision: entry.baseSceneRevision, baseHallRevision: entry.baseHallRevision };
   }
 
+  syncHistoryButtons();
   addMsg('bot', 'Preview multi-rack AI pods inside the 3D Data Hall using the local catalog. Confirm to assemble, or cancel to keep your current layout.');
-  return { open: () => setOpen(true), close: () => setOpen(false), runPrompt, getHallScene: () => serializeHallScene(hallScene) };
+  return {
+    open: () => setOpen(true),
+    close: () => setOpen(false),
+    runPrompt,
+    confirmPending: () => confirmProposalEntry(pendingProposal),
+    confirmProposalEntry,
+    cancelPending: () => invalidatePending('cancelled', 'Preview cancelled; 3D hall unchanged.'),
+    undo: doUndo,
+    redo: doRedo,
+    hasPendingProposal: () => Boolean(pendingProposal),
+    getPendingProposal: () => pendingProposal ? {
+      proposalId: pendingProposal.proposal.proposal_id,
+      baseSceneRevision: pendingProposal.baseSceneRevision,
+      baseHallRevision: pendingProposal.baseHallRevision
+    } : null,
+    getLastResult: () => lastResult,
+    getSceneRevision: getSceneRev,
+    getHallScene: () => serializeHallScene(hallScene)
+  };
 }

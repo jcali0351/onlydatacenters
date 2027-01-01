@@ -1,0 +1,345 @@
+{
+ "build": "this branch 6bfe6e9, the page waits for the card after every frame",
+ "scenario": "plain",
+ "query": "",
+ "phone": false,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 30000,
+ "watchedMs": 15000,
+ "walkMs": 15000,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "readyMs": 87444,
+ "choice": null,
+ "openMs": 117496,
+ "clickedMs": 117734,
+ "releasedAt": null,
+ "toRunMs": 119,
+ "toMoveMs": 574,
+ "worstGapMs": 380,
+ "gaps": [
+  [
+   -14,
+   134
+  ],
+  [
+   119,
+   74
+  ],
+  [
+   193,
+   380
+  ]
+ ],
+ "gapTotalMs": 588,
+ "frames": 866,
+ "medianMs": 16.7,
+ "builds": 2,
+ "buildMs": 23,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 2,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -108925,
+   4,
+   false
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 42,
+ "scenery": false,
+ "moved": 27.2,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   147,
+   13,
+   0
+  ],
+  [
+   161,
+   10,
+   0
+  ]
+ ],
+ "probe": {
+  "work": [
+   [
+    120,
+    56
+   ]
+  ],
+  "long": [
+   [
+    1,
+    117
+   ],
+   [
+    119,
+    73
+   ],
+   [
+    194,
+    110
+   ]
+  ],
+  "waits": [
+   [
+    175,
+    9
+   ],
+   [
+    196,
+    108
+   ],
+   [
+    724,
+    9
+   ],
+   [
+    975,
+    11
+   ],
+   [
+    1225,
+    7
+   ],
+   [
+    1473,
+    9
+   ],
+   [
+    1726,
+    7
+   ],
+   [
+    1976,
+    11
+   ],
+   [
+    2224,
+    8
+   ],
+   [
+    2342,
+    44
+   ],
+   [
+    2477,
+    14
+   ],
+   [
+    2724,
+    4
+   ],
+   [
+    3225,
+    4
+   ],
+   [
+    3477,
+    4
+   ],
+   [
+    3978,
+    5
+   ],
+   [
+    5226,
+    4
+   ],
+   [
+    5476,
+    5
+   ],
+   [
+    5726,
+    5
+   ],
+   [
+    5976,
+    6
+   ],
+   [
+    6227,
+    5
+   ],
+   [
+    6494,
+    5
+   ],
+   [
+    6744,
+    5
+   ],
+   [
+    6994,
+    5
+   ],
+   [
+    7246,
+    5
+   ],
+   [
+    7494,
+    5
+   ],
+   [
+    7745,
+    5
+   ],
+   [
+    7996,
+    32
+   ],
+   [
+    8245,
+    5
+   ],
+   [
+    8495,
+    12
+   ],
+   [
+    8745,
+    14
+   ],
+   [
+    8996,
+    8
+   ],
+   [
+    9246,
+    11
+   ],
+   [
+    9497,
+    9
+   ],
+   [
+    9997,
+    5
+   ],
+   [
+    10499,
+    4
+   ],
+   [
+    10747,
+    5
+   ],
+   [
+    10997,
+    5
+   ],
+   [
+    12000,
+    5
+   ],
+   [
+    12248,
+    4
+   ],
+   [
+    12752,
+    5
+   ],
+   [
+    13000,
+    6
+   ],
+   [
+    13251,
+    4
+   ],
+   [
+    13499,
+    6
+   ],
+   [
+    13751,
+    5
+   ],
+   [
+    14000,
+    5
+   ],
+   [
+    14250,
+    5
+   ],
+   [
+    14501,
+    11
+   ],
+   [
+    14753,
+    9
+   ]
+  ],
+  "slowCalls": []
+ },
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 27.01,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 1.81,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "high",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "lightsInGame": {
+   "PointLight": 4,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight (hidden)": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 40,
+  "programsAtEnd": 42,
+  "newOnMaterialsThatHadOne": 0,
+  "newOnNewMaterials": 11,
+  "diffs": {},
+  "changed": [],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

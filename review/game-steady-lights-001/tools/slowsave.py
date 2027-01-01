@@ -11,6 +11,8 @@ for arg in sys.argv[2:]:
     out["shaderBuildsAfterClick"] = (d.get("at") or {}).get("builds")
     if (d.get("at") or {}).get("what"): out["builtFor"] = d["at"]["what"]  # when, how long, and the materials that use the shader
     if (d.get("net") or {}).get("late"): out["arrivedLate"] = d["net"]["late"]  # files that arrived more than a minute into the game: when, bytes, name
+    probe = {k: d[k] for k in ("work", "long", "waits", "slowCalls") if k in d}  # slowprobe.cjs: frames whose own work is over 30 ms, tasks over 50 ms, waits for the card, calls to the card over 4 ms
+    if probe: out["probe"] = probe
     s = d.get("surf") or {}; out["layers"] = {k: s.get(k) for k in ("version", "enabled", "on", "later", "loading", "ready", "failed")}
     n = d.get("net") or {}; out["net"] = {k: n.get(k) for k in ("beforeClickMB", "beforeClickLayersMB", "afterClickMB", "afterClickLayersMB", "layerFilesAfter")}
     out["tier"] = (d.get("menu") or {}).get("tier")

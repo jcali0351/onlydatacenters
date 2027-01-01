@@ -159,7 +159,8 @@ left in phone mode (see "What is left").
 Fewer shaders are built, so loading is shorter as well: on main each material in view is built for two lights, again for three
 when the vehicles come, and again for four when the menu's own warm-up draws the hand.
 
-Frame time with the frame rate uncapped, everything loaded, six seconds at each point, two runs each (`tools/lightcost.cjs`):
+Frame time with the frame rate uncapped, everything loaded, six seconds at each point, two runs each (`tools/lightcost.cjs`;
+main `60dd5c6` and the branch at `538aa71`; records in `runs/60dd5c6/`):
 
 | | lights at the menu | menu | in a vehicle | on foot |
 |---|---|---|---|---|
@@ -196,8 +197,12 @@ the branch's desktop costs that much more, once, where main built the same mater
    two long ones. In phone mode it is the group of props 218 s in: 1,020 ms on main, 749 and 933 ms on the branch. This branch
    does not change it. The way to end it is to build an arriving batch's shaders before it is shown,
    as Data hall A's room already does; that is a change to how each batch of scenery is added, and is not in this branch.
-2. **The second frame of a game** takes 0.2 to 0.35 s on both builds (main 202 ms after its 1,024 ms; the branch 325 ms). No
-   shader is built in it, no picture is decoded and nothing is read back. Not traced here.
+2. **One early frame of a game is late by 0.2 to 0.35 s on both builds** (main 202 and 341 ms after its long first frame; the
+   branch 313 to 326 ms, which is its worst gap in the table above). Traced with `tools/slowprobe.cjs` (`runs/probe/`): in that
+   gap the page is idle. No frame's own work takes over 30 ms, no task on the page takes over 50 ms, no call to the card takes
+   over 4 ms, no shader is built, no picture is decoded and nothing is read back. Made to wait for the card after every frame,
+   the page waits 108 ms at that point, so about 0.1 s is the card working off the first frames of the game. The rest is inside
+   the browser, between frames, and I did not trace it further. It is not shader building and this branch does not change it.
 3. **On touch the hand's light still changes the count** from one to two at the first frame on foot: five shaders are built
    again there (see "Touch").
 

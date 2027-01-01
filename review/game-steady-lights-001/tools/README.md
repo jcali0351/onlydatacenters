@@ -7,6 +7,7 @@ Every tool serves the game itself, as the Studio build lays it out, and runs it 
 | tool | what it does |
 |---|---|
 | `slow.cjs GAME_DIR REPO OUT.json SCENARIO [QUERY]` | a first visit on a slow line, from a real click: a fresh browser profile, the connection held to 2 Mbps, the mode button clicked (tapped with `PHONE=1`), W held. Logs every frame gap, every shader build with the materials that use it, the number of point lights over time, and how each shader built after the click differs from the ones its material had at the menu. `DELAY` ms at the menu before the click; `AFTER`, `WALK`, `UNTILDONE` for a long watch |
+| `slowprobe.cjs GAME_DIR REPO OUT.json SCENARIO [QUERY]` | `slow.cjs` as it was before the labels, with a probe of what fills a gap: every frame whose own work takes over 30 ms, every task on the page over 50 ms, every call to the card over 4 ms. `WAITCARD=1` makes the page wait for the card after every frame that drew, and times the wait |
 | `slowsave.py DST "build:name=run.json" ...` | the compact copies in `runs/`, without this machine's paths, and a table of them |
 | `longfacts.py run.json ...` | the facts of a long watch: each gap over 250 ms with the shader builds inside it |
 | `lightcost.cjs GAME_DIR REPO OUT.json [QUERY]` | frame time with the frame rate uncapped at the menu, in a vehicle and on foot, with the lights a frame counts and the number of shader programs (`PHONE=1` for the touch mode, `W`, `H`, `DPR` for the size) |

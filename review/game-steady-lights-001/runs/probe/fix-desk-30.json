@@ -1,0 +1,137 @@
+{
+ "build": "this branch 538aa71",
+ "scenario": "plain",
+ "query": "",
+ "phone": false,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 30000,
+ "watchedMs": 15000,
+ "walkMs": 15000,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "readyMs": 87481,
+ "choice": null,
+ "openMs": 117491,
+ "clickedMs": 117700,
+ "releasedAt": null,
+ "toRunMs": 111,
+ "toMoveMs": 186,
+ "worstGapMs": 313,
+ "gaps": [
+  [
+   -12,
+   123
+  ],
+  [
+   111,
+   60
+  ],
+  [
+   186,
+   313
+  ]
+ ],
+ "gapTotalMs": 496,
+ "frames": 873,
+ "medianMs": 16.7,
+ "builds": 2,
+ "buildMs": 22,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 2,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -108884,
+   4,
+   false
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 42,
+ "scenery": false,
+ "moved": 27.2,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   135,
+   14,
+   0
+  ],
+  [
+   150,
+   8,
+   0
+  ]
+ ],
+ "probe": {
+  "work": [
+   [
+    111,
+    50
+   ]
+  ],
+  "slowCalls": []
+ },
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 27.01,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 1.81,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "high",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "lightsInGame": {
+   "PointLight": 4,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight (hidden)": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 40,
+  "programsAtEnd": 42,
+  "newOnMaterialsThatHadOne": 0,
+  "newOnNewMaterials": 11,
+  "diffs": {},
+  "changed": [],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

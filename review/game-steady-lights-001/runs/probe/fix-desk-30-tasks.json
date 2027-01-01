@@ -1,0 +1,148 @@
+{
+ "build": "this branch 6bfe6e9",
+ "scenario": "plain",
+ "query": "",
+ "phone": false,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 30000,
+ "watchedMs": 15000,
+ "walkMs": 15000,
+ "viewport": [
+  1920,
+  1080
+ ],
+ "readyMs": 87349,
+ "choice": null,
+ "openMs": 117357,
+ "clickedMs": 117568,
+ "releasedAt": null,
+ "toRunMs": 104,
+ "toMoveMs": 184,
+ "worstGapMs": 326,
+ "gaps": [
+  [
+   -11,
+   115
+  ],
+  [
+   104,
+   66
+  ],
+  [
+   184,
+   326
+  ]
+ ],
+ "gapTotalMs": 507,
+ "frames": 873,
+ "medianMs": 16.7,
+ "builds": 2,
+ "buildMs": 28,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 2,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -108792,
+   4,
+   false
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 42,
+ "scenery": false,
+ "moved": 27.2,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   130,
+   17,
+   0
+  ],
+  [
+   148,
+   11,
+   0
+  ]
+ ],
+ "probe": {
+  "work": [
+   [
+    105,
+    57
+   ]
+  ],
+  "long": [
+   [
+    1,
+    102
+   ],
+   [
+    104,
+    65
+   ]
+  ],
+  "waits": [],
+  "slowCalls": []
+ },
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 27.01,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 1.81,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "high",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 4
+  },
+  "lightsInGame": {
+   "PointLight": 4,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight (hidden)": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": false,
+  "programsAtClick": 40,
+  "programsAtEnd": 42,
+  "newOnMaterialsThatHadOne": 0,
+  "newOnNewMaterials": 11,
+  "diffs": {},
+  "changed": [],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

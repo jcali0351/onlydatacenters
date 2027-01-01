@@ -239,6 +239,7 @@ for part in (
     "tech-race-cluster.js",
     "tech-race-gamepad.js",
     "tech-race-adapter.js",
+    "rack-finish.js",
     "tech-race-ui.js",
     "tech-race-ui.css",
     "tech-race/js/tech_race_engine.mjs",

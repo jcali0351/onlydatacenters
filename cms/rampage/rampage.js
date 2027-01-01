@@ -1705,7 +1705,11 @@ const aisle=(()=>{
   }
   let rowLights;
   function detail(){
-    const o=template.clone();o.add(indicators());return o;
+    const o=template.clone();o.add(indicators());
+    import("./rack-finish.js").then(({cabinet})=>{
+      if(plot===o&&o.parent?.parent===site)o.add(cabinet(THREE,true,smallCrowd));
+    }).catch(()=>{}); // Keep measured equipment visible if trim is unavailable.
+    return o;
   }
   function load(){
     tried=true;

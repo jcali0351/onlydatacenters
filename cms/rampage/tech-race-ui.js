@@ -451,6 +451,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
   let renderCount = 0;
   let activeStageKind = '';
   let activeHostStateKey = '';
+  let enclosure = null;
   let activeKitHostRoot = null;
   let activeKitHostKind = ''; // 'chassis' | 'rack' | ''
   let kitHostPromise = Promise.resolve(null);
@@ -513,6 +514,11 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
   }
 
   function clearGroup(group, keepShared = false) {
+    if (group === kitStageGroup && enclosure) {
+      enclosure.removeFromParent();
+      disposeTree(enclosure);
+      enclosure = null;
+    }
     while (group.children.length) {
       const c = group.children[0];
       group.remove(c);
@@ -711,6 +717,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
     // 1. If a real Fable KIT-001 host is active, toggle its native part_sides (rack) or part_cover (chassis)!
     if (activeKitHostRoot && activeKitHostKind === 'rack') {
       setKitCutawayVisible(activeKitHostRoot, EIA_PROFILE.rack.cutawayPart, showRackShell);
+      if (enclosure) enclosure.getObjectByName('Cabinet door').visible = showRackShell;
       clearGroup(shellGroup, true);
       invalidate();
       emitMetrics();
@@ -811,6 +818,14 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
           clearGroup(kitStageGroup, true);
           kitStageGroup.add(rackRoot);
           activeKitHostRoot = rackRoot;
+          import('./rack-finish.js').then(({cabinet}) => {
+            if (disposed || myToken !== kitHostToken || activeKitHostRoot !== rackRoot) return;
+            enclosure = cabinet(THREE, false, matchMedia('(pointer: coarse)').matches);
+            enclosure.getObjectByName('Cabinet door').visible = showRackShell;
+            kitStageGroup.add(enclosure);
+            for (const part of mountedParts.values()) part.bladeView?.();
+            invalidate();
+          }).catch(() => {});
           activeKitHostKind = 'rack';
           fallbackHostActive = false;
           // Hide procedural fallback posts now that real 1:1 kit-rack-eia.glb is on stage
@@ -1024,7 +1039,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                       if (ga) rec.snapChecks.push({ parentAnchor: ga, childNode: gpuNode });
                     }
                   }
-                  // Exposed rack view only. Retain measured mounts and discrete cards in the kit view.
+                  // Decorative rack faces retain measured mounts and the discrete card anchors.
                   // Alternate cosmetic enclosures by bank. No change to the installed part or snap anchors.
                   const full = Math.floor((slot.u - 1) / 4) % 2 === 1;
                   if (gpuAnchors.length) loadRawUrl(resolveAssetUrl(full ? 'cast/hall-four.glb' : 'cast/gpu-blade.glb', assetBaseUrl)).then(root => {
@@ -1045,8 +1060,10 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                     chNode.traverse(o => { if (o.isMesh && o.visible && (full || !['part_mount','part_bolts'].includes(o.name))) originals.push(o); });
                     chNode.add(blade);
                     rec.bladeView = () => {
-                      for (const o of originals) o.visible = showRackShell;
-                      blade.visible = !showRackShell;
+                      // Keep the installed faceplate behind the mesh. Original shell on loader fallback.
+                      const plain = showRackShell && !enclosure;
+                      for (const o of originals) o.visible = plain;
+                      blade.visible = !plain;
                     };
                     rec.bladeView();
                     invalidate();

@@ -780,9 +780,13 @@ export function createNativeTechRaceAdapter({
         if (placed.kind === 'server') {
           const srv = ext.servers[placed.ref_id];
           const sStats = srv ? computeServerStats(srv) : null;
+          const liquidGpu = srv?.chassis_item_id === 'chassis_4u_gpu' &&
+            srv.installed.some(c => c.slot_type === 'cooling' && c.item_id === 'cool_manifold_1800') &&
+            srv.installed.some(c => c.slot_type === 'gpu');
           installedPart = {
             partId: placed.ref_id,
-            name: `4U Server ${placed.ref_id}`,
+            liquidGpu: !!liquidGpu,
+            name: liquidGpu ? `Liquid GPU 4U · ${placed.ref_id}` : `4U Server ${placed.ref_id}`,
             assetKey: 'ai_server',
             standard: EIA_PROFILE.standard,
             installedGpuAnchors: serverGpuAnchors(srv),

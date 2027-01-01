@@ -1040,12 +1040,21 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                     }
                   }
                   // Decorative rack faces retain measured mounts and the discrete card anchors.
-                  // Alternate cosmetic enclosures by bank. No change to the installed part or snap anchors.
+                  // Resolve from the installed build. Retain the original bank models on load failure.
                   const full = Math.floor((slot.u - 1) / 4) % 2 === 1;
-                  if (gpuAnchors.length) loadRawUrl(resolveAssetUrl(full ? 'cast/hall-four.glb' : 'cast/gpu-blade.glb', assetBaseUrl)).then(root => {
+                  if (gpuAnchors.length) (async () => {
+                    const cooled = slot.installedPart.liquidGpu && await loadRawUrl(resolveAssetUrl('cast/hall-liquid.glb', assetBaseUrl));
+                    if (disposed || mountedParts.get(slot.slotId) !== rec) return;
+                    const liquid = cooled?.children[0]?.isMesh;
+                    const root = liquid ? cooled : await loadRawUrl(resolveAssetUrl(full ? 'cast/hall-four.glb' : 'cast/gpu-blade.glb', assetBaseUrl));
                     if (disposed || mountedParts.get(slot.slotId) !== rec || !root?.children[0]?.isMesh || !chNode.parent) return;
                     const blade = root.children[0].clone();
-                    if (full) {
+                    if (liquid) {
+                      // 436 x 172 x 547 mm inside the rails, front aligned with the chassis.
+                      blade.name = 'Liquid GPU 4U';
+                      blade.scale.set(.2605, .324, .32);
+                      blade.position.set(0, .088, -.25);
+                    } else if (full) {
                       // Built-in ears outside rails. Body < 438 mm, height < 174 mm.
                       blade.name = 'GPU 4U';
                       blade.scale.set(.3105, .252, .32);
@@ -1057,7 +1066,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                     blade.position.set(0, .08669, -.37284);
                     }
                     const originals = [];
-                    chNode.traverse(o => { if (o.isMesh && o.visible && (full || !['part_mount','part_bolts'].includes(o.name))) originals.push(o); });
+                    chNode.traverse(o => { if (o.isMesh && o.visible && (liquid || full || !['part_mount','part_bolts'].includes(o.name))) originals.push(o); });
                     chNode.add(blade);
                     rec.bladeView = () => {
                       // Keep the installed faceplate behind the mesh. Original shell on loader fallback.
@@ -1067,7 +1076,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                     };
                     rec.bladeView();
                     invalidate();
-                  });
+                  })();
                   if (shouldAnimate) {
                     const from = [settled[0], settled[1], settled[2] + 0.52];
                     chNode.position.set(from[0], from[1], from[2]);
@@ -4468,6 +4477,7 @@ export function mount(container, options = {}) {
             el('strong', {}, sku.name),
             el('span', { class: 'trw-price' }, sku.costDisplay)
           ),
+          ...(sku.skuId === 'cool_manifold_1800' ? [el('p', {}, 'Liquid GPU 4U · Install this loop and a GPU in a modular chassis. Commission the server and mount it in a 42U rack to see the assembled unit.')] : []),
           el('div', { class: 'trw-card-meta' },
             el('span', {}, `${sku.category} · ${sku.slotKind}${rec.ownedQty > 0 ? ` · Owned ×${rec.ownedQty}` : ''}`),
             compatTag,

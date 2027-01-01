@@ -149,6 +149,61 @@ export function createCampaign(g){
   const tablet=new THREE.Group();{const shape=new THREE.Shape(),w=.2,h=.138,r=.016;shape.moveTo(-w+r,-h);shape.lineTo(w-r,-h);shape.quadraticCurveTo(w,-h,w,-h+r);shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);shape.lineTo(-w+r,h);shape.quadraticCurveTo(-w,h,-w,h-r);shape.lineTo(-w,-h+r);shape.quadraticCurveTo(-w,-h,-w+r,-h);const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.016,bevelEnabled:true,bevelSize:.006,bevelThickness:.005,bevelSegments:3}),paint(0x23292e,.25,.6));body.position.z=-.021;const scr=new THREE.Mesh(new THREE.PlaneGeometry(.366,.24),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));scr.position.z=.0012;tablet.add(body,scr);for(const[x,y]of[[-.2,.138],[.2,.138],[-.2,-.138],[.2,-.138]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.031,18).rotateX(Math.PI/2),paint(0xb8480a,.05,.8));c.position.set(x*.97,y*.96,-.012);tablet.add(c)}tablet.position.set(-.015,.035,-.1);tablet.rotation.set(-.3,-.16,.025);tablet.scale.setScalar(.8)}tablet.visible=false;hand.add(tablet);
   // The modelled tablet takes over from the plain one once it has loaded; the live screen stays.
   const plain=tablet.children.filter(o=>o.geometry?.type!=="PlaneGeometry"),logo=new Image();logo.src="cast/odc-logo.jpg";
+  // The display follows elapsed play time. No independent timers or input gates.
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const bootLength=3.6;
+  let bootAge=-1,lastDisplay=0;
+  function bootFrame(){
+    const c=tc,still=reduced.matches,t=still?2.9:bootAge;
+    const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+    const unfold=ease((t-.62)/.86),progress=still?1:Math.min(1,t/3.25);
+    c.save();
+    if(t>3.25){draw();c.globalAlpha=1-ease((t-3.25)/.35)}
+    const bg=c.createRadialGradient(256,152,10,256,152,280);
+    bg.addColorStop(0,"#15455a");bg.addColorStop(1,"#04121e");
+    c.fillStyle=bg;c.fillRect(0,0,512,336);
+    c.fillStyle="#22556a";
+    for(let x=16;x<512;x+=24)for(let y=18;y<336;y+=24)c.fillRect(x,y,2,2);
+    c.fillStyle="#8deaff";c.textBaseline="middle";c.font="bold 17px monospace";c.textAlign="left";
+    c.fillText("MATRIX   /   FIELD OS",24,29);
+    for(let i=0;i<5;i++){
+      c.fillStyle=i<=progress*5?"#36dcff":"#215769";c.fillRect(423+i*13,34-i*3,8,6+i*3);
+    }
+    const w=168-82*unfold,x=256-w/2-165*unfold,y=144-w*.385;
+    if(logo.complete&&logo.naturalWidth){
+      c.save();
+      c.shadowColor="#00c7f6";c.shadowBlur=16-8*unfold;
+      c.drawImage(logo,0,0,164,126,x,y,w,w*.77);
+      c.restore();
+      if(unfold>0)c.drawImage(logo,164,0,652*unfold,126,x+w,y,330*unfold,w*.77);
+    }else{
+      c.textAlign="center";c.font="900 44px Arial";c.fillStyle="#eefcff";c.fillText("ODC MATRIX",256,144);
+    }
+    if(!still&&t<2.3){
+      const sx=512*ease((t-.83)/1.45);
+      const sheen=c.createLinearGradient(sx-44,0,sx+30,0);
+      sheen.addColorStop(0,"#91f5ff00");sheen.addColorStop(.65,"#b0f8ff40");sheen.addColorStop(1,"#91f5ff00");
+      c.fillStyle=sheen;c.fillRect(42,110,428,68);
+    }
+    c.fillStyle="#174459";c.fillRect(24,253,464,6);
+    c.fillStyle="#00c7f6";c.fillRect(24,253,464*progress,6);
+    c.textAlign="left";c.font="bold 20px Arial";c.fillStyle="#effcff";
+    c.fillText(still?"Opening site dashboard":["Starting display","Reading site balance","Loading utility meters","Preparing tool panel","Dashboard ready"][Math.floor(progress*4)],24,292);
+    if(!still){c.textAlign="right";c.fillStyle="#6deaff";c.font="bold 22px monospace";c.fillText(Math.floor(progress*100)+"%",488,292)}
+    c.restore();tex.needsUpdate=true;
+  }
+  function displayStep(dt){
+    const now=performance.now();
+    if(bootAge<0){bootAge=0;screenT=0;lastDisplay=now}
+    const elapsed=lastDisplay?(now-lastDisplay)/1000:0;
+    lastDisplay=now;
+    const before=bootAge;
+    bootAge=Math.min(bootLength,bootAge+elapsed);
+    if(before<bootLength&&bootAge===bootLength)screenT=0;
+    if((screenT-=bootAge<bootLength?elapsed:dt)>0)return;
+    if(bootAge<bootLength){bootFrame();screenT=reduced.matches?.25:1/30}
+    else{draw();screenT=.25}
+  }
   function draw(){const c=tc,t=TOOLS[s.tool];c.fillStyle="#07131e";c.fillRect(0,0,512,336);c.fillStyle="#0f2536";c.fillRect(0,0,512,52);c.textBaseline="middle";c.textAlign="left";c.font="700 25px Inter,Arial";c.fillStyle="#9fe8ff";if(logo.complete&&logo.naturalWidth)c.drawImage(logo,14,8,233,36);else c.fillText("ODC Matrix",18,27);c.textAlign="right";c.fillStyle="#ffd166";c.fillText(money(s.cash),494,27);
     const bar=(y,n,v,m,k)=>{c.textAlign="left";c.font="600 21px Inter,Arial";c.fillStyle="#cfe0ea";c.fillText(n,18,y);c.fillStyle="#1b3345";c.fillRect(132,y-10,250,20);c.fillStyle=k;c.fillRect(132,y-10,250*Math.max(0,Math.min(1,v/m)),20);c.textAlign="right";c.fillStyle="#fff";c.fillText(v.toFixed(1)+" MW",494,y)},top=Math.max(8,s.load,s.power,s.cooling);
     bar(80,"Serving",s.served,top,s.served>=s.load-.05?"#4dffa0":"#ffb52b");bar(112,"Power",s.power,top,"#ffd166");bar(144,"Cooling",s.cooling,top,"#4cc9f0");
@@ -169,7 +224,7 @@ export function createCampaign(g){
     let near=null,dn=9;const p=V(o.x+d.x*4.5,Math.max(.4,o.y+d.y*4.5),o.z+d.z*4.5);for(const h of halls){if(Math.hypot(h.x-p.x,h.z-p.z)>30)continue;for(const i of broken(h)){const c=C[i],q=Math.hypot(c.x-p.x,(c.y-p.y)*.7,c.z-p.z)+c.y*.12;if(q<dn){dn=q;near=[h,i]}}}
     if(near){const[h,i]=near,c=C[i];hint="Hold to rebuild "+h.name;if(down){weld(c.x,c.y,c.z);s.work=(s.work||0)+dt*(1+B().repair/100)*(perk("tool_phase_wrench_or_pulse_baton")&&story.ledger.state.role_choices.M01==="engineer"?1.2:1);if(s.work>.1){s.work=0;const cost=250;if(s.cash<cost){hint="Out of money";return}s.cash-=cost;note("panels");xp(2);c.alive=true;c.hp=c.hp0;place(i);g.dirty();h.gone=Math.max(0,h.gone-c.val);if(h.gone<h.value*.5)h.down=false}}}
     else hint=s.units.some(u=>u.fault)?"Find the warning sign":"Nothing to repair here"}
-  function role(r){if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
+  function role(r){if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;bootAge=-1;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
   function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;cue("tool")}
 
   // ------------------------------------------------------------ on screen
@@ -203,17 +258,17 @@ export function createCampaign(g){
   }
   function recall(){try{const q=saves.site();if(q?.v!==1||!Array.isArray(q.units)||!Number.isFinite(q.cash))return null;q.units=q.units.filter(u=>HP[u[0]]&&[u[1],u[2],u[3],u[4]].every(Number.isFinite)&&Math.abs(u[1])<80&&Math.abs(u[2])<80).slice(0,90);return q}catch{return null}}
   function clear(){plots.clear();for(const u of s.units)group.remove(u.node);s.units.length=0;if(ghost)ghost.o.visible=false;s.raid=null;hint=""}
-  function stop(){if(!s.on)return;closeWorkbench();store();s.on=false;story?.stop();race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false}
-  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);kept=q?.mission_ext;story?.begin(kept);keptTech=q&&Object.prototype.hasOwnProperty.call(q,"tech_race_ext")?q.tech_race_ext:undefined;keptExtra=q?keepExtras(q):null;if(techRace){try{techRace.begin?.(keptTech)}catch{techRace=null}}plots.begin(q?.campus_plot);tally();board();return!!q}
+  function stop(){if(!s.on)return;closeWorkbench();store();s.on=false;story?.stop();race?.stop();raceEl.hidden=true;clear();bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1}
+  function begin(){clear();mins=0;const q=recall();Object.assign(s,{on:true,role:"engineer",tool:0,cash:60000,raids:0,contract:0,nextRaid:150,fault:28,steady:0,uptime:100,spin:0,save:8});if(q){Object.assign(s,{cash:Math.max(0,q.cash),raids:Math.max(0,q.raids|0),contract:Math.max(0,q.contract|0),nextRaid:Math.max(40,+q.nextRaid||120)});for(const u of q.units)add(u[0],u[1],u[2],u[3],Math.min(full(u[0]),Math.max(4,u[4])),false)}else for(const[k,x,z]of START)add(k,x,z,0,full(k),false);bootAge=-1;tablet.visible=true;bar.hidden=false;chips();tally();race?.begin(q?.race);kept=q?.mission_ext;story?.begin(kept);keptTech=q&&Object.prototype.hasOwnProperty.call(q,"tech_race_ext")?q.tech_race_ext:undefined;keptExtra=q?keepExtras(q):null;if(techRace){try{techRace.begin?.(keptTech)}catch{techRace=null}}plots.begin(q?.campus_plot);tally();board();return!!q}
   let wasDown=false,clock=0,boardT=0;
   // the race, always in the corner of your eye
   const raceEl=document.createElement("ol");raceEl.id="race";raceEl.hidden=true;raceEl.setAttribute("aria-label","Race to AGI");$("hud").append(raceEl);
   function board(){if(!race)return;raceEl.hidden=!s.on;raceEl.replaceChildren(...race.standing().map(q=>{const li=document.createElement("li"),a=document.createElement("b"),b=document.createElement("span"),i=document.createElement("i"),u=document.createElement("u");li.style.setProperty("--c",q.color);if(q.you)li.className="you";a.textContent=q.name;b.textContent=q.state||q.agi.toFixed(1)+"%";u.style.width=q.agi+"%";i.append(u);li.append(a,b,i);return li}))}
   function step(dt,down){if(!s.on)return;clock+=dt;operate(dt);raid(dt);sentries(dt);race?.step(dt,s.served);if((boardT-=dt)<0){boardT=.5;board()}
     for(const u of s.units){if(u.rise<1){u.rise=Math.min(1,u.rise+dt/1.1*(1+B().rise/100));const e=1-Math.pow(1-u.rise,3);u.node.position.y=-2.4*(1-e);if(Math.random()<dt*16)dust(u.x+R(-1.4,1.4),.1,u.z+R(-1,1),1,.6)}if(u.node.fan&&!u.fault)u.node.fan.rotation.z+=dt*11;const l=u.node.lamp;if(l)l.material=u.fault?(clock*3%1<.5?lampBad:M.dark):lampOn;u.sign.visible=!!u.fault;if(u.fault){u.sign.position.y=(u.kind==="pod"?3.35:2.65)+Math.sin(clock*3)*.08;if(Math.random()<dt*3)puff(u.x+R(-.8,.8),1.8,u.z,R(-.2,.2),1.3,R(-.2,.2),.25,.8,1.3,u.kind==="cool"?0xdff4ff:0x3a3633,.35)}else if(u.node.stack&&Math.random()<dt*5){const p=u.node.stack.clone().applyAxisAngle(V(0,1,0),u.ry);puff(u.x+p.x,p.y,u.z+p.z,R(-.1,.1)+.2,1.3,R(-.1,.1),.12,.5,1.1,0x5a5652,.25)}}
-    if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);if((screenT-=dt)<0){screenT=.25;draw()}}else{hint="";if(ghost)ghost.o.visible=false}wasDown=down}
+    if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);displayStep(dt)}else{bootAge=-1;hint="";if(ghost)ghost.o.visible=false}wasDown=down}
   // units are solid to walk into
   const blocks=(x,z,r)=>s.on&&(plots.blocks(x,z,r)||s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r}));
-  const api={openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  const api={suspendDisplay(){lastDisplay=0},openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
   return api;
 }

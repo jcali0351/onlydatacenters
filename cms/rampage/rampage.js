@@ -1894,8 +1894,8 @@ function frame(now){
 // Independent street vendor. Stock and prices come exclusively from the Workbench.
 const victor=(()=>{
   // Presentation only. This companion has no collision, trading or save state.
-  // A single presentation-only companion. No registration with actors, physics or trade.
-  const colleague=(()=>{
+  // Independent presentation rigs, outside actors, physics and trade.
+  function streetGuest(gala=false){
     let requested=false,actor,mixer,clips,current,previousX,turnSign=0,welcomed=false;
     // Retain a small set of heel and toe samples to correct cross-fade floor drift.
     const sole=[],point=new THREE.Vector3();
@@ -1925,7 +1925,9 @@ const victor=(()=>{
     function load(){
       requested=true;
       const lite=TOUCH||navigator.connection?.saveData;
-      L.load(lite?'cast/companion-tang-lod1.glb':'cast/companion-tang.glb',g=>{
+      const url=gala?(lite?'cast/companion-evening-lod1.glb':'cast/companion-evening.glb'):
+        (lite?'cast/companion-tang-lod1.glb':'cast/companion-tang.glb');
+      L.load(url,g=>{
         const m=new THREE.AnimationMixer(g.scene),actions={};
         for(const clip of g.animations){
           const a=m.clipAction(clip);
@@ -1945,13 +1947,13 @@ const victor=(()=>{
         }
         sole.push(...samples.values());
         mixer=m;clips=actions;actor=g.scene;
-        actor.name="Street colleague";actor.visible=false;
+        actor.name=gala?"Gala companion":"Street colleague";actor.visible=false;
         actor.traverse(o=>{if(o.isSkinnedMesh)o.castShadow=!lite});
         scene.add(actor);
       },undefined,()=>{});
     }
     function step(dt,range){
-      if(!requested&&root.visible&&run&&range<15)load();
+      if(!requested&&root.visible&&run&&range<(gala?12:15))load();
       if(!actor)return;
       if(!root.visible||range>20){
         actor.visible=false;previousX=undefined;return;
@@ -1963,7 +1965,7 @@ const victor=(()=>{
         actor.rotation.y=dir*quarter;
       }
       previousX=x;
-      actor.position.set(x-.91,0,-37.55);
+      actor.position.set(x-(gala?1.65:.91),0,gala?-38.76:-37.55);
       if(!near)welcomed=false;
       if(turnSign&&current.paused){
         actor.rotation.y+=turnSign*quarter;
@@ -1974,13 +1976,13 @@ const victor=(()=>{
       if(!turnSign){
         if(speed>.001){
           actor.rotation.y=Math.sign(x-root.position.x||dir)*quarter;
-          play('Walk',speed/1.644);
+          play('Walk',speed/(gala?1.125:1.644));
         }else if(Math.abs(delta)>1.04){
           turnSign=Math.sign(delta);
           play(turnSign>0?'TurnLeft':'TurnRight',near?1.9:3.8,.075);
         }else{
           actor.rotation.y+=delta*Math.min(1,dt*6);
-          if(near&&!welcomed){play('Greet');welcomed=true}
+          if(near&&!welcomed){play('Greet',gala?.88:1);welcomed=true}
           else if(!near||current!==clips.Greet||current.paused)play('Idle');
         }
       }
@@ -1990,7 +1992,8 @@ const victor=(()=>{
     }
     step.visible=()=>actor?.visible?actor:null;
     return step;
-  })();
+  }
+  const colleague=streetGuest(),galaGuest=streetGuest(true);
   let guest,requested=false,bones,time=0,gait=0,energy=0,hello=0,lastX;
   function companion(dt,distance,walk){
     if(!requested&&distance<18){
@@ -2078,7 +2081,7 @@ const victor=(()=>{
     near=root.visible&&run&&!camp?.building&&!driving&&distance<3.6&&man.y<2;
     prompt.hidden=!near||!!shop;
     if(!root.visible&&guest){guest.visible=false;lastX=undefined}
-    if(!root.visible||!run){colleague(dt,distance);return}
+    if(!root.visible||!run){colleague(dt,distance);galaGuest(dt,distance);return}
     const walk=!near&&turn<=0;
     if(walk){
       const dx=Math.min(dt*.86,dir>0?-7-x:x+15);
@@ -2087,7 +2090,7 @@ const victor=(()=>{
     }else if(!near)turn-=dt;
     const target=near?Math.atan2(man.x-x,man.z+38.4):dir*Math.PI/2;
     angle+=Math.atan2(Math.sin(target-angle),Math.cos(target-angle))*Math.min(1,dt*8);
-    colleague(dt,distance);
+    colleague(dt,distance);galaGuest(dt,distance);
     companion(dt,distance,walk);
     root.position.set(x,0,-38.4);root.rotation.y=angle;
     const weights=mesh.morphTargetInfluences;
@@ -2219,6 +2222,7 @@ const victor=(()=>{
       relist=list;list();
     }catch{status.textContent="Workbench unavailable. No order placed."}
   }
+  tick.galaGuest=galaGuest.visible;
   tick.colleague=colleague.visible;
   tick.associate=()=>guest?.visible?guest:null;
   tick.status=()=>shop?null:root.visible?root:false;
@@ -2268,6 +2272,7 @@ const characterStatus=(()=>{
     }
     if(merchant)add(merchant.position,2.04,"Victor Wang");
     const colleague=victor.colleague();if(colleague)add(colleague.position,1.94,"Colleague");
+    const gala=victor.galaGuest();if(gala)add(gala.position,1.84,"Guest");
     const visitor=victor.associate();if(visitor)add(visitor.position,1.98,"Associate");
     for(const p of CALM?folk:visitors){
       if(!p.pose||(!CALM&&!p.drawn)||p.st==="air"||p.st==="settle")continue;

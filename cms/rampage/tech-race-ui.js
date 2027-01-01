@@ -1025,15 +1025,24 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                     }
                   }
                   // Exposed rack view only. Retain measured mounts and discrete cards in the kit view.
-                  if (gpuAnchors.length) loadRawUrl(resolveAssetUrl('cast/gpu-blade.glb', assetBaseUrl)).then(root => {
+                  // Alternate cosmetic enclosures by bank. No change to the installed part or snap anchors.
+                  const full = Math.floor((slot.u - 1) / 4) % 2 === 1;
+                  if (gpuAnchors.length) loadRawUrl(resolveAssetUrl(full ? 'cast/hall-four.glb' : 'cast/gpu-blade.glb', assetBaseUrl)).then(root => {
                     if (disposed || mountedParts.get(slot.slotId) !== rec || !root?.children[0]?.isMesh || !chNode.parent) return;
                     const blade = root.children[0].clone();
+                    if (full) {
+                      // Built-in ears outside rails. Body < 438 mm, height < 174 mm.
+                      blade.name = 'GPU 4U';
+                      blade.scale.set(.3105, .252, .32);
+                      blade.position.set(0, .08738, -.276);
+                    } else {
                     blade.name = 'GPU server blade';
                     blade.rotation.y = Math.PI / 2;
                     blade.scale.set(.394, .394, .4206); // Match the 438 mm inner rail span.
                     blade.position.set(0, .08669, -.37284);
+                    }
                     const originals = [];
-                    chNode.traverse(o => { if (o.isMesh && o.visible && !['part_mount','part_bolts'].includes(o.name)) originals.push(o); });
+                    chNode.traverse(o => { if (o.isMesh && o.visible && (full || !['part_mount','part_bolts'].includes(o.name))) originals.push(o); });
                     chNode.add(blade);
                     rec.bladeView = () => {
                       for (const o of originals) o.visible = showRackShell;

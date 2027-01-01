@@ -160,5 +160,1484 @@
       "section": "power",
       "caption": "Phase 1 figures from the December disclosures"
     }
+  },
+  {
+    "slug": "blog-microsoft-maia-custom-ai-silicon-deployment",
+    "headline": "Microsoft says Maia 300 will become its primary AI inference system",
+    "subtitle": "The 12 October 2026 announcement sets multi-gigawatt Maia deployments from 2027",
+    "seoTitle": "Microsoft Maia 300 Inference System | ODC Matrix",
+    "deck": "Microsoft said Maia 200 is already serving production workloads and that Maia 300 is planned to become the primary inference system for its products.",
+    "excerpt": "Microsoft dated the Maia 300 announcement to 12 October 2026 and said production deployments of that generation begin in 2027.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Microsoft",
+      "Maia",
+      "inference",
+      "accelerators"
+    ],
+    "eventDate": "2026-10-12",
+    "caption": "Microsoft's data center in Middenmeer, the Netherlands. Photo: Hay Kranen · CC BY 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/microsoft-maia-custom-ai-silicon-deployment/fig-1.webp",
+        "Cover",
+        "Microsoft data center in Middenmeer",
+        1400,
+        761
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+        "label": "Microsoft · Azure Maia multi-gigawatt deployment note, 12 October 2026",
+        "short": "Microsoft"
+      },
+      {
+        "url": "https://azure.microsoft.com/en-us/blog/deep-dive-into-azure-maia-300-architecture/",
+        "label": "Microsoft Azure Blog · Maia 300 architecture, 12 October 2026",
+        "short": "Azure architecture"
+      },
+      {
+        "url": "https://news.microsoft.com/source/emea/2026/10/microsoft-announces-maia-300-its-next-generation-custom-ai-chip/",
+        "label": "Microsoft Source EMEA · Maia 300 announcement, 12 October 2026",
+        "short": "Microsoft Source"
+      }
+    ],
+    "lead": [
+      "On 12 October 2026, Microsoft said it will scale the Azure Maia family to multi-gigawatt deployments starting in 2027 and make Maia the primary inference system for Microsoft products and services ([Microsoft](https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/)).",
+      "The company said Maia 200 is already serving Microsoft production workloads, including Copilot, and is deploying in the United States, Europe, and Australia."
+    ],
+    "sections": [
+      {
+        "id": "maia-300",
+        "title": "What Microsoft said about Maia 300",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Microsoft said it expects Maia 300 to deliver 40% more tokens per megawatt than leading GPU-based systems. In a full 96-accelerator configuration, Microsoft said the system delivers up to seven times the rack-scale token throughput of Maia 200. Those comparisons are Microsoft's."
+          },
+          {
+            "type": "p",
+            "text": "The company blog says each Maia 300 accelerator has eight HBM4 stacks providing 18.0 TB/s of peak memory bandwidth within a 950-watt TDP. It says a rack brings together 96 accelerators within a 167-kilowatt envelope, with 27.6 TB of HBM capacity."
+          },
+          {
+            "type": "p",
+            "text": "The Azure architecture note says the compute chiplets are built on TSMC N2P, the rack holds 96 accelerators, and the scale-up domain grows to a superpod of 12,288 accelerators. Microsoft said Maia 300 production deployments begin in 2027."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/microsoft-maia-custom-ai-silicon-deployment/fig-2.webp",
+            "alt": "Microsoft Azure data centers in Wenatchee",
+            "caption": "Microsoft Azure data centers in Wenatchee, Washington. Photo: Tedder · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wenatchee_washington_azure_datacenter_aerial_2.jpg)",
+            "width": 1400,
+            "height": 1050
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/microsoft-maia-custom-ai-silicon-deployment/fig-3.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall, shown as an example of the facilities that host inference systems. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What the announcement does not establish",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 12 October notes describe Microsoft's design targets and a 2027 deployment start. They do not report a completed multi-gigawatt Maia fleet."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/microsoft-maia-custom-ai-silicon-deployment/fig-1.webp",
+            "alt": "Microsoft data center in Middenmeer",
+            "caption": "Microsoft's data center in Middenmeer, the Netherlands, 2023. Photo: Hay Kranen · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microsoft_Data_Center_Middenmeer,_the_Netherlands_-_1_(cropped).jpg)",
+            "width": 1400,
+            "height": 761
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-12"
+  },
+  {
+    "slug": "blog-aws-launches-nvidia-vera-rubin-ultraservers",
+    "headline": "AWS makes Vera Rubin UltraServers and Rubin instances generally available",
+    "subtitle": "The 1 December 2026 notice places the two EC2 products in Northern Virginia and Oregon",
+    "seoTitle": "AWS EC2 P7 Vera Rubin General Availability | ODC Matrix",
+    "deck": "AWS said P7-VeraRubin UltraServers and P7-Rubin instances are generally available through EC2 Capacity Blocks for ML.",
+    "excerpt": "AWS opened two Rubin-based EC2 products on 1 December 2026, initially in US East (N. Virginia) and US West (Oregon).",
+    "category": "Cooling & hardware",
+    "tags": [
+      "AWS",
+      "Nvidia",
+      "Vera Rubin",
+      "EC2"
+    ],
+    "eventDate": "2026-12-01",
+    "caption": "A data center building in Ashburn, Virginia. Photo: Vahurzpu · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/aws-launches-nvidia-vera-rubin-ultraservers/fig-1.webp",
+        "Cover",
+        "Data center building in Ashburn, Virginia",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
+        "label": "AWS · EC2 P7-VeraRubin and P7-Rubin general availability, 1 December 2026",
+        "short": "AWS"
+      }
+    ],
+    "lead": [
+      "On 1 December 2026, AWS announced general availability of Amazon EC2 P7-VeraRubin UltraServers, accelerated by NVIDIA Vera Rubin NVL72, and P7-Rubin instances, accelerated by NVIDIA Rubin GPUs ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/)).",
+      "AWS said both products are available through Amazon EC2 Capacity Blocks for ML. UltraServers are available in US East (N. Virginia). P7-Rubin instances are available in US West (Oregon). AWS also said both are available in AWS AI Factories."
+    ],
+    "sections": [
+      {
+        "id": "specs",
+        "title": "The configurations AWS described",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AWS said each P7-VeraRubin UltraServer connects 72 NVIDIA Rubin GPUs in a single NVLink domain and delivers 2.3 times the GPU compute and 2.4 times the GPU memory bandwidth of P6e-GB300 UltraServers. In EC2 UltraClusters, AWS said an UltraServer can use up to 115.2 Tbps of EFAv5 scale-out bandwidth."
+          },
+          {
+            "type": "p",
+            "text": "AWS said each P7-Rubin instance has 8 NVIDIA Rubin GPUs and delivers 2.6 times the GPU compute and 2 times the GPU memory bandwidth of P6-B300 instances. AWS described those instances as built for reasoning and multimodal inference on models with up to about 1 trillion parameters, and for reinforcement-learning post-training."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-launches-nvidia-vera-rubin-ultraservers/fig-2.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-launches-nvidia-vera-rubin-ultraservers/fig-3.webp",
+            "alt": "Data center backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What the notice does not give",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The AWS notice does not publish an hourly price. Price figures that appeared in later trade coverage are not used here."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-launches-nvidia-vera-rubin-ultraservers/fig-1.webp",
+            "alt": "Ashburn data center",
+            "caption": "A data center building in Ashburn, Virginia, 2020. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_3.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-01"
+  },
+  {
+    "slug": "blog-infineon-nvidia-gan-800vdc-power-conversion",
+    "headline": "Infineon expands its Nvidia collaboration on 800 VDC power conversion",
+    "subtitle": "The 21 October 2026 release focuses on gallium-nitride intermediate bus converters",
+    "seoTitle": "Infineon and Nvidia 800 VDC GaN Power Conversion | ODC Matrix",
+    "deck": "Infineon said it is advancing work with Nvidia on gallium-nitride power conversion for 800 VDC AI data centers.",
+    "excerpt": "Infineon's October release describes high-voltage intermediate bus converters that step 800 V down to 50 V, 12 V, or 6 V.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Infineon",
+      "Nvidia",
+      "800 VDC",
+      "GaN"
+    ],
+    "eventDate": "2026-10-21",
+    "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/infineon-nvidia-gan-800vdc-power-conversion/fig-1.webp",
+        "Cover",
+        "High-voltage transformer",
+        1400,
+        1160
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.infineon.com/press-release/2026/infpr202610-012",
+        "label": "Infineon · GaN power conversion collaboration with NVIDIA, 21 October 2026",
+        "short": "Infineon"
+      }
+    ],
+    "lead": [
+      "On 21 October 2026, Infineon said it is advancing its collaboration with Nvidia on 800 volt direct-current power architectures for AI data centers. The company timed the announcement to Nvidia's GTC Berlin developer conference ([Infineon](https://www.infineon.com/press-release/2026/infpr202610-012)).",
+      "Infineon said the work centers on the high-voltage intermediate bus converter and builds on joint work first announced in May 2025 and detailed further in October 2025."
+    ],
+    "sections": [
+      {
+        "id": "conversion",
+        "title": "The conversion stages Infineon named",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Infineon said gallium nitride can switch faster than silicon, enabling switching frequencies of up to 1 MHz at the intermediate-bus stage. It said its GaN portfolio supports 800 V to 50 V, 800 V to 12 V, and 800 V to 6 V conversion."
+          },
+          {
+            "type": "p",
+            "text": "The release says 800 VDC is being introduced alongside existing AC and lower-voltage DC architectures. Infineon also said the collaboration covers power-path protection, including hot-swap controller functions announced in October 2025."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/infineon-nvidia-gan-800vdc-power-conversion/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/infineon-nvidia-gan-800vdc-power-conversion/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Figures the release does not give",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 21 October Infineon release does not state a rack power rating, a peak efficiency percentage, or a 2027 deployment date. Those figures are not used here."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/infineon-nvidia-gan-800vdc-power-conversion/fig-1.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-21"
+  },
+  {
+    "slug": "blog-vertiv-expands-800vdc-power-systems-ai",
+    "headline": "Vertiv adds 800 VDC systems for AI compute pods and data halls",
+    "subtitle": "The 16 November 2026 release extends a portfolio that began with a rack-level power system in May",
+    "seoTitle": "Vertiv 800 VDC Power Systems for AI Data Centers | ODC Matrix",
+    "deck": "Vertiv said its 800 VDC portfolio now covers the rack, the compute pod, and the data hall.",
+    "excerpt": "Vertiv described rack, pod, and data-hall 800 VDC systems and said pilot programs are underway.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Vertiv",
+      "800 VDC",
+      "power",
+      "AI infrastructure"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "A Vertiv rendering of a prefabricated data-center power and rack row. Image: Vertiv · CC0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/vertiv-expands-800vdc-power-systems-ai/fig-1.webp",
+        "Cover",
+        "Vertiv rendering of a data-center power and rack row",
+        1400,
+        788
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-Advances-800-VDC-Power-Architectures-to-Support-Growing-AI-Data-Center-Demands/",
+        "label": "Vertiv · 800 VDC power architectures, 16 November 2026",
+        "short": "Vertiv"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, Vertiv said it added 800 VDC systems for the AI compute pod and the data hall. The company said the portfolio began with the May 2026 introduction of the PowerDirect 5000 Power Rack ([Vertiv](https://investors.vertiv.com/news/news-details/2026/Vertiv-Advances-800-VDC-Power-Architectures-to-Support-Growing-AI-Data-Center-Demands/)).",
+      "Vertiv said AC and DC architectures are expected to coexist, and that operators can introduce 800 VDC at different points in the power train."
+    ],
+    "sections": [
+      {
+        "id": "levels",
+        "title": "Three deployment levels",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Vertiv said the PowerDirect 5000 sits beside the IT rack, is configurable up to 800 kW, accepts 480 VAC, and delivers 800 VDC or ±400 VDC. It said the rack holds 30 hot-pluggable 30 kW power supplies and a battery unit designed for at least 50 seconds of hold-up."
+          },
+          {
+            "type": "p",
+            "text": "For a row or pod, Vertiv described the PowerDirect 9000 as a 1.5 MW power center that converts 480 VAC to 800 VDC. For the data hall, it described the PowerNexus MV SST as a 5 MW solid-state transformer that converts medium-voltage AC directly to 800 VDC, with up to 98% AC-to-DC efficiency."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/vertiv-expands-800vdc-power-systems-ai/fig-2.webp",
+            "alt": "Vertiv rendering of a modular data center",
+            "caption": "A Vertiv rendering of a modular data center with external cooling units. This is a company illustration, not a photograph of an installed 800 VDC hall. Photo: Vertiv · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertiv_onecore.jpg)",
+            "width": 1000,
+            "height": 1000
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/vertiv-expands-800vdc-power-systems-ai/fig-3.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "Pilots, not a shipment report",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Vertiv said it would show the portfolio at SC26, 17–22 November 2026, and that pilot programs and technical validation were underway. The release does not report commercial shipment volumes."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/vertiv-expands-800vdc-power-systems-ai/fig-1.webp",
+            "alt": "Vertiv data-center rendering",
+            "caption": "A Vertiv rendering of a prefabricated rack row and power equipment. Photo: Vertiv · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertiv-smartrun-kdc_0900.webp)",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-equinix-epic-liquid-cooling-testing-lab",
+    "headline": "Equinix opens liquid-cooling test centers in five cities",
+    "subtitle": "The 21 October 2026 announcement places EPIC inside live data centers in Frankfurt, London, Osaka, Paris, and Sydney",
+    "seoTitle": "Equinix EPIC Liquid Cooling Test Centers | ODC Matrix",
+    "deck": "Equinix opened Enhanced Performance Innovation Centers where customers can test liquid-cooled AI infrastructure inside operating data centers.",
+    "excerpt": "Equinix said EPIC is live in five cities, with more locations expected in 2027.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Equinix",
+      "liquid cooling",
+      "EPIC",
+      "colocation"
+    ],
+    "eventDate": "2026-10-21",
+    "caption": "An Equinix data center campus in Silicon Valley. Photo: Equinix, Inc. · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/equinix-epic-liquid-cooling-testing-lab/fig-1.webp",
+        "Cover",
+        "Equinix data center campus in Silicon Valley",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://newsroom.equinix.com/2026-10-21-Equinix-Opens-Innovation-Centers-Globally-to-Accelerate-Enterprise-Infrastructure-Deployments",
+        "label": "Equinix Newsroom · EPIC launch, 21 October 2026",
+        "short": "Equinix"
+      },
+      {
+        "url": "https://blog.equinix.com/blog/2026/10/21/inside-epic-where-enterprises-test-liquid-cooling-before-they-scale-ai/",
+        "label": "Equinix blog · EPIC site codes, 21 October 2026",
+        "short": "Equinix blog"
+      }
+    ],
+    "lead": [
+      "On 21 October 2026, Equinix introduced Enhanced Performance Innovation Centers, or EPIC, a set of liquid-cooling environments inside live Equinix data centers ([Equinix](https://newsroom.equinix.com/2026-10-21-Equinix-Opens-Innovation-Centers-Globally-to-Accelerate-Enterprise-Infrastructure-Deployments)).",
+      "Equinix said EPIC is live in Frankfurt, London, Osaka, Paris, and Sydney, with more locations expected in 2027."
+    ],
+    "sections": [
+      {
+        "id": "sites",
+        "title": "Where the centers are",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "An Equinix blog post published the same day names the sites as London LD5, Paris PA10, Frankfurt FR6, Osaka OS3, and Sydney SY5. The company said customers can trial liquid-cooled GPU and CPU platforms and test training and inference workloads under production conditions."
+          },
+          {
+            "type": "p",
+            "text": "Equinix said EPIC builds on a 2022 co-innovation facility and 2024 solution validation centers. Brian Stein, a senior vice president, said liquid cooling is a hard requirement for customers deploying AI."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/equinix-epic-liquid-cooling-testing-lab/fig-2.webp",
+            "alt": "Equinix AM3 and AM4 in Amsterdam",
+            "caption": "Equinix AM3 and AM4 in Amsterdam. These buildings are not among the five EPIC sites named in the announcement. Photo: Choinowski · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Equinix_AM3_%26_AM4_Amsterdam.jpg)",
+            "width": 1400,
+            "height": 933
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/equinix-epic-liquid-cooling-testing-lab/fig-3.webp",
+            "alt": "Frankfurt skyline",
+            "caption": "The Frankfurt skyline. Equinix named Frankfurt FR6 as one of the first EPIC sites. Photo: Davide Lussetti · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_skyline.jpg)",
+            "width": 1400,
+            "height": 534
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A test environment, not new capacity",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The announcement describes test environments inside existing data centers. It does not announce new megawatts of customer capacity."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/equinix-epic-liquid-cooling-testing-lab/fig-1.webp",
+            "alt": "Equinix Silicon Valley campus",
+            "caption": "An Equinix data center campus in Silicon Valley. Photo: Equinix, Inc. · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Equinix_-_Silicon_Valley_Data_Center_(2026).jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-21"
+  },
+  {
+    "slug": "blog-coolit-ecolab-3mw-cdu-sc26",
+    "headline": "Ecolab and CoolIT introduce a 3 MW coolant distribution unit",
+    "subtitle": "The 16 November 2026 release places the CHx 3000 at the center of a liquid-cooling platform shown at SC26",
+    "seoTitle": "Ecolab and CoolIT 3 MW Coolant Distribution Unit | ODC Matrix",
+    "deck": "Ecolab said it integrated 3D TRASAR monitoring into the CoolIT CHx 3000, a 3-megawatt coolant distribution unit.",
+    "excerpt": "Ecolab announced the cooling platform at SC26 in Chicago on 16 November 2026.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Ecolab",
+      "CoolIT",
+      "liquid cooling",
+      "CDU"
+    ],
+    "eventDate": "2026-11-16",
+    "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/coolit-ecolab-3mw-cdu-sc26/fig-1.webp",
+        "Cover",
+        "Server racks in a data hall",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.ecolab.com/en-us/media-center/news/ecolab-unveils-first-of-its-kind-integrated-cooling-platform-to-unlock-the-next-generation-of-ai",
+        "label": "Ecolab · integrated cooling platform, 16 November 2026",
+        "short": "Ecolab"
+      },
+      {
+        "url": "https://www.coolitsystems.com/resources/news/ecolab-unveils-first-of-its-kind-integrated-cooling-platform/",
+        "label": "CoolIT Systems · notice of the Ecolab platform announcement, 16 November 2026",
+        "short": "CoolIT"
+      }
+    ],
+    "lead": [
+      "On 16 November 2026, Ecolab said it unveiled an integrated cooling platform at SC26 in Chicago. The company said the platform connects CoolIT direct liquid cooling hardware with Ecolab fluid management, digital monitoring, and service ([Ecolab](https://www.ecolab.com/en-us/media-center/news/ecolab-unveils-first-of-its-kind-integrated-cooling-platform-to-unlock-the-next-generation-of-ai)).",
+      "Ecolab said the center of the platform is its 3D TRASAR technology integrated into the CoolIT CHx 3000, which it described as a 3-megawatt coolant distribution unit."
+    ],
+    "sections": [
+      {
+        "id": "claims",
+        "title": "What Ecolab said the unit does",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Ecolab said the integration gives operators real-time visibility into cooling-system performance. The company described the result as a smart thermal management system for direct liquid cooling. That characterization is Ecolab's."
+          },
+          {
+            "type": "p",
+            "text": "Ecolab said its Global High-Tech business is growing more than 25% a year and is approaching $1.5 billion in 2026 annualized sales, including Ovivo and CoolIT. It said it is targeting $4 billion in annual High-Tech sales by 2030."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coolit-ecolab-3mw-cdu-sc26/fig-2.webp",
+            "alt": "Chicago skyline",
+            "caption": "Chicago, where Ecolab said the platform was introduced at SC26. Photo: Z_dead from London, UK · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_skyline.jpg)",
+            "width": 1280,
+            "height": 1024
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coolit-ecolab-3mw-cdu-sc26/fig-3.webp",
+            "alt": "Data center backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What the release does not report",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Ecolab release does not name a customer deployment or a ship date for the CHx 3000."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coolit-ecolab-3mw-cdu-sc26/fig-1.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-16"
+  },
+  {
+    "slug": "blog-coreweave-3-66bn-revenue-capital-markets-volatility",
+    "headline": "CoreWeave reports $3.661 billion in third-quarter revenue",
+    "subtitle": "The 10 November 2026 earnings release also reports a net loss and a larger power footprint",
+    "seoTitle": "CoreWeave Third Quarter 2026 Results | ODC Matrix",
+    "deck": "CoreWeave reported third-quarter 2026 revenue of $3.661 billion and a net loss of $709 million.",
+    "excerpt": "CoreWeave's November earnings release reports higher revenue, a wider net loss, and more than 1.7 GW of active power.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "CoreWeave",
+      "earnings",
+      "AI cloud",
+      "power"
+    ],
+    "eventDate": "2026-11-10",
+    "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/coreweave-3-66bn-revenue-capital-markets-volatility/fig-1.webp",
+        "Cover",
+        "Server racks in a data hall",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm",
+        "label": "CoreWeave · Form 8-K Exhibit 99.1, third quarter 2026 results, 10 November 2026",
+        "short": "CoreWeave 8-K"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "label": "CoreWeave · Form 10-Q for the quarter ended 30 September 2026",
+        "short": "CoreWeave 10-Q"
+      }
+    ],
+    "lead": [
+      "On 10 November 2026, CoreWeave reported results for the quarter ended 30 September 2026. Revenue was $3.661 billion, compared with $1.365 billion a year earlier ([CoreWeave 8-K](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm)).",
+      "Operating income was $207 million. Net loss was $709 million, or $1.27 a share. Interest expense, net, was $846 million."
+    ],
+    "sections": [
+      {
+        "id": "power",
+        "title": "Power and outlook figures",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "CoreWeave said it added more than 200 MW of active power to reach over 1.7 GW, and grew total contracted power by more than 900 MW to over 4.6 GW. It said international contracted power exceeded 1.3 GW, including India, Indonesia, and Spain."
+          },
+          {
+            "type": "p",
+            "text": "The company reported revenue backlog of about $132.5 billion as of 30 September 2026. It raised full-year 2026 revenue guidance to $13.0 billion to $13.3 billion and said it expects full-year capital expenditures of $37 billion to $39 billion. It said it continues to expect more than 1.85 GW of active power at year-end."
+          },
+          {
+            "type": "p",
+            "text": "The Form 10-Q reports the same quarterly revenue and says about 90% of the quarterly revenue increase came from expansion within the existing customer base."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coreweave-3-66bn-revenue-capital-markets-volatility/fig-2.webp",
+            "alt": "Ashburn data center",
+            "caption": "A data center building in Ashburn, Virginia. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_3.jpg)",
+            "width": 1400,
+            "height": 1050
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coreweave-3-66bn-revenue-capital-markets-volatility/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What this article does not add",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The library headline referred to capital-markets volatility. The earnings exhibit reviewed here does not use that framing, so it is not used in this article. The slug is unchanged."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/coreweave-3-66bn-revenue-capital-markets-volatility/fig-1.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-10"
+  },
+  {
+    "slug": "blog-core-scientific-1bn-credit-agreement",
+    "headline": "Core Scientific closes a $1.125 billion bridge credit facility",
+    "subtitle": "The 23 November 2026 agreement was disclosed in a Form 8-K filed on 30 November",
+    "seoTitle": "Core Scientific $1.125 Billion Bridge Credit Facility | ODC Matrix",
+    "deck": "Core Scientific entered a delayed-draw bridge credit agreement for $1.125 billion and drew $925 million at closing.",
+    "excerpt": "The facility matures 364 days after closing and is priced at term SOFR plus 3.50%, with later margin increases.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Core Scientific",
+      "credit",
+      "financing",
+      "data centers"
+    ],
+    "eventDate": "2026-11-23",
+    "caption": "Transmission towers in East Texas. Photo: Matthew T Rader · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/core-scientific-1bn-credit-agreement/fig-1.webp",
+        "Cover",
+        "Transmission towers in East Texas",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm",
+        "label": "Core Scientific · Form 8-K, delayed-draw bridge credit agreement, filed 30 November 2026",
+        "short": "Core Scientific 8-K"
+      }
+    ],
+    "lead": [
+      "On 23 November 2026, Core Scientific entered a delayed-draw bridge credit agreement providing a senior secured term loan facility of $1.125 billion. The company disclosed the agreement in a Form 8-K filed on 30 November 2026 ([Core Scientific 8-K](https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm)).",
+      "The borrowers drew $925 million at closing. The remaining $200 million is available subject to specified conditions. Morgan Stanley Senior Funding is administrative agent and collateral agent."
+    ],
+    "sections": [
+      {
+        "id": "terms",
+        "title": "Use of proceeds and pricing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 8-K says proceeds may be used for data center development, including equipment, energy deposits, real property, and pre-development costs. Proceeds may not repay indebtedness or fund dividends. No more than 50% of loan proceeds may be used for data center assets in Pecos County, Texas."
+          },
+          {
+            "type": "p",
+            "text": "The facility matures 364 days after closing. Loans bear interest at term SOFR, subject to a 0% floor, plus 3.50%. The margin increases by 0.25% after 90 days, by another 0.50% after 180 days, and by another 0.50% after 270 days."
+          },
+          {
+            "type": "p",
+            "text": "The agreement requires quarter-end liquidity of at least $150 million and, before each borrowing, a minimum market capitalization of $3 billion."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/core-scientific-1bn-credit-agreement/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/core-scientific-1bn-credit-agreement/fig-3.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "The library figure was rounded",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The library headline described a $1 billion agreement. The 8-K states an aggregate principal amount of $1.125 billion. This article uses the filing figure. The slug is unchanged."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/core-scientific-1bn-credit-agreement/fig-1.webp",
+            "alt": "East Texas transmission towers",
+            "caption": "Transmission towers in East Texas at sunset. Photo: Matthew T Rader · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transmission_towers_and_lines_at_sunset_in_East_Texas.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-23"
+  },
+  {
+    "slug": "blog-digital-realty-1-4bn-north-america-apg-fund",
+    "headline": "APG commits $600 million to a Digital Realty hyperscale strategy",
+    "subtitle": "The 14 December 2026 announcement describes a cornerstone commitment, not a completed $1.4 billion close",
+    "seoTitle": "APG $600 Million Commitment to Digital Realty | ODC Matrix",
+    "deck": "Digital Realty and APG said APG made a $600 million cornerstone commitment to a perpetual strategy focused on stabilized North American hyperscale data centers.",
+    "excerpt": "The initial portfolio is ten data centers with more than 350 MW of IT capacity in five North American markets.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Digital Realty",
+      "APG",
+      "private capital",
+      "hyperscale"
+    ],
+    "eventDate": "2026-12-14",
+    "caption": "Digital Realty's data center in Markham, Ontario. Photo: Raysonho · CC0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/digital-realty-1-4bn-north-america-apg-fund/fig-1.webp",
+        "Cover",
+        "Digital Realty data center in Markham, Ontario",
+        1400,
+        927
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.digitalrealty.com/about/newsroom/press-releases/3420645/apg-anchors-digital-realty-s-stabilized-hyperscale-data-center-strategy",
+        "label": "Digital Realty · APG cornerstone commitment, 14 December 2026",
+        "short": "Digital Realty"
+      }
+    ],
+    "lead": [
+      "On 14 December 2026, Digital Realty and APG Asset Management said APG made a cornerstone commitment of $600 million to Digital Realty's perpetual private capital strategy for stabilized hyperscale data centers ([Digital Realty](https://www.digitalrealty.com/about/newsroom/press-releases/3420645/apg-anchors-digital-realty-s-stabilized-hyperscale-data-center-strategy)).",
+      "The companies said APG's commitment anchors the initial closing of equity commitments from investors in North America, Europe, and Asia-Pacific. APG said it was acting on behalf of ABP."
+    ],
+    "sections": [
+      {
+        "id": "portfolio",
+        "title": "The initial portfolio",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Digital Realty said the starting portfolio is ten operating data centers, totaling more than 350 megawatts of IT capacity, in Northern Virginia, Silicon Valley, Chicago, Portland, and Toronto. The company said those sites are under long-term leases, mostly with investment-grade cloud, AI, and enterprise tenants."
+          },
+          {
+            "type": "p",
+            "text": "Digital Realty said it will maintain at least 10% of aggregate committed capital in the strategy. APG's commitment includes capacity to invest alongside the strategy over time."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/digital-realty-1-4bn-north-america-apg-fund/fig-2.webp",
+            "alt": "Chicago skyline",
+            "caption": "Chicago, one of the markets named in the initial portfolio. Photo: Z_dead from London, UK · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chicago_skyline.jpg)",
+            "width": 1280,
+            "height": 1024
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/digital-realty-1-4bn-north-america-apg-fund/fig-3.webp",
+            "alt": "Frankfurt skyline",
+            "caption": "Frankfurt. The December announcement concerns a North American portfolio; this image is a European city view, not one of the ten facilities. Photo: Davide Lussetti · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_skyline.jpg)",
+            "width": 1400,
+            "height": 534
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "The $1.4 billion figure is not in this release",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 14 December release does not state a $1.4 billion closing amount. This article uses the $600 million commitment and the portfolio figures in that release. The slug is unchanged."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/digital-realty-1-4bn-north-america-apg-fund/fig-1.webp",
+            "alt": "Digital Realty Markham",
+            "caption": "Digital Realty's data center in Markham, Ontario. Markham is not named in the initial five-market portfolio. Photo: Raysonho @ Open Grid Scheduler / Scalable Grid Engine · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DigitalRealtyDatacenterMarkham1.jpg)",
+            "width": 1400,
+            "height": 927
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-14"
+  },
+  {
+    "slug": "blog-oracle-completes-openai-abilene-stargate-campus",
+    "headline": "Oracle says its Abilene AI datacenter campus is complete",
+    "subtitle": "The 14 December 2026 results release calls the Texas campus a gigawatt-scale project finished ahead of schedule",
+    "seoTitle": "Oracle Completes Abilene AI Datacenter Campus | ODC Matrix",
+    "deck": "Oracle said it completed a gigawatt-scale AI datacenter campus in Abilene, Texas, ahead of schedule.",
+    "excerpt": "Oracle's fiscal second-quarter release ties early capacity delivery, including Abilene, to cloud revenue growth.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "Oracle",
+      "Abilene",
+      "Texas",
+      "AI infrastructure"
+    ],
+    "eventDate": "2026-12-14",
+    "caption": "Transmission towers in East Texas. Photo: Matthew T Rader · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/oracle-completes-openai-abilene-stargate-campus/fig-1.webp",
+        "Cover",
+        "Transmission towers in East Texas",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+        "label": "Oracle · Form 8-K Exhibit 99.1, fiscal 2027 second quarter results, 14 December 2026",
+        "short": "Oracle 8-K"
+      },
+      {
+        "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/",
+        "label": "Oracle Investor Relations · fiscal 2027 second quarter results, 14 December 2026",
+        "short": "Oracle IR"
+      }
+    ],
+    "lead": [
+      "On 14 December 2026, Oracle announced completion of its gigawatt-scale AI datacenter campus in Abilene, Texas, and said the campus was finished ahead of schedule ([Oracle 8-K](https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm)).",
+      "Oracle said early delivery of cloud capacity to customers, including Abilene, contributed to the quarter's cloud revenue growth."
+    ],
+    "sections": [
+      {
+        "id": "quarter",
+        "title": "The quarter reported with the completion",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Oracle reported quarterly revenue of $22.1 billion, up 38%. Cloud revenue was $14.3 billion, up 80%. Cloud infrastructure revenue was $10.0 billion, up 146%. Remaining performance obligations were $638 billion."
+          },
+          {
+            "type": "p",
+            "text": "Oracle said new cloud infrastructure contracts totaling $42 billion were signed with Google, Meta, and other customers during the quarter. Operating cash flow was $6.4 billion. Free cash flow was negative $24.4 billion. Oracle reaffirmed fiscal 2027 capital-expenditure guidance of $90 billion to $95 billion."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/oracle-completes-openai-abilene-stargate-campus/fig-2.webp",
+            "alt": "500 kV transmission lines",
+            "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500kV_3-Phase_Transmission_Lines.png)",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/oracle-completes-openai-abilene-stargate-campus/fig-3.webp",
+            "alt": "Server racks",
+            "caption": "Server racks in a data hall. Photo: Victorgrigas · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Figures the results release does not give",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The results release reviewed here does not state a GPU count, an IT-load figure, or a building count for Abilene. Those figures appeared in later accounts of an earnings call and are not used here."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/oracle-completes-openai-abilene-stargate-campus/fig-1.webp",
+            "alt": "East Texas transmission towers",
+            "caption": "Transmission towers in East Texas at sunset. The photograph is not of the Abilene campus. Photo: Matthew T Rader · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transmission_towers_and_lines_at_sunset_in_East_Texas.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-14"
+  },
+  {
+    "slug": "blog-alliant-energy-wisconsin-1-gw-data-center-contracts",
+    "headline": "Alliant Energy reports 3.4 GW of contracted data center demand",
+    "subtitle": "The 29 October 2026 results release ties that load to a larger 2027–2030 capital plan",
+    "seoTitle": "Alliant Energy 3.4 GW Contracted Data Center Demand | ODC Matrix",
+    "deck": "Alliant Energy said its Iowa and Wisconsin utilities have 3.4 gigawatts of contracted demand from data centers.",
+    "excerpt": "Alliant raised its four-year capital forecast to $15.9 billion and said peak demand could rise about 60% by 2031.",
+    "category": "Power & grid",
+    "tags": [
+      "Alliant Energy",
+      "Wisconsin",
+      "Iowa",
+      "data center load"
+    ],
+    "eventDate": "2026-10-29",
+    "caption": "The Wisconsin State Capitol in Madison. Photo: Angela Bartley · Public domain · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/alliant-energy-wisconsin-1-gw-data-center-contracts/fig-1.webp",
+        "Cover",
+        "Wisconsin State Capitol in Madison",
+        600,
+        800
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://investors.alliantenergy.com/News--Presentations/news/news-details/2026/Alliant-Energy-Announces-Third-Quarter-2026-Results-and-2027-Guidance/default.aspx",
+        "label": "Alliant Energy · third quarter 2026 results, 29 October 2026",
+        "short": "Alliant Energy"
+      }
+    ],
+    "lead": [
+      "On 29 October 2026, Alliant Energy reported third-quarter GAAP earnings of $1.52 a share, compared with $1.09 a year earlier ([Alliant Energy](https://investors.alliantenergy.com/News--Presentations/news/news-details/2026/Alliant-Energy-Announces-Third-Quarter-2026-Results-and-2027-Guidance/default.aspx)).",
+      "The company said Interstate Power and Light and Wisconsin Power and Light have 3.4 gigawatts of contracted demand from data centers."
+    ],
+    "sections": [
+      {
+        "id": "plan",
+        "title": "Demand and capital figures in the release",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Alliant said it expects peak demand to increase by approximately 60% by 2031. It said forecasted capital expenditures for 2027 through 2030 rose to $15.9 billion. The release describes that change as a 19% increase."
+          },
+          {
+            "type": "p",
+            "text": "Alliant narrowed 2026 ongoing earnings guidance to $3.41 to $3.46 a share and issued 2027 guidance of $3.63 to $3.73 a share. It said it is extending Interstate Power and Light's retail electric base-rate stability plan through 2030."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/alliant-energy-wisconsin-1-gw-data-center-contracts/fig-2.webp",
+            "alt": "500 kV transmission lines",
+            "caption": "500 kV transmission lines. Photo: Varistor60 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500kV_3-Phase_Transmission_Lines.png)",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/alliant-energy-wisconsin-1-gw-data-center-contracts/fig-3.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A later contract target is not in this release",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 29 October results release does not state that Alliant expects to sign about 1 GW of additional data center contracts within six months. That figure appeared in later accounts of an earnings call and is not used here. The slug is unchanged."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/alliant-energy-wisconsin-1-gw-data-center-contracts/fig-1.webp",
+            "alt": "Wisconsin State Capitol",
+            "caption": "The Wisconsin State Capitol in Madison, with scaffolding visible on the dome. Photo: Angela Bartley · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wisconsin_State_Capitol.jpg)",
+            "width": 600,
+            "height": 800
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-29"
+  },
+  {
+    "slug": "blog-national-grid-teesside-3-2-gw-substation",
+    "headline": "National Grid agrees to lease land for a Teesside substation",
+    "subtitle": "National Grid says the proposed Tees Dock substation would provide over 1 GW; Teesworks describes a larger expansion path",
+    "seoTitle": "National Grid Tees Dock Substation Land Agreement | ODC Matrix",
+    "deck": "National Grid said it exchanged an agreement for lease for 73 acres at Dorman Point for a proposed 400 kV substation.",
+    "excerpt": "The Teesside substation is still a planning proposal. National Grid's project page states more than 1 GW of contracted capacity.",
+    "category": "Power & grid",
+    "tags": [
+      "National Grid",
+      "Teesside",
+      "substation",
+      "UK grid"
+    ],
+    "eventDate": "2026-10-28",
+    "caption": "The Tees Transporter Bridge. Photo: Stinglehammer · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/national-grid-teesside-3-2-gw-substation/fig-1.webp",
+        "Cover",
+        "Tees Transporter Bridge",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.nationalgrid.com/electricity-transmission/network-and-infrastructure/infrastructure-projects/tees-dock-substation",
+        "label": "National Grid · Tees Dock Substation project page",
+        "short": "National Grid"
+      },
+      {
+        "url": "https://www.teesworks.co.uk/news/teesworks-land-deal-paves-the-way-for-uks-largest-substation",
+        "label": "Teesworks · land deal for the proposed substation, 2 November 2026",
+        "short": "Teesworks"
+      }
+    ],
+    "lead": [
+      "National Grid said that in October 2026 it exchanged an agreement for lease with Teesworks for 73 acres of land at Dorman Point, on the south bank of the River Tees, for a proposed substation ([National Grid](https://www.nationalgrid.com/electricity-transmission/network-and-infrastructure/infrastructure-projects/tees-dock-substation)).",
+      "Teesworks said the agreement was reached on 28 October 2026 and covers 73.3 acres ([Teesworks](https://www.teesworks.co.uk/news/teesworks-land-deal-paves-the-way-for-uks-largest-substation))."
+    ],
+    "sections": [
+      {
+        "id": "capacity",
+        "title": "The capacity figures, kept separate",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "National Grid said the proposed substation would provide over 1 GW of new capacity and is contracted to provide over 1 GW of import and export capacity. The project page says the substation would support a proposed private-wire network serving a new data centre, alongside a proposed battery storage site."
+          },
+          {
+            "type": "p",
+            "text": "National Grid said it submitted an outline planning application in September 2026 to Redcar and Cleveland Borough Council, reference R/2026/0711/OOM, for a 400 kV substation. The council and DESNZ confirmed that a full environmental impact assessment is not required."
+          },
+          {
+            "type": "p",
+            "text": "Teesworks said the initial capacity is 1,440 MVA, contracted to Steel River Power, and scheduled to come online by the end of 2029. Tees Valley Mayor Ben Houchen said the site has contracted 1.44 GW capacity, with further expansion up to 3.2 GW. That 3.2 GW figure is the mayor's statement, not a figure on National Grid's project page."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/national-grid-teesside-3-2-gw-substation/fig-2.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. The photograph is not of the proposed Tees Dock site. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/national-grid-teesside-3-2-gw-substation/fig-3.webp",
+            "alt": "High-voltage transformer",
+            "caption": "A high-voltage transformer. Photo: Magnolia677 · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transformer.jpg)",
+            "width": 1400,
+            "height": 1160
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "Land agreement is not construction approval",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "National Grid said construction remains subject to planning approval. It expects land remediation, if consent is given, from autumn or winter 2027."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/national-grid-teesside-3-2-gw-substation/fig-1.webp",
+            "alt": "Tees Transporter Bridge",
+            "caption": "The Tees Transporter Bridge. Photo: Stinglehammer · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tees_Transporter_Bridge.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-28"
+  },
+  {
+    "slug": "blog-google-quaise-oregon-50mw-geothermal-ppa",
+    "headline": "Google signs a 50 MW geothermal power agreement with Quaise",
+    "subtitle": "The 17 November 2026 announcement covers Project Obsidian in Central Oregon, with deliveries slated as early as 2030",
+    "seoTitle": "Google and Quaise 50 MW Oregon Geothermal Agreement | ODC Matrix",
+    "deck": "Quaise Energy said Google signed a power purchase agreement for 50 MW from Project Obsidian in Central Oregon.",
+    "excerpt": "The companies said the power is intended to support Google's data center operations in The Dalles, beginning as early as 2030.",
+    "category": "Power & grid",
+    "tags": [
+      "Google",
+      "Quaise",
+      "geothermal",
+      "Oregon"
+    ],
+    "eventDate": "2026-11-17",
+    "caption": "A Google data center in The Dalles, Oregon. Photo: Visitor7 · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/google-quaise-oregon-50mw-geothermal-ppa/fig-1.webp",
+        "Cover",
+        "Google data center in The Dalles, Oregon",
+        1400,
+        933
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.quaise.com/news/quaise-energy-signs-50-mw-geothermal-power-purchase-agreement-with-google",
+        "label": "Quaise Energy · 50 MW geothermal PPA with Google, 17 November 2026",
+        "short": "Quaise"
+      }
+    ],
+    "lead": [
+      "On 17 November 2026, Quaise Energy said Google signed a power purchase agreement for 50 megawatts of superhot geothermal power from Project Obsidian in Central Oregon ([Quaise](https://www.quaise.com/news/quaise-energy-signs-50-mw-geothermal-power-purchase-agreement-with-google)).",
+      "Quaise said the power is slated to support Google's existing data center operations in The Dalles, beginning as early as 2030."
+    ],
+    "sections": [
+      {
+        "id": "project",
+        "title": "How Quaise described the project",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Quaise said the initial phase will use conventional drilling. It said the second phase is expected to be the first to use millimeter-wave drilling. Those statements are forward-looking."
+          },
+          {
+            "type": "p",
+            "text": "Quaise said Project Obsidian is expected to support 200 to 400 construction jobs and more than 50 permanent jobs. The release does not state a contract price."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-quaise-oregon-50mw-geothermal-ppa/fig-2.webp",
+            "alt": "The Dalles Dam",
+            "caption": "The Dalles Dam on the Columbia River. Photo: Visitor7 · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Dalles_Dam.jpg)",
+            "width": 1400,
+            "height": 933
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-quaise-oregon-50mw-geothermal-ppa/fig-3.webp",
+            "alt": "Columbia River Gorge",
+            "caption": "The Columbia River Gorge. Photo: JR98664 at English Wikipedia · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "A deal value was not in the release",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Quaise announcement does not state a dollar value for the power purchase agreement. A value reported later by trade press is not used here."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-quaise-oregon-50mw-geothermal-ppa/fig-1.webp",
+            "alt": "Google data center in The Dalles",
+            "caption": "A Google data center in The Dalles, Oregon. Photo: Visitor7 · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Google_Data_Center,_The_Dalles.jpg)",
+            "width": 1400,
+            "height": 933
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-11-17"
+  },
+  {
+    "slug": "blog-njdep-vineland-data-center-generator-settlement",
+    "headline": "New Jersey settles Vineland data center generator violations for nearly $2 million",
+    "subtitle": "The 21 December 2026 governor's announcement sets generator shutdown dates and daily penalties",
+    "seoTitle": "New Jersey Vineland Data Center Generator Settlement | ODC Matrix",
+    "deck": "Governor Mikie Sherrill said DataOne will pay nearly $2 million under a consent order covering unpermitted generators at its Vineland data center.",
+    "excerpt": "The order requires 16 of 58 generators to stop by 1 January 2027 and all 58 to be removed by 16 April.",
+    "category": "Policy & community",
+    "tags": [
+      "New Jersey",
+      "Vineland",
+      "DataOne",
+      "air permits"
+    ],
+    "eventDate": "2026-12-21",
+    "caption": "Downtown Vineland, New Jersey. Photo: Smallbones · Public domain · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/njdep-vineland-data-center-generator-settlement/fig-1.webp",
+        "Cover",
+        "Downtown Vineland, New Jersey",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.nj.gov/governor/news/2026/20261221b.shtml",
+        "label": "New Jersey Governor · DataOne Vineland settlement, 21 December 2026",
+        "short": "NJ Governor"
+      }
+    ],
+    "lead": [
+      "On 21 December 2026, Governor Mikie Sherrill said New Jersey secured nearly $2 million from DataOne over violations at its Vineland data center ([NJ Governor](https://www.nj.gov/governor/news/2026/20261221b.shtml)).",
+      "The governor's office said a finalized administrative consent order requires DataOne to pay a settled fine of $486,000 and an additional $1.45 million for environmental mitigation projects."
+    ],
+    "sections": [
+      {
+        "id": "order",
+        "title": "Generator deadlines in the order",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The announcement says DataOne must stop operations on 16 of the 58 generators at the site by 1 January 2027. Failure to do so brings additional fines of $4,000 per day per operating generator. The office said the remaining 42 generators could accrue up to $672,000 if they run through April."
+          },
+          {
+            "type": "p",
+            "text": "By 16 April, all 58 generators must stop operations and be removed. After that date, the announcement says additional penalties rise to $10,000 per day per generator."
+          },
+          {
+            "type": "p",
+            "text": "The governor's office said the settlement concludes an administrative notice that assessed an initial penalty of $1.07 million for operating mobile gas generators without required permits."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/njdep-vineland-data-center-generator-settlement/fig-2.webp",
+            "alt": "Backup batteries",
+            "caption": "Backup batteries in a data center. The photograph is not of the Vineland generators. Photo: Jelson25 · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg)",
+            "width": 1400,
+            "height": 1396
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/njdep-vineland-data-center-generator-settlement/fig-3.webp",
+            "alt": "Electrical substation",
+            "caption": "An electrical substation. Photo: Vitold Muratov · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrical_substation.jpg)",
+            "width": 1060,
+            "height": 1400
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What the announcement covers",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The governor's announcement describes the consent order and the payment. It does not publish the full order text on the page reviewed for this article."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/njdep-vineland-data-center-generator-settlement/fig-1.webp",
+            "alt": "Downtown Vineland",
+            "caption": "Downtown Vineland, New Jersey. Photo: Smallbones · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vineland_Downtown.JPG)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-21"
+  },
+  {
+    "slug": "blog-germany-revises-data-center-energy-efficiency-act",
+    "headline": "Germany publishes a revised energy efficiency law covering data centers",
+    "subtitle": "The Federal Law Gazette published the act on 30 December 2026; the consolidated statute sets the current data-center rules",
+    "seoTitle": "Germany Revised Energy Efficiency Act and Data Centers | ODC Matrix",
+    "deck": "Germany published the Act to Accelerate Implementation of the Energy Efficiency Directive on 30 December 2026. The current Energy Efficiency Act sets data-center efficiency, heat-reuse, and renewable-power rules.",
+    "excerpt": "The consolidated statute defines a covered data center from 500 kW of installed IT power and sets efficiency targets for existing and new facilities.",
+    "category": "Policy & community",
+    "tags": [
+      "Germany",
+      "energy efficiency",
+      "data centers",
+      "EnEfG"
+    ],
+    "eventDate": "2026-12-30",
+    "caption": "The Bundestag in Berlin. Photo: Ank Kumar · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/germany-revises-data-center-energy-efficiency-act/fig-1.webp",
+        "Cover",
+        "The Bundestag in Berlin",
+        933,
+        1400
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.recht.bund.de/bgbl/1/2026/437/VO.html",
+        "label": "Bundesgesetzblatt · Gesetz zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie, BGBl. 2026 I Nr. 437, 30 December 2026",
+        "short": "BGBl"
+      },
+      {
+        "url": "https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html",
+        "label": "Gesetze im Internet · Energieeffizienzgesetz, consolidated text",
+        "short": "EnEfG"
+      },
+      {
+        "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/12/20261211-novellierungen-des-energierechts.html",
+        "label": "BMWE · Bundestag debate on energy-law revisions, 11 December 2026",
+        "short": "BMWE"
+      }
+    ],
+    "lead": [
+      "The Federal Law Gazette lists the Act to Accelerate Implementation of the Energy Efficiency Directive as BGBl. 2026 I Nr. 437, published on 30 December 2026 and executed on 22 December 2026 ([BGBl](https://www.recht.bund.de/bgbl/1/2026/437/VO.html)).",
+      "The Federal Ministry for Economic Affairs and Energy said that on 10 December 2026 the Bundestag debated revisions of energy law, including the Energy Efficiency Act, and described the efficiency-law revision as a relief for business ([BMWE](https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/12/20261211-novellierungen-des-energierechts.html))."
+    ],
+    "sections": [
+      {
+        "id": "rules",
+        "title": "Data-center rules in the consolidated statute",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The consolidated Energy Efficiency Act defines a covered data center as one with installed information-technology power of at least 500 kilowatts ([EnEfG](https://www.gesetze-im-internet.de/enefg/BJNR1350B0023.html))."
+          },
+          {
+            "type": "p",
+            "text": "Data centers that entered operation before 1 July 2026 must reach an energy-use effectiveness of 1.6 or lower from 1 July 2027, and 1.4 or lower from 1 July 2030. Data centers entering operation from 1 July 2026 must reach 1.2 if installed IT power is at least 10 MW, or 1.3 if it is lower, and must meet reused-energy shares that rise from 10% to 20% depending on the start year. Those new-facility requirements must be met within four years of commissioning."
+          },
+          {
+            "type": "p",
+            "text": "The statute says operators must cover electricity use with renewable energy on a balance-sheet basis: 50% from 1 January 2024, 100% from 1 January 2028 where installed IT power is at least 10 MW, and 100% from 1 January 2030 where it is lower."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/germany-revises-data-center-energy-efficiency-act/fig-2.webp",
+            "alt": "Reichstag building in Berlin",
+            "caption": "The Reichstag building in Berlin, seen from the west. Photo: Jörg Braukmann · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Reichstagsgeb%C3%A4ude_von_Westen.jpg)",
+            "width": 1400,
+            "height": 825
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/germany-revises-data-center-energy-efficiency-act/fig-3.webp",
+            "alt": "Frankfurt skyline",
+            "caption": "Frankfurt. The photograph is not of a regulated data center. Photo: Davide Lussetti · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frankfurt_skyline.jpg)",
+            "width": 1400,
+            "height": 534
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What this article does not reconstruct",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This article states the rules in the current consolidated statute and the gazette publication dates. It does not reconstruct every change from the 2023 text."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/germany-revises-data-center-energy-efficiency-act/fig-1.webp",
+            "alt": "Bundestag in Berlin",
+            "caption": "The Bundestag in Berlin. Photo: Ank Kumar · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundestag,_Berlin_(Ank_Kumar)_08.jpg)",
+            "width": 933,
+            "height": 1400
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-30"
   }
 ]

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>GAME-PHYSICS-RAPIER-001 · Isolated Noncombat Hall Prototype</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden;
+      background: #07131e; color: #e6f4ff;
+      font: 500 13px/1.4 Inter, system-ui, -apple-system, sans-serif;
+    }
+    #view {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      display: block; touch-action: none; cursor: grab;
+    }
+    #view:active { cursor: grabbing; }
+    #hud {
+      position: fixed; left: 14px; top: 14px; z-index: 10;
+      width: min(320px, calc(100vw - 28px));
+      background: rgba(7, 22, 36, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 10px; padding: 10px 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    #hud h1 {
+      margin: 0 0 4px; font-size: 13px; letter-spacing: 0.04em;
+      text-transform: uppercase; color: #7dd3fc;
+    }
+    #hud .sub { margin: 0 0 8px; font-size: 11px; color: #94a3b8; }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+    }
+    .k { color: #7dd3fc; }
+    .v { text-align: right; color: #f8fafc; }
+    #contacts {
+      margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(125, 211, 252, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    button {
+      font: 600 11.5px/1 Inter, system-ui, sans-serif;
+      color: #e6f4ff; background: #0f2940;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 6px; padding: 7px 10px; min-height: 32px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #38bdf8; color: #05131f; border-color: #7dd3fc;
+    }
+    button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+    #help {
+      position: fixed; right: 14px; top: 14px; z-index: 10;
+      background: rgba(7, 22, 36, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: #cbd5e1;
+      max-width: 240px;
+    }
+    #help kbd {
+      background: #13324d; border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 4px; padding: 1px 5px; font-size: 10.5px; color: #e0f2fe;
+    }
+    #touchPad {
+      position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 10;
+      display: none; justify-content: space-between; align-items: flex-end;
+      pointer-events: none;
+    }
+    #touchPad .cluster {
+      display: grid; grid-template-columns: repeat(3, 46px); gap: 6px;
+      pointer-events: auto;
+    }
+    #touchPad .actions {
+      display: flex; flex-direction: column; gap: 6px; pointer-events: auto;
+    }
+    #touchPad button { min-height: 44px; min-width: 46px; font-size: 13px; }
+    #status {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      background: rgba(7, 19, 30, 0.9); z-index: 20; font-size: 15px; color: #7dd3fc;
+    }
+    #status[hidden] { display: none; }
+    @media (max-width: 720px), (pointer: coarse) {
+      #help { display: none; }
+      #touchPad { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="view" aria-label="Rapier Hall Physics Prototype"></canvas>
+  <div id="status">Initializing Rapier3D + Three.js…</div>
+  <section id="hud" aria-label="Physics telemetry">
+    <h1>GAME-PHYSICS-RAPIER-001</h1>
+    <p class="sub">Isolated noncombat walking, stairs &amp; indoor hall collision · Rapier3D 0.21.0</p>
+    <div class="grid">
+      <span class="k">Position (m)</span><span class="v" id="tPos">0.00, 0.00, 0.00</span>
+      <span class="k">Foot Y (m)</span><span class="v" id="tFoot">0.00</span>
+      <span class="k">Grounded</span><span class="v" id="tGround">yes</span>
+      <span class="k">Speed (m/s)</span><span class="v" id="tSpeed">0.00</span>
+      <span class="k">Camera</span><span class="v" id="tCam">3rd-person</span>
+      <span class="k">Colliders</span><span class="v" id="tCol">0</span>
+    </div>
+    <div id="contacts">Contacts: none</div>
+    <div class="bar">
+      <button type="button" id="btnCam" aria-pressed="false">1st / 3rd (C)</button>
+      <button type="button" id="btnWire" aria-pressed="false">Colliders (F)</button>
+      <button type="button" id="btnReset">Reset (R)</button>
+    </div>
+  </section>
+  <aside id="help">
+    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows: Walk</div>
+    <div><kbd>Shift</kbd>: Sprint · <kbd>Space</kbd>: Jump</div>
+    <div>Drag canvas: Look around</div>
+    <div><kbd>C</kbd> Camera · <kbd>F</kbd> Colliders · <kbd>R</kbd> Reset</div>
+  </aside>
+  <div id="touchPad" aria-label="Touch controls">
+    <div class="cluster">
+      <span></span><button type="button" data-hold="fwd">▲</button><span></span>
+      <button type="button" data-hold="left">◀</button><button type="button" data-hold="back">▼</button><button type="button" data-hold="right">▶</button>
+    </div>
+    <div class="actions">
+      <button type="button" data-hold="jump">Jump</button>
+      <button type="button" data-hold="turnL">↺</button>
+      <button type="button" data-hold="turnR">↻</button>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

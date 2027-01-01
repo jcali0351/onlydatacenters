@@ -53,7 +53,17 @@ const STREET=[
   {name:"s13-diner-above",cam:[30,24,-44,16,1,-21],man:[22,-34]},
   {name:"s14-campus-slab",cam:[-9,1.7,-47,-24,1.5,-62]},
 ].map(s=>{const c=s.cam,l=Math.hypot(c[3]-c[0],c[5]-c[2])||1,m=s.man||[c[0]-(c[3]-c[0])/l*3,c[2]-(c[5]-c[2])/l*3];return{mode:"free",js:`d.getOut();d.hero.on=true;Object.assign(d.man,{x:${m[0].toFixed(2)},z:${m[1].toFixed(2)},yaw:0,pitch:0})`,...s}});
-const SCENES=SET==="street"?STREET:TOUR;
+// The hero standing still: the engineer (no gun) from behind, front and side, walking, with empty hands, and security for comparison.
+const AT=`d.hero.on=true;Object.assign(d.man,{x:-9,z:-40,yaw:0,pitch:0})`,ENG=`d.camp.role("engineer");`+AT,EMPTY=ENG+`;{const h=d.guns.find(g=>g.node)?.node.parent,t=h?.children.find(o=>o.children.some(c=>c.geometry?.type==="PlaneGeometry"));if(t)t.visible=false}`;
+const HERO=[
+  {name:"h1-engineer-back",mode:"camp",js:ENG,rest:1},
+  {name:"h2-engineer-front",mode:"camp",js:ENG,cam:[-9.9,1.5,-43.1,-9,1.1,-40]},
+  {name:"h3-engineer-side",mode:"camp",js:ENG,cam:[-6.1,1.35,-40.4,-9,1.1,-40]},
+  {name:"h4-engineer-walk",mode:"camp",js:ENG+`;d.man.yaw=-Math.PI/2;d.keys.KeyW=true`,steps:50,after:`d.keys.KeyW=false`,camRel:[3,1.35,2.4,0,1.05,0]},
+  {name:"h5-empty-hands-front",mode:"camp",js:EMPTY,cam:[-9.9,1.5,-43.1,-9,1.1,-40],rest:1},
+  {name:"h6-security-back",mode:"camp",js:`d.camp.role("security");`+AT},
+];
+const SCENES=SET==="street"?STREET:SET==="hero"?HERO:TOUR;
 const VARIANTS=[{k:"day-dry",wet:0,night:0},{k:"day-wet",wet:1,night:0},{k:"night-dry",wet:0,night:1},{k:"night-wet",wet:1,night:1}].filter(v=>!MOODS||MOODS.includes(v.k));
 
 function serve(){const game=path.resolve(GAME),staged=fs.existsSync(path.join(game,"cast"))&&fs.existsSync(path.join(game,"vendor"));
@@ -90,6 +100,10 @@ function serve(){const game=path.resolve(GAME),staged=fs.existsSync(path.join(ga
     d.surf?.mood?.(sc.wet||0,sc.night||0);
     for(let i=0;i<24;i++){d.step(0,true);await raf()}
     const r=d.renderer;r.info.autoReset=false;r.info.reset();d.step(0,true);const info={calls:r.info.render.calls,triangles:r.info.render.triangles,geometries:r.info.memory.geometries,textures:r.info.memory.textures,programs:r.info.programs.length};r.info.autoReset=true;
+    if(sc.rest){const B=d.hero.bones,T=await import("./vendor/three.module.min.js"),v=new T.Vector3(),at=b=>B[b]?B[b].getWorldPosition(v).toArray():null,names=["LeftFoot","RightFoot","LeftToeBase","RightToeBase","LeftHand","RightHand","Head"],a0={},far={};
+      for(const n of names){a0[n]=at(n);far[n]=0}for(let i=0;i<360;i++){d.step(1/60,false);for(const n of names){const p=at(n);if(p&&a0[n])far[n]=Math.max(far[n],Math.hypot(p[0]-a0[n][0],p[1]-a0[n][1],p[2]-a0[n][2]))}}
+      const sh=B.LeftArm&&B.LeftForeArm?(()=>{const a=B.LeftArm.getWorldPosition(new T.Vector3()),b=B.LeftForeArm.getWorldPosition(new T.Vector3());return+(Math.atan2(a.y-b.y,Math.hypot(a.x-b.x,a.z-b.z))*57.3).toFixed(1)})():null;
+      info.rest={movedCm:Object.fromEntries(names.map(n=>[n,+(far[n]*100).toFixed(2)])),leftUpperArmBelowHorizontalDeg:sh}}
     d.step(0,true);return{info,png:r.domElement.toDataURL("image/png")}},sc);
   const release=()=>page.evaluate(()=>{if(window.__held){window.__held=0;window.requestAnimationFrame=window.__raf0;const f=window.__loop;window.__loop=null;if(f)window.__raf0(f)}});
   for(const sc of SCENES){if(ONLY&&!ONLY.some(o=>sc.name.includes(o)))continue;

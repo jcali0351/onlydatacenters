@@ -1,0 +1,215 @@
+{
+ "label": "after",
+ "query": "?calm&q=ultra",
+ "set": "hero",
+ "staged": false,
+ "viewport": [
+  1363,
+  936
+ ],
+ "readyMs": 5137,
+ "heroMs": 8118,
+ "scenes": {
+  "h1-engineer-back": {
+   "calls": 126,
+   "triangles": 939042,
+   "geometries": 213,
+   "textures": 85,
+   "programs": 153,
+   "rest": {
+    "movedCm": {
+     "LeftFoot": 0,
+     "RightFoot": 0,
+     "LeftToeBase": 0,
+     "RightToeBase": 0,
+     "LeftHand": 0.56,
+     "RightHand": 0.57,
+     "Head": 0.79
+    },
+    "leftUpperArmBelowHorizontalDeg": 69.3
+   }
+  },
+  "h2-engineer-front": {
+   "calls": 309,
+   "triangles": 2944007,
+   "geometries": 283,
+   "textures": 113,
+   "programs": 168
+  },
+  "h3-engineer-side": {
+   "calls": 249,
+   "triangles": 1575946,
+   "geometries": 320,
+   "textures": 132,
+   "programs": 175
+  },
+  "h4-engineer-walk": {
+   "calls": 291,
+   "triangles": 2324166,
+   "geometries": 344,
+   "textures": 133,
+   "programs": 175
+  },
+  "h5-empty-hands-front": {
+   "calls": 305,
+   "triangles": 2939423,
+   "geometries": 367,
+   "textures": 133,
+   "programs": 175,
+   "rest": {
+    "movedCm": {
+     "LeftFoot": 0.19,
+     "RightFoot": 0.3,
+     "LeftToeBase": 0.19,
+     "RightToeBase": 0.18,
+     "LeftHand": 0.88,
+     "RightHand": 0.82,
+     "Head": 1.07
+    },
+    "leftUpperArmBelowHorizontalDeg": 75.8
+   }
+  },
+  "h6-security-back": {
+   "calls": 152,
+   "triangles": 1064556,
+   "geometries": 404,
+   "textures": 137,
+   "programs": 178
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "look": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 34,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 0,
+   "p95": 0,
+   "n": 0
+  }
+ },
+ "surfaces": null,
+ "gl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pixelRatio": 1,
+  "shadows": true,
+  "maxLayers": 2048,
+  "maxTexture": 16384
+ },
+ "lookAfter": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 15,
+  "relief": 35,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 0,
+   "p95": 0,
+   "n": 0
+  }
+ },
+ "heapMB": 270.4,
+ "requests": 201,
+ "payloadMB": 116.88,
+ "notFound": [
+  "/favicon.ico",
+  "/favicon.ico"
+ ],
+ "byType": {
+  "html": 0,
+  "css": 0.04,
+  "js": 1.35,
+  "mjs": 0.03,
+  "jpg": 1.57,
+  "glb": 111.94,
+  "hdr": 1.37,
+  "mp3": 0.25,
+  "wav": 0.36
+ },
+ "surfaceFiles": [],
+ "largest": [
+  [
+   "/cast/bot-spider.glb",
+   3.81
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/v-ifv.glb",
+   2.7
+  ],
+  [
+   "/cast/tank.glb",
+   2.6
+  ],
+  [
+   "/cast/bld-office.glb",
+   2.36
+  ],
+  [
+   "/cast/bld-hq.glb",
+   2.06
+  ],
+  [
+   "/cast/bld-giga.glb",
+   2.02
+  ],
+  [
+   "/cast/overlord.glb",
+   1.98
+  ],
+  [
+   "/cast/bot-scrap.glb",
+   1.94
+  ],
+  [
+   "/cast/bot-scrap.glb",
+   1.94
+  ],
+  [
+   "/cast/tree-birch.glb",
+   1.9
+  ]
+ ]
+}

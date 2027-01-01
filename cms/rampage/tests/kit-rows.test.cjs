@@ -17,7 +17,10 @@ const KIT=["kit-chassis-4u-orv3.glb","kit-gpu-fhfl.glb","kit-rack-orv3.glb","kit
   const programs=p=>p.evaluate(()=>{const d=__demo,R=d.renderer,g=d.racks.rows.group,seen=new Map();g.traverse(o=>{if(o.isMesh)for(const m of[].concat(o.material)){const P=R.properties.get(m);seen.set(m.name,{now:P.currentProgram?.id??null,all:[...(P.programs?.values()||[])].map(q=>q.id).sort((a,b)=>a-b),ready:[...(P.programs?.values()||[])].every(q=>q.isReady())})}});return Object.fromEntries(seen)});
   const all=m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.all]));
   const stand=async(p,x,z,yaw,pitch=0)=>{await p.evaluate(([x,z,yaw,pitch])=>{const m=__demo.man;Object.assign(m,{x,z,y:.1,vy:0,yaw,pitch,hp:100})},[x,z,yaw,pitch]);await p.waitForTimeout(900);return p.evaluate(()=>__demo.racks.info().rows)};
-  let chunks=0;
+  // walking with the real keys: into the front row from the door until something stops the player, then down the aisle between the rows
+  const walks=async p=>{await p.evaluate(()=>{if(__demo.state.driving)__demo.getOut(true)});assert.equal(await p.evaluate(()=>__demo.state.driving),false,"on foot");const go=async(x,z,yaw,ms)=>{await p.evaluate(([x,z,yaw])=>{const m=__demo.man;Object.assign(m,{x,z,y:.1,vy:0,yaw,pitch:0,hp:100})},[x,z,yaw]);await p.waitForTimeout(300);await p.keyboard.down("KeyW");await p.waitForTimeout(ms);await p.keyboard.up("KeyW");await p.waitForTimeout(300);return p.evaluate(()=>({x:+__demo.man.x.toFixed(3),z:+__demo.man.z.toFixed(3)}))};
+    return{wall:await go(-30,-64.5,0,3000),gap:await go(-31.65,-64.5,0,3500),aisle:await go(-43,-70.55,-Math.PI/2,2500)}};
+  let chunks=0,walked=null;
 
   { // ---- High graphics on a desktop: fetched last, switched on at the main menu
     const{p,bad,asked,close}=await open("?calm&q=high");
@@ -65,8 +68,18 @@ const KIT=["kit-chassis-4u-orv3.glb","kit-gpu-fhfl.glb","kit-rack-orv3.glb","kit
     await p.keyboard.press("KeyP");await p.waitForFunction(()=>!document.getElementById("menu").hidden,null,LONG);assert.equal(await state(p),"on");
     await p.click('[data-mode="free"]');await p.waitForFunction(()=>__demo.state.run,null,LONG);await p.waitForTimeout(300);
     const again=await p.evaluate(k=>({alive:__demo.C[k].alive,shown:__demo.C[k].mark.mesh.visible,on:__demo.racks.info().rows.on,chunks:__demo.C.length}),hit.k);assert.deepEqual(again,{alive:true,shown:true,on:88,chunks});
-    assert.deepEqual(all(await programs(p)),all(made));assert.deepEqual(bad,[]);await close();
+    walked=await walks(p);assert.deepEqual(all(await programs(p)),all(made));assert.deepEqual(bad,[]);await close();
     ok("a rack block broken in play takes its four racks with it and counts as it always did; starting over stands them again; no chunk was added ("+chunks+")")}
+
+  { // ---- the same room with the racks switched off: the player is stopped in the same places
+    const{p,bad,asked,close}=await open("?calm&q=high&racks=0");await p.waitForFunction(()=>__demo.scenery.done,null,LONG);await p.waitForTimeout(1500);assert.equal(await state(p),"off");assert.deepEqual(asked,[]);
+    assert.equal(await p.evaluate(()=>__demo.C.length),chunks,"the same chunks");await p.click('[data-mode="free"]');await p.waitForFunction(()=>__demo.state.run,null,LONG);await p.evaluate(()=>__demo.getOut(true));
+    const plain=await walks(p),near=(a,b,t)=>Math.abs(a.x-b.x)<=t&&Math.abs(a.z-b.z)<=t;
+    for(const w of[walked.wall,plain.wall])assert(w.z<-67.5&&w.z>-68.8,"a rack block stops the player: "+JSON.stringify(w));assert(near(walked.wall,plain.wall,.03),"stopped at the same place before a bay: "+JSON.stringify([walked.wall,plain.wall]));
+    assert(near(walked.gap,plain.gap,.03),"and the same where two bays meet: "+JSON.stringify([walked.gap,plain.gap]));
+    for(const w of[walked.aisle,plain.aisle]){assert(w.x>-38,"the aisle is walked freely: "+JSON.stringify(w));assert(Math.abs(w.z+70.55)<.25)}
+    assert.deepEqual(bad,[]);await close();
+    ok("with ?racks=0 nothing is fetched and the room is as it was; walking with the keys, the player is stopped at the same place before a bay (z "+walked.wall.z+" with racks, "+plain.wall.z+" without) and between two bays, and walks the aisle freely either way")}
 
   { // ---- a game started before the racks are ready: nothing at all until the main menu
     const{p,bad,asked,close}=await open("?calm&q=high");await p.click('[data-mode="demo"]');await p.waitForFunction(()=>__demo.state.run,null,LONG);

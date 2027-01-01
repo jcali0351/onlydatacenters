@@ -46,7 +46,7 @@ css=css.split(start)[0]+read(cms/"campus3d.css")+css.split(end)[1]
 for name in ["district-surfaces.webp","district-joinery.webp"]:
     put(name,(cms/name).read_bytes())
 for path in sorted((cms/"cast").iterdir()):
-    if path.suffix in {".glb",".js",".hdr",".jpg",".mp3"} or path.name=="LICENSE.txt":
+    if path.suffix in {".glb",".js",".hdr",".jpg",".mp3"} or path.name in {"LICENSE.txt","cloud25.png"}:
         put("cast/"+path.name,path.read_bytes())
 credits=read(cms/"campus3d-assets.md")
 # Serve embedded GLB images through the Three.js HTML image fallback. The site

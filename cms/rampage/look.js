@@ -278,16 +278,37 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
         tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.needsUpdate=true;u.uCloud.value=tex;
       }
     }
-    mat.onBeforeRender=()=>{
+    // Thomas Iche, Unity Labs Paris, Explosion01_5x5.tga, CC0 1.0.
+    // https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks
+    // cloud25.png preserves the original RGBA and top-left frame order.
+    let requested=false;
+    function loadPlume(){
+      if(stopped||reduced.matches||tier==="low"){requested=false;return}
+      new THREE.TextureLoader().load("./cast/cloud25.png",tex=>{
+        if(stopped){tex.dispose();return}
+        tex.generateMipmaps=false;
+        tex.magFilter=tex.minFilter=THREE.LinearFilter;
+        tex.premultiplyAlpha=true;
+        u.uPlume.value=tex;
+      },undefined,()=>{}); // Keep the procedural fallback on failure.
+    }
+    mat.onBeforeRender=(_renderer,_scene,_camera,geometry)=>{
       const enabled=tier!=="low"&&!reduced.matches;
       if(enabled&&!pending&&frame<16&&document.body.dataset.ready==="1"){
         pending=true;idle(tile);
       }
+      if(enabled&&!requested&&geometry?.attributes.aS){
+        const a=geometry.attributes.aS,n=Math.min(geometry.drawRange.count,a.count,128);
+        for(let i=0;i<n;i++)if(a.getY(i)>1.5&&a.getX(i)>.35){
+          requested=true;idle(loadPlume);break;
+        }
+      }
+      u.uFilm.value=enabled&&u.uPlume.value?Math.min(1,u.uFilm.value+.08):0;
       u.uDetail.value=enabled&&frame===16?Math.min(1,u.uDetail.value+.025):0;
     };
-    mat.addEventListener("dispose",()=>{stopped=true;u.uCloud.value?.dispose()});
+    mat.addEventListener("dispose",()=>{stopped=true;u.uCloud.value?.dispose();u.uPlume.value?.dispose()});
   }
-  function particles(){const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uDetail:{value:0},uCloud:{value:null},h:{value:600},uSun:{value:state.sunDir}},
+  function particles(){const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uDetail:{value:0},uCloud:{value:null},uPlume:{value:null},uFilm:{value:0},h:{value:600},uSun:{value:state.sunDir}},
     vertexShader:`attribute vec4 aC;attribute vec2 aS;attribute vec4 aX;attribute float aR;uniform float h;uniform vec3 uSun;
       varying vec4 c;varying float g,age,seed,stretch,hot;varying vec2 sdir;varying vec3 sunV;
       void main(){c=aC;g=aS.y;age=aX.w;seed=aR;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;
@@ -295,7 +316,13 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
         bool glow=g>.5&&g<1.5;stretch=glow?clamp(sp*.03/max(aS.x,.01),0.,2.5):0.;hot=glow?smoothstep(.6,.15,aS.x):0.;
         sunV=normalize(mat3(viewMatrix)*uSun);gl_PointSize=min(aS.x*(1.+stretch)*h/max(.3,-m.z),420.);}`,
     fragmentShader:`varying vec4 c;varying float g,age,seed,stretch,hot;varying vec2 sdir;varying vec3 sunV;
-      uniform sampler2D uCloud;
+      uniform sampler2D uCloud,uPlume;
+      uniform float uFilm;
+      vec4 plumeFrame(float j,vec2 uv){
+        vec2 cell=vec2(mod(j,5.),4.-floor(j/5.));
+        // Fractional cells (1024/5) require a guard on both edges.
+        return texture2D(uPlume,(cell+mix(vec2(.012),vec2(.988),uv))*.2);
+      }
       uniform float uDetail;
       float tileAt(float f,vec2 uv){
         vec2 cell=vec2(mod(f,4.),floor(f*.25));
@@ -313,6 +340,16 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
             float plume=length(vec2(q.x*(2.35+1.65*q.y)+(m-.5)*.37,(q.y+.06)*1.78));
             e=mix(e,(1.-plume)*1.22+(m-.55)*.72-.23,uDetail*.82);
             e*=1.-smoothstep(.4,.5,max(abs(q.x),abs(q.y)));
+          }
+          if(uFilm>0.){
+            float t=clamp(age*23.8,0.,23.99);
+            vec2 uv=q+.5;
+            vec4 ink=mix(plumeFrame(floor(t),uv),plumeFrame(floor(t)+1.,uv),fract(t));
+            float a=smoothstep(0.,.16,e)*c.a;
+            vec4 under=vec4(c.rgb*a,a*.72);
+            vec4 film=ink*(c.a*(1.-smoothstep(.83,1.,age)));
+            gl_FragColor=mix(under,film,uFilm*.94);
+            return;
           }
           if(e<=0.)discard;
           float core=smoothstep(.05,.62,e);vec3 f=mix(c.rgb*vec3(.85,.42,.3),c.rgb,smoothstep(0.,.3,e));f=mix(f,vec3(1.,.86,.5),core*core);f*=1.+(1.5-.6*uDetail)*core*core*core;

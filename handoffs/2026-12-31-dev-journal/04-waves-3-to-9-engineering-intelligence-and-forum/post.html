@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waves 3–9: Grid Pulse, Policy &amp; Forum | ODC Matrix</title>
+  <meta name="description" content="Inside ODC Matrix Waves 3 through 9: hourly U.S. Grid Pulse, source-linked policy and nuclear power studies, read-only MCP, Jobs board, and Evidence Forum.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 04 of 09</div>
+    <h1>Waves 3 Through 9: Engineering Intelligence, Live Grid Pulse, and the Evidence Forum</h1>
+    <p class="lead">Waves 3 through 9 added real-time U.S. grid telemetry, source-linked policy and nuclear power studies, a read-only MCP developer endpoint, a public employer job board, and the passkey-moderated Evidence Forum.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-30</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-15</span>
+      <span><strong>Status:</strong> DEPLOYED</span>
+      <span><strong>Slug:</strong> <code>devjournal-04-waves-3-to-9-intelligence-and-forum</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/live-grid.png" alt="ODC Matrix Grid Pulse page" loading="lazy">
+  <figcaption>Grid Pulse on odcmatrix.com/live/grid displaying hourly demand, generation mix, and forecast error across U.S. power regions.</figcaption>
+</figure>
+<figure>
+  <img src="images/forum.png" alt="ODC Matrix Evidence Forum" loading="lazy">
+  <figcaption>Evidence Forum on odcmatrix.com/forum with topic channels, passkey participation, and moderated public discussions.</figcaption>
+</figure>
+<figure>
+  <img src="images/jobs.png" alt="ODC Matrix Data Center Jobs portal" loading="lazy">
+  <figcaption>Data Center Jobs portal on odcmatrix.com/jobs/ connecting directly to public employer career listings.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>In the early hours of December 30, 2026, ODC Matrix executed its largest backend and analytical expansion: Waves 3 through 9. Rather than treating data centers as isolated real estate, these seven waves connected facilities to the live electrical grid, regional permitting and legal frameworks, workforce pipelines, developer APIs, and moderated community verification.</p>
+
+<h2>Wave 3: Engineering Library, Capacity Atlas, and Clean Licensing <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/6aac20d" target="_blank" rel="noopener noreferrer">6aac20d</a> opened the expanded engineering tools library (<a href="https://odcmatrix.com/tools.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/tools.html</a>) and the 3D Capacity Atlas (<a href="https://odcmatrix.com/twin" target="_blank" rel="noopener noreferrer">odcmatrix.com/twin</a>), pairing interactive studies with an editorial voice cleanup across 36 pages (<a href="https://github.com/jcali0351/onlydatacenters/commit/b50e086" target="_blank" rel="noopener noreferrer">b50e086</a>).</p>
+
+<p>Licensing discipline remained non-negotiable. Commits <a href="https://github.com/jcali0351/onlydatacenters/commit/d476677" target="_blank" rel="noopener noreferrer">d476677</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/729b6dc" target="_blank" rel="noopener noreferrer">729b6dc</a> removed PeeringDB fields from public queries, site views, and CSV exports and retired scheduled PeeringDB imports so every public record stays strictly within open, verifiable redistribution terms.</p>
+
+<h2>Wave 4: Grid Pulse and Connected Engineering Tools <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Data centers do not run on annual averages—they run on hourly regional load curves. Commits <a href="https://github.com/jcali0351/onlydatacenters/commit/d0bbe2a" target="_blank" rel="noopener noreferrer">d0bbe2a</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/05d3a01" target="_blank" rel="noopener noreferrer">05d3a01</a>, and <a href="https://github.com/jcali0351/onlydatacenters/commit/89227cf" target="_blank" rel="noopener noreferrer">89227cf</a> launched <strong>Grid Pulse</strong> (<a href="https://odcmatrix.com/live/grid" target="_blank" rel="noopener noreferrer">odcmatrix.com/live/grid</a>), charting 24-hour EIA-930 demand, generation mix, and forecast error across seven major U.S. balancing regions including PJM, ERCOT, MISO, and California ISO. Alongside Grid Pulse, Wave 4 delivered eight connected engineering tools covering campus economics, compute economics, latency, permit physics, and routing models, all verified under the public site's strict Content Security Policy.</p>
+
+<h2>Waves 5, 7, and 8: Policy, Nuclear Power, Legal Covenants, and Read-Only MCP <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Wave 5 (<a href="https://github.com/jcali0351/onlydatacenters/commit/3606736" target="_blank" rel="noopener noreferrer">3606736</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/7024997" target="_blank" rel="noopener noreferrer">7024997</a>) bridged physical infrastructure with public governance and developer tooling:</p>
+
+<ul>
+<li><strong>Policy Tracker</strong> (<a href="https://odcmatrix.com/policy/moratoriums" target="_blank" rel="noopener noreferrer">odcmatrix.com/policy/moratoriums</a>): Source-linked proceedings, filings, and moratorium actions distinguishing active measures from proposals.</li>
+<li><strong>Power Atlas</strong> (<a href="https://odcmatrix.com/power/nuclear-btm" target="_blank" rel="noopener noreferrer">odcmatrix.com/power/nuclear-btm</a>): Behind-the-meter and nuclear power siting analysis grounded in zonal market data.</li>
+<li><strong>Legal &amp; Civic Worksheets</strong> (Wave 7): Community covenants (<a href="https://odcmatrix.com/legal/covenants" target="_blank" rel="noopener noreferrer">odcmatrix.com/legal/covenants</a>) and global compliance reporting worksheets (<a href="https://odcmatrix.com/legal/global-compliance" target="_blank" rel="noopener noreferrer">odcmatrix.com/legal/global-compliance</a>).</li>
+<li><strong>Orbital Radar Archive</strong> (Wave 8): Sentinel-1 radar archive views (<a href="https://odcmatrix.com/orbital/sentinel" target="_blank" rel="noopener noreferrer">odcmatrix.com/orbital/sentinel</a>) complementing optical time-lapses.</li>
+<li><strong>Data Tools &amp; Read-Only MCP</strong> (<a href="https://odcmatrix.com/developers/mcp" target="_blank" rel="noopener noreferrer">odcmatrix.com/developers/mcp</a>): A structured, read-only Model Context Protocol interface and local evidence exports for external tools and researchers.</li>
+</ul>
+
+<h2>Public Employer Job Board and Wave 9 Evidence Forum <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/ef3ba97" target="_blank" rel="noopener noreferrer">ef3ba97</a> connected the Careers section to a searchable public employer job board at <a href="https://odcmatrix.com/jobs/" target="_blank" rel="noopener noreferrer">odcmatrix.com/jobs/</a> (later enriched with illustrated career paths and eight infrastructure disciplines in commits <a href="https://github.com/jcali0351/onlydatacenters/commit/b9fa90a" target="_blank" rel="noopener noreferrer">b9fa90a</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/c432269" target="_blank" rel="noopener noreferrer">c432269</a>), directing applicants straight to employer listings.</p>
+
+<p>Finally, Wave 9 (<a href="https://github.com/jcali0351/onlydatacenters/commit/466dd7e" target="_blank" rel="noopener noreferrer">466dd7e</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/9164777" target="_blank" rel="noopener noreferrer">9164777</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/5a9900d" target="_blank" rel="noopener noreferrer">5a9900d</a>) launched the <strong>Evidence Forum</strong> at <a href="https://odcmatrix.com/forum" target="_blank" rel="noopener noreferrer">odcmatrix.com/forum</a>—a moderated technical discussion space organized into Field Intel, Grid &amp; Silicon, Law &amp; Civic, and Careers &amp; Trades channels, protected by passkey authentication, full keyboard accessibility, and printable topic transcripts.</p>
+
+<h2>Engineering Rigor: Isolated Seeds, CSP Verification, and Provenance <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Shipping seven waves in one morning required strict engineering hygiene. As documented in <code>intelligence/wave3/README.md</code> and <code>intelligence/wave5/README.md</code>, every wave was built as a modular, read-only router with deterministic seed scripts (<code>seed_wave3.py</code>, <code>wave5.seed</code>) verified against isolated database copies before touching production. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/89227cf" target="_blank" rel="noopener noreferrer">89227cf</a> specifically validated Wave 4's rendered outputs under the live site's strict Content Security Policy so no inline script violations or broken charts could slip into production.</p>
+
+<p>That same rigor governs how ODC Matrix presents public policy and power data. On <a href="https://odcmatrix.com/policy/moratoriums" target="_blank" rel="noopener noreferrer">odcmatrix.com/policy/moratoriums</a>, proposals are filtered separately from measures currently in force, and every record cites its underlying docket, filing, or municipal action. On <a href="https://odcmatrix.com/live/grid" target="_blank" rel="noopener noreferrer">odcmatrix.com/live/grid</a>, cached EIA-930 readings display exact UTC timestamps alongside automatic-polling status so analysts never mistake a snapshot for an unverified real-time feed.</p>
+
+<h2>Open Interfaces for Humans and External Tools <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Waves 5 and 9 expanded how two very different audiences interact with ODC Matrix. For developers and researchers building external workflows, <a href="https://odcmatrix.com/developers/mcp" target="_blank" rel="noopener noreferrer">odcmatrix.com/developers/mcp</a> exposes a clean, read-only Model Context Protocol surface and local evidence exports—allowing structured queries against ODC Matrix's verified datasets without scraping HTML.</p>
+
+<p>For domain practitioners—electrical engineers, site-selection planners, cooling technicians, and local residents—the <strong>Evidence Forum</strong> (<a href="https://odcmatrix.com/forum" target="_blank" rel="noopener noreferrer">odcmatrix.com/forum</a>) provides a focused, low-noise alternative to generic social threads. Passkey enrollment replaces password friction, submissions are reviewed prior to publication to keep discussions grounded in real sources, and printable thread layouts make technical Q&amp;A easy to archive for permitting or engineering meetings.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Multi-panel feature showcasing the live Grid Pulse regional load cards (<code>live-grid.png</code>), the Evidence Forum topic index (<code>forum.png</code>), and the Data Center Jobs portal (<code>jobs.png</code>).</li>
+<li><strong>Palette &amp; Style</strong>: High-contrast Midnight navy cards with luminous electric-blue sparklines and stacked fuel-mix bars.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #04 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../03-odc-matrix-rebrand-and-midnight-design-system/post.html">&larr; 03. Becoming ODC Matrix: The Midnight Design System and 3D Campus Studio</a></div>
+      <div><a href="../05-waves-10-to-15-conduit-convoy-circuit-and-rack-studio/post.html">05. Conduit, CONVOY, Circuit, and Rack Studio: From Factory Floor to 48U Rack &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

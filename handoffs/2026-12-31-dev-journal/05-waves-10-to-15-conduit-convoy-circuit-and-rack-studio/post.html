@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conduit, CONVOY, Circuit &amp; Rack Studio | ODC Matrix</title>
+  <meta name="description" content="Waves 10–15 of ODC Matrix: 65 technical SVG schematics, 56 vendors, 188 manufacturing plants in CONVOY, 3D Circuit yard, and 42U/48U Rack Studio.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 05 of 09</div>
+    <h1>Conduit, CONVOY, Circuit, and Rack Studio: From Factory Floor to 48U Rack</h1>
+    <p class="lead">Waves 10 through 15 unified navigation under Conduit, added 65 original technical schematics, mapped 188 equipment manufacturing plants in CONVOY, and launched 3D Circuit and 42U/48U Rack Studio.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-30</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-19</span>
+      <span><strong>Status:</strong> DEPLOYED</span>
+      <span><strong>Slug:</strong> <code>devjournal-05-conduit-convoy-circuit-and-rack-studio</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/rack-studio.png" alt="ODC Matrix 3D Rack Studio" loading="lazy">
+  <figcaption>Rack Studio on odcmatrix.com/studio/rack.html showing an interactive 42U Training Cluster with 10.2 kW accelerator node inspection and thermal/power limits.</figcaption>
+</figure>
+<figure>
+  <img src="images/manufacturing.png" alt="ODC Matrix CONVOY Manufacturing Atlas" loading="lazy">
+  <figcaption>CONVOY Manufacturing Atlas on odcmatrix.com/manufacturing.html mapping 188 equipment plants across 32 countries with great-circle supply scenarios.</figcaption>
+</figure>
+<figure>
+  <img src="images/circuit.png" alt="ODC Matrix Circuit 3D campus builder" loading="lazy">
+  <figcaption>Circuit interactive 3D campus builder on odcmatrix.com/studio/circuit.html tracing power from generation station to GPU rack.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>If Waves 3 through 9 connected ODC Matrix to the electrical grid and public policy, Waves 10 through 15 zoomed all the way down to the physical hardware—and all the way out to the factories that build it. Across a single marathon day on December 30, 2026, six coordinated release waves delivered unified navigation, original engineering drawings, global supply-chain mapping, and two flagship interactive 3D design studios.</p>
+
+<h2>Wave 10 Conduit &amp; Wave 12 Kinetic: Unified Navigation and 65 Original Schematics <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/d7a7e7f" target="_blank" rel="noopener noreferrer">d7a7e7f</a> launched <strong>Conduit</strong>, unifying site navigation across five top-level pillars—Atlas, Foundry, Simulators, Charter, and Studio &amp; Field—while introducing silent orbit equipment films (<a href="https://github.com/jcali0351/onlydatacenters/commit/d1e0f2a" target="_blank" rel="noopener noreferrer">d1e0f2a</a>) and flush-left page alignment across every template (<a href="https://github.com/jcali0351/onlydatacenters/commit/57a96c1" target="_blank" rel="noopener noreferrer">57a96c1</a>).</p>
+
+<p>To replace generic placeholder diagrams, three consecutive illustration batches (<a href="https://github.com/jcali0351/onlydatacenters/commit/fe80098" target="_blank" rel="noopener noreferrer">fe80098</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/974c599" target="_blank" rel="noopener noreferrer">974c599</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/a8da05f" target="_blank" rel="noopener noreferrer">a8da05f</a>, consolidated in <a href="https://github.com/jcali0351/onlydatacenters/commit/6fa52cb" target="_blank" rel="noopener noreferrer">6fa52cb</a>) delivered <strong>65 original technical SVG drawings</strong> spanning cooling loops, switchgear, optical networks, storage, grid studies, and chip cross-sections, powering 48 illustrated entries on <a href="https://odcmatrix.com/glossary.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/glossary.html</a> (<a href="https://github.com/jcali0351/onlydatacenters/commit/889b023" target="_blank" rel="noopener noreferrer">889b023</a>). Wave 12 <strong>Kinetic</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/8c62c5f" target="_blank" rel="noopener noreferrer">8c62c5f</a>, verified in <a href="https://github.com/jcali0351/onlydatacenters/commit/a5dc8b9" target="_blank" rel="noopener noreferrer">a5dc8b9</a>) animated those diagrams and navigation panels with explicit <code>Motion: On/Off</code> and <code>reduced-motion</code> accessibility controls.</p>
+
+<h2>Wave 11 Foundry &amp; Wave 13 CONVOY: Vendors, Hardware, and 188 Manufacturing Plants <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Wave 11 <strong>Foundry</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/86257df" target="_blank" rel="noopener noreferrer">86257df</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/d41c875" target="_blank" rel="noopener noreferrer">d41c875</a>) seeded the hardware intelligence layer with <strong>56 equipment vendors</strong> and <strong>90 balance-of-plant products</strong> alongside open rack, UPS, and server parts—live across <a href="https://odcmatrix.com/tech/vendors" target="_blank" rel="noopener noreferrer">odcmatrix.com/tech/vendors</a>, <a href="https://odcmatrix.com/tech/catalog" target="_blank" rel="noopener noreferrer">odcmatrix.com/tech/catalog</a>, <a href="https://odcmatrix.com/tech/hardware" target="_blank" rel="noopener noreferrer">odcmatrix.com/tech/hardware</a>, and <a href="https://odcmatrix.com/tools/bom-studio" target="_blank" rel="noopener noreferrer">odcmatrix.com/tools/bom-studio</a>.</p>
+
+<p>Wave 13 <strong>CONVOY</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/e4e5dca" target="_blank" rel="noopener noreferrer">e4e5dca</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/7d878de" target="_blank" rel="noopener noreferrer">7d878de</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/8075993" target="_blank" rel="noopener noreferrer">8075993</a>) turned that vendor index into a global supply-chain atlas at <a href="https://odcmatrix.com/manufacturing.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/manufacturing.html</a>. CONVOY maps <strong>188 sourced manufacturing plants</strong> across <strong>42 manufacturers</strong> and <strong>32 countries</strong>, complete with provenance checks, regional-uncertainty flags, and great-circle distance scenarios comparing factories directly against catalogued data centers.</p>
+
+<h2>Wave 14 Circuit &amp; Wave 15 Rack Studio: Interactive 3D From Yard to 48U Cabinet <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Two flagship 3D engineering applications closed out the wave sequence:</p>
+
+<ul>
+<li><strong>Circuit</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/9a1a42d" target="_blank" rel="noopener noreferrer">9a1a42d</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/c350dfb" target="_blank" rel="noopener noreferrer">c350dfb</a>): Live at <a href="https://odcmatrix.com/studio/circuit.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/circuit.html</a>, guiding visitors step by step from Power Station through Substation, UPS, Data Hall, and GPU with interactive 3D equipment cutaways, PUE and supply-margin telemetry, and three capacity labs.</li>
+<li><strong>Rack Studio</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/0e928b0" target="_blank" rel="noopener noreferrer">0e928b0</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/e143bda" target="_blank" rel="noopener noreferrer">e143bda</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/bd04c88" target="_blank" rel="noopener noreferrer">bd04c88</a>): Live at <a href="https://odcmatrix.com/studio/rack.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/rack.html</a>, allowing users to drag-and-drop accelerator nodes, CPU servers, NVMe arrays, switches, CDUs, and battery shelves into interactive <strong>42U and 48U 3D cabinets</strong>, inspect nine exploded assemblies, replay thermal and power paths across five operating scenarios, and export shareable project links directly into the <strong>Engineering Brief</strong> (<a href="https://odcmatrix.com/engineering.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/engineering.html</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/fa5e2bc" target="_blank" rel="noopener noreferrer">fa5e2bc</a>) and <strong>Engineering Decision Lab</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/195e587" target="_blank" rel="noopener noreferrer">195e587</a>).</li>
+</ul>
+
+<h2>Closing the Loop Between Hardware Specs, Supply Chains, and 3D Design <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Waves 10 through 15 transformed ODC Matrix from a collection of standalone tools into an interconnected engineering workspace. A visitor inspecting a liquid-cooled accelerator node or switchgear assembly in the <strong>Component Catalog</strong> (<a href="https://odcmatrix.com/tech/catalog" target="_blank" rel="noopener noreferrer">odcmatrix.com/tech/catalog</a>) or <strong>Hardware Index</strong> (<a href="https://odcmatrix.com/tech/hardware" target="_blank" rel="noopener noreferrer">odcmatrix.com/tech/hardware</a>) can jump directly to the <strong>Vendor Directory</strong> (<a href="https://odcmatrix.com/tech/vendors" target="_blank" rel="noopener noreferrer">odcmatrix.com/tech/vendors</a>), trace where balance-of-plant cooling or power equipment is fabricated on the <strong>CONVOY Manufacturing Atlas</strong> (<a href="https://odcmatrix.com/manufacturing.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/manufacturing.html</a>), and then model that exact hardware footprint inside <strong>Rack Studio</strong> (<a href="https://odcmatrix.com/studio/rack.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/rack.html</a>).</p>
+
+<p>Inside Rack Studio, every cabinet is governed by physical constraints—rack units (42U or 48U), peak electrical draw in kW, cooling capacity, and equipment mass in kilograms. The live <em>Training cluster</em> preset, for example, populates 40 of 42U at 29.02 kW of a 40 kW power envelope and 53 kW cooling envelope, flagging immediately whether the configuration remains within modeled limits. Switching between 3D, Front, Rear, Side, 2D, Heat, and Power views—or opening any of the nine exploded hardware assemblies—gives engineers and students instant X-ray clarity into modern high-density cabinets.</p>
+
+<h2>Local-First Sharing and Accessibility at Scale <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Every workflow across Waves 10–15 was engineered for zero-friction sharing and inclusive access. Commits <a href="https://github.com/jcali0351/onlydatacenters/commit/b3f0dc4" target="_blank" rel="noopener noreferrer">b3f0dc4</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/85f3181" target="_blank" rel="noopener noreferrer">85f3181</a> let users preview and apply local Rack Studio shares inside the <strong>Engineering Brief</strong> (<a href="https://odcmatrix.com/engineering.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/engineering.html</a>) and compare them directly against Campus Builder snapshots, while <a href="https://github.com/jcali0351/onlydatacenters/commit/4df1cc8" target="_blank" rel="noopener noreferrer">4df1cc8</a> enabled sharing reproducible rack studies into moderated forum drafts. Meanwhile, Wave 12 Kinetic's independent accessibility harness (<a href="https://github.com/jcali0351/onlydatacenters/commit/a5dc8b9" target="_blank" rel="noopener noreferrer">a5dc8b9</a>) verified that animated schematics, silent hero films, and interactive site-map symbols (<a href="https://github.com/jcali0351/onlydatacenters/commit/38e7555" target="_blank" rel="noopener noreferrer">38e7555</a>) degrade cleanly whenever a visitor turns motion off.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Flagship engineering showcase led by the 3D 42U Training Cluster in Rack Studio (<code>rack-studio.png</code>), paired with the CONVOY global manufacturing globe (<code>manufacturing.png</code>) and Circuit power-path stage (<code>circuit.png</code>).</li>
+<li><strong>Palette &amp; Style</strong>: High-precision CAD-inspired navy and electric-blue 3D viewport with crisp capacity bars and great-circle arcs.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #05 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../04-waves-3-to-9-engineering-intelligence-and-forum/post.html">&larr; 04. Waves 3 Through 9: Engineering Intelligence, Live Grid Pulse, and the Evidence Forum</a></div>
+      <div><a href="../06-total-demolition-genesis-game-001-to-015/post.html">06. Total Demolition: Building a 3D Destructible Data-Center Town in Three.js &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

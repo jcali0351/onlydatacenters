@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Total Demolition Genesis (GAME-001 to 015) | ODC Matrix</title>
+  <meta name="description" content="How ODC Matrix built Total Demolition in Three.js: destructible Cedar Valley, drivable dozer, freight trains, articulated robots, and GAME-001 to GAME-015.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 06 of 09</div>
+    <h1>Total Demolition: Building a 3D Destructible Data-Center Town in Three.js</h1>
+    <p class="lead">Between December 30 and 31, Total Demolition evolved from an initial Three.js destructible town prototype into a full 3D urban sandbox with exploding vehicles, motion-captured crowds, freight trains, and articulated robots.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-30</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-22</span>
+      <span><strong>Status:</strong> DEPLOYED (superseded by live GAME-021 baseline)</span>
+      <span><strong>Slug:</strong> <code>devjournal-06-total-demolition-genesis-game-001-to-015</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/rampage.png" alt="Total Demolition title screen and 3D Cedar Valley town" loading="lazy">
+  <figcaption>Total Demolition live on odcmatrix.com/studio/rampage.html with the 3D Cedar Valley townscape rendered behind the mode selector.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>Most technical reference sites stop at charts and forms. ODC Matrix took a bolder bet: alongside precision engineering labs like Rack Studio and Circuit, what if visitors could step directly into a browser-based 3D town, build and defend a data center, or drive a bulldozer through every block? On December 30, 2026, <strong>Total Demolition</strong> (<code>cms/rampage/</code>, live at <a href="https://odcmatrix.com/studio/rampage.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/rampage.html</a>) was born—running natively in the browser on Three.js ES modules with zero plugins required.</p>
+
+<h2>First Commit: Cedar Valley, the Dozer, and Security Mode <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/1876e81" target="_blank" rel="noopener noreferrer">1876e81</a> shipped the first playable foundation: a destructible 3D town, a drivable bulldozer, and a first-person Security mode. Eleven minutes later, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/b876970" target="_blank" rel="noopener noreferrer">b876970</a> added an armored tank with a detachable turret. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/7dc2709" target="_blank" rel="noopener noreferrer">7dc2709</a> (<strong>GAME-001</strong>) wired the game seamlessly into the Studio navigation transition so players could jump straight from engineering labs into Cedar Valley.</p>
+
+<p>From there, fifteen numbered engineering milestones—<strong>GAME-001 through GAME-015</strong>—transformed the prototype into a living, high-framerate 3D world:</p>
+
+<h2>Living Streets, Physics, and Townspeople (GAME-002 to GAME-004) <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<ul>
+<li><strong>GAME-002</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/55c32a5" target="_blank" rel="noopener noreferrer">55c32a5</a>): Upgraded Cedar Valley with damage-linked 3D architecture and a responsive instrument HUD that scales cleanly across desktop and narrower viewports.</li>
+<li><strong>GAME-003</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/6a6ab17" target="_blank" rel="noopener noreferrer">6a6ab17</a>): Made vehicles reactive—cars now explode, flip, and burn when rammed by the dozer, shot, or caught inside a blast radius.</li>
+<li><strong>GAME-004</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/ee44d51" target="_blank" rel="noopener noreferrer">ee44d51</a>): Replaced static capsules with rigged skeletal townspeople driven by motion-captured walk, run, fall, and get-up cycles, while matching raider stride cadence to movement speed.</li>
+</ul>
+
+<h2>World Detail and Frame-Rate Engineering (GAME-005 to GAME-011) <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Visual ambition in a browser WebGL engine only works if frame times stay smooth. Commits GAME-005 through GAME-011 alternated between richer environmental storytelling and strict rendering optimization:</p>
+
+<ul>
+<li><strong>Skyline &amp; Freight Train</strong> (<strong>GAME-005</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/77abacc" target="_blank" rel="noopener noreferrer">77abacc</a>, <strong>GAME-008</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/4d352bf" target="_blank" rel="noopener noreferrer">4d352bf</a>, <strong>GAME-010</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/75270cd" target="_blank" rel="noopener noreferrer">75270cd</a>): Added a distant downtown skyline, parked graffiti vans and dump trucks, and a passing freight train complete with locomotive, boxcars, tank car, and caboose, paired with crisper vehicle shading.</li>
+<li><strong>Five Street Tree Species</strong> (<strong>GAME-006</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/ded50c4" target="_blank" rel="noopener noreferrer">ded50c4</a>): Replaced simple foliage with detailed oak, maple, pine, birch, and cherry trees built with trimmed leaf cards.</li>
+<li><strong>Rendering Speed Passes</strong> (<strong>GAME-007</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/7372fe0" target="_blank" rel="noopener noreferrer">7372fe0</a>, <strong>GAME-009</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/07a2b1b" target="_blank" rel="noopener noreferrer">07a2b1b</a>, <strong>GAME-011</strong> <a href="https://github.com/jcali0351/onlydatacenters/commit/5b8d09b" target="_blank" rel="noopener noreferrer">5b8d09b</a>): Implemented strict view-frustum culling, front-to-back wall and foliage sorting, view-bounded shadow casting, late ground/hill drawing to reduce overdraw, and viewpoint-photographed billboards for distant skyline towers.</li>
+</ul>
+
+<h2>Articulated Robots, Boss Rehearsal, and GAME-015 Consolidation <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>In the early hours of December 31, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/a699339" target="_blank" rel="noopener noreferrer">a699339</a> (<strong>GAME-012</strong>) introduced articulated four-legged spider robots and server-rack robots with real walking legs—optimized from high-resolution source meshes documented in <code>cms/rampage/ROBOT-ASSETS.md</code> down to browser-friendly runtime GLB assets. Commits <a href="https://github.com/jcali0351/onlydatacenters/commit/4e8ae5a" target="_blank" rel="noopener noreferrer">4e8ae5a</a> (<strong>GAME-013</strong>) and <a href="https://github.com/jcali0351/onlydatacenters/commit/a87dcf6" target="_blank" rel="noopener noreferrer">a87dcf6</a> (<strong>GAME-014</strong>) built an isolated boss-fight rehearsal harness for <strong>The Colossus</strong>, testing progression and impact cues without destabilizing the main game.</p>
+
+<p>At 09:57 on December 31, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/f3e646a" target="_blank" rel="noopener noreferrer">f3e646a</a> (<strong>GAME-015</strong>) consolidated GAME-005 through GAME-014 together with exploding cars and skeletal townspeople into a single unified release—setting the stage for the RPG and open-world leap that followed hours later.</p>
+
+<h2>Modular WebGL Architecture Without a Heavy Engine <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Rather than shipping a bloated multi-hundred-megabyte game engine bundle, Total Demolition was architected directly on Three.js ES modules (<code>vendor/three.module.min.js</code> and <code>GLTFLoader</code>) inside <code>cms/rampage/</code>. Separating the runtime into focused ES modules—handling terrain and landmarks, vehicles, articulated cast loading, destructible geometry, rubble, and HUD state—allowed the development team to land fifteen rapid milestones in under 24 hours without breaking the live browser experience.</p>
+
+<p>Every asset class carries its own public provenance and optimization record in the repository: <code>TOWN-ASSETS.md</code>, <code>VEHICLE-ASSETS.md</code>, <code>TREE-ASSETS.md</code>, <code>SCENERY-ASSETS.md</code>, <code>WEAPON-ASSETS.md</code>, and <code>ROBOT-ASSETS.md</code>. High-poly source models—such as the 3.2-million-triangle four-legged spider robot and 3.38-million-triangle server-rack robot documented in <code>ROBOT-ASSETS.md</code>—were decimated, baked, split into articulated limbs, and packed via dedicated scripts (<code>tools/robot_bake.py</code>, <code>tools/robot_limbs.py</code>, <code>tools/robot_pack.mjs</code>, <code>tools/vehicle_pack.mjs</code>, <code>tools/tree_pack.mjs</code>) so they stream cleanly over standard web connections.</p>
+
+<h2>Why Performance Passes Mattered as Much as New Content <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Browser 3D games live or die on frame pacing. By interleaving feature drops (GAME-005 skyline, GAME-006 trees, GAME-008/010 freight train) with dedicated speed-only commits (GAME-007 frustum culling, GAME-009 nearest-first draw ordering and tight shadow frustums, GAME-011 distant skyline billboards and late ground rendering), Cedar Valley grew dramatically richer while staying playable on ordinary laptops. That discipline paid off immediately when GAME-015 consolidated all fifteen milestones—giving the team the frame-time headroom needed to quadruple the map size and add full RPG systems later that same day.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Live 1440×900 capture of Total Demolition (<code>rampage.png</code>) highlighting the bold <code>TOTAL DEMOLITION</code> masthead, five playable modes (Campaign, Demolition Day, Security, Free roam, The Colossus), and the rendered 3D Cedar Valley neighborhood behind the overlay.</li>
+<li><strong>Palette &amp; Style</strong>: Midnight navy modal cards, industrial amber/electric-blue accents, and dusk-lit 3D streets.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #06 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../05-waves-10-to-15-conduit-convoy-circuit-and-rack-studio/post.html">&larr; 05. Conduit, CONVOY, Circuit, and Rack Studio: From Factory Floor to 48U Rack</a></div>
+      <div><a href="../07-journal-resource-hubs-and-editorial-platform/post.html">07. Expanding the Knowledge Graph: ODC Matrix Journal, Chip Gallery, and Six Resource Hubs &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ODC Matrix Rebrand &amp; Midnight Design System | ODC Matrix</title>
+  <meta name="description" content="How Only Data Centers evolved into ODC Matrix on odcmatrix.com with the dark-navy Midnight theme, looping hall films, Campus Studio, and Engineer Mode.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 03 of 09</div>
+    <h1>Becoming ODC Matrix: The Midnight Design System and 3D Campus Studio</h1>
+    <p class="lead">December 29 marked the identity leap to ODC Matrix: a dark-navy Midnight design system, vector rack mark, looping homepage films, Campus Studio, and Engineer Mode for 3D hall design.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-29</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-12</span>
+      <span><strong>Status:</strong> DEPLOYED</span>
+      <span><strong>Slug:</strong> <code>devjournal-03-odc-matrix-rebrand-and-midnight</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/studio-index.png" alt="ODC Matrix Data Center Studio hub" loading="lazy">
+  <figcaption>ODC Matrix Studio &amp; Field hub on odcmatrix.com/studio/ unifying Rack Studio, Engineer Mode, Circuit, and Arcade experiences.</figcaption>
+</figure>
+<figure>
+  <img src="images/studio-engineer.png" alt="ODC Matrix Engineer Mode 3D hall studio" loading="lazy">
+  <figcaption>Engineer Mode Hall Design Studio on odcmatrix.com/studio/engineer.html modeling 48 racks, busways, water loops, and N-1 failure scenarios.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>By late December, the platform had outgrown the scope of a simple directory. It housed a global facility atlas, satellite time-lapses, power and thermal simulators, SEC capital-spending profiles, and an expanding 3D engineering environment. On December 29, 2026, the project underwent its defining identity and architectural transformation: becoming <strong>ODC Matrix</strong> on <a href="https://odcmatrix.com/" target="_blank" rel="noopener noreferrer">odcmatrix.com</a>.</p>
+
+<h2>The Midnight Design System and Vector Identity <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/cb82090" target="_blank" rel="noopener noreferrer">cb82090</a> introduced the ODC Matrix brand identity—pairing a geometric folded-M server-rack mark with a dark-navy header, steel framing, and electric-blue accent controls. Hours later, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/de335fa" target="_blank" rel="noopener noreferrer">de335fa</a> established the standalone <strong>Midnight</strong> presentation layer (<code>cms/midnight/</code>), featuring a silent three-chapter data hall tour film with automatic static fallbacks for visitors who enable reduced motion or data-saver preferences.</p>
+
+<p>Subsequent polish commits—<a href="https://github.com/jcali0351/onlydatacenters/commit/74aa6cf" target="_blank" rel="noopener noreferrer">74aa6cf</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/21dbdb3" target="_blank" rel="noopener noreferrer">21dbdb3</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/5c32d8d" target="_blank" rel="noopener noreferrer">5c32d8d</a>, and <a href="https://github.com/jcali0351/onlydatacenters/commit/672ce0e" target="_blank" rel="noopener noreferrer">672ce0e</a>—aligned every hero headline, figure band, globe readout, and footer flush with the logo's left rail, updated all 14 language dictionaries and XML sitemaps to <code>odcmatrix.com</code>, and rolled out looping motion cards on the homepage. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/34917db" target="_blank" rel="noopener noreferrer">34917db</a> converted the legacy Sources page into a full Credits page documenting data, news, font, and software attributions.</p>
+
+<h2>Campus Studio, Play Engineer, and the Gigawatt Cutaway <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>On the same day, the 3D builder evolved from a single parameterized preview into a full interactive studio suite:</p>
+
+<ul>
+<li><strong>Campus Studio &amp; Saved Hall Layouts</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/b762e0e" target="_blank" rel="noopener noreferrer">b762e0e</a>): Added local layout persistence, guided lessons, and side-by-side scenario comparisons directly inside the 3D viewport.</li>
+<li><strong>Play Engineer &amp; 3D Workbench</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/e0c8a74" target="_blank" rel="noopener noreferrer">e0c8a74</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/7957275" target="_blank" rel="noopener noreferrer">7957275</a>): Launched a 3D training hall with career progression, equipment inspection, live power-path tracing, and structured cabling challenges.</li>
+<li><strong>Four-Wing Gigawatt Campus</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/5411397" target="_blank" rel="noopener noreferrer">5411397</a>): Expanded the campus renderer to a four-wing gigawatt layout complete with an interactive rack cutaway, power-failure drill, and cinematic district lighting.</li>
+<li><strong>Engineer Mode</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/cc0432c" target="_blank" rel="noopener noreferrer">cc0432c</a>): Shipped the dedicated Hall Design Studio at <a href="https://odcmatrix.com/studio/engineer.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/engineer.html</a>, where users configure rack rows, peak kW per rack, busway and water-loop overlays, and N-1 UPS or cooling capacity tests, then export reproducible classroom or engineering studies.</li>
+</ul>
+
+<h2>Unifying Studio and Arcade Entry Points <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>All 3D design labs and interactive modes were unified under <a href="https://odcmatrix.com/studio/" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/</a>, giving visitors a clear choice between engineering precision (<a href="https://odcmatrix.com/studio/engineer.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/engineer.html</a>) and interactive gameplay (<a href="https://odcmatrix.com/studio/arcade.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/arcade.html</a>). Together, the Midnight theme and Studio architecture set the visual grammar—deep navy surfaces, luminous cyan telemetry, and zero-clutter engineering controls—that defines ODC Matrix today.</p>
+
+<h2>Designing Midnight for High-Density Engineering Screens <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Rebranding to ODC Matrix was not a cosmetic dark-mode toggle—it was a ground-up redesign for engineering legibility. High-density tables, 3D WebGL stages, thermal overlays, and live telemetry cards suffer under glare-heavy white backgrounds. The Midnight presentation layer (<code>cms/midnight/</code>, introduced in <a href="https://github.com/jcali0351/onlydatacenters/commit/de335fa" target="_blank" rel="noopener noreferrer">de335fa</a> and refined in <a href="https://github.com/jcali0351/onlydatacenters/commit/74aa6cf" target="_blank" rel="noopener noreferrer">74aa6cf</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/c685409" target="_blank" rel="noopener noreferrer">c685409</a>) paired deep navy surfaces with crisp cyan and electric-blue accents, ensuring charts, busways, and interactive callouts pop cleanly without visual fatigue.</p>
+
+<p>Motion discipline was built in from the start. The silent 24-second three-chapter data hall tour on the homepage respects <code>prefers-reduced-motion</code> and data-saver headers—starting paused on a sharp still frame with an explicit Play control—while commit <a href="https://github.com/jcali0351/onlydatacenters/commit/42b1ccf" target="_blank" rel="noopener noreferrer">42b1ccf</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/3bf6bed" target="_blank" rel="noopener noreferrer">3bf6bed</a> synchronized homepage figures and typography to the film clock without delaying page interaction.</p>
+
+<h2>Inside Engineer Mode: Reproducible 3D Hall Studies <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>The standout technical deliverable of December 29 was <strong>Engineer Mode</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/cc0432c" target="_blank" rel="noopener noreferrer">cc0432c</a>, live at <a href="https://odcmatrix.com/studio/engineer.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/engineer.html</a>). Rather than treating 3D graphics as decorative eye candy, Engineer Mode binds every rack row, busway, and chilled-water loop to live electrical and thermal calculations. Users adjust rack rows, racks per row, peak kW per rack, and mean IT load ratio, then immediately inspect total populated racks, peak IT load in MW, peak facility load including PUE overhead, and annual energy consumption in GWh.</p>
+
+<p>Built-in <strong>Capacity Test</strong> toggles (<em>Normal</em>, <em>UPS -1</em>, <em>Cooling -1</em>) let students and engineers stress-test redundancy in real time, while local project saving and export tools turn any configured hall into a reproducible classroom or design-review study. Automated Node test suites (<code>tools/campus3d.test.cjs</code>, <code>tools/campus3d.engineer.test.cjs</code>, <code>tools/engineer-mode.test.cjs</code>) guard the underlying calculations so visual upgrades never silently drift the engineering math.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Side-by-side hero featuring the Data Center Studio landing banner (<code>studio-index.png</code>) and the isometric 3D Hall Design Studio (<code>studio-engineer.png</code>) showing 48 populated racks, 1.152 MW peak IT load, and blue busway/water-loop indicators.</li>
+<li><strong>Palette &amp; Style</strong>: Midnight navy (<code>#07111f</code>) with electric-blue (<code>#00c7f6</code>) isometric highlights and clean telemetry cards.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #03 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../02-interactive-tools-simulators-and-global-scale/post.html">&larr; 02. Inside the Facility: Calculators, Airflow Physics, 3D Campuses, and 14 Languages</a></div>
+      <div><a href="../04-waves-3-to-9-engineering-intelligence-and-forum/post.html">04. Waves 3 Through 9: Engineering Intelligence, Live Grid Pulse, and the Evidence Forum &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

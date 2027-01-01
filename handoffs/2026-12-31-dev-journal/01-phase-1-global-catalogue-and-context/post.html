@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building the 3,634-Site Global Catalogue | ODC Matrix</title>
+  <meta name="description" content="How ODC Matrix launched its open data center catalogue: 3,634 mapped facilities, 101 AI campuses, grid context, satellite time-lapses, and SEC capex.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 01 of 09</div>
+    <h1>From Zero to 3,634 Facilities: Building the ODC Matrix Global Catalogue</h1>
+    <p class="lead">Phase 1 established the public foundation of ODC Matrix: 3,634 mapped data centers, 101 AI campuses, local grid and water context, Sentinel-2 satellite time-lapses, and static indexable pages.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-13</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-05</span>
+      <span><strong>Status:</strong> DEPLOYED</span>
+      <span><strong>Slug:</strong> <code>devjournal-01-global-catalogue-and-context</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/home.png" alt="ODC Matrix homepage data hall corridor" loading="lazy">
+  <figcaption>ODC Matrix homepage on odcmatrix.com showcasing the dark-navy visual architecture and primary navigation.</figcaption>
+</figure>
+<figure>
+  <img src="images/directory.png" alt="ODC Matrix global data center directory" loading="lazy">
+  <figcaption>Global Data Center Directory indexing 3,634 facilities across 119 countries with live status and company filters.</figcaption>
+</figure>
+<figure>
+  <img src="images/ai-hub.png" alt="ODC Matrix AI Hub page" loading="lazy">
+  <figcaption>The AI Hub landing page introducing models, chips, compute ownership, and technical explainers.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>Every serious infrastructure platform begins with a simple, stubborn question: where are the buildings, how much power do they draw, and what sits next door? When development opened on December 13, 2026, the goal behind ODC Matrix—originally launched under the name Only Data Centers—was to replace scattered spreadsheets and paywalled PDFs with one open, verifiable, grid-to-rack intelligence layer.</p>
+
+<h2>The Phase 1 Foundation: 3,634 Sites on One Map <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>The initial repository commit (<a href="https://github.com/jcali0351/onlydatacenters/commit/e5a00f021498048cb5ecb5ab63f6f329eb81bef8" target="_blank" rel="noopener noreferrer">e5a00f0</a>) assembled the core data pipeline from two primary public datasets: OpenStreetMap data center records worldwide and Epoch AI's tracked frontier AI campuses. That first catalogue snapshot indexed <strong>3,634 mapped facilities</strong> across <strong>119 countries</strong>, including <strong>3,081 named sites</strong> and <strong>101 AI campuses</strong> representing <strong>20,985 MW</strong> of current tracked AI power and <strong>53,928 MW</strong> of planned capacity.</p>
+
+<p>Rather than burying those records behind a single client-side table, Phase 1 shipped a complete public surface: the world map (<a href="https://odcmatrix.com/map.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/map.html</a>), the searchable global directory (<a href="https://odcmatrix.com/directory.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/directory.html</a>), individual facility records, AI campus views (<a href="https://odcmatrix.com/ai.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/ai.html</a>), and geographic place hubs. Every record clearly states its provenance—distinguishing volunteer-mapped OpenStreetMap entries from Epoch AI's satellite- and permit-verified AI campuses—and links directly to <a href="https://odcmatrix.com/methodology.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/methodology.html</a>.</p>
+
+<h2>The AI Hub and Plain-Language Technical Reference <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Infrastructure numbers only matter when readers understand the silicon and electrical physics behind them. Minutes after the catalogue landed, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/f203346" target="_blank" rel="noopener noreferrer">f203346</a> launched the AI Hub (<a href="https://odcmatrix.com/ai-hub.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/ai-hub.html</a>), pairing Epoch AI data tables on frontier models, accelerator chips, and compute ownership with eight illustrated explainers and an alphabetical glossary. A follow-up commit (<a href="https://github.com/jcali0351/onlydatacenters/commit/ada8369" target="_blank" rel="noopener noreferrer">ada8369</a>) added the dedicated Methodology page so readers could audit every data join and assumption.</p>
+
+<h2>Site Context: Putting Every Facility on Its Real Grid <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>A dot on a map does not tell a community, utility planner, or engineer why a campus was sited there. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/03066d2" target="_blank" rel="noopener noreferrer">03066d2</a> enriched every facility record with local physical and civic context: the nearest town, nearby high-voltage transmission substations and power plants from OpenStreetMap, regional electricity generation mixes and industrial power prices from EIA and Our World in Data, World Resources Institute Aqueduct 4.0 water-stress indicators, U.S. Census county demographics, and live local weather conditions.</p>
+
+<p>That same day, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/a345598" target="_blank" rel="noopener noreferrer">a345598</a> added two dynamic tracking layers: the quarterly AI campus build pipeline (<a href="https://odcmatrix.com/pipeline.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/pipeline.html</a>), charting megawatts scheduled to come online by quarter, and a daily automated news feed (<a href="https://odcmatrix.com/news.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/news.html</a>) tagged by topic, state, and company using GDELT with Google News fallback.</p>
+
+<h2>From Space, SEC Filings, and Open Data Downloads <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>To make physical construction verifiable from orbit, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/227b3d5" target="_blank" rel="noopener noreferrer">227b3d5</a> launched <strong>From Space</strong> (<a href="https://odcmatrix.com/satellite.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/satellite.html</a>), delivering Sentinel-2 satellite time-lapses for <strong>76 AI campuses</strong> refreshed on a monthly cadence. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/a9523c7" target="_blank" rel="noopener noreferrer">a9523c7</a> connected physical sites to corporate balance sheets on <a href="https://odcmatrix.com/companies.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/companies.html</a>, pulling capital-expenditure figures from SEC filings alongside each operator's campuses and energy partners.</p>
+
+<p>Two structural decisions locked in long-term discoverability and openness. First, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/12ba5ab" target="_blank" rel="noopener noreferrer">12ba5ab</a> introduced <code>tools/build_pages.py</code>, generating real, crawlable HTML pages for every site, country, U.S. state, county, and company instead of relying on hash routes. Second, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/d8e52d0" target="_blank" rel="noopener noreferrer">d8e52d0</a> opened the raw catalogue on <a href="https://odcmatrix.com/data.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/data.html</a> with direct CSV and GeoJSON downloads plus an embeddable map builder, while commit <a href="https://github.com/jcali0351/onlydatacenters/commit/5d32a76" target="_blank" rel="noopener noreferrer">5d32a76</a> brought the interactive World Pulse globe to the homepage.</p>
+
+<h2>Data Pipeline Architecture and Source Discipline <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Behind the public pages lies a reproducible, open-source build pipeline documented directly in the repository's <code>README.md</code>. Raw facility locations are queried globally from OpenStreetMap via QLever (<code>tools/osm_dc.py</code>) and joined against Epoch AI's structured campus and GPU-cluster releases (<code>tools/epoch.py</code>) with Nominatim geocoding cached locally to keep rebuilds deterministic. Administrative boundaries come from public-domain Natural Earth admin-0/admin-1 GeoJSON and U.S. Census 2024 county shapefiles, allowing <code>tools/build_catalog.py</code> to emit compact, static JSON payloads under <code>data/site/</code> (<code>points.json</code>, <code>ai.json</code>, <code>summary.json</code>, and per-country <code>sites/&lt;CC&gt;.json</code>).</p>
+
+<p>Local context follows the same verifiable chain. <code>tools/context_osm.py</code> harvests nearby towns, high-voltage substations, and power plants, while <code>tools/build_context.py</code> merges EIA state generation and industrial electricity tables, Our World in Data energy series, U.S. Census ACS 5-year county tables, and WRI Aqueduct 4.0 water-risk layers. By keeping every join transparent and publishing the full raw catalogue as CSV and GeoJSON on <a href="https://odcmatrix.com/data.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/data.html</a>, ODC Matrix ensures journalists, planners, and engineers can audit every figure back to its upstream public record.</p>
+
+<h2>Visual Identity Foundations and Performance Guardrails <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Even on Day 1, the team iterated rapidly on visual legibility and mobile responsiveness. Commits <a href="https://github.com/jcali0351/onlydatacenters/commit/57e2273" target="_blank" rel="noopener noreferrer">57e2273</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/3e080a2" target="_blank" rel="noopener noreferrer">3e080a2</a>, and <a href="https://github.com/jcali0351/onlydatacenters/commit/05b8613" target="_blank" rel="noopener noreferrer">05b8613</a> standardized the palette around deep navy and electric blue (<code>#0068E8</code> / <code>#38A3FF</code> on dark surfaces), replaced external font dependencies with self-hosted Inter and Source Sans 3 (OFL), and tightened table spacing and filter bars across data-heavy views. Adding 49 freely licensed, individually credited Wikimedia Commons photographs (<a href="https://github.com/jcali0351/onlydatacenters/commit/351624b" target="_blank" rel="noopener noreferrer">351624b</a>) grounded the numbers in real industrial architecture—setting the visual and editorial standard for everything that followed.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Split-frame editorial composition pairing the live ODC Matrix dark-navy server hall hero (<code>home.png</code>) with the live global directory counter bar (<code>directory.png</code>: 3,634 matching sites, 119 countries, 100 AI campuses, 52 under construction).</li>
+<li><strong>Palette &amp; Style</strong>: Deep navy (<code>#07111f</code>) ground with electric-blue (<code>#00c7f6</code>) callout rules and crisp tabular numerals—zero stock clipart.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #01 on <code>/blog.html</code> and social Open Graph card (1200×630 crop).</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../index.html">&larr; Series Index</a></div>
+      <div><a href="../02-interactive-tools-simulators-and-global-scale/post.html">02. Inside the Facility: Calculators, Airflow Physics, 3D Campuses, and 14 Languages &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

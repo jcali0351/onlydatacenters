@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Total Demolition RPG &amp; 4x Map (GAME-016–021) | ODC Matrix</title>
+  <meta name="description" content="How Total Demolition evolved through GAME-016 to GAME-021: 9 weapons, 15 enemy types, full soundscape, levels 1–100 RPG progression, and a 4x larger map.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 08 of 09</div>
+    <h1>Total Demolition Goes Full-Scale: RPG Progression, Full Soundscape, and the 4x Map (GAME-016 to GAME-021)</h1>
+    <p class="lead">GAME-016 through GAME-021 transformed Total Demolition into a full-scale browser 3D RPG: nine weapons, 15 enemy types, full soundscape, levels 1–100 with two talent trees, checkpointed saves, and a 4x larger map with rival data centers and flyable aircraft.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-31</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-29</span>
+      <span><strong>Status:</strong> DEPLOYED (verified live GAME-021 baseline on odcmatrix.com)</span>
+      <span><strong>Slug:</strong> <code>devjournal-08-total-demolition-rpg-and-open-world</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/rampage.png" alt="Total Demolition GAME-021 live release on odcmatrix.com" loading="lazy">
+  <figcaption>Verified live GAME-021 release on odcmatrix.com/studio/rampage.html displaying Character, Saved games, Sound, Volume, and Screen shake controls over Cedar Valley.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>Between 11:31 AM and 5:50 PM on December 31, 2026, <strong>Total Demolition</strong> crossed the line from impressive WebGL arcade prototype to full-featured 3D action-strategy RPG. Six consecutive releases—<strong>GAME-016 through GAME-021</strong>—added an arsenal of nine weapons, fifteen distinct enemy archetypes, a layered procedural and recorded soundscape, levels 1 to 100 character progression with persistent saves, and a map four times the original size. Every milestone covered in this post is <strong>live and verified</strong> on <a href="https://odcmatrix.com/studio/rampage.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/rampage.html</a>.</p>
+
+<h2>Arsenal, Destructible Architecture, and 15 Enemy Types (GAME-016 &amp; GAME-017) <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/2626ad7" target="_blank" rel="noopener noreferrer">2626ad7</a> (<strong>GAME-016</strong>) expanded combat and role identity with <strong>nine weapons</strong> firing travelling projectiles, ragdoll physics, modelled explosions, and an open campaign supporting both <strong>Engineer</strong> and <strong>Security</strong> loadouts. Stage 2 (<a href="https://github.com/jcali0351/onlydatacenters/commit/af6dc52" target="_blank" rel="noopener noreferrer">af6dc52</a>) added optional Blood-on-only combat feedback.</p>
+
+<p><strong>GAME-017</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/11c17f7" target="_blank" rel="noopener noreferrer">11c17f7</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/d55aa30" target="_blank" rel="noopener noreferrer">d55aa30</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/0981082" target="_blank" rel="noopener noreferrer">0981082</a>) pushed environmental interactivity and enemy variety dramatically further: destructible doors, windows, porches, and light poles; modelled generators and security barriers; first-person hands; and <strong>fifteen enemy types</strong> spanning raiders, pyros, federal agents, rioters with varied signs, and spider, riot, and scrap robots.</p>
+
+<h2>Full Soundscape and Gameplay Stability (GAME-018 &amp; GAME-019) <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Sound transforms spatial awareness in a 3D world. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/4de0449" target="_blank" rel="noopener noreferrer">4de0449</a> (<strong>GAME-018</strong>) shipped a full multi-layer soundscape—combining server-hall hum and rack beeps, chiller fans, diesel generators, ambient wind, birds, overhead drones, fire crackle, and footsteps with recorded-source gunshots, explosions, and a master volume slider.</p>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/4589982" target="_blank" rel="noopener noreferrer">4589982</a> (<strong>GAME-019</strong>) focused purely on player feel and stability: resolving building-interior collision snags, eliminating frame hitches on enemy spawns, adding an explicit <strong>Screen shake</strong> toggle, capping burst damage, and giving players a brief recovery window after going down.</p>
+
+<h2>RPG Character Progression and Checkpointed Saves (GAME-020) <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/098dc49" target="_blank" rel="noopener noreferrer">098dc49</a> (<strong>GAME-020</strong>, packaged in <code>releases/ODC-GAME-020-install.zip</code> at <a href="https://github.com/jcali0351/onlydatacenters/commit/1d072e7" target="_blank" rel="noopener noreferrer">1d072e7</a>) introduced full RPG persistence: a <strong>Character</strong> screen, loot drops and inventory management, <strong>levels 1 to 100</strong> with <strong>two talent trees</strong>, persistent battlefield remains, and multi-slot saved games. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/abe3223" target="_blank" rel="noopener noreferrer">abe3223</a> hardened save reliability by checkpointing site state and character state together while preserving backward compatibility with v1 saves and validating restores before loading.</p>
+
+<h2>The Live GAME-021 Baseline: 4x Map, Rival Campuses, and Aircraft <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Just over an hour later, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/3007e09" target="_blank" rel="noopener noreferrer">3007e09</a> (<strong>GAME-021</strong>, live package <code>releases/ODC-GAME-021-install.zip</code> at <a href="https://github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34" target="_blank" rel="noopener noreferrer">c941ef9</a>) delivered the verified production baseline currently running on <code>odcmatrix.com</code>:</p>
+
+<ul>
+<li><strong>First- and third-person hero play</strong> with branded tablet UI and lit ODC Matrix signage (<a href="https://github.com/jcali0351/onlydatacenters/commit/b9f5add" target="_blank" rel="noopener noreferrer">b9f5add</a>).</li>
+<li><strong>Four times the playable map area</strong> with rival data centers competing in the race to AGI.</li>
+<li><strong>Opening doors, persistent rubble, cars, armored vehicles, flyable helicopters, and jet strikes</strong>.</li>
+<li><strong>Verified opt-in welcome audio</strong> finalized in commit <a href="https://github.com/jcali0351/onlydatacenters/commit/8ccddeb79e040346c04c32d6fc75794d54450a63" target="_blank" rel="noopener noreferrer">8ccddeb</a>.</li>
+</ul>
+
+<p>With GAME-021 live and stable, every subsequent game feature is staged cleanly in versioned release packs or isolated branches—never pushed blindly to production.</p>
+
+<h2>Versioned Release Packs and Rollback Discipline <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>As Total Demolition's scope exploded from a single-street demo to a 4x open-world RPG, deployment safety became paramount. Starting with <strong>GAME-020</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/1d072e7" target="_blank" rel="noopener noreferrer">1d072e7</a>) and <strong>GAME-021</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34" target="_blank" rel="noopener noreferrer">c941ef9</a>), every live game update shipped as an immutable, self-contained archive under <code>releases/</code> (<code>ODC-GAME-020-install.zip</code> and <code>ODC-GAME-021-install.zip</code>). Each archive contains only the delta files for <code>odcmatrix.com</code>, a <code>SHA256SUMS.txt</code> manifest for cryptographic integrity checks, and an explicit <code>INSTALL.md</code> documenting pre-flight checks, backup steps, and rollback procedures.</p>
+
+<p>That same discipline applied to player data. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/abe3223" target="_blank" rel="noopener noreferrer">abe3223</a> unified site-building checkpoints and RPG character progression into a single validated save schema while explicitly preserving backward compatibility with v1 saves—so players upgrading from earlier builds never lose their campus or character levels.</p>
+
+<h2>Five Distinct Modes, One Cohesive Sandbox <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>On the live GAME-021 build at <a href="https://odcmatrix.com/studio/rampage.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/rampage.html</a>, players choose from five modes tailored to different playstyles: <strong>Campaign</strong> (build and operate a data center while fending off raids), <strong>Demolition Day</strong> (three minutes in the bulldozer), <strong>Security</strong> (first-person on-foot defense against raiders, drones, and robots), <strong>Free roam</strong> (unrestricted exploration with cars, armored vehicles, helicopters, and jet strikes), and <strong>The Colossus</strong> (boss encounter against the giant spider robot and its swarm with loot, levels, and Sky Surge). Backing every mode with the GAME-018 spatial soundscape, GAME-019 stability controls, and GAME-020 talent trees turned Total Demolition into a flagship showcase of what modern browser WebGL can deliver.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Live 1440×900 capture of Total Demolition GAME-021 (<code>rampage.png</code>) highlighting the live Character and Saved Games buttons, Sound/Volume/Screen shake controls, and all five gameplay modes over the expanded Cedar Valley map.</li>
+<li><strong>Palette &amp; Style</strong>: Deep navy HUD over atmospheric 3D dusk lighting with warm gold and cyan indicators.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #08 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../07-journal-resource-hubs-and-editorial-platform/post.html">&larr; 07. Expanding the Knowledge Graph: ODC Matrix Journal, Chip Gallery, and Six Resource Hubs</a></div>
+      <div><a href="../09-whats-next-game-022-rendering-and-2027-roadmap/post.html">09. What’s Next for ODC Matrix: Controller Support, Campaign Chapters, Visual Upgrades, and the 2027 Roadmap &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

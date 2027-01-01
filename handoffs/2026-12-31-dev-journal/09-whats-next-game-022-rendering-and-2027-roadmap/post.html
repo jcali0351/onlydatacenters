@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What’s Next: GAME-022 &amp; 2027 Roadmap | ODC Matrix</title>
+  <meta name="description" content="Transparent look at ODC Matrix's 2027 roadmap: staged GAME-022A/B previews, active visual and UX branches, and planned campaign and art pipelines.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 09 of 09</div>
+    <h1>What’s Next for ODC Matrix: Controller Support, Campaign Chapters, Visual Upgrades, and the 2027 Roadmap</h1>
+    <p class="lead">A transparent breakdown of what is staged for release (GAME-022A controllers and GAME-022B missions), what is in active development on review branches, and what is planned for ODC Matrix in 2027.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-31</span>
+      <span><strong>Scheduled Publish:</strong> 2027-02-02</span>
+      <span><strong>Status:</strong> PREVIEW, ACTIVE DEVELOPMENT &amp; PLANNED (not yet deployed live)</span>
+      <span><strong>Slug:</strong> <code>devjournal-09-whats-next-game-022-and-2027-roadmap</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/sitemap.png" alt="ODC Matrix Navigation Atlas showing 4,443 indexed URLs" loading="lazy">
+  <figcaption>ODC Matrix interactive site map on odcmatrix.com/sitemap.html documenting the deployed 2026 baseline: 4,443 unique indexed URLs across 5 branches.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>Credibility in engineering journalism comes from drawing a bright, unmistakable line between what is live today and what is still in staging, review, or design. As 2026 closes with <strong>4,443 unique indexed URLs</strong> live on <a href="https://odcmatrix.com/" target="_blank" rel="noopener noreferrer">odcmatrix.com</a> and <strong>GAME-021</strong> verified on <a href="https://odcmatrix.com/studio/rampage.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/rampage.html</a>, this final entry of the launch series documents exactly what is <strong>Preview</strong>, what is in <strong>Active Development</strong>, and what is <strong>Planned</strong> for 2027. None of the items below are live in production yet.</p>
+
+<h2>Staged Release Packs Ready for Installation <span class="badge badge-preview">PREVIEW</span></h2>
+
+<p>Two self-contained release packages sit staged in <code>releases/</code> on <code>main</code> (documented in <code>releases/README.md</code> at commit <a href="https://github.com/jcali0351/onlydatacenters/commit/975581a0bbe0a194697ea94824be14c974aa3249" target="_blank" rel="noopener noreferrer">975581a</a>), complete with <code>INSTALL.md</code>, <code>SHA256SUMS.txt</code>, and rollback instructions, awaiting final release sign-off:</p>
+
+<ul>
+<li><strong>ODC-GAME-022A-controller.zip</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/41e53bb" target="_blank" rel="noopener noreferrer">41e53bb</a>): Adds native <strong>Xbox and PlayStation controller support</strong> to Total Demolition, including custom button remapping, configurable analog dead zones, dynamic controller button hints, and full gamepad menu focus navigation.</li>
+<li><strong>ODC-GAME-022B-missions.zip</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/fe7f011" target="_blank" rel="noopener noreferrer">fe7f011</a>): Introduces the first playable campaign chapter—<strong>Cold Start</strong> and <strong>Thermal Debt</strong>—powered by an interactive contract board, branching Engineer and Security mission paths, character dialogue, and rewards persisted alongside saved site checkpoints. (Includes 022A; installs cleanly over GAME-021 or GAME-022A.)</li>
+</ul>
+
+<h2>In Progress on Non-Main Review Branches <span class="badge badge-active">ACTIVE DEVELOPMENT</span></h2>
+
+<p>Three parallel engineering tracks are actively moving on non-main branches and unmerged draft pull requests:</p>
+
+<ul>
+<li><strong>Rendering &amp; Atmosphere Pass (<code>game-023c-look</code>)</strong>: Commits <a href="https://github.com/jcali0351/onlydatacenters/commit/3029c7e" target="_blank" rel="noopener noreferrer">3029c7e</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/55d983a" target="_blank" rel="noopener noreferrer">55d983a</a>, and <a href="https://github.com/jcali0351/onlydatacenters/commit/677f5f6" target="_blank" rel="noopener noreferrer">677f5f6</a> prototype physically calibrated sky-sun lighting, atmospheric air and bloom glow, lit particles, improved surface response on color-only models, calibrated relief depth in meters, and selectable visual quality tiers backed by a before/after visual capture harness.</li>
+<li><strong>Website UX, Search &amp; Accessibility Sprint (Draft PRs #1–#7)</strong>: Consolidated on <code>sprint/odc-integration</code> (<a href="https://github.com/jcali0351/onlydatacenters/commit/fafc226" target="_blank" rel="noopener noreferrer">fafc226</a>), refining homepage audience paths, shareable directory search and sorting, 4.5:1 facility-label contrast, 320 px mobile header usability, clean internal SEO linking, and a buyer shortlist integrated with the Compare tool.</li>
+<li><strong>Expanded Campaign Narrative, Tutorial Flow &amp; HUD Architecture</strong>: Multi-act campaign scripting, interactive tutorial and progression curves, codex data structures, and accessible HUD components are in active design review on isolated branches. Crucially, visual 3D asset production has shifted away from procedural primitives toward a strict concept-first, studio-quality art pipeline—ensuring future buildings, racks, chillers, and vehicles match the visual bar set by the live game's highest-detail models.</li>
+</ul>
+
+<h2>Documented Next Steps for 2027 <span class="badge badge-planned">PLANNED</span></h2>
+
+<p>Beyond staged packages and active review branches, repository design manifests outline the next architectural layer for 2027:</p>
+
+<ul>
+<li><strong>Engine Hooks for Multi-Act Campaign &amp; Tutorials</strong>: Runtime support for a structured multi-act mission runner, replayable tutorial overlays with per-character completion state, and contextual in-game tip triggers.</li>
+<li><strong>Concept-First 3D Asset Production</strong>: High-detail architectural kits, cooling yards, server halls, and hero vehicles produced from approved visual concepts and optimized to mobile-friendly LOD budgets before entering any live build.</li>
+<li><strong>Continuous Catalogue &amp; Study Expansion</strong>: Ongoing verification of global data center records, expanded regional grid and policy datasets, and new long-form investigations in ODC Matrix Journal.</li>
+</ul>
+
+<p>From an empty repository on December 13 to 344 commits, 4,443 indexed pages, 188 mapped manufacturing plants, live U.S. grid telemetry, interactive 3D rack and campus studios, and a full browser-based 3D RPG by December 31—the foundation is built, verified, and open to inspect.</p>
+
+<h2>Release Governance: Separating Preview, Active Branches, and Production <span class="badge badge-preview">PREVIEW</span></h2>
+
+<p>A core engineering lesson from December's rapid velocity is that fast iteration requires strict release boundaries. On <code>jcali0351/onlydatacenters</code>, production <code>main</code> and the live <code>odcmatrix.com</code> deployment are protected by clear staging tiers:</p>
+
+<ul>
+<li><strong>Live Production (<code>DEPLOYED</code>)</strong>: Verified directly on <code>odcmatrix.com</code> (HTTP 200), anchored by the 4,443-URL static site and the <code>ODC-GAME-021-install.zip</code> game baseline.</li>
+<li><strong>Staged Release Packs (<code>PREVIEW</code>)</strong>: Built, checksummed, and archived in <code>releases/</code> (<code>ODC-GAME-022A-controller.zip</code> and <code>ODC-GAME-022B-missions.zip</code>), ready for sequential installation once final QA and release sign-off are granted.</li>
+<li><strong>Active Feature Branches (<code>ACTIVE DEVELOPMENT</code>)</strong>: Isolated non-main branches such as <code>game-023c-look</code> and draft PRs #1–#7 (<code>sprint/odc-integration</code>) where lighting calibration, UX accessibility refinements, and multi-act campaign/tutorial designs evolve without risking live stability.</li>
+<li><strong>Documented Architecture (<code>PLANNED</code>)</strong>: Forward-looking specifications—engine hooks for multi-act mission execution, replayable tutorial overlays, and concept-first 3D asset production—kept cleanly documented until implementation begins.</li>
+</ul>
+
+<h2>Looking Ahead to 2027 <span class="badge badge-planned">PLANNED</span></h2>
+
+<p>In 2027, ODC Matrix's roadmap centers on depth and craft over raw volume. On the web platform, that means closing out the accessibility, search, and buyer-shortlist refinements in the UX sprint, expanding verified facility and supply-chain records across global markets, and publishing regular source-linked investigations in ODC Matrix Journal. In Total Demolition, it means shipping controller support (GAME-022A) and the opening campaign chapter (GAME-022B), landing the calibrated atmospheric lighting pass from <code>game-023c-look</code>, and raising every new 3D asset to a strict concept-first visual bar. Every step will remain public, verifiable, and documented right here in the Journal.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Live 1440×900 capture of the ODC Matrix Navigation Atlas (<code>sitemap.png</code>) highlighting <code>Explore the entire Matrix</code> and the verified 2026 baseline metrics (4,443 unique indexed URLs, 5/5 sitemap sources loaded, 5 branches).</li>
+<li><strong>Palette &amp; Style</strong>: Signature Midnight navy grid with electric-blue headline emphasis and crisp metric cards.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #09 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../08-total-demolition-arsenal-rpg-and-open-world-game-016-to-021/post.html">&larr; 08. Total Demolition Goes Full-Scale: RPG Progression, Full Soundscape, and the 4x Map (GAME-016 to GAME-021)</a></div>
+      <div><a href="../index.html">Back to Series Index &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

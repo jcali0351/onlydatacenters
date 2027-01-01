@@ -1,0 +1,575 @@
+{
+  "project": "ODC Matrix (Only Data Centers)",
+  "site": "https://odcmatrix.com",
+  "repository": "https://github.com/jcali0351/onlydatacenters",
+  "head_main": "8ccddeb79e040346c04c32d6fc75794d54450a63",
+  "generated_at": "2026-12-31T18:35:00-06:00",
+  "status_definitions": {
+    "DEPLOYED": "Verified live on https://odcmatrix.com (HTTP 200)",
+    "PREVIEW": "Staged in releases/ install packs on main, not yet published live",
+    "ACTIVE DEVELOPMENT": "In progress on non-main branches or unmerged draft PRs",
+    "PLANNED": "Documented in repository roadmaps/manifests, not yet implemented"
+  },
+  "milestones": [
+    {
+      "id": "M01",
+      "date": "2026-12-13",
+      "wave": "Phase 1 — Global Catalogue & AI Hub",
+      "title": "Initial Global Catalogue, Map, Directory, AI Hub, and Site Context",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "e5a00f021498048cb5ecb5ab63f6f329eb81bef8",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/e5a00f021498048cb5ecb5ab63f6f329eb81bef8",
+          "summary": "Phase 1 catalogue (OpenStreetMap + Epoch AI), map, directory, records, AI campuses, places, CMS builder"
+        },
+        {
+          "sha": "f203346",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/f203346",
+          "summary": "AI Hub: models, chips, compute-ownership data pages, 8 explainers with diagrams, glossary"
+        },
+        {
+          "sha": "03066d2",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/03066d2",
+          "summary": "Site context: nearest town, substations, power plants, grid mix, power prices, WRI water risk, census, live weather"
+        },
+        {
+          "sha": "a345598",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/a345598",
+          "summary": "AI campus quarterly build pipeline and daily news feed (GDELT / Google News)"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/",
+        "https://odcmatrix.com/map.html",
+        "https://odcmatrix.com/directory.html",
+        "https://odcmatrix.com/ai-hub.html",
+        "https://odcmatrix.com/pipeline.html",
+        "https://odcmatrix.com/news.html"
+      ],
+      "article_slug": "01-phase-1-global-catalogue-and-context"
+    },
+    {
+      "id": "M02",
+      "date": "2026-12-13",
+      "wave": "Phase 1B — Globe, Space Time-Lapses, SEC Profiles & Open Data",
+      "title": "Interactive World Globe, Sentinel-2 Time-Lapses, Company Capex, and Static SEO Pages",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "12ba5ab",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/12ba5ab",
+          "summary": "Real indexable static pages for every site, country, U.S. state, county, and company (tools/build_pages.py)"
+        },
+        {
+          "sha": "5d32a76",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/5d32a76",
+          "summary": "Homepage interactive 3D World Pulse globe"
+        },
+        {
+          "sha": "227b3d5",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/227b3d5",
+          "summary": "From Space: Sentinel-2 satellite time-lapses of 76 AI campuses"
+        },
+        {
+          "sha": "a9523c7",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/a9523c7",
+          "summary": "Company profiles with SEC capital spending, AI campuses, and energy partners"
+        },
+        {
+          "sha": "d8e52d0",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/d8e52d0",
+          "summary": "Open data CSV/GeoJSON downloads and embeddable map builder"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/satellite.html",
+        "https://odcmatrix.com/companies.html",
+        "https://odcmatrix.com/data.html",
+        "https://odcmatrix.com/methodology.html"
+      ],
+      "article_slug": "01-phase-1-global-catalogue-and-context"
+    },
+    {
+      "id": "M03",
+      "date": "2026-12-13",
+      "wave": "Phase 2 — Interactive Calculators, Airflow Physics & 3D Campus Builder",
+      "title": "Near Me, Side-by-Side Compare, 6 Calculators, Airflow Simulator, and Initial 3D Campus Builder",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "e316e2a",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/e316e2a",
+          "summary": "What's near me: ZIP or city finder with printable one-page briefing"
+        },
+        {
+          "sha": "ecc3f9c",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/ecc3f9c",
+          "summary": "Calculators: colocation power/cost, GPU cluster sizer, uptime tiers, AI use, latency"
+        },
+        {
+          "sha": "20d3a43",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/20d3a43",
+          "summary": "Compare up to four facilities side by side"
+        },
+        {
+          "sha": "9297750",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/9297750",
+          "summary": "Inside a data center: anatomy and power-chain failure simulator"
+        },
+        {
+          "sha": "4429a5b",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/4429a5b",
+          "summary": "Interactive 2D data hall airflow and heat-movement simulator"
+        },
+        {
+          "sha": "7d104b1",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/7d104b1",
+          "summary": "3D campus builder generated from facility numbers (Three.js r160)"
+        },
+        {
+          "sha": "cca9e12",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/cca9e12",
+          "summary": "What runs here?, field guide, noise & heat reuse, careers, Why it's built here"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/near.html",
+        "https://odcmatrix.com/calculators.html",
+        "https://odcmatrix.com/compare.html",
+        "https://odcmatrix.com/inside.html",
+        "https://odcmatrix.com/campus-3d.html",
+        "https://odcmatrix.com/what-runs-here.html"
+      ],
+      "article_slug": "02-interactive-tools-simulators-and-global-scale"
+    },
+    {
+      "id": "M04",
+      "date": "2026-12-14",
+      "wave": "Phase 2B — Global Scale, Facility Profiles & Verified Imagery",
+      "title": "14-Language Internationalization, Upgraded Facility Profiles, Reviewed Photos, and XML Sitemaps",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "8b978d1",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/8b978d1",
+          "summary": "14 language dictionaries (es, zh, hi, ar, pt, fr, ru, ja, de, ko, id, it, nl, sv)"
+        },
+        {
+          "sha": "75fa8a1",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/75fa8a1",
+          "summary": "Upgraded facility profiles with hero status, headline tiles, satellite ruler, sources table, PDF report"
+        },
+        {
+          "sha": "82eb42b",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/82eb42b",
+          "summary": "Manual review of Wikimedia Commons site photos: 11 wrong photos blocked, 86 verified kept"
+        },
+        {
+          "sha": "07a0ff3",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/07a0ff3",
+          "summary": "XML sitemaps for Google: index, pages, facilities, places, companies"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/places.html",
+        "https://odcmatrix.com/debate.html",
+        "https://odcmatrix.com/history.html",
+        "https://odcmatrix.com/sitemap-index.xml"
+      ],
+      "article_slug": "02-interactive-tools-simulators-and-global-scale"
+    },
+    {
+      "id": "M05",
+      "date": "2026-12-29",
+      "wave": "Rebrand & Midnight Design System",
+      "title": "Rebrand to ODC Matrix, Midnight Dark-Navy Theme, Campus Studio & Engineer Mode",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "cb82090",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/cb82090",
+          "summary": "Rebrand site as ODC Matrix: new vector logo, dark header, steel and gem buttons"
+        },
+        {
+          "sha": "de335fa",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/de335fa",
+          "summary": "Standalone Midnight theme with ODC Matrix vector identity and three-chapter data hall film"
+        },
+        {
+          "sha": "74aa6cf",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/74aa6cf",
+          "summary": "Navy ODC Matrix header with folded M mark and site-wide dark surfaces"
+        },
+        {
+          "sha": "b762e0e",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/b762e0e",
+          "summary": "Campus Studio with saved hall layouts, lessons, and scenario comparisons"
+        },
+        {
+          "sha": "e0c8a74",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/e0c8a74",
+          "summary": "Play Engineer 3D training hall, career progression, and character profiles"
+        },
+        {
+          "sha": "7957275",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/7957275",
+          "summary": "3D engineer workbench with equipment inspection, power tracing, and cabling challenges"
+        },
+        {
+          "sha": "5411397",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/5411397",
+          "summary": "Four-wing gigawatt campus with rack cutaway, power drill, and cinematic district lighting"
+        },
+        {
+          "sha": "cc0432c",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/cc0432c",
+          "summary": "Engineer Mode for rack design, capacity tests, and reproducible classroom studies"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/",
+        "https://odcmatrix.com/studio/",
+        "https://odcmatrix.com/studio/engineer.html",
+        "https://odcmatrix.com/studio/arcade.html"
+      ],
+      "article_slug": "03-odc-matrix-rebrand-and-midnight-design-system"
+    },
+    {
+      "id": "M06",
+      "date": "2026-12-30",
+      "wave": "Waves 3–9 — Engineering Intelligence, Grid Pulse & Evidence Forum",
+      "title": "Capacity Atlas 3D, Grid Pulse, Policy/Power Studies, Read-Only MCP, Jobs Board & Evidence Forum",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "6aac20d",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/6aac20d",
+          "summary": "Wave 3: engineering tools library, Capacity Atlas 3D, and animated study views"
+        },
+        {
+          "sha": "ef3ba97",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/ef3ba97",
+          "summary": "Searchable public employer job board connected to Careers"
+        },
+        {
+          "sha": "d0bbe2a",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/d0bbe2a",
+          "summary": "Wave 4: hourly grid snapshots, campus economics, and routing models"
+        },
+        {
+          "sha": "05d3a01",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/05d3a01",
+          "summary": "Wave 4: eight connected engineering tools, interactive maps, and exports"
+        },
+        {
+          "sha": "3606736",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/3606736",
+          "summary": "Wave 5: source-linked policy, power, and career studies with zonal market data"
+        },
+        {
+          "sha": "7024997",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/7024997",
+          "summary": "Wave 5: eight planning tools, read-only MCP endpoint, and local evidence exports"
+        },
+        {
+          "sha": "466dd7e",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/466dd7e",
+          "summary": "Wave 9: Evidence Forum with moderator passkey and clearly labeled sample discussions"
+        },
+        {
+          "sha": "729b6dc",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/729b6dc",
+          "summary": "Retire scheduled and manual PeeringDB imports for clean public licensing"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/twin",
+        "https://odcmatrix.com/live/grid",
+        "https://odcmatrix.com/policy/moratoriums",
+        "https://odcmatrix.com/power/nuclear-btm",
+        "https://odcmatrix.com/developers/mcp",
+        "https://odcmatrix.com/forum",
+        "https://odcmatrix.com/jobs/",
+        "https://odcmatrix.com/legal/covenants"
+      ],
+      "article_slug": "04-waves-3-to-9-engineering-intelligence-and-forum"
+    },
+    {
+      "id": "M07",
+      "date": "2026-12-30",
+      "wave": "Waves 10–15 — Conduit, Foundry, Kinetic, CONVOY, Circuit & Rack Studio",
+      "title": "Unified Navigation, 65 Technical Schematics, 188 Manufacturing Records, 3D Circuit Yard & Rack Studio",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "d7a7e7f",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/d7a7e7f",
+          "summary": "Wave 10 Conduit: unify navigation, video stages, and lazy interactive cutaways"
+        },
+        {
+          "sha": "6fa52cb",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/6fa52cb",
+          "summary": "Merge all 65 engineering SVG drawings across catalog and glossary"
+        },
+        {
+          "sha": "86257df",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/86257df",
+          "summary": "Wave 11 Foundry: 56 vendors and 90 balance-of-plant products"
+        },
+        {
+          "sha": "8c62c5f",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/8c62c5f",
+          "summary": "Wave 12 Kinetic: trace Conduit mark and animate navigation/diagrams with accessible motion controls"
+        },
+        {
+          "sha": "8075993",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/8075993",
+          "summary": "Wave 13 CONVOY: Manufacturing Atlas with 188 sourced plant profiles"
+        },
+        {
+          "sha": "9a1a42d",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/9a1a42d",
+          "summary": "Wave 14 Circuit: interactive 3D yard, guided system traces, equipment cutaways, 3 capacity labs"
+        },
+        {
+          "sha": "bd04c88",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/bd04c88",
+          "summary": "Wave 15 Rack Studio: interactive 42U/48U 3D rack builder, 9 exploded assemblies, thermal replay"
+        },
+        {
+          "sha": "195e587",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/195e587",
+          "summary": "Engineering Brief and Engineering Decision Lab in Foundry"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/glossary.html",
+        "https://odcmatrix.com/tech/vendors",
+        "https://odcmatrix.com/tech/hardware",
+        "https://odcmatrix.com/manufacturing.html",
+        "https://odcmatrix.com/studio/circuit.html",
+        "https://odcmatrix.com/studio/rack.html",
+        "https://odcmatrix.com/engineering.html"
+      ],
+      "article_slug": "05-waves-10-to-15-conduit-convoy-circuit-and-rack-studio"
+    },
+    {
+      "id": "M08",
+      "date": "2026-12-30",
+      "wave": "Total Demolition — Genesis (GAME-001 to GAME-015)",
+      "title": "Launch of Total Demolition: Destructible Town, Dozer, Vehicles, Freight Train, and Articulated Robots",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "1876e81",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/1876e81",
+          "summary": "Initial Total Demolition release: destructible town, drivable dozer, first-person Security mode"
+        },
+        {
+          "sha": "55c32a5",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/55c32a5",
+          "summary": "GAME-002: Cedar Valley damage-linked 3D architecture and responsive instrument HUD"
+        },
+        {
+          "sha": "6a6ab17",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/6a6ab17",
+          "summary": "GAME-003: exploding, flipping, and burning vehicles"
+        },
+        {
+          "sha": "ee44d51",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/ee44d51",
+          "summary": "GAME-004: skeletal townspeople with motion-captured walk, run, falls, and get-ups"
+        },
+        {
+          "sha": "77abacc",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/77abacc",
+          "summary": "GAME-005: downtown skyline and passing freight locomotive"
+        },
+        {
+          "sha": "ded50c4",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/ded50c4",
+          "summary": "GAME-006: five detailed street tree species (oak, maple, pine, birch, cherry)"
+        },
+        {
+          "sha": "a699339",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/a699339",
+          "summary": "GAME-012: four-legged spider and server-rack robots with articulated walking legs"
+        },
+        {
+          "sha": "f3e646a",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/f3e646a",
+          "summary": "GAME-015: consolidated release of GAME-005 through GAME-014"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/studio/rampage.html"
+      ],
+      "article_slug": "06-total-demolition-genesis-game-001-to-015"
+    },
+    {
+      "id": "M09",
+      "date": "2026-12-31",
+      "wave": "Editorial Journal, Chip Gallery & Six Resource Hubs",
+      "title": "ODC Matrix Journal Issue 01, Illustrated Chip Gallery (22 Profiles), and Six Indexed Resource Hubs",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "171a67d",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/171a67d",
+          "summary": "Publish ODC Matrix Journal (/blog.html) and first issue on Texas's 180 MW AI data center deal"
+        },
+        {
+          "sha": "e5948f5",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/e5948f5",
+          "summary": "Static Directory first page, Community Journal links, and six resource hubs"
+        },
+        {
+          "sha": "c0f4b87",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/c0f4b87",
+          "summary": "Allow indexing of six resource hubs with canonical URLs in pages sitemap"
+        },
+        {
+          "sha": "d697a29",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/d697a29",
+          "summary": "Illustrated chip gallery and 22 linked profiles in pages sitemap"
+        },
+        {
+          "sha": "e422afe",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/e422afe",
+          "summary": "Expose all six resource hubs across Community navigation, footers, and HTML site map"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/blog.html",
+        "https://odcmatrix.com/chips.html",
+        "https://odcmatrix.com/quantum.html",
+        "https://odcmatrix.com/students.html",
+        "https://odcmatrix.com/grants.html",
+        "https://odcmatrix.com/legal/library.html",
+        "https://odcmatrix.com/studio/architecture.html"
+      ],
+      "article_slug": "07-journal-resource-hubs-and-editorial-platform"
+    },
+    {
+      "id": "M10",
+      "date": "2026-12-31",
+      "wave": "Total Demolition — RPG, Soundscape & Open World (GAME-016 to GAME-021)",
+      "title": "Arsenal, 15 Enemy Types, Full Soundscape, Levels 1–100 RPG System, and the 4x Map Live Baseline",
+      "status": "DEPLOYED",
+      "commits": [
+        {
+          "sha": "2626ad7",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/2626ad7",
+          "summary": "GAME-016: nine weapons, travelling shots, ragdolls, open campaign with Engineer and Security loadouts"
+        },
+        {
+          "sha": "11c17f7",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/11c17f7",
+          "summary": "GAME-017: destructible doors, windows, porches, light poles, 15 enemy types, first-person hands"
+        },
+        {
+          "sha": "4de0449",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/4de0449",
+          "summary": "GAME-018: full procedural and recorded soundscape with volume control"
+        },
+        {
+          "sha": "4589982",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/4589982",
+          "summary": "GAME-019: building collision fixes, screen-shake toggle, raid stability"
+        },
+        {
+          "sha": "098dc49",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/098dc49",
+          "summary": "GAME-020: character screen, loot/inventory, levels 1–100 with two talent trees, checkpointed saves"
+        },
+        {
+          "sha": "1d072e7",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/1d072e7",
+          "summary": "ODC-GAME-020-install.zip live release package"
+        },
+        {
+          "sha": "3007e09",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/3007e09",
+          "summary": "GAME-021: first/third-person hero, 4x map, rival data centers, doors, flyable helicopter, armored vehicle, jet strikes, rubble"
+        },
+        {
+          "sha": "c941ef9fb538c00b888e47e3813e36d9351f8c34",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34",
+          "summary": "ODC-GAME-021-install.zip verified live baseline"
+        },
+        {
+          "sha": "8ccddeb79e040346c04c32d6fc75794d54450a63",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/8ccddeb79e040346c04c32d6fc75794d54450a63",
+          "summary": "Verified welcome audio playback on opted-in game start"
+        }
+      ],
+      "live_urls": [
+        "https://odcmatrix.com/studio/rampage.html"
+      ],
+      "article_slug": "08-total-demolition-arsenal-rpg-and-open-world-game-016-to-021"
+    },
+    {
+      "id": "M11",
+      "date": "2026-12-31",
+      "wave": "Staged Release Packs — GAME-022A & GAME-022B",
+      "title": "Gamepad Controllers and First Campaign Chapter (Cold Start & Thermal Debt)",
+      "status": "PREVIEW",
+      "commits": [
+        {
+          "sha": "41e53bb",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/41e53bb",
+          "summary": "GAME-022A: Xbox and PlayStation controllers, remapping, dead zones, button hints, menu focus"
+        },
+        {
+          "sha": "fe7f011",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/fe7f011",
+          "summary": "GAME-022B: Cold Start and Thermal Debt chapter, contract board, Engineer/Security paths, dialogue, rewards"
+        },
+        {
+          "sha": "975581a0bbe0a194697ea94824be14c974aa3249",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/975581a0bbe0a194697ea94824be14c974aa3249",
+          "summary": "Staged ODC-GAME-022A-controller.zip and ODC-GAME-022B-missions.zip (ready to install, not yet live)"
+        }
+      ],
+      "live_urls": [],
+      "article_slug": "09-whats-next-game-022-rendering-and-2027-roadmap"
+    },
+    {
+      "id": "M12",
+      "date": "2026-12-31",
+      "wave": "Active Development — Visual Pass, Multi-Act Design & Website Sprint",
+      "title": "GAME-023C Rendering Pass, Multi-Act Campaign/Tutorial Design, and Website UX Sprint (Draft PRs #1–#7)",
+      "status": "ACTIVE DEVELOPMENT",
+      "commits": [
+        {
+          "sha": "3029c7e",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/3029c7e",
+          "summary": "Branch game-023c-look: sky sun, atmospheric air/glow, lit particles, surface response, quality tiers"
+        },
+        {
+          "sha": "55d983a",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/55d983a",
+          "summary": "Branch game-023c-look: relief depth calibration and before/after capture harness"
+        },
+        {
+          "sha": "fafc226",
+          "url": "https://github.com/jcali0351/onlydatacenters/commit/fafc226",
+          "summary": "Branch sprint/odc-integration (Draft PRs #1–#7): homepage paths, directory search, trust contrast, 320px mobile a11y, SEO links, buyer shortlist"
+        }
+      ],
+      "live_urls": [],
+      "article_slug": "09-whats-next-game-022-rendering-and-2027-roadmap"
+    },
+    {
+      "id": "M13",
+      "date": "2027-01-01",
+      "wave": "Planned — 2027 Roadmap",
+      "title": "Engine Campaign Runner, Replayable Tutorial Overlays, Concept-First 3D Pipeline, and Expanded Studies",
+      "status": "PLANNED",
+      "commits": [],
+      "live_urls": [],
+      "article_slug": "09-whats-next-game-022-rendering-and-2027-roadmap"
+    }
+  ]
+}

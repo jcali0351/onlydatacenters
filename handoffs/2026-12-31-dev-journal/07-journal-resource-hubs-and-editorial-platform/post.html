@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ODC Matrix Journal, Chips &amp; Resource Hubs | ODC Matrix</title>
+  <meta name="description" content="ODC Matrix launched its editorial Journal, 22-profile AI Chip Gallery, and six indexed hubs for Quantum, Students, Grants, and Legal research.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 07 of 09</div>
+    <h1>Expanding the Knowledge Graph: ODC Matrix Journal, Chip Gallery, and Six Resource Hubs</h1>
+    <p class="lead">On December 31, ODC Matrix launched its editorial Journal (/blog.html), expanded the AI Chip Gallery to 22 linked profiles, and opened six crawlable resource hubs covering Quantum, Students, Grants, Architecture, and Legal research.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-31</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-26</span>
+      <span><strong>Status:</strong> DEPLOYED</span>
+      <span><strong>Slug:</strong> <code>devjournal-07-journal-chip-gallery-and-resource-hubs</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/blog.png" alt="ODC Matrix Journal landing page" loading="lazy">
+  <figcaption>ODC Matrix Journal Issue 01 on odcmatrix.com/blog.html paired with the live Infrastructure Pulse widget.</figcaption>
+</figure>
+<figure>
+  <img src="images/chips.png" alt="ODC Matrix AI chips gallery" loading="lazy">
+  <figcaption>Illustrated AI Chips gallery on odcmatrix.com/chips.html comparing accelerators by speed, memory, power, and price.</figcaption>
+</figure>
+<figure>
+  <img src="images/quantum.png" alt="ODC Matrix Quantum computing guide" loading="lazy">
+  <figcaption>Quantum Computing hub on odcmatrix.com/quantum.html featuring an interactive dilution refrigerator cooling-stages diagram.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>As ODC Matrix's interactive tools matured, the platform needed a dedicated editorial home and deeper vertical hubs for the specialized audiences arriving on the site—from silicon architects and quantum researchers to university students, municipal grant writers, and infrastructure attorneys. On the morning of December 31, 2026, five focused commits expanded ODC Matrix into a full multi-discipline knowledge graph.</p>
+
+<h2>Launching ODC Matrix Journal (/blog.html) <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/171a67d" target="_blank" rel="noopener noreferrer">171a67d</a> launched <strong>ODC Matrix Journal</strong> at <a href="https://odcmatrix.com/blog.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/blog.html</a>, backed by a clean static editorial pipeline: structured article records in <code>data/editorial/posts.json</code>, a dedicated stylesheet (<code>static/css/odc-blog.css</code>), client interactivity (<code>static/js/odc-blog.js</code>), and the static renderer <code>tools/cms-blog.js</code> with automated assertions in <code>tools/test-cms-blog.js</code>.</p>
+
+<p>Issue 01 opened with <em>&quot;Beyond the Megawatt&quot;</em>, a source-linked investigation of Texas's 180 MW AI data center agreement grounded directly in SEC Form 8-K filings, Exhibit 99.1 disclosures, and International Energy Agency energy-and-AI analysis. Beside the lead feature sits the <strong>Infrastructure Pulse</strong> card—pulling live catalogue figures (3,634 mapped sites across 119 countries, 84.8% named) straight from <code>data/site/summary.json</code>—and the <strong>Industry Signal</strong> feed linking out to current regional reporting.</p>
+
+<h2>Illustrated AI Chip Gallery: 22 Linked Profiles <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Silicon is the engine at the center of every modern rack. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/d697a29" target="_blank" rel="noopener noreferrer">d697a29</a> upgraded <a href="https://odcmatrix.com/chips.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/chips.html</a> with an illustrated accelerator gallery and <strong>22 linked chip profiles</strong> indexed directly in <code>sitemap-pages.xml</code>. Visitors can compare training and inference accelerators across compute throughput, memory bandwidth, thermal design power, and launch pricing, then jump seamlessly into the plain-language explainer at <a href="https://odcmatrix.com/learn-chips.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/learn-chips.html</a>.</p>
+
+<h2>Six Crawlable Resource Hubs and Five Learning Guides <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>To serve specialized research communities without bloating the core directory, commits <a href="https://github.com/jcali0351/onlydatacenters/commit/a5da09e" target="_blank" rel="noopener noreferrer">a5da09e</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/e5948f5" target="_blank" rel="noopener noreferrer">e5948f5</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/c0f4b87" target="_blank" rel="noopener noreferrer">c0f4b87</a>, and <a href="https://github.com/jcali0351/onlydatacenters/commit/e422afe" target="_blank" rel="noopener noreferrer">e422afe</a> shipped five crawlable learning guides, a static first page for the Directory, and <strong>six indexed resource hubs</strong> wired into the Community menu, site footers, HTML site map, and canonical XML sitemaps:</p>
+
+<ul>
+<li><strong>Architecture Studio</strong> (<a href="https://odcmatrix.com/studio/architecture.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/studio/architecture.html</a>): Structural and mechanical building typologies for modern campuses.</li>
+<li><strong>Quantum Computing</strong> (<a href="https://odcmatrix.com/quantum.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/quantum.html</a>): Dilution-refrigerator cooling stages, classical-to-quantum facility integration, and 47 tracked organizations.</li>
+<li><strong>Student Hub</strong> (<a href="https://odcmatrix.com/students.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/students.html</a>): Curated education pathways, university programs, and training funding records.</li>
+<li><strong>Grants &amp; Funding</strong> (<a href="https://odcmatrix.com/grants.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/grants.html</a>): Structured public and workforce funding opportunities paired with <a href="https://odcmatrix.com/grant-writing-library.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/grant-writing-library.html</a>.</li>
+<li><strong>Data Center Legal Library</strong> (<a href="https://odcmatrix.com/legal/library.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/legal/library.html</a>): Regulatory, land-use, and environmental reference records.</li>
+<li><strong>Community &amp; Directory Discovery</strong>: Direct links from the Conduit Community dropdown into Journal, Forum, and all six hubs, bringing the live indexed footprint to <strong>4,443 unique URLs</strong> across five sitemap branches.</li>
+</ul>
+
+<h2>Static Editorial Engineering: Fast, Testable, and Source-Linked <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>ODC Matrix Journal was engineered with the same discipline as the site's data pipelines. Instead of bolting on a heavy third-party blogging CMS, <code>tools/cms-blog.js</code> compiles structured JSON entries from <code>data/editorial/posts.json</code> directly into static, schema.org-annotated HTML pages (<code>/blog.html</code> and <code>/&lt;slug&gt;.html</code>) complete with Open Graph cards, canonical links, breadcrumb navigation, and automated regression checks in <code>tools/test-cms-blog.js</code>. Every story binds to explicit primary-source citations—SEC filings, IEA reports, and public utility dockets—rendered cleanly beside the text so readers can verify every claim in one click.</p>
+
+<p>Equally important is how the Journal integrates with the live site's data layer. Because <code>tools/cms-blog.js</code> reads <code>data/site/summary.json</code> and <code>data/news/news.json</code> directly at build time, the <strong>Infrastructure Pulse</strong> and <strong>Industry Signal</strong> sidebars always reflect verified catalogue snapshots rather than stale hardcoded copy.</p>
+
+<h2>Deepening Vertical Hubs for Specialized Audiences <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Each of the six resource hubs opened on December 31 was built with its own dedicated structured data, stylesheet, client interactivity, and automated Python test suite under <code>intelligence/conduit/</code>—covering <code>architecture.py</code>, <code>quantum.py</code>, <code>students.py</code>, <code>grants.py</code>, and <code>legal_library.py</code>. On <a href="https://odcmatrix.com/quantum.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/quantum.html</a>, visitors trace cryogenic heat rejection from control lines down through the mixing chamber to the cold device; on <a href="https://odcmatrix.com/students.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/students.html</a>, prospective technicians and engineers filter real university programs and training funding; and on <a href="https://odcmatrix.com/legal/library.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/legal/library.html</a>, municipal officials and counsel browse structured regulatory records. Exposing all six hubs through the Community menu and canonical sitemaps (<a href="https://github.com/jcali0351/onlydatacenters/commit/c0f4b87" target="_blank" rel="noopener noreferrer">c0f4b87</a>, <a href="https://github.com/jcali0351/onlydatacenters/commit/e422afe" target="_blank" rel="noopener noreferrer">e422afe</a>) turned ODC Matrix into a truly multi-disciplinary reference platform.</p>
+
+<p>Across all six hubs, the same editorial contract holds: zero unverified hype, explicit links to primary filings or academic institutions, and fast static delivery so researchers on any connection can bookmark, cite, or print a reference sheet in seconds.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Editorial triptych combining ODC Matrix Journal Issue 01 (<code>blog.png</code>), the AI Chips accelerator gallery (<code>chips.png</code>), and the Quantum Computing dilution refrigerator diagram (<code>quantum.png</code>).</li>
+<li><strong>Palette &amp; Style</strong>: Deep navy editorial chrome with cyan/ice-blue typography and copper-gold cryogenic stage highlights.</li>
+<li><strong>Usage</strong>: Primary cover for Dev Journal #07 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../06-total-demolition-genesis-game-001-to-015/post.html">&larr; 06. Total Demolition: Building a 3D Destructible Data-Center Town in Three.js</a></div>
+      <div><a href="../08-total-demolition-arsenal-rpg-and-open-world-game-016-to-021/post.html">08. Total Demolition Goes Full-Scale: RPG Progression, Full Soundscape, and the 4x Map (GAME-016 to GAME-021) &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

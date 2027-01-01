@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculators, Airflow Physics &amp; 3D Builder | ODC Matrix</title>
+  <meta name="description" content="Inside Phase 2 of ODC Matrix: six engineering calculators, a 2D hall airflow simulator, Three.js 3D campus builder, 14 languages, and verified photos.">
+  <style>
+:root {
+  --bg: #07111f; --surface: #0d2034; --surface-alt: #102a43; --border: #25415b;
+  --text: #eff7ff; --muted: #afc7de; --accent: #00c7f6; --accent-2: #38a3ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: radial-gradient(circle at top right, #0f2944 0%, var(--bg) 55%);
+  color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.68;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { border-bottom: 1px solid var(--border); background: rgba(7, 17, 31, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: 0.04em; color: var(--text); font-size: 15px; }
+.brand span { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 80px; }
+.wrap-wide { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 22px; line-height: 1.25; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+.meta-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; vertical-align: middle; }
+.badge-deployed { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-preview { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.badge-active { background: rgba(56, 163, 255, 0.16); color: #60a5fa; border: 1px solid rgba(56, 163, 255, 0.4); }
+.badge-planned { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 28px 0 34px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 12px 16px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.9em; background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; color: #7dd3fc; }
+ul { padding-left: 22px; }
+li { margin-bottom: 10px; }
+.nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; height: 190px; object-fit: cover; border-bottom: 1px solid var(--border); }
+.card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">ODC <span>MATRIX</span> · DEV JOURNAL</a>
+      <a href="../index.html">All 9 Dispatches &rarr;</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="kicker">Development Journal · Dispatch 02 of 09</div>
+    <h1>Inside the Facility: Calculators, Airflow Physics, 3D Campuses, and 14 Languages</h1>
+    <p class="lead">Phase 2 transformed ODC Matrix from a reference atlas into an interactive engineering toolkit with calculators, airflow physics, a 3D campus builder, 14 language dictionaries, and manually reviewed facility photography.</p>
+    <div class="meta-bar">
+      <span><strong>Milestone:</strong> 2026-12-14</span>
+      <span><strong>Scheduled Publish:</strong> 2027-01-08</span>
+      <span><strong>Status:</strong> DEPLOYED (with UX refinement sprint in ACTIVE DEVELOPMENT)</span>
+      <span><strong>Slug:</strong> <code>devjournal-02-calculators-simulators-and-global-scale</code></span>
+    </div>
+    <section class="gallery" aria-label="Live screenshots">
+      <figure>
+  <img src="images/calculators.png" alt="ODC Matrix data center calculators" loading="lazy">
+  <figcaption>Live Data Center Calculators page featuring colocation power and cost modeling with state EIA industrial rates.</figcaption>
+</figure>
+<figure>
+  <img src="images/inside.png" alt="Inside a data center page on ODC Matrix" loading="lazy">
+  <figcaption>Inside a Data Center interactive anatomy page tracing power from high-voltage grid to AI chips and heat rejection.</figcaption>
+</figure>
+<figure>
+  <img src="images/campus-3d.png" alt="ODC Matrix 3D campus builder" loading="lazy">
+  <figcaption>3D Campus Builder stage on odcmatrix.com/campus-3d.html allowing visitors to configure megawatt scale, hall count, and cooling systems.</figcaption>
+</figure>
+    </section>
+    <article>
+      <p>Once the global catalogue was live, the next challenge was utility. Engineers, policy researchers, students, and local residents do not just want to read about megawatts and Power Usage Effectiveness (PUE)—they want to test scenarios, compare facilities side by side, and see how electricity and heat behave inside a real hall. Between late December 13 and December 14, 2026, ODC Matrix shipped its interactive engineering layer and expanded to a global, multilingual audience.</p>
+
+<h2>Practical Calculators, Near-Me Briefings, and Side-by-Side Compare <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/ecc3f9c" target="_blank" rel="noopener noreferrer">ecc3f9c</a> launched the interactive calculators suite at <a href="https://odcmatrix.com/calculators.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/calculators.html</a>, covering colocation power and monthly/annual cost against state EIA industrial electricity rates, GPU cluster sizing, uptime tier availability, published AI energy use, and—added in commit <a href="https://github.com/jcali0351/onlydatacenters/commit/30ba12f" target="_blank" rel="noopener noreferrer">30ba12f</a>—fiber speed-of-light latency between major internet hubs.</p>
+
+<p>For local discovery and procurement comparison, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/e316e2a" target="_blank" rel="noopener noreferrer">e316e2a</a> delivered <strong>Data Centers Near Me</strong> (<a href="https://odcmatrix.com/near.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/near.html</a>), a ZIP and city radius finder with a printable one-page civic briefing, while commit <a href="https://github.com/jcali0351/onlydatacenters/commit/20d3a43" target="_blank" rel="noopener noreferrer">20d3a43</a> added <strong>Compare</strong> (<a href="https://odcmatrix.com/compare.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/compare.html</a>) to line up to four facilities side by side.</p>
+
+<h2>Inside a Data Center: Power Failures, Airflow Physics, and 3D Campuses <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Three commits turned abstract infrastructure concepts into hands-on simulations:</p>
+
+<ul>
+<li><strong>Power-Chain Anatomy &amp; Failure Simulator</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/9297750" target="_blank" rel="noopener noreferrer">9297750</a>): Live on <a href="https://odcmatrix.com/inside.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/inside.html</a>, allowing visitors to trace high-voltage utility feeds through transformers, switchgear, UPS banks, and generators—and intentionally break components to observe redundancy behavior.</li>
+<li><strong>2D Hall Airflow &amp; Heat Simulator</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/4429a5b" target="_blank" rel="noopener noreferrer">4429a5b</a>): Lets users paint hot aisles, cold aisles, CRAH units, and containment barriers inside a server hall and watch thermal plumes rise and recirculate in real time.</li>
+<li><strong>3D Campus Builder</strong> (<a href="https://github.com/jcali0351/onlydatacenters/commit/7d104b1" target="_blank" rel="noopener noreferrer">7d104b1</a>): Built on Three.js r160 and live at <a href="https://odcmatrix.com/campus-3d.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/campus-3d.html</a>, generating an interactive 3D campus—complete with evaporative cooling towers, steam plumes, and a dissolving roof—directly from capacity and cooling inputs.</li>
+</ul>
+
+<p>Alongside the simulators, commit <a href="https://github.com/jcali0351/onlydatacenters/commit/2cef2e0" target="_blank" rel="noopener noreferrer">2cef2e0</a> published <strong>The Data Center Debate</strong> (<a href="https://odcmatrix.com/debate.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/debate.html</a>), commit <a href="https://github.com/jcali0351/onlydatacenters/commit/9b0b552" target="_blank" rel="noopener noreferrer">9b0b552</a> chronicled eight eras of computing infrastructure on <a href="https://odcmatrix.com/history.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/history.html</a>, and commit <a href="https://github.com/jcali0351/onlydatacenters/commit/cca9e12" target="_blank" rel="noopener noreferrer">cca9e12</a> shipped <strong>What Runs Here?</strong> (<a href="https://odcmatrix.com/what-runs-here.html" target="_blank" rel="noopener noreferrer">odcmatrix.com/what-runs-here.html</a>), the field guide, rack generations, noise and heat-reuse explainers, and place-level siting rationales.</p>
+
+<h2>Fourteen Languages, Upgraded Facility Profiles, and Audited Photography <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>On December 14, ODC Matrix scaled its presentation and international reach. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/8b978d1" target="_blank" rel="noopener noreferrer">8b978d1</a> shipped <strong>14 language dictionaries</strong>—Spanish, Chinese, Hindi, Arabic, Portuguese, French, Russian, Japanese, German, Korean, Indonesian, Italian, Dutch, and Swedish—wired to a header language selector.</p>
+
+<p>Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/75fa8a1" target="_blank" rel="noopener noreferrer">75fa8a1</a> rebuilt individual facility profiles with status badges, OpenStreetMap element IDs, headline metric tiles, a satellite ruler, nearby infrastructure tables, explicit <em>&quot;Not in our sources&quot;</em> transparency markers, and one-click printable PDF reports. Every Wikimedia Commons photograph pulled by <code>tools/site_photos.py</code> was manually audited by eye in commit <a href="https://github.com/jcali0351/onlydatacenters/commit/82eb42b" target="_blank" rel="noopener noreferrer">82eb42b</a>: <strong>11 mismatched images</strong> (substations, office towers, sculptures, and unrelated streets) were blocked, leaving <strong>86 verified facility photographs</strong>. Commit <a href="https://github.com/jcali0351/onlydatacenters/commit/07a0ff3" target="_blank" rel="noopener noreferrer">07a0ff3</a> closed the day with full XML sitemaps (<code>sitemap-index.xml</code>) covering pages, facilities, places, and companies.</p>
+
+<h2>UX &amp; Accessibility Refinement Sprint <span class="badge badge-active">ACTIVE DEVELOPMENT</span></h2>
+
+<p>Following Phase 2, a six-track UX and accessibility sprint—covering homepage audience paths, shareable directory search filters, 4.5:1 facility label contrast, 320 px mobile header responsiveness, internal SEO linking, and a buyer shortlist in Compare—was staged on draft branches <code>sprint/odc-1-homepage</code> through <code>sprint/odc-6-shortlist</code> and consolidated on <code>sprint/odc-integration</code> (<a href="https://github.com/jcali0351/onlydatacenters/commit/fafc226" target="_blank" rel="noopener noreferrer">fafc226</a>). Those draft pull requests (#1–#7) remain unmerged and under review, and are not yet deployed to production.</p>
+
+<h2>Physics-First Simulation in Plain Browser JavaScript <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>What separated Phase 2 from static infographic sites was a commitment to real-time, inspectable math running entirely client-side with zero server lock-in. In the airflow simulator (<a href="https://github.com/jcali0351/onlydatacenters/commit/4429a5b" target="_blank" rel="noopener noreferrer">4429a5b</a>, refined in <a href="https://github.com/jcali0351/onlydatacenters/commit/9259155" target="_blank" rel="noopener noreferrer">9259155</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/8a4412d" target="_blank" rel="noopener noreferrer">8a4412d</a>), hot exhaust rises into a dedicated ceiling return layer instead of pooling artificially in room corners, sealed containment zones balance pressure independently, and starved racks pull warm air back across aisle gaps—demonstrating visually why hot-aisle/cold-aisle containment matters at modern rack densities.</p>
+
+<p>Similarly, the facility-level cooling estimator (<a href="https://github.com/jcali0351/onlydatacenters/commit/49b2170" target="_blank" rel="noopener noreferrer">49b2170</a>) evaluates live local weather to show whether a campus can currently run on free outside-air cooling, evaporative cooling, or mechanical chillers, while water-consumption figures are translated into intuitive everyday units alongside source citations beside every fact (<a href="https://github.com/jcali0351/onlydatacenters/commit/8846471" target="_blank" rel="noopener noreferrer">8846471</a>). Even the technical glossary operates inline: commits <a href="https://github.com/jcali0351/onlydatacenters/commit/b28a40f" target="_blank" rel="noopener noreferrer">b28a40f</a> and <a href="https://github.com/jcali0351/onlydatacenters/commit/2509c74" target="_blank" rel="noopener noreferrer">2509c74</a> highlight the first mention of technical terms with non-intrusive pop-up definitions while explicitly skipping interactive controls and widgets.</p>
+
+<h2>Editorial Honesty and Global Reach <span class="badge badge-deployed">DEPLOYED</span></h2>
+
+<p>Two design principles established on December 14 became permanent fixtures of the site. First, transparency on missing data: upgraded facility records explicitly display <em>&quot;Not in our sources&quot;</em> rather than silently omitting fields or guessing power figures. Second, global accessibility: all 14 language dictionaries use native browser country names, keep phone menus internally scrollable on compact screens (<a href="https://github.com/jcali0351/onlydatacenters/commit/98f3191" target="_blank" rel="noopener noreferrer">98f3191</a>), and pair every static HTML page with structured XML sitemaps so search engines index individual facilities, counties, states, countries, and companies directly.</p>
+
+<h2>Featured Image Brief</h2>
+
+<ul>
+<li><strong>Subject</strong>: Triptych highlighting ODC Matrix's interactive engineering tools: the Colocation Power &amp; Cost calculator (<code>calculators.png</code>), the Inside a Data Center anatomy hero (<code>inside.png</code>), and the 3D Campus Studio controls (<code>campus-3d.png</code>).</li>
+<li><strong>Palette &amp; Style</strong>: Deep Midnight navy panels with electric-blue interactive sliders and clear monospace readouts.</li>
+<li><strong>Usage</strong>: Hero image for Dev Journal #02 on <code>/blog.html</code>.</li>
+</ul>
+
+<p><strong>DESIGN. DEVELOP. DOMINATE.</strong></p>
+    </article>
+    <nav class="nav-footer" aria-label="Article navigation">
+      <div><a href="../01-phase-1-global-catalogue-and-context/post.html">&larr; 01. From Zero to 3,634 Facilities: Building the ODC Matrix Global Catalogue</a></div>
+      <div><a href="../03-odc-matrix-rebrand-and-midnight-design-system/post.html">03. Becoming ODC Matrix: The Midnight Design System and 3D Campus Studio &rarr;</a></div>
+    </nav>
+  </main>
+</body>
+</html>

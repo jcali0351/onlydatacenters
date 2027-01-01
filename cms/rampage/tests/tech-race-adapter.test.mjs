@@ -733,6 +733,7 @@ test('GAME-TECH-RACE-004: studio.py publishes exact scoped Tech Race runtime fil
     'tech-race-kit-bridge.js',
     'tech-race-progression.js',
     'tech-race-inspect.js',
+    'tech-race-contracts.js',
     'tech-race-gamepad.js',
     'tech-race-adapter.js',
     'tech-race-ui.js',

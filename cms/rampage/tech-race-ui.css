@@ -679,13 +679,15 @@
 .trw-next-actions{
   display:flex;
   align-items:center;
+  justify-content:flex-end;
   flex-wrap:wrap;
   gap:5px;
-  flex:none;
+  flex:0 1 auto;
 }
 .trw-next-btn{min-height:32px;padding:4px 10px;font-size:11px;white-space:nowrap}
 .trw-compare-toggle.has-racks{border-color:#38e0ff;color:#b8f7ff;background:#0a3452}
-.trw-compare-toggle.is-active{border-color:var(--trw-mint);background:#0a3e38;color:#b4ffe8}
+.trw-compare-toggle.is-active,.trw-contracts-toggle.is-active{border-color:var(--trw-mint);background:#0a3e38;color:#b4ffe8}
+.trw-contracts-toggle.has-ready{border-color:var(--trw-mint);color:#8effda;background:#083b31}
 
 /* Benefit line inside Procurement cards */
 .trw-benefit-line{
@@ -1261,15 +1263,200 @@
   padding-top:4px;
   border-top:1px solid #153c59;
 }
+/* GAME-TECH-RACE-009 — Engineering Challenge Board, Performance Scoreboard & Native Progress Bars */
+.trw-prog{
+  appearance:none;
+  display:block;
+  width:100%;
+  height:6px;
+  border:0 solid;
+  border-radius:999px;
+  background:#0a2238;
+  overflow:clip;
+}
+.trw-prog::-webkit-progress-bar{
+  background:transparent;
+}
+.trw-prog::-webkit-progress-value{
+  background:linear-gradient(90deg,#1ea4d4,#4df5c8);
+  border-radius:999px;
+  transition:inline-size .25s ease;
+}
+.trw-prog::-moz-progress-bar{
+  background:linear-gradient(90deg,#1ea4d4,#4df5c8);
+  border-radius:999px;
+  transition:inline-size .25s ease;
+}
+.trw-contracts-panel{
+  max-height:min(460px, 84%);
+  overflow:hidden;
+}
+.trw-contracts-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding-right:2px;
+}
+.trw-contracts-body > *{
+  flex:0 0 auto;
+}
+.trw-score-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+}
+.trw-score-tile{
+  padding:5px 7px;
+  border-radius:7px;
+  background:#041323;
+  border:1px solid #184363;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+}
+.trw-score-lbl{
+  font-size:9.5px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--trw-muted);
+}
+.trw-score-val{
+  font-size:12px;
+  font-weight:750;
+  color:#effaff;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.trw-score-val.is-ok{color:var(--trw-mint)}
+.trw-score-sub{
+  font-size:10px;
+  color:#94c4e2;
+  overflow-wrap:anywhere;
+}
+.trw-tier-ladder{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+}
+.trw-tier-chip{
+  padding:4px 6px;
+  border-radius:6px;
+  background:#05172a;
+  border:1px solid #173e5c;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  font-size:10px;
+  color:#9ac6e2;
+  min-width:0;
+}
+.trw-tier-chip strong{
+  font-size:10.5px;
+  color:#e4f6ff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.trw-tier-chip.is-current{
+  border-color:var(--trw-cyan);
+  background:#0a304d;
+  color:#d9f7ff;
+}
+.trw-tier-chip.is-met{
+  border-color:#268a73;
+}
+.trw-contract-detail-head{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.trw-contract-meta-row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trw-contract-table-wrap{
+  max-block-size:195px;
+}
+.trw-contract-racks-wrap{
+  max-block-size:145px;
+}
+.trw-contract-gates-table th,.trw-contract-gates-table td,
+.trw-contract-racks-table th,.trw-contract-racks-table td{
+  white-space:normal;
+}
+.trw-gate-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:1px 6px;
+  border-radius:5px;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.trw-gate-pill.is-met{background:#08382c;border:1px solid #299e80;color:#7effd4}
+.trw-gate-pill.is-miss{background:#3d161d;border:1px solid #b54552;color:#ffc4c4}
+.trw-contract-racks-box{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.trw-contract-racks-box .trw-sub-title{margin:0}
+.trw-cluster-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.trw-contract-more{
+  border:1px solid #163d5b;
+  border-radius:7px;
+  background:#041323;
+  padding:5px 8px;
+}
+.trw-contract-more summary{
+  cursor:pointer;
+  font-size:11px;
+  font-weight:700;
+  color:#9ee3ff;
+  list-style-position:inside;
+}
+.trw-contract-more-body{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-top:6px;
+}
+.trw-rec-items{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trw-confirm-prompt{
+  font-size:11px;
+  font-weight:750;
+  color:#ffe394;
+}
 @media (max-width: 1080px){
   .trw-canvas-wrap{flex:0 0 auto}
-  .trw-inspect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trw-inspect-panel{position:static;max-height:none;box-shadow:none;backdrop-filter:none}
-  .trw-inspect-table-wrap{max-block-size:none}
+  .trw-inspect-grid,.trw-score-strip,.trw-tier-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trw-inspect-panel,.trw-contracts-panel{position:static;max-height:none;overflow:visible;box-shadow:none;backdrop-filter:none}
+  .trw-contracts-body{overflow:visible;padding-right:0}
+  .trw-inspect-table-wrap,.trw-contract-table-wrap,.trw-contract-racks-wrap{max-block-size:none}
   .trw-inspect-select{max-width:100%;width:100%}
 }
 @media (max-width: 640px), (pointer: coarse){
-  .trw-filter-select,.trw-filter-chip,.trw-filter-reset,.trw-inspect-select{min-height:44px}
+  .trw-filter-select,.trw-filter-chip,.trw-filter-reset,.trw-inspect-select,.trw-contracts-toggle{min-height:44px}
+  .trw-contract-more summary{padding:8px 0}
 }
 @media (prefers-reduced-motion: reduce){
   .trw-root *{transition:none!important;animation:none!important}

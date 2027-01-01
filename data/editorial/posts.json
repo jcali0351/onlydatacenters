@@ -160,5 +160,1788 @@
       "section": "power",
       "caption": "Phase 1 figures from the December disclosures"
     }
+  },
+  {
+    "slug": "devjournal-01-global-catalogue-and-context",
+    "headline": "From Zero to 3,634 Facilities: Building the ODC Matrix Global Catalogue",
+    "subtitle": "Development Journal",
+    "seoTitle": "Building the 3,634-Site Global Catalogue | ODC Matrix | ODC Matrix",
+    "deck": "How ODC Matrix launched its open data center catalogue: 3,634 mapped facilities, 101 AI campuses, grid context, satellite time-lapses, and SEC capex.",
+    "excerpt": "How ODC Matrix launched its open data center catalogue: 3,634 mapped facilities, 101 AI campuses, grid context, satellite time-lapses, and SEC capex.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "Global Catalogue",
+      "AI Infrastructure",
+      "Open Data",
+      "Satellite"
+    ],
+    "related": [],
+    "asOf": "2026-12-13",
+    "published": "2026-12-31",
+    "caption": "The deployed data center directory combines global facility counters with searchable filters for country, company and status. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/03066d2",
+        "label": "github.com/jcali0351/onlydatacenters/commit/03066d2",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/05b8613",
+        "label": "github.com/jcali0351/onlydatacenters/commit/05b8613",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/12ba5ab",
+        "label": "github.com/jcali0351/onlydatacenters/commit/12ba5ab",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/227b3d5",
+        "label": "github.com/jcali0351/onlydatacenters/commit/227b3d5",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/351624b",
+        "label": "github.com/jcali0351/onlydatacenters/commit/351624b",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/3e080a2",
+        "label": "github.com/jcali0351/onlydatacenters/commit/3e080a2",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/57e2273",
+        "label": "github.com/jcali0351/onlydatacenters/commit/57e2273",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/5d32a76",
+        "label": "github.com/jcali0351/onlydatacenters/commit/5d32a76",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/a345598",
+        "label": "github.com/jcali0351/onlydatacenters/commit/a345598",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/a9523c7",
+        "label": "github.com/jcali0351/onlydatacenters/commit/a9523c7",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/ada8369",
+        "label": "github.com/jcali0351/onlydatacenters/commit/ada8369",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/d8e52d0",
+        "label": "github.com/jcali0351/onlydatacenters/commit/d8e52d0",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/e5a00f021498048cb5ecb5ab63f6f329eb81bef8",
+        "label": "github.com/jcali0351/onlydatacenters/commit/e5a00f021498048cb5ecb5ab63f6f329eb81bef8",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/f203346",
+        "label": "github.com/jcali0351/onlydatacenters/commit/f203346",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/ai-hub.html",
+        "label": "odcmatrix.com/ai-hub.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/ai.html",
+        "label": "odcmatrix.com/ai.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/companies.html",
+        "label": "odcmatrix.com/companies.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/data.html",
+        "label": "odcmatrix.com/data.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/directory.html",
+        "label": "odcmatrix.com/directory.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/map.html",
+        "label": "odcmatrix.com/map.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/methodology.html",
+        "label": "odcmatrix.com/methodology.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/news.html",
+        "label": "odcmatrix.com/news.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/pipeline.html",
+        "label": "odcmatrix.com/pipeline.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/satellite.html",
+        "label": "odcmatrix.com/satellite.html",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-01-global-catalogue-and-context/hero.webp",
+        "Cover",
+        "ODC Matrix data center directory with facility counters and filters for country, company, status and power",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** Phase 1 established the public foundation of ODC Matrix: 3,634 mapped data centers, 101 AI campuses, local grid and water context, Sentinel-2 satellite time-lapses, and static indexable pages."
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-01-global-catalogue-and-context/fig-1.webp",
+        "alt": "ODC Matrix AI Hub page",
+        "caption": "The AI Hub landing page introducing models, chips, compute ownership, and technical explainers. Screenshot: ODC Matrix",
+        "width": 1372,
+        "height": 698
+      },
+      {
+        "type": "p",
+        "text": "Every serious infrastructure platform begins with a simple, stubborn question: where are the buildings, how much power do they draw, and what sits next door? When development opened on December 13, 2026, the goal behind ODC Matrix—originally launched under the name Only Data Centers—was to replace scattered spreadsheets and paywalled PDFs with one open, verifiable, grid-to-rack intelligence layer."
+      }
+    ],
+    "sections": [
+      {
+        "id": "the-phase-1-foundation-3-634-sites-on-one-map-deployed",
+        "title": "The Phase 1 Foundation: 3,634 Sites on One Map",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The initial repository commit ([e5a00f0](https://github.com/jcali0351/onlydatacenters/commit/e5a00f021498048cb5ecb5ab63f6f329eb81bef8)) assembled the core data pipeline from two primary public datasets: OpenStreetMap data center records worldwide and Epoch AI's tracked frontier AI campuses. That first catalogue snapshot indexed **3,634 mapped facilities** across **119 countries**, including **3,081 named sites** and **101 AI campuses** representing **20,985 MW** of AI power tracked in the December 13 snapshot and **53,928 MW** of planned capacity."
+          },
+          {
+            "type": "p",
+            "text": "Rather than burying those records behind a single client-side table, Phase 1 shipped a complete public surface: the world map ([odcmatrix.com/map.html](https://odcmatrix.com/map.html)), the searchable global directory ([odcmatrix.com/directory.html](https://odcmatrix.com/directory.html)), individual facility records, AI campus views ([odcmatrix.com/ai.html](https://odcmatrix.com/ai.html)), and geographic place hubs. Every record clearly states its provenance—distinguishing volunteer-mapped OpenStreetMap entries from Epoch AI's satellite- and permit-verified AI campuses—and links directly to [odcmatrix.com/methodology.html](https://odcmatrix.com/methodology.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-01-global-catalogue-and-context/fig-2.webp",
+            "alt": "World map with clusters of blue dots marking mapped data centers and larger circles marking AI campuses",
+            "caption": "The live world map shows 3,634 mapped sites, with larger circles representing AI campuses sized by power. Screenshot: ODC Matrix · Map data: OpenStreetMap contributors",
+            "width": 1272,
+            "height": 638
+          }
+        ]
+      },
+      {
+        "id": "the-ai-hub-and-plain-language-technical-reference-deployed",
+        "title": "The AI Hub and Plain-Language Technical Reference",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Infrastructure numbers only matter when readers understand the silicon and electrical physics behind them. Minutes after the catalogue landed, commit [f203346](https://github.com/jcali0351/onlydatacenters/commit/f203346) launched the AI Hub ([odcmatrix.com/ai-hub.html](https://odcmatrix.com/ai-hub.html)), pairing Epoch AI data tables on frontier models, accelerator chips, and compute ownership with eight illustrated explainers and an alphabetical glossary. A follow-up commit ([ada8369](https://github.com/jcali0351/onlydatacenters/commit/ada8369)) added the dedicated Methodology page so readers could audit every data join and assumption."
+          }
+        ]
+      },
+      {
+        "id": "site-context-putting-every-facility-on-its-real-grid-deployed",
+        "title": "Site Context: Putting Every Facility on Its Real Grid",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A dot on a map does not tell a community, utility planner, or engineer why a campus was sited there. Commit [03066d2](https://github.com/jcali0351/onlydatacenters/commit/03066d2) enriched every facility record with local physical and civic context: the nearest town, nearby high-voltage transmission substations and power plants from OpenStreetMap, regional electricity generation mixes and industrial power prices from EIA and Our World in Data, World Resources Institute Aqueduct 4.0 water-stress indicators, U.S. Census county demographics, and live local weather conditions."
+          },
+          {
+            "type": "p",
+            "text": "That same day, commit [a345598](https://github.com/jcali0351/onlydatacenters/commit/a345598) added two dynamic tracking layers: the quarterly AI campus build pipeline ([odcmatrix.com/pipeline.html](https://odcmatrix.com/pipeline.html)), charting megawatts scheduled to come online by quarter, and a daily automated news feed ([odcmatrix.com/news.html](https://odcmatrix.com/news.html)) tagged by topic, state, and company using GDELT with Google News fallback."
+          }
+        ]
+      },
+      {
+        "id": "from-space-sec-filings-and-open-data-downloads-deployed",
+        "title": "From Space, SEC Filings, and Open Data Downloads",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "To make physical construction verifiable from orbit, commit [227b3d5](https://github.com/jcali0351/onlydatacenters/commit/227b3d5) launched **From Space** ([odcmatrix.com/satellite.html](https://odcmatrix.com/satellite.html)), delivering Sentinel-2 satellite time-lapses for **76 AI campuses** refreshed on a monthly cadence. Commit [a9523c7](https://github.com/jcali0351/onlydatacenters/commit/a9523c7) connected physical sites to corporate balance sheets on [odcmatrix.com/companies.html](https://odcmatrix.com/companies.html), pulling capital-expenditure figures from SEC filings alongside each operator's campuses and energy partners."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-01-global-catalogue-and-context/fig-3.webp",
+            "alt": "From Space gallery showing satellite views and 2017 to 2026 timeline controls for eight AI campuses",
+            "caption": "The deployed From Space gallery pairs Sentinel-2 imagery of AI campuses with timeline controls covering 2017 through 2026. Screenshot: ODC Matrix · Imagery: Sentinel-2",
+            "width": 1296,
+            "height": 636
+          },
+          {
+            "type": "p",
+            "text": "Two structural decisions locked in long-term discoverability and openness. First, commit [12ba5ab](https://github.com/jcali0351/onlydatacenters/commit/12ba5ab) introduced `tools/build_pages.py`, generating real, crawlable HTML pages for every site, country, U.S. state, county, and company instead of relying on hash routes. Second, commit [d8e52d0](https://github.com/jcali0351/onlydatacenters/commit/d8e52d0) opened the raw catalogue on [odcmatrix.com/data.html](https://odcmatrix.com/data.html) with direct CSV and GeoJSON downloads plus an embeddable map builder, while commit [5d32a76](https://github.com/jcali0351/onlydatacenters/commit/5d32a76) brought the interactive World Pulse globe to the homepage."
+          }
+        ]
+      },
+      {
+        "id": "data-pipeline-architecture-and-source-discipline-deployed",
+        "title": "Data Pipeline Architecture and Source Discipline",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Behind the public pages lies a reproducible, open-source build pipeline documented directly in the repository's `README.md`. Raw facility locations are queried globally from OpenStreetMap via QLever (`tools/osm_dc.py`) and joined against Epoch AI's structured campus and GPU-cluster releases (`tools/epoch.py`) with Nominatim geocoding cached locally to keep rebuilds deterministic. Administrative boundaries come from public-domain Natural Earth admin-0/admin-1 GeoJSON and U.S. Census 2024 county shapefiles, allowing `tools/build_catalog.py` to emit compact, static JSON payloads under `data/site/` (`points.json`, `ai.json`, `summary.json`, and per-country `sites/<CC>.json`)."
+          },
+          {
+            "type": "p",
+            "text": "Local context follows the same verifiable chain. `tools/context_osm.py` harvests nearby towns, high-voltage substations, and power plants, while `tools/build_context.py` merges EIA state generation and industrial electricity tables, Our World in Data energy series, U.S. Census ACS 5-year county tables, and WRI Aqueduct 4.0 water-risk layers. By keeping every join transparent and publishing the full raw catalogue as CSV and GeoJSON on [odcmatrix.com/data.html](https://odcmatrix.com/data.html), ODC Matrix ensures journalists, planners, and engineers can audit every figure back to its upstream public record."
+          }
+        ]
+      },
+      {
+        "id": "visual-identity-foundations-and-performance-guardrails-deployed",
+        "title": "Visual Identity Foundations and Performance Guardrails",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Even on Day 1, the team iterated rapidly on visual legibility and mobile responsiveness. Commits [57e2273](https://github.com/jcali0351/onlydatacenters/commit/57e2273), [3e080a2](https://github.com/jcali0351/onlydatacenters/commit/3e080a2), and [05b8613](https://github.com/jcali0351/onlydatacenters/commit/05b8613) standardized the palette around deep navy and electric blue (`#0068E8` / `#38A3FF` on dark surfaces), replaced external font dependencies with self-hosted Inter and Source Sans 3 (OFL), and tightened table spacing and filter bars across data-heavy views. Adding 49 freely licensed, individually credited Wikimedia Commons photographs ([351624b](https://github.com/jcali0351/onlydatacenters/commit/351624b)) grounded the numbers in real industrial architecture—setting the visual and editorial standard for everything that followed."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-13"
+  },
+  {
+    "slug": "devjournal-02-calculators-simulators-and-global-scale",
+    "headline": "Inside the Facility: Calculators, Airflow Physics, 3D Campuses, and 14 Languages",
+    "subtitle": "Development Journal",
+    "seoTitle": "Calculators, Airflow Physics & 3D Builder | ODC Matrix | ODC Matrix",
+    "deck": "Inside Phase 2 of ODC Matrix: six engineering calculators, a 2D hall airflow simulator, Three.js 3D campus builder, 14 languages, and verified photos.",
+    "excerpt": "Inside Phase 2 of ODC Matrix: six engineering calculators, a 2D hall airflow simulator, Three.js 3D campus builder, 14 languages, and verified photos.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "Calculators",
+      "Airflow",
+      "3D Builder",
+      "Internationalization"
+    ],
+    "related": [],
+    "asOf": "2026-12-14",
+    "published": "2026-12-31",
+    "caption": "The deployed 3D Campus Builder renders a configurable 250 MW campus with controls for data halls, cooling and power. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/07a0ff3",
+        "label": "github.com/jcali0351/onlydatacenters/commit/07a0ff3",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/20d3a43",
+        "label": "github.com/jcali0351/onlydatacenters/commit/20d3a43",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/2509c74",
+        "label": "github.com/jcali0351/onlydatacenters/commit/2509c74",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/2cef2e0",
+        "label": "github.com/jcali0351/onlydatacenters/commit/2cef2e0",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/30ba12f",
+        "label": "github.com/jcali0351/onlydatacenters/commit/30ba12f",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/4429a5b",
+        "label": "github.com/jcali0351/onlydatacenters/commit/4429a5b",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/49b2170",
+        "label": "github.com/jcali0351/onlydatacenters/commit/49b2170",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/75fa8a1",
+        "label": "github.com/jcali0351/onlydatacenters/commit/75fa8a1",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/7d104b1",
+        "label": "github.com/jcali0351/onlydatacenters/commit/7d104b1",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/82eb42b",
+        "label": "github.com/jcali0351/onlydatacenters/commit/82eb42b",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/8846471",
+        "label": "github.com/jcali0351/onlydatacenters/commit/8846471",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/8a4412d",
+        "label": "github.com/jcali0351/onlydatacenters/commit/8a4412d",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/8b978d1",
+        "label": "github.com/jcali0351/onlydatacenters/commit/8b978d1",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/9259155",
+        "label": "github.com/jcali0351/onlydatacenters/commit/9259155",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/9297750",
+        "label": "github.com/jcali0351/onlydatacenters/commit/9297750",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/98f3191",
+        "label": "github.com/jcali0351/onlydatacenters/commit/98f3191",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/9b0b552",
+        "label": "github.com/jcali0351/onlydatacenters/commit/9b0b552",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/b28a40f",
+        "label": "github.com/jcali0351/onlydatacenters/commit/b28a40f",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/cca9e12",
+        "label": "github.com/jcali0351/onlydatacenters/commit/cca9e12",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/e316e2a",
+        "label": "github.com/jcali0351/onlydatacenters/commit/e316e2a",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/ecc3f9c",
+        "label": "github.com/jcali0351/onlydatacenters/commit/ecc3f9c",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/fafc226",
+        "label": "github.com/jcali0351/onlydatacenters/commit/fafc226",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/calculators.html",
+        "label": "odcmatrix.com/calculators.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/campus-3d.html",
+        "label": "odcmatrix.com/campus-3d.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/compare.html",
+        "label": "odcmatrix.com/compare.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/debate.html",
+        "label": "odcmatrix.com/debate.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/history.html",
+        "label": "odcmatrix.com/history.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/inside.html",
+        "label": "odcmatrix.com/inside.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/near.html",
+        "label": "odcmatrix.com/near.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/what-runs-here.html",
+        "label": "odcmatrix.com/what-runs-here.html",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-02-calculators-simulators-and-global-scale/hero.webp",
+        "Cover",
+        "3D Campus Builder showing a hyperscale data center campus at golden hour beside capacity and cooling controls",
+        1280,
+        720
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** Phase 2 transformed ODC Matrix from a reference atlas into an interactive engineering toolkit with calculators, airflow physics, a 3D campus builder, 14 language dictionaries, and manually reviewed facility photography."
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-02-calculators-simulators-and-global-scale/fig-1.webp",
+        "alt": "Colocation power and cost calculator with rack inputs and six result cards for power and electricity costs",
+        "caption": "The live colocation calculator estimates power draw and monthly and annual electricity costs from rack settings and local electricity rates. Screenshot: ODC Matrix",
+        "width": 1304,
+        "height": 598
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-02-calculators-simulators-and-global-scale/fig-2.webp",
+        "alt": "Power failure simulator diagram connecting two utility feeds, UPS units, power strips, generators and a dual-corded server",
+        "caption": "The deployed power failure simulator lets visitors disconnect utility feeds, batteries, generators or power strips to test redundancy. Screenshot: ODC Matrix",
+        "width": 1304,
+        "height": 644
+      },
+      {
+        "type": "p",
+        "text": "Once the global catalogue was live, the next challenge was utility. Engineers, policy researchers, students, and local residents do not just want to read about megawatts and Power Usage Effectiveness (PUE)—they want to test scenarios, compare facilities side by side, and see how electricity and heat behave inside a real hall. Between late December 13 and December 14, 2026, ODC Matrix shipped its interactive engineering layer and expanded to a global, multilingual audience."
+      }
+    ],
+    "sections": [
+      {
+        "id": "practical-calculators-near-me-briefings-and-side-by-side-compare-deployed",
+        "title": "Practical Calculators, Near-Me Briefings, and Side-by-Side Compare",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [ecc3f9c](https://github.com/jcali0351/onlydatacenters/commit/ecc3f9c) launched the interactive calculators suite at [odcmatrix.com/calculators.html](https://odcmatrix.com/calculators.html), covering colocation power and monthly/annual cost against state EIA industrial electricity rates, GPU cluster sizing, uptime tier availability, published AI energy use, and—added in commit [30ba12f](https://github.com/jcali0351/onlydatacenters/commit/30ba12f)—fiber speed-of-light latency between major internet hubs."
+          },
+          {
+            "type": "p",
+            "text": "For local discovery and procurement comparison, commit [e316e2a](https://github.com/jcali0351/onlydatacenters/commit/e316e2a) delivered **Data Centers Near Me** ([odcmatrix.com/near.html](https://odcmatrix.com/near.html)), a ZIP and city radius finder with a printable one-page civic briefing, while commit [20d3a43](https://github.com/jcali0351/onlydatacenters/commit/20d3a43) added **Compare** ([odcmatrix.com/compare.html](https://odcmatrix.com/compare.html)) to line up to four facilities side by side."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-02-calculators-simulators-and-global-scale/fig-3.webp",
+            "alt": "Data Centers Near Me map showing data centers within a radius around ZIP code 20147 in Ashburn, Virginia, and their operators",
+            "caption": "The live Data Centers Near Me finder maps sites within 25 miles of a ZIP code and lists the companies operating them. Screenshot: ODC Matrix · Map data: OpenStreetMap contributors",
+            "width": 1296,
+            "height": 570
+          }
+        ]
+      },
+      {
+        "id": "inside-a-data-center-power-failures-airflow-physics-and-3d-campuses-deployed",
+        "title": "Inside a Data Center: Power Failures, Airflow Physics, and 3D Campuses",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Three commits turned abstract infrastructure concepts into hands-on simulations:"
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**Power-Chain Anatomy & Failure Simulator** ([9297750](https://github.com/jcali0351/onlydatacenters/commit/9297750)): Live on [odcmatrix.com/inside.html](https://odcmatrix.com/inside.html), allowing visitors to trace high-voltage utility feeds through transformers, switchgear, UPS banks, and generators—and intentionally break components to observe redundancy behavior.",
+              "**2D Hall Airflow & Heat Simulator** ([4429a5b](https://github.com/jcali0351/onlydatacenters/commit/4429a5b)): Lets users paint hot aisles, cold aisles, CRAH units, and containment barriers inside a server hall and watch thermal plumes rise and recirculate in real time.",
+              "**3D Campus Builder** ([7d104b1](https://github.com/jcali0351/onlydatacenters/commit/7d104b1)): Built on Three.js r160 and live at [odcmatrix.com/campus-3d.html](https://odcmatrix.com/campus-3d.html), generating an interactive 3D campus—complete with evaporative cooling towers, steam plumes, and a dissolving roof—directly from capacity and cooling inputs."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Alongside the simulators, commit [2cef2e0](https://github.com/jcali0351/onlydatacenters/commit/2cef2e0) published **The Data Center Debate** ([odcmatrix.com/debate.html](https://odcmatrix.com/debate.html)), commit [9b0b552](https://github.com/jcali0351/onlydatacenters/commit/9b0b552) chronicled eight eras of computing infrastructure on [odcmatrix.com/history.html](https://odcmatrix.com/history.html), and commit [cca9e12](https://github.com/jcali0351/onlydatacenters/commit/cca9e12) shipped **What Runs Here?** ([odcmatrix.com/what-runs-here.html](https://odcmatrix.com/what-runs-here.html)), the field guide, rack generations, noise and heat-reuse explainers, and place-level siting rationales."
+          }
+        ]
+      },
+      {
+        "id": "fourteen-languages-upgraded-facility-profiles-and-audited-photography-deployed",
+        "title": "Fourteen Languages, Upgraded Facility Profiles, and Audited Photography",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 14, ODC Matrix scaled its presentation and international reach. Commit [8b978d1](https://github.com/jcali0351/onlydatacenters/commit/8b978d1) shipped **14 language dictionaries**—Spanish, Chinese, Hindi, Arabic, Portuguese, French, Russian, Japanese, German, Korean, Indonesian, Italian, Dutch, and Swedish—wired to a header language selector."
+          },
+          {
+            "type": "p",
+            "text": "Commit [75fa8a1](https://github.com/jcali0351/onlydatacenters/commit/75fa8a1) rebuilt individual facility profiles with status badges, OpenStreetMap element IDs, headline metric tiles, a satellite ruler, nearby infrastructure tables, explicit *\"Not in our sources\"* transparency markers, and one-click printable PDF reports. Every Wikimedia Commons photograph pulled by `tools/site_photos.py` was manually audited by eye in commit [82eb42b](https://github.com/jcali0351/onlydatacenters/commit/82eb42b): **11 mismatched images** (substations, office towers, sculptures, and unrelated streets) were blocked, leaving **86 verified facility photographs**. Commit [07a0ff3](https://github.com/jcali0351/onlydatacenters/commit/07a0ff3) closed the day with full XML sitemaps (`sitemap-index.xml`) covering pages, facilities, places, and companies."
+          }
+        ]
+      },
+      {
+        "id": "physics-first-simulation-in-plain-browser-javascript-deployed",
+        "title": "Physics-First Simulation in Plain Browser JavaScript",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "What separated Phase 2 from static infographic sites was a commitment to real-time, inspectable math running entirely client-side with zero server lock-in. In the airflow simulator ([4429a5b](https://github.com/jcali0351/onlydatacenters/commit/4429a5b), refined in [9259155](https://github.com/jcali0351/onlydatacenters/commit/9259155) and [8a4412d](https://github.com/jcali0351/onlydatacenters/commit/8a4412d)), hot exhaust rises into a dedicated ceiling return layer instead of pooling artificially in room corners, sealed containment zones balance pressure independently, and starved racks pull warm air back across aisle gaps—demonstrating visually why hot-aisle/cold-aisle containment matters at modern rack densities."
+          },
+          {
+            "type": "p",
+            "text": "Similarly, the facility-level cooling estimator ([49b2170](https://github.com/jcali0351/onlydatacenters/commit/49b2170)) evaluates live local weather to show whether a campus can currently run on free outside-air cooling, evaporative cooling, or mechanical chillers, while water-consumption figures are translated into intuitive everyday units alongside source citations beside every fact ([8846471](https://github.com/jcali0351/onlydatacenters/commit/8846471)). Even the technical glossary operates inline: commits [b28a40f](https://github.com/jcali0351/onlydatacenters/commit/b28a40f) and [2509c74](https://github.com/jcali0351/onlydatacenters/commit/2509c74) highlight the first mention of technical terms with non-intrusive pop-up definitions while explicitly skipping interactive controls and widgets."
+          }
+        ]
+      },
+      {
+        "id": "editorial-honesty-and-global-reach-deployed",
+        "title": "Editorial Honesty and Global Reach",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Two design principles established on December 14 became permanent fixtures of the site. First, transparency on missing data: upgraded facility records explicitly display *\"Not in our sources\"* rather than silently omitting fields or guessing power figures. Second, global accessibility: all 14 language dictionaries use native browser country names, keep phone menus internally scrollable on compact screens ([98f3191](https://github.com/jcali0351/onlydatacenters/commit/98f3191)), and pair every static HTML page with structured XML sitemaps so search engines index individual facilities, counties, states, countries, and companies directly."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-14"
+  },
+  {
+    "slug": "devjournal-03-odc-matrix-rebrand-and-midnight",
+    "headline": "Becoming ODC Matrix: The Midnight Design System and 3D Campus Studio",
+    "subtitle": "Development Journal",
+    "seoTitle": "ODC Matrix Rebrand & Midnight Design System | ODC Matrix | ODC Matrix",
+    "deck": "How Only Data Centers evolved into ODC Matrix on odcmatrix.com with the dark-navy Midnight theme, looping hall films, Campus Studio, and Engineer Mode.",
+    "excerpt": "How Only Data Centers evolved into ODC Matrix on odcmatrix.com with the dark-navy Midnight theme, looping hall films, Campus Studio, and Engineer Mode.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "Rebrand",
+      "Midnight Theme",
+      "Engineer Mode",
+      "Studio"
+    ],
+    "related": [],
+    "asOf": "2026-12-29",
+    "published": "2026-12-31",
+    "caption": "The deployed ODC Matrix homepage shows the new rack logo and headline over the Midnight data hall tour. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/21dbdb3",
+        "label": "github.com/jcali0351/onlydatacenters/commit/21dbdb3",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/34917db",
+        "label": "github.com/jcali0351/onlydatacenters/commit/34917db",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/3bf6bed",
+        "label": "github.com/jcali0351/onlydatacenters/commit/3bf6bed",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/42b1ccf",
+        "label": "github.com/jcali0351/onlydatacenters/commit/42b1ccf",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/5411397",
+        "label": "github.com/jcali0351/onlydatacenters/commit/5411397",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/5c32d8d",
+        "label": "github.com/jcali0351/onlydatacenters/commit/5c32d8d",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/672ce0e",
+        "label": "github.com/jcali0351/onlydatacenters/commit/672ce0e",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/74aa6cf",
+        "label": "github.com/jcali0351/onlydatacenters/commit/74aa6cf",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/7957275",
+        "label": "github.com/jcali0351/onlydatacenters/commit/7957275",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/b762e0e",
+        "label": "github.com/jcali0351/onlydatacenters/commit/b762e0e",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/c685409",
+        "label": "github.com/jcali0351/onlydatacenters/commit/c685409",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/cb82090",
+        "label": "github.com/jcali0351/onlydatacenters/commit/cb82090",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/cc0432c",
+        "label": "github.com/jcali0351/onlydatacenters/commit/cc0432c",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/de335fa",
+        "label": "github.com/jcali0351/onlydatacenters/commit/de335fa",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/e0c8a74",
+        "label": "github.com/jcali0351/onlydatacenters/commit/e0c8a74",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/",
+        "label": "odcmatrix.com/",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/studio/",
+        "label": "odcmatrix.com/studio/",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/studio/arcade.html",
+        "label": "odcmatrix.com/studio/arcade.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/studio/engineer.html",
+        "label": "odcmatrix.com/studio/engineer.html",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-03-odc-matrix-rebrand-and-midnight/hero.webp",
+        "Cover",
+        "ODC Matrix homepage with the folded-M rack logo, Midnight navy theme and data hall film",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** December 29 marked the identity leap to ODC Matrix: a dark-navy Midnight design system, vector rack mark, looping homepage films, Campus Studio, and Engineer Mode for 3D hall design."
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-03-odc-matrix-rebrand-and-midnight/fig-1.webp",
+        "alt": "ODC Matrix Data Center Studio hub",
+        "caption": "ODC Matrix Studio & Field hub on odcmatrix.com/studio/ unifying Rack Studio, Engineer Mode, Circuit, and Arcade experiences. Screenshot: ODC Matrix",
+        "width": 1400,
+        "height": 876
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-03-odc-matrix-rebrand-and-midnight/fig-2.webp",
+        "alt": "ODC Matrix Engineer Mode 3D hall studio",
+        "caption": "Engineer Mode Hall Design Studio on odcmatrix.com/studio/engineer.html modeling 48 racks, busways, water loops, and N-1 failure scenarios. Screenshot: ODC Matrix",
+        "width": 1320,
+        "height": 748
+      },
+      {
+        "type": "p",
+        "text": "By late December, the platform had outgrown the scope of a simple directory. It housed a global facility atlas, satellite time-lapses, power and thermal simulators, SEC capital-spending profiles, and an expanding 3D engineering environment. On December 29, 2026, the project underwent its defining identity and architectural transformation: becoming **ODC Matrix** on [odcmatrix.com](https://odcmatrix.com/)."
+      }
+    ],
+    "sections": [
+      {
+        "id": "the-midnight-design-system-and-vector-identity-deployed",
+        "title": "The Midnight Design System and Vector Identity",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [cb82090](https://github.com/jcali0351/onlydatacenters/commit/cb82090) introduced the ODC Matrix brand identity—pairing a geometric folded-M server-rack mark with a dark-navy header, steel framing, and electric-blue accent controls. Hours later, commit [de335fa](https://github.com/jcali0351/onlydatacenters/commit/de335fa) established the standalone **Midnight** presentation layer (`cms/midnight/`), featuring a silent three-chapter data hall tour film with automatic static fallbacks for visitors who enable reduced motion or data-saver preferences."
+          },
+          {
+            "type": "p",
+            "text": "Subsequent polish commits—[74aa6cf](https://github.com/jcali0351/onlydatacenters/commit/74aa6cf), [21dbdb3](https://github.com/jcali0351/onlydatacenters/commit/21dbdb3), [5c32d8d](https://github.com/jcali0351/onlydatacenters/commit/5c32d8d), and [672ce0e](https://github.com/jcali0351/onlydatacenters/commit/672ce0e)—aligned every hero headline, figure band, globe readout, and footer flush with the logo's left rail, updated all 14 language dictionaries and XML sitemaps to `odcmatrix.com`, and rolled out looping motion cards on the homepage. Commit [34917db](https://github.com/jcali0351/onlydatacenters/commit/34917db) converted the legacy Sources page into a full Credits page documenting data, news, font, and software attributions."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-03-odc-matrix-rebrand-and-midnight/fig-3.webp",
+            "alt": "Homepage figure band with five catalogue statistics and cyan illustrations on navy",
+            "caption": "The live homepage figure band presents five catalogue statistics with cyan and amber Midnight graphics. Screenshot: ODC Matrix",
+            "width": 1360,
+            "height": 380
+          }
+        ]
+      },
+      {
+        "id": "campus-studio-play-engineer-and-the-gigawatt-cutaway-deployed",
+        "title": "Campus Studio, Play Engineer, and the Gigawatt Cutaway",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On the same day, the 3D builder evolved from a single parameterized preview into a full interactive studio suite:"
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**Campus Studio & Saved Hall Layouts** ([b762e0e](https://github.com/jcali0351/onlydatacenters/commit/b762e0e)): Added local layout persistence, guided lessons, and side-by-side scenario comparisons directly inside the 3D viewport.",
+              "**Play Engineer & 3D Workbench** ([e0c8a74](https://github.com/jcali0351/onlydatacenters/commit/e0c8a74), [7957275](https://github.com/jcali0351/onlydatacenters/commit/7957275)): Launched a 3D training hall with career progression, equipment inspection, live power-path tracing, and structured cabling challenges.",
+              "**Four-Wing Gigawatt Campus** ([5411397](https://github.com/jcali0351/onlydatacenters/commit/5411397)): Expanded the campus renderer to a four-wing gigawatt layout complete with an interactive rack cutaway, power-failure drill, and cinematic district lighting.",
+              "**Engineer Mode** ([cc0432c](https://github.com/jcali0351/onlydatacenters/commit/cc0432c)): Shipped the dedicated Hall Design Studio at [odcmatrix.com/studio/engineer.html](https://odcmatrix.com/studio/engineer.html), where users configure rack rows, peak kW per rack, busway and water-loop overlays, and N-1 UPS or cooling capacity tests, then export reproducible classroom or engineering studies."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "unifying-studio-and-arcade-entry-points-deployed",
+        "title": "Unifying Studio and Arcade Entry Points",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "All 3D design labs and interactive modes were unified under [odcmatrix.com/studio/](https://odcmatrix.com/studio/), giving visitors a clear choice between engineering precision ([odcmatrix.com/studio/engineer.html](https://odcmatrix.com/studio/engineer.html)) and interactive gameplay ([odcmatrix.com/studio/arcade.html](https://odcmatrix.com/studio/arcade.html)). Together, the Midnight theme and Studio architecture set the visual grammar—deep navy surfaces, luminous cyan telemetry, and zero-clutter engineering controls—that defines ODC Matrix today."
+          }
+        ]
+      },
+      {
+        "id": "designing-midnight-for-high-density-engineering-screens-deployed",
+        "title": "Designing Midnight for High-Density Engineering Screens",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Midnight uses deep navy surfaces and electric blue accents to distinguish engineering readouts, busways and controls."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-03-odc-matrix-rebrand-and-midnight/fig-4.webp",
+            "alt": "Capacity atlas showing a luminous 3D globe, timeline, facility metrics and layer controls",
+            "caption": "The deployed Capacity atlas applies the Midnight theme to a dense engineering screen with a 3D globe, timeline and layer controls. Screenshot: ODC Matrix",
+            "width": 1400,
+            "height": 786
+          },
+          {
+            "type": "p",
+            "text": "The homepage tour has a static fallback. A [December 31 update](https://github.com/jcali0351/onlydatacenters/commit/3bf6bed) synchronized the headline and paragraph lettering with the film."
+          }
+        ]
+      },
+      {
+        "id": "inside-engineer-mode-reproducible-3d-hall-studies-deployed",
+        "title": "Inside Engineer Mode: Reproducible 3D Hall Studies",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The standout technical deliverable of December 29 was **Engineer Mode** ([cc0432c](https://github.com/jcali0351/onlydatacenters/commit/cc0432c), live at [odcmatrix.com/studio/engineer.html](https://odcmatrix.com/studio/engineer.html)). Rather than treating 3D graphics as decorative eye candy, Engineer Mode binds every rack row, busway, and chilled-water loop to live electrical and thermal calculations. Users adjust rack rows, racks per row, peak kW per rack, and mean IT load ratio, then immediately inspect total populated racks, peak IT load in MW, peak facility load including PUE overhead, and annual energy consumption in GWh."
+          },
+          {
+            "type": "p",
+            "text": "Built-in **Capacity Test** toggles (*Normal*, *UPS -1*, *Cooling -1*) let students and engineers stress-test redundancy in real time, while local project saving and export tools turn any configured hall into a reproducible classroom or design-review study."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-29"
+  },
+  {
+    "slug": "devjournal-04-waves-3-to-9-intelligence-and-forum",
+    "headline": "Waves 3 Through 9: Engineering Intelligence, Live Grid Pulse, and the Evidence Forum",
+    "subtitle": "Development Journal",
+    "seoTitle": "Waves 3–9: Grid Pulse, Policy & Forum | ODC Matrix | ODC Matrix",
+    "deck": "Inside ODC Matrix Waves 3 through 9: hourly U.S. Grid Pulse, source-linked policy and nuclear power studies, read-only MCP, Jobs board, and Evidence Forum.",
+    "excerpt": "Inside ODC Matrix Waves 3 through 9: hourly U.S. Grid Pulse, source-linked policy and nuclear power studies, read-only MCP, Jobs board, and Evidence Forum.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "Grid Pulse",
+      "Policy Tracker",
+      "MCP",
+      "Evidence Forum",
+      "Jobs"
+    ],
+    "related": [],
+    "asOf": "2026-12-30",
+    "published": "2026-12-31",
+    "caption": "The deployed Grid Pulse dashboard shows regional electricity demand, forecast error and generation mix across U.S. power regions. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/05d3a01",
+        "label": "github.com/jcali0351/onlydatacenters/commit/05d3a01",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/3606736",
+        "label": "github.com/jcali0351/onlydatacenters/commit/3606736",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/466dd7e",
+        "label": "github.com/jcali0351/onlydatacenters/commit/466dd7e",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/5a9900d",
+        "label": "github.com/jcali0351/onlydatacenters/commit/5a9900d",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/6aac20d",
+        "label": "github.com/jcali0351/onlydatacenters/commit/6aac20d",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/7024997",
+        "label": "github.com/jcali0351/onlydatacenters/commit/7024997",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/729b6dc",
+        "label": "github.com/jcali0351/onlydatacenters/commit/729b6dc",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/89227cf",
+        "label": "github.com/jcali0351/onlydatacenters/commit/89227cf",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/9164777",
+        "label": "github.com/jcali0351/onlydatacenters/commit/9164777",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/b50e086",
+        "label": "github.com/jcali0351/onlydatacenters/commit/b50e086",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/b9fa90a",
+        "label": "github.com/jcali0351/onlydatacenters/commit/b9fa90a",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/c432269",
+        "label": "github.com/jcali0351/onlydatacenters/commit/c432269",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/d0bbe2a",
+        "label": "github.com/jcali0351/onlydatacenters/commit/d0bbe2a",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/d476677",
+        "label": "github.com/jcali0351/onlydatacenters/commit/d476677",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/ef3ba97",
+        "label": "github.com/jcali0351/onlydatacenters/commit/ef3ba97",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/developers/mcp",
+        "label": "odcmatrix.com/developers/mcp",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/forum",
+        "label": "odcmatrix.com/forum",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/jobs/",
+        "label": "odcmatrix.com/jobs/",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/legal/covenants",
+        "label": "odcmatrix.com/legal/covenants",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/legal/global-compliance",
+        "label": "odcmatrix.com/legal/global-compliance",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/live/grid",
+        "label": "odcmatrix.com/live/grid",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/orbital/sentinel",
+        "label": "odcmatrix.com/orbital/sentinel",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/policy/moratoriums",
+        "label": "odcmatrix.com/policy/moratoriums",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/power/nuclear-btm",
+        "label": "odcmatrix.com/power/nuclear-btm",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/tools.html",
+        "label": "odcmatrix.com/tools.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/twin",
+        "label": "odcmatrix.com/twin",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-04-waves-3-to-9-intelligence-and-forum/hero.webp",
+        "Cover",
+        "Grid Pulse dashboard showing electricity demand charts and generation mixes for PJM, ERCOT, MISO, California ISO and other US power regions",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** Waves 3 through 9 added real-time U.S. grid telemetry, source-linked policy and nuclear power studies, a read-only MCP developer endpoint, a public employer job board, and the passkey-moderated Evidence Forum."
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-04-waves-3-to-9-intelligence-and-forum/fig-1.webp",
+        "alt": "Evidence Forum listing channels for Field Intel, Grid and Silicon, Law and Civic, and Careers and Trades beside a list of discussions",
+        "caption": "The live Evidence Forum organizes moderated technical discussions into topic channels with search across all discussions. Screenshot: ODC Matrix",
+        "width": 1260,
+        "height": 1038
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-04-waves-3-to-9-intelligence-and-forum/fig-2.webp",
+        "alt": "Data center jobs list showing five positions with employer names, locations, disciplines and posting dates",
+        "caption": "The deployed public job board lists employer openings with their locations, disciplines and posting dates. Screenshot: ODC Matrix",
+        "width": 1312,
+        "height": 668
+      },
+      {
+        "type": "p",
+        "text": "In the early hours of December 30, 2026, ODC Matrix executed its largest backend and analytical expansion: Waves 3 through 9. Rather than treating data centers as isolated real estate, these seven waves connected facilities to the live electrical grid, regional permitting and legal frameworks, workforce pipelines, developer APIs, and moderated community verification."
+      }
+    ],
+    "sections": [
+      {
+        "id": "wave-3-engineering-library-capacity-atlas-and-clean-licensing-deployed",
+        "title": "Wave 3: Engineering Library, Capacity Atlas, and Clean Licensing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [6aac20d](https://github.com/jcali0351/onlydatacenters/commit/6aac20d) opened the expanded engineering tools library ([odcmatrix.com/tools.html](https://odcmatrix.com/tools.html)) and the 3D Capacity Atlas ([odcmatrix.com/twin](https://odcmatrix.com/twin)), pairing interactive studies with an editorial voice cleanup across 36 pages ([b50e086](https://github.com/jcali0351/onlydatacenters/commit/b50e086))."
+          },
+          {
+            "type": "p",
+            "text": "Licensing discipline remained non-negotiable. Commits [d476677](https://github.com/jcali0351/onlydatacenters/commit/d476677) and [729b6dc](https://github.com/jcali0351/onlydatacenters/commit/729b6dc) removed PeeringDB fields from public queries, site views, and CSV exports and retired scheduled PeeringDB imports so every public record stays strictly within open, verifiable redistribution terms."
+          }
+        ]
+      },
+      {
+        "id": "wave-4-grid-pulse-and-connected-engineering-tools-deployed",
+        "title": "Wave 4: Grid Pulse and Connected Engineering Tools",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Data centers do not run on annual averages—they run on hourly regional load curves. Commits [d0bbe2a](https://github.com/jcali0351/onlydatacenters/commit/d0bbe2a), [05d3a01](https://github.com/jcali0351/onlydatacenters/commit/05d3a01), and [89227cf](https://github.com/jcali0351/onlydatacenters/commit/89227cf) launched **Grid Pulse** ([odcmatrix.com/live/grid](https://odcmatrix.com/live/grid)), charting 24-hour EIA-930 demand, generation mix, and forecast error across seven major U.S. balancing regions including PJM, ERCOT, MISO, and California ISO. Alongside Grid Pulse, Wave 4 delivered eight connected engineering tools covering campus economics, compute economics, latency, permit physics, and routing models, all verified under the public site's strict Content Security Policy."
+          }
+        ]
+      },
+      {
+        "id": "waves-5-7-and-8-policy-nuclear-power-legal-covenants-and-read-only-mcp-deployed",
+        "title": "Waves 5, 7, and 8: Policy, Nuclear Power, Legal Covenants, and Read-Only MCP",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Wave 5 ([3606736](https://github.com/jcali0351/onlydatacenters/commit/3606736), [7024997](https://github.com/jcali0351/onlydatacenters/commit/7024997)) bridged physical infrastructure with public governance and developer tooling:"
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**Policy Tracker** ([odcmatrix.com/policy/moratoriums](https://odcmatrix.com/policy/moratoriums)): Source-linked proceedings, filings, and moratorium actions distinguishing active measures from proposals.",
+              "**Power Atlas** ([odcmatrix.com/power/nuclear-btm](https://odcmatrix.com/power/nuclear-btm)): Behind-the-meter and nuclear power siting analysis grounded in zonal market data.",
+              "**Legal & Civic Worksheets** (Wave 7): Community covenants ([odcmatrix.com/legal/covenants](https://odcmatrix.com/legal/covenants)) and global compliance reporting worksheets ([odcmatrix.com/legal/global-compliance](https://odcmatrix.com/legal/global-compliance)).",
+              "**Orbital Radar Archive** (Wave 8): Sentinel-1 radar archive views ([odcmatrix.com/orbital/sentinel](https://odcmatrix.com/orbital/sentinel)) complementing optical time-lapses.",
+              "**Data Tools & Read-Only MCP** ([odcmatrix.com/developers/mcp](https://odcmatrix.com/developers/mcp)): A structured, read-only Model Context Protocol interface and local evidence exports for external tools and researchers."
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-04-waves-3-to-9-intelligence-and-forum/fig-3.webp",
+            "alt": "Power Atlas map of nuclear sites across the contiguous United States with details for Susquehanna Steam Electric Station",
+            "caption": "The live Power Atlas maps U.S. nuclear sites and shows nearby data centers and a wholesale market scenario for the selected station. Screenshot: ODC Matrix",
+            "width": 1357,
+            "height": 710
+          }
+        ]
+      },
+      {
+        "id": "public-employer-job-board-and-wave-9-evidence-forum-deployed",
+        "title": "Public Employer Job Board and Wave 9 Evidence Forum",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [ef3ba97](https://github.com/jcali0351/onlydatacenters/commit/ef3ba97) connected the Careers section to a searchable public employer job board at [odcmatrix.com/jobs/](https://odcmatrix.com/jobs/) (later enriched with illustrated career paths and eight infrastructure disciplines in commits [b9fa90a](https://github.com/jcali0351/onlydatacenters/commit/b9fa90a) and [c432269](https://github.com/jcali0351/onlydatacenters/commit/c432269)), directing applicants straight to employer listings."
+          },
+          {
+            "type": "p",
+            "text": "Finally, Wave 9 ([466dd7e](https://github.com/jcali0351/onlydatacenters/commit/466dd7e), [9164777](https://github.com/jcali0351/onlydatacenters/commit/9164777), [5a9900d](https://github.com/jcali0351/onlydatacenters/commit/5a9900d)) launched the **Evidence Forum** at [odcmatrix.com/forum](https://odcmatrix.com/forum)—a moderated technical discussion space organized into Field Intel, Grid & Silicon, Law & Civic, and Careers & Trades channels, protected by passkey authentication, full keyboard accessibility, and printable topic transcripts."
+          }
+        ]
+      },
+      {
+        "id": "engineering-rigor-isolated-seeds-csp-verification-and-provenance-deployed",
+        "title": "Engineering Rigor: Isolated Seeds, CSP Verification, and Provenance",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Shipping seven waves in one morning required strict engineering hygiene. As documented in `intelligence/wave3/README.md` and `intelligence/wave5/README.md`, every wave was built as a modular, read-only router with deterministic seed scripts (`seed_wave3.py`, `wave5.seed`) verified against isolated database copies before touching production. Commit [89227cf](https://github.com/jcali0351/onlydatacenters/commit/89227cf) specifically validated Wave 4's rendered outputs under the live site's strict Content Security Policy so no inline script violations or broken charts could slip into production."
+          },
+          {
+            "type": "p",
+            "text": "That same rigor governs how ODC Matrix presents public policy and power data. On [odcmatrix.com/policy/moratoriums](https://odcmatrix.com/policy/moratoriums), proposals are filtered separately from measures currently in force, and every record cites its underlying docket, filing, or municipal action. On [odcmatrix.com/live/grid](https://odcmatrix.com/live/grid), cached EIA-930 readings display exact UTC timestamps alongside automatic-polling status so analysts never mistake a snapshot for an unverified real-time feed."
+          }
+        ]
+      },
+      {
+        "id": "open-interfaces-for-humans-and-external-tools-deployed",
+        "title": "Open Interfaces for Humans and External Tools",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Waves 5 and 9 expanded how two very different audiences interact with ODC Matrix. For developers and researchers building external workflows, [odcmatrix.com/developers/mcp](https://odcmatrix.com/developers/mcp) exposes a clean, read-only Model Context Protocol surface and local evidence exports—allowing structured queries against ODC Matrix's verified datasets without scraping HTML."
+          },
+          {
+            "type": "p",
+            "text": "For domain practitioners—electrical engineers, site-selection planners, cooling technicians, and local residents—the **Evidence Forum** ([odcmatrix.com/forum](https://odcmatrix.com/forum)) provides a focused, low-noise alternative to generic social threads."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-30"
+  },
+  {
+    "slug": "devjournal-06-total-demolition-genesis-game-001-to-015",
+    "headline": "Total Demolition: Building a 3D Destructible Data-Center Town in Three.js",
+    "subtitle": "Development Journal",
+    "seoTitle": "Total Demolition Genesis (GAME-001 to 015) | ODC Matrix | ODC Matrix",
+    "deck": "How ODC Matrix built Total Demolition in Three.js: destructible Cedar Valley, drivable dozer, freight trains, articulated robots, and GAME-001 to GAME-015.",
+    "excerpt": "How ODC Matrix built Total Demolition in Three.js: destructible Cedar Valley, drivable dozer, freight trains, articulated robots, and GAME-001 to GAME-015.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "Total Demolition",
+      "Three.js",
+      "Game Development",
+      "Arcade"
+    ],
+    "related": [],
+    "asOf": "2026-12-30",
+    "published": "2026-12-31",
+    "caption": "The live Demolition Day mode puts the player in a bulldozer on a Cedar Valley street, with the downtown skyline in the distance. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/07a2b1b",
+        "label": "github.com/jcali0351/onlydatacenters/commit/07a2b1b",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/1876e81",
+        "label": "github.com/jcali0351/onlydatacenters/commit/1876e81",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/4d352bf",
+        "label": "github.com/jcali0351/onlydatacenters/commit/4d352bf",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/4e8ae5a",
+        "label": "github.com/jcali0351/onlydatacenters/commit/4e8ae5a",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/55c32a5",
+        "label": "github.com/jcali0351/onlydatacenters/commit/55c32a5",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/5b8d09b",
+        "label": "github.com/jcali0351/onlydatacenters/commit/5b8d09b",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/6a6ab17",
+        "label": "github.com/jcali0351/onlydatacenters/commit/6a6ab17",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/7372fe0",
+        "label": "github.com/jcali0351/onlydatacenters/commit/7372fe0",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/75270cd",
+        "label": "github.com/jcali0351/onlydatacenters/commit/75270cd",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/77abacc",
+        "label": "github.com/jcali0351/onlydatacenters/commit/77abacc",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/7dc2709",
+        "label": "github.com/jcali0351/onlydatacenters/commit/7dc2709",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/a699339",
+        "label": "github.com/jcali0351/onlydatacenters/commit/a699339",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/a87dcf6",
+        "label": "github.com/jcali0351/onlydatacenters/commit/a87dcf6",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/b876970",
+        "label": "github.com/jcali0351/onlydatacenters/commit/b876970",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/ded50c4",
+        "label": "github.com/jcali0351/onlydatacenters/commit/ded50c4",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/ee44d51",
+        "label": "github.com/jcali0351/onlydatacenters/commit/ee44d51",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/f3e646a",
+        "label": "github.com/jcali0351/onlydatacenters/commit/f3e646a",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/studio/rampage.html",
+        "label": "odcmatrix.com/studio/rampage.html",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-06-total-demolition-genesis-game-001-to-015/hero.webp",
+        "Cover",
+        "Yellow bulldozer on a tree-lined Cedar Valley street in Total Demolition",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** Between December 30 and 31, Total Demolition evolved from an initial Three.js destructible town prototype into a full 3D urban sandbox with exploding vehicles, motion-captured crowds, freight trains, and articulated robots."
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-06-total-demolition-genesis-game-001-to-015/fig-1.webp",
+        "alt": "Total Demolition title screen and 3D Cedar Valley town",
+        "caption": "Total Demolition live on odcmatrix.com/studio/rampage.html with the 3D Cedar Valley townscape rendered behind the mode selector. Screenshot: ODC Matrix",
+        "width": 1088,
+        "height": 826
+      },
+      {
+        "type": "p",
+        "text": "Most technical reference sites stop at charts and forms. ODC Matrix took a bolder bet: alongside precision engineering labs like Rack Studio and Circuit, what if visitors could step directly into a browser-based 3D town, build and defend a data center, or drive a bulldozer through every block? On December 30, 2026, **Total Demolition** (`cms/rampage/`, live at [odcmatrix.com/studio/rampage.html](https://odcmatrix.com/studio/rampage.html)) was born—running natively in the browser on Three.js ES modules with zero plugins required."
+      }
+    ],
+    "sections": [
+      {
+        "id": "first-commit-cedar-valley-the-dozer-and-security-mode-deployed",
+        "title": "First Commit: Cedar Valley, the Dozer, and Security Mode",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [1876e81](https://github.com/jcali0351/onlydatacenters/commit/1876e81) shipped the first playable foundation: a destructible 3D town, a drivable bulldozer, and a first-person Security mode. Eleven minutes later, commit [b876970](https://github.com/jcali0351/onlydatacenters/commit/b876970) added an armored tank with a detachable turret. Commit [7dc2709](https://github.com/jcali0351/onlydatacenters/commit/7dc2709) (**GAME-001**) wired the game seamlessly into the Studio navigation transition so players could jump straight from engineering labs into Cedar Valley."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-06-total-demolition-genesis-game-001-to-015/fig-2.webp",
+            "alt": "First-person Security mode view of a car and a bulldozer beside a Cedar Valley building",
+            "caption": "In the live Security mode, the player defends the data center on foot from a first-person view. Screenshot: ODC Matrix",
+            "width": 1400,
+            "height": 876
+          },
+          {
+            "type": "p",
+            "text": "From there, fifteen numbered engineering milestones—**GAME-001 through GAME-015**—transformed the prototype into a living, high-framerate 3D world:"
+          }
+        ]
+      },
+      {
+        "id": "living-streets-physics-and-townspeople-game-002-to-game-004-deployed",
+        "title": "Living Streets, Physics, and Townspeople (GAME-002 to GAME-004)",
+        "blocks": [
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**GAME-002** ([55c32a5](https://github.com/jcali0351/onlydatacenters/commit/55c32a5)): Upgraded Cedar Valley with damage-linked 3D architecture and a responsive instrument HUD that scales cleanly across desktop and narrower viewports.",
+              "**GAME-003** ([6a6ab17](https://github.com/jcali0351/onlydatacenters/commit/6a6ab17)): Made vehicles reactive—cars now explode, flip, and burn when rammed by the dozer, shot, or caught inside a blast radius.",
+              "**GAME-004** ([ee44d51](https://github.com/jcali0351/onlydatacenters/commit/ee44d51)): Replaced static capsules with rigged skeletal townspeople driven by motion-captured walk, run, fall, and get-up cycles, while matching raider stride cadence to movement speed."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "world-detail-and-frame-rate-engineering-game-005-to-game-011-deployed",
+        "title": "World Detail and Frame-Rate Engineering (GAME-005 to GAME-011)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Visual ambition in a browser WebGL engine only works if frame times stay smooth. Commits GAME-005 through GAME-011 alternated between richer environmental storytelling and strict rendering optimization:"
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**Skyline & Freight Train** (**GAME-005** [77abacc](https://github.com/jcali0351/onlydatacenters/commit/77abacc), **GAME-008** [4d352bf](https://github.com/jcali0351/onlydatacenters/commit/4d352bf), **GAME-010** [75270cd](https://github.com/jcali0351/onlydatacenters/commit/75270cd)): Added a distant downtown skyline, parked graffiti vans and dump trucks, and a passing freight train complete with locomotive, boxcars, tank car, and caboose, paired with crisper vehicle shading.",
+              "**Five Street Tree Species** (**GAME-006** [ded50c4](https://github.com/jcali0351/onlydatacenters/commit/ded50c4)): Replaced simple foliage with detailed oak, maple, pine, birch, and cherry trees built with trimmed leaf cards.",
+              "**Rendering Speed Passes** (**GAME-007** [7372fe0](https://github.com/jcali0351/onlydatacenters/commit/7372fe0), **GAME-009** [07a2b1b](https://github.com/jcali0351/onlydatacenters/commit/07a2b1b), **GAME-011** [5b8d09b](https://github.com/jcali0351/onlydatacenters/commit/5b8d09b)): Implemented strict view-frustum culling, front-to-back wall and foliage sorting, view-bounded shadow casting, late ground/hill drawing to reduce overdraw, and viewpoint-photographed billboards for distant skyline towers."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "articulated-robots-boss-rehearsal-and-game-015-consolidation-deployed",
+        "title": "Articulated Robots, Boss Rehearsal, and GAME-015 Consolidation",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "In the early hours of December 31, commit [a699339](https://github.com/jcali0351/onlydatacenters/commit/a699339) (**GAME-012**) introduced articulated four-legged spider robots and server-rack robots with real walking legs—optimized from high-resolution source meshes documented in `cms/rampage/ROBOT-ASSETS.md` down to browser-friendly runtime GLB assets. Commits [4e8ae5a](https://github.com/jcali0351/onlydatacenters/commit/4e8ae5a) (**GAME-013**) and [a87dcf6](https://github.com/jcali0351/onlydatacenters/commit/a87dcf6) (**GAME-014**) built an isolated boss-fight rehearsal harness for **The Colossus**, testing progression and impact cues without destabilizing the main game."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-06-total-demolition-genesis-game-001-to-015/fig-3.webp",
+            "alt": "Giant multi-legged Colossus robot standing in a Cedar Valley street during a boss fight",
+            "caption": "The live Colossus boss fight sends a giant multi-legged robot down a Cedar Valley street. Screenshot: ODC Matrix",
+            "width": 1400,
+            "height": 816
+          },
+          {
+            "type": "p",
+            "text": "At 09:57 on December 31, commit [f3e646a](https://github.com/jcali0351/onlydatacenters/commit/f3e646a) (**GAME-015**) consolidated GAME-005 through GAME-014 together with exploding cars and skeletal townspeople into a single unified release—setting the stage for the RPG and open-world leap that followed hours later."
+          }
+        ]
+      },
+      {
+        "id": "modular-webgl-architecture-without-a-heavy-engine-deployed",
+        "title": "Modular WebGL Architecture Without a Heavy Engine",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Rather than shipping a bloated multi-hundred-megabyte game engine bundle, Total Demolition was architected directly on Three.js ES modules (`vendor/three.module.min.js` and `GLTFLoader`) inside `cms/rampage/`. Separating the runtime into focused ES modules—handling terrain and landmarks, vehicles, articulated cast loading, destructible geometry, rubble, and HUD state—allowed the development team to land fifteen rapid milestones in under 24 hours without breaking the live browser experience."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-30"
+  },
+  {
+    "slug": "devjournal-07-journal-chip-gallery-and-resource-hubs",
+    "headline": "Expanding the Knowledge Graph: ODC Matrix Journal, Chip Gallery, and Six Resource Hubs",
+    "subtitle": "Development Journal",
+    "seoTitle": "ODC Matrix Journal, Chips & Resource Hubs | ODC Matrix | ODC Matrix",
+    "deck": "ODC Matrix launched its editorial Journal, 22-profile AI Chip Gallery, and six crawlable hubs for Quantum, Students, Grants, and Legal research.",
+    "excerpt": "ODC Matrix launched its editorial Journal, 22-profile AI Chip Gallery, and six crawlable hubs for Quantum, Students, Grants, and Legal research.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "ODC Matrix Journal",
+      "AI Chips",
+      "Quantum",
+      "Students",
+      "Grants"
+    ],
+    "related": [],
+    "asOf": "2026-12-31",
+    "published": "2026-12-31",
+    "caption": "The deployed ODC Matrix Journal opens with the Texas feature Beyond the Megawatt, alongside Infrastructure Pulse and Industry Signal. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/171a67d",
+        "label": "github.com/jcali0351/onlydatacenters/commit/171a67d",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/a5da09e",
+        "label": "github.com/jcali0351/onlydatacenters/commit/a5da09e",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/c0f4b87",
+        "label": "github.com/jcali0351/onlydatacenters/commit/c0f4b87",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/d697a29",
+        "label": "github.com/jcali0351/onlydatacenters/commit/d697a29",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/e422afe",
+        "label": "github.com/jcali0351/onlydatacenters/commit/e422afe",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/e5948f5",
+        "label": "github.com/jcali0351/onlydatacenters/commit/e5948f5",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/blog.html",
+        "label": "odcmatrix.com/blog.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/chips.html",
+        "label": "odcmatrix.com/chips.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/grant-writing-library.html",
+        "label": "odcmatrix.com/grant-writing-library.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/grants.html",
+        "label": "odcmatrix.com/grants.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/learn-chips.html",
+        "label": "odcmatrix.com/learn-chips.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/legal/library.html",
+        "label": "odcmatrix.com/legal/library.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/quantum.html",
+        "label": "odcmatrix.com/quantum.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/students.html",
+        "label": "odcmatrix.com/students.html",
+        "short": "odcmatrix.com"
+      },
+      {
+        "url": "https://odcmatrix.com/studio/architecture.html",
+        "label": "odcmatrix.com/studio/architecture.html",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-07-journal-chip-gallery-and-resource-hubs/hero.webp",
+        "Cover",
+        "ODC Matrix Journal Issue 01 featuring Beyond the Megawatt beside the Infrastructure Pulse and Industry Signal cards",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** On December 31, ODC Matrix launched its editorial Journal (/blog.html), expanded the AI Chip Gallery to 22 linked profiles, and opened six crawlable resource hubs covering Quantum, Students, Grants, Architecture, and Legal research."
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-07-journal-chip-gallery-and-resource-hubs/fig-1.webp",
+        "alt": "Chip explorer with search and manufacturer filters above illustrated cards for NVIDIA, Google, AMD and Meta accelerators",
+        "caption": "The live chip explorer presents illustrated accelerator profiles that visitors can search, filter and sort. Screenshot: ODC Matrix",
+        "width": 1300,
+        "height": 792
+      },
+      {
+        "type": "figure",
+        "src": "/static/media/blog/devjournal-07-journal-chip-gallery-and-resource-hubs/fig-2.webp",
+        "alt": "Quantum computing field guide beside a diagram of dilution refrigerator cooling stages",
+        "caption": "The deployed Quantum Computing hub explains how a quantum processor is cooled, from control lines down to the cold device. Screenshot: ODC Matrix",
+        "width": 1304,
+        "height": 698
+      },
+      {
+        "type": "p",
+        "text": "As ODC Matrix's interactive tools matured, the platform needed a dedicated editorial home and deeper vertical hubs for the specialized audiences arriving on the site—from silicon architects and quantum researchers to university students, municipal grant writers, and infrastructure attorneys. On the morning of December 31, 2026, five focused commits expanded ODC Matrix into a full multi-discipline knowledge graph."
+      }
+    ],
+    "sections": [
+      {
+        "id": "launching-odc-matrix-journal-blog-html-deployed",
+        "title": "Launching ODC Matrix Journal (/blog.html)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [171a67d](https://github.com/jcali0351/onlydatacenters/commit/171a67d) launched **ODC Matrix Journal** at [odcmatrix.com/blog.html](https://odcmatrix.com/blog.html), backed by a clean static editorial pipeline: structured article records in `data/editorial/posts.json`, a dedicated stylesheet (`static/css/odc-blog.css`), client interactivity (`static/js/odc-blog.js`), and the static renderer `tools/cms-blog.js` with automated assertions in `tools/test-cms-blog.js`."
+          },
+          {
+            "type": "p",
+            "text": "Issue 01 opened with *\"Beyond the Megawatt\"*, a source-linked investigation of Texas's 180 MW AI data center agreement grounded directly in SEC Form 8-K filings, Exhibit 99.1 disclosures, and International Energy Agency energy-and-AI analysis. Beside the lead feature sits the **Infrastructure Pulse** card—pulling live catalogue figures (3,634 mapped sites across 119 countries, 84.8% named) straight from `data/site/summary.json`—and the **Industry Signal** feed linking out to current regional reporting."
+          }
+        ]
+      },
+      {
+        "id": "illustrated-ai-chip-gallery-22-linked-profiles-deployed",
+        "title": "Illustrated AI Chip Gallery: 22 Linked Profiles",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Silicon is the engine at the center of every modern rack. Commit [d697a29](https://github.com/jcali0351/onlydatacenters/commit/d697a29) upgraded [odcmatrix.com/chips.html](https://odcmatrix.com/chips.html) with an illustrated accelerator gallery and **22 linked chip profiles** listed directly in `sitemap-pages.xml`. Visitors can compare training and inference accelerators across compute throughput, memory bandwidth, thermal design power, and launch pricing, then jump seamlessly into the plain-language explainer at [odcmatrix.com/learn-chips.html](https://odcmatrix.com/learn-chips.html)."
+          }
+        ]
+      },
+      {
+        "id": "six-crawlable-resource-hubs-and-five-learning-guides-deployed",
+        "title": "Six Crawlable Resource Hubs and Five Learning Guides",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "To serve specialized research communities without bloating the core directory, commits [a5da09e](https://github.com/jcali0351/onlydatacenters/commit/a5da09e), [e5948f5](https://github.com/jcali0351/onlydatacenters/commit/e5948f5), [c0f4b87](https://github.com/jcali0351/onlydatacenters/commit/c0f4b87), and [e422afe](https://github.com/jcali0351/onlydatacenters/commit/e422afe) shipped five crawlable learning guides, a static first page for the Directory, and **six crawlable resource hubs** wired into the Community menu, site footers, HTML site map, and canonical XML sitemaps:"
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**Architecture Studio** ([odcmatrix.com/studio/architecture.html](https://odcmatrix.com/studio/architecture.html)): Structural and mechanical building typologies for modern campuses.",
+              "**Quantum Computing** ([odcmatrix.com/quantum.html](https://odcmatrix.com/quantum.html)): Dilution-refrigerator cooling stages, classical-to-quantum facility integration, and 47 tracked organizations.",
+              "**Student Hub** ([odcmatrix.com/students.html](https://odcmatrix.com/students.html)): Curated education pathways, university programs, and training funding records.",
+              "**Grants & Funding** ([odcmatrix.com/grants.html](https://odcmatrix.com/grants.html)): Structured public and workforce funding opportunities paired with [odcmatrix.com/grant-writing-library.html](https://odcmatrix.com/grant-writing-library.html).",
+              "**Data Center Legal Library** ([odcmatrix.com/legal/library.html](https://odcmatrix.com/legal/library.html)): Regulatory, land-use, and environmental reference records.",
+              "**Community and directory discovery**: The static navigation links to the Journal and Forum, and the XML sitemap lists the six resource hubs."
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-07-journal-chip-gallery-and-resource-hubs/fig-3.webp",
+            "alt": "Architecture Studio showing a 3D horizontal hyperscale building study with program, wall and material options",
+            "caption": "The live Architecture Studio lets visitors explore conceptual data center buildings, including this horizontal hyperscale campus. Screenshot: ODC Matrix",
+            "width": 1304,
+            "height": 828
+          }
+        ]
+      },
+      {
+        "id": "static-editorial-engineering-fast-testable-and-source-linked-deployed",
+        "title": "Static Editorial Engineering: Fast, Testable, and Source-Linked",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ODC Matrix Journal was engineered with the same discipline as the site's data pipelines. Instead of bolting on a heavy third-party blogging CMS, `tools/cms-blog.js` compiles structured JSON entries from `data/editorial/posts.json` directly into static, schema.org-annotated HTML pages (`/blog.html` and `/<slug>.html`) complete with Open Graph cards, canonical links, breadcrumb navigation, and automated regression checks in `tools/test-cms-blog.js`. Every story binds to explicit primary-source citations—SEC filings, IEA reports, and public utility dockets—rendered cleanly beside the text so readers can verify every claim in one click."
+          },
+          {
+            "type": "p",
+            "text": "Equally important is how the Journal integrates with the live site's data layer. Because `tools/cms-blog.js` reads `data/site/summary.json` and `data/news/news.json` directly at build time, the **Infrastructure Pulse** and **Industry Signal** sidebars always reflect verified catalogue snapshots rather than stale hardcoded copy."
+          }
+        ]
+      },
+      {
+        "id": "deepening-vertical-hubs-for-specialized-audiences-deployed",
+        "title": "Deepening Vertical Hubs for Specialized Audiences",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Each of the six resource hubs opened on December 31 was built with its own dedicated structured data, stylesheet, client interactivity, and automated Python test suite under `intelligence/conduit/`—covering `architecture.py`, `quantum.py`, `students.py`, `grants.py`, and `legal_library.py`. On [odcmatrix.com/quantum.html](https://odcmatrix.com/quantum.html), visitors trace cryogenic heat rejection from control lines down through the mixing chamber to the cold device; on [odcmatrix.com/students.html](https://odcmatrix.com/students.html), prospective technicians and engineers filter real university programs and training funding; and on [odcmatrix.com/legal/library.html](https://odcmatrix.com/legal/library.html), municipal officials and counsel browse structured regulatory records. Exposing all six hubs through the Community menu and canonical sitemaps ([c0f4b87](https://github.com/jcali0351/onlydatacenters/commit/c0f4b87), [e422afe](https://github.com/jcali0351/onlydatacenters/commit/e422afe)) turned ODC Matrix into a truly multi-disciplinary reference platform."
+          },
+          {
+            "type": "p",
+            "text": "Across all six hubs, the same editorial contract holds: zero unverified hype, explicit links to primary filings or academic institutions, and fast static delivery so researchers on any connection can bookmark, cite, or print a reference sheet in seconds."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-31"
+  },
+  {
+    "slug": "devjournal-08-total-demolition-rpg-and-open-world",
+    "headline": "Total Demolition Goes Full-Scale: RPG Progression, Full Soundscape, and the 4x Map (GAME-016 to GAME-021)",
+    "subtitle": "Development Journal",
+    "seoTitle": "Total Demolition RPG & 4x Map (GAME-016–021) | ODC Matrix | ODC Matrix",
+    "deck": "How Total Demolition evolved through GAME-016 to GAME-021: 9 weapons, 15 enemy types, full soundscape, levels 1–100 RPG progression, and a 4x larger map.",
+    "excerpt": "How Total Demolition evolved through GAME-016 to GAME-021: 9 weapons, 15 enemy types, full soundscape, levels 1–100 RPG progression, and a 4x larger map.",
+    "byline": "ODC Matrix",
+    "category": "Development Journal",
+    "kind": "development",
+    "status": "published",
+    "series": "development-journal",
+    "tags": [
+      "Dev Journal",
+      "Total Demolition",
+      "RPG",
+      "Soundscape",
+      "GAME-021"
+    ],
+    "related": [],
+    "asOf": "2026-12-31",
+    "published": "2026-12-31",
+    "caption": "The live Character screen shows the site operator alongside statistics, equipment slots, inventory and weapons. Screenshot: ODC Matrix",
+    "sources": [
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/0981082",
+        "label": "github.com/jcali0351/onlydatacenters/commit/0981082",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/098dc49",
+        "label": "github.com/jcali0351/onlydatacenters/commit/098dc49",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/11c17f7",
+        "label": "github.com/jcali0351/onlydatacenters/commit/11c17f7",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/1d072e7",
+        "label": "github.com/jcali0351/onlydatacenters/commit/1d072e7",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/2626ad7",
+        "label": "github.com/jcali0351/onlydatacenters/commit/2626ad7",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/3007e09",
+        "label": "github.com/jcali0351/onlydatacenters/commit/3007e09",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/4589982",
+        "label": "github.com/jcali0351/onlydatacenters/commit/4589982",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/4de0449",
+        "label": "github.com/jcali0351/onlydatacenters/commit/4de0449",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/8ccddeb79e040346c04c32d6fc75794d54450a63",
+        "label": "github.com/jcali0351/onlydatacenters/commit/8ccddeb79e040346c04c32d6fc75794d54450a63",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/abe3223",
+        "label": "github.com/jcali0351/onlydatacenters/commit/abe3223",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/af6dc52",
+        "label": "github.com/jcali0351/onlydatacenters/commit/af6dc52",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/b9f5add",
+        "label": "github.com/jcali0351/onlydatacenters/commit/b9f5add",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34",
+        "label": "github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34",
+        "short": "github.com"
+      },
+      {
+        "url": "https://github.com/jcali0351/onlydatacenters/commit/d55aa30",
+        "label": "github.com/jcali0351/onlydatacenters/commit/d55aa30",
+        "short": "github.com"
+      },
+      {
+        "url": "https://odcmatrix.com/studio/rampage.html",
+        "label": "odcmatrix.com/studio/rampage.html",
+        "short": "odcmatrix.com"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/devjournal-08-total-demolition-rpg-and-open-world/hero.webp",
+        "Cover",
+        "Total Demolition Character screen with the site operator, equipment slots, inventory and weapon bar",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "quote",
+        "text": "**Summary:** GAME-016 through GAME-021 transformed Total Demolition into a full-scale browser 3D RPG: nine weapons, 15 enemy types, full soundscape, levels 1–100 with two talent trees, checkpointed saves, and a 4x larger map with rival data centers and flyable aircraft."
+      },
+      {
+        "type": "p",
+        "text": "Between 11:31 AM and 5:50 PM on December 31, 2026, **Total Demolition** crossed the line from impressive WebGL arcade prototype to full-featured 3D action-strategy RPG. Six consecutive releases—**GAME-016 through GAME-021**—added an arsenal of nine weapons, fifteen distinct enemy archetypes, a layered procedural and recorded soundscape, levels 1 to 100 character progression with persistent saves, and a map four times the original size. Every milestone covered in this post is **live and verified** on [odcmatrix.com/studio/rampage.html](https://odcmatrix.com/studio/rampage.html)."
+      }
+    ],
+    "sections": [
+      {
+        "id": "arsenal-destructible-architecture-and-15-enemy-types-game-016-game-017-deployed",
+        "title": "Arsenal, Destructible Architecture, and 15 Enemy Types (GAME-016 & GAME-017)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [2626ad7](https://github.com/jcali0351/onlydatacenters/commit/2626ad7) (**GAME-016**) expanded combat and role identity with **nine weapons** firing travelling projectiles, ragdoll physics, modelled explosions, and an open campaign supporting both **Engineer** and **Security** loadouts. Stage 2 ([af6dc52](https://github.com/jcali0351/onlydatacenters/commit/af6dc52)) added optional Blood-on-only combat feedback."
+          },
+          {
+            "type": "p",
+            "text": "**GAME-017** ([11c17f7](https://github.com/jcali0351/onlydatacenters/commit/11c17f7), [d55aa30](https://github.com/jcali0351/onlydatacenters/commit/d55aa30), [0981082](https://github.com/jcali0351/onlydatacenters/commit/0981082)) pushed environmental interactivity and enemy variety dramatically further: destructible doors, windows, porches, and light poles; modelled generators and security barriers; first-person hands; and **fifteen enemy types** spanning raiders, pyros, federal agents, rioters with varied signs, and spider, riot, and scrap robots."
+          }
+        ]
+      },
+      {
+        "id": "full-soundscape-and-gameplay-stability-game-018-game-019-deployed",
+        "title": "Full Soundscape and Gameplay Stability (GAME-018 & GAME-019)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Sound transforms spatial awareness in a 3D world. Commit [4de0449](https://github.com/jcali0351/onlydatacenters/commit/4de0449) (**GAME-018**) shipped a full multi-layer soundscape—combining server-hall hum and rack beeps, chiller fans, diesel generators, ambient wind, birds, overhead drones, fire crackle, and footsteps with recorded-source gunshots, explosions, and a master volume slider."
+          },
+          {
+            "type": "p",
+            "text": "Commit [4589982](https://github.com/jcali0351/onlydatacenters/commit/4589982) (**GAME-019**) focused purely on player feel and stability: resolving building-interior collision snags, eliminating frame hitches on enemy spawns, adding an explicit **Screen shake** toggle, capping burst damage, and giving players a brief recovery window after going down."
+          }
+        ]
+      },
+      {
+        "id": "rpg-character-progression-and-checkpointed-saves-game-020-deployed",
+        "title": "RPG Character Progression and Checkpointed Saves (GAME-020)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Commit [098dc49](https://github.com/jcali0351/onlydatacenters/commit/098dc49) (**GAME-020**, packaged in `releases/ODC-GAME-020-install.zip` at [1d072e7](https://github.com/jcali0351/onlydatacenters/commit/1d072e7)) introduced full RPG persistence: a **Character** screen, loot drops and inventory management, **levels 1 to 100** with **two talent trees**, persistent battlefield remains, and multi-slot saved games. Commit [abe3223](https://github.com/jcali0351/onlydatacenters/commit/abe3223) hardened save reliability by checkpointing site state and character state together while preserving backward compatibility with v1 saves and validating restores before loading."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-08-total-demolition-rpg-and-open-world/fig-1.webp",
+            "alt": "Total Demolition talent screen showing Assault, Bulwark and Operator branches",
+            "caption": "The live Talents screen displays the Assault, Bulwark and Operator branches for the Security profile. Screenshot: ODC Matrix",
+            "width": 1400,
+            "height": 800
+          }
+        ]
+      },
+      {
+        "id": "the-live-game-021-baseline-4x-map-rival-campuses-and-aircraft-deployed",
+        "title": "The Live GAME-021 Baseline: 4x Map, Rival Campuses, and Aircraft",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Just over an hour later, commit [3007e09](https://github.com/jcali0351/onlydatacenters/commit/3007e09) (**GAME-021**, live package `releases/ODC-GAME-021-install.zip` at [c941ef9](https://github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34)) delivered the verified production baseline currently running on `odcmatrix.com`:"
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**First- and third-person hero play** with branded tablet UI and lit ODC Matrix signage ([b9f5add](https://github.com/jcali0351/onlydatacenters/commit/b9f5add)).",
+              "**Four times the playable map area** with rival data centers competing in the race to AGI.",
+              "**Opening doors, persistent rubble, cars, armored vehicles, flyable helicopters, and jet strikes**.",
+              "**Verified opt-in welcome audio** finalized in commit [8ccddeb](https://github.com/jcali0351/onlydatacenters/commit/8ccddeb79e040346c04c32d6fc75794d54450a63)."
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/devjournal-08-total-demolition-rpg-and-open-world/fig-2.webp",
+            "alt": "Third-person view of the player standing on foot beside a yellow bulldozer in Free roam",
+            "caption": "The live Free roam mode lets the player leave the bulldozer and explore Cedar Valley in third person. Screenshot: ODC Matrix",
+            "width": 1400,
+            "height": 720
+          },
+          {
+            "type": "p",
+            "text": "With GAME-021 live and stable, every subsequent game feature is staged cleanly in versioned release packs or isolated branches—never pushed blindly to production."
+          }
+        ]
+      },
+      {
+        "id": "versioned-release-packs-and-rollback-discipline-deployed",
+        "title": "Versioned Release Packs and Rollback Discipline",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "As Total Demolition's scope exploded from a single-street demo to a 4x open-world RPG, deployment safety became paramount. Starting with **GAME-020** ([1d072e7](https://github.com/jcali0351/onlydatacenters/commit/1d072e7)) and **GAME-021** ([c941ef9](https://github.com/jcali0351/onlydatacenters/commit/c941ef9fb538c00b888e47e3813e36d9351f8c34)), every live game update shipped as an immutable, self-contained archive under `releases/` (`ODC-GAME-020-install.zip` and `ODC-GAME-021-install.zip`). Each archive contains only the delta files for `odcmatrix.com`, a `SHA256SUMS.txt` manifest for cryptographic integrity checks, and an explicit `INSTALL.md` documenting pre-flight checks, backup steps, and rollback procedures."
+          },
+          {
+            "type": "p",
+            "text": "That same discipline applied to player data. Commit [abe3223](https://github.com/jcali0351/onlydatacenters/commit/abe3223) unified site-building checkpoints and RPG character progression into a single validated save schema while explicitly preserving backward compatibility with v1 saves—so players upgrading from earlier builds never lose their campus or character levels."
+          }
+        ]
+      },
+      {
+        "id": "five-distinct-modes-one-cohesive-sandbox-deployed",
+        "title": "Five Distinct Modes, One Cohesive Sandbox",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On the live GAME-021 build at [odcmatrix.com/studio/rampage.html](https://odcmatrix.com/studio/rampage.html), players choose from five modes tailored to different playstyles: **Campaign** (build and operate a data center while fending off raids), **Demolition Day** (three minutes in the bulldozer), **Security** (first-person on-foot defense against raiders, drones, and robots), **Free roam** (unrestricted exploration with cars, armored vehicles, helicopters, and jet strikes), and **The Colossus** (boss encounter against the giant spider robot and its swarm with loot, levels, and Sky Surge). Backing every mode with the GAME-018 spatial soundscape, GAME-019 stability controls, and GAME-020 talent trees turned Total Demolition into a flagship showcase of what modern browser WebGL can deliver."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-31"
   }
 ]

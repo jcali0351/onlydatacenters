@@ -1543,8 +1543,37 @@ const aisle=(()=>{
     }
     const o=contact.clone();o.scale.set(w,d,1);o.position.set(x,y,z);parent.add(o);
   }
+  // Display models only. The textured screens are artwork, not site telemetry.
+  const exhibits=[
+    ["ups",1.1,.252,.252,.252,0,.11444,.2395],
+    ["liquid",.3,.288,.325,.305,0,.08727,.26492],
+    ["cdu",-.5,.263,.263,.263,0,.16983,.23014]
+  ];
+  function serviceWall(bins,dx,dz,near){
+    let wall=bins.getObjectByName("Systems display");
+    const close=near&&Math.hypot(dx+3.3,dz-.3)<4.4;
+    if(wall)wall.visible=close;
+    if(!close||dx< -3.8||dx>-.6||Math.abs(dz) > 2.78)return;
+    if(!wall){
+      wall=new THREE.Group();wall.name="Systems display";
+      wall.userData.started=performance.now();bins.add(wall);
+    }
+    for(let i=0;i<exhibits.length;i++){
+      if(performance.now()-wall.userData.started<400*i)break;
+      const [id,z,sx,sy,sz,angle,base,face]=exhibits[i];
+      if(wall.getObjectByName("Display "+id))continue;
+      const m=prop("hall-"+id);
+      if(!m)continue;
+      const unit=m.clone();unit.name="Display "+id;unit.userData.sharedStock=true;
+      unit.rotation.y=Math.PI/2+angle;unit.scale.set(sx,sy,sz);
+      unit.position.set(-2.968-face,1.172+base,z);
+      wall.add(unit);shade(wall,-2.968-face,1.174,z,.72,.64);
+      break;
+    }
+  }
   function furnish(bins,near){
     const h=bins.parent;
+    serviceWall(bins,man.x-h.position.x,man.z-h.position.z,near);
     if(bins.userData.stockNear!==near){
       bins.userData.stockNear=near;
       for(const o of bins.children)if(o.userData.sharedStock)o.visible=near;

@@ -84,6 +84,26 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
       piece(2.78,y,-2.2,1.65,.05,.87,0x455663);
       piece(2.78,y,-1.756,1.65,.052,.02,0xc98632);
     }
+    // West service wall, local +X faces the aisle. Keep the removable bins last.
+    piece(-3.31,.118,.3,.75,.136,2.36,0x101b24);
+    piece(-3.31,.598,.3,.82,.824,2.4,0x172633);
+    piece(-3.31,1.08,.3,.90,.14,2.42,0x445866);
+    piece(-3.735,1.71,.3,.055,1.12,2.4,0x162736);
+    piece(-3.31,2.29,.3,.90,.06,2.42,0x3e5262);
+    piece(-2.89,2.255,.3,.036,.012,2.32,0xb7e2ec);
+    for(const z of [-.5,.3,1.1]){
+      for(let i=0;i<3;i++){
+        const y=.326+i*.272;
+        piece(-2.892,y,z,.022,.258,.778,0x344c5a);
+        piece(-2.874,y+.071,z,.018,.041,.51,0x0c1924);
+        piece(-2.859,y+.087,z,.024,.012,.51,0x8da3ac);
+      }
+      piece(-3.31,1.161,z,.75,.022,.708,0x101b22);
+    }
+    for(const z of [-.89,-.1,.7,1.49]){
+      piece(-2.912,1.705,z,.045,1.11,.033,0x627b86);
+      piece(-3.31,1.705,z,.79,1.11,.018,0x243946);
+    }
     for(const y of [.245,1.715])for(let i=0;i<4;i++){
       const x=2.22+.37*i;
       piece(x,y+.136,-2.15,.34,.27,.62,i%2?0x237aa3:0x275170);
@@ -93,6 +113,16 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     const bins=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.65}),pieces.length);
     pieces.forEach(([x,y,z,w,h,d,c],i)=>{bins.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));bins.setColorAt(i,new T.Color(c))});
     bins.name="Stockroom";hall.add(bins);
+    const strip=document.createElement("canvas");strip.width=2048;strip.height=112;
+    const ink=strip.getContext("2d");ink.fillStyle="#101e28";ink.fillRect(0,0,2048,112);
+    ["UPS + BATTERY","LIQUID GPU  /  4U","COOLANT UNIT"].forEach((name,i)=>{
+      const x=32+i*682;
+      ink.fillStyle="#50ddf7";ink.fillRect(x,14,6,84);
+      ink.font="bold 29px system-ui";ink.fillText("0"+(i+1)+"    /    DISPLAY ONLY",x+28,39);
+      ink.font="bold 48px system-ui";ink.fillStyle="#f5fbff";ink.fillText(name,x+28,94,595);
+    });
+    const plate=new T.Mesh(new T.PlaneGeometry(2.36,.129),new T.MeshBasicMaterial({map:new T.CanvasTexture(strip)}));
+    plate.rotation.y=Math.PI/2;plate.position.set(-2.858,1.08,.3);hall.add(plate);
     const sign=document.createElement("canvas");sign.width=512;sign.height=96;
     const ctx=sign.getContext("2d");ctx.fillStyle="#102536";ctx.fillRect(0,0,512,96);
     ctx.fillStyle="#ffbe42";ctx.font="bold 52px system-ui";ctx.textAlign="center";ctx.fillText("01   /   STORES",256,67);
@@ -126,6 +156,7 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     if(a>=4+r||Math.abs(b)>=3+r)return false;
     if(plot.phase==="lot")return reserve;
     const dx=x-hall.position.x;
+    if(dx< -2.84+r&&Math.abs(b-.3)<1.21+r)return true;
     if(hall.userData.cart&&Math.abs(dx-2.78)<.69+r&&Math.abs(b-2.22)<.475+r)return true;
     if(Math.abs(dx-1.76)<.06+r&&(b<-.64+r||b>1.64-r)||dx>1.92-r&&b< -1.74+r)return true;
     return reserve||a>3.8-r||b< -2.8+r||(b>2.8-r&&a>1.6-r)||!!(fitted&&a<.3+r&&Math.abs(b+1)<.55+r);

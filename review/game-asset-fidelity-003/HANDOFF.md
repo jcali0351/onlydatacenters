@@ -1,6 +1,6 @@
 # GAME-ASSET-FIDELITY-003 / KIT-002: memory in the live Workbench, heat sink and fan ready
 
-Branch `game-asset-fidelity-003`, merged with main `6ad1f37`. Release the branch head.
+Branch `game-asset-fidelity-003`, merged with main `292bedf`. Release the branch head.
 
 ## What changes in the game
 

@@ -1587,7 +1587,37 @@ const aisle=(()=>{
       bins.add(batch);
     }
     if(batch)batch.visible=close;
-    stock.geometry.setDrawRange(0,batch&&close?lowerCount:Infinity);
+    // Swap only the lower display. The original assembly remains available
+    // when either texture is missing or the viewer leaves the stockroom.
+    const detail=close&&Math.hypot(man.x-at.x-2.78,man.z-at.z+2.2)<3.7;
+    let tray=bins.getObjectByName("Bench hardware");
+    if(detail&&!tray){
+      const server=prop("hall-four"),sw=prop("hall-switch");
+      if(server&&sw){
+        tray=new THREE.Group();tray.name="Bench hardware";
+        const unit=server.clone(),ether=sw.clone();
+        unit.name="GPU 4U";ether.name="Ethernet 1U";
+        unit.userData.sharedStock=ether.userData.sharedStock=true;
+        unit.scale.set(.3105,.252,.32);unit.position.set(2.4,.8206,-2.135);
+        // Tiny stand-by indicators, drawn in one batch without illuminating the room.
+        const points=[],colors=[];
+        function dot(x,y,z,c){points.push(x,y,z);colors.push(...c)}
+        for(let i=0;i<24;i++)if(i%3!==1)dot(3.16+(i-11.5)*.0108,.771,-1.846,[.24,.82,.39]);
+        for(let i=0;i<4;i++)dot(2.53,.865+i*.007,-1.829,[.19,.75,.95]);
+        const board=new THREE.BufferGeometry();
+        board.setAttribute("position",new THREE.Float32BufferAttribute(points,3));
+        board.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+        tray.add(new THREE.Points(board,new THREE.PointsMaterial({size:.004,vertexColors:true,toneMapped:false})));
+        ether.scale.set(.232,.176,.232);ether.position.set(3.16,.7557,-1.97);
+        tray.add(unit,ether);
+        shade(tray,2.4,.738,-2.14,.62,.74);
+        shade(tray,3.16,.738,-1.97,.54,.34);
+        bins.add(tray);
+      }
+    }
+    if(tray)tray.visible=detail;
+    const skip=tray&&detail?lowerCount:0;
+    stock.geometry.setDrawRange(skip,batch&&close?lowerCount-skip:Infinity);
   }
   function samples(g){
     if(parts)return parts;

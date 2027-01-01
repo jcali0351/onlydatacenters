@@ -22,7 +22,8 @@ Measured on the RTX 4070, live main against this branch:
 | 2 Mbps, desktop, 5.5 minutes of play begun at once: worst gap | 1,843 ms | 428 ms |
 | the same: shaders built again for a material that had one | 35 | 0 |
 | 2 Mbps, phone mode, game started 30 s after the menu opens: worst gap | 864 ms | 243 ms |
-| 2 Mbps, phone mode, play begun at once: the stall when the sky arrives | 1,137 ms | 102 ms |
+| 2 Mbps, phone mode, play begun at once: the stall when the sky arrives (two pairs) | 1,137 · 1,185 ms | 102 · 117 ms |
+| the same watch: the first sight of a group of props 218 s in, which this branch does not change | 1,020 ms | 749 ms |
 | local speed, desktop: shader programs once everything is loaded | 194 | 96 |
 | local speed, desktop: the last shader is built | 30 s after opening | 20 s after opening |
 | frame time, desktop, 1920 × 1080 and 3840 × 2160 | 5.5 to 5.9 ms | 5.6 to 5.9 ms |
@@ -73,7 +74,8 @@ Edge headless on the RTX 4070 (Direct3D 11), the mode button clicked by the mous
 which starts on foot. One run at a time on the card. Every frame gap and every shader build is logged. The harness is
 `tools/slow.cjs`; each run's record is in `runs/`.
 
-Main is `f8f55b6` here and the branch is `1be426a`, which is that main plus the four changes.
+Main is `f8f55b6` here and the branch is `1be426a`, which is that main plus the four changes. The second phone watch alone is on
+main `60dd5c6` and the branch at `538aa71`.
 
 ### Desktop, 1920 × 1080, automatic quality (High)
 
@@ -119,21 +121,28 @@ machine, where the same 13 builds on main took 987 ms in one round and 1,541 ms 
 
 ### A long game in phone mode
 
-The same watch in phone mode, four minutes:
+The same watch in phone mode, made twice: four minutes on `f8f55b6`, then 5.5 minutes on `60dd5c6` (the branch at `538aa71`)
+with every shader build labelled by the materials that use it.
 
-| | main | this branch |
-|---|---|---|
-| when the sky arrives | **1,137 ms**, 14 shaders | **102 ms**, 4 shaders |
-| worst gap | 1,137 ms | 933 ms, 217 s in: see below |
-| gaps over 100 ms | 9, 2,322 ms in all | 10, 2,362 ms |
-| shaders built during play | 25 (1,783 ms) | 24 (1,686 ms) |
-| built again for a material that had one | 17 | 2, for the hand's light |
-| run | `runs/f8f55b6/main-phone-long` | `runs/f8f55b6/fix-phone-long` |
+| | main, 4 min | this branch, 4 min | main, 5.5 min | this branch, 5.5 min |
+|---|---|---|---|---|
+| when the sky arrives | **1,137 ms**, 14 shaders | **102 ms**, 4 shaders | **1,185 ms**, 14 shaders | **117 ms**, 4 shaders |
+| first sight of a group of props, 217 to 220 s in | not drawn in this run | 933 ms, 10 shaders | 1,020 ms, 11 shaders | 749 ms, 9 shaders |
+| worst gap | 1,137 ms | 933 ms | 1,185 ms | 749 ms |
+| gaps over 100 ms | 9, 2,322 ms in all | 10, 2,362 ms | 11, 3,625 ms | 13, 2,572 ms |
+| shaders built during play | 25 (1,783 ms) | 24 (1,686 ms) | 41 (3,164 ms) | 32 (2,057 ms) |
+| built again for a material that had one | 17 | 2, for the hand's light | 18 | 3, for the hand's light |
+| shader programs at the end | 63 | 62 | 79 | 71 |
+| run | `runs/f8f55b6/main-phone-long` | `runs/f8f55b6/fix-phone-long` | `runs/60dd5c6/main-phone-long` | `runs/60dd5c6/fix-phone-long` |
 
-**Open.** The branch's run has one stall of 933 ms, 217 s into the game: ten shaders, all for materials seen for the first time.
-Main's run did not draw those materials in its four minutes, so this pair does not say whether main does the same there. Nothing
-in the branch changes what is drawn, but that is an argument and not a measurement. Both runs are being made again, 5.5 minutes
-each, with every shader build labelled by the materials that use it. The result goes here in the next commit.
+The sky's stall goes in both pairs.
+
+The other long gap is not the branch's. About 218 s into the game a group of props is drawn for the first time: the tablet, a
+data hall's sign and its logo, a warning sign and a few plain materials, nine to eleven shaders in one frame. The first pair
+raised the question, because only the branch's run drew them within its four minutes. The second pair was made to answer it:
+main draws them at 220 s and stalls 1,020 ms, the branch at 218 s and stalls 749 ms, with the same materials in both lists
+(`builtFor` in the two records). What brings them into the picture at that moment I did not trace. It is the largest stall
+left in phone mode (see "What is left").
 
 ## What it costs
 
@@ -184,7 +193,8 @@ the branch's desktop costs that much more, once, where main built the same mater
 1. **The first sight of something new.** A material seen for the first time still builds its shader in the frame that shows it,
    about 0.1 to 0.15 s each on this machine, and a batch of scenery that arrives during play brings several at once. On the long
    desktop watch that is the branch's 428 ms (68 s, three shaders), 306 ms and 351 ms, and main's 266 ms and 329 ms beside its
-   two long ones. This branch does not change it. The way to end it is to build an arriving batch's shaders before it is shown,
+   two long ones. In phone mode it is the group of props 218 s in: 1,020 ms on main, 749 and 933 ms on the branch. This branch
+   does not change it. The way to end it is to build an arriving batch's shaders before it is shown,
    as Data hall A's room already does; that is a change to how each batch of scenery is added, and is not in this branch.
 2. **The second frame of a game** takes 0.2 to 0.35 s on both builds (main 202 ms after its 1,024 ms; the branch 325 ms). No
    shader is built in it, no picture is decoded and nothing is read back. Not traced here.
@@ -240,8 +250,10 @@ I did not change the test or the controller code, and I did not look for the cau
 ## Not measured, and limits
 
 - **No phone.** The touch figures come from the browser's touch mode on the RTX 4070.
-- **One run a side** for each 2 Mbps pair on `f8f55b6`. A second pair for the click at 30 s is in `runs/isolation-0c0f622/`
-  (main 1,593 ms, the first form of the fix 358 ms).
+- **One run a side** for each 2 Mbps pair, except the phone watch, which has two pairs. A second pair for the desktop click at
+  30 s is in `runs/isolation-0c0f622/` (main 1,593 ms, the first form of the fix 358 ms).
+- **What is first seen, and when, varies from run to run.** In the first phone watch main's run did not draw the group of props
+  that the other three runs drew at 217 to 220 s.
 - **The 2 Mbps line is the browser's own limiter**, with a fresh profile, on one machine. Other work was on this machine
   throughout (other sessions' browser processes kept seven processor cores busy), so the times are on the high side; each pair
   was run back to back.

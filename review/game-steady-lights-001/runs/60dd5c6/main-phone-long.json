@@ -1,0 +1,1139 @@
+{
+ "build": "main 60dd5c6",
+ "scenario": "plain",
+ "query": "?calm",
+ "phone": true,
+ "mbps": 2,
+ "latencyMs": 40,
+ "hold": null,
+ "held": 0,
+ "mode": "camp",
+ "delayMs": 0,
+ "watchedMs": 330000,
+ "walkMs": 3000,
+ "viewport": [
+  844,
+  390
+ ],
+ "readyMs": 83186,
+ "choice": null,
+ "openMs": 83192,
+ "clickedMs": 83460,
+ "releasedAt": null,
+ "toRunMs": 114,
+ "toMoveMs": 238,
+ "worstGapMs": 1185,
+ "gaps": [
+  [
+   21,
+   93
+  ],
+  [
+   114,
+   117
+  ],
+  [
+   238,
+   246
+  ],
+  [
+   26258,
+   111
+  ],
+  [
+   26369,
+   1185
+  ],
+  [
+   50749,
+   225
+  ],
+  [
+   51178,
+   124
+  ],
+  [
+   151810,
+   124
+  ],
+  [
+   171078,
+   150
+  ],
+  [
+   175045,
+   115
+  ],
+  [
+   180533,
+   208
+  ],
+  [
+   212225,
+   65
+  ],
+  [
+   219881,
+   1020
+  ],
+  [
+   256811,
+   93
+  ],
+  [
+   291706,
+   81
+  ],
+  [
+   296012,
+   90
+  ],
+  [
+   307321,
+   95
+  ]
+ ],
+ "gapTotalMs": 4142,
+ "frames": 19559,
+ "medianMs": 16.7,
+ "builds": 41,
+ "buildMs": 3164,
+ "layerBuilds": 0,
+ "layerUploads": 0,
+ "decodes": 123,
+ "readbacks": 0,
+ "lightLog": [
+  [
+   -75583,
+   2,
+   false
+  ],
+  [
+   -44,
+   1,
+   false
+  ],
+  [
+   237,
+   2,
+   false
+  ],
+  [
+   322607,
+   2,
+   true
+  ]
+ ],
+ "run": true,
+ "stored": null,
+ "box": false,
+ "programs": 79,
+ "scenery": true,
+ "moved": 12,
+ "card": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "errors": [],
+ "shaderBuildsAfterClick": [
+  [
+   133,
+   16,
+   0
+  ],
+  [
+   151,
+   10,
+   0
+  ],
+  [
+   165,
+   56,
+   0
+  ],
+  [
+   26307,
+   9,
+   0
+  ],
+  [
+   26320,
+   47,
+   0
+  ],
+  [
+   26376,
+   12,
+   0
+  ],
+  [
+   26390,
+   7,
+   0
+  ],
+  [
+   26399,
+   204,
+   0
+  ],
+  [
+   26605,
+   8,
+   0
+  ],
+  [
+   26616,
+   127,
+   0
+  ],
+  [
+   26745,
+   98,
+   0
+  ],
+  [
+   26846,
+   76,
+   0
+  ],
+  [
+   26925,
+   117,
+   0
+  ],
+  [
+   27044,
+   96,
+   0
+  ],
+  [
+   27143,
+   106,
+   0
+  ],
+  [
+   27251,
+   100,
+   0
+  ],
+  [
+   27353,
+   100,
+   0
+  ],
+  [
+   27455,
+   94,
+   0
+  ],
+  [
+   50753,
+   105,
+   0
+  ],
+  [
+   50870,
+   102,
+   0
+  ],
+  [
+   51180,
+   120,
+   0
+  ],
+  [
+   151819,
+   111,
+   0
+  ],
+  [
+   171081,
+   103,
+   0
+  ],
+  [
+   171200,
+   12,
+   0
+  ],
+  [
+   171213,
+   13,
+   0
+  ],
+  [
+   175048,
+   104,
+   0
+  ],
+  [
+   219889,
+   15,
+   0
+  ],
+  [
+   219907,
+   98,
+   0
+  ],
+  [
+   220007,
+   103,
+   0
+  ],
+  [
+   220112,
+   131,
+   0
+  ],
+  [
+   220245,
+   115,
+   0
+  ],
+  [
+   220363,
+   43,
+   0
+  ],
+  [
+   220409,
+   137,
+   0
+  ],
+  [
+   220549,
+   116,
+   0
+  ],
+  [
+   220668,
+   104,
+   0
+  ],
+  [
+   220775,
+   106,
+   0
+  ],
+  [
+   220883,
+   14,
+   0
+  ],
+  [
+   291709,
+   56,
+   0
+  ],
+  [
+   291773,
+   12,
+   0
+  ],
+  [
+   296013,
+   75,
+   0
+  ],
+  [
+   307326,
+   86,
+   0
+  ]
+ ],
+ "builtFor": [
+  [
+   133,
+   16,
+   "not in the scene at the end"
+  ],
+  [
+   151,
+   10,
+   "MeshBasicMaterial on Mesh / MeshBasicMaterial on Mesh"
+  ],
+  [
+   165,
+   56,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   26307,
+   9,
+   "not in the scene at the end"
+  ],
+  [
+   26320,
+   47,
+   "not in the scene at the end"
+  ],
+  [
+   26376,
+   12,
+   "not in the scene at the end"
+  ],
+  [
+   26390,
+   7,
+   "not in the scene at the end"
+  ],
+  [
+   26399,
+   204,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   26605,
+   8,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   26616,
+   127,
+   "MeshStandardMaterial on Mesh"
+  ],
+  [
+   26745,
+   98,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   26846,
+   76,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   26925,
+   117,
+   "MeshStandardMaterial on Mesh"
+  ],
+  [
+   27044,
+   96,
+   "MeshStandardMaterial on Mesh"
+  ],
+  [
+   27143,
+   106,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   27251,
+   100,
+   "MeshStandardMaterial on body / MeshStandardMaterial on rotor / MeshStandardMaterial on tail"
+  ],
+  [
+   27353,
+   100,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   27455,
+   94,
+   "MeshStandardMaterial on Mesh"
+  ],
+  [
+   50753,
+   105,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   50870,
+   102,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   51180,
+   120,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   151819,
+   111,
+   "Material_0 on geometry_0 / Material_0 on geometry_0 / Material_0 on geometry_0"
+  ],
+  [
+   171081,
+   103,
+   "MeshStandardMaterial on body / MeshStandardMaterial on rotor / MeshStandardMaterial on tail"
+  ],
+  [
+   171200,
+   12,
+   "MeshBasicMaterial on Mesh / MeshBasicMaterial on Mesh"
+  ],
+  [
+   171213,
+   13,
+   "MeshBasicMaterial on Mesh / MeshBasicMaterial on Mesh"
+  ],
+  [
+   175048,
+   104,
+   "shell on Mesh / shell on Mesh / shell on Mesh"
+  ],
+  [
+   219889,
+   15,
+   "MeshBasicMaterial on Mesh"
+  ],
+  [
+   219907,
+   98,
+   "MeshStandardMaterial on mesh_0 / MeshStandardMaterial on mesh_0 / MeshStandardMaterial on mesh_0"
+  ],
+  [
+   220007,
+   103,
+   "MeshStandardMaterial on Mesh / MeshStandardMaterial on Mesh"
+  ],
+  [
+   220112,
+   131,
+   "metal on tool-tablet_1 / glass on tool-tablet_3 / metal on tool-tablet_1"
+  ],
+  [
+   220245,
+   115,
+   "rubber on tool-tablet_2 / rubber on tool-tablet_2"
+  ],
+  [
+   220363,
+   43,
+   "MeshLambertMaterial on Mesh / MeshLambertMaterial on Mesh"
+  ],
+  [
+   220409,
+   137,
+   "glow on dc-sign_2 / glow on dc-sign_2"
+  ],
+  [
+   220549,
+   116,
+   "logo on face / logo on face"
+  ],
+  [
+   220668,
+   104,
+   "MeshStandardMaterial on Mesh"
+  ],
+  [
+   220775,
+   106,
+   "print on tool-tablet_4 / print on tool-tablet_4"
+  ],
+  [
+   220883,
+   14,
+   "SpriteMaterial on Sprite / SpriteMaterial on Sprite / SpriteMaterial on Sprite"
+  ],
+  [
+   291709,
+   56,
+   "not in the scene at the end"
+  ],
+  [
+   291773,
+   12,
+   "MeshBasicMaterial on Mesh / MeshBasicMaterial on Mesh / MeshBasicMaterial on Mesh"
+  ],
+  [
+   296013,
+   75,
+   "not in the scene at the end"
+  ],
+  [
+   307326,
+   86,
+   "MeshStandardMaterial on Mesh"
+  ]
+ ],
+ "arrivedLate": [
+  [
+   65772,
+   1512051,
+   "bld-diner.glb"
+  ],
+  [
+   71969,
+   1522943,
+   "bld-hardware.glb"
+  ],
+  [
+   79033,
+   1742751,
+   "bld-station.glb"
+  ],
+  [
+   89053,
+   2477363,
+   "bld-office.glb"
+  ],
+  [
+   93923,
+   1191199,
+   "bld-theater.glb"
+  ],
+  [
+   99978,
+   1490011,
+   "bld-firehouse.glb"
+  ],
+  [
+   105802,
+   1432055,
+   "bld-church.glb"
+  ],
+  [
+   112223,
+   1580619,
+   "bld-barn.glb"
+  ],
+  [
+   112909,
+   147886,
+   "dc-vent.glb"
+  ],
+  [
+   115736,
+   687054,
+   "dc-core.glb"
+  ],
+  [
+   117279,
+   365834,
+   "dc-chiller.glb"
+  ],
+  [
+   118694,
+   335442,
+   "dc-tower.glb"
+  ],
+  [
+   120147,
+   344326,
+   "dc-transformer.glb"
+  ],
+  [
+   121484,
+   314982,
+   "dc-switchgear.glb"
+  ],
+  [
+   122668,
+   276038,
+   "dc-ups.glb"
+  ],
+  [
+   123392,
+   163078,
+   "dc-tank.glb"
+  ],
+  [
+   124978,
+   376574,
+   "dc-mast.glb"
+  ],
+  [
+   125629,
+   144850,
+   "dc-drums.glb"
+  ],
+  [
+   126500,
+   198474,
+   "dc-gate.glb"
+  ],
+  [
+   135236,
+   2163203,
+   "bld-hq.glb"
+  ],
+  [
+   136136,
+   200494,
+   "dc-pipes.glb"
+  ],
+  [
+   154826,
+   125818,
+   "entity-raider-01.wav"
+  ],
+  [
+   160907,
+   1210099,
+   "v-jet.glb"
+  ],
+  [
+   163264,
+   1356571,
+   "cab-tank.glb"
+  ],
+  [
+   163404,
+   1367751,
+   "cab-heli.glb"
+  ],
+  [
+   166488,
+   1752103,
+   "v-heli.glb"
+  ],
+  [
+   170814,
+   2832203,
+   "v-ifv.glb"
+  ],
+  [
+   174789,
+   936406,
+   "bot-spider-mid.glb"
+  ],
+  [
+   175833,
+   246470,
+   "bot-spider-mini.glb"
+  ],
+  [
+   181192,
+   1326727,
+   "bot-rack-mid.glb"
+  ],
+  [
+   183676,
+   603718,
+   "foe-agent-a.glb"
+  ],
+  [
+   186226,
+   622902,
+   "foe-agent-b.glb"
+  ],
+  [
+   189808,
+   880918,
+   "foe-wasteland.glb"
+  ],
+  [
+   193566,
+   922694,
+   "foe-pyro.glb"
+  ],
+  [
+   195459,
+   458074,
+   "foe-beekeeper.glb"
+  ],
+  [
+   197560,
+   511090,
+   "foe-chef.glb"
+  ],
+  [
+   199504,
+   471902,
+   "foe-nurse.glb"
+  ],
+  [
+   201405,
+   462510,
+   "foe-mail.glb"
+  ],
+  [
+   203278,
+   453502,
+   "foe-ranger.glb"
+  ],
+  [
+   204968,
+   408006,
+   "foe-hazmat.glb"
+  ],
+  [
+   207184,
+   539414,
+   "foe-lumber.glb"
+  ],
+  [
+   209111,
+   467454,
+   "foe-officer.glb"
+  ],
+  [
+   211539,
+   592922,
+   "foe-fisher.glb"
+  ],
+  [
+   213478,
+   468110,
+   "foe-welder.glb"
+  ],
+  [
+   216310,
+   693062,
+   "foe-operator.glb"
+  ],
+  [
+   217360,
+   246542,
+   "gun-flame-lite.glb"
+  ],
+  [
+   223451,
+   1508039,
+   "bot-riot.glb"
+  ],
+  [
+   231634,
+   2029163,
+   "bot-scrap.glb"
+  ],
+  [
+   234069,
+   592518,
+   "near-activist.glb"
+  ],
+  [
+   236571,
+   612710,
+   "near-neighbor.glb"
+  ],
+  [
+   239106,
+   619910,
+   "near-organizer.glb"
+  ],
+  [
+   241516,
+   590222,
+   "near-planner.glb"
+  ],
+  [
+   243951,
+   594646,
+   "near-chair.glb"
+  ],
+  [
+   246389,
+   594190,
+   "near-councilor.glb"
+  ],
+  [
+   250680,
+   1057823,
+   "van-graffiti.glb"
+  ],
+  [
+   254685,
+   983118,
+   "truck-dump.glb"
+  ],
+  [
+   257169,
+   606714,
+   "car-suv.glb"
+  ],
+  [
+   257403,
+   44297,
+   "gore-pool-lite.glb"
+  ],
+  [
+   257890,
+   108382,
+   "gore-pile-lite.glb"
+  ],
+  [
+   258420,
+   119562,
+   "gore-bones-lite.glb"
+  ],
+  [
+   258561,
+   22597,
+   "gore-scrap.glb"
+  ],
+  [
+   270839,
+   3056115,
+   "hero-john.glb"
+  ],
+  [
+   271964,
+   258314,
+   "hands.glb"
+  ],
+  [
+   276216,
+   174590,
+   "site-barrier.glb"
+  ],
+  [
+   280011,
+   365014,
+   "site-cdu.glb"
+  ],
+  [
+   280089,
+   370222,
+   "site-rack.glb"
+  ],
+  [
+   282183,
+   543874,
+   "site-sentry.glb"
+  ],
+  [
+   283295,
+   681926,
+   "site-generator.glb"
+  ],
+  [
+   284698,
+   1032378,
+   "tool-tablet.glb"
+  ],
+  [
+   287808,
+   760458,
+   "blast-core.glb"
+  ],
+  [
+   288877,
+   252286,
+   "smaw-rocket.glb"
+  ],
+  [
+   291465,
+   634026,
+   "sky-deco.glb"
+  ],
+  [
+   292611,
+   251450,
+   "sky-glass.glb"
+  ],
+  [
+   295754,
+   757462,
+   "sky-black.glb"
+  ],
+  [
+   298936,
+   753062,
+   "sky-round.glb"
+  ],
+  [
+   302060,
+   750446,
+   "sky-concrete.glb"
+  ],
+  [
+   307067,
+   1220763,
+   "train-loco.glb"
+  ],
+  [
+   310923,
+   948682,
+   "train-tank.glb"
+  ],
+  [
+   314457,
+   868978,
+   "train-blue.glb"
+  ],
+  [
+   317850,
+   832810,
+   "train-wood.glb"
+  ],
+  [
+   322348,
+   1111127,
+   "train-caboose.glb"
+  ]
+ ],
+ "layers": {
+  "version": "MAT-001",
+  "enabled": false,
+  "on": false,
+  "later": null,
+  "loading": false,
+  "ready": false,
+  "failed": null
+ },
+ "net": {
+  "beforeClickMB": 19.33,
+  "beforeClickLayersMB": 0,
+  "afterClickMB": 75.76,
+  "afterClickLayersMB": 0,
+  "layerFilesAfter": 0
+ },
+ "tier": "low",
+ "variants": {
+  "lightsAtMenu": {
+   "PointLight (hidden)": 1,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1,
+   "PointLight": 1
+  },
+  "lightsInGame": {
+   "PointLight": 2,
+   "DirectionalLight": 1,
+   "HemisphereLight": 1
+  },
+  "sceneryDoneAtClick": false,
+  "sceneryDoneAtEnd": true,
+  "programsAtClick": 39,
+  "programsAtEnd": 79,
+  "newOnMaterialsThatHadOne": 18,
+  "newOnNewMaterials": 68,
+  "diffs": {
+   "5:false>306 6:>1024 51:15>47": 6,
+   "7:false>306 8:>1024 53:3>35": 3,
+   "5:false>306 6:>1024 51:3>35": 1,
+   "5:false>306 6:>1024 51:2055>2087": 1,
+   "36:1>2": 2,
+   "5:false>306 6:>1024 36:1>2 51:2055>2087": 1,
+   "5:false>306 6:>1024 51:2063>2095": 1,
+   "5:false>306 6:>1024 51:7>39": 2,
+   "5:false>306 6:>1024 36:1>2 51:7>39": 1
+  },
+  "changed": [
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "7:false>306 8:>1024 53:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:2055>2087"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 36:1>2 51:2055>2087"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:2063>2095"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:7>39"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:7>39"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 51:15>47"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "7:false>306 8:>1024 53:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "7:false>306 8:>1024 53:3>35"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "36:1>2"
+   ],
+   [
+    "MeshStandardMaterial on Mesh",
+    "5:false>306 6:>1024 36:1>2 51:7>39"
+   ]
+  ],
+  "fresh": [
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "metal on tool-tablet_1",
+   "rubber on tool-tablet_2",
+   "glass on tool-tablet_3",
+   "print on tool-tablet_4",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "SpriteMaterial on Sprite",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on body",
+   "MeshStandardMaterial on body",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "metal on tool-tablet_1",
+   "rubber on tool-tablet_2",
+   "glass on tool-tablet_3",
+   "print on tool-tablet_4",
+   "MeshBasicMaterial on Mesh",
+   "Material_0 on geometry_0",
+   "MeshStandardMaterial on mesh_0",
+   "Material_0 on geometry_0",
+   "Material_0 on geometry_0",
+   "bark on Mesh",
+   "MeshLambertMaterial on Mesh",
+   "bark on Mesh",
+   "MeshLambertMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "body on dc-sign_1",
+   "glow on dc-sign_2",
+   "logo on face",
+   "shell on Mesh",
+   "shell on Mesh",
+   "MeshStandardMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshBasicMaterial on Mesh",
+   "MeshStandardMaterial on Mesh"
+  ]
+ }
+}

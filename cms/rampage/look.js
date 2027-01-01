@@ -253,7 +253,41 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
   // ---- particles: one material for the game's puff() kinds. 0 smoke and dust, 1 glow and sparks, -1 drops, 2 fire.
   // The game keeps its own buffers (position, aC colour, aS size and kind); particleData adds aX (velocity, age 0..1) and aR (a number per slot).
   function particleData(geo,n){const x=new Float32Array(n*4),r=new Float32Array(n);for(let i=0;i<n;i++)r[i]=(i*.61803398875)%1;geo.setAttribute("aX",new THREE.BufferAttribute(x,4));geo.setAttribute("aR",new THREE.BufferAttribute(r,1));return x}
-  function particles(){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{h:{value:600},uSun:{value:state.sunDir}},
+  // Original looping curl field. Sixteen 48px frames, one 36 KiB red-channel texture.
+  // Make one tile per idle turn, with no simulation clock, extra draw pass or network.
+  function billows(mat){
+    if(touch||typeof window==="undefined"||!THREE.DataTexture)return;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const u=mat.uniforms;
+    let pixels,frame=0,stopped=false,pending=false;
+    const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,32));
+    function tile(){
+      pending=false;
+      if(stopped||tier==="low"||reduced.matches)return;
+      pixels??=new Uint8Array(192*192);
+      const a=frame*Math.PI/8,s=Math.sin(a),c=Math.cos(a);
+      for(let j=0;j<48;j++)for(let i=0;i<48;i++){
+        const x=(i-23.5)/24,y=(j-23.5)/24;
+        const p=4*x+.8*Math.sin(4*y+a)+.5*c,q=4*y+.65*Math.sin(5*x-a)-.65*s;
+        const v=Math.sin(p+q*.6+s)+Math.sin(1.7*q-p*c*.3)+.7*Math.sin(2.5*p-q+a)+
+          .55*Math.cos(3.3*q+1.8*p-s)+.33*Math.sin(6*p+5*q+a)+.19*Math.cos(8*p-9*q-a);
+        pixels[((frame>>2)*48+j)*192+(frame%4)*48+i]=Math.max(0,Math.min(255,128+v*38));
+      }
+      if(++frame===16){
+        const tex=new THREE.DataTexture(pixels,192,192,THREE.RedFormat);
+        tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.needsUpdate=true;u.uCloud.value=tex;
+      }
+    }
+    mat.onBeforeRender=()=>{
+      const enabled=tier!=="low"&&!reduced.matches;
+      if(enabled&&!pending&&frame<16&&document.body.dataset.ready==="1"){
+        pending=true;idle(tile);
+      }
+      u.uDetail.value=enabled&&frame===16?Math.min(1,u.uDetail.value+.025):0;
+    };
+    mat.addEventListener("dispose",()=>{stopped=true;u.uCloud.value?.dispose()});
+  }
+  function particles(){const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uDetail:{value:0},uCloud:{value:null},h:{value:600},uSun:{value:state.sunDir}},
     vertexShader:`attribute vec4 aC;attribute vec2 aS;attribute vec4 aX;attribute float aR;uniform float h;uniform vec3 uSun;
       varying vec4 c;varying float g,age,seed,stretch,hot;varying vec2 sdir;varying vec3 sunV;
       void main(){c=aC;g=aS.y;age=aX.w;seed=aR;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;
@@ -261,25 +295,52 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
         bool glow=g>.5&&g<1.5;stretch=glow?clamp(sp*.03/max(aS.x,.01),0.,2.5):0.;hot=glow?smoothstep(.6,.15,aS.x):0.;
         sunV=normalize(mat3(viewMatrix)*uSun);gl_PointSize=min(aS.x*(1.+stretch)*h/max(.3,-m.z),420.);}`,
     fragmentShader:`varying vec4 c;varying float g,age,seed,stretch,hot;varying vec2 sdir;varying vec3 sunV;
+      uniform sampler2D uCloud;
+      uniform float uDetail;
+      float tileAt(float f,vec2 uv){
+        vec2 cell=vec2(mod(f,4.),floor(f*.25));
+        return texture2D(uCloud,(cell*48.+.5+clamp(uv+.5,0.,1.)*47.)/192.).r;
+      }
+      float curlField(vec2 uv){
+        float f=16.*fract(seed+age*.72);
+        return mix(tileAt(floor(f),uv),tileAt(mod(floor(f)+1.,16.),uv),fract(f));
+      }
       float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
       void main(){vec2 q=vec2(gl_PointCoord.x-.5,.5-gl_PointCoord.y);float d=length(q)*2.;
         if(g>1.5){ // fire: the game's flame, with tongues that narrow upward and a core bright enough to glow
-          float k=c.r*37.+c.g*91.;vec2 s=q*vec2(5.,-3.6)+vec2(k,c.a*5.);float n=n2(s)*.62+n2(s*2.3)*.38,e=clamp((1.-d)*1.5-(1.-n)*.95-max(0.,q.y)*.35,0.,1.);if(e<=0.)discard;
-          float core=smoothstep(.05,.62,e);vec3 f=mix(c.rgb*vec3(.85,.42,.3),c.rgb,smoothstep(0.,.3,e));f=mix(f,vec3(1.,.86,.5),core*core);f*=1.+1.5*core*core*core;
+          float k=c.r*37.+c.g*91.;vec2 s=q*vec2(5.,-3.6)+vec2(k,c.a*5.);float n=n2(s)*.62+n2(s*2.3)*.38,e=clamp((1.-d)*1.5-(1.-n)*.95-max(0.,q.y)*.35,0.,1.);if(uDetail>0.){
+            float m=curlField(q);
+            float plume=length(vec2(q.x*(2.35+1.65*q.y)+(m-.5)*.37,(q.y+.06)*1.78));
+            e=mix(e,(1.-plume)*1.22+(m-.55)*.72-.23,uDetail*.82);
+            e*=1.-smoothstep(.4,.5,max(abs(q.x),abs(q.y)));
+          }
+          if(e<=0.)discard;
+          float core=smoothstep(.05,.62,e);vec3 f=mix(c.rgb*vec3(.85,.42,.3),c.rgb,smoothstep(0.,.3,e));f=mix(f,vec3(1.,.86,.5),core*core);f*=1.+(1.5-.6*uDetail)*core*core*core;
+          f=mix(f,f*vec3(1.,.62,.38),uDetail*age*.7);
           float a=smoothstep(0.,.16,e)*c.a;gl_FragColor=vec4(f*a,a*.72);return;}
         if(g>.5){ // glow and sparks: stretched along their flight, white-hot in the middle when small
           vec2 t=vec2(dot(q,sdir),dot(q,vec2(-sdir.y,sdir.x))*(1.+stretch));float dd=length(t)*2.,a=smoothstep(1.,.1,dd)*c.a,w=smoothstep(.55,0.,dd);
+          if(stretch>.01&&hot>.0){
+            float tip=smoothstep(-.48,.15,t.x);
+            a*=mix(1.,(.26+.74*tip)*(1.-.45*age),hot);
+            w*=mix(1.,tip,hot);
+          }
           gl_FragColor=vec4((c.rgb*(1.+hot*1.2*w)+vec3(1.,.94,.82)*hot*w*w*1.4)*a,0.);return;}
         if(g<-.5){ // drops and chips: a clean edge and a small wet highlight
           float a=smoothstep(.86,.7,d)*c.a;if(a<=0.)discard;float hi=smoothstep(.34,0.,length(q-vec2(-.1,.12)))*.3;gl_FragColor=vec4((c.rgb*(1.+hi)+hi*.25)*a,a);return;}
         // smoke and dust: a bumpy ball of vapour, lit from the sun's side, that thins from its edges as it ages
         float ca=cos(seed*6.283+age*(seed-.5)*2.4),sa=sin(seed*6.283+age*(seed-.5)*2.4);vec2 r=mat2(ca,-sa,sa,ca)*q;
         float n=n2(r*3.3+seed*17.)*.55+n2(r*6.9+seed*31.+age*1.4)*.3+n2(r*14.+seed*7.)*.15;
+        if(uDetail>0.&&d<1.&&c.r<=c.g*2.){
+          float m=curlField(r*.77);
+          n=mix(n,m,.72*uDetail);
+          d=clamp(d+(m-.5)*.29*uDetail*d,0.,1.);
+        }
         float dens=smoothstep(0.,.5,(1.-d)*1.3-(1.-n)*(.5+.55*age));if(dens<=.004)discard;
         vec2 bump=(vec2(n2(r*5.3+9.),n2(r*5.3+27.))-.5)*.8;vec3 nrm=normalize(vec3(q*2.2+bump,sqrt(max(0.,1.-d*d))+.3));
         float lit=dot(nrm,sunV)*.5+.5,up=nrm.y*.5+.5;
         vec3 shade=mix(vec3(.50,.48,.47),vec3(.66,.72,.84),up)*.62+vec3(1.,.93,.82)*lit*lit*.62;shade*=.82+.36*n;
-        float a=dens*(.8+.2*n)*c.a*1.15;gl_FragColor=vec4(c.rgb*shade*a,a);}`})}
+        float a=dens*(.8+.2*n)*c.a*1.15;gl_FragColor=vec4(c.rgb*shade*a,a);}`});billows(mat);return mat}
 
   // ---- a Graphics choice beside the game's other options
   function menu(doc=typeof document!=="undefined"?document:null){

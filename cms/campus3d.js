@@ -9469,6 +9469,119 @@
     camState.tween.t=camState.tween.dur;
     el(".dc-c3-load").remove();
     requestAnimationFrame(frame);
+    // DOT-ARCHITECT-CAMPUS-001A: clean client bridge API for Campus & White-Space 3D Builder
+    const campusBridgeApi = {
+      getState() {
+        const h = stack();
+        return {
+          activeHall: state.activeHall,
+          selectedHall,
+          hallCount: state.hallEntries.length,
+          overlay: state.ov,
+          tod: state.tod,
+          design: savedConfig ? { ...savedConfig } : null,
+          specs: state.specs ? { ...state.specs } : null,
+          whiteSpace: serializeWS(),
+          canUndo: h.undo.length > 0,
+          canRedo: h.redo.length > 0
+        };
+      },
+      enterHall(idx = selectedHall) {
+        const target = Math.max(0, Math.min(Math.max(0, state.hallEntries.length - 1), Number(idx) || 0));
+        enterHall(target);
+        return this.getState();
+      },
+      visit(where) {
+        visit(where);
+        return this.getState();
+      },
+      setOverlay(ov) {
+        if (["pbr", "power", "thermal"].includes(ov)) applyOverlayUI(ov);
+        return this.getState();
+      },
+      setDesign(patch = {}) {
+        if (!savedConfig) return this.getState();
+        const next = { ...savedConfig };
+        if (Number.isFinite(patch.mw)) next.mw = Math.max(1, Math.min(2000, Math.round(patch.mw)));
+        if (Number.isInteger(patch.halls)) next.halls = Math.max(1, Math.min(12, patch.halls));
+        if (["air", "evap", "liquid"].includes(patch.cooling)) next.cooling = patch.cooling;
+        setFields(next);
+        f.preset.value = "custom";
+        refresh();
+        return this.getState();
+      },
+      apply001BHallScene(hallScene) {
+        if (state.activeHall < 0) enterHall(selectedHall);
+        pushUndo();
+        const snap = { rails: [], racks: [], busways: [], trays: [], cdus: [], containments: [], selectedRackKey: null };
+        const seenRails = new Set(), seenBus = new Set(), seenTrays = new Set(), seenCdus = new Set(), seenCont = new Set();
+        const mapType = t => (t === "gpu" ? "srv8u" : t === "storage" ? "srv4u" : (t === "server" || t === "pdu" || t === "ups") ? "srv2u" : "srv1u");
+        for (const r of (hallScene?.racks || [])) {
+          const col = Math.max(0, Math.min(21, (Number(r.bay) || 1) + 2));
+          const row = Math.max(0, Math.min(5, (Number(r.row) || 1) - 1));
+          const k = cellKey(col, row);
+          const hasLiq = r.units === 48 || (r.items || []).some(i => i.type === "gpu" || i.type === "cdu");
+          const rackType = hasLiq ? "rack48liq" : "rack42";
+          const maxU = rackType === "rack48liq" ? 48 : 42;
+          const used = new Uint8Array(maxU + 2);
+          const servers = [];
+          for (const it of (r.items || []).slice().sort((a, b) => a.u - b.u)) {
+            if (it.type === "cdu") {
+              const ck = cellKey(Math.max(0, col - 1), row);
+              if (!seenCdus.has(ck)) { seenCdus.add(ck); snap.cdus.push(ck); }
+              if (!seenRails.has(ck)) { seenRails.add(ck); snap.rails.push(ck); }
+              continue;
+            }
+            const st = mapType(it.type);
+            const hU = SERVER_SPECS[st]?.uHeight || 1;
+            let startU = Math.max(1, Math.min(maxU - hU + 1, Number(it.u) || 1));
+            while (startU <= maxU - hU + 1) {
+              let ok = true;
+              for (let u = startU; u < startU + hU; u++) if (used[u]) { ok = false; break; }
+              if (ok) break;
+              startU++;
+            }
+            if (startU <= maxU - hU + 1) {
+              for (let u = startU; u < startU + hU; u++) used[u] = 1;
+              servers.push({ type: st, startU });
+            }
+          }
+          if (!seenRails.has(k)) { seenRails.add(k); snap.rails.push(k); }
+          if (!seenBus.has(k)) { seenBus.add(k); snap.busways.push(k); }
+          if (!seenTrays.has(k)) { seenTrays.add(k); snap.trays.push(k); }
+          const contK = `${col},${Math.floor(row / 2) * 2}`;
+          if (!seenCont.has(contK)) { seenCont.add(contK); snap.containments.push(contK); }
+          snap.racks.push({ key: k, col, row, type: rackType, servers });
+          if (!snap.selectedRackKey) snap.selectedRackKey = k;
+        }
+        loadSnapshot(snap);
+        updateReadouts();
+        storeProject();
+        dirty = true;
+        return this.getState();
+      },
+      undo() {
+        const before = stack().undo.length;
+        action("undo");
+        dirty = true;
+        return stack().undo.length < before;
+      },
+      redo() {
+        const before = stack().redo.length;
+        action("redo");
+        dirty = true;
+        return stack().redo.length < before;
+      },
+      explain(msg) { explain(String(msg || "")); }
+    };
+    window.odcCampusStudio = campusBridgeApi;
+    if (!location.pathname.includes("arcade.html") && !["#campaign", "#engineer"].includes(location.hash)) {
+      import("/static/rack/dot-campus-bridge.js").then(m => {
+        if (m && typeof m.mountCampusDotArchitect === "function") {
+          window.odcCampusDotArchitect = m.mountCampusDotArchitect({ host: studio, campus: campusBridgeApi });
+        }
+      }).catch(() => {});
+    }
     if(location.hash==="#campaign")openCampaign();else if(location.hash==="#engineer")beginShift();
   }
 

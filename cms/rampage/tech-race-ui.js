@@ -28,8 +28,13 @@ import {
   buildPartComparison,
   CATALOG_TRUTH_NOTICE
 } from './tech-race-inspect.js';
+import {
+  buildChallengeBoard,
+  filterChallengeContracts,
+  UNAVAILABLE_TEXT
+} from './tech-race-contracts.js';
 
-export const TECH_RACE_UI_VERSION = 'game-tech-race-008.v1';
+export const TECH_RACE_UI_VERSION = 'game-tech-race-009.v1';
 
 // Verified existing repository GLB registry under cms/cast/ (origin/main 4e16762).
 // Fable or the game host may inject an updated registry via options.assets without changing UI code.
@@ -1452,9 +1457,17 @@ export function mount(container, options = {}) {
   let inspectOpen = false;
   let inspectPartKey = null;
   let comparePartKey = null;
+  let contractsBoardOpen = false;
+  let selectedContractId = null;
+  let contractFilterTier = 'All';
+  let contractFilterStatus = 'All';
+  let pendingClaimContractId = null;
+  let pendingClaimNonce = 0;
   let lastCatalogIndex = [];
   let lastFilteredCount = 0;
+  let lastFilteredContractsCount = 0;
   let lastProgression = null;
+  let lastChallengeBoard = null;
   let lastFeedback = { tone: 'info', code: 'READY', message: 'Follow the Guided Build strip or select any slot to assemble EIA-310 servers and 42U racks.' };
   let busy = false;
   let destroyed = false;
@@ -1534,6 +1547,17 @@ export function mount(container, options = {}) {
       renderComparePanel();
     }
   }, 'Compare Racks (0)');
+  const contractsToggleBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-contracts-toggle',
+    id: 'trw-contracts-toggle',
+    'aria-expanded': 'false',
+    'aria-controls': 'trw-contracts-panel',
+    onClick: () => {
+      if (contractsBoardOpen) closeChallengeBoard({ restoreFocus: false });
+      else openChallengeBoard(selectedContractId || lastChallengeBoard?.activeContractId || null);
+    }
+  }, 'Challenges (0/12)');
 
   const missionBar = el('section', { class: 'trw-mission-bar', id: 'trw-mission-bar', 'aria-label': 'Guided build progression dashboard' },
     el('div', { class: 'trw-mission-obj' },
@@ -1551,7 +1575,7 @@ export function mount(container, options = {}) {
     ),
     el('div', { class: 'trw-mission-cta' },
       el('div', { class: 'trw-next-copy' }, nextHeadlineEl, nextDetailEl),
-      el('div', { class: 'trw-next-actions' }, nextStepBtn, compareToggleBtn)
+      el('div', { class: 'trw-next-actions' }, nextStepBtn, compareToggleBtn, contractsToggleBtn)
     )
   );
 
@@ -1626,14 +1650,59 @@ export function mount(container, options = {}) {
     el('div', { class: 'trw-filter-row' }, filterCatSelect, filterCountEl),
     el('div', { class: 'trw-filter-row' }, filterFitsBtn, filterOwnedBtn, filterResetBtn)
   );
+  const contractTierSelect = el('select', {
+    id: 'trw-contract-tier-filter',
+    class: 'trw-select trw-filter-select',
+    'aria-label': 'Filter contracts by tier',
+    onChange: () => {
+      contractFilterTier = contractTierSelect.value || 'All';
+      renderLeftPane();
+    }
+  });
+  const contractStatusSelect = el('select', {
+    id: 'trw-contract-status-filter',
+    class: 'trw-select trw-filter-select',
+    'aria-label': 'Filter contracts by status',
+    onChange: () => {
+      contractFilterStatus = contractStatusSelect.value || 'All';
+      renderLeftPane();
+    }
+  },
+    el('option', { value: 'All' }, 'All Status'),
+    el('option', { value: 'ready' }, 'Ready to Claim'),
+    el('option', { value: 'available' }, 'Available'),
+    el('option', { value: 'locked' }, 'Locked'),
+    el('option', { value: 'completed' }, 'Completed')
+  );
+  const contractFilterCountEl = el('span', { class: 'trw-filter-count', id: 'trw-contract-filter-count' }, '');
+  const contractFilterResetBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-ghost trw-filter-reset',
+    id: 'trw-contract-filter-reset',
+    hidden: true,
+    onClick: () => {
+      searchQuery = '';
+      searchInput.value = '';
+      contractFilterTier = 'All';
+      contractFilterStatus = 'All';
+      contractTierSelect.value = 'All';
+      contractStatusSelect.value = 'All';
+      renderLeftPane();
+    }
+  }, 'Clear');
+  const contractFilterBar = el('div', { class: 'trw-filter-bar', id: 'trw-contract-filter-bar', role: 'group', 'aria-label': 'Contract filters', hidden: true },
+    el('div', { class: 'trw-filter-row' }, contractTierSelect, contractFilterCountEl),
+    el('div', { class: 'trw-filter-row' }, contractStatusSelect, contractFilterResetBtn)
+  );
   const leftList = el('div', { class: 'trw-list', id: 'trw-left-list', role: 'tabpanel' });
-  const leftPane = el('aside', { class: 'trw-pane trw-left', 'aria-label': 'Inventory and procurement' },
+  const leftPane = el('aside', { class: 'trw-pane trw-left', 'aria-label': 'Inventory, procurement and contracts' },
     leftTablist,
     el('div', { class: 'trw-search-wrap' },
-      el('label', { for: searchId, class: 'trw-sr-only' }, 'Filter parts and SKUs'),
+      el('label', { for: searchId, class: 'trw-sr-only' }, 'Filter parts, SKUs and contracts'),
       searchInput
     ),
     filterBar,
+    contractFilterBar,
     leftList
   );
 
@@ -1755,6 +1824,48 @@ export function mount(container, options = {}) {
     inspectActions
   );
 
+  // Challenge Board & Performance Scoreboard Drawer (anchored inside .trw-stage-body -> ZERO WebGL renders on open/browse/cancel)
+  const contractsHeadingEl = el('h3', { class: 'trw-compare-title', id: 'trw-contracts-heading' }, 'Engineering Challenge Board & Performance Scoreboard');
+  const contractsSubtitleEl = el('div', { class: 'trw-compare-summary', id: 'trw-contracts-subtitle' }, '');
+  const contractSelect = el('select', {
+    id: 'trw-contract-select',
+    class: 'trw-select trw-inspect-select',
+    'aria-label': 'Select engineering contract to review',
+    onChange: () => {
+      selectedContractId = contractSelect.value || null;
+      pendingClaimContractId = null;
+      pendingClaimNonce++;
+      renderLeftPane();
+      renderContractsPanel();
+    }
+  });
+  const contractsCloseBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-ghost',
+    id: 'trw-contracts-close',
+    'aria-label': 'Close challenge board',
+    onClick: () => closeChallengeBoard()
+  }, 'Close');
+  const contractsBody = el('div', { class: 'trw-contracts-body', id: 'trw-contracts-body' });
+  const contractsActions = el('div', { class: 'trw-inspect-actions', id: 'trw-contract-actions' });
+  const contractsPanel = el('section', {
+    class: 'trw-inspect-panel trw-contracts-panel',
+    id: 'trw-contracts-panel',
+    'aria-labelledby': 'trw-contracts-heading',
+    hidden: true
+  },
+    el('div', { class: 'trw-inspect-head' },
+      el('div', { class: 'trw-inspect-titles' }, contractsHeadingEl, contractsSubtitleEl),
+      el('div', { class: 'trw-inspect-head-ops' },
+        el('label', { for: 'trw-contract-select', class: 'trw-sr-only' }, 'Choose contract to review'),
+        contractSelect,
+        contractsCloseBtn
+      )
+    ),
+    contractsBody,
+    contractsActions
+  );
+
   const canvas = el('canvas', {
     class: 'trw-canvas',
     id: 'trw-canvas',
@@ -1779,6 +1890,7 @@ export function mount(container, options = {}) {
     comparePanel,
     el('div', { class: 'trw-stage-body' },
       inspectPanel,
+      contractsPanel,
       el('div', { class: 'trw-canvas-wrap' }, canvas)
     ),
     gpBar,
@@ -2025,6 +2137,12 @@ export function mount(container, options = {}) {
     if (compareOpen) {
       compareOpen = false;
       renderComparePanel();
+    }
+    if (contractsBoardOpen) {
+      contractsBoardOpen = false;
+      pendingClaimContractId = null;
+      pendingClaimNonce++;
+      renderContractsPanel();
     }
     inspectPartKey = partKey;
     if (comparePartKey === partKey) comparePartKey = null;
@@ -2287,6 +2405,492 @@ export function mount(container, options = {}) {
     gamepadCtrl?.syncFocusAfterRender();
   }
 
+  function refreshChallengeBoardSnapshot() {
+    lastChallengeBoard = buildChallengeBoard(state, {
+      contractsPack: engine.contractsPack || null,
+      canSubmit: typeof engine.acceptContract === 'function'
+    });
+    return lastChallengeBoard;
+  }
+
+  function focusChallengeControl(elNode) {
+    if (!elNode) return;
+    if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(elNode, { markGamepad: true });
+    else try { elNode.focus({ preventScroll: true }); } catch {}
+  }
+
+  function cancelPendingContractClaim({ restoreFocus = true, reasonMessage = null, rerender = true } = {}) {
+    if (!pendingClaimContractId) return false;
+    pendingClaimContractId = null;
+    pendingClaimNonce++;
+    if (reasonMessage) setFeedback('info', 'CLAIM_CANCELED', reasonMessage);
+    if (rerender && contractsBoardOpen) {
+      renderContractsPanel();
+      if (restoreFocus) {
+        focusChallengeControl(
+          contractsActions.querySelector('#trw-contract-review-claim')
+          || contractsPanel.querySelector('#trw-contract-select')
+          || contractsPanel.querySelector('#trw-contracts-close')
+        );
+      }
+    }
+    return true;
+  }
+
+  function requestContractClaimReview(contractId, { focusPanel = true } = {}) {
+    if (destroyed) return { ok: false, mutated: false, pendingReview: false };
+    const board = refreshChallengeBoardSnapshot();
+    const chosen = (contractId && board.contracts.find(c => c.contractId === contractId))
+      || board.contracts.find(c => c.contractId === board.activeContractId)
+      || null;
+    if (!chosen) return { ok: false, mutated: false, pendingReview: false, code: 'UNKNOWN_CONTRACT_ID' };
+
+    if (!chosen.actionSupport?.canClaimNow) {
+      openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: false });
+      return { ok: false, mutated: false, pendingReview: false, contractId: chosen.contractId, code: chosen.blockReason || 'NOT_ELIGIBLE' };
+    }
+
+    // Repeated review trigger (e.g. pressing Gamepad Y or clicking Next Step while pending review is ALREADY open)
+    // MUST NEVER confirm or claim — keep explicit review open until deliberate Confirm & Claim activation.
+    if (contractsBoardOpen && selectedContractId === chosen.contractId && pendingClaimContractId === chosen.contractId) {
+      setFeedback('info', 'CONFIRM_REQUIRED', `Review ${chosen.contractId} above — press Confirm & Claim to submit, or Cancel.`);
+      if (focusPanel) {
+        focusChallengeControl(contractsActions.querySelector('#trw-contract-confirm-claim'));
+      }
+      return { ok: true, mutated: false, pendingReview: true, contractId: chosen.contractId };
+    }
+
+    openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: true });
+    setFeedback('info', 'REVIEW_CONTRACT', `Review ${chosen.contractId} (${chosen.rewardDisplay}) — press Confirm & Claim to submit, or Cancel.`);
+    return { ok: true, mutated: false, pendingReview: true, contractId: chosen.contractId };
+  }
+
+  function confirmPendingContractClaim(contractId, expectedNonce) {
+    if (destroyed || busy) return { ok: false, mutated: false, code: 'BUSY' };
+    if (!contractsBoardOpen || selectedContractId !== contractId || pendingClaimContractId !== contractId || expectedNonce !== pendingClaimNonce) {
+      return { ok: false, mutated: false, code: 'CONFIRM_REQUIRED' };
+    }
+    const board = refreshChallengeBoardSnapshot();
+    const chosen = board.contracts.find(c => c.contractId === contractId) || null;
+    pendingClaimContractId = null;
+    pendingClaimNonce++;
+    if (!chosen || !chosen.actionSupport?.canClaimNow || typeof engine.acceptContract !== 'function') {
+      renderContractsPanel();
+      return { ok: false, mutated: false, code: chosen?.blockReason || 'NOT_ELIGIBLE' };
+    }
+    return runAction(() => engine.acceptContract({ contractId }), 'contract_updated');
+  }
+
+  function openChallengeBoard(contractId = null, { focusPanel = true, startConfirm = false } = {}) {
+    if (compareOpen) {
+      compareOpen = false;
+      renderComparePanel();
+    }
+    if (inspectOpen) {
+      inspectOpen = false;
+      inspectPanel.hidden = true;
+    }
+    const board = refreshChallengeBoardSnapshot();
+    const chosen = (contractId && board.contracts.find(c => c.contractId === contractId))
+      || (selectedContractId && board.contracts.find(c => c.contractId === selectedContractId))
+      || board.contracts.find(c => c.contractId === board.activeContractId)
+      || board.contracts[0]
+      || null;
+    selectedContractId = chosen ? chosen.contractId : null;
+    const armConfirm = Boolean(startConfirm && chosen?.actionSupport?.canClaimNow);
+    pendingClaimContractId = armConfirm ? chosen.contractId : null;
+    pendingClaimNonce++;
+    contractsBoardOpen = true;
+    renderLeftPane();
+    renderContractsPanel();
+    if (focusPanel) {
+      const focusTarget = (armConfirm ? contractsActions.querySelector('#trw-contract-confirm-claim') : null)
+        || contractsActions.querySelector('#trw-contract-review-claim')
+        || contractsPanel.querySelector('#trw-contract-select')
+        || contractsPanel.querySelector('#trw-contracts-close');
+      focusChallengeControl(focusTarget);
+    }
+  }
+
+  function closeChallengeBoard({ restoreFocus = true } = {}) {
+    if (!contractsBoardOpen) return false;
+    const lastCid = selectedContractId;
+    contractsBoardOpen = false;
+    pendingClaimContractId = null;
+    pendingClaimNonce++;
+    renderLeftPane();
+    renderContractsPanel();
+    if (restoreFocus) {
+      const trigger = (leftTab === 'contracts' && lastCid)
+        ? leftList.querySelector(`button[data-review-contract="${lastCid}"]`)
+        : null;
+      focusChallengeControl(trigger || contractsToggleBtn);
+    }
+    return true;
+  }
+
+  function renderContractsPanel() {
+    const board = lastChallengeBoard || refreshChallengeBoardSnapshot();
+    const sb = board.scoreboard;
+    contractsToggleBtn.textContent = `Challenges (${sb.completedCount}/${sb.totalContracts})`;
+    contractsToggleBtn.setAttribute('aria-expanded', String(contractsBoardOpen));
+    contractsToggleBtn.classList.toggle('is-active', contractsBoardOpen);
+    contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0);
+    contractsPanel.hidden = !contractsBoardOpen;
+    if (!contractsBoardOpen) {
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+
+    const chosen = board.contracts.find(c => c.contractId === selectedContractId)
+      || board.contracts.find(c => c.contractId === board.activeContractId)
+      || board.contracts[0]
+      || null;
+    selectedContractId = chosen ? chosen.contractId : null;
+    if (pendingClaimContractId && (!chosen || chosen.contractId !== pendingClaimContractId || !chosen.actionSupport.canClaimNow)) {
+      pendingClaimContractId = null;
+      pendingClaimNonce++;
+    }
+
+    contractsHeadingEl.textContent = chosen
+      ? `Challenge Board · ${chosen.title}`
+      : 'Engineering Challenge Board & Performance Scoreboard';
+    contractsSubtitleEl.textContent = `${sb.tierLabel} · Scope: ${sb.evaluatedScopeLabel}`;
+
+    // Populate Contract selector grouped by Tier
+    contractSelect.replaceChildren();
+    const tiers = [...new Set(board.contracts.map(c => c.tier))].sort((a, b) => a - b);
+    for (const tierNum of tiers) {
+      const grp = el('optgroup', { label: `Tier ${tierNum} Contracts` });
+      for (const c of board.contracts.filter(x => x.tier === tierNum)) {
+        const tag = c.status === 'completed' ? 'CLAIMED' : c.eligible ? 'READY' : c.status === 'available' ? 'OPEN' : 'LOCKED';
+        const opt = el('option', { value: c.contractId }, `${c.title} [${tag}]`);
+        opt.value = c.contractId;
+        opt.selected = c.contractId === selectedContractId;
+        grp.append(opt);
+      }
+      contractSelect.append(grp);
+    }
+    if (selectedContractId) contractSelect.value = selectedContractId;
+
+    contractsBody.replaceChildren();
+    contractsActions.replaceChildren();
+
+    // 1. Performance Scoreboard Strip (strictly engine state: contracts, credits, Rival Score, cluster 8-channel summary)
+    const clearedProg = el('progress', {
+      class: 'trw-prog',
+      value: String(sb.completedCount),
+      max: String(Math.max(1, sb.totalContracts)),
+      'aria-label': `Contracts completed: ${sb.completedCount} of ${sb.totalContracts}`
+    });
+    const scoreStrip = el('div', { class: 'trw-score-strip', id: 'trw-scoreboard-strip', role: 'region', 'aria-label': 'Performance scoreboard' },
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Contracts Cleared'),
+        el('strong', { class: 'trw-score-val' }, `${sb.completedCount} / ${sb.totalContracts}`),
+        clearedProg,
+        el('span', { class: 'trw-score-sub' }, `${sb.readyCount} ready · ${sb.availableCount} available · ${sb.lockedCount} locked`)
+      ),
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Contract Rewards'),
+        el('strong', { class: 'trw-score-val' }, sb.creditsClaimedDisplay),
+        el('span', { class: 'trw-score-sub' }, `${sb.creditsRemainingDisplay} remaining pool · Balance ${sb.currentCreditsDisplay}`)
+      ),
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Cluster Rival Score'),
+        el('strong', { class: `trw-score-val ${sb.hasCommissionedCluster ? 'is-ok' : ''}` }, sb.rivalScoreDisplay),
+        el('span', { class: 'trw-score-sub' }, sb.nextTier
+          ? `Next Tier: ${sb.nextTier.name} (${sb.clusterMetrics.commissioned_racks}/${sb.nextTier.racksRequired} racks)`
+          : 'Top Hall Race Tier reached')
+      ),
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Live Cluster Metrics'),
+        el('strong', { class: 'trw-score-val' }, `${sb.clusterMetricsDisplay.computePts} · ${sb.clusterMetricsDisplay.avgEfficiency}`),
+        el('span', { class: 'trw-score-sub' }, `${sb.clusterMetricsDisplay.commissionedRacks} racks · ${sb.clusterMetricsDisplay.interconnected} · Heat ${sb.clusterMetricsDisplay.thermalRatio}`)
+      )
+    );
+    contractsBody.append(scoreStrip);
+
+    // Compact Hall Race Tier Ladder (from state.hallRaceTiers)
+    if (sb.hallTiers.length) {
+      const ladder = el('ol', { class: 'trw-tier-ladder', id: 'trw-tier-ladder', 'aria-label': 'Hall Race tiers' },
+        sb.hallTiers.map(t => el('li', {
+          class: `trw-tier-chip ${t.isCurrent ? 'is-current' : ''} ${t.racksMet ? 'is-met' : ''}`,
+          'aria-current': t.isCurrent ? 'step' : undefined
+        },
+          el('strong', {}, `T${t.tier} · ${t.name}`),
+          el('span', {}, `${t.racksRequired} racks · Target ${t.targetScore.toLocaleString('en-US')}`)
+        ))
+      );
+      contractsBody.append(ladder);
+    }
+
+    if (!chosen) {
+      contractsBody.append(el('p', { class: 'trw-empty' }, 'No engineering contracts provided by the game engine.'));
+      contractsActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-ghost',
+        id: 'trw-contract-footer-close',
+        onClick: () => closeChallengeBoard()
+      }, 'Close'));
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+
+    // 2. Selected Contract Challenge Detail & Status Banner
+    const statusTone = chosen.status === 'completed'
+      ? 'ok'
+      : chosen.eligible
+        ? 'ok'
+        : chosen.status === 'locked'
+          ? 'warn'
+          : 'err';
+    const statusBannerText = chosen.status === 'completed'
+      ? `Completed & Claimed ✓${chosen.claimKey ? ` (${chosen.claimKey})` : ''}`
+      : chosen.eligible
+        ? `All ${chosen.gateEval.metCount}/${chosen.gateEval.totalCount} authoritative engine gates passed — ready for explicit review & claim.`
+        : chosen.status === 'locked'
+          ? `Locked (${chosen.blockReason}) — Prerequisites: ${chosen.prereqSummary}.`
+          : `Not Yet Eligible (${chosen.blockReason || 'UNMET_GATES'}) — ${chosen.blockReasonText || 'Meet all 8 gates below.'}`;
+
+    const detailHeader = el('div', { class: 'trw-contract-detail-head' },
+      el('div', { class: 'trw-contract-meta-row' },
+        el('span', { class: `trw-badge trw-badge-${chosen.eligible ? 'ready' : chosen.status}` },
+          chosen.eligible ? 'READY' : String(chosen.status || '').toUpperCase()),
+        el('span', { class: 'trw-compat-pill' }, `Tier ${chosen.tier}`),
+        el('span', { class: 'trw-compat-pill' }, `Prereq: ${chosen.prereqSummary}`),
+        el('span', { class: 'trw-pill trw-pill-reward' }, chosen.rewardDisplay)
+      ),
+      el('p', { class: 'trw-contract-sum' }, chosen.summary),
+      chosen.successCriteria ? el('p', { class: 'trw-inspect-tip' }, `Success Criteria: ${chosen.successCriteria}`) : null
+    );
+    const statusBanner = el('div', {
+      class: `trw-inspect-compat trw-tone-${statusTone}`,
+      id: 'trw-contract-status-banner'
+    }, statusBannerText);
+    contractsBody.append(detailHeader, statusBanner);
+
+    // 3. All 8 Authoritative Engine Gates Table (zero hidden gates!)
+    const gateTbody = el('tbody');
+    for (const g of chosen.gateEval.gates) {
+      gateTbody.append(el('tr', { class: g.met ? 'is-gate-met' : 'is-gate-miss', dataset: { gateKey: g.key } },
+        el('th', { scope: 'row' }, g.label),
+        el('td', { class: 'trw-num' }, g.targetDisplay),
+        el('td', { class: 'trw-num' }, g.actualDisplay),
+        el('td', {}, el('span', { class: `trw-delta ${g.met ? 'is-pos' : 'is-warn'}` }, g.gapText)),
+        el('td', {}, el('span', { class: `trw-gate-pill ${g.met ? 'is-met' : 'is-miss'}` }, g.met ? 'PASS' : 'FAIL'))
+      ));
+    }
+    const gatesTable = el('table', {
+      class: 'trw-compare-table trw-contract-gates-table',
+      id: 'trw-contract-gates-table',
+      style: '--col-2:"Requirement";--col-3:"Live Metric";--col-4:"Margin / Gap";--col-5:"Status"'
+    },
+      el('caption', { id: 'trw-contract-gates-caption', class: 'trw-sr-only' }, `All ${chosen.gateEval.totalCount} authoritative engine gates for ${chosen.title}`),
+      el('thead', {},
+        el('tr', {},
+          el('th', { scope: 'col' }, 'Engine Gate (8/8)'),
+          el('th', { scope: 'col' }, 'Requirement'),
+          el('th', { scope: 'col' }, 'Live Metric'),
+          el('th', { scope: 'col' }, 'Margin / Gap'),
+          el('th', { scope: 'col' }, 'Status')
+        )
+      ),
+      gateTbody
+    );
+    contractsBody.append(
+      el('div', { class: 'trw-table-wrap trw-contract-table-wrap', tabindex: '0', role: 'region', 'aria-labelledby': 'trw-contract-gates-caption' }, gatesTable)
+    );
+
+    // 4. Commissioned Racks & Clusters Readiness Breakdown (strictly from state.fleet)
+    const rackSection = el('div', { class: 'trw-contract-racks-box', id: 'trw-contract-racks-section' });
+    const clusterChips = sb.clusters.length
+      ? el('div', { class: 'trw-cluster-chips' },
+        sb.clusters.map(cl => el('span', { class: `trw-compat-pill ${cl.connected ? 'trw-tone-ok' : 'trw-tone-warn'}` },
+          `${cl.id}: ${cl.rackCount} racks · ${cl.connected ? 'Linked' : 'Unlinked'} · ${cl.commissioned ? `Score ${cl.score.toLocaleString('en-US')}` : 'Uncommissioned'}`
+        ))
+      )
+      : null;
+    rackSection.append(
+      el('div', { class: 'trw-section-head' },
+        el('h4', { class: 'trw-sub-title' }, `Commissioned Racks Readiness (${chosen.rackReadiness.length})`),
+        clusterChips
+      )
+    );
+    if (!chosen.rackReadiness.length) {
+      rackSection.append(el('p', { class: 'trw-inspect-note' }, 'No commissioned 42U racks yet. Commission racks and seat them in the Cluster Row to satisfy contract gates.'));
+    } else {
+      const rTbody = el('tbody');
+      for (const r of chosen.rackReadiness) {
+        const viewBtn = typeof engine.selectAssembly === 'function'
+          ? el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-ghost',
+            dataset: { viewContractRack: r.id },
+            'aria-label': `View ${r.id} on 3D bench`,
+            onClick: () => runAction(() => engine.selectAssembly(r.id), 'state')
+          }, 'View')
+          : null;
+        rTbody.append(el('tr', { dataset: { readinessRack: r.id } },
+          el('th', { scope: 'row' }, r.id),
+          el('td', {}, r.clusterId || 'Unclustered'),
+          el('td', { class: 'trw-num' }, `${r.serverCount} srv · ${r.switchCount} sw · ${r.pduCount} pdu`),
+          el('td', { class: 'trw-num' }, `${r.computePts.toLocaleString('en-US')} pts`),
+          el('td', { class: 'trw-num' }, `${r.avgEfficiencyDisplay} / ${r.thermalDisplay}`),
+          el('td', {}, r.readyForContract
+            ? el('span', { class: 'trw-gate-pill is-met' }, 'READY')
+            : el('span', { class: 'trw-delta is-warn' }, r.blockers.join(' · '))),
+          el('td', {}, viewBtn || '—')
+        ));
+      }
+      const racksTable = el('table', {
+        class: 'trw-compare-table trw-contract-racks-table',
+        id: 'trw-contract-racks-table',
+        style: '--col-2:"Cluster";--col-3:"Srv / Sw / PDU";--col-4:"Compute";--col-5:"Eff / Heat";--col-6:"Contract Fit";--col-7:"Bench"'
+      },
+        el('caption', { id: 'trw-contract-racks-caption', class: 'trw-sr-only' }, `Commissioned rack readiness against ${chosen.title} per-rack requirements`),
+        el('thead', {},
+          el('tr', {},
+            el('th', { scope: 'col' }, 'Rack'),
+            el('th', { scope: 'col' }, 'Cluster'),
+            el('th', { scope: 'col' }, 'Srv / Sw / PDU'),
+            el('th', { scope: 'col' }, 'Compute'),
+            el('th', { scope: 'col' }, 'Eff / Heat'),
+            el('th', { scope: 'col' }, 'Contract Fit'),
+            el('th', { scope: 'col' }, 'Bench')
+          )
+        ),
+        rTbody
+      );
+      rackSection.append(
+        el('div', { class: 'trw-table-wrap trw-contract-racks-wrap', tabindex: '0', role: 'region', 'aria-labelledby': 'trw-contract-racks-caption' }, racksTable)
+      );
+    }
+    contractsBody.append(rackSection);
+
+    // 5. Secondary Details Disclosure (<details> per content-first noise reduction)
+    const moreDetails = el('details', { class: 'trw-contract-more' },
+      el('summary', {}, 'Recommended Hardware, Reward Pool & Failure Criteria'),
+      el('div', { class: 'trw-contract-more-body' },
+        el('p', { class: 'trw-inspect-note' }, `Failure Criteria: ${chosen.failureCriteria || UNAVAILABLE_TEXT}`),
+        el('p', { class: 'trw-inspect-note' },
+          `Guaranteed Reward: +${chosen.rewardCredits.toLocaleString('en-US')} cr + 1× ${(chosen.guaranteedRarity || UNAVAILABLE_TEXT).toUpperCase()} part` +
+          (chosen.lootPool ? ` (Pool: ${chosen.lootPool.map(p => p.name).join(', ')})` : ' (Loot pool: Unavailable)')
+        ),
+        chosen.recommendedItems.length
+          ? el('div', { class: 'trw-rec-items' },
+            chosen.recommendedItems.map(item => el('button', {
+              type: 'button',
+              class: 'trw-btn trw-btn-chip trw-btn-ghost',
+              disabled: !item.recordKey,
+              dataset: { inspectRecSku: item.skuId },
+              onClick: () => { if (item.recordKey) openInspector(item.recordKey); }
+            }, `${item.name} · Owned ×${item.ownedQty}`))
+          )
+          : null
+      )
+    );
+    contractsBody.append(
+      moreDetails,
+      el('p', { class: 'trw-inspect-note' }, `${board.truthNotice} ${board.actionNotice}`)
+    );
+
+    // 6. Explicit Review & Submit Action Footer (ZERO automatic claims, ZERO invented pre-accept mutation)
+    const mode = chosen.actionSupport.mode;
+    if (mode === 'claim_ready') {
+      if (pendingClaimContractId === chosen.contractId) {
+        const armedNonce = pendingClaimNonce;
+        contractsActions.append(
+          el('span', { class: 'trw-confirm-prompt', id: 'trw-contract-confirm-prompt' },
+            `Confirm submit ${chosen.contractId} to claim ${chosen.rewardDisplay}?`),
+          el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-primary',
+            id: 'trw-contract-confirm-claim',
+            dataset: { confirmContract: chosen.contractId },
+            onKeydown: e => {
+              if (e.repeat) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            },
+            onClick: () => confirmPendingContractClaim(chosen.contractId, armedNonce)
+          }, `Confirm & Claim ${chosen.contractId}`),
+          el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-ghost',
+            id: 'trw-contract-cancel-claim',
+            onClick: () => cancelPendingContractClaim({
+              restoreFocus: true,
+              reasonMessage: `Canceled ${chosen.contractId} claim review — no credits or rewards changed.`
+            })
+          }, 'Cancel Claim')
+        );
+      } else {
+        contractsActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-primary',
+          id: 'trw-contract-review-claim',
+          dataset: { reviewClaimContract: chosen.contractId },
+          onClick: () => requestContractClaimReview(chosen.contractId, { focusPanel: true })
+        }, `Review & Claim Reward · ${chosen.contractId}`));
+      }
+    } else if (mode === 'gate_blocked') {
+      contractsActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-danger',
+        id: 'trw-contract-check-gates',
+        dataset: { checkContractGates: chosen.contractId },
+        onClick: () => {
+          const fresh = refreshChallengeBoardSnapshot().contracts.find(c => c.contractId === chosen.contractId);
+          if (fresh?.actionSupport?.canClaimNow) {
+            requestContractClaimReview(chosen.contractId, { focusPanel: true });
+            return;
+          }
+          runAction(() => engine.acceptContract({ contractId: chosen.contractId }), 'contract_updated');
+        }
+      }, `Verify Gates via Engine (${chosen.blockReason || 'UNMET'})`));
+    } else if (mode === 'completed') {
+      contractsActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-ghost',
+        id: 'trw-contract-submit-disabled',
+        disabled: true
+      }, 'Completed · Reward Claimed ✓'));
+    } else if (mode === 'locked') {
+      contractsActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-ghost',
+        id: 'trw-contract-submit-disabled',
+        disabled: true
+      }, `Locked · Prereq Required (${chosen.prereqSummary})`));
+    } else {
+      contractsActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-ghost',
+        id: 'trw-contract-submit-disabled',
+        disabled: true
+      }, 'Read-Only (Engine Submit Unavailable)'));
+    }
+
+    if (state?.activeStage !== 'cluster_row') {
+      contractsActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-accent',
+        id: 'trw-contract-goto-cluster',
+        onClick: () => runAction(() => engine.selectStage('cluster_row'), 'state')
+      }, 'Open Cluster Row'));
+    }
+
+    contractsActions.append(el('button', {
+      type: 'button',
+      class: 'trw-btn trw-btn-chip trw-btn-ghost',
+      id: 'trw-contract-footer-close',
+      onClick: () => closeChallengeBoard()
+    }, 'Close'));
+
+    gamepadCtrl?.syncFocusAfterRender();
+  }
+
   function renderLeftPane() {
     leftList.replaceChildren();
     const assembly = getActiveAssembly();
@@ -2297,6 +2901,7 @@ export function mount(container, options = {}) {
 
     const isContracts = leftTab === 'contracts';
     filterBar.hidden = isContracts;
+    contractFilterBar.hidden = !isContracts;
     if (!isContracts) {
       const source = leftTab === 'inventory' ? 'inventory' : 'catalog';
       const cats = deriveCategoryOptions(lastCatalogIndex, source);
@@ -2473,37 +3078,83 @@ export function mount(container, options = {}) {
       return;
     }
 
-    // Contracts tab (rendered strictly from engine.getState().contracts)
-    const contracts = (state?.contracts || []).filter(c => matchesSearch(`${c.title} ${c.summary} ${c.status}`));
+    // Contracts tab (rendered strictly from engine.getState().contracts via pure challenge-board projection)
+    const board = lastChallengeBoard || refreshChallengeBoardSnapshot();
+    const allContracts = board.contracts || [];
+    contractTierSelect.replaceChildren();
+    for (const t of (board.tiers || ['All'])) {
+      const val = String(t);
+      const opt = el('option', { value: val }, val === 'All' ? 'All Tiers' : `Tier ${val}`);
+      opt.value = val;
+      opt.selected = val === String(contractFilterTier);
+      contractTierSelect.append(opt);
+    }
+    contractTierSelect.value = String(contractFilterTier);
+    contractStatusSelect.value = contractFilterStatus;
+    const contracts = filterChallengeContracts(allContracts, {
+      tier: contractFilterTier,
+      status: contractFilterStatus,
+      query: searchQuery
+    });
     lastFilteredCount = contracts.length;
+    lastFilteredContractsCount = contracts.length;
+    contractFilterCountEl.textContent = `${contracts.length}/${allContracts.length}`;
+    contractFilterResetBtn.hidden = !Boolean(searchQuery || contractFilterTier !== 'All' || contractFilterStatus !== 'All');
+
     if (!contracts.length) {
-      leftList.append(el('p', { class: 'trw-empty' }, 'No contracts injected by game engine.'));
+      leftList.append(el('p', { class: 'trw-empty' }, allContracts.length
+        ? 'No contracts match the active tier, status, or search filters.'
+        : 'No contracts injected by game engine.'));
       return;
     }
     for (const c of contracts) {
-      const reqs = (c.requirements || []).map(r => el('li', { class: r.met ? 'is-met' : '' },
-        el('span', { class: 'trw-req-mark', 'aria-hidden': 'true' }, r.met ? '✓' : '○'),
-        el('span', {}, r.label),
-        r.progressText ? el('strong', {}, r.progressText) : null
-      ));
-      const acceptBtn = typeof engine.acceptContract === 'function' && c.status === 'available'
+      const isReviewed = contractsBoardOpen && selectedContractId === c.contractId;
+      const gateProg = el('progress', {
+        class: 'trw-prog',
+        value: String(c.gateEval.metCount),
+        max: String(Math.max(1, c.gateEval.totalCount)),
+        'aria-label': `${c.contractId} gate progress: ${c.gateEval.metCount} of ${c.gateEval.totalCount} gates passed`
+      });
+      const reviewBtn = el('button', {
+        type: 'button',
+        class: `trw-btn ${isReviewed ? 'trw-btn-accent' : 'trw-btn-ghost'}`,
+        dataset: { reviewContract: c.contractId },
+        'aria-expanded': String(isReviewed),
+        onClick: () => openChallengeBoard(c.contractId)
+      }, isReviewed ? 'Reviewing' : 'Review 8 Gates');
+
+      const claimBtn = c.actionSupport.canClaimNow
         ? el('button', {
           type: 'button',
-          class: `trw-btn ${c.eligible ? 'trw-btn-primary' : 'trw-btn-accent'}`,
+          class: 'trw-btn trw-btn-primary',
           dataset: { acceptContract: c.contractId },
-          onClick: () => runAction(() => engine.acceptContract({ contractId: c.contractId }), 'contract_updated')
-        }, c.eligible ? `Claim Reward · ${c.contractId}` : 'Accept Contract')
+          onClick: () => requestContractClaimReview(c.contractId, { focusPanel: true })
+        }, `Review & Claim · ${c.contractId}`)
         : null;
 
-      leftList.append(el('article', { class: `trw-card trw-contract is-${c.status}${c.eligible ? ' is-eligible' : ''}`, dataset: { contractId: c.contractId } },
+      leftList.append(el('article', {
+        class: `trw-card trw-contract is-${c.status}${c.eligible ? ' is-eligible' : ''}${isReviewed ? ' is-inspected' : ''}`,
+        dataset: { contractId: c.contractId }
+      },
         el('div', { class: 'trw-card-head' },
           el('strong', {}, c.title),
           el('span', { class: `trw-badge trw-badge-${c.eligible ? 'ready' : c.status}` }, c.eligible ? 'READY' : String(c.status || '').toUpperCase())
         ),
+        el('div', { class: 'trw-card-meta' },
+          el('span', {}, `Tier ${c.tier} · ${c.gateEval.metCount}/${c.gateEval.totalCount} gates`),
+          c.blockReason
+            ? el('span', { class: `trw-compat-pill trw-tone-${c.status === 'locked' ? 'warn' : 'err'}` }, c.blockReason)
+            : (c.status === 'completed'
+              ? el('span', { class: 'trw-compat-pill trw-tone-ok' }, 'Claimed ✓')
+              : el('span', { class: 'trw-compat-pill trw-tone-ok' }, 'All 8 Gates Met'))
+        ),
+        gateProg,
         el('p', { class: 'trw-contract-sum' }, c.summary),
-        c.rewardDisplay ? el('p', { class: 'trw-contract-reward' }, `Reward: ${c.rewardDisplay}`) : null,
-        reqs.length ? el('ul', { class: 'trw-reqs' }, reqs) : null,
-        acceptBtn ? el('div', { class: 'trw-card-actions' }, acceptBtn) : null
+        el('div', { class: 'trw-card-meta' },
+          el('span', { class: 'trw-contract-reward' }, c.rewardDisplay),
+          el('span', {}, `Prereq: ${c.prereqSummary}`)
+        ),
+        el('div', { class: 'trw-card-actions' }, claimBtn, reviewBtn)
       ));
     }
   }
@@ -2533,8 +3184,10 @@ export function mount(container, options = {}) {
       }
       return null;
     }
-    if (action.type === 'accept_contract' && typeof engine.acceptContract === 'function') {
-      return runAction(() => engine.acceptContract({ contractId: action.contractId }), 'contract_updated');
+    if (action.type === 'accept_contract') {
+      // Every contract claim path (including mission-bar CTA and Gamepad Y shortcut)
+      // MUST route through the explicit two-step Challenge Board review confirmation.
+      return requestContractClaimReview(action.contractId, { focusPanel: true });
     }
     return null;
   }
@@ -2590,18 +3243,28 @@ export function mount(container, options = {}) {
     nextDetailEl.textContent = ns.detail;
     if (ns.ctaLabel) {
       nextStepBtn.hidden = false;
-      nextStepBtn.textContent = ns.ctaLabel;
+      nextStepBtn.textContent = ns.action?.type === 'accept_contract'
+        ? `Review & Claim ${ns.action.contractId}`
+        : ns.ctaLabel;
       nextStepBtn.disabled = !ns.action;
     } else {
       nextStepBtn.hidden = true;
     }
 
-    // Commissioned Racks Comparison toggle button
+    // Commissioned Racks Comparison & Engineering Challenge Board toggle buttons
     const compCount = prog.comparison.rows.length;
     compareToggleBtn.textContent = `Compare Racks (${compCount})`;
     compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
     compareToggleBtn.classList.toggle('is-active', compareOpen);
     compareToggleBtn.classList.toggle('has-racks', compCount >= 2);
+
+    const sb = lastChallengeBoard?.scoreboard;
+    if (sb) {
+      contractsToggleBtn.textContent = `Challenges (${sb.completedCount}/${sb.totalContracts})`;
+      contractsToggleBtn.setAttribute('aria-expanded', String(contractsBoardOpen));
+      contractsToggleBtn.classList.toggle('is-active', contractsBoardOpen);
+      contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0);
+    }
   }
 
   function renderComparePanel() {
@@ -2609,6 +3272,14 @@ export function mount(container, options = {}) {
     if (compareOpen && inspectOpen) {
       inspectOpen = false;
       inspectPanel.hidden = true;
+    }
+    if (compareOpen && contractsBoardOpen) {
+      contractsBoardOpen = false;
+      pendingClaimContractId = null;
+      pendingClaimNonce++;
+      contractsPanel.hidden = true;
+      contractsToggleBtn.setAttribute('aria-expanded', 'false');
+      contractsToggleBtn.classList.remove('is-active');
     }
     compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
     compareToggleBtn.classList.toggle('is-active', compareOpen);
@@ -2934,12 +3605,14 @@ export function mount(container, options = {}) {
       if (!picked || !fitsStage) selectedPartId = null;
     }
     lastProgression = buildProgressionDashboard(state, assembly);
+    refreshChallengeBoardSnapshot();
     renderHeader();
     renderMissionBar(lastProgression);
     renderComparePanel();
     renderLeftTabs();
     renderLeftPane();
     if (inspectOpen) renderInspectPanel();
+    if (contractsBoardOpen) renderContractsPanel();
     renderChecklist(lastProgression);
     renderRightPane();
     const pickedPart = (state?.inventory || []).find(i => i.partId === selectedPartId) || null;
@@ -2967,6 +3640,17 @@ export function mount(container, options = {}) {
 
   function handleEscape() {
     if (destroyed) return false;
+    if (contractsBoardOpen && pendingClaimContractId) {
+      cancelPendingContractClaim({
+        restoreFocus: true,
+        reasonMessage: `Canceled ${pendingClaimContractId} claim review — no credits or rewards changed.`
+      });
+      return true;
+    }
+    if (contractsBoardOpen) {
+      closeChallengeBoard({ restoreFocus: true });
+      return true;
+    }
     if (inspectOpen) {
       closeInspector({ restoreFocus: true });
       return true;
@@ -3035,14 +3719,19 @@ export function mount(container, options = {}) {
     onHintsChange: renderGamepadHints,
     onConnectionChange({ connected, family }) {
       if (destroyed) return;
+      const canceledPending = cancelPendingContractClaim({ restoreFocus: false, rerender: true });
       if (connected) {
-        setFeedback('info', 'GAMEPAD_READY', `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
+        setFeedback('info', 'GAMEPAD_READY', canceledPending
+          ? `${family === 'ps' ? 'PlayStation' : 'Standard'} controller connected — pending contract claim canceled safely; review again to confirm.`
+          : `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
       } else {
-        setFeedback('info', 'GAMEPAD_DISCONNECTED', 'Controller disconnected — mouse, touch, and keyboard remain active.');
+        setFeedback('info', 'GAMEPAD_DISCONNECTED', canceledPending
+          ? 'Controller disconnected — pending contract claim canceled safely; mouse, touch, and keyboard remain active.'
+          : 'Controller disconnected — mouse, touch, and keyboard remain active.');
       }
     },
     getUiState: () => ({
-      compareOpen: compareOpen || inspectOpen,
+      compareOpen: compareOpen || inspectOpen || contractsBoardOpen,
       hasPickedPart: Boolean(selectedPartId),
       hasNextStep: Boolean(!nextStepBtn.hidden && !nextStepBtn.disabled && lastProgression?.nextStep?.action),
       canCutaway: !shellToggleBtn.hidden
@@ -3067,6 +3756,14 @@ export function mount(container, options = {}) {
         filter: { tab: leftTab, query: searchQuery, category: filterCategory, fitsOnly: filterFitsOnly, ownedOnly: filterOwnedOnly }
       };
     },
+    getChallengeBoard: () => ({
+      open: contractsBoardOpen,
+      selectedContractId,
+      pendingClaimContractId,
+      filteredCount: lastFilteredContractsCount,
+      filter: { tier: contractFilterTier, status: contractFilterStatus, query: searchQuery },
+      board: lastChallengeBoard
+    }),
     getGamepadState: () => gamepadCtrl?.getState() || null,
     pollGamepadNow: dt => gamepadCtrl?.pollOnce(dt),
     handleEscape,

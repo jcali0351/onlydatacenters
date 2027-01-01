@@ -33,6 +33,7 @@ PAGES = [
     ("field-guide.html", "monthly", "0.6", False), ("history.html", "monthly", "0.6", False), ("debate.html", "monthly", "0.6", False),
     ("remarkable.html", "monthly", "0.6", False), ("what-runs-here.html", "monthly", "0.5", False), ("neighbors.html", "monthly", "0.5", False),
     ("near.html", "monthly", "0.5", False), ("compare.html", "monthly", "0.5", False), ("campus-3d.html", "monthly", "0.5", False),
+    ("blog.html", "weekly", "0.8", False), ("journal.xml", "weekly", "0.4", False),
     ("careers.html", "monthly", "0.5", False), ("glossary.html", "monthly", "0.5", False), ("data.html", "weekly", "0.5", False),
     ("methodology.html", "monthly", "0.5", False), ("sources.html", "monthly", "0.5", False), ("about.html", "yearly", "0.4", False),
     ("contact.html", "yearly", "0.3", False), ("privacy.html", "yearly", "0.2", False), ("terms.html", "yearly", "0.2", False),
@@ -73,6 +74,14 @@ def main():
         page_imgs[slug] = [ph["photos"][k]["src"].split("?")[0] for s in spots for k in s["photos"] if k in ph["photos"]]
     main_pages = [{"loc": f, "lastmod": TODAY if live else cat, "changefreq": cf, "priority": pr,
                    "images": page_imgs.get((f[:-5] if f else "index"), [])} for f, cf, pr, live in PAGES]
+    posts_path = os.path.join(ROOT, "data", "editorial", "posts.json")
+    if os.path.exists(posts_path):
+        for post in json.load(open(posts_path, encoding="utf-8")):
+            if (post.get("status") or "published") == "draft":
+                continue
+            loc = post["slug"] + ".html"
+            main_pages.append({"loc": loc, "lastmod": post.get("published") or post.get("asOf") or TODAY,
+                               "changefreq": "monthly", "priority": "0.7", "images": []})
 
     # every data center's page: its hand-picked photos, else the ones found for it on Commons
     fac = []

@@ -209,4 +209,4 @@ body:has(#role:not([hidden]) [data-r=engineer][aria-pressed=true]) #tip{left:cal
 #race li{display:grid;grid-template-columns:1fr auto;font:600 13px/1.25 var(--type);color:#c9d6e0}#hud #race span{font:600 13px/1.25 var(--type);letter-spacing:0;text-transform:none;color:inherit;font-variant-numeric:tabular-nums}#race i{grid-column:1/3;height:4px;margin-top:2px;background:#0009;border-radius:2px;overflow:hidden}#race u{display:block;height:100%;background:var(--c)}#race .you{color:#fff}
 .touchy #race,.touchy #race::before{font-size:11px}.touchy #race{left:12px;top:64px;width:132px;padding:6px 8px;gap:3px}.touchy #race li,#hud .touchy #race span{font-size:11px}.touchy #race::before{display:none}
 
-#tView{right:178px;bottom:128px}#tUp{right:120px;bottom:88px}#tDown{right:120px;bottom:18px}
+#tView{right:178px;bottom:128px}#tSide{right:178px;bottom:58px}#tUp{right:120px;bottom:88px}#tDown{right:120px;bottom:18px}

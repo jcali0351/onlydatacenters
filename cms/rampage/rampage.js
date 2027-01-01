@@ -258,17 +258,72 @@ function outskirts(){let d=0,barns=0;PLAN.forEach((row,r)=>[...row].forEach((k,i
   if(k==="D"){const[n,q,l]=BLOCKS[d%BLOCKS.length],[m,p,g]=[["hardware",2,"Bookshop"],["diner",2,"Coffee house"],["hardware",2,"Hotel"],["theater",2,"Playhouse"],["hardware",2,"Bank"],["hardware",0,"Pharmacy"]][d%6];landmark(n,x-(n==="theater"||n==="hardware"?8.5:7.4),z+6.5*(q?-1:1)*.9,q,l);landmark(m,x+(m==="diner"?6.4:8.8),z-6*(p?1:-1)*.9,p,g);d++;for(const a of[-13.5,13.5])prop("tree",x+a,z+(d%2?13:-13))}
   if(k==="A"){if(barns++%3===0)landmark("barn",x-3,z-4,barns%2?0:1,"Barn");else if(rnd()>.4)house(x-6,z+6.3,1);for(let n=0;n<(TOUCH?2:4);n++)prop("tree",x+rnd(-19,-15)*(n%2?1:-1),z+rnd(-17,17))}
   }));
+  for(const h of serviceHalls)for(const part of h.parts)if(part.node){scene.remove(part.node);part.node.children.forEach(o=>o.dispose())}
+  serviceHalls.length=0;
   RIVALS.forEach(campus);
   for(const z of RZ.slice(4))for(let x=-170;x<=170;x+=15)if(!RX.some(v=>Math.abs(v-x)<6)&&open(x,z)&&rnd()>.45)prop("lamp",x,z+(rnd()>.5?5:-5));
   for(const z of[1,40,80])for(const x of[-165,-150,-118,-103,103,118,150,165])if(open(x,z)&&rnd()>.4)prop("lamp",x,z+(rnd()>.5?5:-5))}
 // Is this stretch of street really there? A campus swallows the roads inside it.
 const open=(x,z)=>!RIVALS.some(v=>Math.abs(x-v.x)<37&&Math.abs(z-v.z)<33);
 // A rival data center: two halls, plant, a tall core in the yard, a wall with one gate that faces your side of town.
+// Original service modules, Poly Haven CC0 finishes (corrugated_iron_02,
+// concrete_floor_worn_001, asphalt_02). Cosmetic only, metres, outward +Z.
+const serviceModels=new Map(),serviceHalls=[];
+let serviceNext=0;
+function serviceHall(s){
+  const parts=[];
+  function mount(key,points,support){
+    const hosts=s.ids.map(i=>C[i]).filter(support);
+    if(!hosts.length)return;
+    parts.push({key,points,hosts,node:null});
+  }
+  const rear=c=>c.kind===5&&c.z>s.z+8.9;
+  mount("bay",[[0,0,9.17]],c=>rear(c)&&Math.abs(c.x-s.x)<4&&c.y<6);
+  mount("curb",[-9,-6,6,9].map(x=>[x,0,9.74]),c=>rear(c)&&c.y<2);
+  mount("duct",[-6,-3,0,3,6].map(x=>[x,8.67,0]),c=>c.kind===6&&c.y>9&&Math.abs(c.x-s.x)<8&&Math.abs(c.z-s.z)<2);
+  serviceHalls.push({s,parts});
+}
+function drawService(){
+  const now=performance.now();
+  if(!run||now<serviceNext)return;
+  serviceNext=now+160;
+  for(const {s,parts} of serviceHalls){
+    const near=!s.down&&Math.hypot(cam.position.x-s.x,cam.position.z-s.z)<43;
+    for(const part of parts){
+      const show=near&&part.hosts.every(c=>c.alive);
+      if(part.node){part.node.visible=show&&part.ready;continue}
+      if(!show)continue;
+      const key=part.key;
+      if(!serviceModels.has(key)){
+        serviceModels.set(key,null);
+        L.load("cast/env-"+key+".glb",g=>serviceModels.set(key,g.scene),undefined,()=>{});
+        return;
+      }
+      const model=serviceModels.get(key);
+      if(!model)continue;
+      const group=new THREE.Group();
+      group.name="service-"+key;
+      group.position.set(s.x,0,s.z);
+      model.updateMatrixWorld(true);
+      model.traverse(o=>{
+        if(!o.isMesh)return;
+        const batch=new THREE.InstancedMesh(o.geometry,o.material,part.points.length);
+        part.points.forEach((xyz,i)=>batch.setMatrixAt(i,new THREE.Matrix4().makeTranslation(...xyz).multiply(o.matrixWorld)));
+        group.add(batch);
+      });
+      group.visible=false;
+      part.ready=!renderer.compileAsync;
+      if(!part.ready)renderer.compileAsync(group,cam,scene).then(()=>{part.ready=true}).catch(()=>{});
+      scene.add(group);
+      part.node=group;
+    }
+  }
+}
 function campus(v){const{x,z}=v,c=v.paint,zN=z-32;v.from=S.length;
   if(v.id===1){const s=landmark("hq",x,z+16,2,v.name,{type:"rival"});s.rival=v.id;for(const q of[-1,1])for(let i=0;i<3;i++)machine("dc-pipes",x+q*(17+i*6.2),z+20,0,6,4.5,2,{quiet:true,name:"Pipe rack"})}
   else for(const q of[-1,1]){const s=begin("rival",x+q*18.5,z+15,{name:v.name,rival:v.id}),w=31,d=18,H=9,o={v:5,hp:2.4},hx=x+q*18.5,hz=z+15;slab(hx,.16,hz,w,d,0x5f666c,6,3.2,.3,o);
     wall(hx,.32,hz-d/2,w,H,0,c[0],5,{pw:2.6,ph:2.25,th:.3,win:(i,j,n)=>j===2&&i%3!==0,door:5,wcol:c[2],o});wall(hx,.32,hz+d/2,w,H,0,c[0],5,{pw:2.6,ph:2.25,th:.3,o});for(const p of[-1,1])wall(hx+p*w/2,.32,hz,d-.3,H,1,c[1],5,{pw:2.6,ph:2.25,th:.3,o});slab(hx,.32+H+.15,hz,w+.4,d+.4,0x444b52,6,2.8,.3,o);
-    for(let i=0;i<3;i++)for(const p of[-1,1])for(let j=0;j<7;j++)chunk(hx-w/2+4+j*3.4,1.42,hz+p*(1.6+i*2.6)*.95,2.9,2.2,.9,0x0f1216,7,{v:14,hp:1});for(let i=0;i<4;i++)machine("dc-vent",hx-11+i*7.3,hz+(i%2?3:-3),0,3,2.2,2.2,{quiet:true,name:"Air handler",c:{boom:0,lift:9.6}})}
+    for(let i=0;i<3;i++)for(const p of[-1,1])for(let j=0;j<7;j++)chunk(hx-w/2+4+j*3.4,1.42,hz+p*(1.6+i*2.6)*.95,2.9,2.2,.9,0x0f1216,7,{v:14,hp:1});for(let i=0;i<4;i++)machine("dc-vent",hx-11+i*7.3,hz+(i%2?3:-3),0,3,2.2,2.2,{quiet:true,name:"Air handler",c:{boom:0,lift:9.6}});serviceHall(s)}
   machine("dc-core",x,z-8,0,5,7,5,{type:"core",name:v.name+" core",color:c[2],c:{hp:v.core,v:220,boom:12}});v.coreAt=C.length-1;
   for(const[n,a,b,w,h,d,name,o]of[["dc-chiller",-29,-4,5,2.6,2.4,"Chiller"],["dc-chiller",-29,-9,5,2.6,2.4,"Chiller"],["dc-tower",-20,-6,4,6,4,"Cooling tower"],["dc-transformer",29,-4,3.4,4.2,2.6,"Transformer",{boom:7}],["dc-transformer",24,-4,3.4,4.2,2.6,"Transformer",{boom:7}],["dc-switchgear",27,-10,6,2.6,1.6,"Switchgear",{boom:4}],["dc-ups",17,-16,6,2.8,2.4,"Battery container",{boom:8}],["dc-tank",-14,-14,3,5,3,"Water tank"],["dc-mast",30,-19,2.4,18,2.4,"Mast"],["dc-drums",-26,-19,2.4,1.7,1.8,"Cable drums"],["dc-drums",12,-23,2.4,1.7,1.8,"Cable drums"],["dc-gate",9.5,-29,5,3.2,3,"Gatehouse"]])machine(n,x+a,z+b,0,w,h,d,{name,c:o});
   begin("fence",x,z,{quiet:true});const X=37,D=32,o={hp:.9};for(let a=-X;a<X;a+=3.08){chunk(x+a+1.54,1.35,z+D,3,2.4,.1,c[1],5,o);if(Math.abs(a+1.54)>6.5)chunk(x+a+1.54,1.35,zN,3,2.4,.1,c[1],5,o)}for(let b=-D;b<D-1;b+=3.05)for(const q of[-1,1])chunk(x+q*X,1.35,z+b+1.52,.1,2.4,3,c[1],5,o);
@@ -1529,7 +1584,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);racks.frame();renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);racks.frame();renderer.render(scene,cam)}
 }
 
 

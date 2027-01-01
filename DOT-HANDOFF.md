@@ -32,7 +32,7 @@ New posts, including a news series or development-journal series, drop in as `po
 | Batch 2b lane A news | 25 | `news-series` | 2026-10-01 to 2026-12-30 |
 | Batch 2c lane D news | 25 | `news-series` | 2026-10-06 to 2026-12-31 |
 
-Images live in `static/media/blog/<slug>/` as WebP, max 1600px wide. The blog image folders hold 167 WebP files, 19,798,710 bytes. Batch 1 was 65 files, 8,155,452 bytes. Batch 2a added 31 files, 3,222,754 bytes. Batch 2b added 38 files, 4,505,916 bytes. Batch 2c added 33 files, 3,914,588 bytes. The original Texas story uses existing site images outside `static/media/blog/`.
+Images live in `static/media/blog/<slug>/` as WebP, max 1600px wide. Image pass: the 100 library posts now use 384 WebP images (73,049,562 bytes), with licence credits in each figure caption. `static/media/blog/` holds 417 WebP files, 77,262,686 bytes, including the December and Development Journal images. The original Texas story uses existing site images outside `static/media/blog/`. `VALIDATION-ABCD.md` was not in `content/images-library.tgz`, so `docs/editorial/VALIDATION-ABCD.md` was not added.
 
 Article bodies, source lists, image captions and photo credits were taken from each `post.md`. Template copy does not say a post was AI-assisted.
 
@@ -46,7 +46,9 @@ Article bodies, source lists, image captions and photo credits were taken from e
 ## Changed files
 
 - `data/editorial/posts.json` — Texas story plus 113 later posts
-- `static/media/blog/` — compressed WebP images for the new posts
+- `static/media/blog/` — compressed WebP images, including the 384 library images from the image pass
+- `tools/journal-render.js` — article hero loads eagerly; inline figures stay lazy
+- `static/css/odc-blog.css` — inline figures keep their natural aspect ratio and show caption credits
 - `data/editorial/journal.json` — hub copy, series, library cards, calculator constants, news feed URL
 - `data/editorial/README.md` — how to add a post
 - `tools/journal-render.js` — shared renderer

@@ -132,7 +132,7 @@ function links(s) {
 const unlink = s => s.replace(nav,'').replace(foot,'');
 function image(s,high=false) {
   const [src,,alt,width,height]=s;
-  return `<img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" ${high?'fetchpriority="high"':'loading="lazy"'}>`;
+  return `<img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" ${high?'fetchpriority="high" loading="eager"':'loading="lazy"'}>`;
 }
 function pageHead(kind, post, listing){
   const isStory = kind==='story';

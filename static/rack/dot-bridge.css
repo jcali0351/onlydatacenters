@@ -201,6 +201,17 @@
   border-color:#64e4ff;
   color:#ffffff;
 }
+#rs #rs-dot .da-hall-btn.da-hall-del{
+  background:#2d1018;
+  border-color:#8a3648;
+  color:#ffb8c2;
+  margin-left:auto;
+}
+#rs #rs-dot .da-hall-btn.da-hall-del:hover{
+  background:#421722;
+  border-color:#ff7b93;
+  color:#ffffff;
+}
 .da-cite-list{
   list-style:none;
   margin:0;

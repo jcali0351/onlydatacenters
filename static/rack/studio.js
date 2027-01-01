@@ -22,9 +22,11 @@ if(hash){
  try{project=parse(decode(hash));shared=true}catch{error='Could not open this link. Your own rack is unchanged.'}
 }
 let selected,view='angle',mode='real',tab='build',scene,sceneFailed=false,preview=null,previewList=null,pending=null;
-let releasePane,releaseDialog,delay,slide,unitId=100,sessionTime=null,drag=null,dotBridge=null;
+let releasePane,releaseDialog,delay,slide,slideExtra=null,unitId=100,sessionTime=null,drag=null,dotBridge=null;
 const bridgeListeners=new Set(),rotations={};
-let hallVisuals={links:[],racks:[],activeRackId:'r1'};
+let hallVisuals={links:[],racks:[],activeRackId:'r1',heightsByKey:{}};
+let txHooks=null;
+const cloneProject=p=>({...p,items:(p?.items||[]).map(i=>({...i})),power:normalize(p?.power)});
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const motion=()=>!reduced.matches&&document.documentElement.dataset.motion!=='off'&&document.documentElement.dataset.odcMotion!=='off';
 const current=()=>rows(project).find(x=>x.id===selected);
@@ -43,8 +45,27 @@ function save(){
  }
  $('#rs-save').textContent=label;
 }
-function track(old=project){
- undo.push(old);
+function captureTx(old=project,extraOverride){
+ return {
+   project:cloneProject(old),
+   selected,
+   rotations:{...rotations},
+   extra:extraOverride!==undefined?extraOverride:(txHooks?.capture?txHooks.capture():null)
+ };
+}
+function restoreTx(entry,action){
+ project=cloneProject(entry.project);
+ selected=entry.selected;
+ for(const k of Object.keys(rotations))delete rotations[k];
+ if(entry.rotations)Object.assign(rotations,entry.rotations);
+ pending=null;
+ previewList=null;
+ if(!current())choose();
+ if(txHooks?.restore)txHooks.restore(entry.extra,{action,project});
+ render();save();
+}
+function track(old=project,extraOverride){
+ undo.push(captureTx(old,extraOverride));
  if(undo.length>80)undo.shift();
  redo.length=0;
 }
@@ -53,18 +74,20 @@ function historyButtons(){
  $('[data-act="redo"]').disabled=!redo.length;
 }
 function change(delta,id=selected){
- track();project={...project,...delta};selected=id;pending=null;
+ track();project=cloneProject({...project,...delta});selected=id;pending=null;
+ txHooks?.onLocalMutation?.(project,{resetHall:false});
  render();save();
 }
-function step(a,b){
- if(!a.length)return;
- b.push(project);project=a.pop();pending=null;
- if(!current())choose();
- render();save();
+function step(a,b,action='undo'){
+ if(!a.length)return false;
+ b.push(captureTx(project));
+ restoreTx(a.pop(),action);
+ return true;
 }
 function loadProject(p){
  sessionTime=null;
- track();project=p;choose();pending=null;view=sceneFailed?'plan':'angle';mode='real';
+ track();project=cloneProject(p);choose();pending=null;view=sceneFailed?'plan':'angle';mode='real';
+ txHooks?.onLocalMutation?.(project,{resetHall:true});
  close();show('build');save();
 }
 function select(id,u){
@@ -141,7 +164,7 @@ function draw(){
  canvas.hidden=isPlan;$('#rs-plan').hidden=!isPlan;
  const sample=sampleAt();
  if(isPlan)plan(sample.heat);
- if(scene)scene.update({units:project.units,items:rows(project),selected,view:isPlan?'front':view,mode,heat:sample.heat,motion:motion()&&!isPlan&&tab==='build',preview,previewList,rotations,hallLinks:hallVisuals.links,hallRacks:hallVisuals.racks,activeRackId:hallVisuals.activeRackId});
+ if(scene)scene.update({units:project.units,items:rows(project),selected,view:isPlan?'front':view,mode,heat:sample.heat,motion:motion()&&!isPlan&&tab==='build',preview,previewList,rotations,hallLinks:hallVisuals.links,hallRacks:hallVisuals.racks,activeRackId:hallVisuals.activeRackId,hallHeights:hallVisuals.heightsByKey});
  renderRail();
  $('#rs-meta').textContent=mode==='heat'&&!pending?'Heat · '+(sessionTime??0)+' s':pending?'Choose U · '+parts[pending.type].h+'U':isPlan?'Front elevation':mode==='heat'?(sessionTime===null?'Heat · Normal':'Heat · '+sessionTime+' s'):mode==='power'?'Feed diagram':project.units+'U  /  19″';
  for(const el of all('#rs [data-view]'))el.setAttribute('aria-pressed',String(el.dataset.view===view));
@@ -223,10 +246,10 @@ function render(){
 function pane(){
  releasePane?.();releasePane=null;
  if(tab==='power')releasePane=designer($('#rs-power'),{power:project.power,loadKW:totals(project).load,motion:motion(),onChange(power){
-   track();project={...project,power:normalize(power)};save();historyButtons();capacity();
+   track();project=cloneProject({...project,power:normalize(power)});txHooks?.onLocalMutation?.(project,{resetHall:false});save();historyButtons();capacity();emitBridge();
  }});
  if(tab==='thermal')releasePane=lab($('#rs-thermal'),project,{motion:motion(),onChange(delta){
-   track();project={...project,...delta};save();historyButtons();capacity();
+   track();project=cloneProject({...project,...delta});txHooks?.onLocalMutation?.(project,{resetHall:false});save();historyButtons();capacity();emitBridge();
  },onBuild(sample){pending=null;if(view==='plan'&&scene&&!sceneFailed)view='angle';sessionTime=sample.s;mode='heat';show('build');stage.scrollIntoView({block:'center'});notify('Thermal test · '+sample.s+' s · '+sample.temp.toFixed(1)+' °C')}});
 }
 function show(name){
@@ -341,8 +364,8 @@ function act(k){
   case 'item-info':$('#rs-inspector').scrollIntoView({block:'start'});break;
   case 'case':settings();break;
   case 'play':toggleClock();break;
-  case 'undo':step(undo,redo);break;
-  case 'redo':step(redo,undo);break;
+  case 'undo':step(undo,redo,'undo');break;
+  case 'redo':step(redo,undo,'redo');break;
   case 'move':if(i)target(i.type,i.id);break;
   case 'down':case 'up':if(i)place(i.type,i.u+(k==='up'?1:-1),i.id);break;
   case 'copy':if(i)fit(i.type);break;
@@ -394,9 +417,10 @@ $('#rs-file').onchange=async e=>{
 };
 $('#rs-query').oninput=library;
 $('#rs-load').oninput=e=>{
- slide??=project;project={...project,load:Number(e.target.value)};capacity();draw();
+ if(!slide){slide=cloneProject(project);slideExtra=txHooks?.capture?txHooks.capture():null}
+ project=cloneProject({...project,load:Number(e.target.value)});capacity();draw();
 };
-$('#rs-load').onchange=()=>{if(slide){track(slide);slide=null;historyButtons();save()}};
+$('#rs-load').onchange=()=>{if(slide){track(slide,slideExtra);slide=null;slideExtra=null;txHooks?.onLocalMutation?.(project,{resetHall:false});historyButtons();save();emitBridge()}};
 $('#rs-parts').ondragstart=e=>{
  drag=e.target.closest('[data-type]')?.dataset.type;
  if(!drag)return;
@@ -464,19 +488,33 @@ function createBridgeApi(){
  return {
    getSnapshot:()=>({project,selected,view,mode,tab,canUndo:undo.length>0,canRedo:redo.length>0,undoDepth:undo.length,redoDepth:redo.length,rotations:{...rotations},metrics:scene?.getMetrics?.()||null}),
    subscribe(fn){bridgeListeners.add(fn);return ()=>bridgeListeners.delete(fn)},
+   setTransactionHooks(hooks){txHooks=hooks||null},
    setPreviewList(list){previewList=list&&list.length?list:null;if(tab!=='build'&&previewList)show('build');draw()},
-   setHallVisuals({links=[],racks=[],activeRackId='r1'}={}){
-     hallVisuals={links:Array.isArray(links)?links:[],racks:Array.isArray(racks)?racks:[],activeRackId:activeRackId||'r1'};
-     draw();emitBridge();
+   setHallVisuals({links=[],racks=[],activeRackId='r1',heightsByKey={}}={},{silent=false}={}){
+     hallVisuals={links:Array.isArray(links)?links:[],racks:Array.isArray(racks)?racks:[],activeRackId:activeRackId||'r1',heightsByKey:{...(heightsByKey||{})}};
+     if(!silent){draw();emitBridge()}
    },
-   commitDraft(nextProject,{animatedIds=[],rotations:nextRotations=null,viewportOps=[]}={}){
+   // Switch the active hall rack view WITHOUT pushing onto undo/redo history.
+   switchActiveRack(nextProject,{hallVisuals:nextVisuals=null}={}){
      previewList=null;
+     pending=null;
+     if(nextVisuals){
+       hallVisuals={links:Array.isArray(nextVisuals.links)?nextVisuals.links:[],racks:Array.isArray(nextVisuals.racks)?nextVisuals.racks:[],activeRackId:nextVisuals.activeRackId||'r1',heightsByKey:{...(nextVisuals.heightsByKey||{})}};
+     }
+     project=cloneProject(nextProject);
+     if(!current())choose();
+     if(tab!=='build')show('build');else{render();save()}
+     return this.getSnapshot();
+   },
+   commitDraft(nextProject,{animatedIds=[],rotations:nextRotations=null,viewportOps=[],afterTrack=null}={}){
+     previewList=null;
+     track();
      if(nextRotations){
        for(const k of Object.keys(rotations))delete rotations[k];
        Object.assign(rotations,nextRotations);
      }
-     track();
-     project=nextProject;
+     if(typeof afterTrack==='function')afterTrack();
+     project=cloneProject(nextProject);
      pending=null;
      if(!current())choose();
      if(tab!=='build')show('build');else{render();save()}
@@ -485,8 +523,8 @@ function createBridgeApi(){
      return this.getSnapshot();
    },
    applyViewportOps,
-   undo(){const before=undo.length;step(undo,redo);previewList=null;draw();emitBridge();return undo.length<before},
-   redo(){const before=redo.length;step(redo,undo);previewList=null;draw();emitBridge();return redo.length<before},
+   undo(){return step(undo,redo,'undo')},
+   redo(){return step(redo,undo,'redo')},
    notify,
    isReducedMotion:()=>!motion()
  };

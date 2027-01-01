@@ -309,9 +309,12 @@ export function mount(canvas,{onSelect,onView}={}){
       wire.position.copy(mesh.position);
       g.add(mesh,wire);
       for(const it of (sib.items||[])){
-        const ih=(it.type==='gpu'?8:it.type==='storage'||it.type==='cdu'?4:it.type==='ups'?3:it.type==='server'||it.type==='pdu'?2:1)*U-4;
+        const hOv=state.hallHeights?.[`${sib.id}:${it.id}`];
+        const defH=it.type==='gpu'?8:it.type==='storage'||it.type==='cdu'?4:it.type==='ups'?3:it.type==='server'||it.type==='pdu'?2:1;
+        const uH=Number.isInteger(hOv)&&hOv>=1?hOv:defH;
+        const ih=uH*U-4;
         const bar=new T.Mesh(new T.BoxGeometry(470,Math.max(20,ih),920),slotMat);
-        bar.position.set(0,plinth+(it.u-1+ih/(2*U))*U,12);
+        bar.position.set(0,plinth+(it.u-1+uH/2)*U,12);
         g.add(bar);
       }
       g.position.set((sib.bay-active.bay)*bayPitch,0,(sib.row-active.row)*rowPitch);
@@ -462,7 +465,7 @@ export function mount(canvas,{onSelect,onView}={}){
       rebuildLinks();
       linksKey=nextLinksKey;
     }
-    const nextSibKey=activeRackId+':'+(hallRacks||[]).map(r=>[r.id,r.row,r.bay,r.units,(r.items||[]).length].join('/')).join(',');
+    const nextSibKey=activeRackId+':'+(hallRacks||[]).map(r=>[r.id,r.row,r.bay,r.units,(r.items||[]).map(it=>`${it.id}@${it.u}x${state.hallHeights?.[`${r.id}:${it.id}`]||''}`).join(';')].join('/')).join(',');
     if(nextSibKey!==siblingsKey){
       rebuildSiblings();
       siblingsKey=nextSibKey;

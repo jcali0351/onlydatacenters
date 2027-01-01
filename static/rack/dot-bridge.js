@@ -340,12 +340,10 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   let lastActionResult = null;
   let lastAppliedBom = null;
 
-  // Canonical DOT-ARCHITECT-001B Hall Scene State (synced with Rack Studio & Undo/Redo)
-  let hallScene = emptyHallScene(0);
+  // Canonical DOT-ARCHITECT-001B Hall Scene State (stored inside Rack Studio's single atomic undo/redo transaction stack)
   let activeRackId = 'r1';
   let heightsByKey = {};
-  const hallUndoStack = [];
-  const hallRedoStack = [];
+  let hallScene = syncRackProjectToHall(studio.getSnapshot()?.project, emptyHallScene(0), activeRackId);
 
   container.replaceChildren();
 
@@ -505,7 +503,21 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     }
   }
 
-  function renderHallSwitcher() {
+  function syncHeightsForRack(map, rackId, items = []) {
+    const next = { ...(map || {}) };
+    const prefix = `${rackId}:`;
+    for (const k of Object.keys(next)) {
+      if (k.startsWith(prefix)) delete next[k];
+    }
+    for (const it of (items || [])) {
+      if (it?.id && Number.isInteger(it.h) && it.h >= 1) {
+        next[`${rackId}:${it.id}`] = it.h;
+      }
+    }
+    return next;
+  }
+
+  function renderHallSwitcher({ syncStudio = true } = {}) {
     hallBar.replaceChildren();
     if (!hallScene.racks || hallScene.racks.length <= 1) {
       hallBar.hidden = true;
@@ -516,23 +528,45 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
         const btn = el('button', {
           type: 'button',
           class: 'da-hall-btn',
+          dataset: { hallRack: r.id },
           'aria-pressed': String(r.id === activeRackId),
           onClick: () => selectHallRack(r.id)
         }, `${r.id.toUpperCase()} (R${r.row}B${r.bay})`);
         hallBar.append(btn);
       }
+      const delBtn = el('button', {
+        type: 'button',
+        class: 'da-hall-btn da-hall-del',
+        dataset: { hallRemove: activeRackId },
+        title: `Preview removing active rack ${activeRackId.toUpperCase()}`,
+        onClick: () => runPrompt(`Remove active rack ${activeRackId.toUpperCase()}`)
+      }, `× Remove ${activeRackId.toUpperCase()}`);
+      hallBar.append(delBtn);
     }
     renderLinkLegend();
-    studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId });
+    if (syncStudio) {
+      studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId, heightsByKey });
+    }
   }
 
   function selectHallRack(rackId) {
     if (!hallScene.racks.some(r => r.id === rackId)) return false;
-    activeRackId = rackId;
+    if (rackId === activeRackId) return true;
+    if (pendingPlan) cancelPending(false);
     const snap = studio.getSnapshot();
+    // Preserve any manual edits made on the current active rack before switching view
+    hallScene = syncRackProjectToHall(snap.project, hallScene, activeRackId);
+    heightsByKey = syncHeightsForRack(heightsByKey, activeRackId, snap.project?.items);
+    activeRackId = rackId;
     const nextProj = rackProjectFromHall(hallScene, snap.project, { rackId, heightsByKey });
-    studio.commitDraft(nextProj, { animatedIds: [] });
-    renderHallSwitcher();
+    // Switch active rack as a view/context change WITHOUT polluting undo/redo history
+    const nextSnap = studio.switchActiveRack
+      ? studio.switchActiveRack(nextProj, {
+          hallVisuals: { links: hallScene.links || [], racks: hallScene.racks || [], activeRackId, heightsByKey }
+        })
+      : studio.commitDraft(nextProj, { animatedIds: [] });
+    renderHallSwitcher({ syncStudio: false });
+    syncTelemetry(nextSnap);
     return true;
   }
 
@@ -548,6 +582,42 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     undoBtn.disabled = !snapshot.canUndo;
     redoBtn.disabled = !snapshot.canRedo;
   }
+
+  // Register unified transactional undo/redo & local-mutation hooks so hallScene, activeRackId,
+  // heightsByKey, BOM, links, 3D visuals, and Rack Studio project ALWAYS stay in one atomic transaction.
+  studio.setTransactionHooks?.({
+    capture() {
+      return {
+        hall: cloneHallScene(hallScene),
+        activeRackId,
+        heightsByKey: { ...heightsByKey }
+      };
+    },
+    restore(saved) {
+      if (pendingPlan) cancelPending(false);
+      if (saved && saved.hall) {
+        hallScene = cloneHallScene(saved.hall);
+        activeRackId = saved.activeRackId || hallScene.racks[0]?.id || 'r1';
+        heightsByKey = { ...(saved.heightsByKey || {}) };
+      }
+      studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId, heightsByKey }, { silent: true });
+      renderHallSwitcher({ syncStudio: false });
+    },
+    onLocalMutation(nextProject, { resetHall = false } = {}) {
+      if (pendingPlan) cancelPending(false);
+      if (resetHall) {
+        activeRackId = 'r1';
+        heightsByKey = syncHeightsForRack({}, activeRackId, nextProject?.items);
+        hallScene = syncRackProjectToHall(nextProject, emptyHallScene(hallScene.revision + 1), activeRackId);
+      } else {
+        hallScene = syncRackProjectToHall(nextProject, hallScene, activeRackId);
+        hallScene.revision += 1;
+        heightsByKey = syncHeightsForRack(heightsByKey, activeRackId, nextProject?.items);
+      }
+      studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId, heightsByKey }, { silent: true });
+      renderHallSwitcher({ syncStudio: false });
+    }
+  });
 
   studio.subscribe(syncTelemetry);
   syncTelemetry(studio.getSnapshot());
@@ -748,44 +818,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     };
   }
 
-  function pushHallUndoSnapshot() {
-    hallUndoStack.push({
-      hall: cloneHallScene(hallScene),
-      activeRackId,
-      heightsByKey: { ...heightsByKey }
-    });
-    if (hallUndoStack.length > 80) hallUndoStack.shift();
-    hallRedoStack.length = 0;
-  }
-
-  function restoreHallUndo() {
-    if (!hallUndoStack.length) return;
-    hallRedoStack.push({
-      hall: cloneHallScene(hallScene),
-      activeRackId,
-      heightsByKey: { ...heightsByKey }
-    });
-    const prev = hallUndoStack.pop();
-    hallScene = prev.hall;
-    activeRackId = prev.activeRackId;
-    heightsByKey = prev.heightsByKey;
-    renderHallSwitcher();
-  }
-
-  function restoreHallRedo() {
-    if (!hallRedoStack.length) return;
-    hallUndoStack.push({
-      hall: cloneHallScene(hallScene),
-      activeRackId,
-      heightsByKey: { ...heightsByKey }
-    });
-    const next = hallRedoStack.pop();
-    hallScene = next.hall;
-    activeRackId = next.activeRackId;
-    heightsByKey = next.heightsByKey;
-    renderHallSwitcher();
-  }
-
   // Send mandatory DOT-ARCHITECT-001B action_result follow-up
   async function send001BActionResult(proposalId, outcome, sceneAfter) {
     if (provider.kind !== 'architect_001b' || !serverSession || !proposalId) return null;
@@ -852,7 +884,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     if (!pendingPlan) return null;
     const current = pendingPlan;
 
-    // 001B Server Proposal Confirmation (strict revision guard + atomic apply + action_result round-trip)
+    // 001B Server / Multi-Rack Proposal Confirmation (strict revision guard + single atomic undo transaction)
     if (current.is001B) {
       const snapBefore = studio.getSnapshot();
       const applied = applyHallProposal(hallScene, current.proposal, {
@@ -875,21 +907,22 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
         return res;
       }
 
-      pushHallUndoSnapshot();
-      hallScene = applied.hall;
-      activeRackId = applied.activeRackId || 'r1';
-      heightsByKey = applied.heightsByKey;
-      renderHallSwitcher();
+      const snap = studio.commitDraft(applied.draft, {
+        animatedIds: applied.animatedIds,
+        viewportOps: [{ op: 'focus', id: null, view: 'angle', zoom: 1.04 }],
+        afterTrack() {
+          hallScene = applied.hall;
+          activeRackId = applied.activeRackId || 'r1';
+          heightsByKey = applied.heightsByKey;
+          studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId, heightsByKey }, { silent: true });
+          renderHallSwitcher({ syncStudio: false });
+        }
+      });
 
       if (current.statusBadge) {
         current.statusBadge.textContent = `APPLIED · REV ${hallScene.revision}`;
         current.statusBadge.className = 'da-badge da-badge-ok';
       }
-
-      const snap = studio.commitDraft(applied.draft, {
-        animatedIds: applied.animatedIds,
-        viewportOps: [{ op: 'focus', id: null, view: 'angle', zoom: 1.04 }]
-      });
       syncTelemetry(snap);
 
       const followUp = await send001BActionResult(current.planId, 'applied', hallScene);
@@ -903,7 +936,25 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
       return res;
     }
 
-    // Local 001A Proposal Confirmation
+    // Local 001A Proposal Confirmation (with strict base-revision & active-rack stale guard)
+    const snapBefore = studio.getSnapshot();
+    if (
+      (Number.isInteger(current.baseRevision) && current.baseRevision !== hallScene.revision) ||
+      (current.baseActiveRackId && current.baseActiveRackId !== activeRackId)
+    ) {
+      pendingPlan = null;
+      studio.setPreviewList(null);
+      if (current.confirmBtn) current.confirmBtn.disabled = true;
+      if (current.cancelBtn) current.cancelBtn.disabled = true;
+      if (current.statusBadge) {
+        current.statusBadge.textContent = 'STALE REV';
+        current.statusBadge.className = 'da-badge da-badge-err';
+      }
+      studio.notify('Preview became stale after scene changed. Request a fresh preview.');
+      const res = makeActionResult({ planId: current.planId, status: 'stale', sim: { ok: false, errors: [{ code: 'revision_mismatch', message: 'Scene changed since preview was generated.' }] }, snapshot: snapBefore });
+      lastActionResult = res;
+      return res;
+    }
     if (!current.simulation.ok) {
       studio.notify('Cannot confirm a plan with validation errors.');
       return null;
@@ -916,15 +967,21 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
       current.statusBadge.className = 'da-badge da-badge-ok';
     }
 
-    pushHallUndoSnapshot();
+    const nextHall = syncRackProjectToHall(current.simulation.draft, hallScene, activeRackId);
+    nextHall.revision = hallScene.revision + 1;
+    const nextHeights = syncHeightsForRack(heightsByKey, activeRackId, current.simulation.draft?.items);
+
     const snap = studio.commitDraft(current.simulation.draft, {
       animatedIds: current.simulation.animatedIds,
       rotations: current.simulation.rotations,
-      viewportOps: current.simulation.viewportOps
+      viewportOps: current.simulation.viewportOps,
+      afterTrack() {
+        hallScene = nextHall;
+        heightsByKey = nextHeights;
+        studio.setHallVisuals?.({ links: hallScene.links || [], racks: hallScene.racks || [], activeRackId, heightsByKey }, { silent: true });
+        renderHallSwitcher({ syncStudio: false });
+      }
     });
-    hallScene = syncRackProjectToHall(snap.project, hallScene, activeRackId);
-    hallScene.revision += 1;
-    renderHallSwitcher();
     syncTelemetry(snap);
 
     const result = makeActionResult({ planId: current.planId, status: 'applied', sim: current.simulation, snapshot: snap });
@@ -1043,7 +1100,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
 
     if (plan.actions.length === 1 && plan.actions[0]?.type === 'undo') {
       const ok = studio.undo();
-      if (ok) restoreHallUndo();
       const after = studio.getSnapshot();
       syncTelemetry(after);
       const res = makeActionResult({ planId: plan.planId, status: ok ? 'undone' : 'rejected', sim, snapshot: after });
@@ -1054,7 +1110,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     }
     if (plan.actions.length === 1 && plan.actions[0]?.type === 'redo') {
       const ok = studio.redo();
-      if (ok) restoreHallRedo();
       const after = studio.getSnapshot();
       syncTelemetry(after);
       const res = makeActionResult({ planId: plan.planId, status: ok ? 'redone' : 'rejected', sim, snapshot: after });
@@ -1142,7 +1197,19 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     thread.append(cardEl);
     scrollThread();
 
-    pendingPlan = { is001B: false, planId: plan.planId, title: plan.title, actions: plan.actions, simulation: sim, cardEl, confirmBtn, cancelBtn, statusBadge };
+    pendingPlan = {
+      is001B: false,
+      planId: plan.planId,
+      title: plan.title,
+      actions: plan.actions,
+      simulation: sim,
+      baseRevision: hallScene.revision,
+      baseActiveRackId: activeRackId,
+      cardEl,
+      confirmBtn,
+      cancelBtn,
+      statusBadge
+    };
     lastActionResult = makeActionResult({ planId: plan.planId, status: sim.ok ? 'previewed' : 'rejected', sim, snapshot: snap });
     return lastActionResult;
   }
@@ -1156,6 +1223,7 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     // Sync any manual Rack Studio changes into hallScene before sending
     const snap = studio.getSnapshot();
     hallScene = syncRackProjectToHall(snap.project, hallScene, activeRackId);
+    heightsByKey = syncHeightsForRack(heightsByKey, activeRackId, snap.project?.items);
     if (!snap.project.items.length && hallScene.racks.length === 1 && !hallScene.racks[0].items.length) {
       // Allow 001B to cleanly create_rack at row 1 bay 1 on an empty cabinet
       hallScene = emptyHallScene(hallScene.revision);
@@ -1172,6 +1240,48 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     }
     if (provider.kind === 'architect_001b' && /^\s*redo\b/i.test(prompt)) {
       return presentLocalPlan({ planId: 'client-redo', title: 'Redo', requireConfirm: false, actions: [{ type: 'redo' }] });
+    }
+
+    // Offline active-rack deletion proposal using exact 001B remove_rack primitive (Preview -> Confirm / Cancel)
+    const delMatch = provider.kind !== 'architect_001b'
+      ? /\b(?:remove|delete)\s+(?:(?:active|current|this)\s+)?rack(?:\s+([a-z0-9-]+))?\b/i.exec(prompt)
+      : null;
+    if (delMatch) {
+      const requestedId = delMatch[1] ? delMatch[1].toLowerCase() : activeRackId;
+      const targetRack = hallScene.racks.find(r => r.id === requestedId) || hallScene.racks.find(r => r.id === activeRackId);
+      if (!targetRack) {
+        appendMessage('assistant', 'No matching rack found in the active hall to remove.');
+        return null;
+      }
+      const remainingRacks = hallScene.racks.filter(r => r.id !== targetRack.id);
+      const remainingLinks = (hallScene.links || []).filter(l => l.a_rack !== targetRack.id && l.b_rack !== targetRack.id);
+      const removedLinks = (hallScene.links || []).length - remainingLinks.length;
+      const remainingItems = remainingRacks.reduce((s, r) => s + (r.items || []).length, 0);
+      const remainingU = remainingRacks.reduce((s, r) => s + (r.units || 42), 0);
+      const reply = {
+        v: 1,
+        status: 'proposed',
+        request_id: `mock-remove-${targetRack.id}`,
+        message: `Proposed removing rack ${targetRack.id.toUpperCase()} (Row ${targetRack.row} Bay ${targetRack.bay}) and cascading ${removedLinks} attached link${removedLinks === 1 ? '' : 's'}. Confirm to apply, or cancel to keep your current hall.`,
+        proposal: {
+          proposal_id: `mock-del-${targetRack.id}`,
+          base_revision: hallScene.revision,
+          actions: [{ action: 'remove_rack', rack_id: targetRack.id }],
+          preview_totals: {
+            racks: remainingRacks.length,
+            items: remainingItems,
+            u_used: 0,
+            u_total: remainingU,
+            it_kw_profile: 0,
+            links: remainingLinks.length,
+            verified_sku_items: 0,
+            basis: `Removes ${targetRack.id.toUpperCase()} and cascades ${removedLinks} links.`
+          }
+        }
+      };
+      appendMessage('assistant', reply.message);
+      if (voice.isEnabled()) voice.speakReply(reply.message);
+      return present001BProposal(reply);
     }
 
     // Offline multi-rack row + 3D interconnect showcase using exact 001B proposal schema
@@ -1346,7 +1456,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   closeBtn.addEventListener('click', () => setOpen(false));
   undoBtn.addEventListener('click', () => {
     if (studio.undo()) {
-      restoreHallUndo();
       const snap = studio.getSnapshot();
       syncTelemetry(snap);
       const res = makeActionResult({ planId: 'ui-undo', status: 'undone', sim: null, snapshot: snap });
@@ -1356,7 +1465,6 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
   });
   redoBtn.addEventListener('click', () => {
     if (studio.redo()) {
-      restoreHallRedo();
       const snap = studio.getSnapshot();
       syncTelemetry(snap);
       const res = makeActionResult({ planId: 'ui-redo', status: 'redone', sim: null, snapshot: snap });
@@ -1382,6 +1490,8 @@ export function mountDotArchitect({ container, studio, buildSection, toggleButto
     cancelPending,
     selectHallRack,
     getHallScene: () => serializeHallScene(hallScene),
+    getActiveRackId: () => activeRackId,
+    getHeightsByKey: () => ({ ...heightsByKey }),
     getServerSession: () => serverSession,
     hasPendingPlan: () => Boolean(pendingPlan),
     getLastActionResult: () => lastActionResult,

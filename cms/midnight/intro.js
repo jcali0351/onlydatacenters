@@ -1,0 +1,20 @@
+const tourLink = document.querySelector('#tour a[data-cc]');
+tourLink?.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = document.createElement('video');
+  player.controls = player.playsInline = true;
+  player.setAttribute('aria-label', 'ODC Matrix tour with John H.');
+  player.poster = tourLink.querySelector('img').src;
+  const captions = document.createElement('track');
+  captions.kind = 'captions';
+  captions.label = 'English';
+  captions.srclang = 'en';
+  captions.default = true;
+  captions.src = tourLink.dataset.cc;
+  player.append(captions);
+  player.src = tourLink.href;
+  tourLink.replaceWith(player);
+  player.focus({preventScroll:true});
+  player.play().catch(() => { if (player.error) player.replaceWith(tourLink); });
+});

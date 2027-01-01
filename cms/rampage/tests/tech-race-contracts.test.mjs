@@ -251,3 +251,31 @@ test('GAME-TECH-RACE-009: strict isolation — zero DOM/textures/storage/fetch/t
     assert.equal(src.includes('tech-race-contracts'), false, `${rel} must remain untouched`);
   }
 });
+
+test('GAME-TECH-RACE-009: every claim path (including guided CTA and Gamepad Y shortcut) routes through explicit two-step review with nonce, repeat, and reconnect guards', () => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+  const uiSrc = fs.readFileSync(path.join(repoRoot, 'cms/rampage/tech-race-ui.js'), 'utf8');
+
+  // executeGuidedAction MUST NOT call engine.acceptContract() directly — it MUST route to requestContractClaimReview()
+  const guidedStart = uiSrc.indexOf('function executeGuidedAction(action)');
+  const guidedEnd = uiSrc.indexOf('function renderMissionBar(prog)', guidedStart);
+  assert.ok(guidedStart > 0 && guidedEnd > guidedStart);
+  const guidedBody = uiSrc.slice(guidedStart, guidedEnd);
+  assert.equal(guidedBody.includes('engine.acceptContract'), false, 'executeGuidedAction must never bypass two-step review');
+  assert.ok(guidedBody.includes('requestContractClaimReview(action.contractId'), 'executeGuidedAction must route accept_contract to requestContractClaimReview');
+
+  // Deliberate confirmation must check board open, contract match, pendingClaimContractId, and pendingClaimNonce, and block key repeat
+  const confirmStart = uiSrc.indexOf('function confirmPendingContractClaim(');
+  const confirmEnd = uiSrc.indexOf('function openChallengeBoard(', confirmStart);
+  assert.ok(confirmStart > 0 && confirmEnd > confirmStart);
+  const confirmBody = uiSrc.slice(confirmStart, confirmEnd);
+  assert.ok(confirmBody.includes('!contractsBoardOpen || selectedContractId !== contractId || pendingClaimContractId !== contractId || expectedNonce !== pendingClaimNonce'));
+  assert.ok(uiSrc.includes('if (e.repeat)'), 'Confirm button must block auto-repeat keydowns');
+
+  // Controller disconnect / reconnect must cancel any armed pending claim safely
+  const connStart = uiSrc.indexOf('onConnectionChange({ connected, family })');
+  const connEnd = uiSrc.indexOf('getUiState:', connStart);
+  assert.ok(connStart > 0 && connEnd > connStart);
+  assert.ok(uiSrc.slice(connStart, connEnd).includes('cancelPendingContractClaim('));
+});
+

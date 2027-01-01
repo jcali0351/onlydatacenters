@@ -1462,6 +1462,7 @@ export function mount(container, options = {}) {
   let contractFilterTier = 'All';
   let contractFilterStatus = 'All';
   let pendingClaimContractId = null;
+  let pendingClaimNonce = 0;
   let lastCatalogIndex = [];
   let lastFilteredCount = 0;
   let lastFilteredContractsCount = 0;
@@ -1833,6 +1834,7 @@ export function mount(container, options = {}) {
     onChange: () => {
       selectedContractId = contractSelect.value || null;
       pendingClaimContractId = null;
+      pendingClaimNonce++;
       renderLeftPane();
       renderContractsPanel();
     }
@@ -2139,6 +2141,7 @@ export function mount(container, options = {}) {
     if (contractsBoardOpen) {
       contractsBoardOpen = false;
       pendingClaimContractId = null;
+      pendingClaimNonce++;
       renderContractsPanel();
     }
     inspectPartKey = partKey;
@@ -2410,6 +2413,74 @@ export function mount(container, options = {}) {
     return lastChallengeBoard;
   }
 
+  function focusChallengeControl(elNode) {
+    if (!elNode) return;
+    if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(elNode, { markGamepad: true });
+    else try { elNode.focus({ preventScroll: true }); } catch {}
+  }
+
+  function cancelPendingContractClaim({ restoreFocus = true, reasonMessage = null, rerender = true } = {}) {
+    if (!pendingClaimContractId) return false;
+    pendingClaimContractId = null;
+    pendingClaimNonce++;
+    if (reasonMessage) setFeedback('info', 'CLAIM_CANCELED', reasonMessage);
+    if (rerender && contractsBoardOpen) {
+      renderContractsPanel();
+      if (restoreFocus) {
+        focusChallengeControl(
+          contractsActions.querySelector('#trw-contract-review-claim')
+          || contractsPanel.querySelector('#trw-contract-select')
+          || contractsPanel.querySelector('#trw-contracts-close')
+        );
+      }
+    }
+    return true;
+  }
+
+  function requestContractClaimReview(contractId, { focusPanel = true } = {}) {
+    if (destroyed) return { ok: false, mutated: false, pendingReview: false };
+    const board = refreshChallengeBoardSnapshot();
+    const chosen = (contractId && board.contracts.find(c => c.contractId === contractId))
+      || board.contracts.find(c => c.contractId === board.activeContractId)
+      || null;
+    if (!chosen) return { ok: false, mutated: false, pendingReview: false, code: 'UNKNOWN_CONTRACT_ID' };
+
+    if (!chosen.actionSupport?.canClaimNow) {
+      openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: false });
+      return { ok: false, mutated: false, pendingReview: false, contractId: chosen.contractId, code: chosen.blockReason || 'NOT_ELIGIBLE' };
+    }
+
+    // Repeated review trigger (e.g. pressing Gamepad Y or clicking Next Step while pending review is ALREADY open)
+    // MUST NEVER confirm or claim — keep explicit review open until deliberate Confirm & Claim activation.
+    if (contractsBoardOpen && selectedContractId === chosen.contractId && pendingClaimContractId === chosen.contractId) {
+      setFeedback('info', 'CONFIRM_REQUIRED', `Review ${chosen.contractId} above — press Confirm & Claim to submit, or Cancel.`);
+      if (focusPanel) {
+        focusChallengeControl(contractsActions.querySelector('#trw-contract-confirm-claim'));
+      }
+      return { ok: true, mutated: false, pendingReview: true, contractId: chosen.contractId };
+    }
+
+    openChallengeBoard(chosen.contractId, { focusPanel, startConfirm: true });
+    setFeedback('info', 'REVIEW_CONTRACT', `Review ${chosen.contractId} (${chosen.rewardDisplay}) — press Confirm & Claim to submit, or Cancel.`);
+    return { ok: true, mutated: false, pendingReview: true, contractId: chosen.contractId };
+  }
+
+  function confirmPendingContractClaim(contractId, expectedNonce) {
+    if (destroyed || busy) return { ok: false, mutated: false, code: 'BUSY' };
+    if (!contractsBoardOpen || selectedContractId !== contractId || pendingClaimContractId !== contractId || expectedNonce !== pendingClaimNonce) {
+      return { ok: false, mutated: false, code: 'CONFIRM_REQUIRED' };
+    }
+    const board = refreshChallengeBoardSnapshot();
+    const chosen = board.contracts.find(c => c.contractId === contractId) || null;
+    pendingClaimContractId = null;
+    pendingClaimNonce++;
+    if (!chosen || !chosen.actionSupport?.canClaimNow || typeof engine.acceptContract !== 'function') {
+      renderContractsPanel();
+      return { ok: false, mutated: false, code: chosen?.blockReason || 'NOT_ELIGIBLE' };
+    }
+    return runAction(() => engine.acceptContract({ contractId }), 'contract_updated');
+  }
+
   function openChallengeBoard(contractId = null, { focusPanel = true, startConfirm = false } = {}) {
     if (compareOpen) {
       compareOpen = false;
@@ -2426,16 +2497,18 @@ export function mount(container, options = {}) {
       || board.contracts[0]
       || null;
     selectedContractId = chosen ? chosen.contractId : null;
-    pendingClaimContractId = (startConfirm && chosen?.actionSupport?.canClaimNow) ? chosen.contractId : null;
+    const armConfirm = Boolean(startConfirm && chosen?.actionSupport?.canClaimNow);
+    pendingClaimContractId = armConfirm ? chosen.contractId : null;
+    pendingClaimNonce++;
     contractsBoardOpen = true;
     renderLeftPane();
     renderContractsPanel();
     if (focusPanel) {
-      const focusTarget = contractsPanel.querySelector('#trw-contract-confirm-claim, #trw-contract-review-claim, #trw-contract-select, #trw-contracts-close');
-      if (focusTarget) {
-        if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(focusTarget, { markGamepad: true });
-        else try { focusTarget.focus({ preventScroll: true }); } catch {}
-      }
+      const focusTarget = (armConfirm ? contractsActions.querySelector('#trw-contract-confirm-claim') : null)
+        || contractsActions.querySelector('#trw-contract-review-claim')
+        || contractsPanel.querySelector('#trw-contract-select')
+        || contractsPanel.querySelector('#trw-contracts-close');
+      focusChallengeControl(focusTarget);
     }
   }
 
@@ -2444,17 +2517,14 @@ export function mount(container, options = {}) {
     const lastCid = selectedContractId;
     contractsBoardOpen = false;
     pendingClaimContractId = null;
+    pendingClaimNonce++;
     renderLeftPane();
     renderContractsPanel();
     if (restoreFocus) {
       const trigger = (leftTab === 'contracts' && lastCid)
         ? leftList.querySelector(`button[data-review-contract="${lastCid}"]`)
         : null;
-      const target = trigger || contractsToggleBtn;
-      if (target) {
-        if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(target, { markGamepad: true });
-        else try { target.focus({ preventScroll: true }); } catch {}
-      }
+      focusChallengeControl(trigger || contractsToggleBtn);
     }
     return true;
   }
@@ -2479,6 +2549,7 @@ export function mount(container, options = {}) {
     selectedContractId = chosen ? chosen.contractId : null;
     if (pendingClaimContractId && (!chosen || chosen.contractId !== pendingClaimContractId || !chosen.actionSupport.canClaimNow)) {
       pendingClaimContractId = null;
+      pendingClaimNonce++;
     }
 
     contractsHeadingEl.textContent = chosen
@@ -2727,6 +2798,7 @@ export function mount(container, options = {}) {
     const mode = chosen.actionSupport.mode;
     if (mode === 'claim_ready') {
       if (pendingClaimContractId === chosen.contractId) {
+        const armedNonce = pendingClaimNonce;
         contractsActions.append(
           el('span', { class: 'trw-confirm-prompt', id: 'trw-contract-confirm-prompt' },
             `Confirm submit ${chosen.contractId} to claim ${chosen.rewardDisplay}?`),
@@ -2735,20 +2807,22 @@ export function mount(container, options = {}) {
             class: 'trw-btn trw-btn-chip trw-btn-primary',
             id: 'trw-contract-confirm-claim',
             dataset: { confirmContract: chosen.contractId },
-            onClick: () => {
-              pendingClaimContractId = null;
-              runAction(() => engine.acceptContract({ contractId: chosen.contractId }), 'contract_updated');
-            }
+            onKeydown: e => {
+              if (e.repeat) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            },
+            onClick: () => confirmPendingContractClaim(chosen.contractId, armedNonce)
           }, `Confirm & Claim ${chosen.contractId}`),
           el('button', {
             type: 'button',
             class: 'trw-btn trw-btn-chip trw-btn-ghost',
             id: 'trw-contract-cancel-claim',
-            onClick: () => {
-              pendingClaimContractId = null;
-              renderContractsPanel();
-              contractsActions.querySelector('#trw-contract-review-claim')?.focus?.({ preventScroll: true });
-            }
+            onClick: () => cancelPendingContractClaim({
+              restoreFocus: true,
+              reasonMessage: `Canceled ${chosen.contractId} claim review — no credits or rewards changed.`
+            })
           }, 'Cancel Claim')
         );
       } else {
@@ -2757,15 +2831,7 @@ export function mount(container, options = {}) {
           class: 'trw-btn trw-btn-chip trw-btn-primary',
           id: 'trw-contract-review-claim',
           dataset: { reviewClaimContract: chosen.contractId },
-          onClick: () => {
-            pendingClaimContractId = chosen.contractId;
-            renderContractsPanel();
-            const cBtn = contractsActions.querySelector('#trw-contract-confirm-claim');
-            if (cBtn) {
-              if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(cBtn, { markGamepad: true });
-              else try { cBtn.focus({ preventScroll: true }); } catch {}
-            }
-          }
+          onClick: () => requestContractClaimReview(chosen.contractId, { focusPanel: true })
         }, `Review & Claim Reward · ${chosen.contractId}`));
       }
     } else if (mode === 'gate_blocked') {
@@ -2774,7 +2840,14 @@ export function mount(container, options = {}) {
         class: 'trw-btn trw-btn-chip trw-btn-danger',
         id: 'trw-contract-check-gates',
         dataset: { checkContractGates: chosen.contractId },
-        onClick: () => runAction(() => engine.acceptContract({ contractId: chosen.contractId }), 'contract_updated')
+        onClick: () => {
+          const fresh = refreshChallengeBoardSnapshot().contracts.find(c => c.contractId === chosen.contractId);
+          if (fresh?.actionSupport?.canClaimNow) {
+            requestContractClaimReview(chosen.contractId, { focusPanel: true });
+            return;
+          }
+          runAction(() => engine.acceptContract({ contractId: chosen.contractId }), 'contract_updated');
+        }
       }, `Verify Gates via Engine (${chosen.blockReason || 'UNMET'})`));
     } else if (mode === 'completed') {
       contractsActions.append(el('button', {
@@ -3055,7 +3128,7 @@ export function mount(container, options = {}) {
           type: 'button',
           class: 'trw-btn trw-btn-primary',
           dataset: { acceptContract: c.contractId },
-          onClick: () => openChallengeBoard(c.contractId, { startConfirm: true })
+          onClick: () => requestContractClaimReview(c.contractId, { focusPanel: true })
         }, `Review & Claim · ${c.contractId}`)
         : null;
 
@@ -3111,8 +3184,10 @@ export function mount(container, options = {}) {
       }
       return null;
     }
-    if (action.type === 'accept_contract' && typeof engine.acceptContract === 'function') {
-      return runAction(() => engine.acceptContract({ contractId: action.contractId }), 'contract_updated');
+    if (action.type === 'accept_contract') {
+      // Every contract claim path (including mission-bar CTA and Gamepad Y shortcut)
+      // MUST route through the explicit two-step Challenge Board review confirmation.
+      return requestContractClaimReview(action.contractId, { focusPanel: true });
     }
     return null;
   }
@@ -3168,7 +3243,9 @@ export function mount(container, options = {}) {
     nextDetailEl.textContent = ns.detail;
     if (ns.ctaLabel) {
       nextStepBtn.hidden = false;
-      nextStepBtn.textContent = ns.ctaLabel;
+      nextStepBtn.textContent = ns.action?.type === 'accept_contract'
+        ? `Review & Claim ${ns.action.contractId}`
+        : ns.ctaLabel;
       nextStepBtn.disabled = !ns.action;
     } else {
       nextStepBtn.hidden = true;
@@ -3199,6 +3276,7 @@ export function mount(container, options = {}) {
     if (compareOpen && contractsBoardOpen) {
       contractsBoardOpen = false;
       pendingClaimContractId = null;
+      pendingClaimNonce++;
       contractsPanel.hidden = true;
       contractsToggleBtn.setAttribute('aria-expanded', 'false');
       contractsToggleBtn.classList.remove('is-active');
@@ -3563,9 +3641,10 @@ export function mount(container, options = {}) {
   function handleEscape() {
     if (destroyed) return false;
     if (contractsBoardOpen && pendingClaimContractId) {
-      pendingClaimContractId = null;
-      renderContractsPanel();
-      contractsActions.querySelector('#trw-contract-review-claim')?.focus?.({ preventScroll: true });
+      cancelPendingContractClaim({
+        restoreFocus: true,
+        reasonMessage: `Canceled ${pendingClaimContractId} claim review — no credits or rewards changed.`
+      });
       return true;
     }
     if (contractsBoardOpen) {
@@ -3640,10 +3719,15 @@ export function mount(container, options = {}) {
     onHintsChange: renderGamepadHints,
     onConnectionChange({ connected, family }) {
       if (destroyed) return;
+      const canceledPending = cancelPendingContractClaim({ restoreFocus: false, rerender: true });
       if (connected) {
-        setFeedback('info', 'GAMEPAD_READY', `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
+        setFeedback('info', 'GAMEPAD_READY', canceledPending
+          ? `${family === 'ps' ? 'PlayStation' : 'Standard'} controller connected — pending contract claim canceled safely; review again to confirm.`
+          : `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
       } else {
-        setFeedback('info', 'GAMEPAD_DISCONNECTED', 'Controller disconnected — mouse, touch, and keyboard remain active.');
+        setFeedback('info', 'GAMEPAD_DISCONNECTED', canceledPending
+          ? 'Controller disconnected — pending contract claim canceled safely; mouse, touch, and keyboard remain active.'
+          : 'Controller disconnected — mouse, touch, and keyboard remain active.');
       }
     },
     getUiState: () => ({

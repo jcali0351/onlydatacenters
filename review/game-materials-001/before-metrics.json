@@ -1,0 +1,246 @@
+{
+ "label": "before",
+ "query": "?calm&q=ultra",
+ "set": "street",
+ "staged": false,
+ "viewport": [
+  1363,
+  936
+ ],
+ "readyMs": 3695,
+ "heroMs": 5777,
+ "scenes": {
+  "s01-street-day-dry": {
+   "calls": 160,
+   "triangles": 928599,
+   "geometries": 364,
+   "textures": 178,
+   "programs": 197
+  },
+  "s02-curb-low-day-dry": {
+   "calls": 158,
+   "triangles": 911686,
+   "geometries": 365,
+   "textures": 179,
+   "programs": 197
+  },
+  "s03-brick-house-day-dry": {
+   "calls": 115,
+   "triangles": 734454,
+   "geometries": 366,
+   "textures": 179,
+   "programs": 200
+  },
+  "s04-brick-wall-day-dry": {
+   "calls": 109,
+   "triangles": 762136,
+   "geometries": 367,
+   "textures": 180,
+   "programs": 200
+  },
+  "s05-clapboard-house-day-dry": {
+   "calls": 178,
+   "triangles": 1320137,
+   "geometries": 380,
+   "textures": 187,
+   "programs": 200
+  },
+  "s06-clapboard-wall-day-dry": {
+   "calls": 175,
+   "triangles": 1209629,
+   "geometries": 380,
+   "textures": 187,
+   "programs": 200
+  },
+  "s07-brick-bungalow-day-dry": {
+   "calls": 132,
+   "triangles": 899911,
+   "geometries": 381,
+   "textures": 187,
+   "programs": 200
+  },
+  "s08-roofs-day-dry": {
+   "calls": 120,
+   "triangles": 799909,
+   "geometries": 381,
+   "textures": 187,
+   "programs": 200
+  },
+  "s09-yard-day-dry": {
+   "calls": 106,
+   "triangles": 700204,
+   "geometries": 381,
+   "textures": 187,
+   "programs": 200
+  },
+  "s10-crossroads-day-dry": {
+   "calls": 102,
+   "triangles": 609291,
+   "geometries": 381,
+   "textures": 187,
+   "programs": 200
+  },
+  "s11-block-aerial-day-dry": {
+   "calls": 155,
+   "triangles": 1164172,
+   "geometries": 382,
+   "textures": 188,
+   "programs": 200
+  },
+  "s12-town-hall-day-dry": {
+   "calls": 128,
+   "triangles": 1197201,
+   "geometries": 391,
+   "textures": 194,
+   "programs": 201
+  },
+  "s13-diner-above-day-dry": {
+   "calls": 163,
+   "triangles": 2217061,
+   "geometries": 398,
+   "textures": 200,
+   "programs": 202
+  },
+  "s14-campus-slab-day-dry": {
+   "calls": 74,
+   "triangles": 679501,
+   "geometries": 398,
+   "textures": 200,
+   "programs": 202
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "look": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 41,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 0,
+   "p95": 0,
+   "n": 0
+  }
+ },
+ "surfaces": null,
+ "gl": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pixelRatio": 1,
+  "shadows": true,
+  "maxLayers": 2048,
+  "maxTexture": 16384
+ },
+ "lookAfter": {
+  "version": "023C-1",
+  "tier": "ultra",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 4096,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 13,
+  "relief": 41,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 16.7,
+   "p95": 17.7,
+   "n": 120
+  }
+ },
+ "heapMB": 244.2,
+ "requests": 194,
+ "payloadMB": 112.22,
+ "notFound": [
+  "/favicon.ico",
+  "/favicon.ico"
+ ],
+ "byType": {
+  "html": 0,
+  "css": 0.04,
+  "js": 1.34,
+  "mjs": 0.03,
+  "jpg": 1.57,
+  "glb": 107.63,
+  "hdr": 1.37,
+  "mp3": 0.25
+ },
+ "surfaceFiles": [],
+ "largest": [
+  [
+   "/cast/bot-spider.glb",
+   3.81
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/v-ifv.glb",
+   2.7
+  ],
+  [
+   "/cast/tank.glb",
+   2.6
+  ],
+  [
+   "/cast/bld-office.glb",
+   2.36
+  ],
+  [
+   "/cast/bld-hq.glb",
+   2.06
+  ],
+  [
+   "/cast/bld-giga.glb",
+   2.02
+  ],
+  [
+   "/cast/overlord.glb",
+   1.98
+  ],
+  [
+   "/cast/bot-scrap.glb",
+   1.94
+  ],
+  [
+   "/cast/tree-birch.glb",
+   1.9
+  ],
+  [
+   "/cast/tree-oak.glb",
+   1.7
+  ]
+ ]
+}

@@ -33,8 +33,11 @@ import {
   filterChallengeContracts,
   UNAVAILABLE_TEXT
 } from './tech-race-contracts.js';
+import {
+  buildClusterWorkspace
+} from './tech-race-cluster.js';
 
-export const TECH_RACE_UI_VERSION = 'game-tech-race-009.v1';
+export const TECH_RACE_UI_VERSION = 'game-tech-race-010.v1';
 
 // Verified existing repository GLB registry under cms/cast/ (origin/main 4e16762).
 // Fable or the game host may inject an updated registry via options.assets without changing UI code.
@@ -175,6 +178,7 @@ export const TECH_RACE_UI_CONTRACT = Object.freeze({
   ]),
   optionalEngineMethods: Object.freeze([
     'acceptContract',
+    'setClusterConnected',
     'resetAssembly'
   ]),
   emittedEventTypes: Object.freeze([
@@ -1463,11 +1467,15 @@ export function mount(container, options = {}) {
   let contractFilterStatus = 'All';
   let pendingClaimContractId = null;
   let pendingClaimNonce = 0;
+  let clusterPanelOpen = false;
+  let pendingClusterAction = null; // null | { kind: 'interconnect_enable' | 'interconnect_disable' | 'commission', clusterId: string }
+  let pendingClusterNonce = 0;
   let lastCatalogIndex = [];
   let lastFilteredCount = 0;
   let lastFilteredContractsCount = 0;
   let lastProgression = null;
   let lastChallengeBoard = null;
+  let lastClusterWorkspace = null;
   let lastFeedback = { tone: 'info', code: 'READY', message: 'Follow the Guided Build strip or select any slot to assemble EIA-310 servers and 42U racks.' };
   let busy = false;
   let destroyed = false;
@@ -1739,6 +1747,18 @@ export function mount(container, options = {}) {
     }
   }, 'Shell: Off');
 
+  const clusterToggleBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-cluster-toggle',
+    id: 'trw-cluster-toggle',
+    'aria-expanded': 'false',
+    'aria-controls': 'trw-cluster-panel',
+    onClick: () => {
+      if (clusterPanelOpen) closeClusterPanel({ restoreFocus: false });
+      else openClusterPanel({ focusPanel: true });
+    }
+  }, 'Topology (0/2)');
+
   const camBar = el('div', { class: 'trw-cam-bar', role: 'group', 'aria-label': '3D viewport camera controls' },
     ['angle', 'front', 'top', 'rear'].map(p => el('button', {
       type: 'button',
@@ -1748,7 +1768,8 @@ export function mount(container, options = {}) {
     }, p === 'angle' ? '3/4' : p[0].toUpperCase() + p.slice(1))),
     el('button', { type: 'button', class: 'trw-btn trw-btn-chip', 'aria-label': 'Zoom in', onClick: () => viewport.zoom(0.84) }, '+'),
     el('button', { type: 'button', class: 'trw-btn trw-btn-chip', 'aria-label': 'Zoom out', onClick: () => viewport.zoom(1.18) }, '−'),
-    shellToggleBtn
+    shellToggleBtn,
+    clusterToggleBtn
   );
 
   const compareSummaryEl = el('div', { class: 'trw-compare-summary', id: 'trw-compare-summary' });
@@ -1866,6 +1887,42 @@ export function mount(container, options = {}) {
     contractsActions
   );
 
+  // Cluster Row Topology, Readiness & Connectivity Workspace Drawer (anchored inside .trw-stage-body -> ZERO WebGL renders on open/browse/cancel)
+  const clusterHeadingEl = el('h3', { class: 'trw-compare-title', id: 'trw-cluster-heading' }, 'Cluster Row Topology & Connectivity');
+  const clusterSubtitleEl = el('div', { class: 'trw-compare-summary', id: 'trw-cluster-subtitle' }, '');
+  const clusterGotoStageBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-accent',
+    id: 'trw-cluster-goto-stage',
+    hidden: true,
+    onClick: () => runAction(() => engine.selectStage('cluster_row'), 'state')
+  }, 'Switch to Cluster Row');
+  const clusterCloseBtn = el('button', {
+    type: 'button',
+    class: 'trw-btn trw-btn-chip trw-btn-ghost',
+    id: 'trw-cluster-close',
+    'aria-label': 'Close cluster topology workspace',
+    onClick: () => closeClusterPanel()
+  }, 'Close');
+  const clusterBody = el('div', { class: 'trw-cluster-body', id: 'trw-cluster-body' });
+  const clusterActions = el('div', { class: 'trw-inspect-actions', id: 'trw-cluster-actions' });
+  const clusterPanel = el('section', {
+    class: 'trw-inspect-panel trw-cluster-panel',
+    id: 'trw-cluster-panel',
+    'aria-labelledby': 'trw-cluster-heading',
+    hidden: true
+  },
+    el('div', { class: 'trw-inspect-head' },
+      el('div', { class: 'trw-inspect-titles' }, clusterHeadingEl, clusterSubtitleEl),
+      el('div', { class: 'trw-inspect-head-ops' },
+        clusterGotoStageBtn,
+        clusterCloseBtn
+      )
+    ),
+    clusterBody,
+    clusterActions
+  );
+
   const canvas = el('canvas', {
     class: 'trw-canvas',
     id: 'trw-canvas',
@@ -1891,6 +1948,7 @@ export function mount(container, options = {}) {
     el('div', { class: 'trw-stage-body' },
       inspectPanel,
       contractsPanel,
+      clusterPanel,
       el('div', { class: 'trw-canvas-wrap' }, canvas)
     ),
     gpBar,
@@ -1918,7 +1976,14 @@ export function mount(container, options = {}) {
     type: 'button',
     class: 'trw-btn trw-btn-primary trw-commit-btn',
     id: 'trw-commit',
-    onClick: () => runAction(() => engine.commitAssembly({ assemblyId: getActiveAssembly()?.id }), 'assembly_committed')
+    onClick: () => {
+      const asm = getActiveAssembly();
+      if (asm?.kind === 'cluster_row') {
+        requestClusterActionReview('commission', asm.id, { focusPanel: true });
+        return;
+      }
+      runAction(() => engine.commitAssembly({ assemblyId: asm?.id }), 'assembly_committed');
+    }
   }, 'Commit Assembly');
   const resetBtn = typeof engine.resetAssembly === 'function'
     ? el('button', {
@@ -2143,6 +2208,12 @@ export function mount(container, options = {}) {
       pendingClaimContractId = null;
       pendingClaimNonce++;
       renderContractsPanel();
+    }
+    if (clusterPanelOpen) {
+      clusterPanelOpen = false;
+      pendingClusterAction = null;
+      pendingClusterNonce++;
+      renderClusterPanel();
     }
     inspectPartKey = partKey;
     if (comparePartKey === partKey) comparePartKey = null;
@@ -2489,6 +2560,12 @@ export function mount(container, options = {}) {
     if (inspectOpen) {
       inspectOpen = false;
       inspectPanel.hidden = true;
+    }
+    if (clusterPanelOpen) {
+      clusterPanelOpen = false;
+      pendingClusterAction = null;
+      pendingClusterNonce++;
+      renderClusterPanel();
     }
     const board = refreshChallengeBoardSnapshot();
     const chosen = (contractId && board.contracts.find(c => c.contractId === contractId))
@@ -2891,6 +2968,694 @@ export function mount(container, options = {}) {
     gamepadCtrl?.syncFocusAfterRender();
   }
 
+  function refreshClusterWorkspaceSnapshot() {
+    lastClusterWorkspace = buildClusterWorkspace(state, {
+      clusterId: state?.activeClusterId || null,
+      catalog: engine.catalog || null,
+      canSetConnected: typeof engine.setClusterConnected === 'function',
+      canCommitCluster: typeof engine.commitAssembly === 'function',
+      canInstallRack: typeof engine.installPart === 'function',
+      canRemoveRack: typeof engine.removePart === 'function',
+      canNavigate: typeof engine.selectAssembly === 'function'
+    });
+    return lastClusterWorkspace;
+  }
+
+  function focusClusterControl(elNode) {
+    if (!elNode) return;
+    if (gamepadCtrl?.getState()?.active) gamepadCtrl.focusElement(elNode, { markGamepad: true });
+    else try { elNode.focus({ preventScroll: true }); } catch {}
+  }
+
+  function isPendingClusterActionStillValid(ws, pending) {
+    if (!ws || !pending || ws.cluster.id !== pending.clusterId) return false;
+    if (pending.kind === 'interconnect_enable') return Boolean(ws.interconnectControl?.canEnable);
+    if (pending.kind === 'interconnect_disable') return Boolean(ws.interconnectControl?.canDisable);
+    if (pending.kind === 'commission') return Boolean(ws.commissionControl?.canCommission);
+    return false;
+  }
+
+  function cancelPendingClusterAction({ restoreFocus = true, reasonMessage = null, rerender = true } = {}) {
+    if (!pendingClusterAction) return false;
+    pendingClusterAction = null;
+    pendingClusterNonce++;
+    if (reasonMessage) setFeedback('info', 'CLUSTER_ACTION_CANCELED', reasonMessage);
+    if (rerender && clusterPanelOpen) {
+      renderClusterPanel();
+      if (restoreFocus) {
+        focusClusterControl(
+          clusterActions.querySelector('#trw-cluster-review-commission')
+          || clusterActions.querySelector('#trw-cluster-review-link')
+          || clusterPanel.querySelector('#trw-cluster-close')
+        );
+      }
+    }
+    return true;
+  }
+
+  function requestClusterActionReview(kind, clusterId = null, { focusPanel = true } = {}) {
+    if (destroyed) return { ok: false, mutated: false, pendingReview: false };
+    const ws = refreshClusterWorkspaceSnapshot();
+    const targetId = clusterId || ws.cluster.id;
+    const candidate = { kind, clusterId: targetId };
+
+    if (!isPendingClusterActionStillValid(ws, candidate)) {
+      openClusterPanel({ focusPanel, pendingAction: null });
+      const code = kind === 'commission'
+        ? (ws.commissionControl.blockReason || 'NOT_ELIGIBLE')
+        : (ws.interconnectControl.blockReason || 'NOT_ELIGIBLE');
+      const msg = kind === 'commission'
+        ? (ws.commissionControl.blockMessage || 'Cluster is not ready to commission yet.')
+        : (ws.interconnectControl.blockMessage || 'Optical interconnect cannot be toggled right now.');
+      setFeedback('warn', code, msg);
+      return { ok: false, mutated: false, pendingReview: false, clusterId: targetId, code };
+    }
+
+    // Repeated trigger while pending review is ALREADY armed (e.g. pressing Gamepad Y or CTA again)
+    // MUST NEVER auto-confirm — keep explicit review open until fresh deliberate Confirm activation.
+    if (clusterPanelOpen && pendingClusterAction?.kind === kind && pendingClusterAction?.clusterId === targetId) {
+      setFeedback('info', 'CONFIRM_REQUIRED', 'Review cluster action below — press Confirm to execute, or Cancel.');
+      if (focusPanel) {
+        focusClusterControl(clusterActions.querySelector('#trw-cluster-confirm-action'));
+      }
+      return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId };
+    }
+
+    openClusterPanel({ focusPanel, pendingAction: candidate });
+    const desc = kind === 'commission'
+      ? `Review commissioning ${targetId} (${ws.totals.rackCount} racks · ${ws.totals.computeDisplay}) — press Confirm to lock & score, or Cancel.`
+      : kind === 'interconnect_enable'
+        ? `Review enabling optical ToR interconnect on ${targetId} (${ws.totals.switchCount} switches) — press Confirm or Cancel.`
+        : `Review disabling optical ToR interconnect on ${targetId} — press Confirm or Cancel.`;
+    setFeedback('info', 'REVIEW_CLUSTER_ACTION', desc);
+    return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId };
+  }
+
+  function confirmPendingClusterAction(expectedKind, expectedClusterId, expectedNonce) {
+    if (destroyed || busy) return { ok: false, mutated: false, code: 'BUSY' };
+    if (
+      !clusterPanelOpen
+      || !pendingClusterAction
+      || pendingClusterAction.kind !== expectedKind
+      || pendingClusterAction.clusterId !== expectedClusterId
+      || expectedNonce !== pendingClusterNonce
+    ) {
+      return { ok: false, mutated: false, code: 'CONFIRM_REQUIRED' };
+    }
+    const ws = refreshClusterWorkspaceSnapshot();
+    const stillValid = isPendingClusterActionStillValid(ws, pendingClusterAction);
+    pendingClusterAction = null;
+    pendingClusterNonce++;
+    if (!stillValid) {
+      renderClusterPanel();
+      return { ok: false, mutated: false, code: 'NOT_ELIGIBLE' };
+    }
+    if (expectedKind === 'commission') {
+      if (typeof engine.commitAssembly !== 'function') {
+        renderClusterPanel();
+        return { ok: false, mutated: false, code: 'UNSUPPORTED' };
+      }
+      return runAction(() => engine.commitAssembly({ assemblyId: expectedClusterId }), 'assembly_committed');
+    }
+    if (expectedKind === 'interconnect_enable' || expectedKind === 'interconnect_disable') {
+      if (typeof engine.setClusterConnected !== 'function') {
+        renderClusterPanel();
+        return { ok: false, mutated: false, code: 'UNSUPPORTED' };
+      }
+      const nextConnected = expectedKind === 'interconnect_enable';
+      return runAction(
+        () => engine.setClusterConnected({ clusterId: expectedClusterId, connected: nextConnected }),
+        'state'
+      );
+    }
+    renderClusterPanel();
+    return { ok: false, mutated: false, code: 'INVALID_ACTION' };
+  }
+
+  function openClusterPanel({ focusPanel = true, pendingAction = null } = {}) {
+    if (compareOpen) {
+      compareOpen = false;
+      renderComparePanel();
+    }
+    if (inspectOpen) {
+      inspectOpen = false;
+      inspectPanel.hidden = true;
+    }
+    if (contractsBoardOpen) {
+      contractsBoardOpen = false;
+      pendingClaimContractId = null;
+      pendingClaimNonce++;
+      renderContractsPanel();
+    }
+    const ws = refreshClusterWorkspaceSnapshot();
+    pendingClusterAction = (pendingAction && isPendingClusterActionStillValid(ws, pendingAction))
+      ? { kind: pendingAction.kind, clusterId: pendingAction.clusterId }
+      : null;
+    pendingClusterNonce++;
+    clusterPanelOpen = true;
+    renderClusterPanel();
+    if (focusPanel) {
+      const focusTarget = (pendingClusterAction ? clusterActions.querySelector('#trw-cluster-confirm-action') : null)
+        || clusterActions.querySelector('#trw-cluster-review-commission')
+        || clusterActions.querySelector('#trw-cluster-review-link')
+        || clusterPanel.querySelector('#trw-cluster-close');
+      focusClusterControl(focusTarget);
+    }
+  }
+
+  function closeClusterPanel({ restoreFocus = true } = {}) {
+    if (!clusterPanelOpen) return false;
+    clusterPanelOpen = false;
+    pendingClusterAction = null;
+    pendingClusterNonce++;
+    renderClusterPanel();
+    if (restoreFocus) {
+      focusClusterControl(clusterToggleBtn);
+    }
+    return true;
+  }
+
+  function renderClusterPanel() {
+    const ws = lastClusterWorkspace || refreshClusterWorkspaceSnapshot();
+    const cl = ws.cluster;
+    const tot = ws.totals;
+    const isReadyAction = !cl.commissioned && (ws.commissionControl.canCommission || ws.interconnectControl.canEnable);
+    clusterToggleBtn.textContent = `Topology (${tot.rackCount}/${tot.minRacks})`;
+    clusterToggleBtn.setAttribute('aria-expanded', String(clusterPanelOpen));
+    clusterToggleBtn.classList.toggle('is-active', clusterPanelOpen);
+    clusterToggleBtn.classList.toggle('has-ready', isReadyAction);
+    clusterPanel.hidden = !clusterPanelOpen;
+    if (!clusterPanelOpen) {
+      gamepadCtrl?.syncFocusAfterRender();
+      return;
+    }
+
+    if (pendingClusterAction && !isPendingClusterActionStillValid(ws, pendingClusterAction)) {
+      pendingClusterAction = null;
+      pendingClusterNonce++;
+    }
+
+    const stateTag = cl.commissioned ? 'COMMISSIONED' : ws.commissionControl.canCommission ? 'READY TO COMMISSION' : 'BUILDING';
+    clusterHeadingEl.textContent = `Cluster Topology · ${cl.id} [${stateTag}]`;
+    clusterSubtitleEl.textContent =
+      `Optical ToR Fabric: ${cl.connected ? 'LINKED' : 'UNLINKED'} · ${ws.gateEval.metCount}/${ws.gateEval.totalCount} cluster gates met · ` +
+      `${tot.rackCount} seated / ${ws.rackPool.readyToSeat.length} pool / ${ws.rackPool.inProgress.length} building`;
+    clusterGotoStageBtn.hidden = state?.activeStage === 'cluster_row';
+
+    clusterBody.replaceChildren();
+    clusterActions.replaceChildren();
+
+    // 1. 4-Tile Cluster Engineering Totals Strip (authoritative engine totals only)
+    const rackProg = el('progress', {
+      class: 'trw-prog',
+      max: String(Math.max(1, tot.minRacks)),
+      value: String(Math.min(tot.minRacks, tot.rackCount)),
+      'aria-label': `Seated cluster racks: ${tot.rackCount} of ${tot.minRacks} minimum`
+    });
+    const powerProg = el('progress', {
+      class: 'trw-prog',
+      max: '100',
+      value: String(Math.round(tot.powerLoadRatio * 100)),
+      'aria-label': `Cluster power utilization: ${Math.round(tot.powerLoadRatio * 100)} percent`
+    });
+    const heatProg = el('progress', {
+      class: 'trw-prog',
+      max: '100',
+      value: String(Math.round(tot.heatRatio * 100)),
+      'aria-label': `Cluster thermal utilization: ${Math.round(tot.heatRatio * 100)} percent`
+    });
+
+    clusterBody.append(el('div', { class: 'trw-score-strip', id: 'trw-cluster-totals', role: 'region', 'aria-label': 'Cluster engineering totals' },
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Rack Membership'),
+        el('strong', { class: `trw-score-val ${tot.rackCount >= tot.minRacks ? 'is-ok' : ''}` }, `${tot.rackCount} / ${tot.minRacks} min`),
+        rackProg,
+        el('span', { class: 'trw-score-sub' }, `${tot.serverCount} servers · ${tot.switchCount} sw · ${tot.pduCount} pdu`)
+      ),
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Power Draw / Supply'),
+        el('strong', { class: `trw-score-val ${tot.powerSupplyW > 0 && tot.powerDrawW <= tot.powerSupplyW ? 'is-ok' : ''}` }, tot.powerDisplay),
+        powerProg,
+        el('span', { class: 'trw-score-sub' }, tot.powerSupplyW > 0
+          ? `${Math.round(tot.powerLoadRatio * 100)}% load · +${Math.round(tot.powerHeadroomW).toLocaleString('en-US')} W margin`
+          : 'Seat powered 42U racks')
+      ),
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Heat / Cooling'),
+        el('strong', { class: `trw-score-val ${tot.coolingCapW > 0 && tot.heatW <= tot.coolingCapW ? 'is-ok' : ''}` }, tot.coolingDisplay),
+        heatProg,
+        el('span', { class: 'trw-score-sub' }, tot.coolingCapW > 0
+          ? `${tot.heatPctDisplay} ratio · +${Math.round(tot.coolingHeadroomW).toLocaleString('en-US')} W margin`
+          : 'Seat cooled 42U racks')
+      ),
+      el('div', { class: 'trw-score-tile' },
+        el('span', { class: 'trw-score-lbl' }, 'Compute & Rival Score'),
+        el('strong', { class: `trw-score-val ${cl.commissioned ? 'is-ok' : ''}` }, `${tot.computeDisplay} · ${tot.avgEfficiencyDisplay}`),
+        el('span', { class: 'trw-score-sub' }, cl.commissioned
+          ? `Rival Score: ${tot.rivalScoreDisplay} (Locked)`
+          : 'Commission cluster to lock Rival Score')
+      )
+    ));
+
+    // 2. Visual Rack-to-Cluster Topology Schematic (Optical Fabric Bus + Bay Cards)
+    const fabricBus = el('div', {
+      class: `trw-fabric-bus ${cl.connected ? 'is-linked' : 'is-unlinked'}`,
+      id: 'trw-fabric-bus'
+    },
+      el('div', { class: 'trw-fabric-title' },
+        el('span', { class: `trw-gate-pill ${cl.connected ? 'is-met' : 'is-miss'}` }, cl.connected ? 'LINKED' : 'UNLINKED'),
+        el('span', {}, `Optical ToR Fabric (${cl.id})`)
+      ),
+      el('div', { class: 'trw-fabric-specs' },
+        el('span', { class: 'trw-compat-pill' }, `${tot.switchCount} ToR Switch${tot.switchCount === 1 ? '' : 'es'}`),
+        el('span', { class: 'trw-compat-pill' }, `Catalog Ports: ${tot.catalogSwitchPortsDisplay}`),
+        el('span', { class: 'trw-compat-pill' }, `Catalog Fabric: ${tot.catalogSwitchBandwidthDisplay}`),
+        el('span', { class: 'trw-compat-pill' }, 'Per-Port Cables: Unavailable')
+      )
+    );
+
+    const baysGrid = el('div', { class: 'trw-topology-bays', id: 'trw-topology-bays' });
+    const nextReadyRack = ws.rackPool.readyToSeat.find(r => r.readyForCluster) || ws.rackPool.readyToSeat[0] || null;
+
+    for (const bay of ws.bays) {
+      const stemCls = !bay.occupied
+        ? 'trw-bay-stem is-empty'
+        : bay.rack.interconnectActive
+          ? 'trw-bay-stem is-linked'
+          : 'trw-bay-stem is-unlinked';
+
+      if (bay.occupied && bay.rack) {
+        const r = bay.rack;
+        const isSel = state?.activeStage === 'cluster_row' && selectedSlotId === bay.slotId;
+        const statusLabel = cl.commissioned
+          ? 'LOCKED ✓'
+          : r.readyForCluster
+            ? 'READY'
+            : 'NEEDS FIX';
+        const statusCls = r.readyForCluster ? 'is-met' : 'is-miss';
+
+        const cardOps = el('div', { class: 'trw-bay-ops' },
+          el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-ghost',
+            dataset: { topologySelectBay: bay.slotId },
+            'aria-label': `Focus ${bay.slotId} holding ${r.rackId} in 3D view`,
+            onClick: () => {
+              selectedSlotId = bay.slotId;
+              if (state?.activeStage !== 'cluster_row') {
+                runAction(() => engine.selectStage('cluster_row'), 'state');
+              } else {
+                setFeedback('info', 'BAY_SELECTED', `Selected ${bay.slotId} (${r.rackId} · ${r.computePts} pts).`);
+                renderAll();
+              }
+            }
+          }, 'Focus Bay'),
+          r.canInspectRack
+            ? el('button', {
+              type: 'button',
+              class: `trw-btn trw-btn-chip ${r.readyForCluster ? 'trw-btn-ghost' : 'trw-btn-accent'}`,
+              dataset: { topologyOpenRack: r.rackId },
+              'aria-label': `Open ${r.rackId} in 42U Rack stage`,
+              onClick: () => {
+                closeClusterPanel({ restoreFocus: false });
+                runAction(() => engine.selectAssembly(r.rackId), 'state');
+              }
+            }, r.readyForCluster ? `Inspect ${r.rackId}` : `Fix ${r.rackId}`)
+            : null,
+          r.canRemove
+            ? el('button', {
+              type: 'button',
+              class: 'trw-btn trw-btn-chip trw-btn-danger',
+              dataset: { topologyRemoveBay: bay.slotId },
+              'aria-label': `Remove ${r.rackId} from ${bay.slotId}`,
+              onClick: () => runAction(() => engine.removePart({ assemblyId: cl.id, slotId: bay.slotId }), 'part_removed', { slotId: bay.slotId })
+            }, 'Remove')
+            : null
+        );
+
+        baysGrid.append(el('div', { class: 'trw-bay-col' },
+          el('div', { class: stemCls, 'aria-hidden': 'true' }),
+          el('article', {
+            class: `trw-bay-card ${r.readyForCluster ? 'is-ready' : 'is-blocked'} ${isSel ? 'is-selected' : ''}`,
+            dataset: { topologyBay: bay.slotId, rackId: r.rackId }
+          },
+            el('div', { class: 'trw-bay-head' },
+              el('span', { class: 'trw-bay-id' }, bay.slotId),
+              el('span', { class: `trw-gate-pill ${statusCls}` }, statusLabel)
+            ),
+            el('h4', { class: 'trw-bay-name' }, `${r.rackId} · ${r.uUsed}/${r.uTotal}U`),
+            el('ul', { class: 'trw-bay-metrics', role: 'list' },
+              el('li', {}, `Srv ${r.serverCount}/${ws.requirements.min_servers_per_rack} · Sw ${r.switchCount}`),
+              el('li', {}, `PDU ${r.pduCount} · ${r.computePts.toLocaleString('en-US')} pts`),
+              el('li', {}, `Pwr ${Math.round(r.powerDrawW)}/${Math.round(r.powerSupplyW)} W`),
+              el('li', {}, `Heat ${Math.round(r.heatW)}/${Math.round(r.coolingCapW)} W (${r.heatRatioDisplay})`)
+            ),
+            !r.readyForCluster && r.clusterBlockers.length
+              ? el('p', { class: 'trw-bay-blocker' }, r.clusterBlockers[0])
+              : null,
+            cardOps
+          )
+        ));
+      } else {
+        const canSeatHere = Boolean(nextReadyRack && nextReadyRack.canSeat && !cl.commissioned);
+        baysGrid.append(el('div', { class: 'trw-bay-col' },
+          el('div', { class: stemCls, 'aria-hidden': 'true' }),
+          el('article', {
+            class: 'trw-bay-card is-open',
+            dataset: { topologyBay: bay.slotId }
+          },
+            el('div', { class: 'trw-bay-head' },
+              el('span', { class: 'trw-bay-id' }, bay.slotId),
+              el('span', { class: 'trw-compat-pill' }, 'OPEN')
+            ),
+            el('p', { class: 'trw-bay-empty-note' },
+              cl.commissioned
+                ? 'Cluster locked (commissioned).'
+                : canSeatHere
+                  ? `${nextReadyRack.rackId} ready in Rack Pool (${nextReadyRack.serverCount} srv · ${nextReadyRack.computePts} pts).`
+                  : 'Empty 42U bay — commission a 42U rack to seat here.'
+            ),
+            canSeatHere
+              ? el('div', { class: 'trw-bay-ops' },
+                el('button', {
+                  type: 'button',
+                  class: 'trw-btn trw-btn-chip trw-btn-accent',
+                  dataset: { topologySeatBay: bay.slotId, topologySeatRack: nextReadyRack.rackId },
+                  'aria-label': `Seat ${nextReadyRack.rackId} into ${bay.slotId}`,
+                  onClick: () => {
+                    selectedSlotId = bay.slotId;
+                    runAction(
+                      () => engine.installPart({ assemblyId: cl.id, slotId: bay.slotId, partId: nextReadyRack.rackId }),
+                      'part_installed',
+                      { slotId: bay.slotId, animateSlotId: bay.slotId }
+                    );
+                  }
+                }, `+ Seat ${nextReadyRack.rackId}`)
+              )
+              : null
+          )
+        ));
+      }
+    }
+
+    clusterBody.append(el('div', { class: 'trw-topology-wrap', id: 'trw-cluster-topology', role: 'region', 'aria-label': 'Visual rack-to-cluster topology' },
+      fabricBus,
+      baysGrid
+    ));
+
+    // 3. Actionable Fix Navigation Strip (resolves unmet requirements without auto-mutating!)
+    if (ws.fixActions.length) {
+      const fixBox = el('div', { class: 'trw-cluster-fixes', id: 'trw-cluster-fixes', role: 'region', 'aria-label': 'Actionable cluster next steps' });
+      for (const fx of ws.fixActions.slice(0, 3)) {
+        fixBox.append(el('div', { class: 'trw-cluster-fix-row' },
+          el('span', {}, fx.detail),
+          el('button', {
+            type: 'button',
+            class: `trw-btn trw-btn-chip ${fx.tone === 'ok' ? 'trw-btn-primary' : fx.tone === 'warn' ? 'trw-btn-accent' : 'trw-btn-ghost'}`,
+            dataset: { clusterFixId: fx.id },
+            onClick: () => {
+              const act = fx.action;
+              if (!act) return;
+              if (act.type === 'select_assembly') {
+                closeClusterPanel({ restoreFocus: false });
+                runAction(() => engine.selectAssembly(act.assemblyId), 'state');
+              } else if (act.type === 'install_rack') {
+                selectedSlotId = act.slotId;
+                runAction(
+                  () => engine.installPart({ assemblyId: act.assemblyId, slotId: act.slotId, partId: act.partId }),
+                  'part_installed',
+                  { slotId: act.slotId, animateSlotId: act.slotId }
+                );
+              } else if (act.type === 'open_challenges') {
+                openChallengeBoard(act.contractId, { focusPanel: true });
+              }
+            }
+          }, fx.label)
+        ));
+      }
+      clusterBody.append(fixBox);
+    }
+
+    // 4. Authoritative 8-Gate Cluster Commission Readiness Table (responsive @container stacked)
+    const gatesTable = el('table', {
+      class: 'trw-compare-table trw-contract-gates-table trw-cluster-gates-table',
+      id: 'trw-cluster-gates-table',
+      style: '--col-2:"Requirement";--col-3:"Live Metric";--col-4:"Margin / Blocker";--col-5:"Status"'
+    },
+      el('caption', { id: 'trw-cluster-gates-caption', class: 'trw-sr-only' }, `Authoritative cluster readiness gates for ${cl.id}`),
+      el('thead', {},
+        el('tr', {},
+          el('th', { scope: 'col' }, `Cluster Gate (${ws.gateEval.metCount}/${ws.gateEval.totalCount})`),
+          el('th', { scope: 'col' }, 'Requirement'),
+          el('th', { scope: 'col' }, 'Live Metric'),
+          el('th', { scope: 'col' }, 'Margin / Blocker'),
+          el('th', { scope: 'col' }, 'Status')
+        )
+      ),
+      el('tbody', {},
+        ws.gateEval.gates.map(g => el('tr', { dataset: { clusterGateKey: g.key } },
+          el('th', { scope: 'row' }, g.label),
+          el('td', {}, g.requirementText),
+          el('td', {}, g.actualText),
+          el('td', { class: g.met ? 'trw-delta-pos' : 'trw-delta-neg' }, g.marginText),
+          el('td', {}, el('span', { class: `trw-gate-pill ${g.met ? 'is-met' : 'is-miss'}` }, g.met ? 'PASS' : 'FAIL'))
+        ))
+      )
+    );
+    clusterBody.append(el('div', {
+      class: 'trw-table-wrap trw-cluster-gates-wrap',
+      tabindex: '0',
+      role: 'region',
+      'aria-labelledby': 'trw-cluster-gates-caption'
+    }, gatesTable));
+
+    // 5. Rack Pool & Building Racks Table (when any unclustered racks exist)
+    const poolRows = [
+      ...ws.rackPool.readyToSeat.map(r => ({ ...r, poolState: r.readyForCluster ? 'Ready in Pool' : 'Commissioned (Needs 2nd Server)' })),
+      ...ws.rackPool.inProgress.map(r => ({ ...r, poolState: 'Building (Uncommissioned)' }))
+    ];
+    if (poolRows.length) {
+      const poolTable = el('table', {
+        class: 'trw-compare-table trw-contract-racks-table trw-cluster-pool-table',
+        id: 'trw-cluster-pool-table',
+        style: '--col-2:"State";--col-3:"Hardware";--col-4:"Power / Heat";--col-5:"Action"'
+      },
+        el('caption', { id: 'trw-cluster-pool-caption', class: 'trw-sr-only' }, 'Unclustered racks in Rack Pool and in-progress builds'),
+        el('thead', {},
+          el('tr', {},
+            el('th', { scope: 'col' }, 'Rack'),
+            el('th', { scope: 'col' }, 'State'),
+            el('th', { scope: 'col' }, 'Hardware'),
+            el('th', { scope: 'col' }, 'Power / Heat'),
+            el('th', { scope: 'col' }, 'Action')
+          )
+        ),
+        el('tbody', {},
+          poolRows.map(r => el('tr', {},
+            el('th', { scope: 'row' }, r.rackId),
+            el('td', {}, r.poolState),
+            el('td', {}, `${r.serverCount} srv · ${r.switchCount} sw · ${r.pduCount} pdu · ${r.computePts} pts`),
+            el('td', {}, `${Math.round(r.powerDrawW)}/${Math.round(r.powerSupplyW)} W · ${r.heatRatioDisplay}`),
+            el('td', {},
+              el('div', { class: 'trw-bay-ops' },
+                r.canSeat && r.targetBayId
+                  ? el('button', {
+                    type: 'button',
+                    class: 'trw-btn trw-btn-chip trw-btn-accent',
+                    dataset: { poolSeatRack: r.rackId },
+                    'aria-label': `Seat ${r.rackId} into ${r.targetBayId}`,
+                    onClick: () => {
+                      selectedSlotId = r.targetBayId;
+                      runAction(
+                        () => engine.installPart({ assemblyId: cl.id, slotId: r.targetBayId, partId: r.rackId }),
+                        'part_installed',
+                        { slotId: r.targetBayId, animateSlotId: r.targetBayId }
+                      );
+                    }
+                  }, `Seat → ${r.targetBayId}`)
+                  : null,
+                r.canInspectRack
+                  ? el('button', {
+                    type: 'button',
+                    class: 'trw-btn trw-btn-chip trw-btn-ghost',
+                    dataset: { poolOpenRack: r.rackId },
+                    'aria-label': `Open ${r.rackId} in 42U Rack stage`,
+                    onClick: () => {
+                      closeClusterPanel({ restoreFocus: false });
+                      runAction(() => engine.selectAssembly(r.rackId), 'state');
+                    }
+                  }, `Open ${r.rackId}`)
+                  : null
+              )
+            )
+          ))
+        )
+      );
+      clusterBody.append(el('div', { class: 'trw-contract-racks-box' },
+        el('h4', { class: 'trw-sub-title' }, `Rack Pool & In-Progress Racks (${poolRows.length})`),
+        el('div', {
+          class: 'trw-table-wrap trw-cluster-pool-wrap',
+          tabindex: '0',
+          role: 'region',
+          'aria-labelledby': 'trw-cluster-pool-caption'
+        }, poolTable)
+      ));
+    }
+
+    // 6. Native <details> Disclosure: Unavailable Engine Telemetry & Authoritative Scope
+    clusterBody.append(el('details', { class: 'trw-contract-more trw-cluster-more' },
+      el('summary', {}, `Engine Scope & Unavailable Telemetry (${ws.unavailableFields.length} fields)`),
+      el('div', { class: 'trw-contract-more-body' },
+        el('ul', { class: 'trw-unavail-list', role: 'list' },
+          ws.unavailableFields.map(f => el('li', {},
+            el('strong', {}, `${f.label}: `),
+            el('span', { class: 'trw-unavail' }, `${f.value}`),
+            ` — ${f.detail}`
+          ))
+        ),
+        el('p', { class: 'trw-inspect-note' }, ws.dataSourceNote),
+        el('p', { class: 'trw-inspect-note' }, ws.engineLimitsNote)
+      )
+    ));
+
+    // 7. Pinned Action Footer: Explicit Two-Step Review -> Confirm / Cancel for Interconnect & Commission!
+    if (pendingClusterAction) {
+      const armedNonce = pendingClusterNonce;
+      const actKind = pendingClusterAction.kind;
+      const actClusterId = pendingClusterAction.clusterId;
+      const promptText = actKind === 'commission'
+        ? `Confirm permanently commissioning ${actClusterId} (${ws.commissionControl.summaryText})? Locks cluster & member racks.`
+        : actKind === 'interconnect_enable'
+          ? `Confirm enabling optical ToR interconnect on ${actClusterId} across ${tot.rackCount} racks (${tot.switchCount} ToR switches)?`
+          : `Confirm disabling optical ToR interconnect on ${actClusterId}? Commissioning requires optical interconnect.`;
+      const confirmLabel = actKind === 'commission'
+        ? `Confirm & Commission ${actClusterId}`
+        : actKind === 'interconnect_enable'
+          ? `Confirm Enable Interconnect · ${actClusterId}`
+          : `Confirm Disable Interconnect · ${actClusterId}`;
+
+      clusterActions.append(
+        el('span', { class: 'trw-confirm-prompt', id: 'trw-cluster-confirm-prompt' }, promptText),
+        el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-primary',
+          id: 'trw-cluster-confirm-action',
+          dataset: { confirmClusterAction: actKind, confirmClusterId: actClusterId },
+          onKeydown: e => {
+            if (e.repeat) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          },
+          onClick: () => confirmPendingClusterAction(actKind, actClusterId, armedNonce)
+        }, confirmLabel),
+        el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost',
+          id: 'trw-cluster-cancel-action',
+          onClick: () => cancelPendingClusterAction({
+            restoreFocus: true,
+            reasonMessage: `Canceled ${actClusterId} review — no cluster link or commission state changed.`
+          })
+        }, 'Cancel')
+      );
+    } else {
+      // Interconnect button
+      const ic = ws.interconnectControl;
+      if (ic.mode === 'ready_enable') {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-accent',
+          id: 'trw-cluster-review-link',
+          dataset: { reviewClusterLink: 'enable' },
+          onClick: () => requestClusterActionReview('interconnect_enable', cl.id, { focusPanel: true })
+        }, 'Review & Enable Interconnect'));
+      } else if (ic.mode === 'ready_disable') {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost',
+          id: 'trw-cluster-review-link',
+          dataset: { reviewClusterLink: 'disable' },
+          onClick: () => requestClusterActionReview('interconnect_disable', cl.id, { focusPanel: true })
+        }, 'Review & Unlink Interconnect'));
+      } else if (ic.mode === 'blocked_verify') {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-danger',
+          id: 'trw-cluster-verify-link',
+          onClick: () => {
+            const fresh = refreshClusterWorkspaceSnapshot();
+            if (fresh.interconnectControl.canEnable) {
+              requestClusterActionReview('interconnect_enable', cl.id, { focusPanel: true });
+              return;
+            }
+            runAction(() => engine.setClusterConnected({ clusterId: cl.id, connected: true }), 'state');
+          }
+        }, `Verify Interconnect (${ic.blockReason || 'UNMET'})`));
+      } else {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost',
+          id: 'trw-cluster-link-disabled',
+          disabled: true
+        }, ic.mode === 'locked_commissioned'
+          ? 'Optical Interconnect Locked ✓'
+          : ic.mode === 'unavailable'
+            ? 'Interconnect Read-Only'
+            : 'Seat Racks to Enable Interconnect'));
+      }
+
+      // Commission button
+      const cc = ws.commissionControl;
+      if (cc.mode === 'ready_review') {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-primary',
+          id: 'trw-cluster-review-commission',
+          dataset: { reviewClusterCommission: cl.id },
+          onClick: () => requestClusterActionReview('commission', cl.id, { focusPanel: true })
+        }, `Review & Commission · ${cl.id}`));
+      } else if (cc.mode === 'blocked_verify') {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-danger',
+          id: 'trw-cluster-verify-commission',
+          onClick: () => {
+            const fresh = refreshClusterWorkspaceSnapshot();
+            if (fresh.commissionControl.canCommission) {
+              requestClusterActionReview('commission', cl.id, { focusPanel: true });
+              return;
+            }
+            runAction(() => engine.commitAssembly({ assemblyId: cl.id }), 'assembly_committed');
+          }
+        }, `Verify Commission via Engine (${cc.blockReason || 'UNMET'})`));
+      } else if (cc.mode === 'completed') {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost',
+          id: 'trw-cluster-commission-disabled',
+          disabled: true
+        }, `Commissioned · Rival Score ${tot.rivalScoreDisplay} ✓`));
+      } else {
+        clusterActions.append(el('button', {
+          type: 'button',
+          class: 'trw-btn trw-btn-chip trw-btn-ghost',
+          id: 'trw-cluster-commission-disabled',
+          disabled: true
+        }, cc.mode === 'unavailable' ? 'Commission Read-Only' : `Commission Locked (${cc.blockReason || 'NO_CLUSTER'})`));
+      }
+
+      clusterActions.append(el('button', {
+        type: 'button',
+        class: 'trw-btn trw-btn-chip trw-btn-ghost',
+        id: 'trw-cluster-footer-close',
+        onClick: () => closeClusterPanel()
+      }, 'Close'));
+    }
+
+    gamepadCtrl?.syncFocusAfterRender();
+  }
+
   function renderLeftPane() {
     leftList.replaceChildren();
     const assembly = getActiveAssembly();
@@ -3159,6 +3924,13 @@ export function mount(container, options = {}) {
     }
   }
 
+  function isClusterAssemblyId(assemblyId) {
+    if (!assemblyId) return false;
+    const asm = (state?.assemblies || []).find(a => a && a.id === assemblyId);
+    if (asm) return asm.kind === 'cluster_row';
+    return Boolean((state?.fleet?.clusters || []).some(c => c && c.id === assemblyId));
+  }
+
   function executeGuidedAction(action) {
     if (!action || destroyed) return null;
     if (action.type === 'procure') {
@@ -3173,6 +3945,12 @@ export function mount(container, options = {}) {
       );
     }
     if (action.type === 'commit') {
+      // Cluster commissioning permanently locks the cluster and its member racks:
+      // every cluster commit path (including mission-bar CTA and Gamepad Y shortcut)
+      // MUST route through the explicit two-step Cluster Topology review confirmation.
+      if (isClusterAssemblyId(action.assemblyId)) {
+        return requestClusterActionReview('commission', action.assemblyId, { focusPanel: true });
+      }
       return runAction(() => engine.commitAssembly({ assemblyId: action.assemblyId }), 'assembly_committed');
     }
     if (action.type === 'select_stage') {
@@ -3245,7 +4023,9 @@ export function mount(container, options = {}) {
       nextStepBtn.hidden = false;
       nextStepBtn.textContent = ns.action?.type === 'accept_contract'
         ? `Review & Claim ${ns.action.contractId}`
-        : ns.ctaLabel;
+        : ns.action?.type === 'commit' && isClusterAssemblyId(ns.action.assemblyId)
+          ? 'Review & Commission'
+          : ns.ctaLabel;
       nextStepBtn.disabled = !ns.action;
     } else {
       nextStepBtn.hidden = true;
@@ -3280,6 +4060,14 @@ export function mount(container, options = {}) {
       contractsPanel.hidden = true;
       contractsToggleBtn.setAttribute('aria-expanded', 'false');
       contractsToggleBtn.classList.remove('is-active');
+    }
+    if (compareOpen && clusterPanelOpen) {
+      clusterPanelOpen = false;
+      pendingClusterAction = null;
+      pendingClusterNonce++;
+      clusterPanel.hidden = true;
+      clusterToggleBtn.setAttribute('aria-expanded', 'false');
+      clusterToggleBtn.classList.remove('is-active');
     }
     compareToggleBtn.setAttribute('aria-expanded', String(compareOpen));
     compareToggleBtn.classList.toggle('is-active', compareOpen);
@@ -3576,7 +4364,9 @@ export function mount(container, options = {}) {
     }
 
     commitBtn.disabled = !assembly.canCommit;
-    commitBtn.textContent = assembly.commitLabel || 'Commit Assembly';
+    commitBtn.textContent = (assembly.kind === 'cluster_row' && assembly.canCommit)
+      ? `Review & Commission ${assembly.id}`
+      : (assembly.commitLabel || 'Commit Assembly');
   }
 
   let gamepadCtrl = null;
@@ -3606,6 +4396,7 @@ export function mount(container, options = {}) {
     }
     lastProgression = buildProgressionDashboard(state, assembly);
     refreshChallengeBoardSnapshot();
+    refreshClusterWorkspaceSnapshot();
     renderHeader();
     renderMissionBar(lastProgression);
     renderComparePanel();
@@ -3613,6 +4404,7 @@ export function mount(container, options = {}) {
     renderLeftPane();
     if (inspectOpen) renderInspectPanel();
     if (contractsBoardOpen) renderContractsPanel();
+    renderClusterPanel();
     renderChecklist(lastProgression);
     renderRightPane();
     const pickedPart = (state?.inventory || []).find(i => i.partId === selectedPartId) || null;
@@ -3631,8 +4423,14 @@ export function mount(container, options = {}) {
     else state = engine.getState();
     if (ev?.type === 'action_rejected') {
       setFeedback('err', ev.payload?.code || 'REJECTED', ev.payload?.message || 'Rejected by engine.');
-    } else if (ev?.payload?.message) {
-      setFeedback('ok', (ev.type || 'EVENT').toUpperCase(), ev.payload.message);
+    } else {
+      if (pendingClusterAction) {
+        pendingClusterAction = null;
+        pendingClusterNonce++;
+      }
+      if (ev?.payload?.message) {
+        setFeedback('ok', (ev.type || 'EVENT').toUpperCase(), ev.payload.message);
+      }
     }
     viewport.triggerEvent(ev);
     renderAll({ animateSlotId: ev?.type === 'part_installed' ? ev.payload?.slotId || null : null });
@@ -3649,6 +4447,18 @@ export function mount(container, options = {}) {
     }
     if (contractsBoardOpen) {
       closeChallengeBoard({ restoreFocus: true });
+      return true;
+    }
+    if (clusterPanelOpen && pendingClusterAction) {
+      const cid = pendingClusterAction.clusterId;
+      cancelPendingClusterAction({
+        restoreFocus: true,
+        reasonMessage: `Canceled ${cid} review — no cluster link or commission state changed.`
+      });
+      return true;
+    }
+    if (clusterPanelOpen) {
+      closeClusterPanel({ restoreFocus: true });
       return true;
     }
     if (inspectOpen) {
@@ -3719,19 +4529,21 @@ export function mount(container, options = {}) {
     onHintsChange: renderGamepadHints,
     onConnectionChange({ connected, family }) {
       if (destroyed) return;
-      const canceledPending = cancelPendingContractClaim({ restoreFocus: false, rerender: true });
+      const canceledClaim = cancelPendingContractClaim({ restoreFocus: false, rerender: true });
+      const canceledCluster = cancelPendingClusterAction({ restoreFocus: false, rerender: true });
+      const canceledPending = canceledClaim || canceledCluster;
       if (connected) {
         setFeedback('info', 'GAMEPAD_READY', canceledPending
-          ? `${family === 'ps' ? 'PlayStation' : 'Standard'} controller connected — pending contract claim canceled safely; review again to confirm.`
+          ? `${family === 'ps' ? 'PlayStation' : 'Standard'} controller connected — pending confirmation canceled safely; review again to confirm.`
           : `${family === 'ps' ? 'PlayStation' : 'Standard'} controller active — use D-Pad to move, Confirm to act, Back to close.`);
       } else {
         setFeedback('info', 'GAMEPAD_DISCONNECTED', canceledPending
-          ? 'Controller disconnected — pending contract claim canceled safely; mouse, touch, and keyboard remain active.'
+          ? 'Controller disconnected — pending confirmation canceled safely; mouse, touch, and keyboard remain active.'
           : 'Controller disconnected — mouse, touch, and keyboard remain active.');
       }
     },
     getUiState: () => ({
-      compareOpen: compareOpen || inspectOpen || contractsBoardOpen,
+      compareOpen: compareOpen || inspectOpen || contractsBoardOpen || clusterPanelOpen,
       hasPickedPart: Boolean(selectedPartId),
       hasNextStep: Boolean(!nextStepBtn.hidden && !nextStepBtn.disabled && lastProgression?.nextStep?.action),
       canCutaway: !shellToggleBtn.hidden
@@ -3763,6 +4575,11 @@ export function mount(container, options = {}) {
       filteredCount: lastFilteredContractsCount,
       filter: { tier: contractFilterTier, status: contractFilterStatus, query: searchQuery },
       board: lastChallengeBoard
+    }),
+    getClusterWorkspace: () => ({
+      open: clusterPanelOpen,
+      pendingAction: pendingClusterAction ? { ...pendingClusterAction } : null,
+      workspace: lastClusterWorkspace
     }),
     getGamepadState: () => gamepadCtrl?.getState() || null,
     pollGamepadNow: dt => gamepadCtrl?.pollOnce(dt),

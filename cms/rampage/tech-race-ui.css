@@ -1446,16 +1446,259 @@
   font-weight:750;
   color:#ffe394;
 }
+/* GAME-TECH-RACE-010 — Cluster Row Topology, Readiness & Connectivity Workspace */
+.trw-cluster-toggle.is-active{
+  border-color:var(--trw-cyan);
+  background:#0b3f5e;
+  color:#ffffff;
+}
+.trw-cluster-toggle.has-ready{
+  border-color:#29b58e;
+  background:#08382c;
+  color:#8affd7;
+}
+.trw-cluster-panel{
+  max-height:min(460px, 84%);
+  overflow:hidden;
+}
+.trw-cluster-body{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding-right:2px;
+}
+.trw-cluster-body > *{
+  flex:0 0 auto;
+}
+.trw-topology-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  border:1px solid #17405f;
+  border-radius:8px;
+  background:#041323;
+  padding:7px 8px;
+  container-type:inline-size;
+}
+.trw-fabric-bus{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 8px;
+  padding:6px 9px;
+  border-radius:7px;
+  border:1px solid #225478;
+  background:#07223a;
+  font-size:11px;
+}
+.trw-fabric-bus.is-linked{
+  border-color:#28b891;
+  background:linear-gradient(90deg, rgba(8,56,44,.95), rgba(8,46,66,.95));
+  box-shadow:0 0 0 1px rgba(77,245,200,.18) inset;
+}
+.trw-fabric-bus.is-unlinked{
+  border-color:#9e7420;
+  background:rgba(46,32,8,.85);
+}
+.trw-fabric-title{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  font-weight:750;
+  color:#eefaff;
+}
+.trw-fabric-specs{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  font-size:10px;
+  color:#a8d4ee;
+  font-variant-numeric:tabular-nums;
+}
+.trw-topology-bays{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(175px, 1fr));
+  gap:7px;
+  margin-top:0;
+}
+.trw-bay-col{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-width:0;
+}
+.trw-bay-stem{
+  height:14px;
+  width:2px;
+  margin:0 auto;
+  background:#1c4768;
+}
+.trw-bay-stem.is-linked{
+  width:3px;
+  background:linear-gradient(180deg, #4df5c8, #38e0ff);
+  box-shadow:0 0 8px rgba(56,224,255,.55);
+}
+.trw-bay-stem.is-unlinked{
+  width:0;
+  border-left:2px dashed #c79a38;
+  background:transparent;
+}
+.trw-bay-stem.is-empty{
+  width:0;
+  border-left:1px dotted #244f70;
+  background:transparent;
+}
+.trw-bay-card{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:7px 8px;
+  border-radius:7px;
+  border:1px solid #1a4768;
+  background:#061b30;
+  min-width:0;
+  container-type:inline-size;
+}
+.trw-bay-card.is-selected{
+  border-color:var(--trw-cyan);
+  box-shadow:0 0 0 1px rgba(56,224,255,.35) inset;
+}
+.trw-bay-card.is-ready{border-color:#268a73}
+.trw-bay-card.is-blocked{border-color:#b38324}
+.trw-bay-card.is-open{
+  border-style:dashed;
+  border-color:#1e4a6b;
+  background:#041425;
+}
+.trw-bay-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  min-width:0;
+}
+.trw-bay-id{
+  font-size:10px;
+  font-weight:800;
+  color:#89d6fb;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.trw-bay-name{
+  margin:0;
+  font-size:11.5px;
+  font-weight:750;
+  color:#eefaff;
+  overflow-wrap:anywhere;
+}
+.trw-bay-metrics{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:3px 6px;
+  font-size:10px;
+  color:#b6ddf4;
+  font-variant-numeric:tabular-nums;
+}
+.trw-bay-blocker{
+  margin:0;
+  padding:3px 6px;
+  border-radius:5px;
+  background:#362508;
+  border:1px solid #a67c22;
+  color:#ffe39a;
+  font-size:10px;
+  font-weight:650;
+}
+.trw-bay-empty-note{
+  margin:0;
+  font-size:10.5px;
+  color:#82acc9;
+}
+.trw-bay-ops{
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  padding-top:3px;
+}
+.trw-bay-ops .trw-btn{
+  padding:3px 7px;
+  font-size:10px;
+  min-height:26px;
+}
+.trw-cluster-fixes{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:6px 8px;
+  border-radius:7px;
+  border:1px solid #1e5478;
+  background:#061d34;
+}
+.trw-cluster-fix-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:10.5px;
+  color:#c8e8fa;
+}
+.trw-cluster-gates-wrap{
+  max-block-size:190px;
+}
+.trw-cluster-pool-wrap{
+  max-block-size:145px;
+}
+.trw-cluster-gates-table th,.trw-cluster-gates-table td,
+.trw-cluster-pool-table th,.trw-cluster-pool-table td{
+  white-space:normal;
+}
+.trw-unavail-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:4px 8px;
+  font-size:10px;
+}
+.trw-unavail-list li{
+  padding:4px 6px;
+  border-radius:5px;
+  background:#06192c;
+  border:1px solid #143752;
+  color:#99bfd9;
+}
+.trw-unavail-list strong{
+  color:#d9f1ff;
+}
+@container (width < 520px){
+  .trw-topology-bays{grid-template-columns:1fr}
+  .trw-bay-stem{height:8px}
+}
 @media (max-width: 1080px){
   .trw-canvas-wrap{flex:0 0 auto}
   .trw-inspect-grid,.trw-score-strip,.trw-tier-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trw-inspect-panel,.trw-contracts-panel{position:static;max-height:none;overflow:visible;box-shadow:none;backdrop-filter:none}
-  .trw-contracts-body{overflow:visible;padding-right:0}
-  .trw-inspect-table-wrap,.trw-contract-table-wrap,.trw-contract-racks-wrap{max-block-size:none}
+  .trw-unavail-list{grid-template-columns:1fr}
+  .trw-inspect-panel,.trw-contracts-panel,.trw-cluster-panel{position:static;max-height:none;overflow:visible;box-shadow:none;backdrop-filter:none}
+  .trw-contracts-body,.trw-cluster-body{overflow:visible;padding-right:0}
+  .trw-inspect-table-wrap,.trw-contract-table-wrap,.trw-contract-racks-wrap,.trw-cluster-gates-wrap,.trw-cluster-pool-wrap{max-block-size:none}
   .trw-inspect-select{max-width:100%;width:100%}
 }
 @media (max-width: 640px), (pointer: coarse){
-  .trw-filter-select,.trw-filter-chip,.trw-filter-reset,.trw-inspect-select,.trw-contracts-toggle{min-height:44px}
+  .trw-filter-select,.trw-filter-chip,.trw-filter-reset,.trw-inspect-select,.trw-contracts-toggle,.trw-cluster-toggle{min-height:44px}
+  .trw-bay-ops .trw-btn{min-height:36px;padding:5px 9px}
   .trw-contract-more summary{padding:8px 0}
 }
 @media (prefers-reduced-motion: reduce){

@@ -620,6 +620,7 @@ function explode(x,y,z,r,by="me",soft=false){ // soft: the dozer shrugs off cars
   duringEnemy=!mine;near(x,z,r,(c,i)=>{const dx=c.x-x,dy=c.y-y,dz=c.z-z,d=Math.hypot(Math.max(0,Math.abs(dx)-c.hx),Math.max(0,Math.abs(dy)-c.hy),Math.max(0,Math.abs(dz)-c.hz));if(d<r*.72){const k=(1-d/r)*r*1.5/(Math.hypot(dx,dy,dz)||1);breakChunk(i,dx*k,Math.abs(dy)*k*.7+3,dz*k,mine)}});duringEnemy=false;
   for(const p of props)if(Math.hypot(p.x-x,p.z-z)<r)hitProp(p,p.x-x,p.z-z,9);
   for(const c of cars){const d=Math.hypot(c.x-x,c.z-z);if(d<r&&d>.01)hitCar(c,(c.x-x)/d,(c.z-z)/d,12*(1-d/r)+4,true,by)}
+  visitorHazard(x,z,r);
   for(const p of folk){const d=Math.hypot(p.x-x,p.z-z);if(d<r*1.1)bonk(p,(p.x-x)/(d||1),(p.z-z)/(d||1),9)}
   for(const f of foes)if(f.on){const d=Math.max(0,Math.hypot(f.x-x,f.y+1-y,f.z-z)-(f.type==="tank"?1.8:0));if(d<r*1.05&&mine)BLOW.push=8,BLOW.cut=1,hurtFoe(f,150*(geared?driving?1+(gear.state.level-1)*.021:guns[8].boost:1)*(1-d/(r*1.25)),(f.x-x)/(d||1),(f.z-z)/(d||1),null,true)}
   if(mode==="camp")camp.blast(x,z,r);dolls.blast(x,y,z,r,r*2.4);for(const g of gibs){const p=g.g.position,d=Math.hypot(p.x-x,p.y-y,p.z-z);if(d<r&&d>.01){const k=(1-d/r)*r*1.8/d;g.v.set(g.v.x+(p.x-x)*k,g.v.y+4,g.v.z+(p.z-z)*k);g.w=9;p.y=Math.max(p.y,.16)}}arms.blast(x,y,z,r);if(r>3.2)whiteout(x,y,z,r);
@@ -707,14 +708,33 @@ function local(p,x,z){const s=Math.sin(p.ry),c=Math.cos(p.ry);p.x+=(c*x+s*z)*p.s
 function calm(p){[p.x,p.z]=p.home;p.st="idle";p.y=p.rx=p.rz=p.sp=p.lean=0;p.t=R(4);p.wait=R(.5,6);p.gait=R(1);p.it=R(1);p.runK=0;p.beat=R(.85,1.15);p.pace=R(1.12,1.5);p.ry=p.pro?R(-.25,.25):R(6.28);p.clip="";change(p,p.pro?"protest":"move");p.mix=1}
 folk.forEach(calm);
 function bonk(p,dx,dz,f){if(p.st==="air")return;const low=p.st==="down";if(!low&&p.hip)local(p,p.hip.x,p.hip.z);p.y=low?.35:p.hh||.92;p.st="air";p.vx=dx*f+R(-1,1);p.vz=dz*f+R(-1,1);p.vy=R(5,8);p.w=R(5,9)*pick([-1,1]);p.wr=R(-4,4);p.t=0;p.sp=0;change(p,"air",.12);label(pick(["BONK!","BOING!","WHOOPS!","OOF!"]),p.x,2.4,p.z,"pop");heat(4);stats.bonk++;sound("bonk",p.x,p.z);for(let i=0;i<8;i++)puff(p.x,1.4,p.z,R(-3,3),R(1,4),R(-3,3),.22,0,.7,0xffe14d,1,1,6)}
+// Visual only. Scrub the authored GetUp pose backwards into a fall, then recover
+// in place. No displacement, collision response, points, or changes to saves.
+function visitorHazard(x,z,r){
+  for(const p of visitors)if(p.drawn&&!p.reaction&&!p.rest&&(p.x-x)**2+(p.z-z)**2<r*r){
+    p.st="down";p.sp=0;p.reaction=.001;p.age=0;change(p,"up",.14);
+  }
+}
+function endReaction(p){
+  p.st="idle";p.reaction=0;p.rest=1.5;change(p,p.pro?"protest":"move",.24);
+}
 function stepVisitors(dt,T){
   const me=who();
+  if(driving&&Math.abs(me.v)>1.6)visitorHazard(me.x,me.z,2);
   for(const p of visitors){
     if(!p.pose)continue;
     p.age+=dt;
     const dist=(p.x-me.x)**2+(p.z-me.z)**2;
-    if(p.drawn&&p.age<(dist>1600?.15:smallCrowd?.05:.033))continue;
+    if(!p.reaction&&p.drawn&&p.age<(dist>1600?.15:smallCrowd?.05:.033))continue;
     const elapsed=Math.min(.18,p.age);p.age=0;p.drawn=true;
+    if(p.rest)p.rest=Math.max(0,p.rest-elapsed);
+    if(p.reaction){
+      const t=p.reaction+=elapsed,d=crowd[p.role].clips.GetUp.dur;
+      p.ct=(t<.55?d*(1-sm(t/.55)):Math.max(0,t-.85))-elapsed;
+      if(t>=.85+d)endReaction(p);
+      posePerson(p,elapsed);crowd[p.role].tex.needsUpdate=true;
+      continue;
+    }
     const u=T*.86+p.ph,[x,z]=p.home;
     let heading=p.site?.55:(x>8&&x<35?(z>0?3.55:-.65):-Math.sign(x)*1.55);
     if(p.walk){
@@ -830,6 +850,7 @@ function run_over(c,v){const me=who(),d=Math.hypot(me.x-c.x,me.z-c.z);if(v>4&&!d
       }
     }
   }
+  if(v>4)visitorHazard(c.x,c.z,2);
   if(v>4)for(const p of folk)if(p.st!=="air"&&Math.abs(p.x-c.x)<2&&Math.hypot(p.x-c.x,p.z-c.z)<2)bonk(p,Math.sin(c.ry),Math.cos(c.ry),7)}
 // Raiders come by road. One rides on top and shoots on the way; the rest jump out when it stops.
 function convoy(q,load){const v=q.v,c=rideCars.find(c=>!c.ride&&c.y<-1&&c.body===v.rides[0])||rideCars.find(c=>!c.ride&&c.y<-1);if(!c)return false;const[gx,gz]=v.gate,tx=pick([-44,0,44]);Object.assign(c,{x:v.x+R(-3,3),z:v.z-22,y:0,ry:Math.PI,dead:0,burn:0,crush:1,roll:0,pitch:0,vx:0,vz:0,vy:0});paintCar(c,c.color);c.ride={load:[...load],path:[[v.x,gz],[tx,gz],[tx+R(-2,2),R(-31,-24)]],i:0,v:0,hp:110*threat,from:q,t:0,out:0};top_gun(c);return true}
@@ -1283,6 +1304,7 @@ document.addEventListener("pointerlockchange",()=>{if(run&&!TOUCH&&wasLocked&&do
 function reset(m=mode){
   doors.shut();  for(let i=0;i<C.length;i++){const c=C[i];if(!c.alive){c.alive=true;place(i)}c.hp=c.hp0}statics.instanceMatrix.needsUpdate=true;for(const s of S){s.gone=s.dirty=0;s.down=false}
   falls.length=0;rubble.clear();vehicles?.begin(m==="free"||m==="camp");di=0;dec.count=0;tn=0;treads.count=0;springs.length=0;rockets.length=0;for(const p of props){p.down=p.rx=p.rz=p.y=0;p.ry=p.yaw;p.smash=0;[p.x,p.z]=p.home;setProp(p)}
+  for(const p of visitors){if(p.reaction){endReaction(p);p.mix=1}p.rest=0}
   resetCars();for(const p of folk){p.home=[...p.home0];calm(p)}for(const f of foes){f.on=f.node.visible=false;f.burn=0;if(f.beam)f.beam.visible=false}dolls.clear();arms.clear();remains.clear();for(const g of gibs){scene.remove(g.g);g.own?.dispose()}gibs.length=0;loot.clear();streak=streakT=windT=0;toastEl.replaceChildren();labs.forEach(l=>l.e.remove());labs.length=0;
 }
 function start(m){

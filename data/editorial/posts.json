@@ -2560,5 +2560,541 @@
       }
     ],
     "eventDate": "2026-12-28"
+  },
+  {
+    "slug": "blog-uk-draft-national-policy-statement-data-centres",
+    "headline": "UK publishes a draft national policy statement for data centres",
+    "subtitle": "A 100 MW indicative threshold, five covenant tests, and a consultation open until 8 January 2027",
+    "seoTitle": "UK Draft National Policy Statement for Data Centres | ODC Matrix",
+    "deck": "On 28 October 2026 the Department for Business, Innovation, Science and Trade published a draft planning framework for data centres that seek consent as nationally significant infrastructure in England.",
+    "excerpt": "The draft statement sets the tests ministers would use for large data centre applications in England. It is a consultation draft, not a designated policy.",
+    "category": "Policy & community",
+    "tags": [
+      "United Kingdom",
+      "planning",
+      "NSIP",
+      "data centres"
+    ],
+    "eventDate": "2026-10-28",
+    "caption": "Whitehall in London, where the Secretary of State would decide nationally significant data centre applications under the proposed route. Photo: Tbmurray · CC BY 3.0 · [Image licence](https://creativecommons.org/licenses/by/3.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whitehall_2012.JPG) · WebP conversion and resizing.",
+    "slides": [
+      [
+        "/static/media/blog/uk-draft-national-policy-statement-data-centres/fig-2.webp",
+        "Cover",
+        "Whitehall in London",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres",
+        "label": "GOV.UK · Draft National Policy Statement for Data Centres consultation, 28 October 2026",
+        "short": "GOV.UK consultation"
+      },
+      {
+        "url": "https://www.gov.uk/government/publications/draft-national-policy-statement-for-data-centres",
+        "label": "GOV.UK · Draft National Policy Statement for Data Centres",
+        "short": "GOV.UK publication"
+      },
+      {
+        "url": "https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf",
+        "label": "Department for Business, Innovation, Science and Trade · Draft NPS PDF, October 2026",
+        "short": "Draft NPS"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-united-kingdom.html",
+        "label": "ODC Matrix · Data centers in the United Kingdom",
+        "short": "UK catalog"
+      }
+    ],
+    "lead": [
+      "The UK government published a draft National Policy Statement for Data Centres on 28 October 2026 and opened a consultation that closes at 11:59pm on 8 January 2027 ([GOV.UK](https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres)).",
+      "The draft is the planning framework for development consent decisions on data centres that proceed under the Nationally Significant Infrastructure Project regime. It applies to England. GOV.UK says the statement may also be a material consideration for decisions in Scotland and Wales."
+    ],
+    "sections": [
+      {
+        "id": "threshold",
+        "title": "A 100 MW indicative threshold",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Data centres can already be directed into the NSIP regime under section 35 of the Planning Act 2008. The draft says projects that operate at least 100 MW of rated IT load capacity are likely to be considered of national significance and suitable for that direction. The 100 MW figure is an indicative minimum, not a hard cutoff ([draft NPS](https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf))."
+          },
+          {
+            "type": "p",
+            "text": "Rated IT load capacity means the maximum electrical power available for the IT equipment in the data centre. The draft says the Secretary of State would not normally expect requests below that threshold, except in exceptional circumstances."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/uk-draft-national-policy-statement-data-centres/fig-1.webp",
+            "alt": "Aerial view of Slough Trading Estate",
+            "caption": "The Slough Trading Estate in Berkshire, photographed in 2008. Photo: Sloughmani · CC BY 3.0 · [Image licence](https://creativecommons.org/licenses/by/3.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial_View_of_Slough_Trading_Estate.JPG) · WebP conversion and resizing.",
+            "width": 1152,
+            "height": 1014
+          }
+        ]
+      },
+      {
+        "id": "tests",
+        "title": "Five covenant tests, and no automatic consent",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The draft says its assessment criteria are aligned with the five tests in the government's Data Centre Covenant, published in October 2026. Strategic data centres seeking enhanced government action are required to meet those tests. The draft does not say that meeting the tests produces automatic consent."
+          },
+          {
+            "type": "p",
+            "text": "The statement also records figures the department uses to describe the sector: more than 220 data centres and around 2 GW of capacity; planning applications up more than 60% in 2025; and 73 GW across approximately 315 projects in the grid connection queue, as reported by Ofgem. The Compute Roadmap, cited in the draft, forecasts that the UK will need at least 6 GW of AI-capable data centre capacity by 2030. The draft also cites £19.4 billion of foreign direct investment capital expenditure since July 2024."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/uk-draft-national-policy-statement-data-centres/chart-uk-capacity-queue.webp",
+            "alt": "Chart comparing about 2 GW of current UK data centre capacity, a 6 GW 2030 target, and 73 GW in the grid queue",
+            "caption": "Figures cited in the draft NPS: about 2 GW of current capacity, at least 6 GW of AI-capable capacity sought by 2030, and 73 GW across about 315 projects in the connection queue. Chart: ODC Matrix · Source: draft NPS, October 2026",
+            "width": 1400,
+            "height": 856
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "Still a draft",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The document is an initial proposal presented to Parliament. Consultation responses are due by 8 January 2027. Until a statement is designated, local planning routes remain the ordinary path for projects that are not directed into the NSIP regime. Readers can compare tracked UK facilities on the [ODC Matrix United Kingdom directory](https://odcmatrix.com/data-centers-in-united-kingdom.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/uk-draft-national-policy-statement-data-centres/fig-2.webp",
+            "alt": "Whitehall in London",
+            "caption": "Whitehall, London. Photo: Tbmurray · CC BY 3.0 · [Image licence](https://creativecommons.org/licenses/by/3.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whitehall_2012.JPG) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-28"
+  },
+  {
+    "slug": "blog-ferc-rejects-pjm-large-load-curtailment-plan",
+    "headline": "FERC accepts PJM's large-load registry and rejects the curtailment plan",
+    "subtitle": "The 9 October 2026 order kept the Large Load definition and registry, and rejected IRAS and bring-your-own-new-capacity rules",
+    "seoTitle": "FERC Order on PJM Large-Load Rules, October 2026 | ODC Matrix",
+    "deck": "FERC's order in Docket ER26-3515 accepted two parts of PJM's large-load filing and rejected the interim curtailment and new-capacity rules.",
+    "excerpt": "Federal regulators accepted PJM's large-load definition and registry, and rejected the rest of the August 2026 filing.",
+    "category": "Power & grid",
+    "tags": [
+      "PJM",
+      "FERC",
+      "large load",
+      "data centres"
+    ],
+    "eventDate": "2026-10-09",
+    "caption": "The Forrestal Building in Washington, D.C. Photo: Tim Evanson · CC BY-SA 2.0 · [Image licence](https://creativecommons.org/licenses/by-sa/2.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:James_Forrestal_Building_-_Washington_DC.jpg) · WebP conversion and resizing.",
+    "slides": [
+      [
+        "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/fig-1.webp",
+        "Cover",
+        "The Forrestal Building in Washington, D.C.",
+        1400,
+        806
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf",
+        "label": "FERC · Order in Docket ER26-3515-000, 9 October 2026",
+        "short": "FERC order"
+      },
+      {
+        "url": "https://www.ferc.gov/news-events/news/commissioner-rosners-concurrence-pjm-interconnection-llc-er26-3515-000",
+        "label": "FERC · Commissioner Rosner concurrence, ER26-3515-000",
+        "short": "Rosner concurrence"
+      },
+      {
+        "url": "https://www.energy.gov/documents/notice-intervention-and-statement-position-united-states-department-energy",
+        "label": "U.S. Department of Energy · Statement of position in ER26-3380 and EL26-108, 7 October 2026",
+        "short": "DOE statement"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-virginia.html",
+        "label": "ODC Matrix · Data centers in Virginia",
+        "short": "Virginia catalog"
+      }
+    ],
+    "lead": [
+      "On 9 October 2026, FERC accepted PJM's proposed definition of Large Load and its Large Load Registry, effective 12 October 2026, and rejected the rest of the tariff revisions PJM filed on 13 August ([FERC order](https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf)).",
+      "The rejected pieces included the Interim Resource Adequacy Service, the requirement that load-serving entities designate new capacity for new large load, the bring-your-own-new-capacity rules, and the proposal to exclude eligible new large load from the capacity-market demand curve starting in 2029/2030."
+    ],
+    "sections": [
+      {
+        "id": "why",
+        "title": "Why the curtailment rules were rejected",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "FERC found that IRAS and BYONC were either outside the Commission's authority or had not been shown to be just and reasonable and not unduly discriminatory. The order directed PJM to submit a compliance filing within 30 days on the accepted definition and registry."
+          },
+          {
+            "type": "p",
+            "text": "PJM's filing used a 50 MW cumulative peak threshold for Large Load. Commissioner Rosner concurred and wrote that any refiled curtailment proposal must justify curtailing IRAS load before load that has voluntarily enrolled in demand response ([Rosner concurrence](https://www.ferc.gov/news-events/news/commissioner-rosners-concurrence-pjm-interconnection-llc-er26-3515-000))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/map-pjm-states.webp",
+            "alt": "Map of states served wholly or partly by PJM",
+            "caption": "States served wholly or partly by PJM. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "title": "A separate DOE filing on the backstop procurement",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Two days earlier, on 7 October 2026, the Department of Energy filed a statement of position in the separate reliability-backstop dockets ER26-3380 and EL26-108. DOE supported FERC's 29 September order and said PJM should submit a revised tariff on or before 29 October 2026 so that the costs of serving new data centers are not shifted to existing ratepayers ([DOE statement](https://www.energy.gov/documents/notice-intervention-and-statement-position-united-states-department-energy))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/fig-1.webp",
+            "alt": "The Forrestal Building",
+            "caption": "The Forrestal Building in Washington, D.C. Photo: Tim Evanson · CC BY-SA 2.0 · [Image licence](https://creativecommons.org/licenses/by-sa/2.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:James_Forrestal_Building_-_Washington_DC.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 806
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/fig-2.webp",
+            "alt": "Longview power plant in West Virginia",
+            "caption": "The Longview power plant in West Virginia, a generating station in the PJM region. Photo: Quintin Soloviev · CC BY 4.0 · [Image licence](https://creativecommons.org/licenses/by/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Longview_Power_Plant_%28West_Virginia%29.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 1000
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-09"
+  },
+  {
+    "slug": "blog-amazon-constellation-calvert-cliffs-nuclear-ppa",
+    "headline": "Amazon and Constellation sign a 20-year, 690 MW Calvert Cliffs agreement",
+    "subtitle": "The 30 September 2026 deal includes a 190 MW uprate and leaves the plant's output on the PJM grid",
+    "seoTitle": "Amazon and Constellation Calvert Cliffs Agreement | ODC Matrix",
+    "deck": "Constellation and Amazon announced a 20-year agreement covering 690 MW from Maryland's Calvert Cliffs nuclear plant, including about 190 MW of new capacity.",
+    "excerpt": "The Calvert Cliffs agreement supports a plant uprate and a retail supply arrangement for Amazon operations in PJM.",
+    "category": "Power & grid",
+    "tags": [
+      "Amazon",
+      "Constellation",
+      "nuclear",
+      "Maryland",
+      "PJM"
+    ],
+    "eventDate": "2026-09-30",
+    "caption": "Aerial view of Calvert Cliffs. Photo: Jbs666 · CC BY-SA 3.0 · [Image licence](http://creativecommons.org/licenses/by-sa/3.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Calvert_Cliffs_retouched.jpg) · WebP conversion and resizing.",
+    "slides": [
+      [
+        "/static/media/blog/amazon-constellation-calvert-cliffs-nuclear-ppa/fig-2.webp",
+        "Cover",
+        "Aerial view of Calvert Cliffs",
+        1400,
+        688
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-and-amazon-announce-20-year-power-purchase",
+        "label": "Constellation Energy · Amazon agreement announcement, 30 September 2026",
+        "short": "Constellation"
+      },
+      {
+        "url": "https://www.constellationenergy.com/about/locations/calvert-cliffs-clean-energy-center/amazon-and-constellation-agreement-to-add-clean-energy-at-calvert-cliffs.html",
+        "label": "Constellation Energy · Calvert Cliffs agreement facts",
+        "short": "Constellation facts"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-maryland.html",
+        "label": "ODC Matrix · Data centers in Maryland",
+        "short": "Maryland catalog"
+      }
+    ],
+    "lead": [
+      "On 30 September 2026, Constellation and Amazon announced a 20-year agreement covering 690 MW from the Calvert Cliffs Clean Energy Center in Lusby, Maryland, including about 190 MW of new capacity expected between 2030 and 2032 ([Constellation](https://investors.constellationenergy.com/news-releases/news-release-details/constellation-and-amazon-announce-20-year-power-purchase)).",
+      "Constellation said the agreement supports more than $3 billion of investment across the 1,790 MW plant. The companies also entered a related retail supply agreement for Amazon operations in the 13-state PJM market."
+    ],
+    "sections": [
+      {
+        "id": "grid",
+        "title": "The power stays on the regional grid",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Constellation said all electricity generated by Calvert Cliffs will continue to flow to the PJM grid. The company described the deal as neither a behind-the-meter arrangement nor an agreement to power a data center at the Calvert Cliffs site, and said Amazon has withdrawn a previously discussed data center proposal at the site ([Constellation facts](https://www.constellationenergy.com/about/locations/calvert-cliffs-clean-energy-center/amazon-and-constellation-agreement-to-add-clean-energy-at-calvert-cliffs.html))."
+          },
+          {
+            "type": "p",
+            "text": "Constellation said the commitment helps provide revenue certainty to relicense the plant for another 20 years. Calvert Cliffs is Maryland's only nuclear plant. The company said the plant employs more than 800 people."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/amazon-constellation-calvert-cliffs-nuclear-ppa/fig-2.webp",
+            "alt": "Aerial view of Calvert Cliffs",
+            "caption": "Aerial view of Calvert Cliffs, its switchyard and Chesapeake Bay intake. Photo: Jbs666 · CC BY-SA 3.0 · [Image licence](http://creativecommons.org/licenses/by-sa/3.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Calvert_Cliffs_retouched.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 688
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/amazon-constellation-calvert-cliffs-nuclear-ppa/map-calvert-cliffs-maryland.webp",
+            "alt": "Map of Calvert Cliffs on the Chesapeake Bay",
+            "caption": "Calvert Cliffs on the Chesapeake Bay. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "quotes",
+        "title": "What the companies said",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Joe Dominguez, Constellation's chairman, president and chief executive, said Amazon's commitment \"supports the long-term operation of Calvert Cliffs for generations to come.\" Kerry Person, vice president of AWS global operations and data center delivery, said the agreement \"brings significant new generation to the regional grid.\""
+          },
+          {
+            "type": "p",
+            "text": "Maryland facilities tracked by ODC Matrix are listed on the [Maryland directory](https://odcmatrix.com/data-centers-in-maryland.html)."
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-09-30"
+  },
+  {
+    "slug": "blog-google-constellation-pjm-nuclear-gas-deal",
+    "headline": "Google and Constellation announce 890 MW of new PJM nuclear capacity",
+    "subtitle": "A 20-year agreement for uprates at 11 units, plus a separate 15-year, 2,700 MW supply agreement",
+    "seoTitle": "Google and Constellation PJM Nuclear Agreement | ODC Matrix",
+    "deck": "On 6 October 2026, Google and Constellation announced a 20-year agreement to add 890 MW of nuclear capacity in PJM, and a 15-year agreement for another 2,700 MW.",
+    "excerpt": "The Google and Constellation agreements separate new nuclear uprates from a longer supply contract across PJM.",
+    "category": "Power & grid",
+    "tags": [
+      "Google",
+      "Constellation",
+      "nuclear",
+      "PJM"
+    ],
+    "eventDate": "2026-10-06",
+    "caption": "Byron nuclear generating station in Illinois. Photo: Ben Jacobson · CC BY 2.5 · [Image licence](https://creativecommons.org/licenses/by/2.5/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Byron_Nuclear_Power_Plant,_IL_02.JPG) · WebP conversion and resizing.",
+    "slides": [
+      [
+        "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/fig-1.webp",
+        "Cover",
+        "Byron nuclear generating station in Illinois",
+        1400,
+        932
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://investors.constellationenergy.com/news-releases/news-release-details/google-and-constellation-announce-landmark-agreement-bring-890",
+        "label": "Constellation Energy · Google agreement announcement, 6 October 2026",
+        "short": "Constellation"
+      },
+      {
+        "url": "https://www.googlecloudpresscorner.com/2026-10-06-Google-and-Constellation-Announce-Landmark-Agreement-to-Bring-890-MW-of-New-Nuclear-Capacity-to-PJM-Grid-as-Part-of-Long-Term-Power-Deal",
+        "label": "Google · Agreement announcement, 6 October 2026",
+        "short": "Google"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-illinois.html",
+        "label": "ODC Matrix · Data centers in Illinois",
+        "short": "Illinois catalog"
+      }
+    ],
+    "lead": [
+      "On 6 October 2026, Google and Constellation announced a 20-year power purchase agreement to add 890 MW of nuclear capacity on the PJM grid through investments at 11 Constellation-owned units in Illinois, Pennsylvania and New Jersey ([Constellation](https://investors.constellationenergy.com/news-releases/news-release-details/google-and-constellation-announce-landmark-agreement-bring-890)).",
+      "The companies also announced a separate 15-year energy supply agreement for an additional 2,700 MW. Together those two figures are about 3.6 GW. The 890 MW is the new capacity. The 2,700 MW is existing supply that the companies said will continue to serve the PJM market."
+    ],
+    "sections": [
+      {
+        "id": "terms",
+        "title": "Investment, jobs, and timing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Constellation said the collaboration represents more than $4.3 billion of new investment, helps sustain roughly 4,400 existing jobs, and creates about 7,200 construction jobs. The announcement said the first uprate is expected by 2028."
+          },
+          {
+            "type": "p",
+            "text": "The companies said the agreement includes load-shaping and demand-response capabilities. Constellation also said it selected Google Cloud and Gemini Enterprise under a five-year technology alliance."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/chart-constellation-pjm-deals.webp",
+            "alt": "Chart of Constellation's Amazon and Google PJM agreements",
+            "caption": "The Amazon agreement covers 690 MW at Calvert Cliffs. The Google agreements cover 890 MW of new nuclear capacity and a separate 2,700 MW supply agreement. Chart: ODC Matrix · Sources: Constellation announcements, 30 September and 6 October 2026",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/fig-2.webp",
+            "alt": "Limerick nuclear generating station",
+            "caption": "Limerick nuclear generating station in Pennsylvania. Photo: Arturo Ramos · CC BY-SA 2.5 · [Image licence](https://creativecommons.org/licenses/by-sa/2.5/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LimerickPowerPlant.JPG) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "What the announcement does not say",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The release describes the 2,700 MW agreement as covering PJM fleet supply. It does not say that every megawatt of that second agreement comes from a named nuclear plant. Illinois facilities tracked by ODC Matrix are listed on the [Illinois directory](https://odcmatrix.com/data-centers-in-illinois.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/fig-1.webp",
+            "alt": "Byron nuclear station",
+            "caption": "Byron nuclear generating station in Ogle County, Illinois. Photo: Ben Jacobson (Kranar Drogin) · CC BY 2.5 · [Image licence](https://creativecommons.org/licenses/by/2.5/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Byron_Nuclear_Power_Plant,_IL_02.JPG) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-06"
+  },
+  {
+    "slug": "blog-aws-trainium3sr-graviton5-nitro-v7-reinvent",
+    "headline": "AWS introduces Trainium3SR, new Graviton5 instances, and Nitro v7",
+    "subtitle": "Amazon's 1 December 2026 announcement covers inference hardware, six Graviton5 instances, and a new Nitro card",
+    "seoTitle": "AWS Trainium3SR, Graviton5 and Nitro v7 | ODC Matrix",
+    "deck": "Amazon said Trainium3SR pairs Trainium3 with an SRAM-based chip for inference, and announced six Graviton5 instances and Nitro v7.",
+    "excerpt": "Amazon's re:Invent announcement updates its Trainium, Graviton and Nitro chip lines.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "AWS",
+      "Trainium",
+      "Graviton",
+      "chips"
+    ],
+    "eventDate": "2026-12-01",
+    "caption": "The Amazon Spheres in Seattle. Photo: SounderBruce · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amazon_Spheres_from_6th_Avenue,_April_2020.jpg) · WebP conversion and resizing.",
+    "slides": [
+      [
+        "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-1.webp",
+        "Cover",
+        "The Amazon Spheres in Seattle",
+        1400,
+        928
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+        "label": "Amazon · Trainium3SR, Graviton5 and Nitro v7 announcement, 1 December 2026",
+        "short": "Amazon"
+      },
+      {
+        "url": "https://odcmatrix.com/chip-manufacturer-aws.html",
+        "label": "ODC Matrix · AWS chip profile",
+        "short": "AWS chips"
+      }
+    ],
+    "lead": [
+      "On 1 December 2026, Amazon announced Trainium3SR, six new Graviton5 instances, and Nitro v7 ([Amazon](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)). Amazon said its custom-silicon portfolio exceeded a $25 billion annual revenue run rate in the second quarter of 2026 and continued to grow at triple-digit percentages in the third quarter.",
+      "Trainium3SR pairs Trainium3 with a new SRAM-based chip. Amazon said Trainium3 handles the prefill phase of inference and the new chip handles decode, the step that generates output tokens."
+    ],
+    "sections": [
+      {
+        "id": "speed",
+        "title": "The Ergo speed figures are Amazon's",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Amazon said its Ergo model generates more than 400 output tokens per second on Trainium3 alone, and up to 2,200 output tokens per second on Trainium3 and Trainium3SR together. Those figures are Amazon's measurements. Trainium3SR was available in limited preview, with more capacity to be added over the following months."
+          },
+          {
+            "type": "p",
+            "text": "Amazon also said Trainium4 is on track for 10 times the compute of Trainium3. The announcement described that as a company target ahead of a later launch."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-2.webp",
+            "alt": "A semiconductor wafer",
+            "caption": "A semiconductor wafer being removed from processing equipment. Photo: YouTube — Purdue Engineering · CC BY 4.0 · [Image licence](https://creativecommons.org/licenses/by/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_semiconductor_wafer_being_removed_from_processing_equipment.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 756
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "title": "Graviton5 and Nitro v7",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Amazon said it launched six new Graviton5 instances and Nitro v7. This article treats the chip claims as Amazon's statements, not as independent benchmarks. Amazon's chip line is summarized on the [ODC Matrix AWS chip profile](https://odcmatrix.com/chip-manufacturer-aws.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-3.webp",
+            "alt": "A Cisco server chassis",
+            "caption": "A Cisco UCS blade server chassis, shown as general-purpose server hardware. Photo: Raysonho · CC BY-SA 3.0 · [Image licence](https://creativecommons.org/licenses/by-sa/3.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CiscoUCS.JPG) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 932
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-1.webp",
+            "alt": "Amazon Spheres",
+            "caption": "The Amazon Spheres in Seattle. Photo: SounderBruce · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amazon_Spheres_from_6th_Avenue,_April_2020.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 928
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-01"
   }
 ]

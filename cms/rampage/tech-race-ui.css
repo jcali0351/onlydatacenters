@@ -1,0 +1,569 @@
+/* GAME-TECH-RACE-003 — Matrix Navy/Cyan Component Assembly Workbench Styles
+   Isolated stylesheet (zero collisions with rampage.css or site styles).
+   Accessible desktop + touch + keyboard layout, >=44px touch targets, prefers-reduced-motion. */
+
+.trw-root{
+  --trw-bg:#04101d;
+  --trw-surface:#071b2f;
+  --trw-surface-2:#0a2540;
+  --trw-border:#1d4e70;
+  --trw-border-hi:#4ad8ff;
+  --trw-text:#e8f6ff;
+  --trw-muted:#9bc0da;
+  --trw-cyan:#38e0ff;
+  --trw-mint:#56f5c4;
+  --trw-amber:#ffd166;
+  --trw-red:#ff6b6b;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  min-height:100dvh;
+  background:radial-gradient(circle at 48% 14%, #0b2a47 0%, var(--trw-bg) 64%);
+  color:var(--trw-text);
+  font:450 13px/1.42 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  overflow-x:clip;
+}
+.trw-root *,.trw-root *::before,.trw-root *::after{box-sizing:border-box}
+.trw-sr-only{
+  position:absolute!important;
+  clip-path:inset(50%)!important;
+  overflow:hidden!important;
+  width:1px!important;
+  height:1px!important;
+  margin:-1px!important;
+  padding:0!important;
+  border:0!important;
+  white-space:nowrap!important;
+}
+
+/* Explicit Non-Authoritative Synthetic Fixture Warning Banner */
+.trw-fixture-banner{
+  padding:6px 14px;
+  background:linear-gradient(90deg,#3d2605,#593707,#3d2605);
+  border-bottom:1px solid #d99326;
+  color:#ffe3a6;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-align:center;
+  text-transform:uppercase;
+}
+.trw-fixture-banner[hidden]{display:none}
+
+/* Header */
+.trw-header{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 14px;
+  padding:10px 14px;
+  background:rgba(6,22,38,.94);
+  border-bottom:1px solid var(--trw-border);
+}
+.trw-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-right:auto;
+}
+.trw-mark{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#0d3d61,#12678c);
+  border:1px solid var(--trw-cyan);
+  color:#8ff2ff;
+  font-size:17px;
+  box-shadow:0 0 18px rgba(56,224,255,.28);
+}
+.trw-title{
+  margin:0;
+  font-size:15.5px;
+  font-weight:750;
+  letter-spacing:-.01em;
+  color:#f2fbff;
+}
+.trw-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border:1px solid #2b6f97;
+  background:#0a2a45;
+  color:#9eeeff;
+}
+.trw-pill-tier{margin-top:2px}
+.trw-pill-glb{border-color:#2c8e8a;background:#072d32;color:#7efae0}
+
+.trw-tablist{
+  display:flex;
+  gap:6px;
+  padding:3px;
+  border-radius:10px;
+  background:#051424;
+  border:1px solid var(--trw-border);
+}
+.trw-tab{
+  min-height:40px;
+  padding:6px 13px;
+  border-radius:7px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--trw-muted);
+  font:650 12.5px/1.2 inherit;
+  cursor:pointer;
+}
+.trw-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,#0f486d,#14658c);
+  border-color:#56dcff;
+  color:#ffffff;
+}
+.trw-tab:hover:not([aria-selected="true"]){color:#dff4ff;background:#0a2640}
+
+.trw-wallet{
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:9px;
+  background:#051526;
+  border:1px solid #245b7f;
+}
+.trw-credits-label{
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--trw-muted);
+}
+.trw-credits-val{
+  font-size:16px;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+  color:var(--trw-amber);
+}
+
+/* Main 3-Column Responsive Workbench Grid */
+.trw-grid{
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(272px, 310px) minmax(0, 1fr) minmax(292px, 338px);
+}
+.trw-pane{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  background:rgba(6,23,40,.9);
+  border-right:1px solid var(--trw-border);
+  overflow:hidden;
+}
+.trw-right{
+  border-right:0;
+  border-left:1px solid var(--trw-border);
+  overflow-y:auto;
+}
+
+/* Left Pane: Subtabs, Search & Cards */
+.trw-subtabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+  padding:8px 10px 6px;
+  background:#061729;
+  border-bottom:1px solid var(--trw-border);
+}
+.trw-subtab{
+  min-height:38px;
+  padding:5px 6px;
+  border-radius:7px;
+  border:1px solid #1b4462;
+  background:#082036;
+  color:var(--trw-muted);
+  font:650 11.5px/1.2 inherit;
+  cursor:pointer;
+}
+.trw-subtab[aria-selected="true"]{
+  background:#0e4063;
+  border-color:var(--trw-cyan);
+  color:#fff;
+}
+.trw-search-wrap{
+  padding:8px 10px;
+  border-bottom:1px solid #143a56;
+}
+.trw-search{
+  width:100%;
+  min-height:38px;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid #285d80;
+  background:#051424;
+  color:var(--trw-text);
+  font:450 13px/1.3 inherit;
+}
+.trw-search::placeholder{color:#7da3be}
+.trw-list{
+  flex:1;
+  overflow-y:auto;
+  padding:9px 10px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* Component / SKU / Contract Cards */
+.trw-card{
+  padding:9px 10px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#09223a,#071a2d);
+  border:1px solid #1f4f72;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.trw-card.is-selected{
+  border-color:var(--trw-cyan);
+  box-shadow:0 0 0 1px rgba(56,224,255,.35) inset;
+}
+.trw-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.trw-card-head strong{font-size:13px;color:#f0f9ff}
+.trw-qty{
+  padding:2px 7px;
+  border-radius:999px;
+  background:#0b3752;
+  border:1px solid #2f8cb4;
+  color:#8ff2ff;
+  font-weight:750;
+  font-size:11.5px;
+  font-variant-numeric:tabular-nums;
+}
+.trw-price{
+  font-weight:750;
+  font-size:12px;
+  color:var(--trw-amber);
+  font-variant-numeric:tabular-nums;
+}
+.trw-card-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:11px;
+  color:var(--trw-muted);
+}
+.trw-glb-tag{
+  padding:1px 6px;
+  border-radius:5px;
+  background:#041322;
+  border:1px solid #1f536e;
+  color:#79e8d2;
+  font-size:10.5px;
+}
+.trw-warn-tag{color:var(--trw-amber);font-weight:650}
+.trw-specs{display:flex;flex-wrap:wrap;gap:4px}
+.trw-spec{
+  padding:2px 6px;
+  border-radius:5px;
+  background:#061829;
+  border:1px solid #173d59;
+  font-size:10.5px;
+  color:#bfe0f5;
+}
+.trw-card-actions{display:flex;gap:6px;margin-top:2px}
+.trw-card-actions .trw-btn{flex:1}
+
+/* Contracts */
+.trw-contract-sum{margin:0;font-size:12px;color:#c3dfef}
+.trw-contract-reward{margin:0;font-size:11.5px;font-weight:700;color:var(--trw-mint)}
+.trw-reqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:11.5px}
+.trw-reqs li{display:flex;align-items:center;gap:6px;color:#a9cbe2}
+.trw-reqs li.is-met{color:#7af7cf}
+.trw-reqs li strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.trw-badge{
+  padding:2px 6px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:750;
+  background:#0b2f49;
+  color:#9ae6ff;
+}
+.trw-badge-active{background:#0b3e4f;color:#6bf5e5}
+.trw-badge-ready,.trw-badge-completed{background:#0c4536;color:#7cffc8}
+
+/* Center 3D Stage */
+.trw-stage{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  background:radial-gradient(circle at 50% 42%, #0c2c4a 0%, #04111f 74%);
+}
+.trw-stage-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:8px 12px;
+  background:rgba(5,19,34,.85);
+  border-bottom:1px solid #173f5e;
+}
+.trw-stage-meta{display:flex;align-items:center;gap:8px}
+.trw-stage-title{margin:0;font-size:14px;font-weight:700;color:#f1fbff}
+.trw-cam-bar{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.trw-canvas-wrap{
+  position:relative;
+  flex:1;
+  min-height:300px;
+  overflow:hidden;
+}
+.trw-canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
+}
+.trw-canvas:active{cursor:grabbing}
+
+.trw-feedback{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:40px;
+  padding:8px 12px;
+  background:#051424;
+  border-top:1px solid var(--trw-border);
+  font-size:12px;
+}
+.trw-fb-code{
+  padding:2px 7px;
+  border-radius:5px;
+  font-size:10.5px;
+  font-weight:750;
+  letter-spacing:.04em;
+  flex:none;
+}
+.trw-fb-code.trw-tone-ok{background:#0b4236;color:#78ffd2;border:1px solid #289e82}
+.trw-fb-code.trw-tone-err{background:#47161d;color:#ffb4b4;border:1px solid #b54552}
+.trw-fb-code.trw-tone-info{background:#0a2c47;color:#8ee8ff;border:1px solid #27739e}
+.trw-fb-msg{color:#d8eefc}
+
+/* Right Pane: Slots, Telemetry, Diagnostics, Commit */
+.trw-pane-section{
+  padding:10px 11px;
+  border-bottom:1px solid #163d5b;
+}
+.trw-pane-title{margin:0 0 8px;font-size:13.5px;font-weight:750;color:#effaff}
+.trw-sub-title{margin:0 0 7px;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--trw-muted)}
+.trw-slots{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  max-height:310px;
+  overflow-y:auto;
+}
+.trw-slot-row{
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  padding:4px;
+  border-radius:9px;
+  background:#071d32;
+  border:1px solid #1b4a6c;
+}
+.trw-slot-row.is-selected{border-color:var(--trw-amber);background:#0c2842}
+.trw-slot-row.is-occupied{border-color:#267b87}
+.trw-slot-main{
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  padding:5px 7px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.trw-slot-top{display:flex;align-items:center;gap:6px;font-size:12px}
+.trw-slot-id{
+  padding:1px 5px;
+  border-radius:4px;
+  background:#041220;
+  color:#8be7ff;
+  font-size:10.5px;
+}
+.trw-slot-state{
+  margin-left:auto;
+  font-size:9.5px;
+  font-weight:750;
+  letter-spacing:.05em;
+  padding:1px 5px;
+  border-radius:4px;
+}
+.trw-slot-state.is-occupied{background:#0b4236;color:#78ffd2}
+.trw-slot-state.is-open{background:#0a2740;color:#8cb8d6}
+.trw-slot-sub{margin-top:3px;font-size:11px;color:var(--trw-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trw-slot-ops{display:flex;align-items:center;gap:4px}
+
+/* Telemetry & Meters */
+.trw-telemetry{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+.trw-tel-card{
+  padding:7px 8px;
+  border-radius:8px;
+  background:#06182a;
+  border:1px solid #1b4a6c;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.trw-tel-label{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--trw-muted)}
+.trw-tel-val{font-size:13.5px;font-weight:750;font-variant-numeric:tabular-nums;color:#f1fbff}
+.trw-meter{height:5px;border-radius:999px;background:#0a2238;overflow:hidden;margin-top:2px}
+.trw-meter-fill{display:block;height:100%;border-radius:999px;background:var(--trw-cyan)}
+.trw-meter-fill.trw-tone-ok{background:var(--trw-mint)}
+.trw-meter-fill.trw-tone-warn{background:var(--trw-amber)}
+.trw-meter-fill.trw-tone-err{background:var(--trw-red)}
+
+.trw-diags{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.trw-diag{
+  padding:6px 8px;
+  border-radius:7px;
+  font-size:11.5px;
+  border:1px solid #1a4768;
+  background:#061a2d;
+  color:#cce8fb;
+}
+.trw-diag-error{background:#3a141a;border-color:#ad4451;color:#ffc4c4}
+.trw-diag-warn{background:#38270a;border-color:#b88625;color:#ffe6ad}
+
+.trw-commit-bar{
+  padding:11px;
+  display:flex;
+  gap:8px;
+  margin-top:auto;
+  background:#051424;
+}
+.trw-commit-btn{flex:1}
+
+/* Buttons & Accessible Focus */
+.trw-btn{
+  min-height:40px;
+  padding:6px 11px;
+  border-radius:8px;
+  border:1px solid #29658b;
+  background:#0a2a45;
+  color:#e4f5ff;
+  font:650 12px/1.2 inherit;
+  cursor:pointer;
+}
+.trw-btn:hover:not(:disabled){border-color:#68ebff;color:#fff}
+.trw-btn:disabled,.trw-btn[aria-disabled="true"]{opacity:.48;cursor:not-allowed}
+.trw-btn-primary{
+  background:linear-gradient(135deg,#72ecff,#00c4f4);
+  border-color:#93f3ff;
+  color:#031826;
+  font-weight:750;
+}
+.trw-btn-primary:hover:not(:disabled){filter:brightness(1.06);color:#02101a}
+.trw-btn-accent{
+  background:#0c3b56;
+  border-color:#34b8df;
+  color:#d9f8ff;
+}
+.trw-btn-danger{
+  background:#3b161c;
+  border-color:#a3444f;
+  color:#ffc5c5;
+  padding:6px 8px;
+}
+.trw-btn-ghost{background:#071d32;border-color:#235170;color:#b8daf0}
+.trw-btn-chip{min-height:36px;padding:4px 9px;font-size:11.5px;border-radius:7px}
+.trw-empty{margin:0;padding:10px;color:var(--trw-muted);font-size:12px;text-align:center}
+
+.trw-root :is(button,input,canvas,[tabindex]):focus-visible{
+  outline:2px solid var(--trw-amber);
+  outline-offset:2px;
+}
+
+/* Desktop 100dvh Cockpit Lock: internal rail scrolling keeps 3D bench, feedback, and Commit always in view */
+@media (min-width: 1081px){
+  .trw-root{
+    height:100dvh;
+    max-height:100dvh;
+    overflow:hidden;
+  }
+  .trw-right{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .trw-slots-section{
+    flex:1;
+    min-height:140px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .trw-slots{
+    flex:1;
+    max-height:none;
+    min-height:0;
+  }
+  .trw-pane-section{
+    padding:8px 11px;
+  }
+}
+
+/* Tablet & Mobile Responsive Touch Layout (Zero Horizontal Overflow) */
+@media (max-width: 1080px){
+  .trw-grid{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+  }
+  .trw-stage{order:1}
+  .trw-right{order:2;border-left:0;border-top:1px solid var(--trw-border)}
+  .trw-left{order:3;border-right:0;border-top:1px solid var(--trw-border)}
+  .trw-canvas-wrap{min-height:320px;height:44vh}
+  .trw-list{max-height:360px}
+}
+@media (max-width: 640px){
+  .trw-header{padding:8px 10px}
+  .trw-tablist{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trw-tab{min-height:44px;padding:6px 4px;font-size:11.5px}
+  .trw-btn,.trw-subtab,.trw-slot-main{min-height:44px}
+  .trw-search{font-size:16px}
+  .trw-canvas-wrap{min-height:270px;height:38vh}
+}
+@media (prefers-reduced-motion: reduce){
+  .trw-root *{transition:none!important;animation:none!important}
+}

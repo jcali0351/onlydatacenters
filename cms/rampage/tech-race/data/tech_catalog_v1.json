@@ -1,0 +1,276 @@
+{
+  "$schema_version": "tech_catalog_v1.0",
+  "simulation_notice": "Fictional game simulation stats only; not real-world engineering specifications.",
+  "checkpoint_compat": "checkpoint.v2",
+  "namespace_key": "tech_race_ext",
+  "meshy_bound_assets": [
+    "asset_chassis_4u_gpu_meshy",
+    "asset_rack_42u_meshy",
+    "asset_switch_tor_1u_meshy"
+  ],
+  "exemplar_asset_id": "asset_chassis_4u_gpu_meshy",
+  "rarities": {
+    "common": {
+      "stat_mult": 1.0,
+      "cost_mult": 1.0,
+      "salvage_ratio": 0.45
+    },
+    "rare": {
+      "stat_mult": 1.22,
+      "cost_mult": 1.35,
+      "salvage_ratio": 0.55
+    },
+    "epic": {
+      "stat_mult": 1.48,
+      "cost_mult": 1.85,
+      "salvage_ratio": 0.65
+    }
+  },
+  "items": [
+    {
+      "id": "chassis_4u_gpu",
+      "asset_id": "asset_chassis_4u_gpu_meshy",
+      "type": "chassis",
+      "name": "4U Modular GPU Chassis",
+      "u_height": 4,
+      "base_cost": 4200,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "slots": {
+        "cpu": 2,
+        "gpu": 4,
+        "dimm": 4,
+        "ssd": 2,
+        "nic": 1,
+        "psu": 2,
+        "cooling": 2,
+        "rails": 1
+      },
+      "base_power_w": 180,
+      "base_cooling_w": 250,
+      "mount_transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rack_42u_frame",
+      "asset_id": "asset_rack_42u_meshy",
+      "type": "rack_frame",
+      "name": "42U Enterprise Rack Cabinet",
+      "u_total": 42,
+      "base_cost": 2200,
+      "base_durability": 100,
+      "mount_transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cpu_nexus_x8",
+      "asset_id": "asset_cpu_nexus_x8",
+      "type": "cpu",
+      "name": "Nexus X8 Host Processor",
+      "base_cost": 1600,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "power_w": 280,
+      "heat_w": 280,
+      "compute_pts": 120,
+      "efficiency": 0.88
+    },
+    {
+      "id": "gpu_tensor_a4",
+      "asset_id": "asset_gpu_tensor_a4",
+      "type": "gpu",
+      "name": "Tensor A4 Compute Accelerator",
+      "base_cost": 5400,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "power_w": 450,
+      "heat_w": 450,
+      "compute_pts": 480,
+      "efficiency": 0.86
+    },
+    {
+      "id": "dimm_ecc_64",
+      "asset_id": "asset_dimm_ecc_64",
+      "type": "dimm",
+      "name": "64G Sim-ECC Memory Module",
+      "base_cost": 320,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "power_w": 20,
+      "heat_w": 20,
+      "compute_pts": 35,
+      "efficiency": 0.94
+    },
+    {
+      "id": "ssd_nvme_4t",
+      "asset_id": "asset_ssd_nvme_4t",
+      "type": "ssd",
+      "name": "4T Enterprise NVMe Blade",
+      "base_cost": 480,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "power_w": 18,
+      "heat_w": 18,
+      "storage_tb": 4,
+      "compute_pts": 25,
+      "efficiency": 0.93
+    },
+    {
+      "id": "nic_opt_200",
+      "asset_id": "asset_nic_opt_200",
+      "type": "nic",
+      "name": "200G Optical Spine NIC",
+      "base_cost": 650,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "power_w": 35,
+      "heat_w": 35,
+      "bandwidth_gbps": 200,
+      "efficiency": 0.91
+    },
+    {
+      "id": "psu_plat_2400",
+      "asset_id": "asset_psu_plat_2400",
+      "type": "psu",
+      "name": "2400W Platinum Hot-Swap PSU",
+      "base_cost": 590,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "power_supply_w": 2400,
+      "efficiency": 0.94
+    },
+    {
+      "id": "cool_manifold_1800",
+      "asset_id": "asset_cool_manifold_1800",
+      "type": "cooling",
+      "name": "Direct-Plate Cooling Loop",
+      "base_cost": 740,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "cooling_cap_w": 1800,
+      "power_w": 45,
+      "efficiency": 0.92
+    },
+    {
+      "id": "rails_4u_slide",
+      "asset_id": "asset_rails_4u_slide",
+      "type": "rails",
+      "name": "4U Tool-Less Rack Rail Kit",
+      "base_cost": 180,
+      "base_durability": 100,
+      "socket_compat": [
+        "sim_s4"
+      ],
+      "efficiency": 1.0
+    },
+    {
+      "id": "cpu_legacy_s1",
+      "asset_id": "asset_cpu_legacy_s1",
+      "type": "cpu",
+      "name": "Legacy S1 Processor (Incompatible Test)",
+      "base_cost": 400,
+      "base_durability": 80,
+      "socket_compat": [
+        "legacy_s1"
+      ],
+      "power_w": 140,
+      "heat_w": 140,
+      "compute_pts": 40,
+      "efficiency": 0.65
+    },
+    {
+      "id": "switch_tor_1u",
+      "asset_id": "asset_switch_tor_1u_meshy",
+      "type": "switch",
+      "name": "1U Top-of-Rack Optical Switch",
+      "u_height": 1,
+      "base_cost": 2800,
+      "base_durability": 100,
+      "power_w": 220,
+      "heat_w": 220,
+      "ports": 32,
+      "bandwidth_gbps": 6400,
+      "efficiency": 0.9
+    },
+    {
+      "id": "pdu_zero_u_20kw",
+      "asset_id": "asset_pdu_2u_20kw",
+      "type": "pdu",
+      "name": "2U Intelligent Metered PDU",
+      "u_height": 2,
+      "base_cost": 1400,
+      "base_durability": 100,
+      "power_capacity_w": 20000,
+      "efficiency": 0.96
+    }
+  ],
+  "first_cluster_requirements": {
+    "min_racks": 2,
+    "min_servers_per_rack": 2,
+    "min_switches_per_rack": 1,
+    "min_pdus_per_rack": 1,
+    "require_interconnect": true
+  },
+  "hall_race_tiers": [
+    {
+      "tier": 1,
+      "name": "Pod Alpha (10 MW Pilot)",
+      "target_score": 1000,
+      "racks_required": 2
+    },
+    {
+      "tier": 2,
+      "name": "Hall A (50 MW Race)",
+      "target_score": 4500,
+      "racks_required": 4
+    },
+    {
+      "tier": 3,
+      "name": "Hall B (350 MW Scale)",
+      "target_score": 16000,
+      "racks_required": 12
+    },
+    {
+      "tier": 4,
+      "name": "Meridian Campus (1 GW)",
+      "target_score": 42000,
+      "racks_required": 24
+    }
+  ]
+}

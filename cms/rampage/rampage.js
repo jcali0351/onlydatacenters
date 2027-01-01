@@ -41,6 +41,12 @@ renderer.shadowMap.enabled=!TOUCH;renderer.shadowMap.type=THREE.PCFSoftShadowMap
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.01;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.05,1000);
 scene.background=new THREE.Color(0x9fbfd8);scene.fog=new THREE.Fog(0xabbac3,34,TOUCH?190:255);scene.add(cam);
+// A material lit by a sky is another shader than one that is not, and the sky's light arrives with its picture: on a slow line that is
+// after the menu opens and can be in the middle of a game, where everything in view then built its shader again. A black sky of the same
+// size stands in until it comes. It lights nothing, so the picture is as it was, and the shader is already the one the real sky uses.
+// SKY is the cube size three.js makes of the sky picture (a quarter of its 1024 px width). ?steady=0 keeps this off, as the game was.
+const STEADY=/[?&]steady=([01])\b/.exec(location.search)?.[1],SKY=256;
+if(STEADY!=="0"){const dark=new THREE.DataTexture(new Uint8Array(12*SKY*SKY),3*SKY,4*SKY,THREE.RedFormat);dark.mapping=THREE.CubeUVReflectionMapping;dark.needsUpdate=true;scene.environment=dark}
 const sun=new THREE.DirectionalLight(0xffdfb4,3.42);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:10,far:190});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;scene.add(sun,sun.target);
 const hemi=new THREE.HemisphereLight(0xbfd9f2,0x5d5a48,1.15);scene.add(hemi);
@@ -778,6 +784,12 @@ function slain(f,blast){if(!geared)return;const L=gear.state.level,b=RULES.BOUNT
 const toastEl=document.createElement("ol");toastEl.id="got";toastEl.setAttribute("aria-live","polite");$("hud").append(toastEl);
 function toast({text,note,color,up,big}){const li=document.createElement("li"),b=document.createElement("b");li.style.setProperty("--c",color);if(big){for(const e of toastEl.querySelectorAll(".big"))e.remove();li.className="big"}b.textContent=text;li.append(b);if(note){const s=document.createElement("span");s.textContent=note;li.append(s)}if(up){const u=document.createElement("em");u.textContent="Better";li.append(u)}toastEl.prepend(li);while(toastEl.children.length>(TOUCH?3:6))toastEl.lastChild.remove();setTimeout(()=>li.classList.add("gone"),big?4200:2900);setTimeout(()=>li.remove(),big?4700:3400)}
 let gi2=0,cool=0;const hand=new THREE.Group();cam.add(hand);
+// The gun's flash light hangs on the hand, and the hand is hidden at the main menu and in a vehicle. three.js builds a separate shader for
+// each number of lights in the picture, so every material needed a second shader the first time it was drawn with the hand showing: a
+// stall at the start of a game on foot whenever the menu had not yet drawn it that way (a slow line, layers that came on late). A dark
+// light stands in for the flash light while the hand is hidden, so the number never changes and the shader the menu builds is the one a
+// game uses. Not on touch, whose lights are left as they were until it can be measured on a phone: there ?steady=1 asks for it. ?steady=0 keeps it off anywhere.
+const spare=STEADY==="1"||!TOUCH&&STEADY!=="0"?new THREE.PointLight(0,0,1):null;if(spare){scene.add(spare);scene.onBeforeRender=()=>{spare.visible=!hand.visible}}
 let smawMesh=null;const rockets=[],tracers=[];const tracerMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.018,.018,1),new THREE.MeshBasicMaterial({color:0xffe0a0,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}),60);tracerMesh.frustumCulled=false;tracerMesh.count=0;scene.add(tracerMesh);
 const rocketMesh=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.09,.4,4,8).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x4b5258,emissive:0xff5a10,emissiveIntensity:.8}),20);rocketMesh.frustumCulled=false;rocketMesh.count=0;scene.add(rocketMesh);
 function trace(a,b,t=.07){tracers.push({a:a.clone(),b:b.clone(),t})}
@@ -1242,8 +1254,9 @@ const racks=(()=>{const q=location.search,ASK=/[?&]racks=1\b/.test(q),OFF=/[?&]r
     // Shaders differ by where the picture goes and by the number of lights in it. The look's own target behaves as the screen does (look.js),
     // so they are built as for the screen. And the game has two numbers of lights: the gun's flash light hangs on the hand, which is hidden at
     // the menu and in a vehicle. Both sets are started here, the menu's last so it is the one in use, and waited for without stopping the picture.
-    const keep=renderer.getRenderTarget(),had=renderer.info.programs.length,shown=hand.visible,wait=new Set();renderer.setRenderTarget(null);
-    try{for(const on of[!shown,shown]){hand.visible=on;for(const m of renderer.compile(rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{hand.visible=shown;renderer.setRenderTarget(keep)}lap("compile");
+    // The scene is told before each, as it is before a frame, so anything that evens the number of lights out has its say: then both are one.
+    const keep=renderer.getRenderTarget(),had=renderer.info.programs.length,shown=hand.visible,wait=new Set(),as=on=>{hand.visible=on;scene.onBeforeRender(renderer,scene,cam,null)};renderer.setRenderTarget(null);
+    try{for(const on of[!shown,shown]){as(on);for(const m of renderer.compile(rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{as(shown);renderer.setRenderTarget(keep)}lap("compile");
     for(const until=t+20000;performance.now()<until&&[...wait].some(p=>!p.isReady());)await new Promise(r=>setTimeout(r,20));
     ms.shaders=Math.round(performance.now()-t);st.built=renderer.info.programs.length-had;built=true;return still()}
   function attach(){const t=performance.now();scene.add(rows.group);
@@ -1794,7 +1807,7 @@ function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
   {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7});surf.glow(propMesh.lamp.material)}
   drawTown=townSkin(gltf["town-facades"]);
-  new RGBELoader().loadAsync("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer);scene.environment=p.fromEquirectangular(t).texture;hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
+  new RGBELoader().loadAsync("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer),dark=scene.environment;scene.environment=p.fromEquirectangular(t).texture;dark?.dispose();hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
   const d=gltf["lite-crawler"].scene;d.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});d.scale.setScalar(1.12);dozer.node.add(d);
   {const g=gltf["gun-launcher"].scene.clone();g.scale.setScalar(1.7);g.position.set(0,3.55,0);g.rotation.y=Math.PI;dozer.node.add(g)}
   for(const r of roles)makeCrowd(r,gltf["town-"+r]);

@@ -1,0 +1,34 @@
+[
+  {
+    "file": "hero.jpg",
+    "target": "/static/media/blog/bring-your-own-power-deals/hero.webp",
+    "type": "photo",
+    "credit": "Photo: United States Nuclear Regulatory Commission · Public domain · Wikimedia Commons",
+    "licence": "https://commons.wikimedia.org/wiki/File:Beaver_Valley_Nuclear_Power_Plant.jpg",
+    "caption": "Beaver Valley Nuclear Power Plant in Shippingport, Pennsylvania, where Vistra agreed to supply Amazon with 1,872 MW. Photo: United States Nuclear Regulatory Commission · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Beaver_Valley_Nuclear_Power_Plant.jpg)"
+  },
+  {
+    "file": "fig-1.jpg",
+    "target": "/static/media/blog/bring-your-own-power-deals/fig-1.webp",
+    "type": "photo",
+    "credit": "Photo: Matthew T Rader · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Transmission lines in East Texas carry electricity across the state, where NRG plans a 1.2 GW gas plant for a data center customer in Freestone County. Photo: Matthew T Rader · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transmission_towers_at_sunset_in_East_Texas.jpg)"
+  },
+  {
+    "file": "fig-2.jpg",
+    "target": "/static/media/blog/bring-your-own-power-deals/fig-2.webp",
+    "type": "photo",
+    "credit": "Photo: Tony Webster · CC BY-SA 2.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+    "caption": "Xcel Energy's Sherburne County Generating Station in Minnesota, one of the utility's existing power plants. Photo: Tony Webster · CC BY-SA 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sherco_Generating_Station_-_Xcel_Energy_Sherburne_County_Coal-Fired_Power_Plant_-_Sunset_%2824077210421%29.jpg)"
+  },
+  {
+    "file": "fig-3.png",
+    "target": "/static/media/blog/bring-your-own-power-deals/fig-3.webp",
+    "type": "chart",
+    "credit": "Chart: ODC Matrix · Source: DCD, CloudNews and ENR",
+    "licence": "—",
+    "caption": "Four December announcements describe different kinds of capacity: new generation, contracted reactor output, a new gas plant and proposed reactors. Chart: ODC Matrix · Source: DCD, CloudNews and ENR"
+  }
+]

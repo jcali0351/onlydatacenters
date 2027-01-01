@@ -1,0 +1,34 @@
+[
+  {
+    "file": "hero.jpg",
+    "target": "/static/media/blog/texas-ai-data-center-powered-land-180-mw/hero.webp",
+    "type": "illustration",
+    "credit": "Illustration: ODC Matrix",
+    "licence": "—",
+    "caption": "Illustrative construction scene from the ODC Matrix film library. The image does not depict the Texas project. Illustration: ODC Matrix"
+  },
+  {
+    "file": "fig-1.jpg",
+    "target": "/static/media/blog/texas-ai-data-center-powered-land-180-mw/fig-1.webp",
+    "type": "photo",
+    "credit": "Photo: Leaflet · CC BY-SA 3.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "Wind turbines at the Brazos Wind Farm near Fluvanna, Texas, part of the generation supplying the state where New Era plans its data center campus. Photo: Leaflet · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GreenMountainWindFarm_Fluvanna_2004.jpg)"
+  },
+  {
+    "file": "fig-2.jpg",
+    "target": "/static/media/blog/texas-ai-data-center-powered-land-180-mw/fig-2.webp",
+    "type": "photo",
+    "credit": "Photo: John Cummings · CC BY-SA 3.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "A transmission tower on U.S. Route 90 in Texas photographed during tower construction; the image does not show the New Era project. Photo: John Cummings · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electricity_transmission_tower_erection_on_the_U.S._Route_90_in_Texas_03.JPG)"
+  },
+  {
+    "file": "fig-3.jpg",
+    "target": "/static/media/blog/texas-ai-data-center-powered-land-180-mw/fig-3.webp",
+    "type": "photo",
+    "credit": "Photo: Andrew nyr · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "The Infomart data center in Dallas, Texas, a separate operating facility, shown here for context. Photo: Andrew nyr · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Infomart_Dallas_Exterior.jpg)"
+  }
+]

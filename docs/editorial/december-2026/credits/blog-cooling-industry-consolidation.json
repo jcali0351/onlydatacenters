@@ -1,0 +1,34 @@
+[
+  {
+    "file": "hero.jpg",
+    "target": "/static/media/blog/cooling-industry-consolidation/hero.webp",
+    "type": "photo",
+    "credit": "Photo: Rsparks3 · CC0 · Wikimedia Commons",
+    "licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Rows of cooling units and solar panels cover the roof of a data center. Photo: Rsparks3 · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg)"
+  },
+  {
+    "file": "fig-1.jpg",
+    "target": "/static/media/blog/cooling-industry-consolidation/fig-1.webp",
+    "type": "photo",
+    "credit": "Photo: Saud · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "An air-cooled liquid chiller, one of the equipment types covered by the Munters orders and the Modexus product range. Photo: Saud · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Air_Cooled_Liquid_Chiller.jpg)"
+  },
+  {
+    "file": "fig-2.jpg",
+    "target": "/static/media/blog/cooling-industry-consolidation/fig-2.webp",
+    "type": "photo",
+    "credit": "Photo: Wikideas1 · CC0 · Wikimedia Commons",
+    "licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Trane buildings in La Crosse; Trane Technologies agreed to buy Baltimore Aircoil for $6.75 billion. Photo: Wikideas1 · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trane_buildings_La_Crosse.jpg)"
+  },
+  {
+    "file": "fig-3.jpg",
+    "target": "/static/media/blog/cooling-industry-consolidation/fig-3.webp",
+    "type": "photo",
+    "credit": "Photo: Perfectvinod · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Industrial counterflow cooling towers at a fruit processing plant, one example of the heat-rejection equipment covered by these deals. Photo: Perfectvinod · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Industrial_Counterflow_Cooling_Towers.jpg)"
+  }
+]

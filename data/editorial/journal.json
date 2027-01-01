@@ -1,0 +1,103 @@
+{
+  "name": "ODC Matrix Journal",
+  "issue": "01",
+  "issueDate": "December 2026",
+  "featured": "blog-texas-ai-data-center-powered-land-180-mw",
+  "seoTitle": "ODC Matrix Journal | Data center analysis, field guides and catalog notes",
+  "description": "The ODC Matrix Journal publishes sourced analysis of data center power, land and computing, with field guides, catalog snapshots and a live industry news feed.",
+  "newsFeed": "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/news/news.json",
+  "signalCount": 8,
+  "rssPath": "/journal.xml",
+  "indexPath": "/journal-index.json",
+  "pageSize": 12,
+  "latestCount": 6,
+  "calculator": {
+    "capacityMw": 180,
+    "hoursPerDay": 24,
+    "hoursPerYear": 8760,
+    "capacityNote": "180 MW is the leased IT capacity in the December 2026 Texas disclosures covered in Beyond the Megawatt.",
+    "yearNote": "8,760 hours is the year length implied by the power guide example that a 100 MW data center at full load uses 876,000 MWh a year."
+  },
+  "series": [
+    {
+      "id": "issue-01",
+      "title": "Issue 01",
+      "status": "open",
+      "dek": "The first Journal issue, opened with a sourced reading of a Texas 180 MW lease and power agreement."
+    },
+    {
+      "id": "news-series",
+      "title": "News series",
+      "status": "open",
+      "dek": "Sourced notes on reported projects, votes, financing and power deals."
+    },
+    {
+      "id": "development-journal",
+      "title": "Development Journal",
+      "status": "open",
+      "dek": "Notes on how the ODC Matrix catalog, tools and pages change."
+    }
+  ],
+  "library": [
+    {
+      "id": "learn-data-centers",
+      "href": "/learn-data-centers.html",
+      "title": "What is a data center?",
+      "kicker": "Basics",
+      "category": "Field guide",
+      "tags": ["basics", "power", "cooling"],
+      "deck": "A data center is a building designed to keep thousands of computers running safely, around the clock.",
+      "image": ["/static/media/heroes/campus.webp", "Campus", "Illustration of a data center campus", 1280, 560]
+    },
+    {
+      "id": "learn-power",
+      "href": "/learn-power.html",
+      "title": "How power reaches a server",
+      "kicker": "Electricity",
+      "category": "Field guide",
+      "tags": ["power", "grid", "pue"],
+      "deck": "Power is the first thing a data center needs, and usually the hardest to get. Here is what the numbers mean, and where the electricity is coming from.",
+      "image": ["/static/media/heroes/grid.webp", "Power delivery", "Illustration of an electrical substation and transmission lines", 1280, 560]
+    },
+    {
+      "id": "learn-cooling",
+      "href": "/learn-cooling.html",
+      "title": "Where the heat goes",
+      "kicker": "Cooling",
+      "category": "Field guide",
+      "tags": ["cooling", "water"],
+      "deck": "Almost every watt a data center uses turns into heat, and that heat has to go somewhere.",
+      "image": ["/static/media/heroes/hall.webp", "Computing", "Illustration of server cabinets along a blue-lit aisle", 1280, 560]
+    },
+    {
+      "id": "field-guide",
+      "href": "/field-guide.html",
+      "title": "Field guide to data centers",
+      "kicker": "On the ground",
+      "category": "Field guide",
+      "tags": ["equipment", "cooling", "power"],
+      "deck": "You can tell a lot about a data center from the road. Here is what each piece of equipment does, from cooling towers and their winter plumes to substations and fiber vaults.",
+      "image": ["/static/media/directory/fieldwork.webp", "Construction", "Cranes above a campus under construction in evening light", 1280, 720]
+    },
+    {
+      "id": "history",
+      "href": "/history.html",
+      "title": "A history of data centers, the cloud and AI",
+      "kicker": "History",
+      "category": "Field guide",
+      "tags": ["history", "cloud", "ai"],
+      "deck": "Today's gigawatt AI campuses are the latest chapter in a story that began with a single room of vacuum tubes in 1946.",
+      "image": ["/static/media/studio/robot-aisle.webp", "Hall", "Illustration of a server hall aisle", 1600, 900]
+    },
+    {
+      "id": "inside",
+      "href": "/inside.html",
+      "title": "Inside a data center",
+      "kicker": "Inside",
+      "category": "Field guide",
+      "tags": ["racks", "power", "cooling"],
+      "deck": "Follow the power from the high-voltage grid to the AI chips, then the heat back out to the sky.",
+      "image": ["/static/media/studio/server-tray.webp", "Servers", "Illustration of a server tray", 1600, 900]
+    }
+  ]
+}

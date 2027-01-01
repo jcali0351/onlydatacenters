@@ -1739,7 +1739,111 @@ let last=performance.now(),slow=0,frames=0;
 function frame(now){
   requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;pad?.poll(dt);if(panel.on){panel.step(dt);return}step(dt)
 }
+// Independent street vendor. Stock and prices come exclusively from the Workbench.
+const victor=(()=>{
+  const root=new THREE.Group();root.name="Victor Wang";scene.add(root);root.visible=false;
+  const prompt=document.createElement("button");prompt.id="victorShop";prompt.hidden=true;
+  prompt.style.cssText="position:fixed;z-index:32;left:50%;top:62%;transform:translateX(-50%);background:#061c28ed;color:#bdf6ff;border:1px solid #26d6ff;border-radius:12px;font:bold 14px system-ui;padding:12px;min-height:46px;white-space:nowrap;pointer-events:auto";
+  prompt.textContent=TOUCH?"Victor Wang · Trade":"Victor Wang · Trade [J]";
+  document.body.append(prompt);
+  let mesh,loading=false,near=false,shop=null,x=-13,dir=1,phase=0,turn=0,angle=Math.PI/2;
+  function load(){
+    loading=true;
+    L.load("cast/victor.glb",g=>{
+      const m=g.scene.children[0];if(!m?.isMesh||m.morphTargetInfluences?.length!==4)return;
+      mesh=m;mesh.name="Merchant walk";mesh.position.y=.951;mesh.castShadow=true;
+      root.add(mesh);
+    },undefined,()=>{});
+  }
+  function tick(dt){
+    const active=mode==="camp"&&camp?.state.on;
+    const distance=Math.hypot(man.x-x,man.z+38.4);
+    if(active&&run&&!loading&&distance<35)load();
+    root.visible=!!(active&&mesh&&distance<48&&(run||paused));
+    near=root.visible&&run&&!driving&&distance<3.6&&man.y<2;
+    prompt.hidden=!near;
+    if(!root.visible||!run)return;
+    const walk=!near&&turn<=0;
+    if(walk){
+      const dx=Math.min(dt*.86,dir>0?-7-x:x+15);
+      x+=dir*dx;phase=(phase+dx/1.04)%1;
+      if(x>=-7||x<=-15){turn=1;dir=-dir}
+    }else if(!near)turn-=dt;
+    const target=near?Math.atan2(man.x-x,man.z+38.4):dir*Math.PI/2;
+    angle+=Math.atan2(Math.sin(target-angle),Math.cos(target-angle))*Math.min(1,dt*8);
+    root.position.set(x,0,-38.4);root.rotation.y=angle;
+    const weights=mesh.morphTargetInfluences;
+    for(let k=0;k<2;k++){
+      const p=(phase+k*.5)%1,t=p*2-1;
+      // Planted foot moves back exactly as far as the walk advances.
+      const stride=p<.5?.26-p*1.04:-.26+.52*t*t*(3-2*t);
+      const lift=p<.5?0:Math.sin(Math.PI*t);
+      weights[k*2]=walk?stride:weights[k*2]*Math.max(0,1-dt*12);
+      weights[k*2+1]=walk?lift:weights[k*2+1]*Math.max(0,1-dt*12);
+    }
+  }
+  let data;
+  async function open(){
+    if(!near||!run||shop)return;
+    pause();prompt.hidden=true;
+    const d=shop=document.createElement("dialog");d.id="victor";
+    d.style.cssText="width:min(440px,92vw);max-height:86dvh;box-sizing:border-box;padding:22px 20px;background:linear-gradient(155deg,#10394a,#06141f 55%);color:#e9fbff;border:1px solid #289eb7;border-radius:20px;font:15px/1.45 system-ui";
+    d.innerHTML='<small style="color:#60e6ff;letter-spacing:2px">STREET EXCHANGE</small><h2 style="margin:4px 0">Victor Wang</h2><div role="status">Checking Workbench inventory…</div><section></section><button type="button">Return to street</button>';
+    const body=d.querySelector("section"),status=d.querySelector("div"),exit=d.querySelector("button");
+    const style="display:block;width:100%;text-align:left;min-height:46px;margin:8px 0;padding:11px 13px;font:bold 14px system-ui;border-radius:10px;border:1px solid #33657a;background:#133345;color:#ecfcff;cursor:pointer";
+    exit.style.cssText=style+";text-align:center;background:transparent";exit.onclick=()=>d.close();
+    d.onclose=()=>{shop=null;d.remove();if(paused&&mode==="camp")$("resume")?.click()};
+    d.addEventListener("keydown",e=>{e.stopPropagation();if(e.repeat)e.preventDefault()});
+    document.body.append(d);d.showModal();
+    function item(label,fn,id){
+      const b=document.createElement("button");b.type="button";b.style.cssText=style;
+      b.textContent=label;b.onclick=fn;b.dataset.offer=id||"";body.append(b);return b;
+    }
+    try{
+      const m=await import("./tech-race-adapter.js");
+      data??=camp.techRace?{catalog:camp.techRace.catalog,contractsPack:camp.techRace.contractsPack,assets:camp.techRace.assets}:await m.loadTechRacePackageData();
+      if(!d.open||!paused||mode!=="camp")return;
+      const a=camp.techRace||m.createNativeTechRaceAdapter({...data,campaign:camp});
+      function list(){
+        const state=a.getState();body.replaceChildren();
+        status.textContent="“The good parts never stay on the shelf.”";
+        const h=document.createElement("p");h.style.color="#66ecff";h.textContent=state.credits.toLocaleString("en-US")+" Workbench credits · Site cash separate";body.append(h);
+        for(const sku of state.procurement.filter(s=>["gpu_tensor_a4","chassis_4u_gpu","psu_plat_2400","switch_tor_1u","ssd_nvme_4t"].includes(s.skuId))){
+          const b=item(sku.name+"  ·  "+sku.costDisplay,()=>review(sku),sku.skuId);
+          if(!sku.affordable){b.disabled=true;b.style.opacity=".65";b.textContent+=" · Insufficient credits"}
+        }
+      }
+      function review(sku){
+        const prev=a.exportExt();body.replaceChildren();
+        status.textContent="One "+sku.name+" · "+sku.costDisplay+". Balance after purchase "+(prev.credits-sku.cost).toLocaleString("en-US")+" cr. "+(sku.reserveWarning||"");
+        const cancel=item("Cancel",list);cancel.focus();
+        const buy=item("Confirm purchase",()=>{
+          if(buy.disabled||!buy.isConnected||!d.open||!paused||camp.techRace!==a)return;
+          buy.disabled=true;
+          try{
+            if(JSON.stringify(a.exportExt())!==JSON.stringify(prev))throw Error();
+            const draft=m.createNativeTechRaceAdapter({...data});draft.begin(prev);
+            const result=draft.procurePart({skuId:sku.skuId,qty:1});
+            const next=draft.exportExt();
+            if(!result.ok||next.credits!==prev.credits-sku.cost)throw Error();
+            try{a.begin(next);if(!camp.store())throw Error()}catch(e){a.begin(prev);throw e}
+            body.replaceChildren();status.textContent=sku.name+" saved to Workbench inventory. "+next.credits.toLocaleString("en-US")+" cr remaining.";
+            item("Install in Hardware Workbench",()=>{d.onclose=()=>{shop=null;d.remove();camp.openWorkbench()};d.close()},"bench").focus();
+            item("Browse more parts",list);
+          }catch{body.replaceChildren();status.textContent="Order unavailable. No credits spent.";item("Refresh listings",list)}
+        },"confirm");
+        buy.style.background="#00c7f6";buy.style.color="#041922";
+      }
+      list();
+    }catch{status.textContent="Workbench unavailable. No order placed."}
+  }
+  prompt.onclick=open;
+  window.addEventListener("keydown",e=>{if(e.code==="KeyJ"&&!e.repeat&&near&&run){e.preventDefault();open()}});
+  return tick;
+})();
+
 function step(dt,draw=true){
+  victor(dt);
   TT+=dt;clockU.value=TT;frames++;
   if(run){
     cool-=dt;if(comboT>0&&(comboT-=dt)<=0)comboN=0;heatV=Math.max(0,heatV-dt*.7);if(mode==="demo"&&(time-=dt)<=0){over("Time's up");}

@@ -1,24 +1,29 @@
 /* Local Journal preview. Does not install to the CMS or write production files.
- * Usage: node tools/preview-journal.js SHELL_DIR OUT_DIR [PORT]
- * SHELL_DIR must contain news.html and index.html. */
+ * Usage: node tools/preview-journal.js SHELL_DIR OUT_DIR [PORT] [--scale]
+ * SHELL_DIR must contain news.html and index.html.
+ * --scale adds a local fixture of 100 news posts, 4 December posts and a development-journal series. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const https = require('node:https');
 const {buildPages} = require('./journal-render');
+const {scalePosts} = require('./journal-scale-fixture');
 const root = path.resolve(__dirname, '..');
 const source = process.argv[2];
 const out = process.argv[3];
-const port = Number(process.argv[4] || 4177);
+const port = Number(process.argv[4] && process.argv[4] !== '--scale' ? process.argv[4] : 4177);
+const scale = process.argv.includes('--scale');
 if (!source || !out) {
   console.error('Usage: node tools/preview-journal.js SHELL_DIR OUT_DIR [PORT]');
   process.exit(1);
 }
 fs.mkdirSync(out, {recursive:true});
+const basePosts = JSON.parse(fs.readFileSync(path.join(root,'data/editorial/posts.json'),'utf8'));
 const pages = buildPages(
   fs.readFileSync(path.join(source,'news.html'),'utf8'),
-  fs.readFileSync(path.join(source,'index.html'),'utf8')
+  fs.readFileSync(path.join(source,'index.html'),'utf8'),
+  scale ? {posts: scalePosts(basePosts)} : {}
 );
 for (const [name, html] of Object.entries(pages)) fs.writeFileSync(path.join(out, name), html);
 const localStatic = new Set(['/static/css/odc-blog.css','/static/js/odc-blog.js','/static/fonts/archivo-variable.woff2']);
@@ -40,7 +45,7 @@ http.createServer((req, res) => {
   if (clean === '/') { res.writeHead(302, {Location:'/blog.html'}); return res.end(); }
   const generated = clean === '/' ? 'blog.html' : clean.slice(1);
   const localPage = path.join(out, generated);
-  if (pages[generated] || fs.existsSync(localPage) && generated.endsWith('.html') || generated === 'journal.xml') {
+  if (pages[generated] || fs.existsSync(localPage) && /\.(html|xml|json)$/.test(generated)) {
     if (fs.existsSync(localPage)) return send(res, 200, fs.readFileSync(localPage), mime[path.extname(localPage)] || 'text/plain');
   }
   if (localStatic.has(clean) || clean.startsWith('/static/media/') || clean.startsWith('/static/fonts/')) {

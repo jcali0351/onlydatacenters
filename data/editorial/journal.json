@@ -8,6 +8,9 @@
   "newsFeed": "https://raw.githubusercontent.com/jcali0351/onlydatacenters/main/data/news/news.json",
   "signalCount": 8,
   "rssPath": "/journal.xml",
+  "indexPath": "/journal-index.json",
+  "pageSize": 12,
+  "latestCount": 6,
   "calculator": {
     "capacityMw": 180,
     "hoursPerDay": 24,

@@ -79,9 +79,20 @@ def main():
         for post in json.load(open(posts_path, encoding="utf-8")):
             if (post.get("status") or "published") == "draft":
                 continue
-            loc = post["slug"] + ".html"
+            slug = str(post["slug"]).removesuffix(".html")
+            loc = (slug if slug.startswith("blog-") else "blog-" + slug) + ".html"
             main_pages.append({"loc": loc, "lastmod": post.get("published") or post.get("asOf") or TODAY,
                                "changefreq": "monthly", "priority": "0.7", "images": []})
+        published = [p for p in json.load(open(posts_path, encoding="utf-8")) if (p.get("status") or "published") != "draft"]
+        def slugify(value):
+            out = "".join(ch.lower() if ch.isalnum() else "-" for ch in str(value)).strip("-")
+            return out or "item"
+        extra = ["blog-archive.html"]
+        extra += sorted({"blog-" + str(p.get("published") or "")[:7] + ".html" for p in published if p.get("published")})
+        extra += sorted({"blog-category-" + slugify(p.get("category")) + ".html" for p in published if p.get("category")})
+        extra += sorted({"blog-tag-" + slugify(tag) + ".html" for p in published for tag in (p.get("tags") or [])})
+        for loc in extra:
+            main_pages.append({"loc": loc, "lastmod": TODAY, "changefreq": "weekly", "priority": "0.5", "images": []})
 
     # every data center's page: its hand-picked photos, else the ones found for it on Commons
     fac = []

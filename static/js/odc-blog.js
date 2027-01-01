@@ -33,28 +33,54 @@
     root.querySelector('.j-meter text').textContent = percent.toFixed(1) + '%';
   });
 
+  const tools = root.querySelector('.j-tools[data-index]');
   const search = root.querySelector('#j-search');
-  const cards = [...root.querySelectorAll('.j-card')];
+  const grid = root.querySelector('#j-cards');
   const count = root.querySelector('#j-count');
   const empty = root.querySelector('#j-empty');
+  const more = root.querySelector('#j-more');
   let category = 'All';
   let series = '';
-  function applyFilters() {
-    if (!cards.length) return;
+  let shownLimit = tools ? Number(tools.dataset.pageSize) || 12 : 12;
+  let indexPosts = null;
+  const esc = value => String(value||'').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  function cardHtml(post) {
+    const when = post.published ? new Date(post.published + 'T00:00:00Z').toLocaleDateString('en-US', {timeZone:'UTC', month:'short', day:'numeric', year:'numeric'}) : '';
+    return `<article class="j-card"><a href="${esc(post.url)}"><img src="${esc(post.image)}" alt="${esc(post.alt)}" width="${esc(post.width)}" height="${esc(post.height)}" loading="lazy"><span class="j-kicker">${esc(post.category)}</span><strong>${esc(post.headline)}</strong><p>${esc(post.excerpt)}</p><span class="j-card-meta">${esc(post.minutes)} min read${when ? ' · ' + when : ''}</span></a></article>`;
+  }
+  function filteredPosts() {
     const q = (search && search.value || '').trim().toLowerCase();
-    let shown = 0;
-    for (const card of cards) {
-      const matchCategory = category === 'All' || card.dataset.category === category || (category === 'Analysis' && card.dataset.kind === 'analysis');
-      const matchSeries = !series || card.dataset.series === series;
-      const matchQuery = !q || (card.dataset.search || '').includes(q);
-      const visible = matchCategory && matchSeries && matchQuery;
-      card.hidden = !visible;
-      if (visible) shown++;
-    }
-    if (count) count.textContent = shown + (shown === 1 ? ' entry' : ' entries');
-    if (empty) empty.hidden = shown !== 0;
+    return (indexPosts || []).filter(post => {
+      const matchCategory = category === 'All' || post.category === category;
+      const matchSeries = !series || post.series === series;
+      const matchQuery = !q || (post.search || '').includes(q);
+      return matchCategory && matchSeries && matchQuery;
+    });
+  }
+  function renderIndex() {
+    if (!grid || !indexPosts) return;
+    const matches = filteredPosts();
+    const visible = matches.slice(0, shownLimit);
+    grid.innerHTML = visible.map(cardHtml).join('');
+    if (count) count.textContent = matches.length + (matches.length === 1 ? ' story' : ' stories');
+    if (empty) empty.hidden = matches.length !== 0;
+    if (more) more.hidden = visible.length >= matches.length;
+  }
+  function applyFilters() {
+    shownLimit = tools ? Number(tools.dataset.pageSize) || 12 : 12;
+    if (indexPosts) renderIndex();
+  }
+  if (tools) {
+    fetch(tools.dataset.index).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+      indexPosts = data.posts || [];
+      renderIndex();
+    }).catch(() => {});
   }
   if (search) search.addEventListener('input', applyFilters);
+  if (more) more.addEventListener('click', () => {
+    shownLimit += tools ? Number(tools.dataset.pageSize) || 12 : 12;
+    renderIndex();
+  });
   const filterGroup = root.querySelector('.j-filters[aria-label="Filter by category"]');
   if (filterGroup) {
     filterGroup.addEventListener('click', event => {
@@ -75,7 +101,6 @@
       applyFilters();
     });
   }
-  applyFilters();
 
   const model = root.querySelector('.j-model');
   const slider = root.querySelector('#j-load');

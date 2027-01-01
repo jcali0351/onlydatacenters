@@ -10,14 +10,12 @@ const file = p => fs.readFileSync(path.join(root,p));
 const json = p => JSON.parse(file(p));
 const origin = 'https://odcmatrix.com';
 const journal = json('data/editorial/journal.json');
-const posts = json('data/editorial/posts.json');
+let posts = json('data/editorial/posts.json');
 const summary = json('data/site/summary.json');
 const feed = json('data/news/news.json');
 const blog = '/blog.html';
-const published = posts.filter(p => (p.status || 'published') !== 'draft');
-const featured = published.find(p => p.slug === journal.featured) || published[0];
-assert(featured, 'Journal needs a published featured post');
-const article = '/' + featured.slug + '.html';
+const pageSize = journal.pageSize || 12;
+const latestCount = journal.latestCount || 6;
 const fallbackSlide = ['/static/media/directory/fieldwork.webp','Illustration','Illustration from the ODC Matrix film library',1280,720];
 const slidesOf = post => (post.slides && post.slides.length) ? post.slides : [fallbackSlide];
 const format = n => Number(n).toLocaleString('en-US');
@@ -26,7 +24,26 @@ const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const link = (href,text,cls='') => `<a class="${cls}" href="${esc(href)}">${esc(text)}</a>`;
 const words = post => (post.sections||[]).flatMap(s => s.paragraphs||[]).join(' ').trim().split(/\s+/).filter(Boolean).length;
 const minutes = post => Math.max(1, Math.round(words(post) / 200) || 1);
-const postUrl = post => '/' + post.slug + '.html';
+const slugify = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'item';
+const postFile = post => {
+  const slug = String(post.slug||'').replace(/\.html$/,'');
+  return (slug.startsWith('blog-') ? slug : 'blog-' + slug) + '.html';
+};
+const postUrl = post => '/' + postFile(post);
+const monthKey = post => String(post.published || post.asOf || '').slice(0,7);
+const monthLabel = key => key ? new Date(key+'-01T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',year:'numeric'}) : 'Undated';
+const byNewest = (a,b) => String(b.published||b.asOf||'').localeCompare(String(a.published||a.asOf||'')) || String(a.headline||'').localeCompare(String(b.headline||''));
+let published = [];
+let featured = null;
+let article = '';
+function usePosts(list){
+  posts = list;
+  published = posts.filter(p => (p.status || 'published') !== 'draft').slice().sort(byNewest);
+  featured = published.find(p => p.slug === journal.featured) || published[0];
+  assert(featured, 'Journal needs a published featured post');
+  article = postUrl(featured);
+}
+usePosts(posts);
 const icon = name => {
   const paths = {
     book:'M12 7 3 3v14l9 4 9-4V3l-9 4v14 M6 8l3 1.5M6 12l3 1.5M15 9.5 18 8m-3 5.5 3-1.5',
@@ -79,13 +96,15 @@ function image(s,high=false) {
   const [src,,alt,width,height]=s;
   return `<img src="${src}" alt="${esc(alt)}" width="${width}" height="${height}" ${high?'fetchpriority="high"':'loading="lazy"'}>`;
 }
-function pageHead(kind, post){
+function pageHead(kind, post, listing){
   const isStory = kind==='story';
-  const canonical = origin+(isStory?postUrl(post):blog);
-  const title = isStory?(post.seoTitle || post.headline+' | ODC Matrix'):journal.seoTitle;
-  const description = isStory?(post.excerpt || post.deck || post.headline):journal.description;
+  const path = isStory ? postUrl(post) : (listing ? listing.path : blog);
+  const canonical = origin+path;
+  const title = isStory?(post.seoTitle || post.headline+' | ODC Matrix'):(listing?listing.title:journal.seoTitle);
+  const description = isStory?(post.excerpt || post.deck || post.headline):(listing?listing.description:journal.description);
   const imageUrl = origin+(isStory?slidesOf(post)[0][0]:slidesOf(featured)[0][0]);
   const crumbs=[['ODC Matrix','/'],['Blog',blog]];
+  if(listing && listing.path !== blog) crumbs.push([listing.crumb, listing.path]);
   if(isStory) crumbs.push([post.headline, postUrl(post)]);
   const trail={'@type':'BreadcrumbList','@id':canonical+'#trail',itemListElement:crumbs.map(([name,href],i)=>({'@type':'ListItem',position:i+1,name,item:origin+href}))};
   const storyNode = p => ({'@type':['Article','BlogPosting'],'@id':origin+postUrl(p)+'#story',url:origin+postUrl(p),
@@ -112,12 +131,13 @@ function pageHead(kind, post){
   const trailHtml = `<nav class="j-crumb" aria-label="Breadcrumb">${crumbs.map(([t,k],i)=>i===crumbs.length-1?`<span aria-current="page">${esc(t)}</span>`:link(k,t)).join('<i aria-hidden="true">/</i>')}</nav>`;
   return {meta,trailHtml};
 }
-function mast(isStory,trail){
+function mast(isStory,trail, listing){
+  const heading = listing && listing.path !== blog;
   return `<header class="j-head">
     <div class="j-meta">${trail}<div class="j-meta-links"><a href="${esc(journal.rssPath)}">${icon('rss')} RSS ${icon('out')}</a><a href="/news.html">${icon('news')} News feed ${icon('out')}</a></div></div>
-    <div class="j-mast">${isStory?'<a href="/blog.html">':'<h1>'}<span>ODC Matrix</span> Journal${isStory?'</a>':'</h1>'}
+    <div class="j-mast">${isStory||heading?'<a href="/blog.html">':'<h1>'}<span>ODC Matrix</span> Journal${isStory||heading?'</a>':'</h1>'}
       <div class="j-issue"><span>Issue ${esc(journal.issue)}</span> ${esc(journal.issueDate)}</div></div>
-    ${isStory?'':`<p class="j-standfirst">${esc(journal.description)}</p>`}
+    ${isStory||heading?'':`<p class="j-standfirst">${esc(journal.description)}</p>`}
   </header>`;
 }
 function cardData(item){
@@ -139,40 +159,59 @@ function feature(){
       <a class="j-go" href="${postUrl(post)}">Read the story ${icon('arrow')}</a>
     </div></article>`;
 }
+function storyCard(post){
+  const s = slidesOf(post)[0];
+  return `<article class="j-card" ${cardData({...post, kind: post.kind || 'analysis'})}>
+      <a href="${postUrl(post)}">${image(s)}<span class="j-kicker">${esc(post.category)}</span>
+      <strong>${esc(post.headline)}</strong><p>${esc(post.excerpt || post.deck || '')}</p>
+      <span class="j-card-meta">${minutes(post)} min read${post.published?' · '+date(post.published):''}</span></a></article>`;
+}
+function months(){
+  const counts = new Map();
+  for (const post of published) {
+    const key = monthKey(post);
+    if (key) counts.set(key, (counts.get(key)||0)+1);
+  }
+  return [...counts.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+}
+function archiveNav(){
+  const items = months();
+  if (!items.length) return '';
+  return `<nav class="j-months" aria-label="Month archive"><a href="/blog-archive.html">All months</a>${items.map(([key,n])=>`<a href="/blog-${esc(key)}.html">${esc(monthLabel(key))} <span>${n}</span></a>`).join('')}</nav>`;
+}
+function latestRail(){
+  const latest = published.filter(p => p.slug !== featured.slug).slice(0, latestCount);
+  if (!latest.length) return '';
+  return `<section class="j-latest" aria-labelledby="j-latest-title"><div class="j-tools-head"><h2 id="j-latest-title">Latest</h2><a class="j-text" href="/blog-archive.html">Month archive ${icon('arrow')}</a></div>
+    <ol>${latest.map(post=>`<li><a href="${postUrl(post)}"><span class="j-kicker">${esc(post.category)}</span><strong>${esc(post.headline)}</strong><span class="j-card-meta">${post.published?date(post.published):''}</span></a></li>`).join('')}</ol></section>`;
+}
 function hubCards(){
-  const stories = published.filter(p => p.slug !== featured.slug).map(post => {
-    const s = slidesOf(post)[0];
-    return `<article class="j-card" ${cardData({...post, kind: post.kind || 'analysis'})}>
-      <a href="${postUrl(post)}">${image(s)}<span class="j-kicker">${esc(post.category)}</span>
-      <strong>${esc(post.headline)}</strong><p>${esc(post.excerpt || post.deck || '')}</p>
-      <span class="j-card-meta">${minutes(post)} min read${post.published?' · '+date(post.published):''}</span></a></article>`;
-  });
-  const featuredCard = (() => {
-    const post = featured, s = slidesOf(post)[0];
-    return `<article class="j-card" ${cardData({...post, kind: post.kind || 'analysis'})}>
-      <a href="${postUrl(post)}">${image(s)}<span class="j-kicker">${esc(post.category)}</span>
-      <strong>${esc(post.headline)}</strong><p>${esc(post.excerpt || post.deck || '')}</p>
-      <span class="j-card-meta">${minutes(post)} min read${post.published?' · '+date(post.published):''}</span></a></article>`;
-  })();
-  const guides = journal.library.map(item => `<article class="j-card" ${cardData({...item, kind:'guide'})}>
+  return published.slice(0, pageSize).map(storyCard).join('');
+}
+function guides(){
+  return `<section class="j-guides" aria-labelledby="j-guides-title"><h2 id="j-guides-title">Field guides</h2><div class="j-cards">${journal.library.map(item => `<article class="j-card" ${cardData({...item, kind:'guide'})}>
       <a href="${esc(item.href)}">${image(item.image)}<span class="j-kicker">${esc(item.kicker)}</span>
       <strong>${esc(item.title)}</strong><p>${esc(item.deck)}</p>
-      <span class="j-card-meta">${esc(item.category)}</span></a></article>`);
-  return [featuredCard, ...stories, ...guides].join('');
+      <span class="j-card-meta">${esc(item.category)}</span></a></article>`).join('')}</div></section>`;
 }
 function filters(){
-  const cats = ['All', ...new Set(['Analysis', ...published.map(p=>p.category), 'Field guide'])];
-  return `<section class="j-tools" aria-labelledby="j-library-title">
+  const cats = ['All', ...new Set(published.map(p=>p.category).filter(Boolean))];
+  const tags = [...new Set(published.flatMap(p=>p.tags||[]))].slice(0, 16);
+  return `<section class="j-tools" aria-labelledby="j-library-title" data-index="${esc(journal.indexPath||'/journal-index.json')}" data-page-size="${pageSize}">
     <div class="j-tools-head"><h2 id="j-library-title">From the Journal</h2>
-      <p id="j-count" class="j-label" aria-live="polite"></p></div>
+      <p id="j-count" class="j-label" aria-live="polite">${published.length} ${published.length===1?'story':'stories'}</p></div>
+    ${archiveNav()}
     <div class="j-toolbar">
       <label class="j-search">${icon('search')}<span class="j-sr">Search the Journal</span>
-        <input id="j-search" type="search" placeholder="Search stories, guides and tags" autocomplete="off"></label>
+        <input id="j-search" type="search" placeholder="Search stories, series and tags" autocomplete="off"></label>
       <div class="j-filters" role="group" aria-label="Filter by category">${cats.map((c,i)=>`<button type="button" data-filter="${esc(c)}" aria-pressed="${i===0}">${esc(c)}</button>`).join('')}</div>
       <div class="j-filters j-series-filters" role="group" aria-label="Filter by series"><button type="button" data-series="" aria-pressed="true">All series</button>${journal.series.map(s=>`<button type="button" data-series="${esc(s.id)}" aria-pressed="false">${esc(s.title)}</button>`).join('')}</div>
+      ${tags.length?`<div class="j-tag-row">${tags.map(t=>`<a href="/blog-tag-${esc(slugify(t))}.html">${esc(t)}</a>`).join('')}</div>`:''}
     </div>
     <div class="j-cards" id="j-cards">${hubCards()}</div>
     <p class="j-empty" id="j-empty" hidden>No Journal entries match that search.</p>
+    <button class="j-more" id="j-more" type="button"${published.length<=pageSize?' hidden':''}>Load more stories</button>
+    <noscript><ol class="j-all-links">${published.map(p=>`<li><a href="${postUrl(p)}">${esc(p.headline)}</a></li>`).join('')}</ol></noscript>
   </section>`;
 }
 function series(){
@@ -288,7 +327,7 @@ function story(post){
     const table=post.rows && post.table && post.table.section===section.id?`<table><caption>${esc(post.table.caption)}</caption><thead><tr><th>Measure</th><th>Value</th><th>What it tells us</th></tr></thead><tbody>${post.rows.map(([v,t,d])=>`<tr><th scope="row">${esc(t)}</th><td>${esc(v)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>`:'';
     return `<section id="${esc(section.id)}"><h2>${esc(section.title)}</h2>${table}${(section.paragraphs||[]).map((p,j)=>`<p>${esc(p)}${j===(section.paragraphs||[]).length-1?' '+(section.cite||[]).map(citation).join(' '):''}</p>`).join('')}</section>`;
   });
-  const tags = (post.tags||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  const tags = (post.tags||[]).map(t=>`<li><a href="/blog-tag-${esc(slugify(t))}.html">${esc(t)}</a></li>`).join('');
   return `<div class="j-grid j-detail"><article>
     <header><div class="j-kicker">${esc(post.category)} <span>·</span> ${minutes(post)} min read</div>
       <h1>${esc(post.headline)} <span>${esc(post.subtitle)}</span></h1>
@@ -308,36 +347,47 @@ function story(post){
     </nav>${bench()}${pulse()}${signal()}</aside></div>`;
 }
 function hub(){
-  return `${feature()}
-    <div class="j-grid"><div class="j-column">${filters()}${series()}${calculator()}</div>
+  return `${feature()}${latestRail()}
+    <div class="j-grid"><div class="j-column">${filters()}${series()}${guides()}${calculator()}</div>
     <aside>${pulse()}${signal()}${rssCallout()}${bench()}</aside></div>`;
 }
-function wrap(shell, kind, post){
+function listingBody(listing){
+  const rows = listing.posts.map(post=>`<li><a href="${postUrl(post)}"><span class="j-kicker">${esc(post.category||'')}</span><strong>${esc(post.headline)}</strong><span class="j-card-meta">${post.published?date(post.published):''}${post.series?' · '+esc(post.series):''}</span></a></li>`).join('');
+  return `<section class="j-archive"><h1>${esc(listing.crumb)}</h1><p>${esc(listing.description)}</p>
+    ${listing.path==='/blog-archive.html'?archiveNav():`<p><a class="j-text" href="/blog-archive.html">All months ${icon('arrow')}</a></p>`}
+    <ol class="j-archive-list">${rows}</ol></section>`;
+}
+function prepareShell(shell){
   assert(shell.includes('rel="canonical" href="'+origin+'/news.html"'));
-  const isStory = kind==='story';
-  const {meta,trailHtml}=pageHead(kind, post);
   const data=links(shell);
   const start=data.indexOf('<main id="main">'), end=data.indexOf('</main>',start);
   assert(start>0 && end>start && data.includes('odc-premium-footer'));
   const extras=['/static/css/odc-blog.css','/static/js/odc-blog.js','/static/fonts/archivo-variable.woff2'].map(p=>p+'?v='+hash(file(p)));
-  let head=data.slice(0,start)
+  const base=data.slice(0,start)
     .replace(/ *<!-- Google Tag Manager[^>]+-->[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/,'')
     .replace(/<meta (?:name="description"|property="og:[^"]+"|name="twitter:card")[^>]*>/g,'')
     .replace(/<link rel="canonical"[^>]+>/,'')
     .replace(/<link rel="alternate" type="application\/rss\+xml"[^>]*>/g,'')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'')
-    .replace(/<title>[^<]+<\/title>/,()=>meta)
     .replace(/<meta name="tc-default-image"[^>]*>/,'')
-    .replace(/<a href="\/news.html" aria-current="page"/g,'<a href="/news.html"')
-    .replace(nav, s => s) ;
+    .replace(/<a href="\/news.html" aria-current="page"/g,'<a href="/news.html"');
+  assert(!base.includes('googletagmanager.com'));
+  return {base, tail:data.slice(end), extras};
+}
+function finish(prep, kind, post, content, listing){
+  const isStory = kind==='story';
+  const {meta,trailHtml}=pageHead(kind, post, listing);
+  let head=prep.base.replace(/<title>[^<]+<\/title>/,()=>meta);
   if (head.includes(nav)) {
     head = head.replace(nav, nav.replace('<a ', isStory?'<a aria-current="location" ':'<a aria-current="page" '));
   }
-  head = head.replace('</head>',`<link rel="preload" as="font" href="${extras[2]}" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${extras[0]}"><script defer src="${extras[1]}"></script></head>`);
-  assert(!head.includes('googletagmanager.com'));
-  const content = isStory ? story(post) : hub();
-  return head+'<main id="main" class="journal">'+mast(isStory,trailHtml)+content+data.slice(end);
+  head = head.replace('</head>',`<link rel="preload" as="font" href="${prep.extras[2]}" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${prep.extras[0]}"><script defer src="${prep.extras[1]}"></script></head>`);
+  return head+'<main id="main" class="journal">'+mast(isStory,trailHtml, listing)+content+prep.tail;
+}
+function wrap(shell, kind, post){
+  const prep = prepareShell(shell);
+  return finish(prep, kind, post, kind==='story'?story(post):hub());
 }
 function render(shell, isStory){
   return wrap(shell, isStory?'story':'hub', featured);
@@ -346,6 +396,39 @@ function renderPost(shell, slug){
   const post = published.find(p => p.slug === slug);
   assert(post, slug);
   return wrap(shell, 'story', post);
+}
+function indexJson(){
+  return JSON.stringify({
+    pageSize,
+    posts: published.map(post => {
+      const slide = slidesOf(post)[0];
+      return {slug:post.slug, url:postUrl(post), headline:post.headline, excerpt:post.excerpt||post.deck||'',
+        category:post.category||'', tags:post.tags||[], series:post.series||'', kind:post.kind||'analysis',
+        published:post.published||'', minutes:minutes(post), image:slide[0], alt:slide[2], width:slide[3], height:slide[4],
+        search:[post.headline, post.subtitle, post.deck, post.excerpt, post.category, (post.tags||[]).join(' '), post.series].filter(Boolean).join(' ').toLowerCase()};
+    })
+  });
+}
+function listings(){
+  const out = [];
+  out.push({file:'blog-archive.html', path:'/blog-archive.html', crumb:'Month archive', title:'Journal month archive | ODC Matrix',
+    description:'Browse ODC Matrix Journal stories by month.', posts:published});
+  for (const [key] of months()) {
+    const postsInMonth = published.filter(p => monthKey(p)===key);
+    out.push({file:`blog-${key}.html`, path:`/blog-${key}.html`, crumb:monthLabel(key), title:`${monthLabel(key)} Journal archive | ODC Matrix`,
+      description:`ODC Matrix Journal stories published in ${monthLabel(key)}.`, posts:postsInMonth});
+  }
+  for (const category of [...new Set(published.map(p=>p.category).filter(Boolean))]) {
+    const id = slugify(category);
+    out.push({file:`blog-category-${id}.html`, path:`/blog-category-${id}.html`, crumb:category, title:`${category} | ODC Matrix Journal`,
+      description:`ODC Matrix Journal stories in ${category}.`, posts:published.filter(p=>p.category===category)});
+  }
+  for (const tag of [...new Set(published.flatMap(p=>p.tags||[]))]) {
+    const id = slugify(tag);
+    out.push({file:`blog-tag-${id}.html`, path:`/blog-tag-${id}.html`, crumb:tag, title:`${tag} | ODC Matrix Journal`,
+      description:`ODC Matrix Journal stories tagged ${tag}.`, posts:published.filter(p=>(p.tags||[]).includes(tag))});
+  }
+  return out;
 }
 function rss(){
   const items = published.map(p => `  <item>
@@ -366,9 +449,17 @@ ${items}
 </rss>
 `;
 }
-function pages(shell, homepage){
-  const out = {'blog.html': render(shell,false), 'index.html': links(homepage), 'journal.xml': rss()};
-  for (const post of published) out[post.slug + '.html'] = renderPost(shell, post.slug);
+function pages(shell, homepage, options={}){
+  if (options.posts) usePosts(options.posts);
+  const prep = prepareShell(shell);
+  const out = {
+    'blog.html': finish(prep, 'hub', featured, hub()),
+    'index.html': links(homepage),
+    'journal.xml': rss(),
+    'journal-index.json': indexJson()
+  };
+  for (const post of published) out[postFile(post)] = finish(prep, 'story', post, story(post));
+  for (const listing of listings()) out[listing.file] = finish(prep, 'hub', featured, listingBody(listing), listing);
   return out;
 }
-module.exports = {buildPages: pages, links, unlink, article, blog, render, renderPost, rss, featured, published, journal, posts};
+module.exports = {buildPages: pages, links, unlink, article, blog, render, renderPost, rss, featured, published, journal, posts, postFile, postUrl, usePosts, listings};

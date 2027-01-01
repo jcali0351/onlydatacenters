@@ -1,0 +1,4 @@
+Hall 04 movement
+Babylon core and glTF loader 9.40.0. Havok 1.3.14 owns the controller. Native Walking and Running tracks from unchanged hero-john.glb. Shift walks, full input jogs. No additional runtime downloads.
+Idle_relaxed (GLB/Idle_relaxed.glb, SHA256 b17c79cd81730ac55c99d8adb53ad37d32bc270a9b7e4dd248f0d02d81add7cb) CC0, Quaternius via KinemIQ v1.0 https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_GLB.zip
+Babylon AnimatorAvatar mapping of 22 shared bones. Baked upper rotation deltas relative to first key, loop seam corrected, composed onto mean native walking quaternions. Hips and legs held during idle. No finger tracks, dedicated stair clip, terrain IK or turn-in-place animation. Smooth facing uses measured travel direction. Both modes retain the existing models and save policy. Other game modes, full cast and voices remain in the original game.

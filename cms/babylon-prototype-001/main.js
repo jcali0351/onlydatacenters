@@ -1,3 +1,4 @@
+import relaxed from './relaxed.json';
 import {key as saveKey,read,commit,replay,steps} from './route.js';
 import {Color3,DirectionalLight,DynamicTexture,HemisphericLight,Mesh,MeshBuilder,PBRMaterial,PhysicsAggregate,PhysicsShapeType,PointLight,SpotLight,StandardMaterial,Texture,TransformNode,Vector3} from '@babylonjs/core';
 import * as B from '@babylonjs/core';
@@ -25,7 +26,35 @@ async function boot(){
  const bounds=hero.root.getHierarchyBoundingVectors(true);
  const scale=1.8/(bounds.max.y-bounds.min.y);hero.root.scaling.scaleInPlace(scale);hero.root.position.y=-bounds.min.y*scale;
  hero.g.animationGroups.forEach(a=>a.stop());
- const walk=hero.g.animationGroups.find(a=>a.name==='Walking');walk.start(true);walk.goToFrame(walk.from+(walk.to-walk.from)*.02);walk.pause();
+ const walk=hero.g.animationGroups.find(a=>a.name==='Walking'),jog=hero.g.animationGroups.find(a=>a.name==='Running');
+ // Quaternius via KinemIQ CC0 Idle_relaxed, retargeted using Babylon AnimatorAvatar.
+ // Upper body deltas on native mean pose. Fixed rest hips and legs avoid root drift.
+ const idle=new B.AnimationGroup('Relaxed',scene)
+ for(const {target,animation:a} of walk.targetedAnimations){
+  const prop=a.targetProperty,clip=a.clone(),keys=relaxed[target.name];
+  const rest=target[prop].clone()
+  clip.setKeys(keys&&prop==='rotationQuaternion'?keys.map(([frame,...q])=>({frame,value:B.Quaternion.FromArray(q)})):[{frame:0,value:rest},{frame:150,value:rest}])
+  idle.addTargetedAnimation(clip,target)
+ }
+ for(const g of [idle,walk,jog]){g.start(true);g.weight=g===idle?1:0}
+ idle.goToFrame(0);
+ const lastP=new V(0,.96,-15)
+ let pace=0,blend=0,fast=0
+ function drive(p){
+  const dt=Math.max(.001,Math.min(.08,engine.getDeltaTime()/1000)),dx=p.x-lastP.x,dz=p.z-lastP.z,dist=Math.hypot(dx,dz)
+  lastP.copyFrom(p)
+  if(dist>1){actor.rotation.y=yaw;pace=blend=fast=0}
+  const speed=dist>.45?0:Math.min(3.1,dist/dt)
+  const smooth=1-Math.exp(-dt*15)
+  pace+=(speed-pace)*smooth
+  const target=speed>.1?Math.atan2(dx,dz):yaw
+  const delta=target-actor.rotation.y
+  actor.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt*12))
+  blend+=((speed>.08?1:0)-blend)*smooth
+  fast+=(Math.min(1,Math.max(0,(pace-1.65)/1.1))-fast)*smooth
+  idle.weight=1-blend;walk.weight=blend*(1-fast);jog.weight=blend*fast
+  walk.speedRatio=Math.max(.38,Math.min(1.35,pace/1.56));jog.speedRatio=Math.max(.42,pace/5.4)
+ }
  function bank(x,z,yaw){
   const group=new B.TransformNode('ORv3',scene);group.position.set(x,.75,z);group.rotation.y=yaw;
   for(const r of [aisle.root,frame.root])r.clone('row',group).parent=group;
@@ -220,7 +249,7 @@ async function boot(){
  }
  }
  body.keepDistance=.025;
- let yaw=0,pitch=-.085,third=true,stickX=0,stickZ=0,keys=new Set(),drag=null,moving=false,last=0;
+ let yaw=0,pitch=-.085,third=true,stickX=0,stickZ=0,keys=new Set(),drag=null,last=0;
  function view(){third=!third;actor.setEnabled(third);$('view').textContent=third?'First person':'Third person'}
  function stop(){keys.clear();drag=null;stickX=stickZ=0;$('stick').firstElementChild.style.transform=''}
  $('view').onclick=view;
@@ -238,7 +267,7 @@ async function boot(){
  const key=(k,a)=>Number(keys.has('Key'+k)||keys.has('Arrow'+a));
  scene.onBeforePhysicsObservable.add(()=>{
   const dt=Math.max(.001,Math.min(.05,engine.getDeltaTime()/1000)),sup=body.checkSupport(dt,down);
-  let x=stickX+key('D','Right')-key('A','Left'),z=stickZ+key('W','Up')-key('S','Down'),speed=3.1/Math.max(1,Math.hypot(x,z));
+  let x=stickX+key('D','Right')-key('A','Left'),z=stickZ+key('W','Up')-key('S','Down'),speed=(keys.has("ShiftLeft")||keys.has("ShiftRight")?1.48:3.1)/Math.max(1,Math.hypot(x,z));
   let v=new V(x*Math.cos(yaw)+z*Math.sin(yaw),0,z*Math.cos(yaw)-x*Math.sin(yaw)).scale(speed);
   if(sup.supportedState===B.CharacterSupportedState.SUPPORTED)v.y=-(v.x*sup.averageSurfaceNormal.x+v.z*sup.averageSurfaceNormal.z)/Math.max(.55,sup.averageSurfaceNormal.y);
   else v.y=body.getVelocity().y-9.81*dt;
@@ -246,9 +275,8 @@ async function boot(){
   body.setVelocity(v);body.integrate(dt,sup,gravity);
  });
  scene.onBeforeRenderObservable.add(()=>{
-  update();const p=body.getPosition(),run=V.DistanceSquared(actor.position,new V(p.x,p.y-.925,p.z))>.00001;
-  actor.position.set(p.x,p.y-.925,p.z);actor.rotation.y=yaw;contact.position.set(p.x,p.z< -7.5?.004:p.z< -5.4?.15*(1+Math.floor((p.z+7.5)/.42))+.009:.758,p.z);contact.isVisible=third&&Math.abs(actor.position.y-contact.position.y)<.09;
-  if(run!==moving){moving=run;if(run)walk.play(true);else {walk.goToFrame(walk.from+(walk.to-walk.from)*.02);walk.pause()}}
+  update();const p=body.getPosition();
+  actor.position.set(p.x,p.y-.925,p.z);drive(p);contact.position.set(p.x,p.z< -7.5?.004:p.z< -5.4?.15*(1+Math.floor((p.z+7.5)/.42))+.009:.758,p.z);contact.isVisible=third&&Math.abs(actor.position.y-contact.position.y)<.09;
   const eye=new V(p.x,p.y+.69,p.z),dir=new V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
   cam.position.copyFrom(eye);
   if(third){
@@ -256,7 +284,7 @@ async function boot(){
    const hit=scene.pickWithRay(new B.Ray(eye,back.normalizeToNew(),back.length()),m=>m.isPickable&&m.isVisible&&m.name!=='skyDome');
    cam.position.addInPlace(back.scale(hit?.hit?Math.max(.01,(hit.distance-.16)/back.length()):1));
   }
-  cam.setTarget(eye.add(dir.scale(4)));
+  cam.setTarget(eye.add(dir.scale(4)).addInPlaceFromFloats(0,third?-.55:0,0));
   if(performance.now()-last>200){
    last=performance.now();document.body.dataset.pos=JSON.stringify(p.asArray().map(v=>+v.toFixed(3)));const i=p.z< -3?0:p.z<5.5?1:p.z<15?2:3;
    $('zone').textContent=['01 / CAMPUS','02 / OPERATIONS','03 / ORv3 AISLE','04 / EIA-310'][i];

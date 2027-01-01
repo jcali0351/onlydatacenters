@@ -1835,6 +1835,7 @@ const victor=(()=>{
   prompt.textContent=TOUCH?"Victor Wang · Trade":"Victor Wang · Trade [J]";
   document.body.append(prompt);
   let mesh,loading=false,near=false,shop=null,x=-13,dir=1,phase=0,turn=0,angle=Math.PI/2;
+  let sold=false,rest=0;
   function load(){
     loading=true;
     L.load("cast/victor.glb",g=>{
@@ -1845,9 +1846,18 @@ const victor=(()=>{
   }
   function tick(dt){
     const active=mode==="camp"&&camp?.state.on;
+    if(!active){sold=false;rest=0}
+    // Session-only trading break. Never interrupt the shop, a pause or a nearby visit.
+    if(active&&run&&!shop){
+      if(sold&&Math.hypot(man.x-x,man.z+38.4)>20){sold=false;rest=12}
+      if(rest>0&&(rest=Math.max(0,rest-dt))===0){
+        x=man.x<-11?-7:-15;dir=x===-7?-1:1;
+        phase=turn=0;angle=dir*Math.PI/2;
+      }
+    }
     const distance=Math.hypot(man.x-x,man.z+38.4);
     if(active&&run&&!loading&&distance<35)load();
-    root.visible=!!(active&&mesh&&distance<48&&(run||paused));
+    root.visible=!!(active&&!rest&&mesh&&distance<48&&(run||paused));
     near=root.visible&&run&&!camp?.building&&!driving&&distance<3.6&&man.y<2;
     prompt.hidden=!near||!!shop;
     if(!root.visible||!run)return;
@@ -1872,7 +1882,7 @@ const victor=(()=>{
   }
   let controlsHeld=false,lastPad=null,down=[],locked=false;
   const heldKeys=new Set();
-  const inRange=()=>run&&mode==="camp"&&camp.state.on&&!camp.building&&!driving&&man.y<2&&Math.hypot(man.x-x,man.z+38.4)<3.6;
+  const inRange=()=>root.visible&&run&&mode==="camp"&&camp.state.on&&!camp.building&&!driving&&man.y<2&&Math.hypot(man.x-x,man.z+38.4)<3.6;
   function clearInput(){
     pad?.letGo();drag=null;stick.x=stick.y=0;tJump=false;firing=aiming=false;
     for(const k in keys)keys[k]=false;
@@ -1972,6 +1982,7 @@ const victor=(()=>{
             const next=draft.exportExt();
             if(!result.ok||next.credits!==prev.credits-sku.cost)throw Error();
             try{a.begin(next);if(!camp.store())throw Error()}catch(e){a.begin(prev);throw e}
+            sold=true;
             body.replaceChildren();status.textContent=sku.name+" saved to Workbench inventory. "+next.credits.toLocaleString("en-US")+" cr remaining.";
             item("Install in Hardware Workbench",()=>finish(d,"bench"),"bench").focus();
             item("Browse more parts",list);
@@ -1982,9 +1993,73 @@ const victor=(()=>{
       list();
     }catch{status.textContent="Workbench unavailable. No order placed."}
   }
+  tick.status=()=>shop?null:root.visible?root:false;
   prompt.onclick=open;
   window.addEventListener("keydown",e=>{if(e.code==="KeyJ"&&!e.repeat&&near&&run&&!shop){e.preventDefault();open()}});
   return tick;
+})();
+
+// World-space status cards. Ordinary scene depth hides them behind opaque walls.
+// No screen-space tracker, health simulation or interaction handlers.
+const characterStatus=(()=>{
+  const cards=[],pos=new THREE.Vector3(),choices=[];
+  function make(){
+    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=64;
+    const ctx=canvas.getContext("2d"),map=new THREE.CanvasTexture(canvas);
+    map.colorSpace=THREE.SRGBColorSpace;map.generateMipmaps=false;map.minFilter=THREE.LinearFilter;
+    const o=new THREE.Sprite(new THREE.SpriteMaterial({map,sizeAttenuation:false,depthTest:true,depthWrite:false,toneMapped:false,fog:false}));
+    o.name="Character status";o.renderOrder=4;scene.add(o);
+    return {o,paint(text,hp){
+      const key=text+":"+hp;
+      if(o.userData.status===key)return;
+      o.userData.status=key;ctx.clearRect(0,0,256,64);
+      ctx.fillStyle="rgba(4,17,27,.94)";ctx.beginPath();ctx.roundRect(1,1,254,62,13);ctx.fill();
+      ctx.font="bold 34px system-ui";ctx.textAlign="center";ctx.fillStyle="#f1faff";
+      ctx.fillText(text,128,hp==null?44:36,226);
+      if(hp!=null){
+        ctx.fillStyle="#3c505e";ctx.fillRect(14,44,228,11);
+        ctx.fillStyle=hp<=25?"#ffba59":"#47e3b4";ctx.fillRect(14,44,Math.round(228*hp/100),11);
+      }else{ctx.fillStyle="#42daff";ctx.fillRect(9,16,5,32)}
+      map.needsUpdate=true;
+    }};
+  }
+  return ()=>{
+    for(const c of cards)c.o.visible=false;
+    const merchant=victor.status();
+    if(!run||merchant===null||panel?.open===true||camp?.building||document.querySelector("dialog[open]"))return;
+    const w=view.clientWidth,h=view.clientHeight,limit=w<600?3:6;
+    if(!w||!h)return;
+    cam.updateMatrixWorld();choices.length=0;
+    function add(p,height,label,hp=null){
+      const y=(p.y||0)+height,d=(p.x-cam.position.x)**2+(p.z-cam.position.z)**2+(y-cam.position.y)**2;
+      if(d>18*18||d<1)return;
+      pos.set(p.x,y,p.z).project(cam);
+      const x=(1+pos.x)*w/2,t=(1-pos.y)*h/2;
+      if(pos.z<0||pos.z>1||x<51||x>w-51||t<Math.min(h*.29,145)||t>h*.73)return;
+      choices.push({p,y,label,hp,d,x,t});
+    }
+    if(merchant)add(merchant.position,2.04,"Victor Wang");
+    for(const p of CALM?folk:visitors){
+      if(!p.pose||(!CALM&&!p.drawn)||p.st==="air"||p.st==="settle")continue;
+      add(p,2.09*p.sc,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":p.site?"On site":"Visitor");
+    }
+    for(const f of foes)if(f.on&&!f.dead&&f.node.visible&&!f.mount&&f.hp>0&&f.hp0>0){
+      const hp=Math.min(100,Math.ceil(100*f.hp/f.hp0));
+      const height=f.human?(f.crawl?1.05:2.16):FLY.has(f.type)?1.05:
+        f.type==="tank"?3.1:f.type==="mite"?.85:f.type==="hound"?1.35:2.45*f.k;
+      add(f,height,"HP "+hp+"%",hp);
+    }
+    choices.sort((a,b)=>(b.label==="Victor Wang")-(a.label==="Victor Wang")||a.d-b.d);
+    let n=0;
+    const unit=(w<600?22:24)*2/(h*cam.projectionMatrix.elements[5]);
+    for(const a of choices){
+      if(cards.some(c=>c.o.visible&&Math.abs(c.x-a.x)<100&&Math.abs(c.y-a.t)<29))continue;
+      const c=cards[n]??(cards[n]=make());c.x=a.x;c.y=a.t;
+      c.o.position.set(a.p.x,a.y,a.p.z);c.o.scale.set(unit*4,unit,1);
+      c.paint(a.label,a.hp);c.o.visible=true;
+      if(++n===limit)break;
+    }
+  };
 })();
 
 function step(dt,draw=true){
@@ -2022,7 +2097,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawLounge();drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);aisle();racks.frame();renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawLounge();drawTown?.();drawService();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);aisle();racks.frame();characterStatus();renderer.render(scene,cam)}
 }
 
 

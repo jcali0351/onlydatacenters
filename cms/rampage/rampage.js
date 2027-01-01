@@ -14,6 +14,7 @@ import * as RULES from "./gear.js";
 import {createLoot} from "./loot.js";
 import {createSaves} from "./saves.js";
 import {createPanel} from "./panel.js";
+import {loadManifest,assetUrl,fetchAssetBytes,createCachedGLBLoader} from "./asset-cache.js";
 const $=id=>document.getElementById(id),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const TOUCH=matchMedia("(pointer:coarse)").matches||location.hash==="#touch",STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -430,12 +431,15 @@ function stain(x,z,s,c,sx=1){dummy.position.set(x,.02+(di%40)*.0008,z);dummy.rot
 const tc=document.createElement("canvas");tc.width=tc.height=64;{const g=tc.getContext("2d");g.fillStyle="#fff";for(let i=0;i<4;i++)g.fillRect(4,3+i*16,56,9)}
 const TN=600,treads=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(tc),transparent:true,opacity:.6,depthWrite:false,roughness:.8,polygonOffset:true,polygonOffsetFactor:-3}),TN);treads.setColorAt(0,col);treads.frustumCulled=false;treads.count=0;scene.add(treads);let tn=0;
 function tread(x,z,c,ry=dozer.ry){dummy.position.set(x,.018,z);dummy.rotation.set(0,ry,0);dummy.scale.set(.78,1,.64);dummy.updateMatrix();const i=tn++%TN;treads.setMatrixAt(i,dummy.matrix);treads.setColorAt(i,col.set(c));treads.count=Math.min(TN,tn);treads.instanceMatrix.needsUpdate=treads.instanceColor.needsUpdate=true}
+let partsDirty=false;
 function stepParts(dt){
-  for(let i=0;i<PN;i++){const p=parts[i];if(p.t>=p.d){if(ps[i*2]){ps[i*2]=0}continue}
-    p.t+=dt;p.vy-=p.grav*dt;const dr=p.k===0?Math.exp(-dt*1.9):1;p.vx*=dr;p.vz*=dr;if(p.k===0)p.vy*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
+  let active=false;
+  for(let i=0;i<PN;i++){const p=parts[i];if(p.t>=p.d){if(ps[i*2]){ps[i*2]=0;active=true}continue}
+    active=true;p.t+=dt;p.vy-=p.grav*dt;const dr=p.k===0?Math.exp(-dt*1.9):1;p.vx*=dr;p.vz*=dr;if(p.k===0)p.vy*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
     if(p.y<.03&&p.grav){if(p.stain==="blood")stain(p.x,p.z,R(.12,.62),0x6a0205);else if(p.stain==="oil")stain(p.x,p.z,R(.3,.9),0x090807);p.t=p.d}
     const f=1-p.t/p.d;pp[i*3]=p.x;pp[i*3+1]=p.y;pp[i*3+2]=p.z;pc[i*4]=p.r;pc[i*4+1]=p.g;pc[i*4+2]=p.b;pc[i*4+3]=p.a*(p.k<0?1:f);ps[i*2]=p.t>=p.d?0:p.size+p.grow*p.t;ps[i*2+1]=p.k}
-  pm.uniforms.h.value=renderer.domElement.height*.9;for(const k in pg.attributes)pg.attributes[k].needsUpdate=true;
+  pm.uniforms.h.value=renderer.domElement.height*.9;
+  if(active||partsDirty){for(const k in pg.attributes)pg.attributes[k].needsUpdate=true;partsDirty=active;}
 }
 
 // ---------------------------------------------------------------- debris
@@ -559,7 +563,7 @@ function calm(p){[p.x,p.z]=p.home;p.st="idle";p.y=p.rx=p.rz=p.sp=p.lean=0;p.t=R(
 folk.forEach(calm);
 function bonk(p,dx,dz,f){if(p.st==="air")return;const low=p.st==="down";if(!low&&p.hip)local(p,p.hip.x,p.hip.z);p.y=low?.35:p.hh||.92;p.st="air";p.vx=dx*f+R(-1,1);p.vz=dz*f+R(-1,1);p.vy=R(5,8);p.w=R(5,9)*pick([-1,1]);p.wr=R(-4,4);p.t=0;p.sp=0;change(p,"air",.12);label(pick(["BONK!","BOING!","WHOOPS!","OOF!"]),p.x,2.4,p.z,"pop");heat(4);stats.bonk++;sound("bonk",p.x,p.z);for(let i=0;i<8;i++)puff(p.x,1.4,p.z,R(-3,3),R(1,4),R(-3,3),.22,0,.7,0xffe14d,1,1,6)}
 function stepFolk(dt,T){
-  const me=who();for(const p of folk){p.t+=dt;const dx=p.x-me.x,dz=p.z-me.z,d=Math.hypot(dx,dz)||1,hh=p.hh||.92,lie=.155*p.sc*(hh/.95);
+  const me=who(),poseHit={};for(const p of folk){p.t+=dt;const dx=p.x-me.x,dz=p.z-me.z,d=Math.hypot(dx,dz)||1,hh=p.hh||.92,lie=.155*p.sc*(hh/.95);
     if(p.st==="air"){p.vy-=17*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.rx+=p.w*dt;p.rz+=p.wr*dt;if(p.y<=.32&&p.vy<0){p.y=.32;if(p.vy<-4){p.vy*=-.38;p.vx*=.55;p.vz*=.55;p.w*=.6;p.wr*=.4;dust(p.x,.1,p.z,2,.5)}else{p.st="settle";p.t=0;p.a0=[p.rx,p.rz,p.y];const q=Math.PI*2;p.a1=[Math.round((p.rx+Math.PI/2)/q)*q-Math.PI/2,Math.round(p.rz/q)*q,lie];change(p,"flat",.22)}}}
     else if(p.st==="settle"){const k=sm(p.t/.32);p.rx=lerp(p.a0[0],p.a1[0],k);p.rz=lerp(p.a0[1],p.a1[1],k);p.y=lerp(p.a0[2],p.a1[2],k);p.x+=p.vx*dt*(1-k);p.z+=p.vz*dt*(1-k);if(p.t>=.32){p.st="down";p.t=0;p.rx=p.rz=p.y=0;p.stun=R(.35,1);local(p,-(p.hip?.x||0),.55*hh/.97-(p.hip?.z||0));p.clip="";change(p,"up");p.mix=1}}
     else if(p.st==="down"){if(p.t<p.stun)p.ct=0;else if(p.ct>1.78){p.st="run";p.t=0;p.vx=dx/d;p.vz=dz/d;change(p,"move",.2);label(pick(lines.hit),p.x,2.3,p.z,"")}}
@@ -578,9 +582,9 @@ function stepFolk(dt,T){
         for(const o of folk)if(o!==p&&o.st!=="air"&&o.st!=="settle"){const ax=p.x-o.x,az=p.z-o.z,q=ax*ax+az*az;if(q<.55&&q>1e-4){const l=Math.sqrt(q),u=(.74-l)*Math.min(1,dt*5);if(!solid(p.x+ax/l*u-az/l*u*.6,p.z+az/l*u+ax/l*u*.6,0,.3)){p.x+=ax/l*u-az/l*u*.6;p.z+=az/l*u+ax/l*u*.6}}}}
       change(p,p.pro&&p.st!=="run"&&p.arrived&&p.sp<.06&&Math.abs(wrap(p.ry))<.5?"protest":"move",.35);
       if(driving&&Math.abs(dozer.v)>1.6&&d<5){const s=Math.sin(dozer.ry),c=Math.cos(dozer.ry),f=-(-dx*s-dz*c),sd=dx*c-dz*s;if(Math.abs(f)<3.5&&Math.abs(sd)<2)bonk(p,s*Math.sign(dozer.v)+sd*.25*c,c*Math.sign(dozer.v)-sd*.25*s,Math.abs(dozer.v)*.9+3)}}
-    p.x=clamp(p.x,-95,95);p.z=clamp(p.z,-95,95);posePerson(p,dt);const m=folkMesh[p.role];if(m){const fly=p.st==="air"||p.st==="settle";dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();if(fly)dummy.matrix.multiply(M4.makeTranslation(-p.hip.x,-p.hip.y,-p.hip.z));m.setMatrixAt(p.i,dummy.matrix)}}
+    p.x=clamp(p.x,-95,95);p.z=clamp(p.z,-95,95);const farPose=TOUCH&&frames>1&&d>32&&p.st==="idle"&&((frames+p.i)&1);if(!farPose){posePerson(p,TOUCH&&frames>1&&d>32&&p.st==="idle"?dt*2:dt);poseHit[p.role]=1}const m=folkMesh[p.role];if(m){const fly=p.st==="air"||p.st==="settle";dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();if(fly)dummy.matrix.multiply(M4.makeTranslation(-p.hip.x,-p.hip.y,-p.hip.z));m.setMatrixAt(p.i,dummy.matrix)}}
   voiceAmbient(dt,folk,me);
-  for(const k in folkMesh){folkMesh[k].instanceMatrix.needsUpdate=true;crowd[k].tex.needsUpdate=true}
+  for(const k in folkMesh){if(folkMesh[k].visible)folkMesh[k].instanceMatrix.needsUpdate=true;if(poseHit[k])crowd[k].tex.needsUpdate=true}
 }
 let camp=null;const SITE={x:0,z:0,hp:9};
 function solid(x,z,y,r,h=1.7,step=.5){let hit=null;if(y<1.4&&camp?.blocks(x,z,r))return SITE;near(x,z,r+.1,c=>{if(!hit&&c.y+c.hy>y+step&&c.y-c.hy<y+h&&Math.abs(c.x-x)<c.hx+r&&Math.abs(c.z-z)<c.hz+r)hit=c});return hit}
@@ -615,14 +619,16 @@ function blowCar(c,dx,dz,f,by){
   for(const[w,h,d]of[[1.5,.07,1.2],[.08,.95,1.15],[.08,.95,1.15],[1.5,.07,.9],[1.6,.32,.16]])spawnBit({x,y:1,z,color:Math.random()<.5?c.color:0x2a2523,kind:K.plain,rx:0,rz:0},x+R(-.7,.7),R(.9,1.6),z+R(-.7,.7),w,h,d,R(-7,7)+dx*f*.4,R(7,13),R(-7,7)+dz*f*.4);
   for(let k=0;k<(TOUCH?3:7);k++){const a=R(6.28),q=R(4,10);embers.push({x,y:1.3,z,vx:Math.cos(a)*q,vy:R(7,13),vz:Math.sin(a)*q,t:R(1.3,2.6)})}if(embers.length>60)embers.splice(0,embers.length-60);
 }
+let carsDirty=true,carVer=1;
 function stepCars(dt){
-  const near=[];
+  const near=[];let movedCar=carsDirty;carsDirty=false;
   for(const c of cars){
-    if(c.fuse&&!c.dead&&(c.fuse-=dt)<=0){c.fuse=0;blowCar(c,c.fx,c.fz,7,c.by)}
-    if(c.vx||c.vz||c.y>0||c.vy>0){c.vy-=17*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;c.ry+=c.spin*dt;if(c.y>0){c.roll+=(c.sr||0)*dt;c.pitch+=(c.sp||0)*dt}
+    let ch=false;
+    if(c.fuse&&!c.dead&&(c.fuse-=dt)<=0){c.fuse=0;blowCar(c,c.fx,c.fz,7,c.by);ch=true}
+    if(c.vx||c.vz||c.y>0||c.vy>0){ch=true;c.vy-=17*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;c.ry+=c.spin*dt;if(c.y>0){c.roll+=(c.sr||0)*dt;c.pitch+=(c.sp||0)*dt}
       if(c.y<=0){c.y=0;if(c.vy<-6){dust(c.x,.2,c.z,TOUCH?2:6,1.2,0x6d6258);sparks(c.x,.4,c.z,TOUCH?8:22);sound("crash",c.x,c.z);shake=Math.max(shake,.2);c.vy*=-.24;c.sr*=.3;c.sp*=.3}else c.vy=0;const f=Math.exp(-dt*3);c.vx*=f;c.vz*=f;c.spin*=f;if(Math.hypot(c.vx,c.vz)<.1&&!c.vy)c.vx=c.vz=c.spin=0}}
-    if(c.dead){if(c.y<.05){const flat=Math.round(c.roll/Math.PI)*Math.PI,k=Math.min(1,dt*9);c.roll+=(flat-c.roll)*k;c.pitch+=(0-c.pitch)*k}if(c.burn>0){c.burn-=dt;near.push(c)}else if(Math.random()<dt*1.5)puff(c.x,1,c.z,R(-.3,.3),1.6,R(-.3,.3),.7,1,2.2,0x26221f,.35)}
-    setCar(c)}
+    if(c.dead){if(c.y<.05&&(Math.abs(Math.round(c.roll/Math.PI)*Math.PI-c.roll)>1e-4||Math.abs(c.pitch)>1e-4)){ch=true;const flat=Math.round(c.roll/Math.PI)*Math.PI,k=Math.min(1,dt*9);c.roll+=(flat-c.roll)*k;c.pitch+=(0-c.pitch)*k}if(c.burn>0){c.burn-=dt;near.push(c)}else if(Math.random()<dt*1.5)puff(c.x,1,c.z,R(-.3,.3),1.6,R(-.3,.3),.7,1,2.2,0x26221f,.35)}
+    if(ch){setCar(c);movedCar=true}}
   // only the closest fires get full flames, so a burning street stays smooth
   near.sort((a,b)=>Math.hypot(a.x-cam.position.x,a.z-cam.position.z)-Math.hypot(b.x-cam.position.x,b.z-cam.position.z));
   near.forEach((c,q)=>{const lim=TOUCH?4:9,k=Math.min(1,c.burn/5),rate=(q<lim?TOUCH?16:34:6)*k,s=Math.sin(c.ry),o=Math.cos(c.ry),h=c.y+CARH*c.crush*.75;for(let m=rate*dt;m>0;m--)if(Math.random()<m){const a=R(-.7,.7),b=R(-1.7,1.7);flame(c.x+o*a+s*b,h*R(.5,1.1),c.z-s*a+o*b,.6+.6*k,3.2)}
@@ -630,13 +636,13 @@ function stepCars(dt){
   if(near[0]&&flash.intensity<90){const c=near[0];flash.position.set(c.x,2.2,c.z);flash.intensity=(60+22*Math.sin(TT*23)+16*Math.sin(TT*41))*Math.min(1,c.burn/5)}
   for(let q=embers.length;q--;){const e=embers[q];e.t-=dt;e.vy-=13*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.z+=e.vz*dt;if(e.y<.15){e.y=.15;e.vx=e.vz=e.vy=0}puff(e.x,e.y,e.z,0,.6,0,.42,-.45,R(.2,.42),pick(FIRE),.9,0);puff(e.x,e.y,e.z,0,.4,0,.26,-.4,.2,0xffe9a8,.8,1);if(Math.random()<.25)puff(e.x,e.y,e.z,0,1,0,.28,.7,.8,0x2a2522,.4);if(e.t<=0)embers.splice(q,1)}
   let live=false;for(let q=0;q<tires.length;q++){const w=tires[q];if(!w)continue;tireMesh.count=Math.max(tireMesh.count,q+1);if(w.fire>0){w.fire-=dt;if(Math.random()<dt*22)flame(w.x,w.y,w.z,.42,1.6)}if(w.rest>.6)continue;live=true;w.vy-=17*dt;w.x+=w.vx*dt;w.y+=w.vy*dt;w.z+=w.vz*dt;w.rx+=w.w*dt;if(w.y<.36){w.y=.36;w.vy=w.vy<-2?-w.vy*.5:0;const f=Math.exp(-dt*1.3);w.vx*=f;w.vz*=f;w.w*=f;if(Math.hypot(w.vx,w.vz)<.25&&!w.vy)w.rest+=dt}dummy.position.set(w.x,w.y,w.z);dummy.rotation.set(w.rx,w.ry,0,"YXZ");dummy.scale.setScalar(1);dummy.updateMatrix();tireMesh.setMatrixAt(q,dummy.matrix)}
-  if(live)tireMesh.instanceMatrix.needsUpdate=true;if(carMesh)carMesh.instanceMatrix.needsUpdate=true;
+  if(live)tireMesh.instanceMatrix.needsUpdate=true;if(movedCar){carVer++;if(carMesh&&carMesh.visible)carMesh.instanceMatrix.needsUpdate=true;}
 }
-function resetCars(){for(const c of cars){[c.x,c.z]=c.home;c.ry=c.ry0;c.y=c.vx=c.vy=c.vz=c.spin=c.dead=c.fuse=c.burn=c.roll=c.pitch=c.sr=c.sp=0;c.crush=1;paintCar(c,c.color)}if(carMesh)carMesh.instanceColor.needsUpdate=true;tires.fill(null);tireMesh.count=0;embers.length=0}
+function resetCars(){for(const c of cars){[c.x,c.z]=c.home;c.ry=c.ry0;c.y=c.vx=c.vy=c.vz=c.spin=c.dead=c.fuse=c.burn=c.roll=c.pitch=c.sr=c.sp=0;c.crush=1;paintCar(c,c.color);setCar(c)}carsDirty=true;carVer++;if(carMesh&&carMesh.visible){carMesh.instanceColor.needsUpdate=true;carMesh.instanceMatrix.needsUpdate=true}tires.fill(null);tireMesh.count=0;embers.length=0}
 cars.forEach((c,i)=>{c.i=i;c.ry0=c.ry;c.roll=c.pitch=0});
 // Rolling onto the roof lifts the body by its own height so it never sinks into the road.
 // A van or truck has its paint in its picture, so its own tint stays white until it burns.
-const fleetTint=[];function paintCar(c,v){carMesh?.setColorAt(c.i,col.set(v));for(const t of fleetTint)col.set(c.dead?CHAR:0xffffff).toArray(t.array,c.i*3)}
+const fleetTint=[];function paintCar(c,v){carVer++;carMesh?.setColorAt(c.i,col.set(v));for(const t of fleetTint)col.set(c.dead?CHAR:0xffffff).toArray(t.array,c.i*3)}
 function setCar(c){if(!carMesh)return;dummy.position.set(c.x,c.y+(c.high||CARH)*c.crush*(1-Math.cos(c.roll))/2,c.z);dummy.rotation.set(c.pitch,c.ry,c.roll,"YXZ");dummy.scale.set(1.02+(1-c.crush)*.2,c.crush,1);dummy.updateMatrix();carMesh.setMatrixAt(c.i,dummy.matrix)}
 
 // ---------------------------------------------------------------- dozer
@@ -769,7 +775,7 @@ function stepMan(dt){
 let aiming=false;const STILL_AIM=false;
 function swapGun(i){if(driving)return;if(camp?.engineer){camp.pickTool(i);rack();return}gi2=(i+guns.length)%guns.length;man.rel=0;man.bloom=0;cool=.3;fetchGun(guns[gi2]);showGun();rack();sound("reload")}
 // Guns load after the game is playable; on a phone each one loads the first time it is picked.
-function fetchGun(g){if(g.node||g.wait)return g.wait;return g.wait=L.loadAsync("cast/"+g.file+".glb").then(m=>{g.node=arms.place(g,m.scene);g.node.visible=guns[gi2]===g&&!camp?.engineer;hand.add(g.node)}).catch(()=>{g.wait=null;scenery.failed.push(g.file)})}
+function fetchGun(g){if(g.node||g.wait)return g.wait;return g.wait=loadGLB("cast/"+g.file+".glb").then(m=>{g.node=arms.place(g,m.scene);g.node.visible=guns[gi2]===g&&!camp?.engineer;hand.add(g.node)}).catch(()=>{g.wait=null;scenery.failed.push(g.file)})}
 function showGun(){guns.forEach((g,k)=>{if(g.node)g.node.visible=k===gi2&&!camp?.engineer})}
 let rackT=0;const rackEl=document.createElement("ol");rackEl.id="rack";rackEl.setAttribute("aria-label","Weapons");let rackOf="";function fillRack(){const tools=!!camp?.engineer,k=tools?"t":"g";if(k===rackOf)return;rackOf=k;rackEl.replaceChildren(...(tools?TOOLS:guns).map((g,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.tabIndex=-1;b.innerHTML="<i>"+(i+1)%10+"</i>"+g.name+(g.cost?"<s>"+money(g.cost)+"</s>":"");b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();swapGun(i)});li.append(b);return li}))}
 $("hud").append(rackEl);
@@ -928,7 +934,7 @@ function harm(s,n){if(mode==="camp")return camp.harm(s,n);if(mode!=="guard")retu
 let wave=0,wavePause=0,queue=[],trouble=6;
 function edge(){const a=R(4);return a<1?[-92,R(-34,82)]:a<2?[92,R(-34,82)]:[pick([-44,0,44]),88]}
 function stepWaves(dt){
-  if(mode==="camp")return;const alive=foes.filter(f=>f.on&&!f.dead).length;
+  if(mode==="camp"||!foes.length)return;const alive=foes.filter(f=>f.on&&!f.dead).length;
   if(mode==="guard"){if(!queue.length&&!alive){wavePause-=dt;if(wavePause<=0){wave++;wavePause=5;uptime=Math.min(100,uptime+(wave>1?8:0));man.hp=100;queue=squads(Math.min(6,wave+1),TOUCH?6+wave*2:9+wave*4);if(wave%3===0)queue.push("boss");if(wave%3===2)queue.unshift("tank");say(wave%3===2?"Wave "+wave+": tank incoming":wave%3===0?"Wave "+wave+": the Overlord":"Wave "+wave);sound("alarm")}}
     else if(queue.length&&(trouble-=dt)<0){trouble=alive<CROWD?.55:1.2;if(alive>=CROWD)return;const[x,z]=wave<2||Math.random()<.5?[R(-60,60),pick([-24,4,4])]:edge();if(!solid(x,z,0,1)&&spawn(queue[0],x,z))queue.shift()}return}
   if(mode==="demo"||heatV>25){if((trouble-=dt)<0){trouble=mode==="demo"?4:5;if(alive<CROWD*.7){const a=R(6.28),me=who(),x=clamp(me.x+Math.cos(a)*32,-90,90),z=clamp(me.z+Math.sin(a)*32,-36,90);if(!solid(x,z,0,1)){const boss=heatV>70&&!foes.some(f=>f.on&&(f.type==="boss"||f.type==="tank")),k=boss?pick(["boss","tank"]):null,q=k?[k]:squads(clamp(1+(heatV/18|0)+(mode==="demo"?1:0),1,6),TOUCH?3:heatV>50?7:5);q.forEach((t,i)=>{const u=x+(i%3-1)*1.6,v=z+(i/3|0)*1.6;if(!solid(u,v,0,.5))spawn(t,u,v)});if(boss){heatV=35;say(k==="tank"?"Tank!":"The Overlord is here");sound("alarm")}}}}}
@@ -941,14 +947,14 @@ const takes=k=>[1,2,3].map(i=>"snd-"+k+"-"+i+".mp3");
 const RECORDINGS={blast:["snd-blast-1.mp3","snd-blast-2.mp3","snd-blast-3.mp3","snd-blast-4.mp3"],launch:["snd-launch-1.mp3"],r556:takes("r556"),r762:takes("r762"),smg:takes("smg"),pistol:takes("pistol"),shotgun:takes("shotgun"),heavy:takes("heavy")};
 const REC={rifle:["r762",.42],boom:["blast",1],rocket:["launch",.7]};
 const lastS={};
-function audio(){if(ac||!opt.sound)return;try{ac=new AudioContext();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;mix=createSoundscape({ac,noise:nb,touch:TOUCH,recordings:RECORDINGS,fetchFile:f=>fetch(new URL("cast/"+f,location.href)).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()})});mix.volume(opt.vol);mix.load();const o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o2.type="square";f.type="lowpass";f.frequency.value=190;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(mix.fx);o.start();o2.start();eng={o,o2,g,f}}catch{}}
+function audio(){if(ac||!opt.sound)return;try{ac=new AudioContext();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;mix=createSoundscape({ac,noise:nb,touch:TOUCH,recordings:RECORDINGS,fetchFile:f=>fetchAssetBytes("cast/"+f)});mix.volume(opt.vol);mix.load();const o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type="sawtooth";o2.type="square";f.type="lowpass";f.frequency.value=190;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(mix.fx);o.start();o2.start();eng={o,o2,g,f}}catch{}}
 function burst(t,f0,f1,v,type="lowpass",q=.8){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,n);f.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);s.connect(f);f.connect(g);g.connect(mix.fx);s.start(n,Math.random());s.stop(n+t)}
 function tone(t,f0,f1,v,type="sine"){const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0008,n+t);o.connect(g);g.connect(mix.fx);o.start(n);o.stop(n+t)}
 const gap={crash:55,glass:80,collapse:300,clang:60,splat:70,boom:60,crack:90,bonk:80,rifle:45,weld:70};
 function sound(k,x,z){if(!ac||!opt.sound||!run)return;const n=performance.now();if(n-(lastS[k]||0)<(gap[k]||20))return;lastS[k]=n;const v=x===undefined?1:clamp(1.1-Math.hypot(x-cam.position.x,z-cam.position.z)/70,0,1);if(k==="boom")mix.loud(v);if(v<.03)return;const rec=REC[k];if(rec&&mix.play(rec[0],rec[1],{x,z,wetness:k==="boom"?.9:.5}))return;
   ({crash:()=>burst(.42,900,90,.34*v),glass:()=>burst(.3,6500,3000,.16*v,"highpass"),collapse:()=>{burst(1.8,420,50,.6*v);tone(1.1,70,30,.4*v)},clang:()=>{tone(.22,820,430,.1*v,"square");burst(.1,4000,1500,.1*v,"bandpass",4)},splat:()=>burst(.2,700,160,.32*v,"bandpass",1.5),boom:()=>{burst(1.4,1300,40,.85*v);tone(.9,95,24,.7*v)},crack:()=>burst(.2,2200,400,.26*v,"bandpass"),weld:()=>{burst(.09,7000,3500,.05*v,"highpass");burst(.12,1800,700,.05*v,"bandpass",2)},ping:()=>{tone(.28,2600+R(900),900,.05*v,"triangle");burst(.06,6000,3000,.05*v,"highpass")},thud:()=>{burst(.16,420,90,.3*v);tone(.1,110,50,.16*v)},bonk:()=>tone(.26,210,620,.22*v,"triangle"),rifle:()=>{burst(.13,3800,350,.26*v);tone(.08,180,60,.2*v)},shot:()=>{burst(.36,2600,120,.6);tone(.18,130,40,.5)},rocket:()=>burst(.7,500,1900,.3*v,"bandpass"),reload:()=>{burst(.05,3000,2500,.12,"bandpass",5);setTimeout(()=>ac&&burst(.06,2300,1800,.14,"bandpass",5),240)},alarm:()=>{tone(.35,620,900,.14,"square");setTimeout(()=>ac&&tone(.35,620,900,.14,"square"),420)}})[k]?.()}
 
-camp=createCampaign({saves,squads,crowd:CROWD,THREE,scene,cam,hand,touch:TOUCH,$,man,C,S,foes,place,solid,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},spawn:(...a)=>spawn(...a),hurtFoe:(...a)=>hurtFoe(...a),BLOW,explode,puff,sparks,dust,sound,say:t=>say(t),label:(...a)=>label(...a),money:n=>money(n),trace,rayChunks,dirty(){staticDirty=true},gear,xp,bonus:()=>guns[0].w||gear.totals(),reward:(x,z,l)=>loot.spill(x,z,l),driving:()=>driving,load:u=>L.loadAsync(u),roleChanged(){showGun();rack();man.aim=0;aiming=false;tips()}});
+camp=createCampaign({saves,squads,crowd:CROWD,THREE,scene,cam,hand,touch:TOUCH,$,man,C,S,foes,place,solid,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},spawn:(...a)=>spawn(...a),hurtFoe:(...a)=>hurtFoe(...a),BLOW,explode,puff,sparks,dust,sound,say:t=>say(t),label:(...a)=>label(...a),money:n=>money(n),trace,rayChunks,dirty(){staticDirty=true},gear,xp,bonus:()=>guns[0].w||gear.totals(),reward:(x,z,l)=>loot.spill(x,z,l),driving:()=>driving,load:u=>loadGLB(u),roleChanged(){showGun();rack();man.aim=0;aiming=false;tips()}});
 // What there is to hear around you right now.
 const ears={halls:[],coolers:[],diesels:[],drones:[],tanks:[],fires:[]};let earT=0,stride=0;
 // Read the on-stage cast at the soundscape refresh. Pooled models are silent.
@@ -988,7 +994,7 @@ function listen(dt){
   mix.step(dt,ears);
   if(!driving&&man.moving&&!man.air){stride+=Math.hypot(man.mx,man.mz)*dt;const fast=Math.hypot(man.mx,man.mz)>6.4;if(stride>(fast?2.25:1.7)){stride=0;const road=Math.min(...[-37,1,40,80].map(z=>Math.abs(man.z-z)),...[-88,-44,0,44,88].map(x=>Math.abs(man.x-x)))<6.5||man.z<-40;mix.boot(road?"road":"grass",fast)}}
 }
-const loot=createLoot({THREE,scene,touch:TOUCH,still:STILL,gear,rules:RULES,solid,say:t=>say(t),cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},puff,sparks,load:u=>L.loadAsync(u),place:i=>guns[i].node||null,feed:toast,
+const loot=createLoot({THREE,scene,touch:TOUCH,still:STILL,gear,rules:RULES,solid,say:t=>say(t),cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},puff,sparks,load:u=>loadGLB(u),place:i=>guns[i].node||null,feed:toast,
   onCash(n){if(mode==="camp")camp.earn(n);else cash(n);return money(n).replace("$0K","$"+n)},
   onHealth(n){const w=who();if(w.hp>=100)return false;w.hp=Math.min(100,w.hp+n);return true}});
 const arms=createArsenal({shotSound:g=>{if(!mix||!opt.sound||!run)return false;mix.loud(.35+.2*g.snd[1]);return g.rec?mix.play(g.rec,g.vol??.8,{wetness:.55}):false},THREE,scene,cam,hand,touch:TOUCH,still:STILL,puff,sparks,dust,flame,pick,burst:(...a)=>{if(ac&&opt.sound&&run)burst(...a)},tone:(...a)=>{if(ac&&opt.sound&&run)tone(...a)}});
@@ -1041,7 +1047,7 @@ function reset(){
   resetCars();for(const p of folk){p.home=[...p.home0];calm(p)}for(const f of foes){f.on=f.node.visible=false;f.burn=0;if(f.beam)f.beam.visible=false}dolls.clear();arms.clear();remains.clear();for(const g of gibs){scene.remove(g.g);g.own?.dispose()}gibs.length=0;loot.clear();streak=streakT=windT=0;toastEl.replaceChildren();labs.forEach(l=>l.e.remove());labs.length=0;
 }
 function start(m){
-  mode=m;reset();score=comboN=comboT=heatV=wave=0;uptime=100;queue=[];wavePause=1.5;trouble=m==="demo"?9:2;camp.stop();Object.assign(stats,{down:0,bonk:0,kills:0});time=180;driving=m!=="guard"&&m!=="camp";tune();gear.store();
+  mode=m;void loadCombatStage();reset();score=comboN=comboT=heatV=wave=0;uptime=100;queue=[];wavePause=1.5;trouble=m==="demo"?9:2;camp.stop();Object.assign(stats,{down:0,bonk:0,kills:0});time=180;driving=m!=="guard"&&m!=="camp";tune();gear.store();
   Object.assign(dozer,{x:0,z:3,ry:Math.PI/2,v:0,hp:100,red:0});Object.assign(man,{x:0,y:0,z:-40,yaw:Math.PI,pitch:0,vy:0,hp:100,rel:0,aim:0,bloom:0,climb:0,kick:0});aiming=false;guns.forEach(g=>g.ammo=g.mag);camYaw=0;aimPitch=-.27;hand.visible=!driving;let back=false;if(m==="camp"){Object.assign(dozer,{x:30,z:-44,ry:0});Object.assign(man,{x:-9,z:-46,yaw:.75});back=camp.begin();[man.x,man.z]=clearSpot(man.x,man.z)}safeT=TT+1.5;$("tSwap").textContent=driving?"Get out":"Drive";swapGun(0);showGun();
   audio();resume();say(m==="demo"?"Flatten everything":m==="guard"?"Hold the gate":m==="camp"?back?"Welcome back to the site":"Two halls, two pods. Build it up":"It's all yours");
 }
@@ -1054,7 +1060,7 @@ function keepProgress(){
 addEventListener("pagehide",()=>{if(run)keepProgress()});
 function freeze(){run=false;voiceStop();wasLocked=false;keepProgress();firing=aiming=false;for(const k in keys)keys[k]=false;document.exitPointerLock?.();if(eng)eng.g.gain.value=0;mix?.hush(true)}
 // The character screen stops the world. It opens from the game or from the menu, and goes back to where it came from.
-const panel=createPanel({THREE,touch:TOUCH,still:STILL,gear,rules:RULES,saves,loot,money,load:u=>L.loadAsync(u),guns,gunNow:()=>gi2,setGun:i=>{gi2=i;man.rel=0;fetchGun(guns[i]);showGun()},camp,cue:k=>{if(mix&&opt.sound)mix.cue(k)},toast,
+const panel=createPanel({THREE,touch:TOUCH,still:STILL,gear,rules:RULES,saves,loot,money,load:u=>loadGLB(u),guns,gunNow:()=>gi2,setGun:i=>{gi2=i;man.rel=0;fetchGun(guns[i]);showGun()},camp,cue:k=>{if(mix&&opt.sound)mix.cue(k)},toast,
   opened(from){if(from==="game"){freeze();$("hud").hidden=$("touch").hidden=$("pause").hidden=true}mix?.hush(false)},closed(from){if(from==="game")resume();else{mix?.hush(true);bests()}},
   keep:keepProgress,
   swap(why){mode="";paused=false;$("resume")?.remove();if(!gear.recall()){gear.wipe();starter()}camp.drop();if(why==="play")start("camp");else{$("hud").hidden=true;menu("Total Demolition","Everything in this town breaks.")}}});
@@ -1095,8 +1101,8 @@ function step(dt,draw=true){
     if(eng&&opt.sound){const v=Math.abs(dozer.v);eng.g.gain.value=driving?.075+v*.004:.012;eng.o.frequency.value=31+v*3.6;eng.o2.frequency.value=15.5+v*1.9;eng.f.frequency.value=150+v*16}
   }
   if(run)remains.step(dt,cam.position,(x,z,s)=>stain(x,z,s,0x6a0205));stepParts(dt);flash.intensity*=Math.exp(-dt*9);shake*=Math.exp(-dt*6.5);$("hurt").style.opacity=Math.max(0,$("hurt").style.opacity-dt*1.3);if(whiteV>0){whiteV=Math.max(0,whiteV*Math.exp(-dt*11)-dt*.2);whiteEl.style.opacity=whiteV}
-  let n=0;for(let i=tracers.length;i--;){const t=tracers[i];if((t.t-=dt)<0||n>=60){tracers.splice(i,1);continue}dummy.position.copy(t.a).lerp(t.b,.5);dummy.lookAt(t.b);dummy.scale.set(1,1,t.a.distanceTo(t.b));dummy.updateMatrix();tracerMesh.setMatrixAt(n++,dummy.matrix)}tracerMesh.count=n;tracerMesh.instanceMatrix.needsUpdate=true;
-  n=0;let sr=0;for(const r of rockets)if(r.smaw&&smawMesh&&sr<8){dummy.position.copy(r.p);dummy.scale.set(1,1,1);dummy.lookAt(wt.copy(r.p).add(r.d));dummy.rotateZ(r.roll||0);dummy.updateMatrix();smawMesh.setMatrixAt(sr++,dummy.matrix)}else if(!r.lob&&n<20){dummy.position.copy(r.p);dummy.scale.set(1,1,1);dummy.lookAt(wt.copy(r.p).add(r.d));dummy.updateMatrix();rocketMesh.setMatrixAt(n++,dummy.matrix)}rocketMesh.count=n;rocketMesh.instanceMatrix.needsUpdate=true;if(smawMesh){smawMesh.count=sr;smawMesh.visible=sr>0;smawMesh.instanceMatrix.needsUpdate=true}
+  let n=0;const pt=tracerMesh.count;for(let i=tracers.length;i--;){const t=tracers[i];if((t.t-=dt)<0||n>=60){tracers.splice(i,1);continue}dummy.position.copy(t.a).lerp(t.b,.5);dummy.lookAt(t.b);dummy.scale.set(1,1,t.a.distanceTo(t.b));dummy.updateMatrix();tracerMesh.setMatrixAt(n++,dummy.matrix)}tracerMesh.count=n;tracerMesh.visible=n>0;if(n||pt)tracerMesh.instanceMatrix.needsUpdate=true;
+  const pr=rocketMesh.count,ps2=smawMesh?smawMesh.count:0;n=0;let sr=0;for(const r of rockets)if(r.smaw&&smawMesh&&sr<8){dummy.position.copy(r.p);dummy.scale.set(1,1,1);dummy.lookAt(wt.copy(r.p).add(r.d));dummy.rotateZ(r.roll||0);dummy.updateMatrix();smawMesh.setMatrixAt(sr++,dummy.matrix)}else if(!r.lob&&n<20){dummy.position.copy(r.p);dummy.scale.set(1,1,1);dummy.lookAt(wt.copy(r.p).add(r.d));dummy.updateMatrix();rocketMesh.setMatrixAt(n++,dummy.matrix)}rocketMesh.count=n;rocketMesh.visible=n>0;if(n||pr)rocketMesh.instanceMatrix.needsUpdate=true;if(smawMesh){smawMesh.count=sr;smawMesh.visible=sr>0;if(sr||ps2)smawMesh.instanceMatrix.needsUpdate=true}
   arms.step(run?dt:0,driving||camp?.engineer?null:guns[gi2],firing&&run&&!driving&&guns[gi2].ammo>0&&man.rel<=0,fireHook);
   // camera
   if(!mode){const a=TT*.05+.6;cam.position.set(Math.cos(a)*62,30,Math.sin(a)*62+6);cam.lookAt(0,0,2)}
@@ -1124,8 +1130,8 @@ function fitting(gl,mode){
   return{g,map:m.material.map,normalMap:m.material.normalMap,loose:m.material}}
 function townSkin(kit){
   const shapes=new Map(), placements=new Map(), facade=new THREE.Object3D();
-  const ink=document.createElement("canvas");ink.width=2048;ink.height=1024;
-  const ctx=ink.getContext("2d");
+  const ink=document.createElement("canvas");ink.width=TOUCH?1024:2048;ink.height=TOUCH?512:1024;
+  const ctx=ink.getContext("2d");if(TOUCH)ctx.scale(.5,.5);
   const shops=[
     ["Grocery","CEDAR  MARKET","GROCERY   /   PRODUCE","#154941","#edd6a6"],
     ["Diner","WAYFARER","CAFÉ    •    DINER","#722a25","#ffe3af"],
@@ -1519,9 +1525,14 @@ function townSkin(kit){
   const frustum=new THREE.Frustum(),pv=new THREE.Matrix4();
   let version=-1;
   // Nearest buildings first, so walls hidden behind them are skipped rather than painted over.
-  const sortedAt=V(1e9,0,0);
+  const sortedAt=V(1e9,0,0),lastCamP=V(1e9,0,0),lastCamQ=new THREE.Quaternion(9,9,9,9);
   return ()=>{
-    shadeGround();
+    if(!TOUCH||run||(frames&1)===0)shadeGround();
+    cam.updateMatrixWorld();
+    const camMoved=lastCamP.distanceToSquared(cam.position)>1e-6||Math.abs(lastCamQ.dot(cam.quaternion))<.999999;
+    const chunkChanged=version!==statics.instanceMatrix.version;
+    if(!camMoved&&!chunkChanged)return;
+    lastCamP.copy(cam.position);lastCamQ.copy(cam.quaternion);
     let resort=false;
     if(sortedAt.distanceToSquared(cam.position)>16){
       resort=true;sortedAt.copy(cam.position);
@@ -1568,8 +1579,12 @@ function townSkin(kit){
 }
 
 // ---------------------------------------------------------------- load
-const L=new GLTFLoader(),names=["town-facades","town-door","town-window","town-window-far","town-porch","town-light","lite-crawler","lite-crossover",...roles.map(r=>"town-"+r),"lite-security","lite-stalker","breaker","sprinter","overlord","tank","raider-drone","gun-ak47-lite","gun-shotgun","gun-launcher","gun-m4","gun-m4-lite","gun-m240-lite"];let got=0;
-const img=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const L=new GLTFLoader(),loadGLB=createCachedGLBLoader(L);
+const MENU_NAMES=["town-facades","town-door","town-window","town-window-far","town-porch","town-light","lite-crawler","lite-crossover","gun-launcher",...roles.map(r=>"town-"+r)];
+const COMBAT_A=["lite-security","lite-stalker","breaker","sprinter","raider-drone","gun-ak47-lite","gun-shotgun","gun-m4","gun-m4-lite","gun-m240-lite"];
+const COMBAT_B=["overlord","tank"];
+let got=0,combatReady=null;
+const img=u=>fetchAssetBytes(u).then(b=>new Promise(r=>{const blob=new Blob([b],{type:"image/jpeg"}),url=URL.createObjectURL(blob),i=new Image();i.onload=()=>{URL.revokeObjectURL(url);r(i)};i.onerror=()=>{URL.revokeObjectURL(url);r(null)};i.src=url})).catch(()=>null);
 // Everyone paints their own sign. One sheet holds them all; a person's number picks the cell.
 const SIGNS=["NO AI","NO DATA|CENTERS","FUCK|CHATGPT","SAVE OUR|OAKS","HUMANS|FIRST","UNPLUG|IT","ROBOTS|GO HOME","STOP|THE HUM","OUR WATER|NOT YOUR|CHATBOT","KEEP IT|RURAL","WHO PAYS|THE POWER|BILL?","FARMS NOT|SERVER|FARMS","HONK IF|YOU'RE|HUMAN","NOT IN MY|BACKYARD","AI ATE MY|HOMEWORK","SAVE THE|CREEK","I MISS|THE QUIET","TREES|NOT TOKENS"],RAGE=["BURN IT|DOWN","SMASH THE|MACHINES","NO MORE|MACHINES","DEATH TO|THE CLOUD","KILL THE|SERVERS","PULL THE|PLUG"],SC=5,SR=5;
 let signs=null,boards=null;const INK=["#a81d18","#15233f","#111111","#0d5a2b","#5a1470"];
@@ -1578,21 +1593,36 @@ function sheet(paper){const W=TOUCH?1280:2560,H=W*.62,c=document.createElement("
 function board(){return boards??=sheet(true)}
 function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s=>{s.uniforms.ink={value:signs};s.vertexShader="varying vec3 sl;varying float cell;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nsl=position;cell=mod(who+${first}.,${SIGNS.length}.);`);s.fragmentShader="varying vec3 sl;varying float cell;uniform sampler2D ink;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\nvec2 st=(sl.xy-vec2(0.,${y}))/vec2(.45,.27)+.5;if(sl.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){float cn=floor(cell+.5);vec4 p=texture2D(ink,vec2((mod(cn,${SC}.)+st.x)/${SC}.,1.-(floor(cn/${SC}.)+1.-st.y)/${SR}.));diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}`)};m.customProgramCacheKey=()=>"sign"+y+first;return m}
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
+function tintEmissive(k){gltf[k]?.scene.traverse(o=>{if(!o.isMesh||!o.material.map)return;if(k==="tank"){o.material.metalness=.35;o.material.envMapIntensity=.8}else o.material.envMapIntensity=1.6;o.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.09,.04)*smoothstep(.12,.45,diffuseColor.r-max(diffuseColor.g,diffuseColor.b))*2.4;")}})}
+function registerFoes(types){for(const t of types)if(MANY[t]&&!HUMAN[t]?.bodies&&!/^bot-/.test(BOT[t]||""))for(let i=0;i<(t==="raider"?Math.ceil(MANY[t]/2):MANY[t]);i++)newFoe(t)}
+async function loadCombatStage(){
+  if(combatReady)return combatReady;
+  return combatReady=(async()=>{
+    await Promise.all(COMBAT_A.map(async n=>{if(!gltf[n])gltf[n]=await loadGLB("cast/"+n+".glb")}));
+    tintEmissive("sprinter");
+    for(const g of guns)if(!g.node&&!g.wait&&gltf[g.file]){g.node=arms.place(g,gltf[g.file].scene.clone());g.node.visible=guns[gi2]===g&&!camp?.engineer&&!driving;hand.add(g.node)}
+    registerFoes(["raider","rioter","rusher","rocketeer","robot","gunner","marksman","drone","bomber","stalker","hound","mite","sprinter"]);
+    await new Promise(r=>setTimeout(r,TOUCH?24:0));
+    await Promise.all(COMBAT_B.map(async n=>{if(!gltf[n])gltf[n]=await loadGLB("cast/"+n+".glb")}));
+    tintEmissive("overlord");tintEmissive("tank");
+    registerFoes(["boss","tank"]);
+  })();
+}
 (async()=>{
-  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);
-  await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
+  await loadManifest("./rampage-manifest.json");
+  const hdrP=fetchAssetBytes("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(b=>{const t=new RGBELoader().parse(b);const tex=new THREE.DataTexture(t.data,t.width,t.height,THREE.RGBAFormat,t.type);tex.flipY=true;tex.mapping=THREE.EquirectangularReflectionMapping;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=false;tex.needsUpdate=true;scene.background=tex;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer);scene.environment=p.fromEquirectangular(tex).texture;p.dispose();hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
+  const groundP=Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]).then(([grass,asphalt])=>paintGround(grass,asphalt));
+  await Promise.all([groundP,...MENU_NAMES.map(async n=>{gltf[n]=await loadGLB("cast/"+n+".glb");$("load").textContent="Loading the town… "+Math.round(++got/MENU_NAMES.length*100)+"%"})]);
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
   {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7})}
   drawTown=townSkin(gltf["town-facades"]);
-  new RGBELoader().loadAsync("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer);scene.environment=p.fromEquirectangular(t).texture;hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
   const d=gltf["lite-crawler"].scene;d.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});d.scale.setScalar(1.12);dozer.node.add(d);
   {const g=gltf["gun-launcher"].scene.clone();g.scale.setScalar(1.7);g.position.set(0,3.55,0);g.rotation.y=Math.PI;dozer.node.add(g)}
   for(const r of roles)makeCrowd(r,gltf["town-"+r]);
   {const[g,m]=firstMesh(gltf["lite-crossover"]);carMesh=new THREE.InstancedMesh(g,m,cars.length);cars.forEach((c,i)=>{carMesh.setColorAt(i,col.set(c.color));setCar(c)});carMesh.castShadow=true;carMesh.frustumCulled=false;scene.add(carMesh)}
-  for(const k of["sprinter","overlord","tank"])gltf[k].scene.traverse(o=>{if(!o.isMesh||!o.material.map)return;if(k==="tank"){o.material.metalness=.35;o.material.envMapIntensity=.8}else o.material.envMapIntensity=1.6;o.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.09,.04)*smoothstep(.12,.45,diffuseColor.r-max(diffuseColor.g,diffuseColor.b))*2.4;")}});
-  for(const g of guns)if(gltf[g.file]){g.node=arms.place(g,gltf[g.file].scene.clone());hand.add(g.node)}hand.visible=false;
-  for(const t in MANY)if(!HUMAN[t]?.bodies&&!/^bot-/.test(BOT[t]||""))for(let i=0;i<(t==="raider"?Math.ceil(MANY[t]/2):MANY[t]);i++)newFoe(t);
+  hand.visible=false;
   stepFolk(.016,0);$("load").textContent="";document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=false);document.body.dataset.ready="1";
+  void hdrP;
 })().catch(e=>{$("load").textContent="The game files didn't load. Reload the page to try again.";console.error(e)});
 requestAnimationFrame(frame);
 
@@ -1606,7 +1636,7 @@ const stage=new THREE.Scene(),stageSun=new THREE.DirectionalLight(sun.color,sun.
 stageSun.position.set(-58,50,48);stage.add(stageSun,stageSky);
 function skyBoard(g){
   const box=new THREE.Box3().setFromObject(g),mid=box.getCenter(V()),s=box.getSize(V()),wide=Math.hypot(s.x,s.z)*.5+1,tall=s.y*.5+1,H=TOUCH?512:1024,W=Math.max(64,Math.ceil(H*wide/tall/4)*4);
-  const shot=new THREE.WebGLRenderTarget(Math.min(W,H*2),H,{type:THREE.HalfFloatType,samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+  const shot=new THREE.WebGLRenderTarget(Math.min(W,H*2),H,{type:THREE.HalfFloatType,samples:TOUCH?0:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
   const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shot.texture,transparent:true,depthWrite:false,fog:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,premultipliedAlpha:true}));
   // The photo is already multiplied by its own coverage, so the edge must not be multiplied again.
   m.material.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace("#include <map_fragment>","diffuseColor*=texture2D(map,vMapUv,-.8);").replace("#include <premultiplied_alpha_fragment>","").replace("#include <tonemapping_fragment>","float cover=max(gl_FragColor.a,1e-4);gl_FragColor.rgb/=cover;\n#include <tonemapping_fragment>").replace("#include <colorspace_fragment>","#include <colorspace_fragment>\ngl_FragColor.rgb*=cover;")};
@@ -1629,7 +1659,7 @@ function stepSkyline(){
   if(worst)photograph(worst);
 }
 async function backdrop(){
-  const load=async n=>{try{const g=await L.loadAsync("cast/"+n+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});m.geometry.computeBoundingBox();m.whole=g.scene;return m}catch(e){scenery.failed.push(n);return null}};
+  const load=async n=>{try{const g=await loadGLB("cast/"+n+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});m.geometry.computeBoundingBox();m.whole=g.scene;return m}catch(e){scenery.failed.push(n);return null}};
   // [model, bearing in degrees from straight behind the data center, distance, height, turn]; phones draw the first five
   const spots=[["sky-deco",-7,205,72,.2],["sky-glass",5,196,80,-.5],["sky-black",-19,200,55,.5],["sky-round",16,208,58,0],["sky-concrete",27,198,46,-.4],
     ["sky-glass",-28,216,62,.9],["sky-concrete",-13,232,60,.3],["sky-black",10.5,236,72,-.2],["sky-round",-36,224,44,1.2],["sky-deco",35,226,50,-.6],["sky-concrete",-1,238,66,1.6]].slice(0,TOUCH?5:11);
@@ -1672,7 +1702,7 @@ const KINDS={ // height scale, how far the root ball sits in the ground, leaf co
 async function plantTrees(){
   const all=props.filter(p=>p.kind==="tree"),order=TOUCH?["oak","maple","pine","oak","pine"]:["oak","maple","birch","oak","pine","maple","cherry","birch","oak","maple","pine"],pack={};
   for(const n of new Set(order)){
-    try{const g=(await L.loadAsync("cast/tree-"+n+".glb")).scene,o=k=>g.getObjectByName(k);if(!o("wood")||!o("woodFar")||!o("leaf"))throw 0;pack[n]=[o("wood"),o("woodFar"),o("leaf")]}catch(e){scenery.failed.push("tree-"+n)}
+    try{const g=(await loadGLB("cast/tree-"+n+".glb")).scene,o=k=>g.getObjectByName(k);if(!o("wood")||!o("woodFar")||!o("leaf"))throw 0;pack[n]=[o("wood"),o("woodFar"),o("leaf")]}catch(e){scenery.failed.push("tree-"+n)}
     await new Promise(r=>setTimeout(r,40));
   }
   const have=order.filter(n=>pack[n]);if(!have.length)return;
@@ -1723,11 +1753,18 @@ function castsIn(b){
 // Only trees in view are drawn. Trees out of view still cast shadows into it: they sit after the
 // visible ones in each list, and only the shadow pass counts that far. Crown shadows use one card
 // per leaf cluster, since the crossed ones land on the same spot.
+const treeCamP=V(1e9,0,0),treeCamQ=new THREE.Quaternion(9,9,9,9),treeSortP=V(1e9,0,0);
 function stepTrees(){
-  cam.updateMatrixWorld();eyeF.setFromProjectionMatrix(eyeM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse.copy(cam.matrixWorld).invert()));
+  cam.updateMatrixWorld();
+  const moved=grove.stale||treeCamP.distanceToSquared(cam.position)>1e-5||Math.abs(treeCamQ.dot(cam.quaternion))<.999995;
+  eyeF.setFromProjectionMatrix(eyeM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse.copy(cam.matrixWorld).invert()));
   const reach=TOUCH?11:26,q=sun.target.position,ks=TOUCH?1:2;
-  for(const s of grove.sets){
-    for(const p of s.list)p.away=Math.hypot(p.x-cam.position.x,p.z-cam.position.z);s.list.sort((a,b)=>a.away-b.away);
+  if(moved){
+    treeCamP.copy(cam.position);treeCamQ.copy(cam.quaternion);
+    const resort=grove.stale||treeSortP.distanceToSquared(cam.position)>(TOUCH?4:1.5);
+    if(resort)treeSortP.copy(cam.position);
+    for(const s of grove.sets){
+      if(resort){for(const p of s.list)p.away=Math.hypot(p.x-cam.position.x,p.z-cam.position.z);if(!TOUCH)s.list.sort((a,b)=>a.away-b.away)}
     for(const m of s.sides)m.count=0;
     if(grove.stale)for(const p of s.list){
       dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.rx,p.ry,p.rz,"YXZ");dummy.scale.setScalar(p.sc);dummy.updateMatrix();
@@ -1747,10 +1784,13 @@ function stepTrees(){
     
     for(const m of[s.leaf,s.near,s.far]){m.count=m.userData.cast;m.visible=m.count>0;m.instanceMatrix.needsUpdate=true}
     if(!TOUCH)s.leaf.userData.seen=0;
+    }
+    grove.stale=false;
   }
-  grove.stale=false;
-  stepClose();
+  if(moved||run)stepClose();
   for(const{src,twin,wide,up,keep,who}of crowds){
+    if(!who&&!moved&&twin.userData.carVer===carVer)continue;
+    if(who&&!moved&&!run&&twin.userData.init)continue;
     const from=src.instanceMatrix.array,to=twin.instanceMatrix.array,tint=src.instanceColor?.array;let n=0,seen=0;
     for(let k=0;k<ks;k++){
       for(let i=0;i<src.count;i++){
@@ -1760,7 +1800,10 @@ function stepTrees(){
       }
       if(!k)seen=n;
     }
-    twin.userData.seen=seen;twin.userData.cast=twin.count=n;twin.visible=n>0;twin.instanceMatrix.needsUpdate=true;if(tint)twin.instanceColor.needsUpdate=true;if(who)who.needsUpdate=true;
+    const prevN=twin.count;
+    twin.userData.seen=seen;twin.userData.cast=twin.count=n;twin.visible=n>0;twin.userData.init=1;
+    if(!who)twin.userData.carVer=carVer;
+    if(n||prevN){twin.instanceMatrix.needsUpdate=true;if(tint)twin.instanceColor.needsUpdate=true;if(who)who.needsUpdate=true;}
   }
 }
 // Cars and townspeople get the same treatment: the game keeps writing every one to its own list, and
@@ -1769,13 +1812,13 @@ const crowds=[];
 // Whoever is close enough to look in the eye is drawn from the detailed original instead.
 const close={},NEAR=TOUCH?[7.5,3]:[13,7];
 async function closeUps(){for(const r in folkMesh)try{
-  const g=await L.loadAsync("cast/near-"+r+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const from=m.geometry.attributes,geo=new THREE.BufferGeometry(),n=NEAR[1];geo.setIndex(m.geometry.index);for(const k of["position","normal","uv"])geo.setAttribute(k,from[k]);geo.setAttribute("bi",from._bi);geo.setAttribute("bw",from._bw);const who=new THREE.InstancedBufferAttribute(new Float32Array(n),1);who.setUsage(THREE.DynamicDrawUsage);geo.setAttribute("who",who);
+  const g=await loadGLB("cast/near-"+r+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const from=m.geometry.attributes,geo=new THREE.BufferGeometry(),n=NEAR[1];geo.setIndex(m.geometry.index);for(const k of["position","normal","uv"])geo.setAttribute(k,from[k]);geo.setAttribute("bi",from._bi);geo.setAttribute("bw",from._bw);const who=new THREE.InstancedBufferAttribute(new Float32Array(n),1);who.setUsage(THREE.DynamicDrawUsage);geo.setAttribute("who",who);
   m.material.map.anisotropy=TOUCH?2:8;m.material.envMapIntensity=.55;const im=new THREE.InstancedMesh(geo,crowd[r].dress(m.material),n);im.customDepthMaterial=crowd[r].depth;im.castShadow=!TOUCH;im.frustumCulled=false;im.count=0;scene.add(im);close[r]={im,who,on:new Set()};const c=crowds.find(c=>c.src===folkMesh[r]);if(c)c.keep=i=>!close[r].on.has(i)}catch(e){scenery.failed.push("near-"+r)}}
 function stepClose(){const all=[];for(const r in close){close[r].on.clear();const a=folkMesh[r].instanceMatrix.array;for(let i=0;i<folkMesh[r].count;i++){const d=Math.hypot(a[i*16+12]-cam.position.x,a[i*16+14]-cam.position.z);if(d<NEAR[0])all.push([d,r,i])}}
   all.sort((a,b)=>a[0]-b[0]).slice(0,NEAR[1]).forEach(([,r,i])=>{const c=close[r],n=c.on.size;c.on.add(i);for(let j=0;j<16;j++)c.im.instanceMatrix.array[n*16+j]=folkMesh[r].instanceMatrix.array[i*16+j];c.who.array[n]=i});
-  for(const r in close){const c=close[r];c.im.count=c.on.size;c.im.visible=c.on.size>0;c.im.instanceMatrix.needsUpdate=c.who.needsUpdate=true}}
+  for(const r in close){const c=close[r],was=c.im.count;c.im.count=c.on.size;c.im.visible=c.on.size>0;if(c.on.size||was)c.im.instanceMatrix.needsUpdate=c.who.needsUpdate=true}}
 // New faces for the other side. The older ones stand in until these have loaded.
-async function recruits(){for(const n of["foe-agent-a","foe-agent-b","foe-wasteland","foe-pyro","gun-flame-lite","bot-riot","bot-scrap"])await L.loadAsync("cast/"+n+".glb").then(g=>gltf[n]=g).catch(()=>scenery.failed.push(n));
+async function recruits(){for(const n of["foe-agent-a","foe-agent-b","foe-wasteland","foe-pyro","gun-flame-lite","bot-riot","bot-scrap"])await loadGLB("cast/"+n+".glb").then(g=>gltf[n]=g).catch(()=>scenery.failed.push(n));
   const add=(t,files,n)=>{const have=files.filter(f=>gltf[f]);if(have.length)for(let i=0;i<n;i++)newFoe(t,HUMAN[t]?have[i%have.length]:undefined)};
   add("agent",HUMAN.agent.bodies,MANY.agent);add("raider",["foe-wasteland"],MANY.raider>>1);if(gltf["gun-flame-lite"])add("pyro",["foe-pyro"],MANY.pyro);
   for(const t of["riot","scrap"])if(gltf[BOT[t]]){gltf[BOT[t]].scene.traverse(o=>{if(o.isMesh){o.material.envMapIntensity=1.1;if(t==="riot")o.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.12,.75,1.)*smoothstep(.12,.4,diffuseColor.b-diffuseColor.r)*2.2;")}}});add(t,[BOT[t]],MANY[t])}}
@@ -1793,7 +1836,7 @@ function stepTrain(){const t=scenery.train;if(!t||STILL)return;t.position.x=150-
 async function fleet(){
   const body=new Map(),jobs=[["van-graffiti",5.5,TOUCH?[3,14]:[3,9,14]],["truck-dump",6.3,TOUCH?[6]:[6,17]],["car-suv",5.3,TOUCH?[1]:[1,8,12]]];
   for(const[n,long,at]of jobs){
-    let m=null;try{const g=(await L.loadAsync("cast/"+n+".glb")).scene;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&!m)m=o})}catch(e){}
+    let m=null;try{const g=(await loadGLB("cast/"+n+".glb")).scene;g.updateMatrixWorld(true);g.traverse(o=>{if(o.isMesh&&!m)m=o})}catch(e){}
     if(!m){scenery.failed.push(n);continue}
     // Un-quantize into metres, wheels on the ground, nose along the car's own forward axis.
     const from=m.geometry,P=from.attributes.position,N=from.attributes.normal,g=new THREE.BufferGeometry(),b=new THREE.Box3().setFromObject(m),k=long/(b.max.x-b.min.x),M=new THREE.Matrix4().makeRotationY(Math.PI/2).multiply(new THREE.Matrix4().makeScale(k,k,k)).multiply(new THREE.Matrix4().makeTranslation(0,-b.min.y,0)).multiply(m.matrixWorld);
@@ -1805,7 +1848,7 @@ async function fleet(){
     const src={geometry:g,material:m.material,count:cars.length,castShadow:true,receiveShadow:false,instanceMatrix:carMesh.instanceMatrix,instanceColor:tint};
     drawSeen(src,4.6,1.2,i=>own.has(i));
   }
-  crowds.find(c=>c.src===carMesh).keep=i=>!body.has(i);scenery.fleet=body.size;
+  crowds.find(c=>c.src===carMesh).keep=i=>!body.has(i);carVer++;grove.stale=true;scenery.fleet=body.size;
 }
 // Robots. The rack robot is drawn in place of the orange gunner, and the spider in place of the crawler.
 // Where they go, what they do and where they can be hit is still decided by the game's own code.
@@ -1813,15 +1856,15 @@ let botT=0;const bots={spiders:null};
 async function robots(){
   const {robotRig}=await import("./cast/robot-rig.js"),rig=robotRig(THREE,{still:STILL});
   try{
-    const g=await L.loadAsync("cast/bot-spider-mid.glb"),list=foes.filter(f=>f.type==="stalker");
+    const g=await loadGLB("cast/bot-spider-mid.glb"),list=foes.filter(f=>f.type==="stalker");
     bots.spiders={kit:rig.spiders(g,list.length,{detail:"_mid",shadow:!TOUCH}),list};scene.add(bots.spiders.kit.group);for(const f of list)f.body.visible=false;
   }catch(e){scenery.failed.push("bot-spider-mid")}
   try{
-    const g=await L.loadAsync("cast/bot-spider-mini.glb"),list=foes.filter(f=>f.type==="mite");
+    const g=await loadGLB("cast/bot-spider-mini.glb"),list=foes.filter(f=>f.type==="mite");
     bots.mites={kit:rig.spiders(g,list.length,{detail:"_mid",shadow:false}),list,size:.3};scene.add(bots.mites.kit.group);
   }catch(e){scenery.failed.push("bot-spider-mini")}
   try{
-    const parts=rig.rackParts(await L.loadAsync("cast/bot-rack-mid.glb"),"_mid");
+    const parts=rig.rackParts(await loadGLB("cast/bot-rack-mid.glb"),"_mid");
     for(const f of foes)if(f.type==="robot"&&f.p){
       const limbs=new Set(Object.values(f.p));
       for(const n in parts){const o=f.p[n],m=new THREE.Mesh(parts[n].geometry,parts[n].material);m.castShadow=m.receiveShadow=true;for(const c of o.children)if(!limbs.has(c))c.visible=false;if(o.isMesh)o.geometry=new THREE.BufferGeometry();o.add(m);o.userData.home.copy(parts[n].at);o.position.copy(parts[n].at)}
@@ -1834,11 +1877,11 @@ function stepRobots(dt){
 const dress=()=>{drawSeen(carMesh,4.2,.9);for(const r in folkMesh)drawSeen(folkMesh[r],2.6,1);return plantTrees()}
 // The rest of the rack, the launcher's round and the explosion. Desktop fetches them quietly; a phone waits until they are wanted.
 async function armoury(){
-  for(const k of[...(TOUCH?[]:["pool","pile","bones"]),"pool-lite","pile-lite","bones-lite","scrap"])await L.loadAsync("cast/gore-"+k+".glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});remains.setModel(k,m)}).catch(()=>scenery.failed.push("gore-"+k));
-  await L.loadAsync("cast/hands.glb").then(g=>{arms.setHands(g.scene);showGun()}).catch(()=>scenery.failed.push("hands"));
+  for(const k of[...(TOUCH?[]:["pool","pile","bones"]),"pool-lite","pile-lite","bones-lite","scrap"])await loadGLB("cast/gore-"+k+".glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});remains.setModel(k,m)}).catch(()=>scenery.failed.push("gore-"+k));
+  await loadGLB("cast/hands.glb").then(g=>{arms.setHands(g.scene);showGun()}).catch(()=>scenery.failed.push("hands"));
   await camp.prepare();
-  await L.loadAsync("cast/blast-core.glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});arms.setCore(m)}).catch(()=>scenery.failed.push("blast-core"));
-  await L.loadAsync("cast/smaw-rocket.glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});smawMesh=new THREE.InstancedMesh(straighten(THREE,m,.95),m.material,8);smawMesh.count=0;smawMesh.frustumCulled=false;smawMesh.castShadow=true;scene.add(smawMesh)}).catch(()=>scenery.failed.push("smaw-rocket"));
+  await loadGLB("cast/blast-core.glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});arms.setCore(m)}).catch(()=>scenery.failed.push("blast-core"));
+  await loadGLB("cast/smaw-rocket.glb").then(g=>{let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});smawMesh=new THREE.InstancedMesh(straighten(THREE,m,.95),m.material,8);smawMesh.count=0;smawMesh.frustumCulled=false;smawMesh.castShadow=true;scene.add(smawMesh)}).catch(()=>scenery.failed.push("smaw-rocket"));
   if(!TOUCH)for(const g of guns)await fetchGun(g);
 }
 // The first sight of anything new costs a graphics card a third of a second. So everyone is drawn once, unseen, behind the menu:
@@ -1850,7 +1893,8 @@ async function warm(){
   const all=[...kinds,...extra];for(let i=0;i<all.length;i+=5){pass(all.slice(i,i+5).flatMap(f=>[f.node,f.beam]));await beat()}
   pass([...hand.children])
 }
-const dressAll=()=>dress().catch(()=>scenery.failed.push("trees")).then(robots).catch(()=>scenery.failed.push("robots")).then(recruits).catch(e=>{console.error(e);scenery.failed.push("recruits")}).then(closeUps).then(fleet).catch(()=>scenery.failed.push("fleet")).then(armoury).catch(()=>scenery.failed.push("armoury")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true;if(!TOUCH)return warm()}).catch(()=>{}) // ground and hills last: the town hides most of them;
-if(document.body.dataset.ready)dressAll();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();dressAll()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
+const dressAll=()=>loadCombatStage().catch(()=>scenery.failed.push("combat")).then(dress).catch(()=>scenery.failed.push("trees")).then(armoury).catch(()=>scenery.failed.push("armoury")).then(robots).catch(()=>scenery.failed.push("robots")).then(recruits).catch(e=>{console.error(e);scenery.failed.push("recruits")}).then(closeUps).then(fleet).catch(()=>scenery.failed.push("fleet")).then(backdrop).catch(()=>{}).then(()=>{for(const m of[ground,far])m.renderOrder=2;scene.traverse(o=>{if(o.isMesh&&!o.renderOrder&&o.material.isMeshBasicMaterial&&o.material.fog===false&&!o.material.transparent)o.renderOrder=3});scenery.done=true;if(!TOUCH)return warm()}).catch(()=>{}) // ground and hills last: the town hides most of them;
+const startDress=()=>requestAnimationFrame(()=>setTimeout(dressAll,0));
+if(document.body.dataset.ready)startDress();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();startDress()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]});
 // test hook used by tools/rampage.test.cjs
-window.__demo={props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};
+window.__demo={loadGLB,assetUrl,ensureCombat:loadCombatStage,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:debris.count,chunks:C.length,cars:cars.length,time}},renderer,cam};

@@ -209,14 +209,16 @@ page('arcade.html',"""<!doctype html>
 
 # Total Demolition: a self-contained action game that shares the cast models.
 ramp=cms/"rampage"
-# The game's own modules carry their hash in the import, so a browser never mixes an old one with a new game.
-game=read(ramp/"rampage.js")
-for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js"):
+# Version every module in the rampage, voice and rehearsal graph so shared imports stay single-instance and cache-busted.
+for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js","asset-cache.js"):
     put(part,read(ramp/part))
-    game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
-# Publish only dialogue listed in the game's local voice inventory.
-for part in ("voice-cast.js","voice-data.mjs","voice-bridge.mjs"):
-    put(part,(ramp/part).read_bytes())
+# Publish only dialogue listed in the game's local voice inventory, with versioned bridge imports.
+put("voice-cast.js",(ramp/"voice-cast.js").read_bytes())
+put("voice-data.mjs",(ramp/"voice-data.mjs").read_bytes())
+bridge=read(ramp/"voice-bridge.mjs")
+for dep in ("voice-cast.js","voice-data.mjs"):
+    bridge=one(bridge,'"'+("./"+dep)+'"','"./'+dep+'?v='+digest(files[dep])[:12]+'"')
+put("voice-bridge.mjs",bridge)
 for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export default ").strip().rstrip(";")):
     asset=line["asset"]
     if not re.fullmatch(r"voice/[a-z0-9-]{1,64}\.wav",asset):
@@ -225,12 +227,34 @@ for line in json.loads(files["voice-data.mjs"].decode().removeprefix("export def
     if digest(clip)!=line["sha256"]:
         raise ValueError("Dialogue digest mismatch: "+asset)
     put("cast/"+asset,clip)
+# Build content-addressed asset manifest for cast/* downloads (excluding cast/voice/* which voice-data.mjs already hashes).
+cast_manifest={"v":1,"files":{k:digest(v)[:12] for k,v in sorted(files.items()) if k.startswith("cast/") and not k.startswith("cast/voice/")}}
+put("rampage-manifest.json",json.dumps(cast_manifest,separators=(",",":")))
+game=read(ramp/"rampage.js")
+for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js","asset-cache.js","voice-bridge.mjs"):
+    game=one(game,'from "./'+part+'"','from "./'+part+'?v='+digest(files[part])[:12]+'"')
+for dep in ("vendor/three.module.min.js","cast/loader.js","cast/robot-rig.js"):
+    game=one(game,'"'+("./"+dep)+'"','"./'+dep+'?v='+digest(files[dep])[:12]+'"')
+game=one(game,'"'+("./rampage-manifest.json")+'"','"./rampage-manifest.json?v='+digest(files["rampage-manifest.json"])[:12]+'"')
 put("rampage.js",game)
 put("rampage.css",read(ramp/"rampage.css"))
 # The Colossus, the optional fourth mode. Tests, notes and the old test page stay out of the site.
+reh_raw={}
 for path in sorted((ramp/"rehearsal").rglob("*")):
     if path.suffix in {".js",".css"}:
-        put("rehearsal/"+path.relative_to(ramp/"rehearsal").as_posix(),path.read_bytes())
+        reh_raw[path.relative_to(ramp/"rehearsal").as_posix()]=path.read_bytes()
+for rel in ("labs/progression-engine.js","impact-lab-model.js","finishes.js","vault.js","rehearsal.css"):
+    put("rehearsal/"+rel,reh_raw[rel])
+plab=one(reh_raw["progression-lab.js"].decode(),'from "./labs/progression-engine.js"','from "./labs/progression-engine.js?v='+digest(files["rehearsal/labs/progression-engine.js"])[:12]+'"')
+put("rehearsal/progression-lab.js",plab)
+ifx=one(reh_raw["impact-lab-effects.js"].decode(),'from "./impact-lab-model.js"','from "./impact-lab-model.js?v='+digest(files["rehearsal/impact-lab-model.js"])[:12]+'"')
+put("rehearsal/impact-lab-effects.js",ifx)
+reh=reh_raw["rehearsal.js"].decode()
+for dep in ("vendor/three.module.min.js","cast/loader.js","cast/robot-rig.js"):
+    reh=one(reh,'from "../'+dep+'"','from "../'+dep+'?v='+digest(files[dep])[:12]+'"')
+for dep in ("impact-lab-effects.js","impact-lab-model.js","progression-lab.js","finishes.js","vault.js","rehearsal.css"):
+    reh=one(reh,'"'+("./"+dep)+'"','"./'+dep+'?v='+digest(files["rehearsal/"+dep])[:12]+'"')
+put("rehearsal/rehearsal.js",reh)
 page("rampage.html",re.sub(r'<meta name="claude:search"[^>]*>\s*',"",read(ramp/"rampage.html")),
     "Drive a bulldozer through a fully destructible town or defend a data center in a first-person action game.")
 

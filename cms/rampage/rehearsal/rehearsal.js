@@ -108,9 +108,12 @@ function hook(){
 addEventListener("keydown",e=>{if(e.code==="KeyG"&&!e.repeat)surge()});$("labSurge").onclick=surge;mode.onclick=begin;
 for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",end,true);
 (async()=>{
-  const {GLTFLoader}=factory(THREE),L=new GLTFLoader(),rig=robotRig(THREE,{still:REDUCED});xp=newProfile();fx=createEffects({THREE,scene,camera:game.cam,reduced:LITE});
-  const big=TOUCH?["bot-spider-mid","_mid"]:["bot-spider",""],[a,b]=await Promise.all([big[0],"bot-spider-mini"].map(n=>L.loadAsync(new URL("../cast/"+n+".glb",import.meta.url).href)));
+  if(!document.body.dataset.ready)await new Promise(res=>new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();res()}}).observe(document.body,{attributes:true,attributeFilter:["data-ready"]}));
+  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+  if(game.ensureCombat)await game.ensureCombat();
+  const {GLTFLoader}=factory(THREE),L=new GLTFLoader(),load=game.loadGLB||(u=>L.loadAsync(new URL("../"+u,import.meta.url).href)),rig=robotRig(THREE,{still:REDUCED});xp=newProfile();fx=createEffects({THREE,scene,camera:game.cam,reduced:LITE});
+  const big=TOUCH?["bot-spider-mid","_mid"]:["bot-spider",""],[a,b]=await Promise.all([big[0],"bot-spider-mini"].map(n=>load("cast/"+n+".glb")));
   giant=rig.spiders(a,1,{detail:big[1],shadow:!TOUCH});const n=fx.caps.swarm;swarm=rig.spiders(b,n,{detail:"_mid",shadow:!LITE});minis=Array.from({length:n},(_,i)=>({on:false,size:.52+(i*7%5)*.045,ry:0,x:0,z:0,v:0,pace:2,think:0,pop:0}));giant.group.visible=swarm.group.visible=false;scene.add(giant.group,swarm.group);
-  hook();lab.ready=true;const go=()=>{mode.disabled=false;mode.querySelector("em").textContent=REDUCED?"Reduced motion":""};if(document.body.dataset.ready)go();else new MutationObserver((_,o)=>{if(document.body.dataset.ready){o.disconnect();go()}}).observe(document.body,{attributes:true});
+  hook();lab.ready=true;mode.disabled=false;mode.querySelector("em").textContent=REDUCED?"Reduced motion":"";
 })().catch(e=>{lab.failed.push(String(e.message||e));mode.querySelector("em").textContent="Not available. The other modes still work.";console.warn("Rehearsal unavailable:",e.message)});
 window.__lab={lab,finish:id=>{for(const h of held)setFinish(h.m,id)},begin,end,surge,award,get xp(){return xp},get fx(){return fx},get boss(){return boss},get minis(){return minis},hash:()=>JSON.stringify([lab.phase,+lab.t.toFixed(3),lab.log,xp?.state(),fx?.stats(),boss&&[boss.x,boss.z,boss.hp,boss.dead],minis.map(m=>[m.on,m.x,m.z,m.ry])])};

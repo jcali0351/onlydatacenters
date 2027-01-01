@@ -457,7 +457,6 @@ def build(src,output,qa):
                         page=conduit_export.static_page(page,name)
                         if name=="index.html":
                             page=home_chapters(page,art,logo)
-                            page=runpy.run_path(str(HERE/"intro.py"))["intro"](page,art)
                         # Paint the background before the first stylesheet request finishes.
                         page=exact(page,'</head>','  <meta name="color-scheme" content="dark">\n  <meta name="theme-color" content="#07111F">\n  <style>html{color-scheme:dark;background:#07111F;color:#F1F8FF}</style>\n</head>')
                         page=exact(page,'<strong class="bottom-name">ODC Matrix</strong>','<strong class="bottom-name">'+new_logo+'</strong>') if '<strong class="bottom-name">ODC Matrix</strong>' in page else page

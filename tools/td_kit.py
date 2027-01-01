@@ -386,6 +386,9 @@ export function seat(THREE,chassis,gpu,k){const a=anchors(chassis)["gpu"+k];if(!
 
 
 def main():
+    # This clears the scene it starts in. It must never do that to somebody's open work, so it runs only in a background Blender with no file open.
+    if not bpy.app.background or bpy.data.filepath:
+        raise SystemExit("td_kit.py builds in a Blender of its own: blender --background --factory-startup --python tools/td_kit.py")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     repo = Path(argv[0]).resolve() if argv else Path(__file__).resolve().parents[1]
     cast = repo / "cms" / "cast"; blend = cast / "source" / "kit-rack-gpu.blend"; blend.parent.mkdir(parents=True, exist_ok=True)

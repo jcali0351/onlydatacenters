@@ -1,0 +1,18 @@
+<!doctype html><style>body{margin:0}</style><script type=module>
+import * as T from './three.module.min.js';
+import {factory} from './loader.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+const s=new T.Scene,c=new T.PerspectiveCamera(40,innerWidth/innerHeight,.05,80);
+s.background=new T.Color(0xbad5e7);s.add(new T.HemisphereLight(0xd3efff,0xad917a,2));
+const l=new T.DirectionalLight(0xffedcc,3.1);l.position.set(-6,8,6);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-9,right:9,top:9,bottom:-9});l.shadow.normalBias=.01;s.add(l);
+const tex=await new T.TextureLoader().loadAsync('./asphalt.jpg');tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(12,12);
+const plane=new T.Mesh(new T.PlaneGeometry(36,36),new T.MeshStandardMaterial({map:tex}));plane.rotation.x=-Math.PI/2;plane.receiveShadow=true;s.add(plane);
+for(const x of [-2.65,2.65]){const m=new T.Mesh(new T.BoxGeometry(.104,.006,6),new T.MeshStandardMaterial({color:0xebad25}));m.position.set(x,.003,4.5);s.add(m)}
+const loader=new (factory(T).GLTFLoader)();
+const obj=(await loader.loadAsync('./'+location.search.slice(1)+'.glb')).scene;
+obj.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});s.add(obj);
+for(const x of [-3,3]){const o=obj.clone();o.position.x=x;s.add(o)}
+if(location.search.includes('duct')){plane.position.y=-3;c.position.set(1.9,-.85,2.82);c.lookAt(0,0,0);s.background=new T.Color(0x163042)}else{c.position.set(1.37,1.29,1.88);c.lookAt(0,.08,.19)}r.render(s,c);
+window.result=[new T.Box3().setFromObject(obj),r.info.render.triangles,r.info.render.calls];
+</script>

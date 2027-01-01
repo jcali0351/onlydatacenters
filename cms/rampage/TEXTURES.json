@@ -6699,91 +6699,91 @@
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 266,
+   "line": 268,
    "call": "CanvasTexture(gc)",
    "what": "The town's ground, 4096 px (2048 on a phone). With material layers on it is a flat plan the ground shader reads; otherwise the grass and asphalt photos are painted into it.",
    "made_from": "drawn in code, with cms/cast/grass_ground_Diffuse.jpg and asphalt_02_Diffuse.jpg"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 339,
+   "line": 341,
    "call": "CanvasTexture(q)",
    "what": "The street block and the field outside the town, made the same way as the town's ground (one maker, two pictures).",
    "made_from": "drawn in code, with the same two photos"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 405,
+   "line": 407,
    "call": "CanvasTexture(paper)",
    "what": "Fir outlines for the far tree line, 192 × 384.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 465,
+   "line": 467,
    "call": "CanvasTexture(sheet)",
    "what": "Twigs and leaf clusters for the crowns of the code-built trees, 256 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 509,
+   "line": 511,
    "call": "CanvasTexture(blot)",
    "what": "Ground stain shape, 128 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 512,
+   "line": 514,
    "call": "CanvasTexture(tc)",
    "what": "Tread marks, 64 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 607,
+   "line": 609,
    "call": "DataTexture(data,nb*3",
    "what": "Table of bone positions for the crowd, baked from the townspeople's animation clips. Numbers, not a picture.",
    "made_from": "computed from cms/cast/town-*.glb"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 912,
+   "line": 914,
    "call": "CanvasTexture(c);t.flipY",
    "what": "New clothes for an enemy: a copy of the model's own colour picture with the uniform and cap re-dyed.",
    "made_from": "each enemy model's own picture"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1289,
+   "line": 1309,
    "call": "CanvasTexture(ink)",
    "what": "Shop lettering, 2048 × 1024.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1620,
+   "line": 1640,
    "call": "CanvasTexture(shade)",
    "what": "Contact shadow under vehicles and people, 96 px.",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1722,
+   "line": 1742,
    "call": "CanvasTexture(c);t.colorSpace",
    "what": "Protest-sign lettering, one sheet for all signs (one maker, two sheets).",
    "made_from": "drawn in code"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1733,
+   "line": 1753,
    "call": "PMREMGenerator(renderer)",
    "what": "Blurred copies of the sky that surfaces mirror.",
    "made_from": "computed from the sky panorama"
   },
   {
    "file": "cms/rampage/rampage.js",
-   "line": 1755,
+   "line": 1775,
    "call": "WebGLRenderTarget(Math.min(W",
    "what": "A photograph of each skyline tower, taken in the game and shown in place of the tower.",
    "made_from": "rendered from cms/cast/sky-*.glb"
@@ -6797,7 +6797,7 @@
   },
   {
    "file": "cms/rampage/surfaces.js",
-   "line": 285,
+   "line": 275,
    "call": "DataArrayTexture(data,size,size,n)",
    "what": "The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks).",
    "made_from": "the 33 cms/cast/surf-*.jpg files"

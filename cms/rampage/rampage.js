@@ -48,7 +48,9 @@ const flash=new THREE.PointLight(0xffa040,0,38,1.6);scene.add(flash);
 // GAME-023C: light, air, glow and quality tiers. It wraps renderer.render; see look.js. Remove this line and its import to go back.
 const gfx=createLook({THREE,renderer,scene,cam,sun,hemi,touch:TOUCH,storage:(()=>{try{return localStorage}catch{return null}})()});gfx.menu();
 // GAME-MATERIALS-001: photographed surfaces for walls, roofs and ground; see surfaces.js. Without it (or on Low) the formulas below draw as before.
-const surf=createSurfaces({THREE,renderer,gfx,scene,sun,hemi,lamps:()=>props.filter(p=>p.kind==="lamp"&&!p.down).map(p=>[p.x-1.1*Math.cos(p.ry),p.z+1.1*Math.sin(p.ry)])});
+// "Enhanced visuals" is off until the player ticks it in the menu, and is kept between visits. For review: ?enhanced=1 or 0; ?mood= turns it on.
+const ENHANCED=(q=>/[?&]enhanced=1\b/.test(q)||/[?&]mood=\w/.test(q)||!/[?&]enhanced=0\b/.test(q)&&store.get("enhanced")===1)(location.search); // kept as 1 ticked, 2 unticked
+const surf=createSurfaces({THREE,renderer,gfx,scene,sun,hemi,enabled:ENHANCED,lamps:()=>props.filter(p=>p.kind==="lamp"&&!p.down).map(p=>[p.x-1.1*Math.cos(p.ry),p.z+1.1*Math.sin(p.ry)])});
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener("resize",resize);resize();
 
@@ -1195,6 +1197,24 @@ function bests(){const a=store.get("demo"),b=store.get("guard");$("bdemo").textC
 $("newSite").onclick=()=>{const b=$("newSite");if(b.dataset.sure){delete b.dataset.sure;if(!camp.wipe()){b.textContent="Could not reset site";return}if(mode==="camp")mode="";paused=false;$("resume")?.remove();bests()}else{b.dataset.sure=1;b.textContent="Press again to clear the saved site"}};
 $("pause").onclick=pause;document.querySelectorAll("[data-mode]").forEach(b=>{b.disabled=true;b.onclick=()=>{$("resume")?.remove();paused=false;start(b.dataset.mode)}});
 $("oShake").onchange=e=>opt.shake=e.target.checked;$("oBlood").onchange=e=>opt.blood=e.target.checked;$("oSound").onchange=e=>{opt.sound=e.target.checked;if(eng)eng.g.gain.value=0;mix?.volume(opt.sound?opt.vol:0);voiceSync({opted:opt.sound,volume:opt.vol})};$("oVol").oninput=e=>{opt.vol=e.target.value/100;if(opt.sound)mix?.volume(opt.vol);voiceSync({volume:opt.vol})};$("oLook").oninput=e=>opt.look=+e.target.value;
+// GAME-MATERIALS-001: "Enhanced visuals" (photographed materials, rooms behind the windows) is the player's choice: off until ticked, kept
+// between visits. Once ticked, the mode buttons wait at the main menu while the layers (13.6 MB) load, switch on and have their shaders
+// built, so none of that lands in a game. A slow download stops holding them after LIMIT: the game starts with the standard look and the
+// layers switch on the next time the main menu is up. Unticked, none of this runs and the game is the one it was.
+const enh=(()=>{const lab=document.createElement("label"),box=document.createElement("input"),txt=document.createTextNode(" Enhanced visuals"),LIMIT=45000,PREP=20000;let open=false,until=0,timer=0,warming=0;
+  box.type="checkbox";box.id="oEnh";box.checked=ENHANCED;lab.append(box,txt);$("oPad").before(lab);
+  // due: something is still to do before a game can start with the layers (fetch, switch on, draw a frame, draw everyone once more).
+  const due=i=>i.wanted&&!i.failed&&(i.loading||!i.settled||warming>0),holds=i=>open&&due(i)&&!run&&!paused&&performance.now()<until;
+  function show(){clearTimeout(timer);if(!open)return;const i=surf.info(),d=due(i),hold=holds(i),going=!i.enabled&&i.on;
+    if(!run){txt.textContent=" Enhanced visuals"+(i.enabled&&!i.wanted&&!i.on?" (needs Medium graphics or higher)":"");document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=hold);
+      $("load").textContent=hold?(i.loading&&!i.waiting?"Loading enhanced visuals… "+Math.round(i.progress*100)+"%":"Preparing enhanced visuals…"):i.enabled&&i.failed?"Enhanced visuals did not load. The standard look is in use."
+        :d?(paused?"Enhanced visuals "+(i.on?"update":"switch on")+" after this game.":"Enhanced visuals are still loading. You can play now; they switch on at this menu.")
+        :going?"Enhanced visuals switch off after this game.":""}
+    if(d||going)timer=setTimeout(show,run?1000:200)}
+  async function rewarm(){warming++;until=Math.max(until,performance.now()+PREP);show();
+    try{const t=performance.now();while(!scenery.done&&performance.now()-t<PREP)await new Promise(q=>setTimeout(q,100));await warm()}catch(e){console.error(e)}finally{warming--;show()}}
+  const again=()=>{until=performance.now()+LIMIT;show()};box.onchange=()=>{store.set("enhanced",box.checked?1:2);surf.enable(box.checked);again()};gfx.onChange(again);
+  return{open(){open=true;again()},show,rewarm,get holding(){return holds(surf.info())}}})();
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // A light that comes on when you are under a roof, so rooms are never a black box.
@@ -1249,7 +1269,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run);renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run&&!paused&&!$("menu").hidden);renderer.render(scene,cam)}
 }
 
 
@@ -1724,7 +1744,7 @@ function board(){return boards??=sheet(true)}
 function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s=>{s.uniforms.ink={value:signs};s.vertexShader="varying vec3 sl;varying float cell;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nsl=position;cell=mod(who+${first}.,${SIGNS.length}.);`);s.fragmentShader="varying vec3 sl;varying float cell;uniform sampler2D ink;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\nvec2 st=(sl.xy-vec2(0.,${y}))/vec2(.45,.27)+.5;if(sl.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){float cn=floor(cell+.5);vec4 p=texture2D(ink,vec2((mod(cn,${SC}.)+st.x)/${SC}.,1.-(floor(cn/${SC}.)+1.-st.y)/${SR}.));diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}`)};m.customProgramCacheKey=()=>"sign"+y+first;return m}
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
 (async()=>{
-  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>{paintGround(on?null:grass,on?null:asphalt,true);if(on&&scenery.done&&!TOUCH)warm()}); // layers that come on after everyone was drawn once behind the menu get that drawing again, so their shaders are built before play needs them
+  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>{paintGround(on?null:grass,on?null:asphalt,true);enh.show();if(on&&!TOUCH)enh.rewarm()}); // layers come on behind the menu; everyone is then drawn once more there, so the new shaders are built before play needs them
   {const m=new URLSearchParams(location.search).get("mood")||"";if(m)surf.mood(/wet/.test(m)?1:0,/night/.test(m)?1:0)} // for review: ?mood=wet, night or night-wet
   await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
@@ -1738,7 +1758,7 @@ function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>
   for(const k of["sprinter","overlord","tank"])gltf[k].scene.traverse(o=>{if(!o.isMesh||!o.material.map)return;if(k==="tank"){o.material.metalness=.35;o.material.envMapIntensity=.8}else o.material.envMapIntensity=1.6;o.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.09,.04)*smoothstep(.12,.45,diffuseColor.r-max(diffuseColor.g,diffuseColor.b))*2.4;")}});
   for(const g of guns)if(gltf[g.file]){g.node=arms.place(g,gltf[g.file].scene.clone());hand.add(g.node)}hand.visible=false;
   for(const t in MANY)if(!HUMAN[t]?.bodies&&!/^bot-/.test(BOT[t]||""))for(let i=0;i<(t==="raider"?Math.ceil(MANY[t]/2):MANY[t]);i++)newFoe(t);
-  stepFolk(.016,0);$("load").textContent="";document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=false);document.body.dataset.ready="1";
+  stepFolk(.016,0);$("load").textContent="";document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=false);document.body.dataset.ready="1";enh.open();
 })().catch(e=>{$("load").textContent="The game files didn't load. Reload the page to try again.";console.error(e)});
 requestAnimationFrame(frame);
 

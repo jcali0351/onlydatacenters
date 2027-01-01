@@ -2,7 +2,8 @@
 //   node tools/td-capture.cjs GAME OUT LABEL [QUERY]
 //   GAME   a folder holding rampage.html: cms/rampage, or a copy of an older commit's cms/rampage for "before" shots.
 //          cast/ and vendor/ are taken from inside GAME when it is staged that way (as studio.py lays it out), otherwise from this repository.
-//   QUERY  "?calm&q=ultra" unless given; q=low|medium|high|ultra pins the quality tier. Add "#touch" for the touch layout.
+//   QUERY  "?calm&q=ultra&enhanced=1" unless given; q=low|medium|high|ultra pins the quality tier. Add "#touch" for the touch layout.
+//          enhanced=1 ticks "Enhanced visuals" for the visit (the material layers); without it the game is drawn as a new player gets it.
 // Env: PLAYWRIGHT=path to playwright or playwright-core, CHROME=path to a browser, SOFTWARE_GL=1 for machines with no graphics card,
 //      HEADED=1 shows the window, W,H viewport, SET=tour|street, ONLY=02,05 scene filter, MOODS=day-dry,night-wet filter,
 //      WAITMS time given to late scenery (default 20000; a software renderer needs about 200000),
@@ -11,7 +12,7 @@
 // Frame times mean something only on a real graphics card. With SOFTWARE_GL they compare two runs on the same machine and nothing else.
 const http=require("http"),fs=require("fs"),path=require("path");
 const {chromium}=require(process.env.PLAYWRIGHT||"playwright");
-const [,, GAME, OUT, LABEL="run", QUERY="?calm&q=ultra"]=process.argv;
+const [,, GAME, OUT, LABEL="run", QUERY="?calm&q=ultra&enhanced=1"]=process.argv;
 if(!GAME||!OUT){console.error("usage: node tools/td-capture.cjs GAME OUT LABEL [QUERY]");process.exit(2)}
 const REPO=path.resolve(__dirname,"..");
 const TYPES={js:"application/javascript",mjs:"application/javascript",css:"text/css",html:"text/html; charset=utf-8",jpg:"image/jpeg",png:"image/png",webp:"image/webp",hdr:"application/octet-stream",glb:"model/gltf-binary",wav:"audio/wav",mp3:"audio/mpeg",json:"application/json",ktx2:"image/ktx2",wasm:"application/wasm"};
@@ -84,7 +85,7 @@ function serve(){const game=path.resolve(GAME),staged=fs.existsSync(path.join(ga
   // For timing, wait until the game is through its opening work: the late scenery has all arrived, everyone has been drawn once behind
   // the menu, and no shader program has been built for six seconds. Until then frames stall while the card builds some 200 programs.
   // The layers come on only while nobody is playing, so they must be showing before the first scene starts a game.
-  await page.waitForFunction(()=>{const s=window.__demo?.surf?.info?.();return!s||!("wanted"in s)||s.on||!s.wanted||!!s.failed},null,{timeout:180000,polling:250});
+  await page.waitForFunction(()=>{const s=window.__demo?.surf?.info?.();return!s||!("wanted"in s)||!s.wanted||!!s.failed||s.on&&!s.loading&&s.settled!==false},null,{timeout:180000,polling:250});
   let settled=null;
   if(process.env.BENCH){await page.waitForFunction(()=>window.__demo?.scenery?.done,null,{timeout:300000});const scenery=Date.now()-t0;
     await page.evaluate(async()=>{const r=__demo.renderer;let n=r.info.programs.length,t=performance.now();while(performance.now()-t<6000){await new Promise(q=>setTimeout(q,500));if(r.info.programs.length!==n){n=r.info.programs.length;t=performance.now()}}});

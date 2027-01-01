@@ -6,8 +6,10 @@
 // height map, and repeats in metres, so a brick is the same size on every wall. A chunk keeps its own colour: the layer supplies
 // the variation around its average, so the town's palette does not change.
 //
-// Tiers: Low draws the old formulas and downloads nothing. Medium loads the layers at 512 px, High and Ultra at 1024 px.
-// If a file fails to load, or a shader anchor has moved, the old formulas stay. Nothing in the game waits for this module.
+// It is the player's choice ("Enhanced visuals" in the menu) and starts off: until it is asked for, nothing is fetched on any tier and
+// every shader is the one the game built before. Once asked for: Low still draws the old formulas and downloads nothing, Medium
+// loads the layers at 512 px, High and Ultra at 1024 px, and they switch on only while the game says nobody is in a game.
+// If a file fails to load, or a shader anchor has moved, the old formulas stay.
 // Sources and licences are recorded in cms/rampage/TEXTURES.md. tools/td_textures.py builds the layers from pinned originals.
 export const SURF_VERSION="MAT-001";
 /* LAYERS: written by tools/td_textures.py build, do not edit by hand */
@@ -253,12 +255,12 @@ export function patchGround(vertex,fragment,layers=LAYERS){
 // A roof chunk's fall line, packed into its kind for the shader. rx and rz are the chunk's tilt, as the game stores them.
 export const roofKind=(kind,rx=0,rz=0)=>kind!==3?kind:rz?(rz>0?3:3.1):rx?(rx<0?3.2:3.3):3.4;
 
-export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>console.warn(m),scene=null,sun=null,hemi=null,lamps=null}){
-  const n=LAYERS.length,mats=new Set(),state={size:0,ready:false,loading:0,failed:null,bytes:0,ms:0,patched:0,skipped:0};
+export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>console.warn(m),scene=null,sun=null,hemi=null,lamps=null,enabled=false}){
+  const n=LAYERS.length,mats=new Set(),state={size:0,ready:false,loading:0,failed:null,bytes:0,got:0,ms:0,patched:0,skipped:0};
   const uniforms={uSC:{value:null},uSN:{value:null},uSurf:{value:new THREE.Vector4(1,0,0,0)},uLamp:{value:new Float32Array(LAMPS*3)}, // uSurf: x relief strength, y wet, z night
     uSMean:{value:new Float32Array(LAYERS.flatMap(l=>l.mean))},uSInfo:{value:new Float32Array(LAYERS.flatMap(l=>[l.tile[0],l.tile[1],l.tint,l.metal]))}};
-  const want=()=>SIZES[gfx?.tier||"high"]||0;
-  const watchers=new Set(),planned=[],nightly=[];let shown=false,moody=false,nightOn=false,pending=false,idle=true;
+  let asked=!!enabled;const want=()=>asked?SIZES[gfx?.tier||"high"]||0:0; // not asked for: no size on any tier, so nothing is fetched
+  const watchers=new Set(),planned=[],nightly=[];let shown=false,moody=false,nightOn=false,leaving=false,fresh=0,idle=true,turn=0,arrived=null;
   // A material's two switches: SURFACES while the layers show, SURF_MOOD once rain or night has been asked for.
   const stamp=m=>{const d=m.defines||{},a=shown,b=shown&&moody;if(("SURFACES"in d)===a&&("SURF_MOOD"in d)===b)return;const n={...d};if(a)n.SURFACES="";else delete n.SURFACES;if(b)n.SURF_MOOD="";else delete n.SURF_MOOD;m.defines=n;m.needsUpdate=true};
   function flag(on){const turned=on!==shown;shown=on;
@@ -267,26 +269,32 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
     for(const p of planned){if(on===p.on)continue;p.on=on;if(on){p.own=p.m.onBeforeCompile;p.key=p.m.customProgramCacheKey;p.m.onBeforeCompile=p.hook;p.m.customProgramCacheKey=()=>"surf-plan"}else{p.m.onBeforeCompile=p.own;p.m.customProgramCacheKey=p.key}p.m.needsUpdate=true}
     for(const m of mats)stamp(m);
     if(turned)for(const f of watchers)try{f(on)}catch(e){warn(String(e))}}
-  // Building the layers' shaders stops the picture for a second or two. So they come on at the first moment nobody is playing: behind the
-  // menu if they arrive before play starts, and otherwise at the next pause.
-  const settle=()=>{if(pending&&idle){pending=false;flag(true)}};
-  function drop(){pending=false;flag(false);for(const k of["uSC","uSN"]){uniforms[k].value?.dispose();uniforms[k].value=null}state.ready=false;state.size=0}
-  const picture=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+" "+r.status);const b=await r.blob();state.bytes+=b.size;return createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})};
+  // Building the layers' shaders stops the picture for a second or two, and putting a new set on the graphics card stops it for a moment.
+  // So a set that has arrived waits. It is put on the card and switched on only while the game says nobody is in a game (its main menu):
+  // never during play, and not behind a pause or a briefing. Layers the player has unticked go at the same kind of moment.
+  const make=(data,size,srgb)=>{const t=new THREE.DataArrayTexture(data,size,size,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(size>512?8:4,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t};
+  const settle=()=>{if(!idle)return;if(leaving){leaving=false;if(!want())drop()}
+    if(arrived){const a=arrived,old=[uniforms.uSC.value,uniforms.uSN.value];arrived=null;uniforms.uSC.value=make(a.C,a.size,true);uniforms.uSN.value=make(a.N,a.size,false);for(const t of old)t?.dispose();
+      state.size=a.size;state.loading=0;state.ready=true;state.ms=a.ms;fresh=2;flag(true)}};
+  function drop(){turn++;arrived=null;leaving=false;fresh=0;state.loading=0;flag(false);for(const k of["uSC","uSN"]){uniforms[k].value?.dispose();uniforms[k].value=null}state.ready=false;state.size=0}
+  const picture=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+" "+r.status);const b=await r.blob();state.bytes+=b.size;state.got++;return createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})};
   // Fetch, decode and pack: colour with height in alpha, and normal x, y with roughness. Rows are turned so up in a picture is up on a wall.
   async function load(size=want()){
-    if(!n)return false;if(!size){state.loading=0;drop();return false} // Low, or a tier with no layers: let them go. Asked first, because "not loading" is also 0.
-    if(size===state.size||size===state.loading)return state.ready;
-    state.loading=size;const t0=performance.now(),px=size*size*4,C=new Uint8Array(px*n),N=new Uint8Array(px*n),cv=document.createElement("canvas");cv.width=cv.height=size;const g=cv.getContext("2d",{willReadFrequently:true});
-    const read=img=>{g.clearRect(0,0,size,size);g.drawImage(img,0,0,size,size);img.close?.();return g.getImageData(0,0,size,size).data};
-    try{state.bytes=0;
+    if(!n)return false;if(!asked)size=0; // not asked for: nothing is fetched, whatever size is named
+    // No size: Low, or not asked for. On Low they go at once (that change of tier rebuilds every shader anyway); unticked, they go at the menu.
+    if(!size){turn++;arrived=null;state.loading=0;if(asked||!shown)drop();else{leaving=true;settle()}return false}
+    leaving=false;
+    if(size===state.loading)return state.ready; // on its way, or here and waiting for the menu
+    if(size===state.size){turn++;arrived=null;state.loading=0;return true} // showing already: forget any other size on its way
+    const me=++turn,t0=performance.now();state.loading=size;arrived=null;state.failed=null;
+    try{const px=size*size*4,C=new Uint8Array(px*n),N=new Uint8Array(px*n),cv=document.createElement("canvas");cv.width=cv.height=size;const g=cv.getContext("2d",{willReadFrequently:true});
+      const read=img=>{g.clearRect(0,0,size,size);g.drawImage(img,0,0,size,size);img.close?.();return g.getImageData(0,0,size,size).data};
+      state.bytes=0;state.got=0;
       for(let i=0;i<n;i++){const l=LAYERS[i],[c,m,h]=(await Promise.all(["c","n","h"].map(s=>picture(`${base}surf-${l.key}-${s}.jpg?v=${l.v}`)))).map(read);
-        if(state.loading!==size)return false; // a newer request took over
+        if(me!==turn)return false; // a newer request took over
         for(let y=0;y<size;y++){let s=(size-1-y)*size*4,d=i*px+y*size*4;for(let x=0;x<size;x++,s+=4,d+=4){C[d]=c[s];C[d+1]=c[s+1];C[d+2]=c[s+2];C[d+3]=h[s];N[d]=m[s];N[d+1]=m[s+1];N[d+2]=m[s+2];N[d+3]=255}}}
-      const make=(data,srgb)=>{const t=new THREE.DataArrayTexture(data,size,size,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(size>512?8:4,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t};
-      const old=[uniforms.uSC.value,uniforms.uSN.value];uniforms.uSC.value=make(C,true);uniforms.uSN.value=make(N,false);for(const t of old)t?.dispose();
-      state.size=size;state.ready=true;state.failed=null;state.ms=Math.round(performance.now()-t0);pending=!shown;settle();return true}
-    catch(e){state.failed=String(e.message||e);warn("Surfaces did not load, the town keeps its painted look: "+state.failed);drop();return false}
-    finally{if(state.loading===size)state.loading=0}}
+      arrived={C,N,size,ms:Math.round(performance.now()-t0)};settle();return true}
+    catch(e){if(me!==turn)return false;state.failed=String(e.message||e);warn("Surfaces did not load, the town keeps its painted look: "+state.failed);drop();return false}}
   // Called from the chunk material's onBeforeCompile, after the game's own edits.
   function chunk(shader){const p=patchChunk(shader.vertexShader,shader.fragmentShader);if(!p){state.skipped++;if(state.skipped===1)warn("Surfaces: the chunk shader has changed, keeping the painted look");return false}
     shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;Object.assign(shader.uniforms,uniforms);state.patched++;return true}
@@ -298,6 +306,8 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
   function fitting(shader){const p=patchFitting(shader.vertexShader,shader.fragmentShader);if(!p){warn("Surfaces: the fittings shader has changed, keeping the painted panes");return false}
     shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;shader.uniforms.uSurf=uniforms.uSurf;state.patched++;return true}
   function attach(...list){for(const m of list){mats.add(m);stamp(m)}}
+  // The player's choice. On: fetch and pack, then switch at the menu. Off: stop any fetch; layers that are showing go at the menu.
+  function enable(on){on=!!on;if(on===asked)return Promise.resolve(shown);asked=on;return load()}
   // A ground material that has no shader edit of its own: span is the metres its picture covers, px the picture's pixels per metre.
   function plan(material,span,px){planned.push({m:material,on:false,hook:s=>{ground(s,span,px)}});mats.add(material);if(shown)flag(true)}
   // ---- moods. Wet is all in the shaders. Night also turns the sun into a moon and dims the sky, the fog and what every material mirrors.
@@ -321,7 +331,7 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
     if(night>0&&!nightOn){nightOn=true;for(const f of nightly.splice(0))f()}
     uniforms.uSurf.value.y=wet;uniforms.uSurf.value.z=night;if(night>0||lit)lights(night);lit=night>0;near()}
   // Once a frame from the game, which also says whether anyone is playing: at night, keep the nearest lamps and anything the game has changed or added since.
-  function frame(at,calm=true){idle=calm;settle();if(at)spot.copy(at);if(!lit)return;const moved=(spot.x-last.x)**2+(spot.z-last.z)**2>36;if(tick++%30&&!moved)return;near();if(tick%120===1)lights(uniforms.uSurf.value.z)}
+  function frame(at,calm=true){idle=calm;settle();if(fresh&&shown)fresh--;if(at)spot.copy(at);if(!lit)return;const moved=(spot.x-last.x)**2+(spot.z-last.z)**2>36;if(tick++%30&&!moved)return;near();if(tick%120===1)lights(uniforms.uSurf.value.z)}
   // For a material that makes some of its own light (the haze on the far ridges, the glow through tree leaves): at night, what it finally draws is turned down to k.
   // Both of these wait for the first night: until then the material is untouched, and builds the program it always built.
   const atNight=go=>{if(nightOn)go();else nightly.push(go)};
@@ -330,9 +340,10 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
     material.customProgramCacheKey=()=>"surf-dim"+k+(own?own.toString():"");material.needsUpdate=true})}
   // A lamp head: the pale part of a vertex-coloured model shines at night.
   function glow(material){atNight(()=>{material.onBeforeCompile=sh=>{sh.uniforms.uSurf=uniforms.uSurf;sh.fragmentShader="uniform vec4 uSurf;\n"+sh.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance+=step(.85,vColor.r)*vColor.rgb*uSurf.z*9.;\n#endif")};material.needsUpdate=true})}
-  // ready: the layers are on the card. on: the town is drawn with them. waiting: they are ready and come on at the next moment nobody is playing.
-  const info=()=>({version:SURF_VERSION,layers:n,size:state.size,ready:state.ready,on:shown,waiting:pending,wanted:want()>0,failed:state.failed,patched:state.patched,downloadMB:+(state.bytes/1048576).toFixed(2),loadMs:state.ms,
+  // enabled: the player asked for them. wanted: and this tier has them. loading: a set is being fetched, or is here and waiting for the
+  // menu (waiting). ready: a set is on the card. on: the town is drawn with it. settled: and a whole frame has been drawn since it came on or changed.
+  const info=()=>({version:SURF_VERSION,layers:n,size:state.size,enabled:asked,wanted:want()>0,loading:state.loading>0,waiting:!!arrived,progress:state.loading?(arrived?1:+Math.min(1,state.got/(n*3)).toFixed(2)):state.ready?1:0,ready:state.ready,on:shown,settled:shown&&!fresh,failed:state.failed,patched:state.patched,downloadMB:+(state.bytes/1048576).toFixed(2),loadMs:state.ms,
     textureMB:state.ready?+(2*n*state.size*state.size*4*4/3/1048576).toFixed(1):0,wet:uniforms.uSurf.value.y,night:uniforms.uSurf.value.z,mood:moody});
   gfx?.onChange?.(()=>{load()});
-  return{uniforms,load,chunk,ground,fitting,attach,plan,mood,frame,glow,dim,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
+  return{uniforms,load,enable,chunk,ground,fitting,attach,plan,mood,frame,glow,dim,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
 }

@@ -430,21 +430,21 @@ None of these is a file. Each is drawn or computed by the game's own code, so ea
 | `cms/rampage/loot.js:5` | `CanvasTexture(c)` | Loot beam, its ground ring and the banknote face (one maker, three pictures). | drawn in code |
 | `cms/rampage/missions.js:37` | `CanvasTexture(c)` | The screen of the mission tablet, 512 × 336. | drawn in code, with cms/cast/odc-logo.jpg |
 | `cms/rampage/panel.js:25` | `CanvasTexture(c)` | Soft shadow under the figure in the character panel. | drawn in code |
-| `cms/rampage/rampage.js:266` | `CanvasTexture(gc)` | The town's ground, 4096 px (2048 on a phone). With material layers on it is a flat plan the ground shader reads; otherwise the grass and asphalt photos are painted into it. | drawn in code, with cms/cast/grass_ground_Diffuse.jpg and asphalt_02_Diffuse.jpg |
-| `cms/rampage/rampage.js:339` | `CanvasTexture(q)` | The street block and the field outside the town, made the same way as the town's ground (one maker, two pictures). | drawn in code, with the same two photos |
-| `cms/rampage/rampage.js:405` | `CanvasTexture(paper)` | Fir outlines for the far tree line, 192 × 384. | drawn in code |
-| `cms/rampage/rampage.js:465` | `CanvasTexture(sheet)` | Twigs and leaf clusters for the crowns of the code-built trees, 256 px. | drawn in code |
-| `cms/rampage/rampage.js:509` | `CanvasTexture(blot)` | Ground stain shape, 128 px. | drawn in code |
-| `cms/rampage/rampage.js:512` | `CanvasTexture(tc)` | Tread marks, 64 px. | drawn in code |
-| `cms/rampage/rampage.js:607` | `DataTexture(data,nb*3` | Table of bone positions for the crowd, baked from the townspeople's animation clips. Numbers, not a picture. | computed from cms/cast/town-*.glb |
-| `cms/rampage/rampage.js:912` | `CanvasTexture(c);t.flipY` | New clothes for an enemy: a copy of the model's own colour picture with the uniform and cap re-dyed. | each enemy model's own picture |
-| `cms/rampage/rampage.js:1289` | `CanvasTexture(ink)` | Shop lettering, 2048 × 1024. | drawn in code |
-| `cms/rampage/rampage.js:1620` | `CanvasTexture(shade)` | Contact shadow under vehicles and people, 96 px. | drawn in code |
-| `cms/rampage/rampage.js:1722` | `CanvasTexture(c);t.colorSpace` | Protest-sign lettering, one sheet for all signs (one maker, two sheets). | drawn in code |
-| `cms/rampage/rampage.js:1733` | `PMREMGenerator(renderer)` | Blurred copies of the sky that surfaces mirror. | computed from the sky panorama |
-| `cms/rampage/rampage.js:1755` | `WebGLRenderTarget(Math.min(W` | A photograph of each skyline tower, taken in the game and shown in place of the tower. | rendered from cms/cast/sky-*.glb |
+| `cms/rampage/rampage.js:268` | `CanvasTexture(gc)` | The town's ground, 4096 px (2048 on a phone). With material layers on it is a flat plan the ground shader reads; otherwise the grass and asphalt photos are painted into it. | drawn in code, with cms/cast/grass_ground_Diffuse.jpg and asphalt_02_Diffuse.jpg |
+| `cms/rampage/rampage.js:341` | `CanvasTexture(q)` | The street block and the field outside the town, made the same way as the town's ground (one maker, two pictures). | drawn in code, with the same two photos |
+| `cms/rampage/rampage.js:407` | `CanvasTexture(paper)` | Fir outlines for the far tree line, 192 × 384. | drawn in code |
+| `cms/rampage/rampage.js:467` | `CanvasTexture(sheet)` | Twigs and leaf clusters for the crowns of the code-built trees, 256 px. | drawn in code |
+| `cms/rampage/rampage.js:511` | `CanvasTexture(blot)` | Ground stain shape, 128 px. | drawn in code |
+| `cms/rampage/rampage.js:514` | `CanvasTexture(tc)` | Tread marks, 64 px. | drawn in code |
+| `cms/rampage/rampage.js:609` | `DataTexture(data,nb*3` | Table of bone positions for the crowd, baked from the townspeople's animation clips. Numbers, not a picture. | computed from cms/cast/town-*.glb |
+| `cms/rampage/rampage.js:914` | `CanvasTexture(c);t.flipY` | New clothes for an enemy: a copy of the model's own colour picture with the uniform and cap re-dyed. | each enemy model's own picture |
+| `cms/rampage/rampage.js:1309` | `CanvasTexture(ink)` | Shop lettering, 2048 × 1024. | drawn in code |
+| `cms/rampage/rampage.js:1640` | `CanvasTexture(shade)` | Contact shadow under vehicles and people, 96 px. | drawn in code |
+| `cms/rampage/rampage.js:1742` | `CanvasTexture(c);t.colorSpace` | Protest-sign lettering, one sheet for all signs (one maker, two sheets). | drawn in code |
+| `cms/rampage/rampage.js:1753` | `PMREMGenerator(renderer)` | Blurred copies of the sky that surfaces mirror. | computed from the sky panorama |
+| `cms/rampage/rampage.js:1775` | `WebGLRenderTarget(Math.min(W` | A photograph of each skyline tower, taken in the game and shown in place of the tower. | rendered from cms/cast/sky-*.glb |
 | `cms/rampage/robot-bay.js:52` | `PMREMGenerator(renderer)` | The same blurred sky, in the Robot Bay viewer. | computed from the sky panorama |
-| `cms/rampage/surfaces.js:285` | `DataArrayTexture(data,size,size,n)` | The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks). | the 33 cms/cast/surf-*.jpg files |
+| `cms/rampage/surfaces.js:275` | `DataArrayTexture(data,size,size,n)` | The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks). | the 33 cms/cast/surf-*.jpg files |
 
 ## Keeping this record true
 

@@ -27,7 +27,7 @@ const STD=THREE.ShaderLib.standard,include=s=>s.startsWith("#include <");
     if(include(a))assert(count(STD.fragmentShader,a)===1||count(STD.vertexShader,a)===1,`${name}.${k}: three r${THREE.REVISION} no longer has ${a}`);
     else assert(count(game,a)>=1,`${name}.${k}: rampage.js no longer contains "${a}"; the patch would be skipped and the old look kept`)}
   for(const a of[CHUNK_ANCHORS.vertex,CHUNK_ANCHORS.formulas,CHUNK_ANCHORS.after,CHUNK_ANCHORS.rough,CHUNK_ANCHORS.metal,GROUND_ANCHORS.grit,FITTING_ANCHORS.vertex])assert.equal(count(game,a),1,`"${a.slice(0,40)}" must be in the game once`);
-  for(const call of["surf.chunk(s)","surf.ground(s,200,gc.width/200)","surf.fitting(shader)","surf.attach(mat,matBits)","surf.attach(ground.material)","surf.load()","surf.frame(cam.position,!run)","surf.plan(lawn,7,512/7)","surf.plan(tile,M,k)","surf.onChange("])assert(game.includes(call),"the game no longer calls "+call);
+  for(const call of["surf.chunk(s)","surf.ground(s,200,gc.width/200)","surf.fitting(shader)","surf.attach(mat,matBits)","surf.attach(ground.material)","surf.load()",'surf.frame(cam.position,!run&&!paused&&!$("menu").hidden)',"surf.plan(lawn,7,512/7)","surf.plan(tile,M,k)","surf.onChange(","enabled:ENHANCED","surf.enable(box.checked)","enh.rewarm()","enh.open()"])assert(game.includes(call),"the game no longer calls "+call);
   assert(game.indexOf(CHUNK_ANCHORS.formulas)<game.indexOf(CHUNK_ANCHORS.after),"the chunk patch wraps everything from the first line to the second, so they must stay in this order");
   assert(game.indexOf("createLook(")<game.indexOf("createSurfaces(")&&game.indexOf("createSurfaces(")<game.indexOf("surf.chunk(s)"));
   assert(readFileSync(here("../../midnight/studio.py"),"utf8").includes('"surfaces.js"'),"the publisher ships surfaces.js");
@@ -75,8 +75,8 @@ globalThis.createImageBitmap=async b=>({u:b.u,close(){}});
 globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,getContext:()=>({clearRect(){},drawImage(i){img=i},getImageData(x,y,w,h){const m=/surf-([a-z]+)-([cnh])\.jpg/.exec(img.u),d=new Uint8ClampedArray(w*h*4);
     for(let r=0;r<h;r++)for(let q=0;q<w;q++){const o=(r*w+q)*4;d[o]=LAYERS.findIndex(l=>l.key===m[1])*10;d[o+1]="cnh".indexOf(m[2])+1;d[o+2]=r;d[o+3]=255}return{data:d}}})}}};
 {const warned=[],tier={tier:"high",onChange(f){this.changed=f}},mat={defines:{KEEP:1},needsUpdate:false},seen=[];
-  const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn:m=>warned.push(m)});surf.attach(mat);surf.onChange(on=>seen.push(on));
-  assert.deepEqual(surf.info(),{version:SURF_VERSION,layers:LAYERS.length,size:0,ready:false,on:false,waiting:false,wanted:true,failed:null,patched:0,downloadMB:0,loadMs:0,textureMB:0,wet:0,night:0,mood:false});assert(!surf.on);
+  const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn:m=>warned.push(m),enabled:true});surf.attach(mat);surf.onChange(on=>seen.push(on));
+  assert.deepEqual(surf.info(),{version:SURF_VERSION,layers:LAYERS.length,size:0,enabled:true,wanted:true,loading:false,waiting:false,progress:0,ready:false,on:false,settled:false,failed:null,patched:0,downloadMB:0,loadMs:0,textureMB:0,wet:0,night:0,mood:false});assert(!surf.on);
   assert.equal(await surf.load(SIZE),true);
   assert.deepEqual(asked.slice().sort(),LAYERS.flatMap(l=>["c","h","n"].map(s=>`cast/surf-${l.key}-${s}.jpg?v=${l.v}`)).sort(),"three files for each layer, each with its version so a changed file is fetched again");
   const C=surf.uniforms.uSC.value,N=surf.uniforms.uSN.value;assert(C.isDataArrayTexture&&N.isDataArrayTexture);assert.deepEqual([C.image.width,C.image.height,C.image.depth],[SIZE,SIZE,LAYERS.length]);
@@ -84,7 +84,8 @@ globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,get
   for(let i=0;i<LAYERS.length;i++)for(let y=0;y<SIZE;y++){const o=(i*SIZE*SIZE+y*SIZE)*4,row=SIZE-1-y;
     assert.deepEqual([...C.image.data.slice(o,o+4)],[i*10,1,row,i*10],"colour, with the height picture's red in alpha, rows turned");assert.deepEqual([...N.image.data.slice(o,o+4)],[i*10,2,row,255],"normal and roughness, rows turned")}
   assert("SURFACES"in mat.defines&&mat.defines.KEEP===1&&mat.needsUpdate,"attached materials are switched on, their own defines kept");assert.deepEqual(seen,[true]);assert(surf.on);
-  const i=surf.info();assert.equal(i.ready,true);assert.equal(i.size,SIZE);assert.equal(i.downloadMB,+(LAYERS.length*3*1000/1048576).toFixed(2));assert.equal(i.textureMB,+(2*LAYERS.length*SIZE*SIZE*4*4/3/1048576).toFixed(1));
+  const i=surf.info();assert.equal(i.ready,true);assert.equal(i.size,SIZE);assert(!i.loading&&!i.waiting&&i.progress===1);assert.equal(i.settled,false,"not settled until a frame has been drawn with them");
+  surf.frame(null,true);surf.frame(null,true);assert.equal(surf.info().settled,true);assert.equal(i.downloadMB,+(LAYERS.length*3*1000/1048576).toFixed(2));assert.equal(i.textureMB,+(2*LAYERS.length*SIZE*SIZE*4*4/3/1048576).toFixed(1));
   const late={};surf.attach(late);assert("SURFACES"in late.defines,"a material attached later is switched on at once");
   // the player drops to Low: the layers go, the painted look comes back
   tier.tier="low";tier.changed();await 0;assert(!("SURFACES"in mat.defines)&&mat.defines.KEEP===1);assert.equal(surf.uniforms.uSC.value,null);assert.deepEqual(seen,[true,false]);assert.equal(surf.info().ready,false);
@@ -98,24 +99,60 @@ globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,get
   tier.tier="low";tier.changed();await 0;assert(!("SURFACES"in mat.defines)&&!("SURF_MOOD"in mat.defines)&&mat.defines.KEEP===1);tier.tier="high";surf.mood(0,0);
   // what the real sizes cost on the graphics card: two stacks, four bytes a pixel, a third more for the smaller copies
   const mb=s=>2*LAYERS.length*s*s*4*4/3/1048576;assert(mb(SIZES.ultra)<130&&mb(SIZES.medium)<33,"texture memory stays inside the budget the report states");
-  ok(`loads ${LAYERS.length*3} files into two stacks, turns rows, switches materials on, and falls back cleanly on Low and on a failed file`)}
+  ok(`asked for, loads ${LAYERS.length*3} files into two stacks, turns rows, switches materials on, and falls back cleanly on Low and on a failed file`)}
 
-// ---- layers that arrive while someone is playing wait for the menu or a pause; outer ground is patched only while they show
-{const tier={tier:"medium",onChange(f){this.changed=f}},mat={defines:{}},seen=[],at=new THREE.Vector3();
+// ---- the player has not asked: nothing is fetched on any tier, nothing is put on the card, and no material is touched
+{asked.length=0;const tier={tier:"ultra",onChange(f){this.changed=f}},mat={defines:{KEEP:1},needsUpdate:false},seen=[],at=new THREE.Vector3();
   const lawn=new THREE.MeshStandardMaterial(),plain=new THREE.MeshStandardMaterial(),own=lawn.onBeforeCompile,v0=lawn.version;
   const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn(){}});surf.attach(mat);surf.plan(lawn,7,512/7);surf.onChange(on=>seen.push(on));
+  for(const t of["ultra","high","medium","low","high"]){tier.tier=t;tier.changed();assert.equal(await surf.load(),false);assert.equal(await surf.load(SIZE),false,"not even when a size is named");surf.frame(at,true);surf.frame(at,false);
+    const i=surf.info();assert(!i.enabled&&!i.wanted&&!i.loading&&!i.waiting&&!i.ready&&!i.on&&!i.settled&&i.progress===0&&i.textureMB===0&&i.downloadMB===0,t+": nothing wanted, nothing loaded")}
+  assert.deepEqual(asked,[],"no file is asked for on any tier");assert.equal(surf.uniforms.uSC.value,null);assert.equal(surf.uniforms.uSN.value,null);
+  assert.deepEqual(mat.defines,{KEEP:1});assert.equal(mat.needsUpdate,false);assert.deepEqual(seen,[]);
+  assert.equal(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),plain.customProgramCacheKey());assert.deepEqual(lawn.defines,plain.defines);assert.equal(lawn.version,v0,"outer ground is the plain material it was");
+  surf.mood(1,0);assert.deepEqual(mat.defines,{KEEP:1},"rain asked for with the layers off changes no shader");surf.mood(0,0);
+  assert.equal(createSurfaces({THREE,renderer:null}).info().enabled,false,"off unless the game passes the player's choice");
+  // the game's own rule for that choice: off on every address and tier until the box is ticked (kept as 1) or the address asks
+  const m=/\nconst ENHANCED=(\(q=>[^\n]+?\))\(location\.search\);/.exec(game);assert(m,"the game still works out the player's choice in one line");
+  const chosen=(q,kept)=>Function("store","return "+m[1])({get:k=>(assert.equal(k,"enhanced"),kept)})(q);
+  for(const q of["","?q=low","?q=medium","?q=high","?q=ultra","?calm","?calm&q=high#touch"]){assert.equal(chosen(q,0),false,q+": off for a new player");assert.equal(chosen(q,2),false,q+": off once unticked");assert.equal(chosen(q,1),true,q+": on once ticked")}
+  assert.equal(chosen("?enhanced=1",0),true);assert.equal(chosen("?q=high&enhanced=1",2),true);assert.equal(chosen("?enhanced=0",1),false);assert.equal(chosen("?q=ultra&mood=night-wet",0),true,"a review address that asks for rain or night shows the layers");
+  assert(game.includes('store.set("enhanced",box.checked?1:2)'),"the tick-box keeps the choice");
+  ok("until the player ticks Enhanced visuals nothing is fetched or switched on any tier, and the game asks for them only then")}
+
+// ---- layers never touch the graphics card or a shader while someone is in a game; outer ground is patched only while they show
+{asked.length=0;const tier={tier:"medium",onChange(f){this.changed=f}},mat={defines:{}},seen=[],at=new THREE.Vector3(),IN_GAME=false,AT_MENU=true;
+  const lawn=new THREE.MeshStandardMaterial(),plain=new THREE.MeshStandardMaterial(),own=lawn.onBeforeCompile,v0=lawn.version;
+  const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn(){},enabled:true});surf.attach(mat);surf.plan(lawn,7,512/7);surf.onChange(on=>seen.push(on));
   assert.equal(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),plain.customProgramCacheKey());assert.deepEqual(lawn.defines,plain.defines);assert.equal(lawn.version,v0,"until the layers show, outer ground is the plain material it was");
-  surf.frame(at,false);assert.equal(await surf.load(SIZE),true);let i=surf.info();assert(i.ready&&!i.on&&i.waiting&&!surf.on);assert(!("SURFACES"in mat.defines));assert.deepEqual(seen,[]);
-  surf.frame(at,false);assert(!surf.on&&lawn.onBeforeCompile===own,"still playing: still the painted look, and no shader is built");
-  surf.frame(at,true);i=surf.info();assert(i.on&&!i.waiting&&surf.on);assert("SURFACES"in mat.defines&&"SURFACES"in lawn.defines);assert.deepEqual(seen,[true]);
+  surf.frame(at,IN_GAME);assert.equal(await surf.load(SIZE),true);let i=surf.info();assert(i.loading&&i.waiting&&i.progress===1&&!i.ready&&!i.on&&!surf.on,"here, and waiting");
+  assert.equal(surf.uniforms.uSC.value,null,"nothing is put on the card during a game");assert(!("SURFACES"in mat.defines));assert.deepEqual(seen,[]);
+  surf.frame(at,IN_GAME);assert(!surf.on&&lawn.onBeforeCompile===own&&surf.uniforms.uSC.value===null,"still in a game: still the painted look, and no shader is built");
+  surf.frame(at,AT_MENU);i=surf.info();assert(i.on&&i.ready&&!i.loading&&!i.waiting&&!i.settled&&surf.on);assert("SURFACES"in mat.defines&&"SURFACES"in lawn.defines);assert.deepEqual(seen,[true]);assert.equal(surf.uniforms.uSC.value.image.width,SIZE);
+  surf.frame(at,AT_MENU);assert.equal(surf.info().settled,true,"one whole frame later the new shaders are built, and the game may start");
   assert.notEqual(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),"surf-plan");assert(lawn.version>v0);
   const s={vertexShader:STD.vertexShader,fragmentShader:STD.fragmentShader,uniforms:{}};lawn.onBeforeCompile(s);assert(s.fragmentShader.includes("sampler2DArray"));assert.equal(s.uniforms.uPlan.value.x,7);
-  surf.frame(at,false);assert(surf.on,"once on they stay on through play");
+  surf.frame(at,IN_GAME);assert(surf.on,"once on they stay on through play");
   const tile=new THREE.MeshStandardMaterial();surf.plan(tile,200,2);assert.equal(tile.customProgramCacheKey(),"surf-plan","ground planned later is patched at once");
-  const v1=lawn.version;tier.tier="low";tier.changed();await 0;assert(!surf.on);assert.equal(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),plain.customProgramCacheKey());assert.deepEqual(lawn.defines,plain.defines);assert(lawn.version>v1);assert.deepEqual(seen,[true,false]);
-  // and layers asked for behind the menu come on at once
-  tier.tier="medium";surf.frame(at,true);assert.equal(await surf.load(SIZE),true);assert(surf.on&&!surf.info().waiting);assert.deepEqual(seen,[true,false,true]);
-  ok("layers that arrive during play wait for the menu or a pause; outer ground is the plain material until they show, and again after")}
+  // a sharper set that arrives during a game waits too, and the set in use stays on the card until the menu
+  const was=surf.uniforms.uSC.value;let gone=0;was.addEventListener("dispose",()=>gone++);assert.equal(await surf.load(SIZE*2),true);i=surf.info();assert(i.loading&&i.waiting&&i.on&&i.size===SIZE);assert.equal(surf.uniforms.uSC.value,was);assert.equal(gone,0);
+  surf.frame(at,IN_GAME);assert.equal(surf.uniforms.uSC.value,was);surf.frame(at,AT_MENU);i=surf.info();assert(i.size===SIZE*2&&!i.loading&&!i.settled&&i.on);assert.equal(surf.uniforms.uSC.value.image.width,SIZE*2);assert.equal(gone,1,"the old set is let go");assert.deepEqual(seen,[true],"no second switch");
+  // asking for the size in use again forgets one that is on its way
+  const p=surf.load(SIZE);assert(surf.info().loading);assert.equal(await surf.load(SIZE*2),true);assert(!surf.info().loading);assert.equal(await p,false);assert.equal(surf.info().size,SIZE*2);
+  // unticked during a game: they stay until the menu, then go, and outer ground is plain again
+  const v1=lawn.version;surf.frame(at,IN_GAME);assert.equal(await surf.enable(false),false);i=surf.info();assert(!i.enabled&&!i.wanted&&i.on&&surf.on,"still drawn until the game is over");
+  surf.frame(at,IN_GAME);assert(surf.on);surf.frame(at,AT_MENU);assert(!surf.on&&!surf.info().ready);assert.equal(surf.uniforms.uSC.value,null);assert(!("SURFACES"in mat.defines));
+  assert.equal(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),plain.customProgramCacheKey());assert.deepEqual(lawn.defines,plain.defines);assert(lawn.version>v1);assert.deepEqual(seen,[true,false]);
+  // unticked and ticked again before the menu: nothing changes
+  assert.equal(await surf.load(SIZE),false,"unticked: nothing is fetched");surf.frame(at,AT_MENU);const before=asked.length;
+  // ticked at the menu: the game's tier decides the size, the files are fetched, and they come on at once
+  assert.equal(await surf.enable(true),true);i=surf.info();assert(i.enabled&&i.on&&i.size===SIZES.medium&&!i.loading);assert.equal(asked.length-before,LAYERS.length*3);assert.deepEqual(seen,[true,false,true]);
+  surf.frame(at,IN_GAME);assert.equal(await surf.enable(false),false);assert(surf.on);assert.equal(await surf.enable(true),true);surf.frame(at,AT_MENU);assert(surf.on,"unticked and ticked again during a game: they never left");assert.deepEqual(seen,[true,false,true]);
+  // unticked while the files are still arriving: the fetch is dropped and nothing arrives
+  tier.tier="low";tier.changed();await 0;assert(!surf.on);tier.tier="medium";const q=surf.load();assert(surf.info().loading);assert.equal(await surf.enable(false),false);assert.equal(await q,false);i=surf.info();assert(!i.loading&&!i.waiting&&!i.on&&!i.ready);
+  // Low while ticked: they go at once (that change of tier rebuilds every shader anyway)
+  assert.equal(await surf.enable(true),true);assert(surf.on);surf.frame(at,IN_GAME);tier.tier="low";tier.changed();await 0;assert(!surf.on);assert.equal(surf.info().wanted,false);
+  ok("layers wait for a moment nobody is in a game before they reach the card or a shader, and go the same way; outer ground is plain until they show, and again after")}
 
 // ---- the chunk, ground and fitting hooks
 {const warned=[],surf=createSurfaces({THREE,renderer:null,warn:m=>warned.push(m)}),sh=(v,f)=>({vertexShader:v,fragmentShader:f,uniforms:{}});

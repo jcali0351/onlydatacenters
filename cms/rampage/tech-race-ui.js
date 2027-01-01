@@ -275,7 +275,8 @@ function defaultSlotPose(stageKind, slot, index, total) {
     return {
       pos: slot.position3d,
       rot: Array.isArray(slot.rotation3d) && slot.rotation3d.length === 3 ? slot.rotation3d : [0, 0, 0],
-      box: Array.isArray(slot.fitBox) && slot.fitBox.length === 3 ? slot.fitBox : null
+      box: Array.isArray(slot.fitBox) && slot.fitBox.length === 3 ? slot.fitBox : null,
+      kit2Seat: Array.isArray(slot.kit2Seat) && slot.kit2Seat.length === 3 ? slot.kit2Seat : null
     };
   }
   if (stageKind === 'chassis_4u') {
@@ -569,6 +570,23 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
       }
     }
     return disposed ? null : loadAsset('gpu');
+  }
+  // Other KIT-002 parts (GAME-ASSET-FIDELITY-003), named by cast/kit2.js: the close level on a desktop, the light middle
+  // level on touch, low quality or a data saver. Anything wrong gives null and the caller draws the older model.
+  let kit2Manifest = null;
+  async function loadKit2Part(key) {
+    if (!kit || !gltfLoader) return null;
+    try {
+      kit2Manifest ||= import(new URL(`${assetBaseUrl || './'}cast/kit2.js`, import.meta.url).href);
+      const entry = (await kit2Manifest).KIT2.parts[key];
+      const close = typeof matchMedia === 'function' && matchMedia('(min-width: 1024px) and (pointer: fine)').matches
+        && !navigator.connection?.saveData && localStorageQuality() !== 'low';
+      const url = resolveAssetUrl(`cast/${entry.files[close ? 0 : 1]}`, assetBaseUrl);
+      const root = await loadRawUrl(url);
+      if (!root || disposed) return null;
+      const part = kit.partOf(root);
+      return part?.name === entry.root && kit.anchors(part)?.mount ? { root, url } : null;
+    } catch { return null; }
   }
   function localStorageQuality() {
     try {
@@ -1181,7 +1199,20 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
           if (shouldAnimate) {
             rec.anim = { start: performance.now(), dur: 440, from: holder.position.toArray() };
           }
-          loadAsset(assetKey).then(res => {
+          const kit2Seat = assembly.kind === 'chassis_4u' && slot.slotKind === 'dimm' ? pose.kit2Seat : null;
+          (kit2Seat ? loadKit2Part('dimm-ddr5') : Promise.resolve(null)).then(part => {
+            if (disposed || mountedParts.get(slot.slotId) !== rec) return null;
+            if (!part) return loadAsset(assetKey);
+            const node = cloneKitPart(kit, part.root); // true size, never rescaled
+            node.position.set(kit2Seat[0] - pose.pos[0], kit2Seat[1] - pose.pos[1], kit2Seat[2] - pose.pos[2]);
+            node.rotation.y = Math.PI / 2;
+            holder.add(node);
+            rec.url = part.url;
+            rec.loaded = true;
+            invalidate();
+            emitMetrics();
+            return null;
+          }).then(res => {
             if (disposed || mountedParts.get(slot.slotId) !== rec) return;
             if (res && res.root) {
               const fitted = cloneFitted(res.root, boxDims, pose.rot?.[1] || res.spec?.rotY || 0, Boolean(pose.alignBottom));

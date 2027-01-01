@@ -13,7 +13,7 @@ Claims that could not be verified against a primary source were removed from the
 
 ## Tests
 
-- `node tools/test-journal-release.js` with shells prepared from the live `news.html` and `index.html`: passed on unmodified main (9 routes). Failed after this batch because the check assumes `published[0]` is the Texas story. With 14 posts dated 2026-12-31, the newest-first sort puts another headline first, so the synthetic category check sees 1 post instead of 2.
+- `node tools/test-journal-release.js` with shells prepared from the live `news.html` and `index.html`: the original check failed only because it used `published[0]` and assumed that post was the Texas story. The test now finds `blog-texas-ai-data-center-powered-land-180-mw` by slug, confirms it is published, and checks that every published post is published, dated, and rendered. The category, tag, draft and future-date assertions are unchanged. Rerun result: passed, `Verified 93 routes and normalized grouping, draft and schedule guards`.
 - `node tools/test-cms-blog.js` failed on unmodified main and on this branch with the same live shells. The live homepage shell no longer round-trips through `unlink()` exactly. This failure is not caused by the 13 articles.
 - Local preview: `node tools/cms-blog.js` wrote the journal pages. All 14 article pages returned HTTP 200 and included the existing AI disclosure. All 52 batch images exist.
 - Not run: `tools/build_pages.py`, `tools/build_sitemaps.py`, and any CMS install.

@@ -1,3 +1,4 @@
+import {buildLot} from './assembly.js';import {lot as expansionData} from './lot.js';
 import relaxed from './relaxed.json';
 import {key as saveKey,read,commit,replay,steps} from './route.js';
 import {Color3,DirectionalLight,DynamicTexture,HemisphericLight,Mesh,MeshBuilder,PBRMaterial,PhysicsAggregate,PhysicsShapeType,PointLight,SpotLight,StandardMaterial,Texture,TransformNode,Vector3} from '@babylonjs/core';
@@ -167,14 +168,16 @@ async function boot(){
  function barFloor(x,z,w,d){const a=B.MeshBuilder.CreateBox('joint',{width:w,height:.001,depth:d},scene);a.position.set(x,.751,z);a.material=trim;a.isPickable=false}
  const contact=B.MeshBuilder.CreateGround('footprint',{width:1.08,height:.94},scene);
  contact.isPickable=false;contact.material=sm;
- const start=new V(0,.96,-15),body=new B.PhysicsCharacterController(start.clone(),{capsuleHeight:1.8,capsuleRadius:.32},scene);
+ const expansion=campaign&&new URLSearchParams(location.search).get('lot')==='05B'
+ let site
+ const start=expansion?new V(58,.96,-4):new V(0,.96,-15),body=new B.PhysicsCharacterController(start.clone(),{capsuleHeight:1.8,capsuleRadius:.32},scene);
  let stage=15,update=()=>{}
- if(campaign){
+ if(campaign&&!expansion){
  const panel=$('job');panel.hidden=false;document.querySelector('aside').hidden=true;
  $('mode').textContent='Free walk';$('mode').href='./index.html'
  $('reset').textContent='Street';$('fps').parentElement.lastChild.textContent='Build mode'
  let raw,ctrl
- try{raw=localStorage.getItem(saveKey);stage=read(raw);ctrl=replay(stage)}
+ try{raw=localStorage.getItem(saveKey);stage=JSON.parse(raw)?.lot05B!==undefined?(expansionData(raw),15):read(raw);ctrl=replay(stage)}
  catch{panel.textContent='Save unavailable or newer version. Progress protected. Choose Free walk.';return}
  const shell=scene.meshes.filter(m=>m.isVisible&&!m.isDescendantOf(actor)&&!/^skyDome|street|crosswalk|laneDash|lamp|footprint|southSidewalk/.test(m.name))
  const boxes=(name,x,y,z,w,h,d,m)=>{let a=B.MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);a.position.set(x,y,z);a.material=m;a.isPickable=false;return a}
@@ -222,11 +225,12 @@ async function boot(){
  }
  sync()
  function draw(){
-  const w=ctrl.getState().wallets,r=ctrl.getClusterEvaluation()
+  const w=stage===15?expansionData(raw).funds:ctrl.getState().wallets,r=ctrl.getClusterEvaluation()
   $('phase').textContent=(stage<2?'01   /   PARCEL':stage<4?'02   /   CONSTRUCTION':stage<11?'03   /   STOCKROOM':stage===11?'04   /   COMMISSION':'05   /   CONTRACT')+'    ·    04A'
   $('fund').textContent='$'+w.siteCash.toLocaleString('en-US')+' site   ·   '+w.componentCredits.toLocaleString('en-US')+' cr'
-  $('desc').textContent=stage===15?'05B unlocked · End of preview':!near?'Enter Hall 04 and approach the center rack bay.':pending?steps[stage]:stage<4?['Vacant lot · West campus','Remove packing debris','Prepare the foundation','Build Hall 04 and its shared aisles'][stage]:stage<9?'Buy and mount at bay W1':stage<11?'Connect shared utilities':stage===11?'Ready · Commission for +$12,000':stage===12?'Regional batch · +$18,000 / 2,500 cr':stage===13?'First cycle complete':'Expand for $25,000'
+  $('desc').textContent=stage===15?'05B unlocked · Continue construction':!near?'Enter Hall 04 and approach the center rack bay.':pending?steps[stage]:stage<4?['Vacant lot · West campus','Remove packing debris','Prepare the foundation','Build Hall 04 and its shared aisles'][stage]:stage<9?'Buy and mount at bay W1':stage<11?'Connect shared utilities':stage===11?'Ready · Commission for +$12,000':stage===12?'Regional batch · +$18,000 / 2,500 cr':stage===13?'First cycle complete':'Expand for $25,000'
   $('sim').textContent=stage<5?'':('Sim power '+r.simPowerDrawUnits+'/'+r.simPowerCapacityUnits+' · Heat '+r.simHeatLoadUnits+'/'+r.simCoolingCapacityUnits+' · Score '+r.simComputeScore)
+  $('next').hidden=stage!==15
   $('act').hidden=!near||stage===15;$('act').textContent=pending?'Confirm':steps[stage]||''
   $('back').hidden=!pending&&(!near||![1,3,5,6,7,8,9,10,11].includes(stage));$('back').textContent=pending?'Cancel':'Undo'
  }
@@ -254,6 +258,10 @@ async function boot(){
  function stop(){keys.clear();drag=null;stickX=stickZ=0;$('stick').firstElementChild.style.transform=''}
  $('view').onclick=view;
  $('reset').onclick=()=>{stop();body.setPosition(start.clone());body.setVelocity(V.Zero());yaw=0;pitch=-.085};
+ if(expansion){
+  try{site=buildLot({scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
+  catch(e){console.error(e);$('job').textContent='Complete 04A first. If your save is unavailable, reload.';return}
+ }
  onblur=stop;onresize=()=>engine.resize();
  onkeydown=e=>{keys.add(e.code);if(e.code==='KeyV'&&!e.repeat)view()};
  onkeyup=e=>keys.delete(e.code);
@@ -272,7 +280,7 @@ async function boot(){
   if(sup.supportedState===B.CharacterSupportedState.SUPPORTED)v.y=-(v.x*sup.averageSurfaceNormal.x+v.z*sup.averageSurfaceNormal.z)/Math.max(.55,sup.averageSurfaceNormal.y);
   else v.y=body.getVelocity().y-9.81*dt;
   if(stage<4&&v.z>0)v.z=Math.min(v.z,Math.max(0,(-8.75-body.getPosition().z)/dt));
-  body.setVelocity(v);body.integrate(dt,sup,gravity);
+  if(site&&!site.walking)v.x=v.z=0;body.setVelocity(v);body.integrate(dt,sup,gravity);
  });
  scene.onBeforeRenderObservable.add(()=>{
   update();const p=body.getPosition();
@@ -285,6 +293,7 @@ async function boot(){
    cam.position.addInPlace(back.scale(hit?.hit?Math.max(.01,(hit.distance-.16)/back.length()):1));
   }
   cam.setTarget(eye.add(dir.scale(4)).addInPlaceFromFloats(0,third?-.55:0,0));
+  site?.tick(third);
   if(performance.now()-last>200){
    last=performance.now();document.body.dataset.pos=JSON.stringify(p.asArray().map(v=>+v.toFixed(3)));const i=p.z< -3?0:p.z<5.5?1:p.z<15?2:3;
    $('zone').textContent=['01 / CAMPUS','02 / OPERATIONS','03 / ORv3 AISLE','04 / EIA-310'][i];
@@ -296,5 +305,6 @@ async function boot(){
  document.body.dataset.ready='yes';engine.runRenderLoop(()=>scene.render());
 }
 boot().catch(e=>{console.error(e);$('title').textContent='Walkthrough unavailable';$('hint').textContent='Check WebAssembly and reload.'});
+
 
 

@@ -41,7 +41,7 @@ Not touched: `hero.js`, the camera block, `panel.js`, saves, controls, missions,
 | Draw calls per frame, 10 scenes | 54 to 185 | 66 to 187 (the extra are the glow passes) |
 | Triangles per frame | 0.52 to 1.38 M | unchanged within scene noise |
 | Median frame, software renderer | 707 to 2100 ms | 820 to 2657 ms: 9 to 23% longer in 9 scenes, 79% longer in the fire close-up |
-| Payload at capture | 94.8 MB, 160 requests | 93.9 MB, 160 requests (look.js is 23 KB) |
+| Payload at capture | 94.8 MB, 160 requests | 93.9 MB, 160 requests (look.js is 28 KB) |
 
 The frame times say only that the new passes cost something and that close-up fire costs the most. They are not player frame rates.
 The fire figure is the one to check first on a graphics card: the new smoke does more work per pixel.

@@ -1201,20 +1201,31 @@ $("oShake").onchange=e=>opt.shake=e.target.checked;$("oBlood").onchange=e=>opt.b
 // between visits. Once ticked, the mode buttons wait at the main menu while the layers (13.6 MB) load, switch on and have their shaders
 // built, so none of that lands in a game. A slow download stops holding them after LIMIT: the game starts with the standard look and the
 // layers switch on the next time the main menu is up. Unticked, none of this runs and the game is the one it was.
-const enh=(()=>{const lab=document.createElement("label"),box=document.createElement("input"),txt=document.createTextNode(" Enhanced visuals"),LIMIT=45000,PREP=20000;let open=false,until=0,timer=0,warming=0;
+// GAME-MATERIALS-002: while the buttons wait, "Play now with standard visuals" opens them at once. The tick is kept. The layers keep
+// arriving, but nothing of them is decoded, put on the graphics card or built until the main menu is up again after a game; there the
+// buttons wait for them as before, with the same choice.
+const enh=(()=>{const lab=document.createElement("label"),box=document.createElement("input"),txt=document.createTextNode(" Enhanced visuals"),now=document.createElement("button"),LIMIT=45000,PREP=20000;let open=false,until=0,timer=0,warming=0,skipped=false,played=false;
   box.type="checkbox";box.id="oEnh";box.checked=ENHANCED;lab.append(box,txt);$("oPad").before(lab);
+  now.type="button";now.id="mStandard";now.hidden=true;now.textContent="Play now with standard visuals";now.title="Enhanced visuals stay ticked. They keep loading and switch on at this menu after your game.";
+  now.style.cssText="background:var(--amber);color:#0b1722;border:0;border-radius:4px;padding:12px 22px;font-weight:700;margin:0 0 14px";$("modes").before(now);
   // due: something is still to do before a game can start with the layers (fetch, switch on, draw a frame, draw everyone once more).
-  const due=i=>i.wanted&&!i.failed&&(i.loading||!i.settled||warming>0),holds=i=>open&&due(i)&&!run&&!paused&&performance.now()<until;
-  function show(){clearTimeout(timer);if(!open)return;const i=surf.info(),d=due(i),hold=holds(i),going=!i.enabled&&i.on;
-    if(!run){txt.textContent=" Enhanced visuals"+(i.enabled&&!i.wanted&&!i.on?" (needs Medium graphics or higher)":"");document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=hold);
+  const due=i=>i.wanted&&!i.failed&&(i.loading||!i.settled||warming>0),holds=i=>open&&!skipped&&due(i)&&!run&&!paused&&performance.now()<until;
+  // skipped: the player pressed Play now. It lasts through the game that follows and ends when the main menu is next up after it.
+  const skip=on=>{skipped=on;played=false;surf.later(on)};now.onclick=()=>{skip(true);show()};
+  // The Colossus is a mode too, added by its own file with its own disabled state: while the buttons wait, a press on it does nothing.
+  $("modes").addEventListener("click",e=>{if(holds(surf.info())){e.stopImmediatePropagation();e.preventDefault()}},true);
+  function show(){clearTimeout(timer);if(!open)return;
+    if(skipped){if(run)played=true;else if(played&&!paused&&!$("menu").hidden){skip(false);until=performance.now()+LIMIT}}
+    const i=surf.info(),d=due(i),hold=holds(i),going=!i.enabled&&i.on;
+    if(!run){txt.textContent=" Enhanced visuals"+(i.enabled&&!i.wanted&&!i.on?" (needs Medium graphics or higher)":"");document.querySelectorAll("[data-mode]").forEach(b=>b.disabled=hold);now.hidden=!hold;$("labStart")?.style.setProperty("opacity",hold?".5":"");
       $("load").textContent=hold?(i.loading&&!i.waiting?"Loading enhanced visuals… "+Math.round(i.progress*100)+"%":"Preparing enhanced visuals…"):i.enabled&&i.failed?"Enhanced visuals did not load. The standard look is in use."
-        :d?(paused?"Enhanced visuals "+(i.on?"update":"switch on")+" after this game.":"Enhanced visuals are still loading. You can play now; they switch on at this menu.")
+        :d?(skipped?"Standard visuals for this game. Enhanced visuals stay ticked and switch on at this menu afterwards.":paused?"Enhanced visuals "+(i.on?"update":"switch on")+" after this game.":"Enhanced visuals are still loading. You can play now; they switch on at this menu.")
         :going?"Enhanced visuals switch off after this game.":""}
-    if(d||going)timer=setTimeout(show,run?1000:200)}
+    if(d||going||skipped)timer=setTimeout(show,run&&!skipped?1000:200)}
   async function rewarm(){warming++;until=Math.max(until,performance.now()+PREP);show();
     try{const t=performance.now();while(!scenery.done&&performance.now()-t<PREP)await new Promise(q=>setTimeout(q,100));await warm()}catch(e){console.error(e)}finally{warming--;show()}}
-  const again=()=>{until=performance.now()+LIMIT;show()};box.onchange=()=>{store.set("enhanced",box.checked?1:2);surf.enable(box.checked);again()};gfx.onChange(again);
-  return{open(){open=true;again()},show,rewarm,get holding(){return holds(surf.info())}}})();
+  const again=()=>{until=performance.now()+LIMIT;show()};box.onchange=()=>{store.set("enhanced",box.checked?1:2);skip(false);surf.enable(box.checked);again()};gfx.onChange(again);
+  return{open(){open=true;again()},show,rewarm,get holding(){return holds(surf.info())},get skipped(){return skipped}}})();
 $("keys").textContent=TOUCH?"Left stick moves. Drag the right side to look. Turn your phone sideways.":"WASD to drive or move, mouse to aim, click to fire. P pauses.";bests();
 
 // A light that comes on when you are under a roof, so rooms are never a black box.

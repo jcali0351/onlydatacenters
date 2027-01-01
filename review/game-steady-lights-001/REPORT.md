@@ -1,6 +1,6 @@
 # GAME-STEADY-LIGHTS-001 — a shader built once is the one the game keeps using
 
-Report for Dot (release owner) and John. Branch `game-steady-lights-001`, on main `60dd5c6`.
+Report for Dot (release owner) and John. Branch `game-steady-lights-001`, on main `c741f10`.
 Nothing of MAT-002 is in it. Nothing is published by me.
 
 ## What it is
@@ -33,7 +33,7 @@ Measured on the RTX 4070, live main against this branch:
 | | |
 |---|---|
 | branch | `game-steady-lights-001` |
-| base | main `60dd5c6b` (Workbench 008), merged in at `538aa71`. The 2 Mbps pairs were measured one commit earlier, on main `f8f55b6`; the commit between touches Workbench files only and none of the files below |
+| base | main `c741f10` (Tech Race 010), merged in at `103bdcb`. Main moved three times while this was measured (`60dd5c6`, `42c2e63`, `c741f10`), each time with Workbench files and the Studio list only and none of the files below, and was merged in each time. The 2 Mbps pairs were measured on main `f8f55b6` and `60dd5c6`, whose game files are those of `c741f10` |
 | game files changed | `cms/rampage/rampage.js` (+16 −3 lines, +1,918 bytes), `cms/rampage/vehicles.js` (+3 −1 lines, +262 bytes) |
 | record changed | `cms/rampage/TEXTURES.json`, `cms/rampage/TEXTURES.md`: the one texture this adds, made in code, is on the texture record |
 | tests changed | `cms/rampage/tests/lights.test.cjs` (new), `cms/rampage/tests/kit-rows.test.cjs` (+6 −2) |
@@ -221,36 +221,70 @@ it is drawn with afterwards.
 
 ## Checks
 
-On the merged tree (`538aa71`: main `60dd5c6` and this branch), RTX 4070 for the browser tests:
+What ran on which tree, with the RTX 4070 for the browser tests. Each tree is a main with this branch's seven files:
 
-| check | result |
-|---|---|
-| `lights.test.cjs` (new) | 4 passed: a desktop has 4 point lights when the menu opens, when it has everything, in a vehicle and on foot; no material has two shaders for two numbers of lights, the room's three among them; the sky arriving late builds no shader again, on a desktop and on a phone; `?steady=0` is as the game was (3, 3 and 4 lights, and the late sky rebuilds 69 materials); a phone has 1 and 2 as before, and 2 and 2 with `?steady=1` |
-| the same test on main | fails at its first check: 2 point lights when the menu opens, 3 later |
-| picture | the black stand-in changes 2 of 1,440,000 pixels of the menu's picture by 1 of 255 (the same frame drawn twice: none) |
-| `kit-rows.test.cjs` (room) | 7 passed: 88 racks, same collision and walking stop, fallback, Low and phone ask for nothing; the room's shaders 163 ms without stopping the picture, none built at the switch |
-| `kit.test.cjs` 4 · `surfaces.test.cjs` 6 · `missions.test.cjs` 16 · `arsenal.test.cjs` 25 · `panel.test.cjs` 15 | passed. The panel test failed once while another browser shared the card (its frame count fell short) and passed twice alone, as it does on main |
-| `gamepad.test.cjs` | fails by chance at its vehicles check, on main as well: see below |
-| Node tests, 14 files, 104 checks | all pass: gamepad 6, gear 7, kit-rows 7, kit 14, look 18, missions 6, save-checkpoint 5, surfaces 9, tech-race-adapter 8, tech-race-gamepad 5, tech-race-inspect 3, tech-race-kit-bridge 6, tech-race-progression 3, textures 7 |
-| `textures.test.mjs` | 7 passed. On main it fails at its last check, which asks for `tools/td_ledger.py` |
-| `python tools/td_ledger.py check` | the texture record matches the repository |
+| check | on main `60dd5c6` (`538aa71`) | on main `42c2e63` (`6bfe6e9`) | on main `c741f10` (`103bdcb`, the head's tree) |
+|---|---|---|---|
+| `lights.test.cjs` (new) | 4 passed | 4 passed | 4 passed |
+| `kit-rows.test.cjs` (room) | 7 passed | 7 passed | 7 passed |
+| `kit.test.cjs` · `surfaces.test.cjs` · `missions.test.cjs` · `arsenal.test.cjs` | 4 · 6 · 16 · 25 passed | 4 · 6 · 16 · 25 passed | not run again: this merge brought Workbench files and the Studio list only |
+| `gamepad.test.cjs` | failed twice, by chance: see below | 14 passed | 14 passed |
+| `panel.test.cjs` | 15 passed twice, failed once by chance: see below | failed once, by chance | 15 passed |
+| Node tests | 104 checks in 14 files pass | 108 in 15 | 112 in 16 |
+| `python tools/td_ledger.py check` | the record matches | matches | matches |
 
-### One thing on main, not from this branch
+What the two tests of this branch show, on the head's tree:
 
-`gamepad.test.cjs` in the browser fails at "analog gas and brake, helicopter, armored vehicle", always with the same result: the
-car and the helicopter are not entered with the enter button, the armoured vehicle is. It depends on timing, not on the build:
+- `lights.test.cjs`: a desktop has 4 point lights when the menu opens, when it has everything, in a vehicle and on foot. 196
+  materials are drawn at the menu and none has two shaders for two numbers of lights, the room's three among them. The sky
+  arriving late builds no shader again, on a desktop and on a phone. `?steady=0` is as the game was: 3, 3 and 4 lights, and the
+  late sky makes 68 materials build again. A phone has 1 and 2 lights as before, and 2 and 2 with `?steady=1`.
+- The same test on main fails at its first check: 2 point lights when the menu opens, 3 later.
+- The picture: the black stand-in changes 1 of 1,440,000 pixels of the menu's picture by 1 of 255 (2 pixels in an earlier run;
+  the same frame drawn twice: none).
+- `kit-rows.test.cjs`: 88 racks, the same collision and walking stop (z −68.336 with racks, −68.337 without), the fallback, and
+  Low and a phone ask for nothing; the room's shaders are built in 196 ms without stopping the picture and none at the switch.
+- The Node tests on the head's tree: gamepad 6, gear 7, kit-rows 7, kit 14, look 18, missions 6, save-checkpoint 5, surfaces 9,
+  tech-race-adapter 8, tech-race-cluster 4, tech-race-contracts 4, tech-race-gamepad 5, tech-race-inspect 3,
+  tech-race-kit-bridge 6, tech-race-progression 3, textures 7.
+- `textures.test.mjs` passes in full here. On main it fails at its last check, which asks for `tools/td_ledger.py`.
+
+### Two tests that fail by chance on main, not from this branch
+
+**`gamepad.test.cjs`** in the browser fails at "analog gas and brake, helicopter, armored vehicle", always with the same result:
+the car and the helicopter are not entered with the enter button, the armoured vehicle is. It depends on timing, not on the
+build:
 
 | tree | passed | failed |
 |---|---|---|
 | main `0c0f622` | 1 | 0 |
 | main `f8f55b6` | 3 | 0 |
 | main `60dd5c6` | 1 | 4 |
-| this branch before the merge (`f8f55b6` and the four changes) | 1 | 2 |
-| this branch (`60dd5c6` and the four changes) | 0 | 2 |
-| with one line added before that check, which reads the game's state and so takes a few milliseconds: main `f8f55b6`, main `60dd5c6` and this branch before the merge, three runs each | 0 | 9 |
+| this branch on `f8f55b6` | 1 | 2 |
+| this branch on `60dd5c6` | 0 | 2 |
+| this branch on `42c2e63` | 1 | 0 |
+| this branch on `c741f10` | 1 | 0 |
+| with one line added before that check, which reads the game's state and so takes a few milliseconds: main `f8f55b6`, main `60dd5c6` and this branch on `f8f55b6`, three runs each | 0 | 9 |
 
 I did not change the test or the controller code, and I did not look for the cause: it is outside this branch. Three of main
 `60dd5c6`'s runs were on a quiet card.
+
+**`panel.test.cjs`** fails at "phone: bodies, limbs and scraps are still there a minute later". Twenty raiders are killed and
+the check asks for more than 8 scraps on the ground. A desktop leaves 30 to 49. A phone leaves 3 to 17, about 10 on average,
+and how many is chance. The same steps, 80 rounds a tree (`tools/panelcount.cjs`, `runs/panel-count.md`):
+
+| tree | phone: rounds with 8 scraps or fewer, where the test fails | phone: scraps on average | desktop: rounds below the check |
+|---|---|---|---|
+| main | 25 of 80 | 10.0 | 0 of 80 |
+| this branch | 14 of 80 | 10.4 | 0 of 80 |
+
+The test itself: main passed 3 runs of 3, the branch passed 3 and failed 2; and with one line changed so that it prints the
+counts and goes on, six runs a tree, main was below the check once and the branch three times. All of it fits a test that
+fails about one run in four on either tree. The branch cannot reach it in any case: the test turns the game's frame loop off
+and steps the game by hand, so nothing is drawn, and the count is kept in `remains.js`, which the branch does not touch.
+
+I did not change this test either. The first of these failures came while another browser shared the card, and I first took
+that for the cause. It was not.
 
 ## Not measured, and limits
 
@@ -269,12 +303,12 @@ I did not change the test or the controller code, and I did not look for the cau
 ## Rollback
 
 - In the browser: `?steady=0` puts both stand-ins away.
-- In the code: take `cms/rampage/rampage.js` and `cms/rampage/vehicles.js` from main `60dd5c6` (they are the same there as in
+- In the code: take `cms/rampage/rampage.js` and `cms/rampage/vehicles.js` from main `c741f10` (they are the same there as in
   `f8f55b6`). `lights.test.cjs` and the `kit-rows.test.cjs` change go with them, and so does the new entry in the texture record.
 
 ## For the release
 
-The branch is main `60dd5c6` plus this work, so it merges as a fast-forward while main stays there. Taken as files:
+The branch is main `c741f10` plus this work, so it merges as a fast-forward while main stays there. Taken as files:
 
 - the game: `cms/rampage/rampage.js`, `cms/rampage/vehicles.js`;
 - the record and tests, which the game does not load: `cms/rampage/TEXTURES.json`, `cms/rampage/TEXTURES.md`,

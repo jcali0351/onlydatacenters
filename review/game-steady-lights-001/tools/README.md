@@ -12,6 +12,7 @@ Every tool serves the game itself, as the Studio build lays it out, and runs it 
 | `longfacts.py run.json ...` | the facts of a long watch: each gap over 250 ms with the shader builds inside it |
 | `lightcost.cjs GAME_DIR REPO OUT.json [QUERY]` | frame time with the frame rate uncapped at the menu, in a vehicle and on foot, with the lights a frame counts and the number of shader programs (`PHONE=1` for the touch mode, `W`, `H`, `DPR` for the size) |
 | `compilecost.cjs GAME_DIR REPO OUT.json [QUERY]` | how long one shader takes to build, by the number of point lights in the picture: copies of the game's own materials, each built alone and waited for |
+| `panelcount.cjs` (run through `servegame.cjs`, `ROUNDS=40`) | the steps of the character-panel test's remains check, many rounds in one page: the bodies, loose pieces and scraps it finds on a desktop and on a phone |
 | `servegame.cjs GAME_DIR REPO TEST.cjs` | runs one of the game's browser tests on the real graphics card (through `pw-gpu`) |
 
 The runs of this report:

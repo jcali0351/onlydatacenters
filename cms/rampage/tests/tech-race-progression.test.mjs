@@ -66,10 +66,10 @@ test('GAME-TECH-RACE-006: guided step-by-step build commissions srv_01 -> rack_0
   }
   assert.equal(adapter.exportExt().racks.rack_01?.commissioned, true, 'Guided flow must commission rack_01');
 
-  // Verify exact unchanged catalog economics for rack_01 with 011B 70,000 cr fresh-start balance:
+  // Verify exact unchanged catalog economics for rack_01:
   // 4U chassis (4200) + CPU (1600) + GPU (5400) + PSU (590) + Cooling (740) = 12,530 cr
-  // + Rack frame (2200) + PDU (1400) + Switch (2800) = 6,400 cr -> total spent 18,930 cr -> 51,070 cr left
-  assert.equal(adapter.getState().credits, 70000 - 18930);
+  // + Rack frame (2200) + PDU (1400) + Switch (2800) = 6,400 cr -> total spent 18,930 cr -> 41,070 cr left
+  assert.equal(adapter.getState().credits, 60000 - 18930);
 
   // 2. Next Rack Progression: guided next step after commissioning rack_01 opens a fresh 4U server bench!
   st = adapter.getState();

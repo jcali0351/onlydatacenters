@@ -239,7 +239,7 @@ test('GAME-TECH-RACE-004: satisfies full TECH_RACE_UI_CONTRACT, 001C GLB rebind,
   // Authoritative state flag (NOT synthetic fixture)
   const st = adapter.getState();
   assert.equal(st.authoritative, true);
-  assert.equal(st.credits, 70000);
+  assert.equal(st.credits, 60000);
   assert.equal(st.contracts.length, 12);
   assert.equal(st.procurement.length, 13);
 
@@ -628,7 +628,7 @@ test('GAME-TECH-RACE-004: GAME-TECH-RACE-001F adapter v4 load->write nullable-si
 
     // Mutate while mounted -> UI receives subscribed update cleanly
     assert.equal(adapter.procurePart({ skuId: 'chassis_4u_gpu', qty: 1 }).ok, true);
-    assert.equal(handle.getState().credits, 70000 - 4200);
+    assert.equal(handle.getState().credits, 60000 - 4200);
 
     // Unmount -> removes DOM, cleans up listener, idempotent second call returns false
     assert.equal(adapter.unmountWorkbench(), true);
@@ -681,7 +681,7 @@ test('GAME-TECH-RACE-004: preserves validated additive top-level site fields (fu
     const stored2 = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
     assert.deepEqual(stored2.future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
     assert.ok(stored2.tech_race_ext);
-    assert.equal(stored2.tech_race_ext.credits, 70000 - 4200);
+    assert.equal(stored2.tech_race_ext.credits, 60000 - 4200);
     assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
 
     // 3. Save to all 3 slots + portable export -> verify future_ext + tech_race_ext + exact char bytes in every copy
@@ -708,7 +708,7 @@ test('GAME-TECH-RACE-004: preserves validated additive top-level site fields (fu
     const freshSite = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
     assert.equal(Object.hasOwn(freshSite, 'future_ext'), false, 'Reset MUST NOT resurrect old future_ext!');
     assert.equal(freshSite.cash, 60000);
-    assert.equal(freshSite.tech_race_ext.credits, 70000);
+    assert.equal(freshSite.tech_race_ext.credits, 60000);
     assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
 
     // 5. Restore portable export in fresh session -> future_ext:{proof:37} and tech_race_ext come back cleanly across begin()+store()
@@ -717,7 +717,7 @@ test('GAME-TECH-RACE-004: preserves validated additive top-level site fields (fu
     assert.equal(h1.campaign.store(), true);
     const restoredSite = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
     assert.deepEqual(restoredSite.future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
-    assert.equal(restoredSite.tech_race_ext.credits, 70000 - 4200);
+    assert.equal(restoredSite.tech_race_ext.credits, 60000 - 4200);
     assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
   } finally {
     h1.cleanup();

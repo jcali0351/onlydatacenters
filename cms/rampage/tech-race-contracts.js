@@ -242,7 +242,7 @@ export function evaluateRackReadinessForContract(fleetRacks, contractGates, eval
 /**
  * Builds the complete read-only Challenge Board & Performance Scoreboard projection from `engine.getState()`.
  */
-export function buildChallengeBoard(state, { contractsPack = null, canSubmit = false } = {}) {
+export function buildChallengeBoard(state, { contractsPack = null, canSubmit = false, canClaimPilot = false } = {}) {
   const rawContracts = Array.isArray(state?.contracts) ? state.contracts : [];
   const cm = state?.clusterMetrics && typeof state.clusterMetrics === 'object'
     ? {
@@ -434,8 +434,17 @@ export function buildChallengeBoard(state, { contractsPack = null, canSubmit = f
 
   const tiers = ['All', ...[...new Set(contracts.map(c => c.tier))].sort((a, b) => a - b)];
 
+  const rawPilot = state?.pilotObjective && typeof state.pilotObjective === 'object' ? state.pilotObjective : null;
+  const pilotObjective = rawPilot ? {
+    ...rawPilot,
+    rewardDisplay: `+${formatCredits(rawPilot.credits || 10000)}`,
+    canClaimMethod: Boolean(canClaimPilot),
+    canClaimNow: Boolean(canClaimPilot && rawPilot.eligible)
+  } : null;
+
   return {
     version: TECH_RACE_CONTRACTS_VERSION,
+    pilotObjective,
     scoreboard: {
       completedCount,
       totalContracts: contracts.length,

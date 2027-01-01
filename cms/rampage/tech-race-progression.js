@@ -502,6 +502,18 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
 
   // 3. Active assembly is ALREADY commissioned -> guide meaningful next progression!
   if (activeAssembly?.commissioned) {
+    if (commRacks.length >= 1 && state?.pilotObjective?.eligible && Number(state?.credits) < 18930) {
+      const po = state.pilotObjective;
+      const bonusDisp = formatCredits(po.credits || 10000);
+      return {
+        tone: 'ok',
+        headline: `${po.title || 'Pilot Rack Sign-Off'} Ready (+${bonusDisp})`,
+        detail: `${po.qualifyingRackId || 'Your pilot rack'} passed pilot commissioning checks — review & confirm one-time +${bonusDisp} sign-off to fund your next rack.`,
+        ctaLabel: 'Review Pilot Sign-Off',
+        action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
     if (activeAssembly.kind === 'chassis_4u') {
       const openRack = fleet.racks.find(r => !r.commissioned);
       if (openRack) {
@@ -687,6 +699,18 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
   if (nextMissing) {
     const act = nextMissing.action;
     const isUnaffordable = act?.type === 'procure' && !act.affordable;
+    if (isUnaffordable && state?.pilotObjective?.eligible) {
+      const po = state.pilotObjective;
+      const bonusDisp = formatCredits(po.credits || 10000);
+      return {
+        tone: 'ok',
+        headline: `${po.title || 'Pilot Rack Sign-Off'} Ready (+${bonusDisp})`,
+        detail: `${po.qualifyingRackId || 'Your pilot rack'} passed commissioning checks — review & confirm one-time +${bonusDisp} sign-off to fund ${nextMissing.label}.`,
+        ctaLabel: 'Review Pilot Sign-Off',
+        action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
     return {
       tone: isUnaffordable ? 'warn' : 'info',
       headline: isUnaffordable
@@ -730,6 +754,18 @@ export function deriveNextBuildStep(state, activeAssembly, objective, checklist)
     const isThermal = errDiag.code === 'THERMAL_DEFICIT' || errDiag.code === 'INSUFFICIENT_COOLING';
     const fixSkuId = isThermal ? 'cool_manifold_1800' : (activeAssembly.kind === 'rack_42u' ? 'pdu_zero_u_20kw' : 'psu_plat_2400');
     const fixSku = findProcurementSku(state, { skuId: fixSkuId });
+    if (fixSku && !fixSku.affordable && state?.pilotObjective?.eligible) {
+      const po = state.pilotObjective;
+      const bonusDisp = formatCredits(po.credits || 10000);
+      return {
+        tone: 'ok',
+        headline: `${po.title || 'Pilot Rack Sign-Off'} Ready (+${bonusDisp})`,
+        detail: `Review & confirm one-time +${bonusDisp} Pilot Rack Sign-Off to fund ${isThermal ? 'cooling' : 'power'} hardware.`,
+        ctaLabel: 'Review Pilot Sign-Off',
+        action: { type: 'claim_pilot_objective', objectiveId: po.id || 'M00_PILOT_RACK' },
+        pipeline
+      };
+    }
     return {
       tone: 'warn',
       headline: `Resolve ${errDiag.code}`,

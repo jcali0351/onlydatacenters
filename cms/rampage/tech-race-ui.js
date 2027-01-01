@@ -1467,6 +1467,8 @@ export function mount(container, options = {}) {
   let contractFilterStatus = 'All';
   let pendingClaimContractId = null;
   let pendingClaimNonce = 0;
+  let pendingPilotClaim = false;
+  let pendingPilotNonce = 0;
   let clusterPanelOpen = false;
   let pendingClusterAction = null; // null | { kind: 'interconnect_enable' | 'interconnect_disable' | 'commission', clusterId: string }
   let pendingClusterNonce = 0;
@@ -1856,6 +1858,8 @@ export function mount(container, options = {}) {
       selectedContractId = contractSelect.value || null;
       pendingClaimContractId = null;
       pendingClaimNonce++;
+      pendingPilotClaim = false;
+      pendingPilotNonce++;
       renderLeftPane();
       renderContractsPanel();
     }
@@ -2207,6 +2211,8 @@ export function mount(container, options = {}) {
       contractsBoardOpen = false;
       pendingClaimContractId = null;
       pendingClaimNonce++;
+      pendingPilotClaim = false;
+      pendingPilotNonce++;
       renderContractsPanel();
     }
     if (clusterPanelOpen) {
@@ -2479,7 +2485,8 @@ export function mount(container, options = {}) {
   function refreshChallengeBoardSnapshot() {
     lastChallengeBoard = buildChallengeBoard(state, {
       contractsPack: engine.contractsPack || null,
-      canSubmit: typeof engine.acceptContract === 'function'
+      canSubmit: typeof engine.acceptContract === 'function',
+      canClaimPilot: typeof engine.claimPilotObjective === 'function'
     });
     return lastChallengeBoard;
   }
@@ -2506,6 +2513,66 @@ export function mount(container, options = {}) {
       }
     }
     return true;
+  }
+
+  function cancelPendingPilotClaim({ restoreFocus = true, reasonMessage = null, rerender = true } = {}) {
+    if (!pendingPilotClaim) return false;
+    pendingPilotClaim = false;
+    pendingPilotNonce++;
+    if (reasonMessage) setFeedback('info', 'PILOT_CLAIM_CANCELED', reasonMessage);
+    if (rerender && contractsBoardOpen) {
+      renderContractsPanel();
+      if (restoreFocus) {
+        focusChallengeControl(
+          contractsBody.querySelector('#trw-pilot-review-claim')
+          || contractsPanel.querySelector('#trw-contract-select')
+          || contractsPanel.querySelector('#trw-contracts-close')
+        );
+      }
+    }
+    return true;
+  }
+
+  function requestPilotClaimReview({ focusPanel = true } = {}) {
+    if (destroyed) return { ok: false, mutated: false, pendingReview: false };
+    const board = refreshChallengeBoardSnapshot();
+    const po = board.pilotObjective;
+    if (!po) return { ok: false, mutated: false, pendingReview: false, code: 'UNAVAILABLE' };
+
+    if (!po.canClaimNow) {
+      openChallengeBoard(selectedContractId || board.activeContractId || null, { focusPanel, startConfirm: false, startPilotConfirm: false });
+      return { ok: false, mutated: false, pendingReview: false, code: po.blockReason || 'NOT_ELIGIBLE' };
+    }
+
+    // Repeated review trigger (e.g. pressing Gamepad Y or clicking Next Step while pending review is ALREADY open)
+    // MUST NEVER confirm or claim — keep explicit review open until deliberate Confirm Pilot Sign-Off activation.
+    if (contractsBoardOpen && pendingPilotClaim) {
+      setFeedback('info', 'CONFIRM_REQUIRED', `Review Pilot Rack Sign-Off (+${Number(po.credits || 10000).toLocaleString('en-US')} cr) — press Confirm Pilot Sign-Off, or Cancel.`);
+      if (focusPanel) {
+        focusChallengeControl(contractsBody.querySelector('#trw-pilot-confirm-claim'));
+      }
+      return { ok: true, mutated: false, pendingReview: true, objectiveId: po.id };
+    }
+
+    openChallengeBoard(selectedContractId || board.activeContractId || null, { focusPanel, startConfirm: false, startPilotConfirm: true });
+    setFeedback('info', 'REVIEW_PILOT_SIGNOFF', `Review Pilot Rack Sign-Off (${po.rewardDisplay}) — press Confirm Pilot Sign-Off to claim, or Cancel.`);
+    return { ok: true, mutated: false, pendingReview: true, objectiveId: po.id };
+  }
+
+  function confirmPendingPilotClaim(expectedNonce) {
+    if (destroyed || busy) return { ok: false, mutated: false, code: 'BUSY' };
+    if (!contractsBoardOpen || !pendingPilotClaim || expectedNonce !== pendingPilotNonce) {
+      return { ok: false, mutated: false, code: 'CONFIRM_REQUIRED' };
+    }
+    const board = refreshChallengeBoardSnapshot();
+    const po = board.pilotObjective;
+    pendingPilotClaim = false;
+    pendingPilotNonce++;
+    if (!po || !po.canClaimNow || typeof engine.claimPilotObjective !== 'function') {
+      renderContractsPanel();
+      return { ok: false, mutated: false, code: po?.blockReason || 'NOT_ELIGIBLE' };
+    }
+    return runAction(() => engine.claimPilotObjective(), 'contract_updated');
   }
 
   function requestContractClaimReview(contractId, { focusPanel = true } = {}) {
@@ -2552,7 +2619,7 @@ export function mount(container, options = {}) {
     return runAction(() => engine.acceptContract({ contractId }), 'contract_updated');
   }
 
-  function openChallengeBoard(contractId = null, { focusPanel = true, startConfirm = false } = {}) {
+  function openChallengeBoard(contractId = null, { focusPanel = true, startConfirm = false, startPilotConfirm = false } = {}) {
     if (compareOpen) {
       compareOpen = false;
       renderComparePanel();
@@ -2574,14 +2641,19 @@ export function mount(container, options = {}) {
       || board.contracts[0]
       || null;
     selectedContractId = chosen ? chosen.contractId : null;
-    const armConfirm = Boolean(startConfirm && chosen?.actionSupport?.canClaimNow);
+    const armPilot = Boolean(startPilotConfirm && board.pilotObjective?.canClaimNow);
+    const armConfirm = Boolean(!armPilot && startConfirm && chosen?.actionSupport?.canClaimNow);
     pendingClaimContractId = armConfirm ? chosen.contractId : null;
     pendingClaimNonce++;
+    pendingPilotClaim = armPilot;
+    pendingPilotNonce++;
     contractsBoardOpen = true;
     renderLeftPane();
     renderContractsPanel();
     if (focusPanel) {
-      const focusTarget = (armConfirm ? contractsActions.querySelector('#trw-contract-confirm-claim') : null)
+      const focusTarget = (armPilot ? contractsBody.querySelector('#trw-pilot-confirm-claim') : null)
+        || (armConfirm ? contractsActions.querySelector('#trw-contract-confirm-claim') : null)
+        || contractsBody.querySelector('#trw-pilot-review-claim')
         || contractsActions.querySelector('#trw-contract-review-claim')
         || contractsPanel.querySelector('#trw-contract-select')
         || contractsPanel.querySelector('#trw-contracts-close');
@@ -2595,6 +2667,8 @@ export function mount(container, options = {}) {
     contractsBoardOpen = false;
     pendingClaimContractId = null;
     pendingClaimNonce++;
+    pendingPilotClaim = false;
+    pendingPilotNonce++;
     renderLeftPane();
     renderContractsPanel();
     if (restoreFocus) {
@@ -2612,7 +2686,7 @@ export function mount(container, options = {}) {
     contractsToggleBtn.textContent = `Challenges (${sb.completedCount}/${sb.totalContracts})`;
     contractsToggleBtn.setAttribute('aria-expanded', String(contractsBoardOpen));
     contractsToggleBtn.classList.toggle('is-active', contractsBoardOpen);
-    contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0);
+    contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0 || Boolean(board.pilotObjective?.eligible));
     contractsPanel.hidden = !contractsBoardOpen;
     if (!contractsBoardOpen) {
       gamepadCtrl?.syncFocusAfterRender();
@@ -2627,6 +2701,10 @@ export function mount(container, options = {}) {
     if (pendingClaimContractId && (!chosen || chosen.contractId !== pendingClaimContractId || !chosen.actionSupport.canClaimNow)) {
       pendingClaimContractId = null;
       pendingClaimNonce++;
+    }
+    if (pendingPilotClaim && !board.pilotObjective?.canClaimNow) {
+      pendingPilotClaim = false;
+      pendingPilotNonce++;
     }
 
     contractsHeadingEl.textContent = chosen
@@ -2699,6 +2777,93 @@ export function mount(container, options = {}) {
         ))
       );
       contractsBody.append(ladder);
+    }
+
+    // Starter Milestone: Pilot Rack Sign-Off (one-time pre-C01 engineering objective; explicit two-step review/confirm)
+    const po = board.pilotObjective;
+    if (po) {
+      const pilotBadgeClass = po.eligible
+        ? 'trw-badge-ready'
+        : po.status === 'completed'
+          ? 'trw-badge-completed'
+          : po.status === 'superseded'
+            ? 'trw-badge-superseded'
+            : 'trw-badge-available';
+      const pilotBadgeLabel = po.eligible
+        ? 'READY'
+        : po.status === 'completed'
+          ? 'CLAIMED ✓'
+          : po.status === 'superseded'
+            ? 'CLOSED'
+            : `${po.metCount}/${po.totalCount} CHECKS`;
+      const pilotGates = el('div', { class: 'trw-pilot-gates' },
+        (po.gates || []).map(g => el('span', {
+          class: `trw-gate-pill ${g.met ? 'is-met' : 'is-miss'}`,
+          title: `${g.label}: ${g.actualDisplay} (need ${g.targetDisplay})`
+        }, `${g.met ? '✓' : '○'} ${g.label}`))
+      );
+      const pilotActions = el('div', { class: 'trw-pilot-actions', id: 'trw-pilot-actions' });
+      if (po.canClaimNow) {
+        if (pendingPilotClaim) {
+          const armedPilotNonce = pendingPilotNonce;
+          pilotActions.append(
+            el('span', { class: 'trw-confirm-prompt', id: 'trw-pilot-confirm-prompt' },
+              `Confirm one-time Pilot Rack Sign-Off (${po.qualifyingRackId || 'pilot rack'}) for ${po.rewardDisplay}?`),
+            el('button', {
+              type: 'button',
+              class: 'trw-btn trw-btn-chip trw-btn-primary',
+              id: 'trw-pilot-confirm-claim',
+              'aria-describedby': 'trw-pilot-confirm-prompt',
+              onKeydown: e => {
+                if (e.repeat) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              },
+              onClick: () => confirmPendingPilotClaim(armedPilotNonce)
+            }, `Confirm Pilot Sign-Off (${po.rewardDisplay})`),
+            el('button', {
+              type: 'button',
+              class: 'trw-btn trw-btn-chip trw-btn-ghost',
+              id: 'trw-pilot-cancel-claim',
+              onClick: () => cancelPendingPilotClaim({
+                restoreFocus: true,
+                reasonMessage: 'Canceled Pilot Rack Sign-Off review — no credits changed.'
+              })
+            }, 'Cancel')
+          );
+        } else {
+          pilotActions.append(el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-primary',
+            id: 'trw-pilot-review-claim',
+            onClick: () => requestPilotClaimReview({ focusPanel: true })
+          }, `Review & Claim Pilot Sign-Off · ${po.rewardDisplay}`));
+        }
+      } else if (po.status === 'completed') {
+        pilotActions.append(el('span', { class: 'trw-compat-pill trw-tone-ok', id: 'trw-pilot-status-done' }, `Claimed ✓ (${po.claimKey})`));
+      } else if (po.status === 'superseded') {
+        pilotActions.append(el('span', { class: 'trw-compat-pill', id: 'trw-pilot-status-closed' }, 'Closed · C01 already completed (no retroactive grant)'));
+      } else {
+        pilotActions.append(el('span', { class: 'trw-compat-pill trw-tone-warn', id: 'trw-pilot-status-open' }, `Commission 1st 42U rack (${po.metCount}/${po.totalCount} checks)`));
+      }
+
+      contractsBody.append(el('section', {
+        class: `trw-pilot-card ${po.eligible ? 'is-ready' : `is-${po.status}`}`,
+        id: 'trw-pilot-card',
+        'aria-label': 'Starter Milestone: Pilot Rack Sign-Off'
+      },
+        el('div', { class: 'trw-pilot-head' },
+          el('strong', { class: 'trw-pilot-title' }, `${po.title} · One-Time Pre-C01 Starter Milestone`),
+          el('div', { class: 'trw-contract-meta-row' },
+            el('span', { class: `trw-badge ${pilotBadgeClass}`, id: 'trw-pilot-badge' }, pilotBadgeLabel),
+            el('span', { class: 'trw-pill trw-pill-reward' }, po.rewardDisplay)
+          )
+        ),
+        el('p', { class: 'trw-contract-sum', id: 'trw-pilot-reason' }, po.reasonText),
+        pilotGates,
+        pilotActions
+      ));
     }
 
     if (!chosen) {
@@ -3141,6 +3306,8 @@ export function mount(container, options = {}) {
       contractsBoardOpen = false;
       pendingClaimContractId = null;
       pendingClaimNonce++;
+      pendingPilotClaim = false;
+      pendingPilotNonce++;
       renderContractsPanel();
     }
     const ws = refreshClusterWorkspaceSnapshot();
@@ -3982,6 +4149,49 @@ export function mount(container, options = {}) {
     contractFilterCountEl.textContent = `${contracts.length}/${allContracts.length}`;
     contractFilterResetBtn.hidden = !Boolean(searchQuery || contractFilterTier !== 'All' || contractFilterStatus !== 'All');
 
+    // Compact Starter Milestone card above the 12 contracts (opens two-step review; NEVER claims directly)
+    const poTab = board.pilotObjective;
+    if (poTab) {
+      const pilotMatchesTier = contractFilterTier === 'All' || String(contractFilterTier) === '1';
+      const pilotMatchesStatus = contractFilterStatus === 'All'
+        || (contractFilterStatus === 'ready' && poTab.eligible)
+        || (contractFilterStatus === 'available' && poTab.status === 'available')
+        || (contractFilterStatus === 'completed' && poTab.status === 'completed');
+      const pilotMatchesQuery = !searchQuery
+        || `${poTab.id} ${poTab.title} ${poTab.reasonText} starter pilot`.toLowerCase().includes(searchQuery);
+      if (pilotMatchesTier && pilotMatchesStatus && pilotMatchesQuery) {
+        const pilotBtn = poTab.canClaimNow
+          ? el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-primary',
+            dataset: { reviewPilotObjective: poTab.id },
+            onClick: () => requestPilotClaimReview({ focusPanel: true })
+          }, `Review & Claim · ${poTab.rewardDisplay}`)
+          : el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-ghost',
+            dataset: { reviewPilotObjective: poTab.id },
+            onClick: () => openChallengeBoard(selectedContractId || board.activeContractId || null)
+          }, 'Review Checks');
+        leftList.append(el('article', {
+          class: `trw-card trw-contract is-${poTab.status}${poTab.eligible ? ' is-eligible' : ''}`,
+          dataset: { pilotObjective: poTab.id }
+        },
+          el('div', { class: 'trw-card-head' },
+            el('strong', {}, `${poTab.title} (Pre-C01 Starter)`),
+            el('span', { class: `trw-badge trw-badge-${poTab.eligible ? 'ready' : poTab.status}` },
+              poTab.eligible ? 'READY' : poTab.status === 'completed' ? 'CLAIMED' : poTab.status === 'superseded' ? 'CLOSED' : 'OPEN')
+          ),
+          el('p', { class: 'trw-contract-sum' }, poTab.reasonText),
+          el('div', { class: 'trw-card-meta' },
+            el('span', { class: 'trw-contract-reward' }, poTab.rewardDisplay),
+            el('span', {}, `${poTab.metCount}/${poTab.totalCount} pilot checks`)
+          ),
+          el('div', { class: 'trw-card-actions' }, pilotBtn)
+        ));
+      }
+    }
+
     if (!contracts.length) {
       leftList.append(el('p', { class: 'trw-empty' }, allContracts.length
         ? 'No contracts match the active tier, status, or search filters.'
@@ -4084,6 +4294,11 @@ export function mount(container, options = {}) {
       // MUST route through the explicit two-step Cluster Topology review confirmation.
       return requestClusterActionReview('expand', action.clusterId, { rackId: action.rackId, focusPanel: true });
     }
+    if (action.type === 'claim_pilot_objective') {
+      // Every starter milestone claim path (including mission-bar CTA and Gamepad Y shortcut)
+      // MUST route through the explicit two-step Challenge Board review confirmation.
+      return requestPilotClaimReview({ focusPanel: true });
+    }
     if (action.type === 'accept_contract') {
       // Every contract claim path (including mission-bar CTA and Gamepad Y shortcut)
       // MUST route through the explicit two-step Challenge Board review confirmation.
@@ -4145,9 +4360,11 @@ export function mount(container, options = {}) {
       nextStepBtn.hidden = false;
       nextStepBtn.textContent = ns.action?.type === 'accept_contract'
         ? `Review & Claim ${ns.action.contractId}`
-        : ns.action?.type === 'commit' && isClusterAssemblyId(ns.action.assemblyId)
-          ? 'Review & Commission'
-          : ns.ctaLabel;
+        : ns.action?.type === 'claim_pilot_objective'
+          ? 'Review Pilot Sign-Off'
+          : ns.action?.type === 'commit' && isClusterAssemblyId(ns.action.assemblyId)
+            ? 'Review & Commission'
+            : ns.ctaLabel;
       nextStepBtn.disabled = !ns.action;
     } else {
       nextStepBtn.hidden = true;
@@ -4165,7 +4382,7 @@ export function mount(container, options = {}) {
       contractsToggleBtn.textContent = `Challenges (${sb.completedCount}/${sb.totalContracts})`;
       contractsToggleBtn.setAttribute('aria-expanded', String(contractsBoardOpen));
       contractsToggleBtn.classList.toggle('is-active', contractsBoardOpen);
-      contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0);
+      contractsToggleBtn.classList.toggle('has-ready', sb.readyCount > 0 || Boolean(lastChallengeBoard?.pilotObjective?.eligible));
     }
   }
 
@@ -4179,6 +4396,8 @@ export function mount(container, options = {}) {
       contractsBoardOpen = false;
       pendingClaimContractId = null;
       pendingClaimNonce++;
+      pendingPilotClaim = false;
+      pendingPilotNonce++;
       contractsPanel.hidden = true;
       contractsToggleBtn.setAttribute('aria-expanded', 'false');
       contractsToggleBtn.classList.remove('is-active');
@@ -4550,6 +4769,10 @@ export function mount(container, options = {}) {
         pendingClusterAction = null;
         pendingClusterNonce++;
       }
+      if (pendingPilotClaim) {
+        pendingPilotClaim = false;
+        pendingPilotNonce++;
+      }
       if (ev?.payload?.message) {
         setFeedback('ok', (ev.type || 'EVENT').toUpperCase(), ev.payload.message);
       }
@@ -4563,6 +4786,13 @@ export function mount(container, options = {}) {
 
   function handleEscape() {
     if (destroyed) return false;
+    if (contractsBoardOpen && pendingPilotClaim) {
+      cancelPendingPilotClaim({
+        restoreFocus: true,
+        reasonMessage: 'Canceled Pilot Rack Sign-Off review — no credits changed.'
+      });
+      return true;
+    }
     if (contractsBoardOpen && pendingClaimContractId) {
       cancelPendingContractClaim({
         restoreFocus: true,
@@ -4654,9 +4884,10 @@ export function mount(container, options = {}) {
     onHintsChange: renderGamepadHints,
     onConnectionChange({ connected, family }) {
       if (destroyed) return;
+      const canceledPilot = cancelPendingPilotClaim({ restoreFocus: false, rerender: true });
       const canceledClaim = cancelPendingContractClaim({ restoreFocus: false, rerender: true });
       const canceledCluster = cancelPendingClusterAction({ restoreFocus: false, rerender: true });
-      const canceledPending = canceledClaim || canceledCluster;
+      const canceledPending = canceledPilot || canceledClaim || canceledCluster;
       if (connected) {
         setFeedback('info', 'GAMEPAD_READY', canceledPending
           ? `${family === 'ps' ? 'PlayStation' : 'Standard'} controller connected — pending confirmation canceled safely; review again to confirm.`
@@ -4697,6 +4928,7 @@ export function mount(container, options = {}) {
       open: contractsBoardOpen,
       selectedContractId,
       pendingClaimContractId,
+      pendingPilotClaim,
       filteredCount: lastFilteredContractsCount,
       filter: { tier: contractFilterTier, status: contractFilterStatus, query: searchQuery },
       board: lastChallengeBoard

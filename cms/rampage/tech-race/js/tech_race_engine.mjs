@@ -13,7 +13,7 @@ export function createSeededRng(seed = 1337) {
 export function defaultTechRaceExt() {
   return {
     schema_ver: '1.0',
-    credits: 70000,
+    credits: 60000,
     inventory: [],       // [{ uid, item_id, rarity, durability }]
     servers: {},         // { [server_id]: { id, chassis_uid, chassis_item_id, asset_id, socket, u_height, slots, installed, commissioned } }
     racks: {},           // { [rack_id]: { id, asset_id, u_total, placements, commissioned, cluster_id } }
@@ -41,14 +41,32 @@ export function hydrateCheckpointWithTechRace(checkpointV2) {
     const ext = clone.tech_race_ext;
     if (
       typeof ext !== 'object' ||
+      ext === null ||
+      Array.isArray(ext) ||
       !Array.isArray(ext.inventory) ||
       typeof ext.servers !== 'object' ||
+      ext.servers === null ||
+      Array.isArray(ext.servers) ||
       typeof ext.racks !== 'object' ||
+      ext.racks === null ||
+      Array.isArray(ext.racks) ||
       typeof ext.clusters !== 'object' ||
+      ext.clusters === null ||
+      Array.isArray(ext.clusters) ||
       !Array.isArray(ext.claimed_drops) ||
-      !Array.isArray(ext.events_log)
+      !ext.claimed_drops.every((k) => typeof k === 'string' && k.length > 0) ||
+      !Array.isArray(ext.events_log) ||
+      typeof ext.credits !== 'number' ||
+      !Number.isFinite(ext.credits) ||
+      ext.credits < 0 ||
+      typeof ext.current_tick !== 'number' ||
+      !Number.isInteger(ext.current_tick) ||
+      ext.current_tick < 0
     ) {
       throw new Error('MALFORMED_SAVE: tech_race_ext failed structural validation');
+    }
+    if (ext.schema_ver !== undefined && (typeof ext.schema_ver !== 'string' || ext.schema_ver !== '1.0')) {
+      throw new Error(`UNSUPPORTED_SAVE_VERSION: unsupported tech_race_ext.schema_ver (${String(ext.schema_ver)})`);
     }
   }
   return clone;
@@ -150,6 +168,12 @@ export function createServerFromChassis(ext, catalog, serverId, chassisUid) {
 export function installComponent(ext, catalog, serverId, partUid, slotIndex = 0) {
   const server = ext.servers[serverId];
   if (!server) throw new Error(`SERVER_NOT_FOUND: ${serverId}`);
+  const mountedRack = Object.values(ext.racks || {}).find(
+    (r) => Array.isArray(r.placements) && r.placements.some((p) => p.kind === 'server' && p.ref_id === serverId)
+  );
+  if (mountedRack && mountedRack.commissioned) {
+    throw new Error(`SERVER_MOUNTED_IN_LOCKED_RACK: unmount ${serverId} from commissioned rack ${mountedRack.id} before editing components`);
+  }
   const idx = ext.inventory.findIndex((p) => p.uid === partUid);
   if (idx === -1) throw new Error(`PART_NOT_FOUND: ${partUid}`);
 
@@ -309,6 +333,7 @@ export function computeRackMetrics(ext, catalog, rackId) {
       effCount++;
     } else if (p.kind === 'server') {
       const srv = ext.servers[p.ref_id];
+      if (!srv) throw new Error(`SERVER_NOT_FOUND: ${p.ref_id}`);
       const ch = getItemDef(catalog, srv.chassis_item_id);
       serverCount++;
       powerDrawW += ch.base_power_w || 0;
@@ -526,3 +551,167 @@ export function rollSeededContractDrop(ext, catalog, contractKey, seed = 42) {
   emitEvent(ext, 'LOOT_DROPPED', { contract_key: contractKey, asset_id: picked.asset_id, uid: part.uid, rarity });
   return { duplicate: false, item: part };
 }
+
+// GAME-TECH-RACE-011B: One-time pre-C01 starter engineering milestone ("Pilot Rack Sign-Off").
+// Solves the 60,000 cr -> 62,920 cr pre-C01 solvency wall identically for both fresh saves and
+// existing live 60,000 cr saves via actual single-rack commissioning gameplay, with ZERO silent
+// balance edits, ZERO new save schema keys (persisted inside existing claimed_drops), and ZERO
+// retroactive grant once any engineering contract (C01..C12) is already claimed.
+export const PILOT_RACK_SIGNOFF = Object.freeze({
+  id: 'M00_PILOT_RACK',
+  claim_key: 'starter_pilot_rack_signoff_v1',
+  title: 'Pilot Rack Sign-Off',
+  credits: 10000,
+  min_commissioned_racks: 1,
+  min_servers_per_rack: 1,
+  min_switches_per_rack: 1,
+  min_pdus_per_rack: 1,
+  min_compute_pts: 600,
+  superseding_claim_key: 'contract_c01_first_light',
+});
+
+export function evaluatePilotRackSignoff(ext, catalog) {
+  const claimedDrops = Array.isArray(ext?.claimed_drops) ? ext.claimed_drops : [];
+  const claimed = claimedDrops.includes(PILOT_RACK_SIGNOFF.claim_key);
+  const superseded = !claimed && claimedDrops.some(
+    (k) => typeof k === 'string' && (k === PILOT_RACK_SIGNOFF.superseding_claim_key || /^contract_c\d{2}_/.test(k))
+  );
+
+  const commissionedRacks = [];
+  for (const rack of Object.values(ext?.racks || {})) {
+    if (!rack || !rack.commissioned) continue;
+    const m = computeRackMetrics(ext, catalog, rack.id);
+    const powerThermalOk = m.powerSupplyW >= m.powerDrawW && m.coolingCapW >= m.heatW;
+    const qualifies =
+      m.serverCount >= PILOT_RACK_SIGNOFF.min_servers_per_rack &&
+      m.switchCount >= PILOT_RACK_SIGNOFF.min_switches_per_rack &&
+      m.pduCount >= PILOT_RACK_SIGNOFF.min_pdus_per_rack &&
+      powerThermalOk &&
+      m.computePts >= PILOT_RACK_SIGNOFF.min_compute_pts;
+    commissionedRacks.push({ id: rack.id, metrics: m, powerThermalOk, qualifies });
+  }
+
+  commissionedRacks.sort((a, b) => {
+    if (a.qualifies !== b.qualifies) return a.qualifies ? -1 : 1;
+    if (b.metrics.computePts !== a.metrics.computePts) return b.metrics.computePts - a.metrics.computePts;
+    return String(a.id).localeCompare(String(b.id));
+  });
+
+  const qualifying = commissionedRacks.find((r) => r.qualifies) || null;
+  const best = qualifying || commissionedRacks[0] || null;
+  const bm = best?.metrics || { serverCount: 0, switchCount: 0, pduCount: 0, powerDrawW: 0, powerSupplyW: 0, heatW: 0, coolingCapW: 0, computePts: 0 };
+  const powerThermalMet = Boolean(best && best.powerThermalOk);
+
+  const gates = [
+    {
+      key: 'commissioned_rack',
+      label: 'Commissioned 42U Rack',
+      met: commissionedRacks.length >= PILOT_RACK_SIGNOFF.min_commissioned_racks,
+      actualDisplay: `${commissionedRacks.length}`,
+      targetDisplay: `>= ${PILOT_RACK_SIGNOFF.min_commissioned_racks}`,
+    },
+    {
+      key: 'servers_in_rack',
+      label: 'Mounted 4U Server',
+      met: bm.serverCount >= PILOT_RACK_SIGNOFF.min_servers_per_rack,
+      actualDisplay: `${bm.serverCount}`,
+      targetDisplay: `>= ${PILOT_RACK_SIGNOFF.min_servers_per_rack}`,
+    },
+    {
+      key: 'switch_and_pdu',
+      label: 'ToR Switch & Metered PDU',
+      met: bm.switchCount >= PILOT_RACK_SIGNOFF.min_switches_per_rack && bm.pduCount >= PILOT_RACK_SIGNOFF.min_pdus_per_rack,
+      actualDisplay: `${bm.switchCount} sw · ${bm.pduCount} pdu`,
+      targetDisplay: '>= 1 sw · >= 1 pdu',
+    },
+    {
+      key: 'power_and_cooling',
+      label: 'Power & Thermal Balance',
+      met: powerThermalMet,
+      actualDisplay: best ? `${bm.powerDrawW}/${bm.powerSupplyW}W · ${bm.heatW}/${bm.coolingCapW}W` : 'No commissioned rack',
+      targetDisplay: 'Draw <= Supply & Heat <= Cool',
+    },
+    {
+      key: 'compute_output',
+      label: 'Pilot Compute Output',
+      met: bm.computePts >= PILOT_RACK_SIGNOFF.min_compute_pts,
+      actualDisplay: `${bm.computePts} pts`,
+      targetDisplay: `>= ${PILOT_RACK_SIGNOFF.min_compute_pts} pts`,
+    },
+  ];
+
+  let status = 'available';
+  let eligible = false;
+  let blockReason = null;
+  let reasonText = '';
+
+  if (claimed) {
+    status = 'completed';
+    blockReason = 'DUPLICATE_CLAIM';
+    reasonText = 'Pilot Rack Sign-Off has already been claimed on this save.';
+  } else if (superseded) {
+    status = 'superseded';
+    blockReason = 'STARTER_SUPERSEDED';
+    reasonText = 'C01 First Light Cluster is already completed — one-time starter sign-off is closed (no retroactive grant).';
+  } else if (qualifying) {
+    status = 'available';
+    eligible = true;
+    reasonText = `${qualifying.id} passed all pilot commissioning checks (${qualifying.metrics.computePts} compute pts) — ready for explicit review & sign-off.`;
+  } else if (commissionedRacks.length === 0) {
+    blockReason = 'GATE_PILOT_RACK_REQUIRED';
+    reasonText = 'Commission your first powered & cooled 42U EIA-310 rack (>= 600 compute pts) to earn the one-time Pilot Rack Sign-Off.';
+  } else if (
+    bm.serverCount < PILOT_RACK_SIGNOFF.min_servers_per_rack ||
+    bm.switchCount < PILOT_RACK_SIGNOFF.min_switches_per_rack ||
+    bm.pduCount < PILOT_RACK_SIGNOFF.min_pdus_per_rack ||
+    !powerThermalMet
+  ) {
+    blockReason = 'GATE_PILOT_SPECS_FAILED';
+    reasonText = 'Commissioned rack must include >= 1 server, >= 1 switch, >= 1 PDU, and balanced power/cooling.';
+  } else {
+    blockReason = 'GATE_PILOT_COMPUTE_FAILED';
+    reasonText = `Commissioned rack needs >= ${PILOT_RACK_SIGNOFF.min_compute_pts} compute pts (best: ${bm.computePts} pts).`;
+  }
+
+  return {
+    id: PILOT_RACK_SIGNOFF.id,
+    claimKey: PILOT_RACK_SIGNOFF.claim_key,
+    title: PILOT_RACK_SIGNOFF.title,
+    credits: PILOT_RACK_SIGNOFF.credits,
+    status,
+    eligible,
+    claimed,
+    superseded,
+    blockReason,
+    reasonText,
+    qualifyingRackId: qualifying ? qualifying.id : null,
+    qualifyingMetrics: qualifying ? { ...qualifying.metrics } : null,
+    gates,
+    metCount: gates.filter((g) => g.met).length,
+    totalCount: gates.length,
+  };
+}
+
+export function claimPilotRackSignoff(ext, catalog) {
+  const ev = evaluatePilotRackSignoff(ext, catalog);
+  if (!ev.eligible) {
+    throw new Error(`${ev.blockReason || 'PILOT_NOT_ELIGIBLE'}: ${ev.reasonText}`);
+  }
+  // Mutate ONLY after all eligibility & anti-duplication validations pass
+  ext.claimed_drops.push(PILOT_RACK_SIGNOFF.claim_key);
+  ext.credits += PILOT_RACK_SIGNOFF.credits;
+  emitEvent(ext, 'STARTER_OBJECTIVE_CLAIMED', {
+    objective_id: PILOT_RACK_SIGNOFF.id,
+    claim_key: PILOT_RACK_SIGNOFF.claim_key,
+    rack_id: ev.qualifyingRackId,
+    credits: PILOT_RACK_SIGNOFF.credits,
+  });
+  return {
+    objectiveId: PILOT_RACK_SIGNOFF.id,
+    claimKey: PILOT_RACK_SIGNOFF.claim_key,
+    rackId: ev.qualifyingRackId,
+    credits: PILOT_RACK_SIGNOFF.credits,
+    balanceAfter: ext.credits,
+  };
+}
+

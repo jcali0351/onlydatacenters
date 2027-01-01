@@ -23,7 +23,10 @@ import {
   createCluster as engineCreateCluster,
   commissionFirstCluster,
   expandCommissionedCluster,
-  computeRivalScore
+  computeRivalScore,
+  PILOT_RACK_SIGNOFF,
+  evaluatePilotRackSignoff,
+  claimPilotRackSignoff
 } from './tech-race/js/tech_race_engine.mjs';
 
 import {
@@ -671,6 +674,16 @@ export function createNativeTechRaceAdapter({
     }
     if (srv.commissioned) {
       diags.push({ code: 'SERVER_COMMISSIONED', severity: 'ok', message: `${srv.id} commissioned (${stats.computePts} compute pts)${stats.mountedRackId ? ` · mounted in ${stats.mountedRackId}` : ' · ready for 42U rack'}.` });
+    } else if (stats.mountedRackId) {
+      const mRack = ext.racks[stats.mountedRackId];
+      const inLockedCluster = Boolean(mRack?.cluster_id && ext.clusters[mRack.cluster_id]?.commissioned);
+      diags.push({
+        code: 'LEGACY_MOUNTED_SERVER',
+        severity: 'info',
+        message: inLockedCluster
+          ? `${srv.id} is mounted in locked cluster rack ${stats.mountedRackId} (read-only hardware; metrics preserved).`
+          : `${srv.id} is mounted in ${stats.mountedRackId}. Unmount from ${stats.mountedRackId} to edit components, or commission if checks pass.`
+      });
     }
 
     const canCommit = !srv.commissioned
@@ -1188,6 +1201,7 @@ export function createNativeTechRaceAdapter({
       inventory: buildInventoryView(),
       procurement: buildProcurementView(),
       contracts: buildContractsView(),
+      pilotObjective: evaluatePilotRackSignoff(ext, catalog),
       committed: buildCommittedMap(),
       clusterMetrics: computeClusterContractMetrics(),
       eventCount: ext.events_log.length,
@@ -1472,6 +1486,10 @@ export function createNativeTechRaceAdapter({
       if (ext.servers[assemblyId]) {
         const srv = ext.servers[assemblyId];
         if (srv.commissioned) throw new Error(`SERVER_LOCKED: ${assemblyId} is already commissioned`);
+        const mountedRack = findMountedRackForServer(assemblyId);
+        if (mountedRack) {
+          throw new Error(`SERVER_MOUNTED_IN_RACK: unmount ${assemblyId} from ${mountedRack.id} before editing components`);
+        }
         const m = /^([a-z_]+)-(\d+)$/.exec(slotId);
         if (!m) throw new Error(`INVALID_SLOT_ID: ${slotId}`);
         const [, slotType, idxStr] = m;
@@ -1708,6 +1726,22 @@ export function createNativeTechRaceAdapter({
     });
   }
 
+  function claimPilotObjective() {
+    return runAtomic('contract_updated', () => {
+      const reward = claimPilotRackSignoff(ext, catalog);
+      return {
+        reward,
+        payload: {
+          objectiveId: reward.objectiveId,
+          claimKey: reward.claimKey,
+          rackId: reward.rackId,
+          credits: reward.credits,
+          message: `Pilot Rack Sign-Off completed (${reward.rackId})! +${reward.credits.toLocaleString('en-US')} cr.`
+        }
+      };
+    });
+  }
+
   // ===========================================================================
   // Campaign Persistence Hook & True mount/unmount Lifecycle
   // ===========================================================================
@@ -1799,6 +1833,7 @@ export function createNativeTechRaceAdapter({
     // Optional & campaign/progression methods
     acceptContract,
     claimContract: acceptContract,
+    claimPilotObjective,
     salvagePart,
     createServer,
     createRack,
@@ -1833,6 +1868,7 @@ export function createNativeTechRaceAdapter({
 }
 
 export {
+  PILOT_RACK_SIGNOFF,
   loadTechRaceFromCheckpoint,
   writeTechRaceToCheckpoint,
   preserveTechRaceOnSiteSave,

@@ -27,12 +27,68 @@ export const LAYERS=[
 export const SIZES={low:0,medium:512,high:1024,ultra:1024};
 const at=k=>LAYERS.findIndex(l=>l.key===k);
 
+// ---- windows. Glass is left to mirror the sky map; behind it is a room, drawn from where the eye's ray ends up inside it,
+// so it has depth and shifts as you walk past. Curtains or a blind hang at the glass. At night (uSurf.z) some rooms have a lamp on.
+// uv runs 0 to 1 across the opening, size is the opening in metres, id picks the room's furnishing.
+const COMMON="#include <common>"; // three declares the eye-space position before this line, so the window code goes after it
+const WIN_V=`
+#ifdef SURFACES
+varying vec2 vWin;varying vec2 vWsz;varying float vWid;
+#endif
+`;
+const winF=withSurf=>`
+#ifdef SURFACES
+${withSurf?"uniform vec4 uSurf;":""}varying vec2 vWin;varying vec2 vWsz;varying float vWid;
+float wh(float n){return fract(sin(n*91.345+7.13)*47453.5453);}
+vec3 surfWindow(vec2 uv,vec2 size,float id,vec3 nView,out vec3 f0){
+  mat3 toWorld=transpose(mat3(viewMatrix));size=max(size,vec2(.3));id=floor(id*4096.+.5)/4096.; // one value for the whole pane, whatever the rasteriser does to it
+  vec3 d=toWorld*normalize(-vViewPosition),n=normalize(toWorld*nView);
+  vec3 t=cross(vec3(0.,1.,0.),n);t=dot(t,t)>1e-4?normalize(t):vec3(1.,0.,0.);
+  vec3 r=vec3(dot(d,t),d.y,max(.04,-dot(d,n)));r.x=abs(r.x)<1e-4?1e-4:r.x;r.y=abs(r.y)<1e-4?1e-4:r.y; // the eye's ray in the room's own axes: across, up, inward
+  float night=uSurf.z,h1=wh(id),h2=wh(id+.37),h3=wh(id+.71);
+  // the room: 0.9 m of wall either side of the opening, the floor 0.95 m below the sill, the ceiling 0.45 m above the head, 3.4 m deep
+  vec3 p=vec3(uv*size,0.),lo=vec3(-.9,-.95,0.),hi=vec3(size.x+.9,size.y+.45,3.4),tt=(mix(lo,hi,step(0.,r))-p)/r;
+  float tm=min(tt.x,min(tt.y,tt.z));vec3 q=p+r*tm;
+  vec3 wall=mix(vec3(.6,.53,.43),vec3(.42,.5,.52),step(.5,h2))*(.75+.5*h3),c;
+  if(tt.z<=tm+1e-5){c=wall;float cx=mix(lo.x,hi.x,.25+.5*h3); // the back wall, with a door or a picture on it
+    if(h1>.5){if(abs(q.x-cx)<.43&&q.y<lo.y+2.05)c=vec3(.2,.13,.08)*(abs(q.x-cx)<.38&&q.y<lo.y+2.?1.:.55);}
+    else{vec2 fr=abs(q.xy-vec2(cx,lo.y+1.6))-vec2(.4,.28);float fm=max(fr.x,fr.y);if(fm<0.)c=fm>-.045?vec3(.14,.1,.07):mix(vec3(.2,.32,.42),vec3(.55,.5,.38),step(.5,h3));}}
+  else if(tt.y<=tm+1e-5)c=r.y>0.?vec3(.82,.8,.74):vec3(.27,.18,.11)*(.82+.18*step(.5,fract(q.x*2.8))); // ceiling, or floorboards
+  else c=wall*.8;
+  vec3 dl=q-vec3(size.x*.5,hi.y-.3,1.7),lamp=mix(vec3(1.,.7,.4),vec3(.95,.85,.7),h2)*(2.6/(1.+.45*dot(dl,dl)));
+  float lit=step(.45,h1)*night,dayIn=exp(-q.z*.5)*(.4+.6*smoothstep(lo.y,hi.y,q.y+q.z*.35));
+  vec3 room=c*(vec3(.5,.56,.66)*dayIn*.42*(1.-night)+lamp*lit+vec3(.006,.009,.018)*night);
+  float cw=.08+.2*h2,pair=step(.28,h3)*(1.-smoothstep(cw-.015,cw,min(uv.x,1.-uv.x))),blind=step(h3,.28)*step(.82-.45*h1,uv.y);
+  vec3 cloth=mix(vec3(.74,.7,.62),mix(vec3(.5,.27,.24),vec3(.3,.38,.44),step(.5,h2)),step(.72,h1))*(.8+.2*sin(uv.x*size.x*42.));
+  vec3 dress=mix(cloth,vec3(.7,.68,.62)*(.72+.28*step(.35,fract(uv.y*size.y*22.))),blind);
+  room=mix(room,dress*(vec3(.75,.8,.9)*.5*(1.-night)+vec3(1.,.72,.42)*1.1*lit+vec3(.008,.011,.02)*night),max(pair,blind));
+  // what the glass mirrors: the sky above a rough line of roofs across the street, much less below it
+  vec3 rf=reflect(d,n);float line=.07+.17*wh(floor(atan(rf.x,rf.z)*4.+id*3.));
+  f0=vec3(.16,.18,.2)*mix(.28,1.,smoothstep(line-.03,line+.03,rf.y));
+  return room*(1.-(.06+.94*pow(1.-max(0.,-dot(d,n)),5.)));}
+#endif
+`;
+// The town's fittings (casings, panes, shopfronts) share one shader in the game; surface 1 is glazing and surface 5 a pane with drawn rails.
+export const FITTING_ANCHORS={vertex:"surface=part;",emissive:"#include <emissivemap_fragment>",pars:"varying float surface;"};
+export function patchFitting(vertex,fragment){
+  const A=FITTING_ANCHORS;if(!vertex.includes(A.vertex)||[A.emissive,A.pars,COMMON].some(a=>!fragment.includes(a)))return null;
+  return{vertex:WIN_V+vertex.replace(A.vertex,A.vertex+`
+#ifdef SURFACES
+vWin=position.xy+.5;vWsz=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));vWid=fract(dot(floor(instanceMatrix[3].xyz*4.),vec3(.1271,.3117,.2543)));
+#endif
+`),fragment:fragment.replace(COMMON,COMMON+winF(true)).replace(A.emissive,A.emissive+`
+#ifdef SURFACES
+{float glz=0.;if(surface>.5&&surface<1.5)glz=1.;else if(surface>4.5){vec2 pn=abs(vMapUv-.5);glz=smoothstep(.012,.036,min(min(pn.x,pn.y),.5-max(pn.x,pn.y)));}
+ if(glz>.001){vec3 f0;vec3 room=surfWindow(vWin,vWsz,vWid,nonPerturbedNormal,f0);diffuseColor.rgb=mix(diffuseColor.rgb,f0,glz);roughnessFactor=mix(roughnessFactor,.05,glz);metalnessFactor=mix(metalnessFactor,1.,glz);normal=normalize(mix(normal,nonPerturbedNormal,glz));totalEmissiveRadiance+=room*glz;}}
+#endif
+`)}}
+
 // ---- the chunk material (walls, roofs, rubble). Kinds are the game's K table: plain 0, brick 1, siding 2, shingle 3, glass 4, ribs 5, concrete 6, rack 7.
 const PARS_V=`
 #ifdef SURFACES
 varying vec3 vTl;varying vec3 vBl;varying vec3 vT3;varying vec3 vB3;varying vec3 vO;
 #endif
-`;
+`+WIN_V;
 // Which way a layer runs on each face. Walls: across and up. Tops: along x and z. Roof slopes carry their fall line in the kind
 // (3.0 up the chunk's +x, 3.1 -x, 3.2 +z, 3.3 -z), so courses run along the ridge and lap downhill on both sides of it.
 const MAIN_V=`
@@ -45,7 +101,8 @@ const MAIN_V=`
  #else
  mat3 m3=mat3(modelViewMatrix);
  #endif
- vT3=normalize(m3*tl);vB3=normalize(m3*bl);}
+ vT3=normalize(m3*tl);vB3=normalize(m3*bl);
+ vec3 wt=cross(vec3(0.,1.,0.),normal);vWin=vec2(.5+dot(position,wt),position.y+.5);vWsz=vec2(abs(dot(aSize.xyz,wt)),aSize.y);vWid=fract(dot(floor(aOrig*4.),vec3(.1271,.3117,.2543)));}
 #endif
 `;
 const parsF=n=>`
@@ -65,9 +122,7 @@ const colorF=L=>`
   diffuseColor.rgb=mix(sc.rgb,own*rel,tint)*(.91+.18*ns(q*.31+vec2(3.1,7.7)));
   if(sk<.5)diffuseColor.rgb*=mix(.78,1.,smoothstep(0.,.05,e));else if(sk>5.5)diffuseColor.rgb*=mix(.76,1.,smoothstep(0.,.03,e));
   surfN=sn.xy*2.-1.;surfR=sn.z;surfM=si.w;}
- else if(sk<4.5){ // glass: a dark room behind a reflection of the sky, stronger at a glancing angle
-  float gf=pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.);
-  diffuseColor.rgb=e>.09?vec3(.5,.58,.64)*mix(.2,1.,gf):vec3(.03,.034,.038);surfGlass=e>.09?1.:0.;}
+ else if(sk<4.5){diffuseColor.rgb=vec3(.03,.034,.038);surfGlass=e>.09?1.:0.;} // glass in a dark frame; the pane itself is drawn once the normal is known
  else{float row=floor(q.y/.16);float f=fract(q.y/.16);diffuseColor.rgb*=mix(.4,1.,step(.12,f));vec2 c=vec2(floor(q.x/.09),row);
   led=step(.72,h2(c))*step(.4,f)*step(f,.7)*step(fract(q.x/.09),.55)*step(.35,h2(c+floor(uT*(2.+3.*h2(c)))));}
 }
@@ -82,6 +137,11 @@ const METAL_F=`
 if(surfR>=0.)metalnessFactor=surfM;if(surfGlass>.5)metalnessFactor=1.;
 #endif
 `;
+const GLASS_F=`
+#ifdef SURFACES
+if(surfGlass>.5){vec3 f0;vec3 room=surfWindow(vWin,vWsz,vWid,nonPerturbedNormal,f0);diffuseColor.rgb=f0;roughnessFactor=.05;metalnessFactor=1.;normal=nonPerturbedNormal;totalEmissiveRadiance+=room;}
+#endif
+`;
 const NORMAL_F=`
 #ifdef SURFACES
 if(surfR>=0.){vec2 sxy=surfN*uSurf.x;normal=normalize(vT3*sxy.x+vB3*sxy.y+normal*sqrt(max(.05,1.-dot(sxy,sxy))));}
@@ -94,13 +154,13 @@ export const CHUNK_ANCHORS={
   after:"float raw=smoothstep(.985,.9,max(an.x,max(an.y,an.z)));",
   rough:"if(vK>3.5&&vK<4.5&&e>.09){roughnessFactor=.24;}if(vK>4.5&&vK<5.5){roughnessFactor=.5;}",
   metal:"if(vK>4.5&&vK<5.5)metalnessFactor=.35;",
-  normal:"#include <normal_fragment_maps>"};
+  normal:"#include <normal_fragment_maps>",emissive:"#include <emissivemap_fragment>"};
 export function patchChunk(vertex,fragment,layers=LAYERS){
   const A=CHUNK_ANCHORS,L=Object.fromEntries(["plaster","brick","concrete","siding","slate","metal"].map(k=>[k,layers.findIndex(l=>l.key===k)]));
-  if(Object.values(L).some(i=>i<0)||!vertex.includes(A.vertex)||[A.formulas,A.after,A.rough,A.metal,A.normal].some(a=>!fragment.includes(a)))return null;
+  if(Object.values(L).some(i=>i<0)||!vertex.includes(A.vertex)||[A.formulas,A.after,A.rough,A.metal,A.normal,A.emissive,COMMON].some(a=>!fragment.includes(a)))return null;
   return{vertex:PARS_V+vertex.replace(A.vertex,A.vertex+MAIN_V),
     fragment:parsF(layers.length)+fragment.replace(A.formulas,"#ifdef SURFACES\n"+colorF(L)+"#else\n"+A.formulas).replace(A.after,"\n#endif\n"+A.after)
-      .replace(A.rough,A.rough+ROUGH_F).replace(A.metal,A.metal+METAL_F).replace(A.normal,A.normal+NORMAL_F)}}
+      .replace(A.rough,A.rough+ROUGH_F).replace(A.metal,A.metal+METAL_F).replace(A.normal,A.normal+NORMAL_F).replace(A.emissive,A.emissive+GLASS_F).replace(COMMON,COMMON+winF(false))}}
 // ---- the ground. The game paints pictures of the ground: lawn, asphalt, sidewalks, curbs, markings, joints, stains.
 // With surfaces on, a picture is painted in flat colours and read here as a plan: what it shows as lawn takes the grass layers,
 // asphalt the asphalt layer, everything pale the concrete layer, and paint stays paint, worn by the road under it. The plan is also
@@ -195,10 +255,13 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
   // The same, for a ground material: span is the metres its picture covers, px the picture's pixels per metre.
   function ground(shader,span=200,px=20.48){const p=patchGround(shader.vertexShader,shader.fragmentShader);if(!p){warn("Surfaces: a ground shader has changed, keeping the painted ground");return false}
     shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;Object.assign(shader.uniforms,uniforms,{uPlan:{value:new THREE.Vector3(span,Math.max(0,Math.log2(.3*px)),span*px)}});state.patched++;return true}
+  // The same, for the town's fittings: their glazing and panes become windows.
+  function fitting(shader){const p=patchFitting(shader.vertexShader,shader.fragmentShader);if(!p){warn("Surfaces: the fittings shader has changed, keeping the painted panes");return false}
+    shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;shader.uniforms.uSurf=uniforms.uSurf;state.patched++;return true}
   function attach(...list){for(const m of list)mats.add(m);if(state.ready)flag(true)}
   function mood(wet=0,night=0){uniforms.uSurf.value.y=wet;uniforms.uSurf.value.z=night}
   const info=()=>({version:SURF_VERSION,layers:n,size:state.size,ready:state.ready,failed:state.failed,patched:state.patched,downloadMB:+(state.bytes/1048576).toFixed(2),loadMs:state.ms,
     textureMB:state.ready?+(2*n*state.size*state.size*4*4/3/1048576).toFixed(1):0,wet:uniforms.uSurf.value.y,night:uniforms.uSurf.value.z});
   gfx?.onChange?.(()=>{load()});
-  return{uniforms,load,chunk,ground,attach,mood,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
+  return{uniforms,load,chunk,ground,fitting,attach,mood,info,layer:at,get on(){return shown},onChange:f=>{watchers.add(f);if(shown)f(true);return()=>watchers.delete(f)}};
 }

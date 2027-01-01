@@ -1332,6 +1332,7 @@ function townSkin(kit){
       `)
       .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nif(surface>.5&&surface<1.5)roughnessFactor=.16;")
       .replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\nif(surface>.5&&surface<1.5)metalnessFactor=.44;");
+    surf.fitting(shader);
   };
   function addShape(name,g,kind=2){
     const n=g.attributes.position.count;
@@ -1345,6 +1346,7 @@ function townSkin(kit){
     // Beside a door there is no room for shutters, so keep the frame alone.
     if(/^Plain/.test(name)){g=f.g.clone();const at=f.g.index.array,x=f.g.attributes.position,keep=[];for(let i=0;i<at.length;i+=3)if([0,1,2].every(q=>{const n=at[i+q],w=Math.abs(x.getX(n));return w<.3||w<.36&&Math.abs(x.getY(n))>.4}))keep.push(at[i],at[i+1],at[i+2]);g.setIndex(keep)}
     addShape(name,g,0)}
+  surf.attach(finish,...Object.values(skins));
   // Profile in depth / height, extruded along the span. Local +Z faces the street.
   function profile(name,outline){
     const shape=new THREE.Shape(outline.map(([z,y])=>new THREE.Vector2(-z,y)));

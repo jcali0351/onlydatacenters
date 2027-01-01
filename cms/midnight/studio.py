@@ -258,6 +258,12 @@ for path in sorted((ramp/"rehearsal").rglob("*")):
 page("rampage.html",re.sub(r'<meta name="claude:search"[^>]*>\s*',"",read(ramp/"rampage.html")),
     "Drive a bulldozer through a fully destructible town or defend a data center in a first-person action game.")
 
+# Standalone opt-in inspection. Keep test tooling and source manifests private.
+for asset in ("main.js","config.js","controls.js","fixedLoop.js","hallLayout.js","physicsFallback.js",
+              "physicsLoader.js","physicsRapier.js","sceneBuilder.js","rapier-0.19.3.mjs","NOTICE.txt","walk.css"):
+    put("inspection/"+asset,(ramp/"inspection"/asset).read_bytes())
+put("inspection.html",read(ramp/"inspection"/"index.html"))
+
 class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
         for k,v in attrs:

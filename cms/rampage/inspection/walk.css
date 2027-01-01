@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#07111f;color:white;font:15px system-ui;overscroll-behavior:none;overflow:hidden}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+header,footer{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px 3vw;background:linear-gradient(#05111ef7,transparent);pointer-events:none}
+header div{text-align:center;position:absolute;left:50%;transform:translateX(-50%)}h1{font-size:24px;margin:1px 0}small{letter-spacing:.17em;font:bold 11px system-ui;color:#8eeaff}
+a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;pointer-events:auto;background:#081726ed;color:#eefaff;border:1px solid #6d99ae;border-radius:9px;font:600 14px system-ui;text-decoration:none;cursor:pointer}
+:is(button,a):focus-visible{outline:3px solid #ffca60;outline-offset:3px}button[aria-pressed=true],button:hover,a:hover{background:#62e3ff;color:#04111b}
+#hud-backend{font-size:13px;font-weight:bold;background:#061622e6;padding:9px 13px;border-radius:18px;color:#8af1d4}
+#fallback-banner{position:fixed;top:95px;left:50%;transform:translateX(-50%);font-size:13px;color:#ffcf78;background:#081726ed;padding:10px;width:max-content;max-width:95vw}
+footer{inset:auto 0 0;flex-direction:column;gap:12px;background:linear-gradient(transparent,#030e19f7);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.guide{font-size:13px;display:flex;gap:25px;text-shadow:0 1px 3px black}#hud-pos{font:13px monospace;color:#a7eaff}nav{display:flex;gap:6px}
+.pad{display:none;position:fixed;bottom:100px;width:110px;height:110px;border:1px solid #a1defd;border-radius:50%;background:#07162599;touch-action:none;user-select:none;text-align:center;font-size:13px}
+.pad span{position:absolute;top:-24px;left:0;right:0;text-shadow:0 1px 4px black}#touch-move-pad{left:6vw}#touch-look-pad{right:6vw}i{position:absolute;inset:34%;background:#72e7ff;border-radius:50%}
+@media(pointer:coarse){.pad{display:block}.guide{display:none}}
+@media(max-width:620px){header{padding:12px 8px}a,button{font-size:12px;padding:0 6px}small,.guide{display:none}h1{font-size:14px}#hud-backend{font-size:11px;padding:8px 5px}nav{width:100%;gap:3px}button{flex:1;padding:0 2px}#fallback-banner{top:66px}}
+@media(max-height:480px){header{padding:6px 10px}.pad{bottom:72px;width:84px;height:84px}footer{padding-bottom:7px}.guide{display:none}#fallback-banner{top:54px}}

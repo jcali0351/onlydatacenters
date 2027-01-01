@@ -1,12 +1,13 @@
 // node kit-rows.test.mjs : rows of populated racks, checked without a browser or a graphics card.
 // A rack is filled with the kit's real parts by the kit's own snap anchors. Its three drawn versions are then held against it
 // with rays: the near version must show exactly what the real parts show from outside, the others must never let the eye through,
-// and each must stay inside its triangle budget. Last, a room of 88 racks is walked to see what is drawn from where.
+// and each must stay inside its triangle budget. Last, a room of 88 racks is walked to see what is drawn from where, by
+// distance alone and then with a camera, when only the racks in its view compete for detail.
 import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {fileURLToPath} from "node:url";
 import * as THREE from "../../../vendor/three.module.min.js";
 import {factory} from "../../cast/loader.js";
 import {KIT,MM,partOf,anchors} from "../../cast/kit.js";
-import {ROWS_VERSION,BUDGET,files,populate,versions,createRows} from "../../cast/kit-rows.js";
+import {ROWS_VERSION,BUDGET,files,populate,versions,stages,createRows} from "../../cast/kit-rows.js";
 let n=0;const ok=t=>{n++;console.log("ok",t)};
 const here=p=>fileURLToPath(new URL(p,import.meta.url)),{GLTFLoader}=factory(THREE),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const lib={};for(const[k,p]of Object.entries(KIT.parts)){const b=readFileSync(here("../../cast/"+p.file));lib[k]=(await new Promise((res,rej)=>new GLTFLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),"",res,rej))).scene}
@@ -36,9 +37,17 @@ const v=versions(THREE,full),T=v.triangles,box=new THREE.Box3().setFromObject(fu
   for(const g of[v.near.front,v.near.rear,v.mid.front,v.mid.rear,v.far]){const b=g.boundingBox;assert(b.min.x>=box.min.x-.002&&b.min.y>=box.min.y-.002&&b.min.z>=box.min.z-.002&&b.max.x<=box.max.x+.002&&b.max.y<=box.max.y+.002&&b.max.z<=box.max.z+.002,"a version stays inside the rack it stands for");
     assert.equal(g.attributes.position.count,g.userData.triangles*3);assert.equal(g.attributes.color.itemSize,3);const N=g.attributes.normal;for(let i=0;i<N.count;i+=97)assert(Math.abs(Math.hypot(N.getX(i),N.getY(i),N.getZ(i))-1)<1e-3);
     assert.equal(g.groups.reduce((a,q)=>a+q.count,0),g.attributes.position.count,"every triangle belongs to one of the two materials");assert(g.groups.length<=2&&g.groups.every(q=>q.materialIndex<2))}
+  // the status lights are in the mid version too, every one of them: strongly coloured faces that look straight out of an end
+  const lamps=(g,side)=>{const C=g.attributes.color.array,N=g.attributes.normal.array;let k=0;for(let t=0;t<C.length;t+=9){const c=[0,1,2].map(q=>(C[t+q]+C[t+3+q]+C[t+6+q])/3);if(Math.max(...c)-Math.min(...c)>.2&&(N[t+2]+N[t+5]+N[t+8])*side>2.7)k++}return k};
+  const L={front:[lamps(v.near.front,1),lamps(v.mid.front,1)],rear:[lamps(v.near.rear,-1),lamps(v.mid.rear,-1)]};assert(L.front[0]>=200,"lights on the front: "+L.front[0]);assert.equal(L.front[1],L.front[0]);assert.equal(L.rear[1],L.rear[0]);
   assert.equal(v.materials.matte.name,"kit_matte");assert.equal(v.materials.metal.name,"kit_metal");assert(v.materials.matte.vertexColors&&v.materials.metal.vertexColors);
   assert(v.box.min.distanceTo(box.min)<.002&&v.box.max.distanceTo(box.max)<.002);
   assert.throws(()=>versions(THREE,populate(THREE,ORV3,{chassis:0})),/nothing to draw/);
+  // the same work in stages, for a game that lets a frame through between them: same versions, to the last number
+  {const work=stages(THREE,full),names=[];let s,t=performance.now(),longest=0;for(;;){s=work.next();const now=performance.now();longest=Math.max(longest,now-t);t=now;if(s.done)break;assert.equal(typeof s.value,"string");names.push(s.value)}
+    const w=s.value;assert(names.length>=8,"the work comes in "+(names.length+1)+" slices");assert.deepEqual(w.triangles,T);assert.deepEqual(w.gear,v.gear);
+    for(const[a,b]of[[w.near.front,v.near.front],[w.near.rear,v.near.rear],[w.mid.front,v.mid.front],[w.mid.rear,v.mid.rear],[w.far,v.far]])for(const k of["position","normal","color"]){const A=a.attributes[k].array,B=b.attributes[k].array;assert.equal(A.length,B.length);for(let q=0;q<A.length;q++)if(A[q]!==B[q])assert.fail(k+" differs at "+q)}
+    if(process.env.ROWS_NUMBERS)console.log("stages",names.join(", "),"longest",longest.toFixed(1),"ms")}
   ok("three versions of one rack: near "+T.near.join(" + ")+" triangles (front half + rear half), mid "+T.mid.join(" + ")+", far "+T.far+", against "+T.full+" for the real parts; each stays inside the rack and uses the kit's two materials")}
 
 // ---- held against the real parts with rays from outside
@@ -74,7 +83,7 @@ const ROOM={x:-30,z:-67.4,y:.05},spots=[];for(let b=0;b<11;b++)for(const[d,turn]
 const rows=createRows(THREE,v,{count:spots.length,tier:"high"});spots.forEach((p,i)=>rows.place(i,...p));
 const eye=(x,d)=>V(ROOM.x+x,1.7,ROOM.z+d),HALF=v.near.front.userData.triangles,sum=i=>i.near+i.mid+i.far+i.special;
 {assert.equal(spots.length,88);assert.equal(rows.group.children.length,6,"five instanced meshes for the whole room, and one that only casts its shadows");
-  for(const m of rows.group.children){assert(m.isInstancedMesh);assert.equal(m.receiveShadow,true);const shade=m.name==="kit_rows_shade";assert.equal(m.castShadow,shade);if(shade){assert.equal(m.material.colorWrite,false);assert.equal(m.material.depthWrite,false);assert.equal(m.renderOrder,1);
+  for(const m of rows.group.children){assert(m.isInstancedMesh);assert.equal(m.receiveShadow,true);const shade=m.name==="kit_rows_shade";assert.equal(m.castShadow,shade);if(shade){assert.equal(m.material.colorWrite,false);assert.equal(m.material.depthWrite,false);assert.equal(m.material.side,THREE.FrontSide,"closed boxes: one side is enough");assert.equal(m.renderOrder,1);
       const b=m.geometry.boundingBox||(m.geometry.computeBoundingBox(),m.geometry.boundingBox);assert(b.min.x>v.box.min.x&&b.max.x<v.box.max.x&&b.min.z>v.box.min.z&&b.max.z<v.gear.front-v.slab&&b.max.y<v.box.max.y&&b.min.y>v.box.min.y-1e-6,"the shadow boxes lie inside the rack, behind its front");assert.equal(m.geometry.attributes.position.count,48*3);
       // nothing of them stands behind the gear's rear faces, where it would shade them: only the thin side and top panels reach back
       const P=m.geometry.attributes.position;for(let k=0;k<P.count;k++)if(P.getZ(k)<v.gear.rear+v.slab)assert(Math.abs(P.getX(k))>v.box.max.x-.035||P.getY(k)>v.box.max.y-.045,"only panels behind the gear")}else assert.equal(m.material.length||1,m.name==="kit_rows_far"?1:2)}
@@ -96,11 +105,40 @@ const eye=(x,d)=>V(ROOM.x+x,1.7,ROOM.z+d),HALF=v.near.front.userData.triangles,s
 {const walk=[];for(let x=-16;x<=16;x+=.5)for(const d of[4.5,3,1.5,0,-.6,-3.15,-5.45])walk.push(eye(x,d));for(let d=12;d<=60;d+=4)walk.push(eye(0,d));
   const worst={};let draws=0;for(const tier of["medium","high","ultra"]){rows.setTier(tier);let most=0,at=null,calls=0;for(const e of walk){rows.update(e);const i=rows.info();assert.equal(sum(i),88);assert(i.near<=BUDGET[tier].near[1]&&i.mid<=BUDGET[tier].mid[1]);if(i.triangles>most){most=i.triangles;at=e}calls=Math.max(calls,i.draws);assert(i.meshes<=6)}
     worst[tier]=most;draws=Math.max(draws,calls);assert(calls<=10,"draws "+calls);assert(most<=BUDGET[tier].near[1]*Math.max(...T.near)+BUDGET[tier].mid[1]*Math.max(...T.mid)+88*T.far,"never more than the tier's racks at their heavier half")}
-  assert(worst.medium<=130000,"medium "+worst.medium);assert(worst.high<=260000,"high "+worst.high);assert(worst.ultra<=380000,"ultra "+worst.ultra);assert(worst.medium<worst.high&&worst.high<worst.ultra);
-  assert(worst.ultra<88*T.full/8,"a room drawn in rows is under an eighth of the same room in real parts");
+  assert(worst.medium<=156000,"medium "+worst.medium);assert(worst.high<=305000,"high "+worst.high);assert(worst.ultra<=470000,"ultra "+worst.ultra);assert(worst.medium<worst.high&&worst.high<worst.ultra);
+  assert(worst.ultra<88*T.full/6,"a room drawn in rows is under a sixth of the same room in real parts, at its most");assert(worst.high<88*T.full/10);
   rows.setTier("low");for(const e of walk){rows.update(e);const i=rows.info();assert.equal(i.near,0);assert(i.mid<=8)}
   rows.setTier("high");
   ok("the most a walk through the room draws: "+worst.medium+" triangles on Medium, "+worst.high+" on High, "+worst.ultra+" on Ultra, in at most "+draws+" draws (one of them the shadow boxes, which put nothing in the picture); the same room in real parts is "+88*T.full+" triangles in "+88*pieces(full)+" draws")}
+
+// ---- with the camera: only the racks it can see compete for detail
+{const cam=(e,yaw,fov=62)=>{const c=new THREE.PerspectiveCamera(fov,16/9,.05,1000);c.position.copy(e);c.rotation.set(0,yaw,0,"YXZ");c.updateMatrixWorld(true);return c},look=(e,yaw,fov)=>{rows.update(e,cam(e,yaw,fov));return rows.info()};
+  const IN=0,ALONG=-Math.PI/2,BACK=Math.PI/2,AWAY=Math.PI,at=L=>spots.map((p,k)=>k).filter(k=>rows.level(k)===L),levels=()=>spots.map((p,k)=>rows.level(k)).join(""),CAP=BUDGET.high.near[1];rows.setTier("high");
+  // in the aisle, looking along it: every rack in detail is ahead of the eye, as many on one side as on the other
+  const A=eye(0,-3.15);let i=look(A,ALONG);assert.equal(sum(i),88);assert.equal(i.near,CAP);assert(i.unseen>=40,"half the room is behind the eye: "+i.unseen);
+  for(const k of at(0)){assert(spots[k][0]>A.x,"a near rack is ahead of the eye");assert(rows.seen(k))}for(const k of at(1))assert(spots[k][0]>A.x);
+  assert.equal(at(0).filter(k=>spots[k][3]===0).length,CAP/2,"the same on both sides of the aisle");assert.equal(i.instances.nearF,0);
+  const ahead=Math.max(...at(0).map(k=>spots[k][0]-A.x));
+  // by distance alone the same eight are spent in both directions, so detail reaches half as far
+  rows.update(A);const blind=Math.max(...at(0).map(k=>Math.abs(spots[k][0]-A.x)));assert(ahead>=blind*1.8,"detail reaches "+ahead.toFixed(1)+" m ahead with the camera, "+blind.toFixed(1)+" m without");
+  // turned round, the detail is on the other side at once; aiming down a sight (a narrow view) keeps it all inside the sight
+  i=look(A,BACK);assert.equal(i.near,CAP);for(const k of at(0))assert(spots[k][0]<A.x);
+  i=look(eye(0,3),IN,20);assert(i.near>0);for(const k of[...at(0),...at(1)])assert(Math.abs(spots[k][0]-ROOM.x)<4,"inside the sight");const narrow=i.unseen;
+  // from the door, looking in: fronts only, and the racks off to the sides are out of the reckoning
+  i=look(eye(0,3),IN);assert(i.near>=8&&i.near<=CAP,"every rack within reach is in detail, and the tier's limit is not what stops it: "+i.near);assert.equal(i.instances.nearR,0);for(const k of at(0))assert(Math.hypot(spots[k][0]-ROOM.x,spots[k][2]-ROOM.z-3)<BUDGET.high.near[0]);assert(i.unseen>20&&i.unseen<narrow,"racks off to the sides: "+i.unseen);assert.equal(sum(i),88);
+  // looking away from the room, nothing competes: the whole room wears the far version
+  i=look(eye(0,3),AWAY);assert.equal(i.near+i.mid,0);assert.equal(i.far,88);assert.equal(i.unseen,88);assert.equal(i.triangles,88*T.far);
+  // nothing is sent to the card again while the choice stays the same
+  assert.equal(rows.update(eye(0,3),cam(eye(0,3),AWAY)),false);assert.equal(rows.update(eye(0,3.1),cam(eye(0,3.1),AWAY+.01)),false,"a step and a small turn that change nothing");assert.equal(rows.update(eye(0,3),cam(eye(0,3),IN)),true);
+  // a trembling aim does not make racks change version: a rack stays in the reckoning until it is well out of view
+  let flips=0;for(let deg=-180;deg<180;deg+=3){const y=deg*Math.PI/180,D=Math.PI/180;for(const e of[A,eye(-9,1.5),eye(12,-.6)]){look(e,y+D);look(e,y-D);let was=levels();
+      for(let s=0;s<6;s++){look(e,y+(s%2?D:-D));const now=levels();if(now!==was)flips++;was=now}}}
+  assert.equal(flips,0,"a degree either way changes no rack's version, anywhere in the room");
+  // and the cost of a walk is bounded the same way, whichever way the player looks
+  let most=0;for(let x=-16;x<=16;x+=1)for(const d of[3,0,-3.15,-5.45])for(let yaw=0;yaw<6.28;yaw+=.785){const e=eye(x,d);i=look(e,yaw);assert.equal(sum(i),88);assert(i.near<=CAP&&i.mid<=BUDGET.high.mid[1]);most=Math.max(most,i.triangles);
+      for(let k=0;k<88;k++)if(rows.level(k)<2)assert(rows.seen(k),"detail only where the camera sees")}
+  assert(most<=305000,"most triangles "+most);rows.update(A);
+  ok("with the camera, the racks it cannot see wear the far version: in the aisle the "+CAP+" in detail are all ahead, "+CAP/2+" a side, reaching "+ahead.toFixed(1)+" m against "+blind.toFixed(1)+" m by distance alone; looking away the room is "+88*T.far+" triangles; a trembling aim changes nothing; the most a walk draws is "+most+" triangles")}
 
 // ---- a rack keeps its version a little past the line, racks can be hidden, and far away nothing is drawn
 {const k=spots.findIndex(p=>p[3]===0&&Math.abs(p[0]-ROOM.x)<.01),[px,,pz]=spots[k],D=BUDGET.high.mid[0],out=d=>V(px,1.7,pz+d);let flips=0,was=null;

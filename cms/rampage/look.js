@@ -1,4 +1,4 @@
-// GAME-023C · the look of Total Demolition: light, air, glow and the quality tiers that pay for them.
+// GAME-023C Â· the look of Total Demolition: light, air, glow and the quality tiers that pay for them.
 // Owner: Fable (visual direction). Looks only: nothing here is read by movement, aiming, damage, scoring or saves.
 //
 // What it does
@@ -292,13 +292,30 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
         u.uPlume.value=tex;
       },undefined,()=>{}); // Keep the procedural fallback on failure.
     }
+    // Explosion02HD_5x5.tga by the same creator (CC0), trimmed and
+    // downsampled per cell to 160px. One shared decode, no new particle pool.
+    let loading=false,scan=0;
+    function loadBillow(){
+      if(stopped||tier==="low"||reduced.matches){loading=false;return}
+      new THREE.TextureLoader().load("./cast/billow25.webp",tex=>{
+        if(stopped){tex.dispose();return}
+        tex.generateMipmaps=false;
+        tex.magFilter=tex.minFilter=THREE.LinearFilter;
+        tex.premultiplyAlpha=true;
+        u.uBillow.value=tex;
+      },undefined,()=>{});
+    }
     mat.onBeforeRender=(_renderer,_scene,_camera,geometry)=>{
       const enabled=tier!=="low"&&!reduced.matches;
       if(enabled&&!pending&&frame<16&&document.body.dataset.ready==="1"){
         pending=true;idle(tile);
       }
-      if(enabled&&!requested&&geometry?.attributes.aS){
-        const a=geometry.attributes.aS,n=Math.min(geometry.drawRange.count,a.count,128);
+      if(enabled&&!loading&&document.getElementById("menu")?.hidden){
+        loading=true;idle(loadBillow);
+      }
+      u.uFx.value=enabled&&u.uBillow.value?Math.min(1,u.uFx.value+.06):0;
+      if(enabled&&!requested&&geometry?.attributes.aS&&(scan++%5===0)){
+        const a=geometry.attributes.aS,n=Math.min(geometry.drawRange.count,a.count);
         for(let i=0;i<n;i++)if(a.getY(i)>1.5&&a.getX(i)>.35){
           requested=true;idle(loadPlume);break;
         }
@@ -306,18 +323,36 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
       u.uFilm.value=enabled&&u.uPlume.value?Math.min(1,u.uFilm.value+.08):0;
       u.uDetail.value=enabled&&frame===16?Math.min(1,u.uDetail.value+.025):0;
     };
-    mat.addEventListener("dispose",()=>{stopped=true;u.uCloud.value?.dispose();u.uPlume.value?.dispose()});
+    mat.addEventListener("dispose",()=>{stopped=true;u.uCloud.value?.dispose();u.uPlume.value?.dispose();u.uBillow.value?.dispose()});
   }
-  function particles(){const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uDetail:{value:0},uCloud:{value:null},uPlume:{value:null},uFilm:{value:0},h:{value:600},uSun:{value:state.sunDir}},
-    vertexShader:`attribute vec4 aC;attribute vec2 aS;attribute vec4 aX;attribute float aR;uniform float h;uniform vec3 uSun;
+  function particles(){const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uDetail:{value:0},uCloud:{value:null},uPlume:{value:null},uFilm:{value:0},uBillow:{value:null},uFx:{value:0},h:{value:600},uSun:{value:state.sunDir}},
+    vertexShader:`attribute vec4 aC;attribute vec2 aS;attribute vec4 aX;attribute float aR;uniform float h,uFx;uniform vec3 uSun;
       varying vec4 c;varying float g,age,seed,stretch,hot;varying vec2 sdir;varying vec3 sunV;
       void main(){c=aC;g=aS.y;age=aX.w;seed=aR;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;
         vec3 v=mat3(modelViewMatrix)*aX.xyz;float sp=length(v.xy);sdir=sp>.001?v.xy/sp:vec2(1.,0.);
         bool glow=g>.5&&g<1.5;stretch=glow?clamp(sp*.03/max(aS.x,.01),0.,2.5):0.;hot=glow?smoothstep(.6,.15,aS.x):0.;
-        sunV=normalize(mat3(viewMatrix)*uSun);gl_PointSize=min(aS.x*(1.+stretch)*h/max(.3,-m.z),420.);}`,
+        // Only neutral dust, broad glows, and existing mechanical sparks.
+        // Preserve all negative kinds and the ambient flame path.
+        float scale=1.;
+        if(uFx>0. && g>=0. && g<1.5 && aS.x>0.){
+          if(glow){
+            if(aS.x>.52 && seed<.29){g=4.;stretch=0.;scale=1.72+.64*seed;}
+            else if(aS.x<.14 && sp>.5){g=5.;scale=1.5+.48*seed;}
+          }else if(c.r>c.g*2. && c.g>.08 && aS.x>.38 && seed<.43){
+            g=4.;scale=1.65+seed;
+          }else if(c.r<=c.g*2. && aS.x>.48 && seed<.65){
+            g=3.;scale=1.12+.32*seed;
+          }
+        }
+        sunV=normalize(mat3(viewMatrix)*uSun);gl_PointSize=min(aS.x*scale*(1.+stretch)*h/max(.3,-m.z),420.);}`,
     fragmentShader:`varying vec4 c;varying float g,age,seed,stretch,hot;varying vec2 sdir;varying vec3 sunV;
       uniform sampler2D uCloud,uPlume;
-      uniform float uFilm;
+      uniform float uFilm,uFx;
+      uniform sampler2D uBillow;
+      vec4 sheet(float j,vec2 uv){
+        vec2 cell=vec2(mod(j,5.),4.-floor(j/5.));
+        return texture2D(uBillow,(cell+.008+.984*uv)*.2);
+      }
       vec4 plumeFrame(float j,vec2 uv){
         vec2 cell=vec2(mod(j,5.),4.-floor(j/5.));
         // Fractional cells (1024/5) require a guard on both edges.
@@ -334,6 +369,25 @@ export function createLook({THREE,renderer,scene,cam,sun,hemi,stageSun=null,touc
       }
       float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
       void main(){vec2 q=vec2(gl_PointCoord.x-.5,.5-gl_PointCoord.y);float d=length(q)*2.;
+        if(g>4.5){
+          vec2 t=vec2(dot(q,sdir),dot(q,vec2(-sdir.y,sdir.x)));
+          float core=1.-smoothstep(.02,.105,abs(t.y)*(1.+stretch));
+          float tail=smoothstep(-.48,.16,t.x)*(1.-smoothstep(.2,.37,t.x));
+          float halo=1.-smoothstep(.01,.48,d);
+          vec3 metal=mix(c.rgb,vec3(1.),.64*core);
+          gl_FragColor=vec4((metal*1.85*core*tail+c.rgb*halo*.32)*c.a,0.);return;
+        }
+        if(g>2.5){
+          bool warm=g>3.5;
+          float t=warm?mix(3.2+seed*3.,21.,age):mix(13.+seed*4.,23.98,age);
+          vec2 uv=vec2(seed>.32?-q.x:q.x,q.y)+.5;
+          vec4 ink=mix(sheet(floor(t),uv),sheet(floor(t)+1.,uv),fract(t));
+          float edge=1.-smoothstep(.80,1.,d);
+          float a=clamp(pow(max(0.,c.a),.75)*edge,0.,1.);
+          vec3 col=warm?ink.rgb*1.14:c.rgb*(ink.a*.62+ink.g*1.7);
+          float weight=warm?.94:1.52;
+          gl_FragColor=vec4(col*a*weight,min(1.,ink.a*a*weight));return;
+        }
         if(g>1.5){ // fire: the game's flame, with tongues that narrow upward and a core bright enough to glow
           float k=c.r*37.+c.g*91.;vec2 s=q*vec2(5.,-3.6)+vec2(k,c.a*5.);float n=n2(s)*.62+n2(s*2.3)*.38,e=clamp((1.-d)*1.5-(1.-n)*.95-max(0.,q.y)*.35,0.,1.);if(uDetail>0.){
             float m=curlField(q);

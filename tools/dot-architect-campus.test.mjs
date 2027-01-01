@@ -238,3 +238,48 @@ test('PR #12: stale-preview auto-cancel on manual design/scene change, zero-muta
     cleanup();
   }
 });
+
+test('PR #12: mounts #dca-toggle inline in .studio-head .files and #dca-panel inline in .panel before .body-panel', () => {
+  const cleanup = installMiniDom();
+  try {
+    const host = new MiniNode('div');
+    const studio = new MiniNode('div'); studio.className = 'studio';
+    const head = new MiniNode('div'); head.className = 'studio-head';
+    const files = new MiniNode('div'); files.className = 'files';
+    const panel = new MiniNode('div'); panel.className = 'panel';
+    const tabs = new MiniNode('div'); tabs.className = 'tabs';
+    const bodyPanel = new MiniNode('div'); bodyPanel.className = 'body-panel';
+    head.append(files);
+    panel.append(tabs, bodyPanel);
+    studio.append(head, panel);
+    host.append(studio);
+
+    host.querySelector = sel => {
+      if (sel === '.studio-head .files') return files;
+      if (sel === '.panel') return panel;
+      return null;
+    };
+    panel.querySelector = sel => (sel === '.body-panel' ? bodyPanel : null);
+    panel.insertBefore = (node, ref) => {
+      const idx = panel.children.indexOf(ref);
+      if (idx >= 0) panel.children.splice(idx, 0, node);
+      else panel.children.push(node);
+      return node;
+    };
+
+    const campus = createFakeCampus();
+    const api = mountCampusDotArchitect({ host, campus });
+    assert.ok(api);
+    assert.equal(files.children.some(c => c.id === 'dca-toggle'), true, '#dca-toggle must mount inside .studio-head .files');
+    const panelIdx = panel.children.findIndex(c => c.id === 'dca-panel');
+    const bodyIdx = panel.children.indexOf(bodyPanel);
+    assert.ok(panelIdx > 0 && panelIdx < bodyIdx, '#dca-panel must mount inline inside .panel before .body-panel');
+    assert.equal(panel.children[panelIdx].hidden, true);
+    api.open();
+    assert.equal(panel.children[panelIdx].hidden, false);
+    api.close();
+    assert.equal(panel.children[panelIdx].hidden, true);
+  } finally {
+    cleanup();
+  }
+});

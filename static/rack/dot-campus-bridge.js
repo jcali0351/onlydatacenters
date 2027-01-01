@@ -194,8 +194,10 @@ export function mountCampusDotArchitect({ host, campus }) {
     type: 'button',
     id: 'dca-toggle',
     class: 'dca-fab',
-    'aria-expanded': 'false'
-  }, '✦ Dot Architect (Hall 3D)');
+    'aria-expanded': 'false',
+    'aria-controls': 'dca-panel',
+    title: 'Open Dot Campus Architect inside the Campus Studio sidebar'
+  }, '✦ Dot Architect');
 
   const pill = el('span', { id: 'dca-pill', class: 'dca-pill' }, 'LOCAL DEMO');
   const closeBtn = el('button', { type: 'button', id: 'dca-close', class: 'dca-close', 'aria-label': 'Close Dot Architect' }, '×');
@@ -226,7 +228,22 @@ export function mountCampusDotArchitect({ host, campus }) {
     form
   );
 
-  host.append(toggleBtn, panel);
+  // Mount inline inside Campus Studio controls so neither Ask Dot nor the mobile bottom nav is obstructed.
+  const filesBar = typeof host.querySelector === 'function' ? host.querySelector('.studio-head .files') : null;
+  const sidePanel = typeof host.querySelector === 'function' ? host.querySelector('.panel') : null;
+  const bodyPanel = sidePanel && typeof sidePanel.querySelector === 'function' ? sidePanel.querySelector('.body-panel') : null;
+  if (filesBar) {
+    filesBar.append(toggleBtn);
+  } else {
+    host.append(toggleBtn);
+  }
+  if (sidePanel && bodyPanel && typeof sidePanel.insertBefore === 'function') {
+    sidePanel.insertBefore(panel, bodyPanel);
+  } else if (sidePanel) {
+    sidePanel.append(panel);
+  } else {
+    host.append(panel);
+  }
 
   function addMsg(role, text) {
     const node = el('div', { class: `dca-msg dca-${role}` }, text);
@@ -293,6 +310,13 @@ export function mountCampusDotArchitect({ host, campus }) {
     panel.hidden = !open;
     toggleBtn.setAttribute('aria-expanded', String(open));
     syncHistoryButtons();
+    if (open && typeof window !== 'undefined' && window.innerWidth <= 940 && typeof panel.scrollIntoView === 'function') {
+      try {
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } catch {
+        panel.scrollIntoView();
+      }
+    }
   }
 
   toggleBtn.addEventListener('click', () => setOpen(!open));

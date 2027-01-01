@@ -160,5 +160,1491 @@
       "section": "power",
       "caption": "Phase 1 figures from the December disclosures"
     }
+  },
+  {
+    "slug": "blog-uk-draft-national-policy-statement-data-centres",
+    "headline": "UK publishes a draft national policy statement for data centres",
+    "subtitle": "A 100 MW indicative threshold, five covenant tests, and a consultation open until 8 January 2027",
+    "seoTitle": "UK Draft National Policy Statement for Data Centres | ODC Matrix",
+    "deck": "On 28 October 2026 the Department for Business, Innovation, Science and Trade published a draft planning framework for data centres that seek consent as nationally significant infrastructure in England.",
+    "excerpt": "The draft statement sets the tests ministers would use for large data centre applications in England. It is a consultation draft, not a designated policy.",
+    "category": "Policy & community",
+    "tags": [
+      "United Kingdom",
+      "planning",
+      "NSIP",
+      "data centres"
+    ],
+    "eventDate": "2026-10-28",
+    "caption": "Whitehall in London, where the Secretary of State would decide nationally significant data centre applications under the proposed route. Photo: Tbmurray · CC BY 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/uk-draft-national-policy-statement-data-centres/fig-2.webp",
+        "Cover",
+        "Whitehall in London",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres",
+        "label": "GOV.UK · Draft National Policy Statement for Data Centres consultation, 28 October 2026",
+        "short": "GOV.UK consultation"
+      },
+      {
+        "url": "https://www.gov.uk/government/publications/draft-national-policy-statement-for-data-centres",
+        "label": "GOV.UK · Draft National Policy Statement for Data Centres",
+        "short": "GOV.UK publication"
+      },
+      {
+        "url": "https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf",
+        "label": "Department for Business, Innovation, Science and Trade · Draft NPS PDF, October 2026",
+        "short": "Draft NPS"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-united-kingdom.html",
+        "label": "ODC Matrix · Data centers in the United Kingdom",
+        "short": "UK catalog"
+      }
+    ],
+    "lead": [
+      "The UK government published a draft National Policy Statement for Data Centres on 28 October 2026 and opened a consultation that closes at 11:59pm on 8 January 2027 ([GOV.UK](https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres)).",
+      "The draft is the planning framework for development consent decisions on data centres that proceed under the Nationally Significant Infrastructure Project regime. It applies to England. GOV.UK says the statement may also be a material consideration for decisions in Scotland and Wales."
+    ],
+    "sections": [
+      {
+        "id": "threshold",
+        "title": "A 100 MW indicative threshold",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Data centres can already be directed into the NSIP regime under section 35 of the Planning Act 2008. The draft says projects that operate at least 100 MW of rated IT load capacity are likely to be considered of national significance and suitable for that direction. The 100 MW figure is an indicative minimum, not a hard cutoff ([draft NPS](https://assets.publishing.service.gov.uk/media/6ae37e6183b993d8d93eb7d4/draft-national-policy-statement-for-data-centres.pdf))."
+          },
+          {
+            "type": "p",
+            "text": "Rated IT load capacity means the maximum electrical power available for the IT equipment in the data centre. The draft says the Secretary of State would not normally expect requests below that threshold, except in exceptional circumstances."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/uk-draft-national-policy-statement-data-centres/fig-1.webp",
+            "alt": "Aerial view of Slough Trading Estate",
+            "caption": "The Slough Trading Estate in Berkshire, photographed in 2008. Photo: Sloughmani · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial_View_of_Slough_Trading_Estate.JPG)",
+            "width": 1152,
+            "height": 1014
+          }
+        ]
+      },
+      {
+        "id": "tests",
+        "title": "Five covenant tests, and no automatic consent",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The draft says its assessment criteria are aligned with the five tests in the government's Data Centre Covenant, published in October 2026. Strategic data centres seeking enhanced government action are required to meet those tests. The draft does not say that meeting the tests produces automatic consent."
+          },
+          {
+            "type": "p",
+            "text": "The statement also records figures the department uses to describe the sector: more than 220 data centres and around 2 GW of capacity; planning applications up more than 60% in 2025; and 73 GW across approximately 315 projects in the grid connection queue, as reported by Ofgem. The Compute Roadmap, cited in the draft, forecasts that the UK will need at least 6 GW of AI-capable data centre capacity by 2030. The draft also cites £19.4 billion of foreign direct investment capital expenditure since July 2024."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/uk-draft-national-policy-statement-data-centres/chart-uk-capacity-queue.webp",
+            "alt": "Chart comparing about 2 GW of current UK data centre capacity, a 6 GW 2030 target, and 73 GW in the grid queue",
+            "caption": "Figures cited in the draft NPS: about 2 GW of current capacity, at least 6 GW of AI-capable capacity sought by 2030, and 73 GW across about 315 projects in the connection queue. Chart: ODC Matrix · Source: draft NPS, October 2026",
+            "width": 1400,
+            "height": 856
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "Still a draft",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The document is an initial proposal presented to Parliament. Consultation responses are due by 8 January 2027. Until a statement is designated, local planning routes remain the ordinary path for projects that are not directed into the NSIP regime. Readers can compare tracked UK facilities on the [ODC Matrix United Kingdom directory](https://odcmatrix.com/data-centers-in-united-kingdom.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/uk-draft-national-policy-statement-data-centres/fig-2.webp",
+            "alt": "Whitehall in London",
+            "caption": "Whitehall, London. Photo: Tbmurray · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whitehall_2012.JPG)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-28"
+  },
+  {
+    "slug": "blog-ferc-rejects-pjm-large-load-curtailment-plan",
+    "headline": "FERC accepts PJM's large-load registry and rejects the curtailment plan",
+    "subtitle": "The 9 October 2026 order kept the Large Load definition and registry, and rejected IRAS and bring-your-own-new-capacity rules",
+    "seoTitle": "FERC Order on PJM Large-Load Rules, October 2026 | ODC Matrix",
+    "deck": "FERC's order in Docket ER26-3515 accepted two parts of PJM's large-load filing and rejected the interim curtailment and new-capacity rules.",
+    "excerpt": "Federal regulators accepted PJM's large-load definition and registry, and rejected the rest of the August 2026 filing.",
+    "category": "Power & grid",
+    "tags": [
+      "PJM",
+      "FERC",
+      "large load",
+      "data centres"
+    ],
+    "eventDate": "2026-10-09",
+    "caption": "The Forrestal Building in Washington, D.C. Photo: Tim Evanson · CC BY-SA 2.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/fig-1.webp",
+        "Cover",
+        "The Forrestal Building in Washington, D.C.",
+        1400,
+        806
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf",
+        "label": "FERC · Order in Docket ER26-3515-000, 9 October 2026",
+        "short": "FERC order"
+      },
+      {
+        "url": "https://www.ferc.gov/news-events/news/commissioner-rosners-concurrence-pjm-interconnection-llc-er26-3515-000",
+        "label": "FERC · Commissioner Rosner concurrence, ER26-3515-000",
+        "short": "Rosner concurrence"
+      },
+      {
+        "url": "https://www.energy.gov/documents/notice-intervention-and-statement-position-united-states-department-energy",
+        "label": "U.S. Department of Energy · Statement of position in ER26-3380 and EL26-108, 7 October 2026",
+        "short": "DOE statement"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-virginia.html",
+        "label": "ODC Matrix · Data centers in Virginia",
+        "short": "Virginia catalog"
+      }
+    ],
+    "lead": [
+      "On 9 October 2026, FERC accepted PJM's proposed definition of Large Load and its Large Load Registry, effective 12 October 2026, and rejected the rest of the tariff revisions PJM filed on 13 August ([FERC order](https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9207/20261009-er26-3515-000.pdf)).",
+      "The rejected pieces included the Interim Resource Adequacy Service, the requirement that load-serving entities designate new capacity for new large load, the bring-your-own-new-capacity rules, and the proposal to exclude eligible new large load from the capacity-market demand curve starting in 2029/2030."
+    ],
+    "sections": [
+      {
+        "id": "why",
+        "title": "Why the curtailment rules were rejected",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "FERC found that IRAS and BYONC were either outside the Commission's authority or had not been shown to be just and reasonable and not unduly discriminatory. The order directed PJM to submit a compliance filing within 30 days on the accepted definition and registry."
+          },
+          {
+            "type": "p",
+            "text": "PJM's filing used a 50 MW cumulative peak threshold for Large Load. Commissioner Rosner concurred and wrote that any refiled curtailment proposal must justify curtailing IRAS load before load that has voluntarily enrolled in demand response ([Rosner concurrence](https://www.ferc.gov/news-events/news/commissioner-rosners-concurrence-pjm-interconnection-llc-er26-3515-000))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/map-pjm-states.webp",
+            "alt": "Map of states served wholly or partly by PJM",
+            "caption": "States served wholly or partly by PJM. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "title": "A separate DOE filing on the backstop procurement",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Two days earlier, on 7 October 2026, the Department of Energy filed a statement of position in the separate reliability-backstop dockets ER26-3380 and EL26-108. DOE supported FERC's 29 September order and said PJM should submit a revised tariff on or before 29 October 2026 so that the costs of serving new data centers are not shifted to existing ratepayers ([DOE statement](https://www.energy.gov/documents/notice-intervention-and-statement-position-united-states-department-energy))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/fig-1.webp",
+            "alt": "The Forrestal Building",
+            "caption": "The Forrestal Building in Washington, D.C. Photo: Tim Evanson · CC BY-SA 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:James_Forrestal_Building_-_Washington_DC.jpg)",
+            "width": 1400,
+            "height": 806
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-rejects-pjm-large-load-curtailment-plan/fig-2.webp",
+            "alt": "Longview power plant in West Virginia",
+            "caption": "The Longview power plant in West Virginia, a generating station in the PJM region. Photo: Quintin Soloviev · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Longview_Power_Plant_(West_Virginia).jpg)",
+            "width": 1400,
+            "height": 1000
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-09"
+  },
+  {
+    "slug": "blog-miso-lars-fast-track-large-load-study",
+    "headline": "MISO asks FERC to approve a 120-day study for large loads paired with new generation",
+    "subtitle": "The 2 October 2026 filing covers loads of at least 200 MW and asks for a 2 December effective date",
+    "seoTitle": "MISO Large Load Addition Resource Study Filing | ODC Matrix",
+    "deck": "MISO's Large Load Addition Resource Study would review a large load and nearby new generation together, in a study MISO says takes about 120 days.",
+    "excerpt": "MISO filed tariff revisions for a joint study of large loads and electrically proximate generation.",
+    "category": "Power & grid",
+    "tags": [
+      "MISO",
+      "FERC",
+      "interconnection",
+      "large load"
+    ],
+    "eventDate": "2026-10-02",
+    "caption": "A transmission substation in Rapid City, South Dakota. Photo: Mr. Satterly · CC0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/miso-lars-fast-track-large-load-study/fig-1.webp",
+        "Cover",
+        "A transmission substation in Rapid City, South Dakota",
+        1400,
+        932
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/docinfo?accession_Number=20261002-5074",
+        "label": "FERC eLibrary · MISO LARS tariff filing, accession 20261002-5074, 2 October 2026",
+        "short": "FERC filing"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-indiana.html",
+        "label": "ODC Matrix · Data centers in Indiana",
+        "short": "Indiana catalog"
+      }
+    ],
+    "lead": [
+      "On 2 October 2026, MISO filed tariff revisions with FERC to create a Large Load Addition Resource Study. The filing asks for an effective date of 2 December 2026 so MISO can open the first study period in the first quarter of 2027 ([FERC eLibrary](https://elibrary.ferc.gov/eLibrary/docinfo?accession_Number=20261002-5074)).",
+      "LARS is limited to a load of at least 200 MW that is formally paired with new generation. MISO says the coordinated study is meant to take about 120 days."
+    ],
+    "sections": [
+      {
+        "id": "rules",
+        "title": "What the filing proposes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The transmittal letter says MISO will hold three study periods a year and accept ten applications in each period, assigned in order of submission. A non-refundable fee of $250,000 must accompany the application. Generation and the paired load must have a commercial operation date and service commencement date within three calendar years of the interconnection request."
+          },
+          {
+            "type": "p",
+            "text": "MISO also requires 100% site control for the generating facility. The filing says annual load growth of about 1% to 3% through 2044 is part of the reason for the proposal, driven in part by data centers and manufacturing."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/miso-lars-fast-track-large-load-study/fig-2.webp",
+            "alt": "Transmission lines crossing farmland in Ohio",
+            "caption": "High-voltage lines crossing farmland in Ohio. Photo: Nyttend · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bokescreek_Township_soybean_fields_and_power_lines.jpg)",
+            "width": 1400,
+            "height": 932
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/miso-lars-fast-track-large-load-study/map-miso-data-center-corridors.webp",
+            "alt": "Map highlighting Wisconsin, Indiana, Illinois and Louisiana",
+            "caption": "Wisconsin, Indiana, Illinois and Louisiana. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "A proposal, not an approved tariff",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The 2 October document is a section 205 filing. It asks FERC to act. It does not itself put the study process into effect. Indiana facilities tracked by ODC Matrix are listed on the [Indiana directory](https://odcmatrix.com/data-centers-in-indiana.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/miso-lars-fast-track-large-load-study/fig-1.webp",
+            "alt": "Transmission substation",
+            "caption": "A transmission substation in Rapid City, South Dakota. Photo: Mr. Satterly · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:4th_Street_Substation_in_Rapid_City,_South_Dakota.jpg)",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-02"
+  },
+  {
+    "slug": "blog-amazon-constellation-calvert-cliffs-nuclear-ppa",
+    "headline": "Amazon and Constellation sign a 20-year, 690 MW Calvert Cliffs agreement",
+    "subtitle": "The 30 September 2026 deal includes a 190 MW uprate and leaves the plant's output on the PJM grid",
+    "seoTitle": "Amazon and Constellation Calvert Cliffs Agreement | ODC Matrix",
+    "deck": "Constellation and Amazon announced a 20-year agreement covering 690 MW from Maryland's Calvert Cliffs nuclear plant, including about 190 MW of new capacity.",
+    "excerpt": "The Calvert Cliffs agreement supports a plant uprate and a retail supply arrangement for Amazon operations in PJM.",
+    "category": "Power & grid",
+    "tags": [
+      "Amazon",
+      "Constellation",
+      "nuclear",
+      "Maryland",
+      "PJM"
+    ],
+    "eventDate": "2026-09-30",
+    "caption": "Aerial view of Calvert Cliffs. Photo: Jbs666 · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/amazon-constellation-calvert-cliffs-nuclear-ppa/fig-2.webp",
+        "Cover",
+        "Aerial view of Calvert Cliffs",
+        1400,
+        688
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-and-amazon-announce-20-year-power-purchase",
+        "label": "Constellation Energy · Amazon agreement announcement, 30 September 2026",
+        "short": "Constellation"
+      },
+      {
+        "url": "https://www.constellationenergy.com/about/locations/calvert-cliffs-clean-energy-center/amazon-and-constellation-agreement-to-add-clean-energy-at-calvert-cliffs.html",
+        "label": "Constellation Energy · Calvert Cliffs agreement facts",
+        "short": "Constellation facts"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-maryland.html",
+        "label": "ODC Matrix · Data centers in Maryland",
+        "short": "Maryland catalog"
+      }
+    ],
+    "lead": [
+      "On 30 September 2026, Constellation and Amazon announced a 20-year agreement covering 690 MW from the Calvert Cliffs Clean Energy Center in Lusby, Maryland, including about 190 MW of new capacity expected between 2030 and 2032 ([Constellation](https://investors.constellationenergy.com/news-releases/news-release-details/constellation-and-amazon-announce-20-year-power-purchase)).",
+      "Constellation said the agreement supports more than $3 billion of investment across the 1,790 MW plant. The companies also entered a related retail supply agreement for Amazon operations in the 13-state PJM market."
+    ],
+    "sections": [
+      {
+        "id": "grid",
+        "title": "The power stays on the regional grid",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Constellation said all electricity generated by Calvert Cliffs will continue to flow to the PJM grid. The company described the deal as neither a behind-the-meter arrangement nor an agreement to power a data center at the Calvert Cliffs site, and said Amazon has withdrawn a previously discussed data center proposal at the site ([Constellation facts](https://www.constellationenergy.com/about/locations/calvert-cliffs-clean-energy-center/amazon-and-constellation-agreement-to-add-clean-energy-at-calvert-cliffs.html))."
+          },
+          {
+            "type": "p",
+            "text": "Constellation said the commitment helps provide revenue certainty to relicense the plant for another 20 years. Calvert Cliffs is Maryland's only nuclear plant. The company said the plant employs more than 800 people."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/amazon-constellation-calvert-cliffs-nuclear-ppa/fig-2.webp",
+            "alt": "Aerial view of Calvert Cliffs",
+            "caption": "Aerial view of Calvert Cliffs, its switchyard and Chesapeake Bay intake. Photo: Jbs666 · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Calvert_Cliffs_retouched.jpg)",
+            "width": 1400,
+            "height": 688
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/amazon-constellation-calvert-cliffs-nuclear-ppa/map-calvert-cliffs-maryland.webp",
+            "alt": "Map of Calvert Cliffs on the Chesapeake Bay",
+            "caption": "Calvert Cliffs on the Chesapeake Bay. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "quotes",
+        "title": "What the companies said",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Joe Dominguez, Constellation's chairman, president and chief executive, said Amazon's commitment \"supports the long-term operation of Calvert Cliffs for generations to come.\" Kerry Person, vice president of AWS global operations and data center delivery, said the agreement \"brings significant new generation to the regional grid.\""
+          },
+          {
+            "type": "p",
+            "text": "Maryland facilities tracked by ODC Matrix are listed on the [Maryland directory](https://odcmatrix.com/data-centers-in-maryland.html)."
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-09-30"
+  },
+  {
+    "slug": "blog-google-constellation-pjm-nuclear-gas-deal",
+    "headline": "Google and Constellation announce 890 MW of new PJM nuclear capacity",
+    "subtitle": "A 20-year agreement for uprates at 11 units, plus a separate 15-year, 2,700 MW supply agreement",
+    "seoTitle": "Google and Constellation PJM Nuclear Agreement | ODC Matrix",
+    "deck": "On 6 October 2026, Google and Constellation announced a 20-year agreement to add 890 MW of nuclear capacity in PJM, and a 15-year agreement for another 2,700 MW.",
+    "excerpt": "The Google and Constellation agreements separate new nuclear uprates from a longer supply contract across PJM.",
+    "category": "Power & grid",
+    "tags": [
+      "Google",
+      "Constellation",
+      "nuclear",
+      "PJM"
+    ],
+    "eventDate": "2026-10-06",
+    "caption": "Byron nuclear generating station in Illinois. Photo: Ben Jacobson · CC BY 2.5 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/fig-1.webp",
+        "Cover",
+        "Byron nuclear generating station in Illinois",
+        1400,
+        932
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://investors.constellationenergy.com/news-releases/news-release-details/google-and-constellation-announce-landmark-agreement-bring-890",
+        "label": "Constellation Energy · Google agreement announcement, 6 October 2026",
+        "short": "Constellation"
+      },
+      {
+        "url": "https://www.googlecloudpresscorner.com/2026-10-06-Google-and-Constellation-Announce-Landmark-Agreement-to-Bring-890-MW-of-New-Nuclear-Capacity-to-PJM-Grid-as-Part-of-Long-Term-Power-Deal",
+        "label": "Google · Agreement announcement, 6 October 2026",
+        "short": "Google"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-illinois.html",
+        "label": "ODC Matrix · Data centers in Illinois",
+        "short": "Illinois catalog"
+      }
+    ],
+    "lead": [
+      "On 6 October 2026, Google and Constellation announced a 20-year power purchase agreement to add 890 MW of nuclear capacity on the PJM grid through investments at 11 Constellation-owned units in Illinois, Pennsylvania and New Jersey ([Constellation](https://investors.constellationenergy.com/news-releases/news-release-details/google-and-constellation-announce-landmark-agreement-bring-890)).",
+      "The companies also announced a separate 15-year energy supply agreement for an additional 2,700 MW. Together those two figures are about 3.6 GW. The 890 MW is the new capacity. The 2,700 MW is existing supply that the companies said will continue to serve the PJM market."
+    ],
+    "sections": [
+      {
+        "id": "terms",
+        "title": "Investment, jobs, and timing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Constellation said the collaboration represents more than $4.3 billion of new investment, helps sustain roughly 4,400 existing jobs, and creates about 7,200 construction jobs. The announcement said the first uprate is expected by 2028."
+          },
+          {
+            "type": "p",
+            "text": "The companies said the agreement includes load-shaping and demand-response capabilities. Constellation also said it selected Google Cloud and Gemini Enterprise under a five-year technology alliance."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/chart-constellation-pjm-deals.webp",
+            "alt": "Chart of Constellation's Amazon and Google PJM agreements",
+            "caption": "The Amazon agreement covers 690 MW at Calvert Cliffs. The Google agreements cover 890 MW of new nuclear capacity and a separate 2,700 MW supply agreement. Chart: ODC Matrix · Sources: Constellation announcements, 30 September and 6 October 2026",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/fig-2.webp",
+            "alt": "Limerick nuclear generating station",
+            "caption": "Limerick nuclear generating station in Pennsylvania. Photo: Arturo Ramos · CC BY-SA 2.5 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:LimerickPowerPlant.JPG)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "What the announcement does not say",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The release describes the 2,700 MW agreement as covering PJM fleet supply. It does not say that every megawatt of that second agreement comes from a named nuclear plant. Illinois facilities tracked by ODC Matrix are listed on the [Illinois directory](https://odcmatrix.com/data-centers-in-illinois.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/google-constellation-pjm-nuclear-gas-deal/fig-1.webp",
+            "alt": "Byron nuclear station",
+            "caption": "Byron nuclear generating station in Ogle County, Illinois. Photo: Ben Jacobson (Kranar Drogin) · CC BY 2.5 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Byron_Nuclear_Power_Plant,_IL_02.JPG)",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-06"
+  },
+  {
+    "slug": "blog-caiso-large-load-interconnection-rules",
+    "headline": "CAISO board approves large-load interconnection rules for a FERC filing",
+    "subtitle": "The 28 October 2026 vote covers a 50 MW definition, interim flexible service, and remote disconnection",
+    "seoTitle": "CAISO Board Approves Large-Load Rules | ODC Matrix",
+    "deck": "The California ISO Board of Governors approved large-load procedures on 28 October 2026 and directed staff to file them at FERC.",
+    "excerpt": "CAISO's board approved a large-load package that still needed a FERC filing and a FERC decision.",
+    "category": "Power & grid",
+    "tags": [
+      "CAISO",
+      "California",
+      "FERC",
+      "large load"
+    ],
+    "eventDate": "2026-10-28",
+    "caption": "Transmission lines along Path 15 in California. Photo: Cheers. Trance addict · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/caiso-large-load-interconnection-rules/fig-1.webp",
+        "Cover",
+        "Transmission lines along Path 15 in California",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.caiso.com/about/news/news-releases/caiso-board-advances-new-procedures-for-connecting-large-loads-quickly-and-reliably",
+        "label": "California ISO · Board advances large-load procedures, 28 October 2026",
+        "short": "CAISO release"
+      },
+      {
+        "url": "https://www.caiso.com/documents/final-iso-board-of-governors-general-session-minutes-oct-28-2026.pdf",
+        "label": "California ISO · Board minutes, 28 October 2026",
+        "short": "Board minutes"
+      },
+      {
+        "url": "https://www.caiso.com/documents/decision-on-large-load-enhancements-presentation-oct-2026.pdf",
+        "label": "California ISO · Decision on large load enhancements presentation, October 2026",
+        "short": "Board presentation"
+      },
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261116-5179",
+        "label": "FERC eLibrary · CAISO large loads tariff amendment, 16 November 2026, ER27-506",
+        "short": "FERC filing"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-california.html",
+        "label": "ODC Matrix · Data centers in California",
+        "short": "California catalog"
+      }
+    ],
+    "lead": [
+      "On 28 October 2026, the California ISO Board of Governors approved large-load interconnection procedures and authorized staff to file them at FERC ([CAISO](https://www.caiso.com/about/news/news-releases/caiso-board-advances-new-procedures-for-connecting-large-loads-quickly-and-reliably)). The minutes record a 5-0 vote.",
+      "CAISO said the filing was due by 16 November 2026, in response to FERC's June show-cause order on large loads. FERC eLibrary lists a CAISO large-loads tariff amendment filed on 16 November 2026 in Docket ER27-506, with a requested effective date of 16 February 2027."
+    ],
+    "sections": [
+      {
+        "id": "package",
+        "title": "What the board package contains",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The board presentation defines a large load as an end user with peak load of 50 MW or greater interconnecting to the ISO-controlled grid. It describes five areas: load interconnection and study procedures, a framework to prevent cost shifting, requirements for co-located load and generation, a flexible interim load interconnection service, and later work on electrically proximate loads."
+          },
+          {
+            "type": "p",
+            "text": "CAISO's release says the proposal would require hourly forecasts and telemetry, and communication protocols so the ISO can coordinate with the transmission owner to remotely disconnect large loads when needed for reliability. Flexible interim service would let a large load connect with enforceable limits until network upgrades are finished."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/caiso-large-load-interconnection-rules/fig-2.webp",
+            "alt": "Los Banos substation",
+            "caption": "The Los Banos substation in California. Photo: JPxG · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Los_Banos_substation,_California.JPG)",
+            "width": 1400,
+            "height": 846
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/caiso-large-load-interconnection-rules/fig-3.webp",
+            "alt": "Solar panels in the California desert",
+            "caption": "Utility-scale solar panels in the California desert, 2016. Photo: Tom Brewster Photography · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Renewable_Energy_Development_in_the_California_Desert_006.jpg)",
+            "width": 1400,
+            "height": 934
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "Board approval is not a FERC order",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Elliot Mainzer, CAISO's president and chief executive, said the response \"will improve planning and operational awareness of new large loads on the system, prevent cost-shifting, encourage flexibility and expedite large load energization.\" Board approval sends the proposal to FERC. It does not decide the tariff. California facilities are listed on the [California directory](https://odcmatrix.com/data-centers-in-california.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/caiso-large-load-interconnection-rules/fig-1.webp",
+            "alt": "Path 15 transmission lines",
+            "caption": "PG&E 230 kV and 500 kV lines near Esparto, California, 2006. Photo: Cheers. Trance addict - Armin van Buuren - Oceanlab · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Closer_view_of_Path_15.JPG)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-28"
+  },
+  {
+    "slug": "blog-aep-30-percent-capex-hike-data-center-grid",
+    "headline": "AEP lifts its five-year capital plan to $100 billion",
+    "subtitle": "The 28 October 2026 earnings release ties the plan to contracted large load, including a 10.4 GW Ohio campus",
+    "seoTitle": "AEP $100 Billion Capital Plan and Data Center Load | ODC Matrix",
+    "deck": "American Electric Power reported third-quarter 2026 results and a $100 billion capital plan for 2027 through 2031.",
+    "excerpt": "AEP's October earnings release sets out a larger capital plan, 84 GW of contracted load, and two large projects.",
+    "category": "Power & grid",
+    "tags": [
+      "AEP",
+      "Ohio",
+      "transmission",
+      "data centres"
+    ],
+    "eventDate": "2026-10-28",
+    "caption": "A high-voltage transmission tower in Clark County, Ohio. Photo: Tim Kiser · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/aep-30-percent-capex-hike-data-center-grid/fig-1.webp",
+        "Cover",
+        "A high-voltage transmission tower in Clark County, Ohio",
+        1400,
+        1312
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.aep.com/news/stories/view/12347/",
+        "label": "American Electric Power · Third-quarter 2026 earnings release, 28 October 2026",
+        "short": "AEP earnings"
+      },
+      {
+        "url": "https://docs.aep.com/docs/newsroom/resources/earnings/2026-10/3Q26EarningsReleasePresentation.pdf",
+        "label": "American Electric Power · Third-quarter 2026 earnings presentation",
+        "short": "AEP presentation"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000072/aep-20260930.htm",
+        "label": "American Electric Power · Form 10-Q for the quarter ended 30 September 2026",
+        "short": "AEP 10-Q"
+      },
+      {
+        "url": "http://www.aep.com/news/releases/read/12314",
+        "label": "American Electric Power · 702 MW Wyoming fuel cell project, 14 October 2026",
+        "short": "AEP Wyoming"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-ohio.html",
+        "label": "ODC Matrix · Data centers in Ohio",
+        "short": "Ohio catalog"
+      }
+    ],
+    "lead": [
+      "On 28 October 2026, American Electric Power announced a $100 billion five-year capital plan through 2031 and said the plan supports a rate-base compound annual growth rate of more than 13% ([AEP](https://www.aep.com/news/stories/view/12347/)). The earnings presentation compares that plan with a prior plan of $78 billion, an increase of about 30%.",
+      "AEP said incremental contracted load is expected to reach 84 GW by 2031, after 15 GW of new load commitments in the third quarter. The presentation shows contracted load rising from 69 GW to 84 GW."
+    ],
+    "sections": [
+      {
+        "id": "split",
+        "title": "Where the capital plan goes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The earnings release says AEP plans about $37 billion of transmission investment, $36 billion of generation investment, and about $22 billion of distribution investment through 2031. The company said fully executed take-or-pay agreements in its vertically integrated states are expected to generate up to $21 billion of fixed-cost offsets for residential customers."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aep-30-percent-capex-hike-data-center-grid/fig-1.webp",
+            "alt": "Transmission tower in Ohio",
+            "caption": "A high-voltage transmission tower in Clark County, Ohio. Photo: Tim Kiser · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:High_voltage_transmission_tower,_Mad_River_Township,_Clark_County,_Ohio,_2026-03-22-2315.jpg)",
+            "width": 1400,
+            "height": 1312
+          }
+        ]
+      },
+      {
+        "id": "projects",
+        "title": "Piketon transmission and a Wyoming fuel cell project",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AEP's Form 10-Q says that in August 2026 its Ohio companies signed agreements for three 765 kV lines to support a proposed 10.4 GW data center campus in Piketon, Ohio. Each line is expected to provide about 3.2 GW. Target in-service dates are 31 December 2028, 2029 and 2030. The filing puts the project budget at about $5 billion and says the first 800 MW can use existing transmission capacity ([AEP 10-Q](https://www.sec.gov/Archives/edgar/data/4904/000000490426000072/aep-20260930.htm))."
+          },
+          {
+            "type": "p",
+            "text": "On 14 October 2026, AEP said it plans to invest about $4 billion in a 702 MW fuel cell project near Cheyenne, Wyoming, under a 20-year power purchase agreement with Google, with full operation expected by the end of 2028 ([AEP](http://www.aep.com/news/releases/read/12314)). Ohio facilities are listed on the [Ohio directory](https://odcmatrix.com/data-centers-in-ohio.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aep-30-percent-capex-hike-data-center-grid/fig-2.webp",
+            "alt": "Bloom Energy fuel cells at eBay",
+            "caption": "Bloom Energy fuel cells at eBay. Photo: Jakub Mosur / Bloom Energy · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bloom_Energy_Servers_at_eBay.jpg)",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-28"
+  },
+  {
+    "slug": "blog-pjm-revised-data-center-backstop-procurement",
+    "headline": "PJM files revised reliability backstop rules after FERC's September order",
+    "subtitle": "The 29 October 2026 filing changes cost allocation and credit rules and points to a 1 March 2027 start",
+    "seoTitle": "PJM Revised Reliability Backstop Procurement Filing | ODC Matrix",
+    "deck": "PJM asked FERC to accept revised reliability backstop rules, including a lower illustrative credit rate and cost allocation tied to large-load growth.",
+    "excerpt": "PJM's October filing revises the reliability backstop procurement that FERC addressed on 29 September.",
+    "category": "Power & grid",
+    "tags": [
+      "PJM",
+      "FERC",
+      "capacity",
+      "large load"
+    ],
+    "eventDate": "2026-10-29",
+    "caption": "Hanging Rock Energy Facility in Ohio. Photo: FunksBrother · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/pjm-revised-data-center-backstop-procurement/fig-1.webp",
+        "Cover",
+        "Hanging Rock Energy Facility in Ohio",
+        1400,
+        932
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9962/20261029-er27-330-000.pdf",
+        "label": "PJM · Reliability backstop amendment filing, Docket ER27-330-000, 29 October 2026",
+        "short": "PJM filing"
+      },
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/docinfo?accession_Number=20261029-5227",
+        "label": "FERC eLibrary · PJM backstop amendment, accession 20261029-5227",
+        "short": "FERC docket"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-virginia.html",
+        "label": "ODC Matrix · Data centers in Virginia",
+        "short": "Virginia catalog"
+      }
+    ],
+    "lead": [
+      "On 29 October 2026, PJM filed proposed revisions to its reliability backstop procurement rules in Docket ER27-330. The filing responds to issues FERC identified in a 29 September 2026 order ([PJM filing](https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9962/20261029-er27-330-000.pdf)).",
+      "PJM asked that most of the revisions take effect on 28 February 2027, and said the procurement is now anticipated to commence on 1 March 2027. It requested a FERC order by 29 January 2027."
+    ],
+    "sections": [
+      {
+        "id": "changes",
+        "title": "Cost allocation and credit",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The filing proposes to allocate backstop charges using incremental large-load growth, to set load-serving-entity credit requirements, and to notify exiting suppliers of continuing responsibility for those charges. PJM described an illustrative credit rate of about $686,000 per MW, down from the $1.5 million per MW rate in the earlier proposal."
+          },
+          {
+            "type": "p",
+            "text": "PJM told FERC the revisions were \"carefully tailored\" to the September order. The filing is a proposal. It does not itself approve the procurement or set the final megawatt quantity."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-revised-data-center-backstop-procurement/fig-2.webp",
+            "alt": "Conemaugh Generating Station",
+            "caption": "Conemaugh Generating Station in Pennsylvania. Photo: Designism · CC0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Conemaugh_Generating_Station_02.jpg)",
+            "width": 1400,
+            "height": 874
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-revised-data-center-backstop-procurement/fig-3.webp",
+            "alt": "Beech Ridge battery storage",
+            "caption": "The Beech Ridge battery energy storage system in West Virginia. Photo: Z22 · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Invenergy_Beech_Ridge_Energy_Storage_System.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "context",
+        "title": "What this filing does not settle",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This article does not adopt later analyst estimates of how small the procurement might become. Those estimates are not in the 29 October filing. Virginia facilities are listed on the [Virginia directory](https://odcmatrix.com/data-centers-in-virginia.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-revised-data-center-backstop-procurement/fig-1.webp",
+            "alt": "Hanging Rock Energy Facility",
+            "caption": "Hanging Rock Energy Facility, Ohio, photographed in 2018. Photo: FunksBrother · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hanging_Rock_Energy_Facility.jpg)",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-10-29"
+  },
+  {
+    "slug": "blog-texas-puc-el-paso-electric-500m-meta-gas-plant",
+    "headline": "Texas regulators approve El Paso Electric's 366 MW McCloud plant",
+    "subtitle": "The 3 December 2026 order authorizes an islanded gas plant to serve a Meta-owned data center customer",
+    "seoTitle": "Texas PUC Order on El Paso Electric McCloud Plant | ODC Matrix",
+    "deck": "The Public Utility Commission of Texas approved El Paso Electric's application to build the 366 MW McCloud gas plant, with a hold-harmless condition for other customers.",
+    "excerpt": "A Texas commission order authorizes a dedicated gas plant for a Meta-owned data center customer in El Paso County.",
+    "category": "Power & grid",
+    "tags": [
+      "Texas",
+      "El Paso",
+      "Meta",
+      "natural gas"
+    ],
+    "eventDate": "2026-12-03",
+    "caption": "El Paso, Texas, seen from Scenic Drive. Photo: WmCheez · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/texas-puc-el-paso-electric-500m-meta-gas-plant/fig-1.webp",
+        "Cover",
+        "El Paso, Texas, seen from Scenic Drive",
+        1400,
+        736
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://interchange.puc.texas.gov/Documents/59076_196_1706738.PDF",
+        "label": "Public Utility Commission of Texas · Order in Docket 59076, filed 3 December 2026",
+        "short": "PUCT order"
+      },
+      {
+        "url": "https://www.epelectric.com/news/texas-regulators-approve-el-paso-electrics-mccloud-generation-facility",
+        "label": "El Paso Electric · Texas regulators approve McCloud Generation Facility, 3 December 2026",
+        "short": "El Paso Electric"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-el-paso-county-texas.html",
+        "label": "ODC Matrix · Data centers in El Paso County, Texas",
+        "short": "El Paso catalog"
+      }
+    ],
+    "lead": [
+      "On 3 December 2026, the Public Utility Commission of Texas approved El Paso Electric's application to amend its certificate and build the McCloud facility, a 366 MW natural gas plant in northeast El Paso County ([PUCT order](https://interchange.puc.texas.gov/Documents/59076_196_1706738.PDF)).",
+      "The order says the plant will serve Wurldwide LLC, which is developing a data center on adjacent land. Wurldwide is owned by Meta Platforms. The order estimates the plant's cost at about $499.8 million."
+    ],
+    "sections": [
+      {
+        "id": "plant",
+        "title": "What the order authorizes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The plant would use 813 modular gas generators on about 31 acres. The order says it will be electrically connected only to the data-center load in an islanded configuration. El Paso Electric expects construction to finish in May 2027 and continuous power to reach the customer by June 2027."
+          },
+          {
+            "type": "p",
+            "text": "The commission adopted a hold-harmless provision and said it may later decide, in a comprehensive base-rate case, whether El Paso Electric has shown grounds to change that provision. During the bridge period, the order says the utility will recover the plant's costs from Wurldwide through a rate applicable solely to that customer."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/texas-puc-el-paso-electric-500m-meta-gas-plant/fig-3.webp",
+            "alt": "Franklin Mountains from Northeast El Paso",
+            "caption": "The Franklin Mountains seen from Northeast El Paso. Photo: Megalibrarygirl · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franklin_Mountains_in_NE_El_Paso_January_2026.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "title": "What the order finds about the utility's review",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The order finds that El Paso Electric did not conduct a request for proposals to identify alternatives, and did not conduct a cost-benefit analysis for the McCloud facility. Those findings are in the commission's order. El Paso County facilities are listed on the [El Paso County directory](https://odcmatrix.com/data-centers-in-el-paso-county-texas.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/texas-puc-el-paso-electric-500m-meta-gas-plant/fig-2.webp",
+            "alt": "Transmission tower construction in Texas",
+            "caption": "Transmission tower erection along U.S. Route 90 in Texas. Photo: John Cummings · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electricity_transmission_tower_erection_on_the_U.S._Route_90_in_Texas_02.JPG)",
+            "width": 1400,
+            "height": 932
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/texas-puc-el-paso-electric-500m-meta-gas-plant/fig-1.webp",
+            "alt": "El Paso cityscape",
+            "caption": "El Paso, Texas, seen from Scenic Drive. Photo: WmCheez · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:El_Paso_Cityscape_(cropped).jpg)",
+            "width": 1400,
+            "height": 736
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-03"
+  },
+  {
+    "slug": "blog-ercot-texas-data-center-queue-audit",
+    "headline": "ERCOT reports that two-thirds of surveyed Texas data centers have no end-use customer",
+    "subtitle": "The 10 December 2026 reports cover 429 responses and a separate Batch Zero eligibility review",
+    "seoTitle": "ERCOT December 2026 Data Center Reports | ODC Matrix",
+    "deck": "ERCOT published a community-impact report and a Batch Zero verification report on 10 December 2026, after Governor Abbott's August directive.",
+    "excerpt": "ERCOT's December reports separate developer survey answers from a Batch Zero eligibility review.",
+    "category": "Power & grid",
+    "tags": [
+      "ERCOT",
+      "Texas",
+      "interconnection",
+      "data centres"
+    ],
+    "eventDate": "2026-12-10",
+    "caption": "An Austin office building ERCOT listed as an administration center in 2021. Photo: Larry D. Moore · CC BY 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/ercot-texas-data-center-queue-audit/fig-1.webp",
+        "Cover",
+        "An Austin office building associated with ERCOT",
+        1400,
+        788
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+        "label": "ERCOT · Data Center State and Community Impact Report, 10 December 2026",
+        "short": "ERCOT impact report"
+      },
+      {
+        "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+        "label": "ERCOT · Batch Zero Eligibility Verification and Audit Report, 10 December 2026",
+        "short": "ERCOT verification"
+      },
+      {
+        "url": "https://www.ercot.com/news/release/12102026-ercot-publishes-data",
+        "label": "ERCOT · Release on the two reports, 10 December 2026",
+        "short": "ERCOT release"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-texas.html",
+        "label": "ODC Matrix · Data centers in Texas",
+        "short": "Texas catalog"
+      }
+    ],
+    "lead": [
+      "On 10 December 2026, ERCOT published two reports requested after Governor Greg Abbott's 3 August 2026 letter: a Data Center State and Community Impact Report, and a Batch Zero Eligibility Verification and Audit Report ([ERCOT](https://www.ercot.com/news/release/12102026-ercot-publishes-data)).",
+      "The impact report analyzes 429 of 433 survey responses, representing 177.4 GW of requested grid demand. ERCOT says the conclusions rest on developer responses and were not independently verified."
+    ],
+    "sections": [
+      {
+        "id": "survey",
+        "title": "What developers reported",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ERCOT found that 286 of 429 facilities, or 67%, reported no end-use customer for their computing capacity. Those facilities held 61% of requested grid demand. ERCOT said most of the surveyed projects want to energize by the end of 2028 and plan to run near their maximum demand for most of the year."
+          },
+          {
+            "type": "p",
+            "text": "Respondents reported about 185 GW of on-site nameplate generation. ERCOT said about 93 GW of that is backup generation and about 60 GW is primary generation planned for normal operations. Respondents also reported about $4.0 trillion of planned capital investment and about $214 billion of expected public assistance. ERCOT's recorded peak demand cited in the report is 91.1 GW on 22 July 2026."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ercot-texas-data-center-queue-audit/fig-2.webp",
+            "alt": "Wind turbines in Texas",
+            "caption": "Wind turbines in Texas. Photo: USDA NRCS Texas · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_common_scene_due_to_the_expansion_of_wind_farms_throughout_Texas._(24486758493).jpg)",
+            "width": 1400,
+            "height": 504
+          }
+        ]
+      },
+      {
+        "id": "batch",
+        "title": "The separate eligibility review",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Batch Zero verification is a different exercise. ERCOT reported that 344 large-load projects, totaling 180,072 MW, qualified, and 18 projects, totaling 11,237 MW, were disqualified. That review did not cover 110 Batch Zero loads that had already reached initial energization by the date of the governor's letter ([verification report](https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf))."
+          },
+          {
+            "type": "p",
+            "text": "Texas facilities tracked by ODC Matrix are listed on the [Texas directory](https://odcmatrix.com/data-centers-in-texas.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ercot-texas-data-center-queue-audit/fig-1.webp",
+            "alt": "Austin office building",
+            "caption": "The Austin building at 7620 Metro Center Drive, which ERCOT listed as an administration center in 2021. Photo: Larry D. Moore · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:7620_Metro_Center_Drive_Austin_Texas_2021.jpg)",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-10"
+  },
+  {
+    "slug": "blog-louisiana-psc-entergy-5-2-gw-meta-gas-plants",
+    "headline": "Louisiana regulators approve Entergy infrastructure for Meta's Richland Parish project",
+    "subtitle": "Entergy says the 16 December 2026 approval includes a 20-year minimum bill and projected customer benefits",
+    "seoTitle": "Louisiana PSC Approval of Entergy Meta Infrastructure | ODC Matrix",
+    "deck": "The Louisiana Public Service Commission approved Entergy Louisiana's settlement for infrastructure tied to Meta's Richland Parish data center on 16 December 2026.",
+    "excerpt": "Entergy and the Louisiana commission docket describe seven gas units and a commission approval for Meta's Richland Parish load.",
+    "category": "Power & grid",
+    "tags": [
+      "Louisiana",
+      "Entergy",
+      "Meta",
+      "natural gas"
+    ],
+    "eventDate": "2026-12-16",
+    "caption": "Welcome sign in Rayville, Richland Parish. Photo: Billy Hathorn · CC BY-SA 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/louisiana-psc-entergy-5-2-gw-meta-gas-plants/fig-1.webp",
+        "Cover",
+        "Welcome sign in Rayville, Louisiana",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
+        "label": "Entergy Louisiana · LPSC approval announcement, 16 December 2026",
+        "short": "Entergy"
+      },
+      {
+        "url": "https://investors.entergy.com/investors/regulatory-and-other-information-1/regulatory-and-other-information/",
+        "label": "Entergy · Regulatory log noting LPSC approval of Docket U-37882 on 16 December 2026",
+        "short": "Entergy log"
+      },
+      {
+        "url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=j0BgSEfQQco%3D",
+        "label": "Louisiana PSC · ALJ report of proceedings, Docket U-37882",
+        "short": "LPSC ALJ report"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-louisiana.html",
+        "label": "ODC Matrix · Data centers in Louisiana",
+        "short": "Louisiana catalog"
+      }
+    ],
+    "lead": [
+      "On 16 December 2026, Entergy Louisiana said the Louisiana Public Service Commission approved the energy infrastructure associated with Entergy's agreement supporting Meta's data center in Richland Parish ([Entergy](https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills)). Entergy's regulatory log identifies the case as Docket U-37882.",
+      "Entergy said the settlement includes minimum-bill obligations for 20 years, projected customer benefits of more than $4 billion over two decades, and average residential bill savings of about $100 a year once the data center is taking full power."
+    ],
+    "sections": [
+      {
+        "id": "docket",
+        "title": "What the commission docket proposed",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The administrative law judge's report describes Entergy's application as seeking certification of seven 754 MW combined-cycle units, four near the customer site in Richland Parish and three near Big Cajun in Pointe Coupee Parish. Seven units at 754 MW is 5,278 MW. The report also describes three battery projects and customer-funded transmission, including a 90-mile Smalling to El Dorado line and a 150-mile line toward St. Landry Parish ([LPSC ALJ report](https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId=j0BgSEfQQco%3D))."
+          },
+          {
+            "type": "p",
+            "text": "The same report says the commission directed the hearing examiner to compile a record for the commission's own consideration, without a formal recommendation from the administrative law judge. Entergy said Meta will contribute $3 million a year to a bill-assistance program, matched by Entergy shareholders."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/louisiana-psc-entergy-5-2-gw-meta-gas-plants/fig-2.webp",
+            "alt": "Entergy building in New Orleans",
+            "caption": "An Entergy office in Mid-City New Orleans, 2021. Photo: Bart Everson · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Entergy_building,_Mid-City_New_Orleans_1_September_2021.jpg)",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/louisiana-psc-entergy-5-2-gw-meta-gas-plants/fig-3.webp",
+            "alt": "Map of Rayville, Monroe and Baton Rouge",
+            "caption": "Rayville, Monroe and Baton Rouge. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Figures this article does not use",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "News accounts differ on the total project cost and on the commission vote. This article uses Entergy's statement that the commission approved the settlement, and the docket description of the proposed units. Louisiana facilities are listed on the [Louisiana directory](https://odcmatrix.com/data-centers-in-louisiana.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/louisiana-psc-entergy-5-2-gw-meta-gas-plants/fig-1.webp",
+            "alt": "Rayville welcome sign",
+            "caption": "Welcome sign in Rayville, the seat of Richland Parish. Photo: Billy Hathorn · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rayville,_LA,_welcome_sign_IMG_0148.JPG)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-16"
+  },
+  {
+    "slug": "blog-ferc-approves-gas-pipeline-oracle-project-jupiter",
+    "headline": "FERC authorizes Transwestern's Green Chile pipeline for Project Jupiter",
+    "subtitle": "The 17 December 2026 order covers a 17.77-mile lateral and declines to treat the data center as the project under review",
+    "seoTitle": "FERC Green Chile Pipeline Order for Project Jupiter | ODC Matrix",
+    "deck": "FERC issued a certificate to Transwestern Pipeline for the Green Chile Project in Doña Ana County, New Mexico, to supply gas for power generation at Project Jupiter.",
+    "excerpt": "FERC's December order authorizes a gas lateral for Project Jupiter and limits the environmental review to the pipeline itself.",
+    "category": "Power & grid",
+    "tags": [
+      "FERC",
+      "New Mexico",
+      "Oracle",
+      "natural gas"
+    ],
+    "eventDate": "2026-12-17",
+    "caption": "The Organ Mountains in Doña Ana County, New Mexico. Photo: Bureau of Land Management · Public domain · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/ferc-approves-gas-pipeline-oracle-project-jupiter/fig-1.webp",
+        "Cover",
+        "The Organ Mountains in Doña Ana County, New Mexico",
+        1400,
+        932
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.ferc.gov/sites/default/files/2026-12/CP26-80-000.pdf",
+        "label": "FERC · Order issuing certificate, Docket CP26-80-000, 17 December 2026",
+        "short": "FERC order"
+      },
+      {
+        "url": "https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261217-3053",
+        "label": "FERC eLibrary · Order accession 20261217-3053",
+        "short": "FERC eLibrary"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-new-mexico.html",
+        "label": "ODC Matrix · Data centers in New Mexico",
+        "short": "New Mexico catalog"
+      }
+    ],
+    "lead": [
+      "On 17 December 2026, FERC issued a certificate to Transwestern Pipeline Company for the Green Chile Project in Doña Ana County, New Mexico ([FERC order](https://www.ferc.gov/sites/default/files/2026-12/CP26-80-000.pdf)). The order describes an approximately 17.77-mile, 24-inch lateral able to deliver 400,000 dekatherms a day to Green Chile Ventures.",
+      "The order says Green Chile Ventures will use the gas to supply turbines that generate electricity for Project Jupiter, and that Project Jupiter is part of OpenAI and Oracle's infrastructure initiative. Transwestern estimated the project cost at about $60.2 million. The shipper's precedent agreement covers 100% of capacity for a primary term of 17.5 years from the in-service date."
+    ],
+    "sections": [
+      {
+        "id": "review",
+        "title": "What the commission reviewed",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Transwestern is a subsidiary of Energy Transfer. Protests moved the filing from a blanket prior-notice request to a case-specific certificate review. The order requires Transwestern to place the facilities in service within one year."
+          },
+          {
+            "type": "p",
+            "text": "The New Mexico Attorney General argued that staff should have evaluated Project Jupiter's environmental effects and the end use of the gas. FERC concluded that it was not required to consider the environmental impacts of Project Jupiter, the power plant, or the end use of the gas, because those are not the project under the commission's jurisdiction."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-approves-gas-pipeline-oracle-project-jupiter/fig-2.webp",
+            "alt": "Bloom Energy fuel cells at eBay",
+            "caption": "Bloom Energy fuel cells at eBay, an earlier installation by the supplier named in later project reporting. The FERC order itself refers to natural gas-fired turbines. Photo: Bloom Energy · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bloom_Energy_Servers_at_eBay_HQ_-_4405533596.jpg)",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What the certificate does not decide",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The certificate authorizes the jurisdictional lateral. It does not grant a state air permit for the power plant. Hold the Line asked FERC to address a separate non-jurisdictional pipeline associated with Green Chile Ventures. The order records that request. New Mexico facilities are listed on the [New Mexico directory](https://odcmatrix.com/data-centers-in-new-mexico.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-approves-gas-pipeline-oracle-project-jupiter/fig-3.webp",
+            "alt": "Map of Las Cruces and Santa Fe",
+            "caption": "Las Cruces and Santa Fe. Map: ODC Matrix · Boundaries: Natural Earth",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/ferc-approves-gas-pipeline-oracle-project-jupiter/fig-1.webp",
+            "alt": "Organ Mountains",
+            "caption": "The Organ Mountains east of Las Cruces. Photo: Bureau of Land Management · Public domain · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Organ_Mountains_WSA_(9469542743).jpg)",
+            "width": 1400,
+            "height": 932
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-17"
+  },
+  {
+    "slug": "blog-aws-trainium3sr-graviton5-nitro-v7-reinvent",
+    "headline": "AWS introduces Trainium3SR, new Graviton5 instances, and Nitro v7",
+    "subtitle": "Amazon's 1 December 2026 announcement covers inference hardware, six Graviton5 instances, and a new Nitro card",
+    "seoTitle": "AWS Trainium3SR, Graviton5 and Nitro v7 | ODC Matrix",
+    "deck": "Amazon said Trainium3SR pairs Trainium3 with an SRAM-based chip for inference, and announced six Graviton5 instances and Nitro v7.",
+    "excerpt": "Amazon's re:Invent announcement updates its Trainium, Graviton and Nitro chip lines.",
+    "category": "Cooling & hardware",
+    "tags": [
+      "AWS",
+      "Trainium",
+      "Graviton",
+      "chips"
+    ],
+    "eventDate": "2026-12-01",
+    "caption": "The Amazon Spheres in Seattle. Photo: SounderBruce · CC BY-SA 4.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-1.webp",
+        "Cover",
+        "The Amazon Spheres in Seattle",
+        1400,
+        928
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+        "label": "Amazon · Trainium3SR, Graviton5 and Nitro v7 announcement, 1 December 2026",
+        "short": "Amazon"
+      },
+      {
+        "url": "https://odcmatrix.com/chip-manufacturer-aws.html",
+        "label": "ODC Matrix · AWS chip profile",
+        "short": "AWS chips"
+      }
+    ],
+    "lead": [
+      "On 1 December 2026, Amazon announced Trainium3SR, six new Graviton5 instances, and Nitro v7 ([Amazon](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)). Amazon said its custom-silicon portfolio exceeded a $25 billion annual revenue run rate in the second quarter of 2026 and continued to grow at triple-digit percentages in the third quarter.",
+      "Trainium3SR pairs Trainium3 with a new SRAM-based chip. Amazon said Trainium3 handles the prefill phase of inference and the new chip handles decode, the step that generates output tokens."
+    ],
+    "sections": [
+      {
+        "id": "speed",
+        "title": "The Ergo speed figures are Amazon's",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Amazon said its Ergo model generates more than 400 output tokens per second on Trainium3 alone, and up to 2,200 output tokens per second on Trainium3 and Trainium3SR together. Those figures are Amazon's measurements. Trainium3SR was available in limited preview, with more capacity to be added over the following months."
+          },
+          {
+            "type": "p",
+            "text": "Amazon also said Trainium4 is on track for 10 times the compute of Trainium3. The announcement described that as a company target ahead of a later launch."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-2.webp",
+            "alt": "A semiconductor wafer",
+            "caption": "A semiconductor wafer being removed from processing equipment. Photo: YouTube — Purdue Engineering · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_semiconductor_wafer_being_removed_from_processing_equipment.jpg)",
+            "width": 1400,
+            "height": 756
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "title": "Graviton5 and Nitro v7",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Amazon said it launched six new Graviton5 instances and Nitro v7. This article treats the chip claims as Amazon's statements, not as independent benchmarks. Amazon's chip line is summarized on the [ODC Matrix AWS chip profile](https://odcmatrix.com/chip-manufacturer-aws.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-3.webp",
+            "alt": "A Cisco server chassis",
+            "caption": "A Cisco UCS blade server chassis, shown as general-purpose server hardware. Photo: Raysonho · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CiscoUCS.JPG)",
+            "width": 1400,
+            "height": 932
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/aws-trainium3sr-graviton5-nitro-v7-reinvent/fig-1.webp",
+            "alt": "Amazon Spheres",
+            "caption": "The Amazon Spheres in Seattle. Photo: SounderBruce · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amazon_Spheres_from_6th_Avenue,_April_2020.jpg)",
+            "width": 1400,
+            "height": 928
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-01"
+  },
+  {
+    "slug": "blog-new-york-hochul-signs-data-center-moratorium-law",
+    "headline": "Hochul signs New York's Responsible Data Center Development Act",
+    "subtitle": "The governor's office says the law covers 20 MW and 36 MW thresholds and extends a hyperscale moratorium",
+    "seoTitle": "New York Responsible Data Center Development Act | ODC Matrix",
+    "deck": "Governor Kathy Hochul signed S.10642/A.11560. The Senate record shows approval on 23 December 2026 as Chapter 595.",
+    "excerpt": "New York enacted a data center statute. The governor's release and the bill record describe different pieces of the signed deal.",
+    "category": "Policy & community",
+    "tags": [
+      "New York",
+      "moratorium",
+      "regulation",
+      "data centres"
+    ],
+    "eventDate": "2026-12-23",
+    "caption": "The Robert Moses Niagara Power Plant. Photo: Busfahrer · CC BY 3.0 · Wikimedia Commons",
+    "slides": [
+      [
+        "/static/media/blog/new-york-hochul-signs-data-center-moratorium-law/fig-1.webp",
+        "Cover",
+        "The Robert Moses Niagara Power Plant",
+        1400,
+        1050
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law",
+        "label": "New York Governor · Signing announcement, 24 December 2026",
+        "short": "Governor"
+      },
+      {
+        "url": "https://www.nysenate.gov/legislation/bills/2025/S10642",
+        "label": "New York Senate · S10642 status, signed 23 December 2026, Chapter 595",
+        "short": "Senate bill"
+      },
+      {
+        "url": "https://www.assembly.state.ny.us/leg/?bn=A11560",
+        "label": "New York Assembly · A11560 status and bill text",
+        "short": "Assembly bill"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-new-york.html",
+        "label": "ODC Matrix · Data centers in New York",
+        "short": "New York catalog"
+      }
+    ],
+    "lead": [
+      "Governor Kathy Hochul signed the Responsible Data Center Development Act, S.10642/A.11560. The Senate bill record shows the governor signed it on 23 December 2026 as Chapter 595. The governor's office published its announcement on 24 December 2026 ([Governor Hochul](https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law)).",
+      "The governor's release says data centers of 20 MW or more must procure at least 70% of their energy from renewable sources by 2040, will lose state sales-tax breaks, and will no longer qualify for discounted New York Power Authority hydropower. It says data centers of 36 MW and over must hold at least two public hearings and enter a binding community-benefits agreement before the Department of Environmental Conservation approves permits."
+    ],
+    "sections": [
+      {
+        "id": "moratorium",
+        "title": "The moratorium described by the governor",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The governor's office said the law extends the July 2026 moratorium on hyperscale data centers of 36 MW or more by an additional six months, taking effect after the ongoing General Environmental Impact Survey. Senator Kristen Gonzalez said the signed bill extends the moratorium until the end of 2027 and lowers the hyperscale definition to 36 MW."
+          },
+          {
+            "type": "p",
+            "text": "The governor's release also says hyperscale projects must put at least $1 million for each megawatt of power use into a community investment fund, and that new construction must use project labor agreements to qualify for local tax incentives."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/new-york-hochul-signs-data-center-moratorium-law/fig-2.webp",
+            "alt": "Downtown Albany",
+            "caption": "Downtown Albany, New York. Photo: Quintin Soloviev · CC BY 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albany,_New_York.jpg)",
+            "width": 1400,
+            "height": 840
+          }
+        ]
+      },
+      {
+        "id": "text",
+        "title": "The bill text and the chapter amendment",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The Assembly text posted for A11560 defines a large data center as one with peak demand of 20 MW or more and describes a one-year moratorium on department approvals for large data centers. That posted text is not, by itself, a substitute for the chaptered law after the December negotiations. Assemblymember Didi Barrett said the agreement followed chapter-amendment negotiations and that further work is expected in the 2027 session."
+          },
+          {
+            "type": "p",
+            "text": "This article therefore treats the governor's 24 December release and the Senate signing record as the sources for the signed deal, and does not treat the earlier posted bill text as the final statute. New York facilities are listed on the [New York directory](https://odcmatrix.com/data-centers-in-new-york.html)."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/new-york-hochul-signs-data-center-moratorium-law/fig-1.webp",
+            "alt": "Niagara Power Plant",
+            "caption": "The Robert Moses Niagara Power Plant. Photo: Busfahrer · CC BY 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Robert_moses_niagara_power_plant_01.jpg)",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      }
+    ],
+    "byline": "ODC Matrix",
+    "kind": "news",
+    "series": "news-series",
+    "status": "published",
+    "published": "2026-12-31",
+    "related": [],
+    "asOf": "2026-12-23"
   }
 ]

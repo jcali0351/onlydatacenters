@@ -1,0 +1,36 @@
+{
+  "bay0.glb": {
+    "bytes": 814048,
+    "sha256": "69008ff3de9e462453765606bd1e128840616e60a0e9dbbd2b4421aa0f59a5f4",
+    "triangles": 6952,
+    "textures": 2,
+    "draws": 3
+  },
+  "bay1.glb": {
+    "bytes": 316896,
+    "sha256": "218ef6b2d8c5995e0c042f78528ce9319c5d84e018f968cb784f968ef030ff80",
+    "triangles": 756,
+    "textures": 2,
+    "draws": 3
+  },
+  "bay.py": {
+    "bytes": 4033,
+    "sha256": "b12c8437c3f92b730117d341c108f1c9d6aeadbaa9c7e374318007eb87d32631"
+  },
+  "index.html": {
+    "bytes": 1650,
+    "sha256": "4fcdb136f7b337f21dffcbb15f0aad4ace5eb61dc25475aeb1b2926ee4730556"
+  },
+  "credits.json": {
+    "bytes": 4285,
+    "sha256": "898eeb154d30815bc31b5c583efcf664f8162fd1fb62ce107b25773dc589005b"
+  },
+  "bay0.jpg": {
+    "bytes": 87187,
+    "sha256": "98d4b9666953ccbb3d761a4936b4c540b6ad300a40e8ad87e3e19721de7dbe22"
+  },
+  "bay1.jpg": {
+    "bytes": 67081,
+    "sha256": "fb65b192a1b1537aa1c00a21a59359de7dbac02b3700dcd5f6b46ba16e8bd74b"
+  }
+}

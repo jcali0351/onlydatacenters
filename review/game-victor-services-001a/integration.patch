@@ -1,0 +1,52 @@
+diff --git a/cms/rampage/rampage.js b/cms/rampage/rampage.js
+--- a/cms/rampage/rampage.js
++++ b/cms/rampage/rampage.js
+@@ -22,4 +22,5 @@
+ import {createPad} from "./gamepad.js";
+ import {createMissions} from "./missions.js";
++import {mountVictorServices} from "./victor-services.js";
+ import {RIVALS,createRivals} from "./rivals.js";
+ import {createLook} from "./look.js";
+@@ -2125,4 +2126,5 @@
+     const hit=i=>id===lastPad&&pressed[i]&&!down[i];
+     const close=hit(1),pauseKey=hit(9),go=hit(0),dir=hit(12)?-1:hit(13)?1:0;
++    const tab=hit(4)||hit(14)?-1:hit(5)||hit(15)?1:0;
+     lastPad=id;down=pressed;
+     if(!shop){
+@@ -2131,4 +2133,5 @@
+     }
+     if(!inRange()||close||pauseKey){finish(shop,pauseKey?"pause":"street");return true}
++    if(tab&&shop.services){shop.services.move(tab);return true}
+     const buttons=Array.from(shop.querySelectorAll("button:enabled"));
+     if(dir)buttons[(Math.max(0,buttons.indexOf(document.activeElement))+dir+buttons.length)%buttons.length]?.focus();
+@@ -2142,4 +2145,5 @@
+     }
+     heldKeys.add(e.code);e.stopImmediatePropagation();
++    if(!e.repeat&&shop.services?.key(e.code)){e.preventDefault();return}
+     if(e.repeat||!["Tab","Enter","Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();
+     if(!e.repeat&&(e.code==="Escape"||e.code==="KeyP"))finish(shop,e.code==="KeyP"?"pause":"street");
+@@ -2174,4 +2178,7 @@
+       b.textContent=label;b.onclick=fn;b.dataset.offer=id||"";body.append(b);return b;
+     }
++    // Quest system, when there is one: camp.victorQuests={status(id),start(id)}. Without it both cases say they are not open yet.
++    let relist=null;
++    d.services=mountVictorServices(d,{status,section:body,quests:()=>camp.victorQuests,onShop(){try{relist?.()}catch{status.textContent="Workbench unavailable. No order placed."}}});
+     try{
+       const m=await import("./tech-race-adapter.js");
+@@ -2210,5 +2217,5 @@
+         buy.style.background="#00c7f6";buy.style.color="#041922";
+       }
+-      list();
++      relist=list;list();
+     }catch{status.textContent="Workbench unavailable. No order placed."}
+   }
+diff --git a/cms/midnight/studio.py b/cms/midnight/studio.py
+--- a/cms/midnight/studio.py
++++ b/cms/midnight/studio.py
+@@ -213,5 +213,5 @@
+ game=read(ramp/"rampage.js")
+ put("campus-plot.js",read(ramp/"campus-plot.js"))
+-for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js","landmarks.js","rivals.js","doors.js","rubble.js","vehicles.js","hero.js","gamepad.js","missions.js","look.js","surfaces.js"):
++for part in ("arsenal.js","ragdoll.js","campaign.js","remains.js","soundscape.js","gear.js","loot.js","saves.js","panel.js","landmarks.js","rivals.js","doors.js","rubble.js","vehicles.js","hero.js","gamepad.js","missions.js","look.js","surfaces.js","victor-services.js"):
+     put(part,read(ramp/part))
+     if part=="campaign.js": files[part]=files[part].replace(b'./campus-plot.js"',b'./campus-plot.js?v='+digest(files["campus-plot.js"])[:12].encode()+b'"')

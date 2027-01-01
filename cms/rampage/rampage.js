@@ -604,7 +604,7 @@ const pm=gfx.particles(),px=gfx.particleData(pg,PN);
 const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;pts.renderOrder=5;scene.add(pts);
 // kind g: 0 smoke, 1 glow, -1 solid drop
 function puff(x,y,z,vx,vy,vz,size,grow,life,c,a,g=0,grav=0,o){const p=parts[pi],i=pi;pi=(pi+1)%PN;col.set(c);Object.assign(p,{x,y,z,vx,vy,vz,size,grow,d:life,t:0,r:col.r,g:col.g,b:col.b,a,k:g,grav,i,stain:o});}
-function dust(x,y,z,n,s=1,c=0xb9a88f){for(let i=0;i<n;i++)puff(x+R(-s,s),y+R(0,s),z+R(-s,s),R(-2,2)*s,R(.5,2.4)*s,R(-2,2)*s,R(.8,1.8)*s,2.4*s,R(.7,1.5),c,R(.12,.28))}
+function dust(x,y,z,n,s=1,c=0xb9a88f){noticeDust(x,z,n);for(let i=0;i<n;i++)puff(x+R(-s,s),y+R(0,s),z+R(-s,s),R(-2,2)*s,R(.5,2.4)*s,R(-2,2)*s,R(.8,1.8)*s,2.4*s,R(.7,1.5),c,R(.12,.28))}
 function sparks(x,y,z,n,c=0xffc266,f=7){for(let i=0;i<n;i++)puff(x,y,z,R(-f,f),R(0,f),R(-f,f),R(.05,.12),0,R(.25,.7),c,1,1,14)}
 function leaves(x,y,z){for(let i=0;i<22;i++)puff(x+R(-1,1),y+R(-1,1),z+R(-1,1),R(-3,3),R(0,4),R(-3,3),R(.12,.24),0,R(1,2),pick([0x5e8f3a,0x446f2d,0x7fa648]),1,-1,5)}
 function gore(x,y,z,dx,dz,n=26){if(!opt.blood){dust(x,y,z,5,.5);return}
@@ -765,6 +765,32 @@ folk.forEach(calm);
 function bonk(p,dx,dz,f){if(p.st==="air")return;const low=p.st==="down";if(!low&&p.hip)local(p,p.hip.x,p.hip.z);p.y=low?.35:p.hh||.92;p.st="air";p.vx=dx*f+R(-1,1);p.vz=dz*f+R(-1,1);p.vy=R(5,8);p.w=R(5,9)*pick([-1,1]);p.wr=R(-4,4);p.t=0;p.sp=0;change(p,"air",.12);label(pick(["BONK!","BOING!","WHOOPS!","OOF!"]),p.x,2.4,p.z,"pop");heat(4);stats.bonk++;sound("bonk",p.x,p.z);for(let i=0;i<8;i++)puff(p.x,1.4,p.z,R(-3,3),R(1,4),R(-3,3),.22,0,.7,0xffe14d,1,1,6)}
 // Visual only. Scrub the authored GetUp pose backwards into a fall, then recover
 // in place. No displacement, collision response, points, or changes to saves.
+// A short visual brace for nearby scenery dust. Never move the visitor's world position.
+const startles=new WeakMap();
+function noticeDust(x,z,n){
+  if(STILL||n<2||!run)return;
+  for(const p of visitors){
+    if(!p.drawn||p.reaction||Math.abs(x-p.x)>5||Math.abs(z-p.z)>5)continue;
+    const old=startles.get(p);
+    if(old&&TT-old.at<1.35)continue;
+    const d=Math.hypot(x-p.x,z-p.z);
+    if(d<5)startles.set(p,{at:TT,sign:x<p.x?1:-1});
+  }
+}
+function drawVisitor(p){
+  const old=startles.get(p),age=old?TT-old.at:2;
+  const t=STILL?0:p.reaction?Math.sin(Math.PI*Math.min(1,p.reaction/.36)):
+    age>=0&&age<.86?sm(Math.min(1,age/.14))*(1-sm(clamp((age-.14)/.72,0,1))):0;
+  const side=old?.sign||1;
+  dummy.position.set(p.x,0,p.z);
+  dummy.rotation.set(.17*t,p.ry+.31*t*side,.065*t*side,"YXZ");
+  dummy.scale.set(p.sc,p.sc*(1-.085*t),p.sc);
+  dummy.updateMatrix();
+  const m=folkMesh[p.role];m.setMatrixAt(p.i,dummy.matrix);
+  m.instanceMatrix.needsUpdate=true;
+  crowd[p.role].tex.needsUpdate=true;
+}
+
 function visitorHazard(x,z,r){
   for(const p of visitors)if(p.drawn&&!p.reaction&&!p.rest&&(p.x-x)**2+(p.z-z)**2<r*r){
     p.st="down";p.sp=0;p.reaction=.001;p.age=0;change(p,"up",.14);
@@ -787,7 +813,7 @@ function stepVisitors(dt,T){
       const t=p.reaction+=elapsed,d=crowd[p.role].clips.GetUp.dur;
       p.ct=(t<.55?d*(1-sm(t/.55)):Math.max(0,t-.85))-elapsed;
       if(t>=.85+d)endReaction(p);
-      posePerson(p,elapsed);crowd[p.role].tex.needsUpdate=true;
+      posePerson(p,elapsed);drawVisitor(p);
       continue;
     }
     const u=T*.86+p.ph,[x,z]=p.home;
@@ -801,9 +827,7 @@ function stepVisitors(dt,T){
     }else if(p.pro)change(p,Math.sin(u*.4)>.62?"move":"protest",.52);
     p.ry+=clamp(wrap(heading+.19*Math.sin(u)-p.ry),-elapsed*3,elapsed*3);
     posePerson(p,elapsed);
-    dummy.position.set(p.x,0,p.z);dummy.rotation.set(0,p.ry,0);dummy.scale.setScalar(p.sc);dummy.updateMatrix();
-    folkMesh[p.role].setMatrixAt(p.i,dummy.matrix);
-    folkMesh[p.role].instanceMatrix.needsUpdate=true;crowd[p.role].tex.needsUpdate=true;
+    drawVisitor(p);
   }
   voiceAmbient(dt,visitors,me,mode==="camp"?camp.state:null);
 }
@@ -1407,7 +1431,7 @@ function reset(m=mode){
   walkCarry=0;
   doors.shut();  for(let i=0;i<C.length;i++){const c=C[i];if(!c.alive){c.alive=true;place(i)}c.hp=c.hp0}statics.instanceMatrix.needsUpdate=true;for(const s of S){s.gone=s.dirty=0;s.down=false}
   falls.length=0;rubble.clear();vehicles?.begin(m==="free"||m==="camp");di=0;dec.count=0;tn=0;treads.count=0;springs.length=0;rockets.length=0;for(const p of props){p.down=p.rx=p.rz=p.y=0;p.ry=p.yaw;p.smash=0;[p.x,p.z]=p.home;setProp(p)}
-  for(const p of visitors){if(p.reaction){endReaction(p);p.mix=1}p.rest=0}
+  for(const p of visitors){startles.delete(p);if(p.reaction){endReaction(p);p.mix=1}p.rest=0}
   resetCars();for(const p of folk){p.home=[...p.home0];calm(p)}for(const f of foes){f.on=f.node.visible=false;f.burn=0;if(f.beam)f.beam.visible=false}dolls.clear();arms.clear();remains.clear();for(const g of gibs){scene.remove(g.g);g.own?.dispose()}gibs.length=0;loot.clear();streak=streakT=windT=0;toastEl.replaceChildren();labs.forEach(l=>l.e.remove());labs.length=0;
 }
 function start(m){
@@ -2521,7 +2545,61 @@ async function robots(){
     }
   }catch(e){scenery.failed.push("bot-rack-mid")}
 }
+// Mechanical shutdown dressing. Read the existing defeat clock, with no simulation
+// particles, gameplay random numbers, new sounds, persistent debris or callbacks.
+const shutdownFX=(()=>{
+  if(STILL)return ()=>{};
+  const limit=TOUCH?36:96,per=TOUCH?12:24;
+  const bits=new THREE.InstancedMesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial(),limit);
+  bits.name="Shutdown flecks";bits.visible=false;bits.frustumCulled=false;
+  scene.add(bits);
+  const part=new THREE.Object3D(),tint=new THREE.Color();
+  return ()=>{
+    let count=0;
+    for(const f of foes){
+      if(!f.on||!f.node.visible||!f.dead)continue;
+      const rig=!f.human&&["robot","riot","scrap","boss"].includes(f.type),small=f.type==="mite"||f.type==="stalker";
+      if(!rig&&!small)continue;
+      const t=f.dead;
+      if(rig&&f.p&&t<1.6){
+        const fold=sm(Math.min(1,t/.42)),settle=Math.sin(Math.min(1,t/.68)*Math.PI);
+        f.p.head.rotation.x=.58*fold;
+        f.p.torso.rotation.z=.14*settle*f.fall;
+        f.p.armL.rotation.z=.16*fold+.24*settle;
+        f.p.foreL.rotation.x=-.9*fold;
+        f.p.armR.rotation.z=-.24*fold-.08*settle;
+        f.p.foreR.rotation.x=-.54*fold;
+        f.p.shinL.rotation.x=.35*fold;f.p.shinR.rotation.x=.17*fold;
+      }
+      if(t>=1.25||count>=limit||Math.hypot(f.x-cam.position.x,f.z-cam.position.z)>32)continue;
+      const scale=small?(f.type==="mite"?.28:.62):SIZE[f.type]||1;
+      for(let j=0;j<per&&count<limit;j++){
+        const chip=j%3===0,u=(t-(j%4)*.029)/(chip?1.12:.42+.05*(j%5));
+        if(u<0||u>=1)continue;
+        const a=j*2.39996+f.ry,r=(.2+u*(1.1+.26*(j%4)))*scale;
+        const h=(small?.7:1.28)*(1-u)+Math.sin(u*Math.PI)*(.32+.12*(j%5));
+        part.position.set(f.x+Math.cos(a)*r,f.y+.045+h*scale,f.z+Math.sin(a)*r);
+        const size=scale*(1-sm(clamp((u-.53)/.47,0,1)));
+        if(chip){
+          part.rotation.set(a+u*9,u*7,j+u*4);
+          part.scale.set(.115,.046,.17).multiplyScalar(size);
+          tint.setHex(j%2?0x506579:0xb0bbbf);
+        }else{
+          part.rotation.set(0,-a,.55-1.5*u,"YXZ");
+          part.scale.set(.24+.04*(j%3),.021,.021).multiplyScalar(size);
+          tint.setHex(j%2?0xffac44:0x91eaff).multiplyScalar(1.38-u);
+        }
+        part.updateMatrix();bits.setMatrixAt(count,part.matrix);bits.setColorAt(count++,tint);
+      }
+    }
+    bits.visible=count>0;bits.count=count;
+    if(count){bits.instanceMatrix.needsUpdate=true;bits.instanceColor.needsUpdate=true}
+  };
+})();
+
+
 function stepRobots(dt){
+  shutdownFX();
   for(const s of[bots.spiders,bots.mites])if(s){let any=false;s.list.forEach((f,i)=>{if(!f.on||!f.node.visible){s.kit.remove(i);return}any=true;const k=f.dead?Math.min(1,f.dead*2.6):0;s.kit.place(i,{x:f.x,z:f.z,ry:f.ry,y:f.y-Math.max(0,f.dead-9)*.4,size:s.size||.62,fold:k,roll:k*.35*(f.fall||1)})});if(any||s.was)s.kit.step(dt);s.was=any}
 }
 const dress=()=>{drawSeen(carMesh,4.2,.9);for(const r in folkMesh)drawSeen(folkMesh[r],2.6,1);return plantTrees()}

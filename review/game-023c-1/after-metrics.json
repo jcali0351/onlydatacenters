@@ -1,0 +1,207 @@
+{
+ "label": "after",
+ "query": "?calm&q=high",
+ "viewport": [
+  1280,
+  720
+ ],
+ "readyMs": 11194,
+ "heroMs": 27918,
+ "allLoadedMs": null,
+ "scenes": {
+  "02-street-third": {
+   "calls": 125,
+   "triangles": 1117683,
+   "geometries": 127,
+   "textures": 64,
+   "programs": 116,
+   "frameMsMedian": 1569.6,
+   "frameMsP95": 2715.3
+  },
+  "04-campus-gate": {
+   "calls": 72,
+   "triangles": 797197,
+   "geometries": 128,
+   "textures": 64,
+   "programs": 118,
+   "frameMsMedian": 1112.7,
+   "frameMsP95": 2194
+  },
+  "05-campus-yard": {
+   "calls": 112,
+   "triangles": 522775,
+   "geometries": 162,
+   "textures": 65,
+   "programs": 120,
+   "frameMsMedian": 819.5,
+   "frameMsP95": 1602.5
+  },
+  "06-hero-front": {
+   "calls": 172,
+   "triangles": 770346,
+   "geometries": 231,
+   "textures": 85,
+   "programs": 127,
+   "frameMsMedian": 999,
+   "frameMsP95": 2179.4
+  },
+  "07-hero-face": {
+   "calls": 187,
+   "triangles": 910162,
+   "geometries": 272,
+   "textures": 89,
+   "programs": 127,
+   "frameMsMedian": 958.4,
+   "frameMsP95": 2226.4
+  },
+  "08-hero-side-walk": {
+   "calls": 158,
+   "triangles": 645844,
+   "geometries": 305,
+   "textures": 89,
+   "programs": 127,
+   "frameMsMedian": 1009.1,
+   "frameMsP95": 1598.3
+  },
+  "09-town-wide": {
+   "calls": 156,
+   "triangles": 1300822,
+   "geometries": 310,
+   "textures": 90,
+   "programs": 127,
+   "frameMsMedian": 1560.6,
+   "frameMsP95": 2852.9
+  },
+  "10-campus-wide": {
+   "calls": 66,
+   "triangles": 664980,
+   "geometries": 314,
+   "textures": 90,
+   "programs": 127,
+   "frameMsMedian": 1059.3,
+   "frameMsP95": 2504
+  },
+  "12-blast": {
+   "calls": 137,
+   "triangles": 1131252,
+   "geometries": 324,
+   "textures": 91,
+   "programs": 129,
+   "frameMsMedian": 2330.5,
+   "frameMsP95": 4518.5
+  },
+  "14-fire-smoke": {
+   "calls": 120,
+   "triangles": 1002700,
+   "geometries": 324,
+   "textures": 91,
+   "programs": 129,
+   "frameMsMedian": 2657.3,
+   "frameMsP95": 3039.4
+  }
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "look": {
+  "version": "023C-1",
+  "tier": "high",
+  "auto": false,
+  "post": true,
+  "supported": true,
+  "pixelRatio": 1,
+  "shadowMap": 2048,
+  "samples": 4,
+  "steps": 0,
+  "tagged": 1,
+  "relief": 20,
+  "sun": {
+   "dir": [
+    0.554,
+    0.742,
+    0.377
+   ],
+   "fromSky": true,
+   "elevation": 47.9
+  },
+  "frame": {
+   "median": 0,
+   "p95": 0,
+   "n": 0
+  }
+ },
+ "gl": {
+  "renderer": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "pixelRatio": 1,
+  "shadows": true
+ },
+ "heapMB": 196.8,
+ "requests": 160,
+ "payloadMB": 93.93,
+ "notFound": [
+  "/favicon.ico",
+  "/favicon.ico"
+ ],
+ "byType": {
+  "html": 0,
+  "css": 0.04,
+  "js": 1.32,
+  "mjs": 0.03,
+  "jpg": 1.57,
+  "glb": 88.83,
+  "hdr": 1.37,
+  "mp3": 0.25,
+  "wav": 0.52
+ },
+ "largest": [
+  [
+   "/cast/bot-spider.glb",
+   3.81
+  ],
+  [
+   "/cast/hero-john.glb",
+   2.91
+  ],
+  [
+   "/cast/v-ifv.glb",
+   2.7
+  ],
+  [
+   "/cast/tank.glb",
+   2.6
+  ],
+  [
+   "/cast/bld-office.glb",
+   2.36
+  ],
+  [
+   "/cast/bld-hq.glb",
+   2.06
+  ],
+  [
+   "/cast/bld-giga.glb",
+   2.02
+  ],
+  [
+   "/cast/overlord.glb",
+   1.98
+  ],
+  [
+   "/cast/bot-scrap.glb",
+   1.94
+  ],
+  [
+   "/cast/tree-birch.glb",
+   1.9
+  ],
+  [
+   "/cast/tree-oak.glb",
+   1.7
+  ],
+  [
+   "/cast/tree-cherry.glb",
+   1.68
+  ]
+ ]
+}

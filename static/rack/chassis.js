@@ -579,10 +579,11 @@ function overlay(b,items){
     if(inst.instanceColor)inst.instanceColor.needsUpdate=true;
   };
 }
-export function chassis(units,items){
+export function chassis(units,items,opts={}){
   const root=new T.Group(),b=builder(root),H=plinth+units*U+52;
+  const skip=opts?.skipIds;
   steelwork(b,units,H);
-  items.forEach(item=>device(b,item));
+  items.forEach(item=>{if(!skip?.has(item.id))device(b,item)});
   dressing(b,items,H-52);
   const lights=b.finish();
   const bus=paths(root,items,units),tint=overlay(root,items);

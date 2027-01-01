@@ -1,0 +1,100 @@
+{"lane":"B","slug":"oif-448g-1600zr-ai-optics","event":"OIF advances 448G electrical lanes and 1600ZR 1.6T optical networking standards for AI clusters","date":"2026-10-03"}
+{"lane":"B","slug":"microsoft-maia-custom-ai-silicon-deployment","event":"Microsoft unveils next-gen Maia custom AI chip and large-scale inference deployment plan","date":"2026-10-13"}
+{"lane":"B","slug":"nvidia-cisco-pluggable-optics-ai-factories","event":"NVIDIA and Cisco introduce new pluggable optics form factor to scale AI factories","date":"2026-10-14"}
+{"lane":"B","slug":"grid-equipment-factory-wave-transformers","event":"Seven US grid-equipment and transformer factories totaling $1.84B announced in eight weeks","date":"2026-10-15"}
+{"lane":"B","slug":"ocp-mt-diablo-800vdc-sidecar-power-rack","event":"OCP publishes final Mt. Diablo v1.0.0 sidecar power rack spec from Microsoft, Meta and Google for 800kW-1MW+ racks","date":"2026-10-21"}
+{"lane":"B","slug":"equinix-epic-liquid-cooling-testing-lab","event":"Equinix launches EPIC liquid-cooled testing environment for AI colocation workloads","date":"2026-10-22"}
+{"lane":"B","slug":"infineon-nvidia-gan-800vdc-power-conversion","event":"Infineon and NVIDIA partner on GaN power conversion for 800VDC data center racks","date":"2026-10-23"}
+{"lane":"B","slug":"oracle-nvidia-vera-rubin-general-availability","event":"NVIDIA Vera Rubin GPUs and Vera CPUs reach general availability on Oracle Cloud","date":"2026-10-28"}
+{"lane":"B","slug":"chemours-faizeon-two-phase-liquid-cooling","event":"Chemours launches Faizeon two-phase liquid cooling fluids for AI data centers","date":"2026-11-04"}
+{"lane":"B","slug":"eaton-ac-to-dc-800v-data-center-migration","event":"Eaton CEO confirms AC-to-DC data center migration as ABB orders jump 40% and Schneider sales rise 17%","date":"2026-11-06"}
+{"lane":"B","slug":"amd-instinct-mi400-mi455x-helios-racks","event":"AMD advances Instinct MI400 series (MI450X/MI455X) and Helios rack-scale AI platform","date":"2026-11-13"}
+{"lane":"B","slug":"nvidia-rubin-hpc-gpu-sc26","event":"NVIDIA unveils Rubin HPC GPU for agentic AI science and engineering at SC26","date":"2026-11-17"}
+{"lane":"B","slug":"san-antonio-purple-pipe-reclaimed-water-limit","event":"San Antonio reclaimed purple-pipe water network approaches 10,000 acre-feet/year remaining limit","date":"2026-11-18"}
+{"lane":"B","slug":"coolit-ecolab-3mw-cdu-sc26","event":"CoolIT and Ecolab launch 3MW coolant distribution unit at SC26 alongside Delta and Compal liquid cooling","date":"2026-11-19"}
+{"lane":"B","slug":"lambda-nvidia-photonics-switches-qscale","event":"Lambda deploys NVIDIA Photonics co-packaged optical switches at QScale data center","date":"2026-11-21"}
+{"lane":"B","slug":"vertiv-expands-800vdc-power-systems-ai","event":"Vertiv expands 800 VDC power systems lineup for AI data centers","date":"2026-11-26"}
+{"lane":"B","slug":"aws-trainium3sr-graviton5-nitro-v7-reinvent","event":"AWS unveils Trainium3SR, Trainium4 preview, Graviton5 and Nitro v7 custom silicon at re:Invent","date":"2026-12-02"}
+{"lane":"B","slug":"aws-launches-nvidia-vera-rubin-ultraservers","event":"AWS launches NVIDIA Vera Rubin UltraServers and Rubin GPU instances at re:Invent","date":"2026-12-03"}
+{"lane":"B","slug":"aws-12-month-modular-data-center-build","event":"AWS compresses data center development timeline to 12 months via modular construction","date":"2026-12-05"}
+{"lane":"B","slug":"semianalysis-us-data-center-labor-modular","event":"SemiAnalysis finds US has enough data center workers overall but geographic mismatch drives modular shift","date":"2026-12-14"}
+{"lane":"B","slug":"amazon-cdm-smith-mississippi-reclaimed-water","event":"Amazon selects CDM Smith for reclaimed wastewater cooling at up-to-1GW Mississippi data center campus","date":"2026-12-18"}
+{"lane":"B","slug":"johns-hopkins-us-grid-equipment-shortfall-2030","event":"Johns Hopkins report warns US faces critical shortfall of transformers and grid equipment by 2030","date":"2026-12-23"}
+{"lane":"B","slug":"europe-eesc-data-center-waste-heat-recovery","event":"European Economic and Social Committee warns Europe is wasting recoverable data center heat","date":"2026-12-24"}
+{"lane":"B","slug":"ls-electric-500m-bloom-switchgear-orders","event":"LS ELECTRIC surpasses $500M in switchgear orders for Bloom Energy AI data center deployments","date":"2026-12-29"}
+{"lane":"B","slug":"broadcom-marvell-optical-chip-1-6t-shortage","event":"TrendForce warns component shortages push 1.6T optical transceiver costs up and Broadcom/Marvell waits to 2 years","date":"2026-12-31"}
+{"lane":"C","slug":"nebius-50mw-lease-aib-data-centers","event":"Nebius signs 50MW colocation lease with AIB Data Centers","date":"2026-10-01"}
+{"lane":"C","slug":"ibm-silicon-valley-research-campus-data-center-sale","event":"Former IBM research campus in Silicon Valley set to be acquired by data center firm","date":"2026-10-05"}
+{"lane":"C","slug":"meta-mason-county-kentucky-3000-acre-campus","event":"Meta named as company behind 3,000-acre data center project in Mason County, Kentucky","date":"2026-10-15"}
+{"lane":"C","slug":"cbre-acquires-onnec-data-center-services","event":"CBRE acquires data center infrastructure services firm Onnec","date":"2026-10-20"}
+{"lane":"C","slug":"coreweave-22-5mw-atnorth-denmark-lease","event":"CoreWeave leases 22.5MW from atNorth data center in Denmark","date":"2026-10-27"}
+{"lane":"C","slug":"naver-10bn-brookfield-nvidia-investment","event":"Naver closes $10bn AI infrastructure investment from Brookfield and Nvidia","date":"2026-10-29"}
+{"lane":"C","slug":"microsoft-q3-earnings-25-year-data-center-life","event":"Microsoft says its data centers can last 25 years while reporting Q3 cloud earnings and lower capex","date":"2026-10-29"}
+{"lane":"C","slug":"equinix-q3-2026-record-bookings-533m","event":"Equinix posts record Q3 2026 annualized gross bookings of $533m, up 35 percent","date":"2026-10-30"}
+{"lane":"C","slug":"digital-realty-q3-2026-revenue-backlog","event":"Digital Realty Q3 2026 revenue hits $1.9bn with a $2.5bn backlog","date":"2026-11-02"}
+{"lane":"C","slug":"aramco-acquires-49-percent-stake-humain","event":"Saudi Aramco acquires 49% stake in Saudi AI infrastructure firm Humain","date":"2026-11-03"}
+{"lane":"C","slug":"hyperscalers-131bn-debt-equity-ai-buildout","event":"Big four hyperscalers raising more than $131bn in debt and equity for AI data center buildout","date":"2026-11-03"}
+{"lane":"C","slug":"coreweave-3-66bn-revenue-capital-markets-volatility","event":"CoreWeave posts $3.66bn revenue and addresses capital markets volatility","date":"2026-11-12"}
+{"lane":"C","slug":"blackstone-5bn-aws-joint-venture-majority-stake","event":"Blackstone Digital Infrastructure Trust acquires majority stake in AWS joint venture for $5bn","date":"2026-11-16"}
+{"lane":"C","slug":"macquarie-200mw-sydney-data-center-campus","event":"Macquarie Data Centres eyes 200MW campus in Sydney, Australia","date":"2026-11-17"}
+{"lane":"C","slug":"blue-owl-reit-acquires-virginia-gcdc-building","event":"Blue Owl data center REIT acquires first building on GCDC campus in Virginia","date":"2026-11-18"}
+{"lane":"C","slug":"oracle-secures-funding-openai-buildout","event":"Oracle secures funding needed for OpenAI data center buildout","date":"2026-11-23"}
+{"lane":"C","slug":"core-scientific-1bn-credit-agreement","event":"Core Scientific closes $1bn+ credit agreement for AI data center buildout","date":"2026-11-30"}
+{"lane":"C","slug":"baseten-3bn-series-g-ai-infrastructure","event":"AI workload platform Baseten secures $3bn in Series G funding round","date":"2026-12-05"}
+{"lane":"C","slug":"nscale-anyscale-talks-end-monarch-campus-paused","event":"Nscale and Anyscale end acquisition talks as construction pauses at Anthropic Monarch campus","date":"2026-12-10"}
+{"lane":"C","slug":"global-colocation-revenues-surpass-20bn-q3-2026","event":"Global colocation revenues surpass $20bn in Q3 2026","date":"2026-12-11"}
+{"lane":"C","slug":"oracle-completes-openai-abilene-stargate-campus","event":"Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule","date":"2026-12-15"}
+{"lane":"C","slug":"digital-realty-1-4bn-north-america-apg-fund","event":"Digital Realty closes $1.4bn North America strategy with $600m APG investment","date":"2026-12-15"}
+{"lane":"C","slug":"meta-claims-2026-data-center-buildout-target-met","event":"Meta denies reports it is behind data center target and claims 2026 goal achieved","date":"2026-12-18"}
+{"lane":"C","slug":"coreweave-140mw-ellisville-mississippi-campus","event":"CoreWeave plans 140MW data center in Ellisville, Mississippi","date":"2026-12-23"}
+{"lane":"C","slug":"sovereign-green-1-2gw-western-australia-campus","event":"Sovereign Green plots potential 1.2GW data center in Western Australia","date":"2026-12-23"}
+{"lane":"A","slug":"amazon-constellation-calvert-cliffs-nuclear-ppa","event":"Amazon signs 20-year PPA with Constellation for 190MW nuclear uprate at Calvert Cliffs in Maryland","date":"2026-10-01"}
+{"lane":"A","slug":"miso-lars-fast-track-large-load-study","event":"MISO proposes 120-day LARS fast-track study process for >200MW large loads and new generation","date":"2026-10-06"}
+{"lane":"A","slug":"google-constellation-pjm-nuclear-gas-deal","event":"Google and Constellation strike 890MW nuclear uprate and 3.6GW power deal in PJM","date":"2026-10-07"}
+{"lane":"A","slug":"ferc-rejects-pjm-large-load-curtailment-plan","event":"FERC approves PJM data center registry but rejects most of PJM large-load curtailment plan","date":"2026-10-13"}
+{"lane":"A","slug":"nerc-ai-data-center-reliability-standards","event":"NERC reliability standards for AI data centers and crypto miners pass final ballot","date":"2026-10-16"}
+{"lane":"A","slug":"aep-30-percent-capex-hike-data-center-grid","event":"American Electric Power raises capital plan 30% on generation and transmission for data center loads","date":"2026-10-29"}
+{"lane":"A","slug":"firstenergy-26-gw-data-center-pipeline","event":"FirstEnergy data center pipeline climbs to 26GW in Q3 across its PJM utilities","date":"2026-10-30"}
+{"lane":"A","slug":"caiso-large-load-interconnection-rules","event":"CAISO proposes new interconnection rules for large loads seeking California grid access","date":"2026-10-31"}
+{"lane":"A","slug":"national-grid-teesside-3-2-gw-substation","event":"National Grid buys land in Teesside, UK for 3.2GW substation to power AI Growth Zone data center","date":"2026-11-02"}
+{"lane":"A","slug":"alliant-energy-wisconsin-1-gw-data-center-contracts","event":"Wisconsin utility Alliant Energy expects to sign 1GW of data center supply contracts in six months","date":"2026-11-03"}
+{"lane":"A","slug":"pjm-revised-data-center-backstop-procurement","event":"PJM revises its data center backstop procurement plan after FERC rejection","date":"2026-11-04"}
+{"lane":"A","slug":"grid-operators-file-large-load-reforms-ferc","event":"US grid operators file closely watched large-load interconnection reforms at FERC","date":"2026-11-18"}
+{"lane":"A","slug":"google-quaise-oregon-50mw-geothermal-ppa","event":"Google signs 50MW deep-geothermal PPA with Quaise Energy for Oregon data centers","date":"2026-11-18"}
+{"lane":"A","slug":"pjm-12-month-grid-connection-proposal","event":"PJM submits FERC proposal aimed at cutting data center and power plant connection times to 12 months","date":"2026-11-20"}
+{"lane":"A","slug":"tva-1-7b-data-center-deal-large-load-tariff","event":"TVA touts $1.7B data center deal under its new large-load tariff","date":"2026-11-24"}
+{"lane":"A","slug":"cheyenne-light-wyoming-microsoft-google-deals","event":"Bright Horizon utility Cheyenne Light lands Microsoft and Google data center deals in Wyoming","date":"2026-11-25"}
+{"lane":"A","slug":"spp-22-8b-transmission-plan-colorado-expansion","event":"SPP expands with Black Hills Colorado member and unveils $22.8B transmission plan","date":"2026-11-30"}
+{"lane":"A","slug":"texas-puc-el-paso-electric-500m-meta-gas-plant","event":"Texas PUC approves El Paso Electric $500M gas plant to serve Meta data center","date":"2026-12-05"}
+{"lane":"A","slug":"ercot-texas-data-center-queue-audit","event":"ERCOT audit finds most planned Texas data centers have no end-use customer under contract","date":"2026-12-11"}
+{"lane":"A","slug":"louisiana-psc-entergy-5-2-gw-meta-gas-plants","event":"Louisiana PSC approves 7 new Entergy gas plants totaling 5.2GW for Meta data center campus","date":"2026-12-17"}
+{"lane":"A","slug":"colorado-puc-approves-xcel-data-center-tariff","event":"Colorado PUC approves Xcel Energy large-load tariff to shield ratepayers from data center costs","date":"2026-12-19"}
+{"lane":"A","slug":"ferc-approves-gas-pipeline-oracle-project-jupiter","event":"FERC approves natural gas pipeline to power Oracle 2.5GW Project Jupiter data center in New Mexico","date":"2026-12-21"}
+{"lane":"A","slug":"texas-approves-amazon-vistra-nuclear-colocation","event":"Texas regulators approve Amazon-Vistra 1.2GW Comanche Peak nuclear co-location net metering deal","date":"2026-12-22"}
+{"lane":"A","slug":"uk-post-2030-grid-connection-pause-warning","event":"UK government weighs pausing post-2030 grid connection offers threatening data center buildout","date":"2026-12-23"}
+{"lane":"A","slug":"germany-54-transmission-grid-connections-23-4-gw","event":"Germany offers 54 transmission grid connections totaling 23.4GW in readiness-based allocation","date":"2026-12-30"}
+{"lane":"D","slug":"raleigh-six-month-data-center-moratorium","event":"Raleigh City Council approves six-month data center moratorium ordinance 7-1","date":"2026-10-06"}
+{"lane":"D","slug":"south-bend-neighborhoods-first-data-center-framework","event":"South Bend unveils draft data center regulatory framework prioritizing neighborhoods","date":"2026-10-07"}
+{"lane":"D","slug":"wisconsin-dnr-sierra-club-data-center-settlement","event":"Wisconsin DNR settles Sierra Club Port Washington data center lawsuit, agreeing to statewide environmental review","date":"2026-10-20"}
+{"lane":"D","slug":"memphis-rejects-18-month-moratorium-passes-135-day-pause","event":"Memphis City Council rejects 18-month data center moratorium and adopts 135-day pause","date":"2026-10-21"}
+{"lane":"D","slug":"vineland-data-center-clean-air-act-generator-notice","event":"Environmental group threatens Clean Air Act lawsuit over 62 generators at Vineland, NJ data center","date":"2026-10-24"}
+{"lane":"D","slug":"aurora-colorado-rejects-indefinite-data-center-moratorium","event":"Aurora City Council votes down indefinite data center moratorium in Colorado","date":"2026-10-27"}
+{"lane":"D","slug":"georgia-senators-urge-epa-regulate-data-center-diesel","event":"Georgia lawmakers Warnock and Johnson urge EPA to curb diesel generator emissions at data centers","date":"2026-10-28"}
+{"lane":"D","slug":"uk-draft-national-policy-statement-data-centres","event":"UK government publishes Draft National Policy Statement for Data Centres establishing NSIP planning pathway","date":"2026-10-29"}
+{"lane":"D","slug":"midterm-ballot-backlash-voters-reject-data-centers","event":"Voters across US states approve local data center bans and restrictions on November 3 midterm ballots","date":"2026-11-04"}
+{"lane":"D","slug":"us-hyperscale-projects-regulatory-friction-post-midterms","event":"Report finds more than half of US hyperscale data center projects face regulatory friction after 2026 midterms","date":"2026-11-06"}
+{"lane":"D","slug":"prologis-sues-trenton-ohio-after-voter-data-center-ban","event":"Prologis sues Trenton, Ohio after residents pass voter ban on large data centers","date":"2026-11-17"}
+{"lane":"D","slug":"ireland-high-court-hears-data-center-energy-policy-challenge","event":"Ireland High Court begins hearing legal challenge to national data center energy policy","date":"2026-11-18"}
+{"lane":"D","slug":"texas-tceq-resumes-data-center-air-permitting","event":"Texas environmental regulator TCEQ resumes data center air permitting following ERCOT review","date":"2026-11-19"}
+{"lane":"D","slug":"loudoun-county-pauses-new-data-center-applications","event":"Loudoun County pauses new data center applications for one year, affecting 33 active filings","date":"2026-11-20"}
+{"lane":"D","slug":"virginia-judge-halts-google-botetourt-data-center","event":"Virginia judge orders construction halt on Google data center in Botetourt County","date":"2026-11-24"}
+{"lane":"D","slug":"vantage-drops-trident-campus-after-aurora-moratorium","event":"Vantage drops plans for Trident data center campus after Aurora, Colorado passes moratorium","date":"2026-11-25"}
+{"lane":"D","slug":"new-york-hochul-signs-data-center-moratorium-law","event":"New York Governor Kathy Hochul signs data center moratorium and guardrail legislation","date":"2026-12-25"}
+{"lane":"D","slug":"singapore-data-center-licensing-energy-commitments","event":"Singapore moves to enforce data center energy commitments through statutory licensing powers","date":"2026-12-28"}
+{"lane":"D","slug":"njdep-vineland-data-center-generator-settlement","event":"NJDEP finalizes $1.944M consent order with DataOne USA over 62 natural gas generators in Vineland","date":"2026-12-29"}
+{"lane":"D","slug":"virginia-residents-file-rico-suit-against-vantage-turbines","event":"Virginia suburb residents file federal RICO lawsuit against Vantage over noisy gas turbines and diesel generators","date":"2026-12-30"}
+{"lane":"D","slug":"ohio-dewine-signs-data-center-reform-tax-law","event":"Ohio Governor DeWine signs sweeping data center regulatory reform and tax incentive law","date":"2026-12-31"}
+{"lane":"D","slug":"wisconsin-residents-sue-over-secret-data-center-ndas","event":"Wisconsin residents sue over 16 secret data center non-disclosure agreements","date":"2026-12-31"}
+{"lane":"D","slug":"morgan-county-indiana-wins-google-data-center-lawsuit","event":"Judge sides with Morgan County, Indiana in lawsuit over Google data center near Monrovia","date":"2026-12-31"}
+{"lane":"D","slug":"germany-revises-data-center-energy-efficiency-act","event":"Germany amended Energy Efficiency Act (EnEfG) enters into force revising data center PUE rules","date":"2026-12-31"}
+{"lane":"D","slug":"virginia-senator-proposes-strict-data-center-regulation-package","event":"Virginia GOP senator proposes strict data center regulation package ahead of 2027 General Assembly","date":"2026-12-31"}

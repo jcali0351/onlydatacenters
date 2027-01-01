@@ -1,0 +1,31 @@
+# ODC Matrix 100-Post News Library — Lane A: Power & Grid
+
+25 backdated news articles covering real power, grid, utility, interconnection, PPA, transmission, and large-load tariff events from October 1 to December 31, 2026 (8 October, 9 November, 8 December). All entries in posts-entries.json are marked published: null for Dot's review and publish pipeline.
+
+| Date | Title | Slug | Event | Sources | Words | Visuals |
+|---|---|---|---|---:|---:|---:|
+| 2026-10-01 | Amazon and Constellation Sign 690 MW Calvert Cliffs Nuclear PPA | amazon-constellation-calvert-cliffs-nuclear-ppa | Amazon signs 20-year PPA with Constellation for 190MW nuclear uprate at Calvert Cliffs in Maryland | 4 | 886 | 1 |
+| 2026-10-06 | MISO Proposes 120-Day Fast-Track Study for 200+ MW Data Centers | miso-lars-fast-track-large-load-study | MISO proposes 120-day LARS fast-track study process for >200MW large loads and new generation | 4 | 884 | 1 |
+| 2026-10-07 | Google and Constellation Strike 3.6 GW PJM Nuclear and Power Deal | google-constellation-pjm-nuclear-gas-deal | Google and Constellation strike 890MW nuclear uprate and 3.6GW power deal in PJM | 5 | 867 | 2 |
+| 2026-10-13 | FERC Rejects Most of PJM's Large-Load Curtailment Plan | ferc-rejects-pjm-large-load-curtailment-plan | FERC approves PJM data center registry but rejects most of PJM large-load curtailment plan | 5 | 832 | 1 |
+| 2026-10-16 | NERC Stakeholders Pass AI Data Center Reliability Standards | nerc-ai-data-center-reliability-standards | NERC reliability standards for AI data centers and crypto miners pass final ballot | 4 | 843 | 1 |
+| 2026-10-29 | AEP Hikes Five-Year Grid Capex Plan 30% to $100B on Data Centers | aep-30-percent-capex-hike-data-center-grid | American Electric Power raises capital plan 30% on generation and transmission for data center loads | 5 | 843 | 2 |
+| 2026-10-30 | FirstEnergy's Data Center Pipeline Climbs to 26 GW in Q3 2026 | firstenergy-26-gw-data-center-pipeline | FirstEnergy data center pipeline climbs to 26GW in Q3 across its PJM utilities | 5 | 890 | 2 |
+| 2026-10-31 | CAISO Board Approves New Large-Load Rules for California Grid | caiso-large-load-interconnection-rules | CAISO proposes new interconnection rules for large loads seeking California grid access | 4 | 864 | 1 |
+| 2026-11-02 | National Grid Buys Teesside Land for 3.2 GW AI Data Center Substation | national-grid-teesside-3-2-gw-substation | National Grid buys land in Teesside, UK for 3.2GW substation to power AI Growth Zone data center | 4 | 827 | 1 |
+| 2026-11-03 | Alliant Energy Expects 1 GW More Data Center Deals in Six Months | alliant-energy-wisconsin-1-gw-data-center-contracts | Wisconsin utility Alliant Energy expects to sign 1GW of data center supply contracts in six months | 4 | 801 | 2 |
+| 2026-11-04 | PJM Revises Data Center Backstop Procurement After FERC Pushback | pjm-revised-data-center-backstop-procurement | PJM revises its data center backstop procurement plan after FERC rejection | 4 | 821 | 2 |
+| 2026-11-18 | US Grid Operators File Sweeping Large-Load Reforms at FERC | grid-operators-file-large-load-reforms-ferc | US grid operators file closely watched large-load interconnection reforms at FERC | 5 | 886 | 1 |
+| 2026-11-18 | Google Signs 50 MW Superhot Geothermal PPA With Quaise in Oregon | google-quaise-oregon-50mw-geothermal-ppa | Google signs 50MW deep-geothermal PPA with Quaise Energy for Oregon data centers | 4 | 819 | 2 |
+| 2026-11-20 | PJM Files 12-Month Grid Connection and 50 MW Ride-Through Plan | pjm-12-month-grid-connection-proposal | PJM submits FERC proposal aimed at cutting data center and power plant connection times to 12 months | 5 | 835 | 1 |
+| 2026-11-24 | TVA Lands $1.7B Data Center Deal Under New Large-Load Tariff | tva-1-7b-data-center-deal-large-load-tariff | TVA touts $1.7B data center deal under its new large-load tariff | 4 | 860 | 1 |
+| 2026-11-25 | Cheyenne Light Lands Microsoft Deals Amid 5.5 GW Wyoming Boom | cheyenne-light-wyoming-microsoft-google-deals | Bright Horizon utility Cheyenne Light lands Microsoft and Google data center deals in Wyoming | 4 | 817 | 2 |
+| 2026-11-30 | SPP Approves $22.8B Transmission Plan as Peak Load Eyes 90% Jump | spp-22-8b-transmission-plan-colorado-expansion | SPP expands with Black Hills Colorado member and unveils $22.8B transmission plan | 4 | 879 | 2 |
+| 2026-12-05 | Texas PUC Approves El Paso Electric's $500M Gas Plant for Meta | texas-puc-el-paso-electric-500m-meta-gas-plant | Texas PUC approves El Paso Electric $500M gas plant to serve Meta data center | 5 | 849 | 1 |
+| 2026-12-11 | ERCOT Audit Finds Most Planned Texas Data Centers Lack Customers | ercot-texas-data-center-queue-audit | ERCOT audit finds most planned Texas data centers have no end-use customer under contract | 4 | 833 | 2 |
+| 2026-12-17 | Louisiana PSC Approves $16B Entergy Gas Build for Meta Campus | louisiana-psc-entergy-5-2-gw-meta-gas-plants | Louisiana PSC approves 7 new Entergy gas plants totaling 5.2GW for Meta data center campus | 4 | 836 | 1 |
+| 2026-12-19 | Colorado PUC Approves Xcel Large-Load Tariff for Data Centers | colorado-puc-approves-xcel-data-center-tariff | Colorado PUC approves Xcel Energy large-load tariff to shield ratepayers from data center costs | 4 | 840 | 1 |
+| 2026-12-21 | FERC Approves Gas Pipeline for Oracle's 2.5 GW Project Jupiter | ferc-approves-gas-pipeline-oracle-project-jupiter | FERC approves natural gas pipeline to power Oracle 2.5GW Project Jupiter data center in New Mexico | 4 | 844 | 1 |
+| 2026-12-22 | Texas Approves Amazon–Vistra 1.2 GW Comanche Peak Nuclear Deal | texas-approves-amazon-vistra-nuclear-colocation | Texas regulators approve Amazon-Vistra 1.2GW Comanche Peak nuclear co-location net metering deal | 5 | 894 | 3 |
+| 2026-12-23 | UK Weighs Pausing Post-2030 Grid Offers as Queue Hits 75.8 GW | uk-post-2030-grid-connection-pause-warning | UK government weighs pausing post-2030 grid connection offers threatening data center buildout | 4 | 871 | 2 |
+| 2026-12-30 | Germany Offers 54 Grid Connections Totaling 23.4 GW in First Round | germany-54-transmission-grid-connections-23-4-gw | Germany offers 54 transmission grid connections totaling 23.4GW in readiness-based allocation | 4 | 854 | 2 |

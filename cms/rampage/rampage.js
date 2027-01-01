@@ -638,8 +638,9 @@ function rayChunks(o,d,max){
 function raySphere(o,d,x,y,z,r){const a=x-o.x,b=y-o.y,c=z-o.z,t=a*d.x+b*d.y+c*d.z;if(t<0)return 1e9;const q=a*a+b*b+c*c-t*t;return q>r*r?1e9:t-Math.sqrt(r*r-q)}
 
 // ---------------------------------------------------------------- townspeople (never bleed, always get up)
-// Nobody in town is a bystander now. The old crowd is kept for the tests, behind ?calm.
-const CALM=/[?&]calm\b/.test(location.search),folk=[],folkMesh={},roles=!CALM?[]:["activist","neighbor","organizer","planner","chair","councilor"];
+// Ambient residents are presentation only. Keep them out of the legacy interaction list.
+const visitors=[],smallCrowd=TOUCH||gfx.tier==="low";
+const CALM=/[?&]calm\b/.test(location.search),folk=[],folkMesh={},roles=["activist","neighbor","organizer","planner","chair","councilor"];
 const lines={hit:["MY LAWYER WILL HEAR ABOUT THIS!","That was my good jacket!","I'm fine! I'm FINE!","One star!","I have it all on video!","Rude!","Is that thing insured?!","My sandwich!"],run:["Dozer!!","RUN!","Not again!","He's got the keys!","Permit! Where's your permit?!"]};
 function makeFolk(){
   let k=0;for(const role of roles){const n=role==="activist"||role==="neighbor"?9:6;for(let i=0;i<n;i++){
@@ -647,7 +648,27 @@ function makeFolk(){
     if(pro){x=-14+(k%7)*4.4+R(-.5,.5);z=-32.4+(k/7|0)*1.7;k++;if(Math.abs(x)<3)x+=5}else{const v=Math.random()<.4;x=v?pick([-44,0,44])+pick([-5.6,5.6]):R(-85,85);z=v?R(-25,80):pick([-37,1,40])+pick([-5.6,5.6])}
     folk.push({role,i,x,z,y:0,home:[x,z],home0:[x,z],pro,ry:pro?Math.PI:R(6.28),st:"idle",t:R(4),vx:0,vy:0,vz:0,rx:0,rz:0,w:0,ph:R(6),sc:R(.95,1.08)})}}
 }
-makeFolk();
+if(CALM)makeFolk();
+else {
+  // Alternating sidewalk pockets leave the road, crossings and mission entrances clear.
+  const bays=[11,16,22,27,32,49,55,61,67,73,-29,-17];
+  const crew=[[-13.1,-49.1],[12,-48],[-16.4,-48.1],[-10,-49.9],[-24,-48],[-19.7,-49.3]];
+  const plaza=[[9,6.5],[15,-4.5],[19,6.5],[24,6.5],[29,-4.5],[34,6.5]];
+  let lane=0;
+  for(const [j,role] of roles.entries()){
+    const sign=j<2,n=smallCrowd?4:sign?9:6;
+    for(let i=0;i<n;i++){
+      const atSite=j>=3&&i<2,slot=atSite?0:(lane++*7)%(smallCrowd?18:36),side=slot%2?1:-1;
+      const [x,z]=atSite?crew[(j-3)*2+i]:plaza[slot]||[(slot>=24?(side*44):0)+side*5.55,bays[(slot>>1)%bays.length]];
+      const phase=(j*11+i*17)*.73;
+      visitors.push({role,i,x,z,home:[x,z],st:"idle",pro:sign,ph:phase,sc:.96+.07*Math.sin(phase),
+        y:0,ry:atSite?.45:side*-1.55,sp:0,it:fracSeed(phase),gait:fracSeed(phase*3),beat:1+.1*Math.cos(phase),
+        clip:sign?"protest":"move",mix:1,ct:0,walk:!atSite&&slot>=6&&!sign,site:atSite,age:0});
+    }
+  }
+}
+function fracSeed(x){return x-Math.floor(x)}
+const residents=CALM?folk:visitors;
 // Everyone has a skeleton (cast/town-*.glb). Walk and Run are motion capture; each step is tied to the
 // distance covered, so planted feet stay planted. Poses are blended here and sent to the instanced meshes.
 const crowd={},CLIP={idle:"Idle",protest:"Protest",air:"Air",flat:"Flat",up:"GetUp"};
@@ -656,14 +677,14 @@ function makeCrowd(role,g){
   for(const c of g.animations){const n=Math.max(2,Math.round(c.duration*30)+1),d=new Float32Array(n*nb*12),act=mix.clipAction(c);act.play();
     for(let f=0;f<n;f++){mix.setTime(Math.min(c.duration*.99999,c.duration*f/(n-1)));g.scene.updateMatrixWorld(true);for(let b=0;b<nb;b++){const e=m.multiplyMatrices(sk.bones[b].matrixWorld,sk.boneInverses[b]).elements,o=(f*nb+b)*12;for(let r=0;r<3;r++)for(let k=0;k<4;k++)d[o+r*4+k]=e[k*4+r]}}
     act.stop();clips[c.name]={d,n,dur:c.duration,stride:ex[c.name]?.stride||0,lead:ex[c.name]?.lead||0}}
-  const people=folk.filter(p=>p.role===role),geo=new THREE.BufferGeometry();geo.setIndex(mesh.geometry.index);for(const k of["position","normal","uv"])if(mesh.geometry.attributes[k])geo.setAttribute(k,mesh.geometry.attributes[k]);geo.setAttribute("bi",mesh.geometry.attributes.skinIndex);geo.setAttribute("bw",mesh.geometry.attributes.skinWeight);geo.setAttribute("who",new THREE.InstancedBufferAttribute(Float32Array.from(people,(_,i)=>i),1)); // whose pose row to read
+  const people=residents.filter(p=>p.role===role),geo=new THREE.BufferGeometry();geo.setIndex(mesh.geometry.index);for(const k of["position","normal","uv"])if(mesh.geometry.attributes[k])geo.setAttribute(k,mesh.geometry.attributes[k]);geo.setAttribute("bi",mesh.geometry.attributes.skinIndex);geo.setAttribute("bw",mesh.geometry.attributes.skinWeight);geo.setAttribute("who",new THREE.InstancedBufferAttribute(Float32Array.from(people,(_,i)=>i),1)); // whose pose row to read
   const data=new Float32Array(nb*12*people.length),tex=new THREE.DataTexture(data,nb*3,people.length,THREE.RGBAFormat,THREE.FloatType);tex.needsUpdate=true;
   const pose=mat=>{const was=mat.onBeforeCompile,key=mat.customProgramCacheKey?.()||"";mat.onBeforeCompile=(q,rr)=>{was?.call(mat,q,rr);q.uniforms.bones={value:tex};q.vertexShader=`attribute vec4 bi;attribute vec4 bw;attribute float who;uniform highp sampler2D bones;
 mat4 boneOf(float b){int x=int(b+.5)*3,y=int(who+.5);vec4 a=texelFetch(bones,ivec2(x,y),0),c=texelFetch(bones,ivec2(x+1,y),0),d=texelFetch(bones,ivec2(x+2,y),0);return mat4(a.x,c.x,d.x,0.,a.y,c.y,d.y,0.,a.z,c.z,d.z,0.,a.w,c.w,d.w,1.);}
 mat4 posed(){return boneOf(bi.x)*bw.x+boneOf(bi.y)*bw.y+boneOf(bi.z)*bw.z+boneOf(bi.w)*bw.w;}
 `+q.vertexShader.replace("#include <beginnormal_vertex>","#include <beginnormal_vertex>\nobjectNormal=mat3(posed())*objectNormal;").replace("#include <begin_vertex>","#include <begin_vertex>\ntransformed=(posed()*vec4(transformed,1.)).xyz;")};mat.customProgramCacheKey=()=>"posed"+key;return mat};
   let mat=mesh.material;const letter=m=>role==="activist"?placard(m,"1.046",0):role==="neighbor"?placard(m,"1.15",9):m.clone();mat=letter(mat);
-  const im=new THREE.InstancedMesh(geo,pose(mat),people.length);im.customDepthMaterial=pose(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}));im.castShadow=true;im.frustumCulled=false;folkMesh[role]=im;scene.add(im);
+  const im=new THREE.InstancedMesh(geo,pose(mat),people.length);im.customDepthMaterial=pose(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}));im.castShadow=!smallCrowd;im.frustumCulled=false;folkMesh[role]=im;scene.add(im);
   const z=sk.boneInverses[0].elements,h=V(-z[12],-z[13],-z[14]);crowd[role]={clips,data,tex,nb,dress:m=>pose(letter(m)),depth:im.customDepthMaterial};
   for(const p of people){p.off=p.i*nb*12;p.pose=data.subarray(p.off,p.off+nb*12);p.from=new Float32Array(nb*12);p.hip=h;p.hh=h.y*p.sc}
 }
@@ -686,7 +707,33 @@ function local(p,x,z){const s=Math.sin(p.ry),c=Math.cos(p.ry);p.x+=(c*x+s*z)*p.s
 function calm(p){[p.x,p.z]=p.home;p.st="idle";p.y=p.rx=p.rz=p.sp=p.lean=0;p.t=R(4);p.wait=R(.5,6);p.gait=R(1);p.it=R(1);p.runK=0;p.beat=R(.85,1.15);p.pace=R(1.12,1.5);p.ry=p.pro?R(-.25,.25):R(6.28);p.clip="";change(p,p.pro?"protest":"move");p.mix=1}
 folk.forEach(calm);
 function bonk(p,dx,dz,f){if(p.st==="air")return;const low=p.st==="down";if(!low&&p.hip)local(p,p.hip.x,p.hip.z);p.y=low?.35:p.hh||.92;p.st="air";p.vx=dx*f+R(-1,1);p.vz=dz*f+R(-1,1);p.vy=R(5,8);p.w=R(5,9)*pick([-1,1]);p.wr=R(-4,4);p.t=0;p.sp=0;change(p,"air",.12);label(pick(["BONK!","BOING!","WHOOPS!","OOF!"]),p.x,2.4,p.z,"pop");heat(4);stats.bonk++;sound("bonk",p.x,p.z);for(let i=0;i<8;i++)puff(p.x,1.4,p.z,R(-3,3),R(1,4),R(-3,3),.22,0,.7,0xffe14d,1,1,6)}
+function stepVisitors(dt,T){
+  const me=who();
+  for(const p of visitors){
+    if(!p.pose)continue;
+    p.age+=dt;
+    const dist=(p.x-me.x)**2+(p.z-me.z)**2;
+    if(p.drawn&&p.age<(dist>1600?.15:smallCrowd?.05:.033))continue;
+    const elapsed=Math.min(.18,p.age);p.age=0;p.drawn=true;
+    const u=T*.86+p.ph,[x,z]=p.home;
+    let heading=p.site?.55:(x>8&&x<35?(z>0?3.55:-.65):-Math.sign(x)*1.55);
+    if(p.walk){
+      const dest=z+Math.sin(u)*1.08,clear=!solid(x,dest,0,.34,1.8,.4);
+      const prev=p.z;
+      if(clear)p.z+=clamp(dest-p.z,-elapsed,elapsed);
+      p.sp=Math.abs(p.z-prev)/Math.max(elapsed,.001);p.st=p.sp>.2?"walk":"idle";
+      if(p.st==="walk")heading=p.z>prev?0:Math.PI;
+    }else if(p.pro)change(p,Math.sin(u*.4)>.62?"move":"protest",.52);
+    p.ry+=clamp(wrap(heading+.19*Math.sin(u)-p.ry),-elapsed*3,elapsed*3);
+    posePerson(p,elapsed);
+    dummy.position.set(p.x,0,p.z);dummy.rotation.set(0,p.ry,0);dummy.scale.setScalar(p.sc);dummy.updateMatrix();
+    folkMesh[p.role].setMatrixAt(p.i,dummy.matrix);
+    folkMesh[p.role].instanceMatrix.needsUpdate=true;crowd[p.role].tex.needsUpdate=true;
+  }
+  voiceAmbient(dt,visitors,me,mode==="camp"?camp.state:null);
+}
 function stepFolk(dt,T){
+  if(!CALM)return stepVisitors(dt,T);
   const me=who();for(const p of folk){p.t+=dt;const dx=p.x-me.x,dz=p.z-me.z,d=Math.hypot(dx,dz)||1,hh=p.hh||.92,lie=.155*p.sc*(hh/.95);
     if(p.st==="air"){p.vy-=17*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.rx+=p.w*dt;p.rz+=p.wr*dt;if(p.y<=.32&&p.vy<0){p.y=.32;if(p.vy<-4){p.vy*=-.38;p.vx*=.55;p.vz*=.55;p.w*=.6;p.wr*=.4;dust(p.x,.1,p.z,2,.5)}else{p.st="settle";p.t=0;p.a0=[p.rx,p.rz,p.y];const q=Math.PI*2;p.a1=[Math.round((p.rx+Math.PI/2)/q)*q-Math.PI/2,Math.round(p.rz/q)*q,lie];change(p,"flat",.22)}}}
     else if(p.st==="settle"){const k=sm(p.t/.32);p.rx=lerp(p.a0[0],p.a1[0],k);p.rz=lerp(p.a0[1],p.a1[1],k);p.y=lerp(p.a0[2],p.a1[2],k);p.x+=p.vx*dt*(1-k);p.z+=p.vz*dt*(1-k);if(p.t>=.32){p.st="down";p.t=0;p.rx=p.rz=p.y=0;p.stun=R(.35,1);local(p,-(p.hip?.x||0),.55*hh/.97-(p.hip?.z||0));p.clip="";change(p,"up");p.mix=1}}
@@ -1783,7 +1830,7 @@ function townSkin(kit){
   const tint=new THREE.CanvasTexture(shade);tint.colorSpace=THREE.SRGBColorSpace;
   const contacts=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),
     new THREE.MeshBasicMaterial({map:tint,transparent:true,depthWrite:false,opacity:.79}),
-    1+cars.length+folk.length+props.length);
+    1+cars.length+residents.length+props.length);
   contacts.frustumCulled=false;contacts.name="Town/Contact";scene.add(contacts);
   function shadow(o,w,h){
     if(o.y>1||o.y<-.25)return;
@@ -1794,7 +1841,7 @@ function townSkin(kit){
     contacts.count=0;
     shadow(dozer,4.6,6.45);if(vehicles?.on)for(const v of vehicles.list)if(v.ok&&v.y<1)shadow(v,v.id==="heli"?3.4:4.9,v.id==="heli"?11:8);
     for(const c of cars)shadow(c,3.4,5.68);
-    for(const p of folk)shadow(p,1.22,.91);
+    for(const p of residents)shadow(p,1.22,.91);
     for(const p of props)if(!p.down)shadow(p,p.kind==="tree"?3.1:1.2,p.kind==="tree"?3.1:1.2);
     contacts.instanceMatrix.needsUpdate=true;
   }
@@ -1879,7 +1926,7 @@ function townSkin(kit){
 const L=new GLTFLoader(),names=["town-facades","town-door","town-window","town-window-far","town-porch","town-light","lite-crawler","lite-crossover",...roles.map(r=>"town-"+r),"lite-security","lite-stalker","breaker","sprinter","overlord","tank","raider-drone","gun-ak47-lite","gun-shotgun","gun-launcher","gun-m4","gun-m4-lite","gun-m240-lite"];let got=0;
 const img=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 // Everyone paints their own sign. One sheet holds them all; a person's number picks the cell.
-const SIGNS=["NO AI","NO DATA|CENTERS","FUCK|CHATGPT","SAVE OUR|OAKS","HUMANS|FIRST","UNPLUG|IT","ROBOTS|GO HOME","STOP|THE HUM","OUR WATER|NOT YOUR|CHATBOT","KEEP IT|RURAL","WHO PAYS|THE POWER|BILL?","FARMS NOT|SERVER|FARMS","HONK IF|YOU'RE|HUMAN","NOT IN MY|BACKYARD","AI ATE MY|HOMEWORK","SAVE THE|CREEK","I MISS|THE QUIET","TREES|NOT TOKENS"],RAGE=["BURN IT|DOWN","SMASH THE|MACHINES","NO MORE|MACHINES","DEATH TO|THE CLOUD","KILL THE|SERVERS","PULL THE|PLUG"],SC=5,SR=5;
+const SIGNS=["NO AI","NO DATA|CENTERS","PUBLIC|HEARING","SAVE OUR|OAKS","HUMANS|FIRST","UNPLUG|IT","ROBOTS|GO HOME","STOP|THE HUM","OUR WATER|NOT YOUR|CHATBOT","KEEP IT|RURAL","WHO PAYS|THE POWER|BILL?","FARMS NOT|SERVER|FARMS","HONK IF|YOU'RE|HUMAN","NOT IN MY|BACKYARD","AI ATE MY|HOMEWORK","SAVE THE|CREEK","I MISS|THE QUIET","TREES|NOT TOKENS"],RAGE=["BURN IT|DOWN","SMASH THE|MACHINES","NO MORE|MACHINES","DEATH TO|THE CLOUD","KILL THE|SERVERS","PULL THE|PLUG"],SC=5,SR=5;
 let signs=null,boards=null;const INK=["#a81d18","#15233f","#111111","#0d5a2b","#5a1470"];
 function lettering(g,x,y,w,h,text,n){const l=text.split("|"),r=(q=>()=>(q=(q*16807)%2147483647)/2147483647)(n*977+13);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x+w/2,y+h/2);g.rotate((r()-.5)*.07);g.textAlign="center";g.textBaseline="middle";g.fillStyle=INK[n%INK.length];const lh=h*.88/l.length;l.forEach((t,i)=>{let z=lh*.98;g.font="900 "+z+"px "+(n%3===1?"Impact, 'Arial Narrow', Arial":"Arial, sans-serif");const m=g.measureText(t).width;if(m>w*.9){z*=w*.9/m;g.font="900 "+z+"px "+(n%3===1?"Impact, 'Arial Narrow', Arial":"Arial, sans-serif")}g.save();g.translate((r()-.5)*w*.03,(i-(l.length-1)/2)*lh);g.rotate((r()-.5)*.05);g.fillText(t,0,z*.04);g.restore()});g.restore()}
 function sheet(paper){const W=TOUCH?1280:2560,H=W*.62,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");[...SIGNS,...RAGE].forEach((t,i)=>{const x=i%SC*W/SC,y=(i/SC|0)*H/SR;if(paper){g.fillStyle=["#ece4d2","#d9c49a","#e9e9e4"][i%3];g.fillRect(x,y,W/SC,H/SR)}lettering(g,x,y,W/SC,H/SR,t,paper?i*5:i)});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=TOUCH?2:8;return t}
@@ -1889,14 +1936,14 @@ function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>
 (async()=>{
   const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>{paintGround(on?null:grass,on?null:asphalt,true);enh.show();if(on&&!TOUCH)enh.rewarm()}); // layers come on behind the menu; everyone is then drawn once more there, so the new shaders are built before play needs them
   {const m=new URLSearchParams(location.search).get("mood")||"";if(m)surf.mood(/wet/.test(m)?1:0,/night/.test(m)?1:0)} // for review: ?mood=wet, night or night-wet
-  await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
+  await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2){if(!CALM&&roles.some(r=>n==="town-"+r))break;throw e;}await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
   {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7});surf.glow(propMesh.lamp.material)}
   drawTown=townSkin(gltf["town-facades"]);
   new RGBELoader().loadAsync("cast/kloofendal_48d_partly_cloudy_puresky_hdri.hdr").then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.backgroundIntensity=.71;const p=new THREE.PMREMGenerator(renderer),dark=scene.environment;scene.environment=p.fromEquirectangular(t).texture;dark?.dispose();hemi.intensity=.63;for(const m of[mat,matBits,ground.material,far.material,vmat])m.envMapIntensity=.48}).catch(()=>{});
   const d=gltf["lite-crawler"].scene;d.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});d.scale.setScalar(1.12);dozer.node.add(d);
   {const g=gltf["gun-launcher"].scene.clone();g.scale.setScalar(1.7);g.position.set(0,3.55,0);g.rotation.y=Math.PI;dozer.node.add(g)}
-  for(const r of roles)makeCrowd(r,gltf["town-"+r]);
+  for(const r of roles)if(gltf["town-"+r])makeCrowd(r,gltf["town-"+r]);
   {const[g,m]=firstMesh(gltf["lite-crossover"]);carMesh=new THREE.InstancedMesh(g,m,cars.length);cars.forEach((c,i)=>{carMesh.setColorAt(i,col.set(c.color));setCar(c)});carMesh.castShadow=true;carMesh.frustumCulled=false;scene.add(carMesh)}
   for(const k of["sprinter","overlord","tank"])gltf[k].scene.traverse(o=>{if(!o.isMesh||!o.material.map)return;if(k==="tank"){o.material.metalness=.35;o.material.envMapIntensity=.8}else o.material.envMapIntensity=1.6;o.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.09,.04)*smoothstep(.12,.45,diffuseColor.r-max(diffuseColor.g,diffuseColor.b))*2.4;")}});
   for(const g of guns)if(gltf[g.file]){g.node=arms.place(g,gltf[g.file].scene.clone());hand.add(g.node)}hand.visible=false;
@@ -2078,7 +2125,7 @@ function stepTrees(){
 const crowds=[];
 // Whoever is close enough to look in the eye is drawn from the detailed original instead.
 const close={},NEAR=TOUCH?[7.5,3]:[13,7];
-async function closeUps(){for(const r in folkMesh)try{
+async function closeUps(){if(smallCrowd&&!CALM)return;for(const r in folkMesh)try{
   const g=await L.loadAsync("cast/near-"+r+".glb");let m;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const from=m.geometry.attributes,geo=new THREE.BufferGeometry(),n=NEAR[1];geo.setIndex(m.geometry.index);for(const k of["position","normal","uv"])geo.setAttribute(k,from[k]);geo.setAttribute("bi",from._bi);geo.setAttribute("bw",from._bw);const who=new THREE.InstancedBufferAttribute(new Float32Array(n),1);who.setUsage(THREE.DynamicDrawUsage);geo.setAttribute("who",who);
   m.material.map.anisotropy=TOUCH?2:8;m.material.envMapIntensity=.55;const im=new THREE.InstancedMesh(geo,crowd[r].dress(m.material),n);im.customDepthMaterial=crowd[r].depth;im.castShadow=!TOUCH;im.frustumCulled=false;im.count=0;scene.add(im);close[r]={im,who,on:new Set()};const c=crowds.find(c=>c.src===folkMesh[r]);if(c)c.keep=i=>!close[r].on.has(i)}catch(e){scenery.failed.push("near-"+r)}}
 function stepClose(){const all=[];for(const r in close){close[r].on.clear();const a=folkMesh[r].instanceMatrix.array;for(let i=0;i<folkMesh[r].count;i++){const d=Math.hypot(a[i*16+12]-cam.position.x,a[i*16+14]-cam.position.z);if(d<NEAR[0])all.push([d,r,i])}}
@@ -2196,4 +2243,4 @@ function overFoe(){cam.getWorldDirection(wd);for(const f of foes)if(f.on&&!f.dea
 missions=createMissions({voiceScene,THREE,scene,touch:TOUCH,still:STILL,man,cam,$,load:u=>L.loadAsync(u),camp,gear,xp,say:t=>say(t),sound,puff,toast,money:n=>money(n),label,who,driving:()=>driving,running:()=>run,pad:()=>pad,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},reward:(x,z,l)=>loot.spill(x,z,l),
   using:()=>!driving&&!!(keys.KeyX||keys.tUse),sync(){if(camp.state.on)camp.store()},hold(){freeze();$("touch").hidden=$("pause").hidden=true},go(){resume()}});camp.story=missions;
 $("mBoard").onclick=()=>{if(run&&mode==="camp")missions.open()};{const b=$("tUse");b.addEventListener("pointerdown",e=>{keys.tUse=true;b.setPointerCapture(e.pointerId)});for(const q of["pointerup","pointercancel"])b.addEventListener(q,()=>keys.tUse=false)}
-window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx,surf,racks};
+window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,visitors,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx,surf,racks};

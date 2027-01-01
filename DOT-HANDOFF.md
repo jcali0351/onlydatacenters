@@ -18,9 +18,9 @@ This branch:
 
 New posts, including a news series or development-journal series, drop in as `posts.json` objects. Cover images go under `static/media/`. See `data/editorial/README.md`.
 
-## Batch 1 and batch 2a content
+## Batch 1, batch 2a and batch 2b content
 
-`data/editorial/posts.json` now has **64** posts: the original Texas story, 38 batch-1 posts, and 25 batch-2a lane B news posts.
+`data/editorial/posts.json` now has **89** posts: the original Texas story, 38 batch-1 posts, 25 batch-2a lane B news posts, and 25 batch-2b lane A power and grid posts.
 
 | Group | Count | Series | Dates kept |
 | --- | ---: | --- | --- |
@@ -29,21 +29,22 @@ New posts, including a news series or development-journal series, drop in as `po
 | December news posts | 4 | `news-series` | 2026-12-31 |
 | Development Journal | 9 | `development-journal` | milestone dates 2026-12-13 to 2026-12-31 |
 | Batch 2a lane B news | 25 | `news-series` | 2026-10-03 to 2026-12-31 |
+| Batch 2b lane A news | 25 | `news-series` | 2026-10-01 to 2026-12-30 |
 
-Images live in `static/media/blog/<slug>/` as WebP, max 1600px wide. Batch 1 image weight is 65 files, 8,155,452 bytes. Batch 2a adds 31 WebP files, 3,222,754 bytes.
+Images live in `static/media/blog/<slug>/` as WebP, max 1600px wide. Batch 1 image weight is 65 files, 8,155,452 bytes. Batch 2a adds 31 WebP files, 3,222,754 bytes. Batch 2b adds 38 WebP files, 4,505,916 bytes.
 
 Article bodies, source lists, image captions and photo credits were taken from each `post.md`. Template copy does not say a post was AI-assisted.
 
 ### Schedule note
 
-- The 25 batch-1 backdated library posts and the 25 batch-2a lane B posts go live all at once, with their original October–December 2026 dates.
+- The batch-1, batch-2a and batch-2b backdated library posts go live all at once, with their original October–December 2026 dates.
 - The 4 December news posts follow this schedule unless the owner prefers to publish them all at once: Jan 5 PJM shortfall, Jan 7 bring-your-own-power deals, Jan 12 cooling consolidation, Jan 14 local rules.
 - The 9 Development Journal posts follow `SCHEDULE.md` unless the owner prefers to publish them all at once: Jan 5, 8, 12, 15, 19, 22, 26, 29 and Feb 2, 2027.
-- This branch currently marks all 64 posts `published` so the local preview can render every article. If the owner wants the January/February schedule, set the 4 December posts and 9 Development Journal posts to `draft` before the production install, then publish each on its date.
+- This branch currently marks all 89 posts `published` so the local preview can render every article. If the owner wants the January/February schedule, set the 4 December posts and 9 Development Journal posts to `draft` before the production install, then publish each on its date.
 
 ## Changed files
 
-- `data/editorial/posts.json` — Texas story plus 38 batch-1 posts and 25 batch-2a posts
+- `data/editorial/posts.json` — Texas story plus 38 batch-1 posts, 25 batch-2a posts and 25 batch-2b posts
 - `static/media/blog/` — compressed WebP images for the new posts
 - `data/editorial/journal.json` — hub copy, series, library cards, calculator constants, news feed URL
 - `data/editorial/README.md` — how to add a post
@@ -82,7 +83,7 @@ Do not point either script at the live CMS.
 1. Merge only when the owner decides. This PR stays draft until then.
 2. `python tools/build_pages.py`
 3. `python tools/build_sitemaps.py`
-4. Decide the schedule: publish the backdated library posts, including batch 2a, now; publish the December and Development Journal posts on their dates, or all at once if preferred.
+4. Decide the schedule: publish the backdated library posts, including batch 2a and batch 2b, now; publish the December and Development Journal posts on their dates, or all at once if preferred.
 5. Run the CMS installers, including the Journal install that publishes `blog.html`, each `/blog-<slug>.html` article, month/category/tag archive pages, `journal.xml`, `journal-index.json`, `static/media/blog/`, `static/css/odc-blog.css` and `static/js/odc-blog.js`.
 6. Confirm `https://odcmatrix.com/blog.html`, a new article URL, `https://odcmatrix.com/journal.xml` and `https://odcmatrix.com/journal-index.json`.
 

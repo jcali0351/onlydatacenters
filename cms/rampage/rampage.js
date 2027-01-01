@@ -991,10 +991,54 @@ function burning(f,dt){ // anyone set alight keeps burning for a few seconds
 // Never leave you inside something: a unit you built, a wall that was just rebuilt, a respawn point that is taken.
 function clearSpot(x,z,y=0){if(!solid(x,z,y,.36))return[x,z];for(let d=.5;d<14;d+=.5)for(let i=0;i<16;i++){const a=i/16*6.283,u=inX(x+Math.sin(a)*d),v=inZ(z+Math.cos(a)*d);if(!solid(u,v,y,.45))return[u,v]}return[0,-31]}
 let safeT=0,hurtT=0,hurtN=0;
+// Opt-in only. Sweep the same walking envelope as solid() above its step lip.
+// Native floors, door passages, moving site blockers and camera remain authoritative.
+let walkCarry=0,walkSolver=null;
+if(new URLSearchParams(location.search).get("walk")==="rapier"){
+  const status=document.body.dataset;
+  status.walk="loading";
+  import("./inspection/physicsLoader.js").then(m=>m.loadRapierModule()).then(R=>{
+    if(R.version()!=="0.19.3")throw Error("Unexpected walking backend");
+    const agent=new R.Cuboid(.36,.599,.36),still={x:0,y:0,z:0},q={...still,w:1};
+    walkSolver=(x,z,dx,dz)=>{
+      const y=man.y,origin={x,y:y+1.1,z},delta={x:dx,y:0,z:dz};
+      let fraction=1;
+      near(x,z,.46+Math.abs(dx)+Math.abs(dz),b=>{
+        if(b.y+b.hy<=y+.5||b.y-b.hy>=y+1.7||
+           Math.abs(b.x-x)>b.hx+.37+Math.abs(dx)||Math.abs(b.z-z)>b.hz+.37+Math.abs(dz)||
+           (b.mark&&doors.pass(b,x+dx,z+dz)))return;
+        const wall=new R.Cuboid(b.hx,b.hy,b.hz);
+        const hit=agent.castShape(origin,q,delta,wall,b,q,still,.001,1,false);
+        if(hit&&hit.normal1.x*dx+hit.normal1.z*dz>1e-6)
+          fraction=Math.min(fraction,Math.max(0,hit.time_of_impact));
+      });
+      if(!Number.isFinite(fraction))throw Error("Invalid sweep");
+      return fraction;
+    };
+    status.walk="rapier";
+  }).catch(()=>{status.walk="native"});
+}
+function walkArchitect(dt,mx,mz){
+  if(!walkSolver||!(mode==="free"||mode==="camp"&&camp?.engineer)||
+      man.air||keys.Space||tJump||!dt||(!mx&&!mz)){walkCarry=0;return false}
+  const tick=1/120,dx=mx*tick/dt,dz=mz*tick/dt;
+  let x=man.x,z=man.z;
+  walkCarry+=Math.min(dt,.1);
+  try{
+    while(walkCarry>=tick){
+      walkCarry-=tick;
+      if(dx){const nx=inX(x+dx*walkSolver(x,z,dx,0));if(!solid(nx,z,man.y,.36))x=nx}
+      if(dz){const nz=inZ(z+dz*walkSolver(x,z,0,dz));if(!solid(x,nz,man.y,.36))z=nz}
+    }
+  }catch{walkSolver=null;walkCarry=0;document.body.dataset.walk="native";return false}
+  man.x=x;man.z=z;return true;
+}
 function stepMan(dt){
   if(solid(man.x,man.z,man.y,.3))[man.x,man.z]=clearSpot(man.x,man.z,man.y);
   const a=axis(),sp=(keys.ShiftLeft||a.l>.98&&TOUCH?7.4:5)*(a.l?1:0)*(camp?.engineer?1.1:guns[gi2].move||1)*(1+(guns[gi2].w?.speed||0)/100)*(1-.35*man.aim),s=Math.sin(man.yaw),c=Math.cos(man.yaw);let mx=(-s*a.y+c*a.x)*sp*dt,mz=(-c*a.y-s*a.x)*sp*dt;
+  if(!walkArchitect(dt,mx,mz)){
   if(!solid(man.x+mx,man.z,man.y,.36))man.x+=mx;if(!solid(man.x,man.z+mz,man.y,.36))man.z+=mz;man.x=inX(man.x);man.z=inZ(man.z);
+  }
   let floor=doors.floor(man.x,man.z);if(floor>man.y+.7)floor=0;{const h=rubble.height(man.x,man.z);if(h>floor&&h<man.y+1.1)floor=h}near(man.x,man.z,.4,k=>{const top=k.y+k.hy;if(!(k.mark&&doors.pass(k,man.x,man.z))&&top<=man.y+.55&&top>floor&&Math.abs(k.x-man.x)<k.hx+.25&&Math.abs(k.z-man.z)<k.hz+.25)floor=top});
   if((keys.Space||tJump)&&man.y<=floor+.02&&man.vy<=0){man.vy=6.6;tJump=false}
   man.vy-=18*dt;man.y+=man.vy*dt;if(man.vy>0&&solid(man.x,man.z,man.y+.2,.3,1.7,1.1))man.vy=0;man.air=man.y>floor+.05;if(man.y<=floor){if(man.y<floor-.02)man.y=Math.min(floor,man.y+6*dt+Math.abs(man.vy*dt));else man.y=floor;man.vy=0}
@@ -1018,6 +1062,7 @@ $("hud").append(rackEl);
 function rack(){fillRack();const at=camp?.engineer?camp.state.tool:gi2;[...rackEl.children].forEach((e,i)=>e.className=i===at?"now":"");rackEl.classList.add("open");clearTimeout(rackT);rackT=setTimeout(()=>rackEl.classList.remove("open"),2600)}
 // In and out of whatever is nearest: the dozer, the armored vehicle, the helicopter, or somebody's parked car.
 function getOut(force){
+  walkCarry=0;
   if(mode!=="free"&&mode!=="camp"&&!force)return;
   if(driving){const v=seat;if(v!==dozer&&!vehicles.leave(force))return;stepOut(v)}
   else{const v=vehicles?.nearest(),q=Math.hypot(man.x-dozer.x,man.z-dozer.z),near=q<6&&(!v||q<Math.hypot(v.x-man.x,v.z-man.z)+1);if(v&&!near){vehicles.enter(v);seat=v}else{if(q>6&&!force)return say("Nothing to drive here. Walk up to a vehicle");seat=dozer}driving=true;camYaw=0;firing=false}
@@ -1302,6 +1347,7 @@ document.addEventListener("pointerlockchange",()=>{if(run&&!TOUCH&&wasLocked&&do
 
 // ---------------------------------------------------------------- rounds
 function reset(m=mode){
+  walkCarry=0;
   doors.shut();  for(let i=0;i<C.length;i++){const c=C[i];if(!c.alive){c.alive=true;place(i)}c.hp=c.hp0}statics.instanceMatrix.needsUpdate=true;for(const s of S){s.gone=s.dirty=0;s.down=false}
   falls.length=0;rubble.clear();vehicles?.begin(m==="free"||m==="camp");di=0;dec.count=0;tn=0;treads.count=0;springs.length=0;rockets.length=0;for(const p of props){p.down=p.rx=p.rz=p.y=0;p.ry=p.yaw;p.smash=0;[p.x,p.z]=p.home;setProp(p)}
   for(const p of visitors){if(p.reaction){endReaction(p);p.mix=1}p.rest=0}

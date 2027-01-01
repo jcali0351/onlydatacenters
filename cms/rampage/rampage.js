@@ -1248,8 +1248,9 @@ const racks=(()=>{const q=location.search,ASK=/[?&]racks=1\b/.test(q),OFF=/[?&]r
     // Shaders differ by where the picture goes and by the number of lights in it. The look's own target behaves as the screen does (look.js),
     // so they are built as for the screen. And the game has two numbers of lights: the gun's flash light hangs on the hand, which is hidden at
     // the menu and in a vehicle. Both sets are started here, the menu's last so it is the one in use, and waited for without stopping the picture.
-    const keep=renderer.getRenderTarget(),had=renderer.info.programs.length,shown=hand.visible,wait=new Set();renderer.setRenderTarget(null);
-    try{for(const on of[!shown,shown]){hand.visible=on;for(const m of renderer.compile(rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{hand.visible=shown;renderer.setRenderTarget(keep)}lap("compile");
+    // The scene is told before each, as it is before a frame, so anything that evens the number of lights out has its say: then both are one.
+    const keep=renderer.getRenderTarget(),had=renderer.info.programs.length,shown=hand.visible,wait=new Set(),as=on=>{hand.visible=on;scene.onBeforeRender(renderer,scene,cam,null)};renderer.setRenderTarget(null);
+    try{for(const on of[!shown,shown]){as(on);for(const m of renderer.compile(rows.group,cam,scene))wait.add(renderer.properties.get(m).currentProgram)}}finally{as(shown);renderer.setRenderTarget(keep)}lap("compile");
     for(const until=t+20000;performance.now()<until&&[...wait].some(p=>!p.isReady());)await new Promise(r=>setTimeout(r,20));
     ms.shaders=Math.round(performance.now()-t);st.built=renderer.info.programs.length-had;built=true;return still()}
   function attach(){const t=performance.now();scene.add(rows.group);

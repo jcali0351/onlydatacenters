@@ -35,7 +35,8 @@ const KIT=["kit-chassis-4u-orv3.glb","kit-gpu-fhfl.glb","kit-rack-orv3.glb","kit
     chunks=room.n;assert.equal(room.mine,22);assert.deepEqual(room.sizes,["2.5x2.3x0.95"]);assert.deepEqual(room.hall,["Data hall A"]);assert(room.shown&&room.alive&&room.solid&&room.inScene);assert.equal(room.menu,true);assert.equal(room.run,false);
     assert.deepEqual(room.meshes,["kit_rows_far","kit_rows_midF","kit_rows_midR","kit_rows_nearF","kit_rows_nearR","kit_rows_shade"]);assert(room.rackKind>=44,"the other hall keeps its "+(room.rackKind-22)+" painted blocks");
     // two of each: the picture has one light more when the player's hand, with the gun's flash light on it, is shown (on foot) than when it is hidden (menu, vehicles)
-    const made=await programs(p);assert.deepEqual(Object.keys(made).sort(),["kit_matte","kit_metal","kit_rows_shade"]);for(const k in made){assert(made[k].now!==null,k+" has its shader before any game");assert.equal(made[k].all.length,2,k+": one shader for each number of lights the game has");assert(made[k].ready,k+": both are finished at the menu")}
+    const made=await programs(p);assert.deepEqual(Object.keys(made).sort(),["kit_matte","kit_metal","kit_rows_shade"]);for(const k in made){assert(made[k].now!==null,k+" has its shader before any game");assert(made[k].all.length===1||made[k].all.length===2,k+": one shader for each number of lights the game has");assert(made[k].ready,k+": all are finished at the menu")}
+    const points=()=>p.evaluate(()=>{let n=0;__demo.cam.parent.traverse(o=>{if(!o.isPointLight)return;for(let q=o;q;q=q.parent)if(!q.visible)return;n++});return n}),atMenu=await points();
     assert.equal(i.late,0,"the switch itself builds nothing");
     assert.deepEqual(bad,[]);
     ok("on High the game loads as before, then asks for 5 kit files ("+i.kb+" KB of models) at the main menu, after the rest of the scenery; the room's 22 rack blocks become 88 racks in six meshes there (files "+i.ms.fetch+" ms; versions "+i.ms.versions+" ms of work, at most "+i.ms.slice+" ms between two frames; shaders "+i.ms.shaders+" ms without stopping the picture, "+i.late+" built at the switch; the switch "+i.ms.attach+" ms)");
@@ -55,7 +56,10 @@ const KIT=["kit-chassis-4u-orv3.glb","kit-gpu-fhfl.glb","kit-rack-orv3.glb","kit
     const away=await stand(p,-30,-50,0);assert.equal(away.near,0);assert.equal(away.far+away.mid,88);assert(away.triangles<aisle.triangles/4);
     const back=await stand(p,-30,-63.4,Math.PI);assert.equal(back.near+back.mid,0,"with the room behind the player, none of it is in detail");assert.equal(back.unseen,88);
     const town=await stand(p,-30,40,0);assert.equal(town.far,88);assert.equal(town.visible,true,"from across the town the room still has its racks");assert.equal(town.draws,2);assert(town.triangles<6000);
-    await stand(p,-30,-63.4,0);const after=await programs(p);assert.deepEqual(all(after),all(made),"the room's shaders are the ones built at the menu: none was built during the game");assert.notEqual(after.kit_matte.now,made.kit_matte.now,"on foot the other one is in use");
+    await stand(p,-30,-63.4,0);const after=await programs(p);assert.deepEqual(all(after),all(made),"the room's shaders are the ones built at the menu: none was built during the game");
+    // the gun's flash light shows with the hand: if that makes one light more than the menu had, each material has a second shader and it is now in use
+    const onFoot=await points(),two=onFoot!==atMenu;for(const k in made)assert.equal(made[k].all.length,two?2:1,k+": "+atMenu+" point lights at the menu, "+onFoot+" on foot");
+    if(two)assert.notEqual(after.kit_matte.now,made.kit_matte.now,"on foot the other one is in use");else assert.equal(after.kit_matte.now,made.kit_matte.now);
     assert.deepEqual(bad,[]);
     ok("in a game: from the door "+door.near+" racks near (fronts only), "+door.mid+" mid, "+door.far+" far in "+door.draws+" draws and "+door.triangles+" triangles; in the aisle "+aisle.near+" near, all ahead, "+aisle.triangles+" triangles (rears only); with the room behind the player "+back.triangles+"; from outside "+away.triangles+"; no shader built for the room while playing");
 

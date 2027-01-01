@@ -1024,6 +1024,24 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
                       if (ga) rec.snapChecks.push({ parentAnchor: ga, childNode: gpuNode });
                     }
                   }
+                  // Exposed rack view only. Retain measured mounts and discrete cards in the kit view.
+                  if (gpuAnchors.length) loadRawUrl(resolveAssetUrl('cast/gpu-blade.glb', assetBaseUrl)).then(root => {
+                    if (disposed || mountedParts.get(slot.slotId) !== rec || !root?.children[0]?.isMesh || !chNode.parent) return;
+                    const blade = root.children[0].clone();
+                    blade.name = 'GPU server blade';
+                    blade.rotation.y = Math.PI / 2;
+                    blade.scale.set(.394, .394, .4206); // Match the 438 mm inner rail span.
+                    blade.position.set(0, .08669, -.37284);
+                    const originals = [];
+                    chNode.traverse(o => { if (o.isMesh && o.visible && !['part_mount','part_bolts'].includes(o.name)) originals.push(o); });
+                    chNode.add(blade);
+                    rec.bladeView = () => {
+                      for (const o of originals) o.visible = showRackShell;
+                      blade.visible = !showRackShell;
+                    };
+                    rec.bladeView();
+                    invalidate();
+                  });
                   if (shouldAnimate) {
                     const from = [settled[0], settled[1], settled[2] + 0.52];
                     chNode.position.set(from[0], from[1], from[2]);
@@ -1405,6 +1423,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets,
     },
     toggleRackShell() {
       showRackShell = !showRackShell;
+      for (const part of mountedParts.values()) part.bladeView?.();
       updateCutawayShell();
       return showRackShell;
     },

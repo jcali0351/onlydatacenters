@@ -1512,6 +1512,27 @@ const aisle=(()=>{
   // Reuse triangle runs from hall-aisle GLB e2e7f7e4904a. Each source triangle
   // was baked once per copy in sequence. Keep one chassis, four cards and one switch.
   let parts;
+  let bladeSource,bladeStarted=false,lowerCount;
+  function shelf(bins,stock,near){
+    const close=near&&cam.position.distanceTo(at)<6;
+    if(close&&!bladeStarted){
+      bladeStarted=true;
+      L.load("cast/gpu-blade.glb",g=>{
+        const m=g.scene.children[0];
+        if(m?.isMesh)bladeSource=m;
+      },undefined,()=>{});
+    }
+    let batch=bins.getObjectByName("GPU blade shelf");
+    if(close&&bladeSource&&!batch){
+      batch=new THREE.InstancedMesh(bladeSource.geometry,bladeSource.material,3);
+      batch.name="GPU blade shelf";
+      const transform=new THREE.Matrix4().makeRotationY(Math.PI/2).scale(new THREE.Vector3(.394,.394,.394));
+      for(let i=0;i<3;i++)batch.setMatrixAt(i,transform.setPosition(2.28+i*.5,1.3098,-2.2));
+      bins.add(batch);
+    }
+    if(batch)batch.visible=close;
+    stock.geometry.setDrawRange(0,batch&&close?lowerCount:Infinity);
+  }
   function samples(g){
     if(parts)return parts;
     const pos=g.attributes.position,col=g.attributes.color,idx=g.index;
@@ -1527,6 +1548,7 @@ const aisle=(()=>{
     }
     part(1132,11582,5,2.4,.615,-2.30);
     part(14990,20432,2,3.16,-1.0677,-2.29);
+    lowerCount=xyz.length/3;
     for(let i=0;i<4;i++)part(11582,14990,24,2.25+i*.35,.1682,-1.84,true);
     part(14990,20432,2,2.78,-.5777,-2.58);
     parts=new THREE.BufferGeometry();
@@ -1548,7 +1570,7 @@ const aisle=(()=>{
     }
     const g=new THREE.BufferGeometry(),colors=new THREE.BufferAttribute(new Float32Array(seeds.length*3),3);
     g.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));g.setAttribute("color",colors);
-    const o=new THREE.Points(g,new THREE.PointsMaterial({size:.011,vertexColors:true,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    const o=new THREE.Points(g,new THREE.PointsMaterial({size:.009,vertexColors:true,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
     o.name="Rack activity";
     let due=0,was="";
     o.onBeforeRender=()=>{
@@ -1619,7 +1641,7 @@ const aisle=(()=>{
       if(near&&template&&!stock&&samples(template.geometry)){
         stock=new THREE.Mesh(parts,template.material);stock.name="Display stock";bins.add(stock);
       }
-      if(stock)stock.visible=near;
+      if(stock){stock.visible=near;shelf(bins,stock,near)}
     }
     if(anchor){
       anchor.getWorldPosition(at);
@@ -1875,13 +1897,13 @@ const victor=(()=>{
         status.textContent="“The good parts never stay on the shelf.”";
         const h=document.createElement("p");h.style.color="#66ecff";h.textContent=state.credits.toLocaleString("en-US")+" Workbench credits · Site cash separate";body.append(h);
         for(const sku of state.procurement.filter(s=>["gpu_tensor_a4","chassis_4u_gpu","psu_plat_2400","switch_tor_1u","ssd_nvme_4t"].includes(s.skuId))){
-          const b=item(sku.name+"  ·  "+sku.costDisplay,()=>review(sku),sku.skuId);
+          const b=item((sku.skuId==="chassis_4u_gpu"?"4U GPU blade chassis":sku.name)+"  ·  "+sku.costDisplay,()=>review(sku),sku.skuId);
           if(!sku.affordable){b.disabled=true;b.style.opacity=".65";b.textContent+=" · Insufficient credits"}
         }
       }
       function review(sku){
         const prev=a.exportExt();body.replaceChildren();
-        status.textContent="One "+sku.name+" · "+sku.costDisplay+". Balance after purchase "+(prev.credits-sku.cost).toLocaleString("en-US")+" cr. "+(sku.reserveWarning||"");
+        status.textContent="One "+sku.name+" · "+sku.costDisplay+". Balance after purchase "+(prev.credits-sku.cost).toLocaleString("en-US")+" cr. "+(sku.skuId==="chassis_4u_gpu"?"Bare chassis. Add a GPU and other parts in Workbench. Mounted blade is illustrative. ":"")+(sku.reserveWarning||"");
         const cancel=item("Cancel",list);cancel.focus();
         const buy=item("Confirm purchase",()=>{
           if(buy.disabled||!buy.isConnected||shop!==d||!d.open||!inRange()||camp.techRace!==a)return;

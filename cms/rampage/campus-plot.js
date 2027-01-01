@@ -55,7 +55,7 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
   function remove(){
     if(!hall)return;
     group.remove(hall);
-    hall.traverse(o=>{if(o.name==="Aisle equipment"||o.name==="Display stock")return;if(o.isInstancedMesh)o.dispose();o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()});
+    hall.traverse(o=>{if(o.name==="GPU blade shelf"){o.dispose();return}if(o.name==="Aisle equipment"||o.name==="Display stock")return;if(o.isInstancedMesh)o.dispose();o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()});
     hall=null;
   }
   function draw(){

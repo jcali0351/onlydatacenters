@@ -1892,6 +1892,62 @@ function frame(now){
 }
 // Independent street vendor. Stock and prices come exclusively from the Workbench.
 const victor=(()=>{
+  // Presentation only. This companion has no collision, trading or save state.
+  let guest,requested=false,bones,time=0,gait=0,energy=0,hello=0,lastX;
+  function companion(dt,distance,walk){
+    if(!requested&&distance<18){
+      requested=true;
+      L.load("cast/associate.glb",g=>{
+        const actor=g.scene,skin=actor.getObjectByName("Associate");
+        if(!skin?.isSkinnedMesh||skin.skeleton.bones.length!==13)return;
+        bones=skin.skeleton.bones;
+        guest=actor;guest.visible=false;guest.name="Business associate";
+        guest.scale.setScalar(.96);guest.rotation.y=angle;
+        skin.castShadow=!TOUCH;
+        scene.add(guest);
+      },undefined,()=>{});
+    }
+    if(!guest)return;
+    if(distance>24){guest.visible=false;lastX=undefined;return}
+    const dx=lastX==null?0:Math.min(.05,Math.abs(x-lastX));lastX=x;
+    time+=dt;gait=(gait+dx/1.02)%1;
+    energy+=((walk?1:0)-energy)*Math.min(1,dt*11);
+    hello=near?hello+dt:0;
+    const nod=hello<2?Math.sin(Math.PI*hello/2)**2:0;
+    const u=x+.82,v=-37.48;
+    const yaw=near?Math.atan2(man.x-u,man.z-v):dir*Math.PI/2;
+    const delta=yaw-guest.rotation.y;
+    guest.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*Math.min(1,dt*6);
+    const sway=Math.sin(gait*2*Math.PI)*energy;
+    const dip=.012+.043*energy*Math.cos(gait*2*Math.PI)**2;
+    guest.position.set(u,.96*(.952-dip),v);
+    bones[0].position.x=.014*sway;
+    bones[1].rotation.set(.014*Math.sin(time*2.3),sway*.076,0);
+    bones[2].rotation.set(.10*nod,.11*Math.sin(time*1.6)-sway*.07,0);
+    for(let k=0;k<2;k++){
+      const i=3+5*k,s=1-2*k,p=(gait+.5*k)%1,t=Math.max(0,2*p-1);
+      const stride=(p<.5?.255-p*1.02:-.255+.51*t*t*(3-2*t))*energy/.96;
+      const lift=.078*energy*Math.sin(t*Math.PI)**2;
+      const down=.781-dip-lift;
+      const bend=Math.acos(Math.min(1,Math.hypot(down,stride)/.781));
+      const thigh=-Math.atan2(stride,down)-bend+.03;
+      bones[i+2].rotation.set(thigh,0,-s*.115,'ZXY');
+      bones[i+3].rotation.x=2*bend+.05;
+      bones[i+4].rotation.set(-thigh-2*bend-.05,0,s*.115);
+      bones[i].rotation.set(.84*stride+.035,.025*s,-s*.315);
+      bones[i+1].rotation.x=-.17-(k?0:.82*nod);
+    }
+    // Plant the lower heel using the two fitted foot bones, without changing the street collider.
+    guest.updateMatrixWorld(true);
+    let sole=Infinity;
+    for(const index of [7,12]){
+      const m=bones[index].matrixWorld.elements;
+      sole=Math.min(sole,m[13]+m[1]*(index===7?.00355:.02777)-m[5]*.09184-m[9]*.05917);
+    }
+    guest.position.y-=sole;
+    guest.visible=true;
+  }
+
   const root=new THREE.Group();root.name="Victor Wang";scene.add(root);root.visible=false;
   const prompt=document.createElement("button");prompt.id="victorShop";prompt.hidden=true;
   prompt.style.cssText="position:fixed;z-index:32;left:50%;top:62%;transform:translateX(-50%);background:#061c28ed;color:#bdf6ff;border:1px solid #26d6ff;border-radius:12px;font:bold 14px system-ui;padding:12px;min-height:46px;white-space:nowrap;pointer-events:auto";
@@ -1923,6 +1979,7 @@ const victor=(()=>{
     root.visible=!!(active&&!rest&&mesh&&distance<48&&(run||paused));
     near=root.visible&&run&&!camp?.building&&!driving&&distance<3.6&&man.y<2;
     prompt.hidden=!near||!!shop;
+    if(!root.visible&&guest){guest.visible=false;lastX=undefined}
     if(!root.visible||!run)return;
     const walk=!near&&turn<=0;
     if(walk){
@@ -1932,6 +1989,7 @@ const victor=(()=>{
     }else if(!near)turn-=dt;
     const target=near?Math.atan2(man.x-x,man.z+38.4):dir*Math.PI/2;
     angle+=Math.atan2(Math.sin(target-angle),Math.cos(target-angle))*Math.min(1,dt*8);
+    companion(dt,distance,walk);
     root.position.set(x,0,-38.4);root.rotation.y=angle;
     const weights=mesh.morphTargetInfluences;
     for(let k=0;k<2;k++){
@@ -2056,6 +2114,7 @@ const victor=(()=>{
       list();
     }catch{status.textContent="Workbench unavailable. No order placed."}
   }
+  tick.associate=()=>guest?.visible?guest:null;
   tick.status=()=>shop?null:root.visible?root:false;
   prompt.onclick=open;
   window.addEventListener("keydown",e=>{if(e.code==="KeyJ"&&!e.repeat&&near&&run&&!shop){e.preventDefault();open()}});
@@ -2102,6 +2161,7 @@ const characterStatus=(()=>{
       choices.push({p,y,label,hp,d,x,t});
     }
     if(merchant)add(merchant.position,2.04,"Victor Wang");
+    const visitor=victor.associate();if(visitor)add(visitor.position,1.98,"Associate");
     for(const p of CALM?folk:visitors){
       if(!p.pose||(!CALM&&!p.drawn)||p.st==="air"||p.st==="settle")continue;
       add(p,2.09*p.sc,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":p.site?"On site":"Visitor");

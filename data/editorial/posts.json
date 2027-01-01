@@ -1943,5 +1943,622 @@
       }
     ],
     "eventDate": "2026-12-31"
+  },
+  {
+    "slug": "blog-pjm-16-gw-capacity-shortfall",
+    "headline": "PJM's 16.3 GW Capacity Shortfall",
+    "subtitle": "Explained",
+    "seoTitle": "PJM's 16.3 GW Capacity Shortfall, Explained | ODC Matrix",
+    "deck": "The largest US grid operator bought less capacity than it says it needs for 2029/2030, and the gap more than doubled from the previous auction. Here is what the auction measured, why data centers sit at the center of it, and what happens next.",
+    "excerpt": "PJM's December capacity auction fell 16,313 MW short of its reliability requirement. What the results show about data center demand, supply and who runs the grid.",
+    "byline": "ODC Matrix",
+    "category": "Power & grid",
+    "kind": "news",
+    "status": "published",
+    "series": "news-series",
+    "tags": [
+      "PJM",
+      "capacity auction",
+      "grid reliability",
+      "data center demand",
+      "FERC"
+    ],
+    "related": [],
+    "asOf": "2026-12-22",
+    "published": "2026-12-31",
+    "caption": "The Susquehanna nuclear plant in Luzerne County, Pennsylvania, one of the generating stations in the PJM region. Photo: Jakec · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Susquehanna_Steam_Electric_Station_from_Council_Cup_1.JPG) · WebP conversion and resizing.",
+    "sources": [
+      {
+        "url": "https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html",
+        "label": "PJM Interconnection · Capacity auction results for 2029/2030, Dec 22, 2026",
+        "short": "PJM results"
+      },
+      {
+        "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results.xlsx",
+        "label": "PJM · 2029/2030 Base Residual Auction results workbook",
+        "short": "PJM workbook"
+      },
+      {
+        "url": "https://www.pa.gov/governor/newsroom/2026-press-releases/gov--shapiro-leads-lawsuit-to-reform-pjm-and-protect-67-million-",
+        "label": "Commonwealth of Pennsylvania · PJM states file FERC governance complaint, Dec 16, 2026",
+        "short": "Pennsylvania"
+      },
+      {
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/complaint_of_pjmstatesexhibitpackage.pdf",
+        "label": "PJM States · Complaint filed at FERC, Dec 16, 2026",
+        "short": "FERC complaint"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
+        "label": "Vistra Corp. · Form 8-K, Dec 21, 2026",
+        "short": "Vistra 8-K"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-virginia.html",
+        "label": "ODC Matrix · Data centers in Virginia",
+        "short": "Virginia catalog"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-loudoun-county-virginia.html",
+        "label": "ODC Matrix · Data centers in Loudoun County",
+        "short": "Loudoun catalog"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/pjm-16-gw-capacity-shortfall/hero.webp",
+        "Cover",
+        "Susquehanna Steam Electric Station nuclear plant in Pennsylvania with steam rising from a cooling tower",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "p",
+        "text": "PJM Interconnection runs the power grid for 13 states and the District of Columbia, including Northern Virginia. On December 22, 2026, it released the results of its capacity auction for the 2029/2030 delivery year. The auction came up 16,313 MW short of PJM's reliability requirement, more than double the shortfall of about 6,800 MW in the previous auction for 2028/2029 ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+      },
+      {
+        "type": "p",
+        "text": "A capacity auction does not buy electricity for tomorrow. It pays power plants and demand-response providers to be available in a future year, so that the grid can meet its highest expected demand with a margin to spare. When the auction falls short, the gap is a warning about supply several years out, not an outage today."
+      }
+    ],
+    "sections": [
+      {
+        "id": "what-the-auction-bought-and-what-it-missed",
+        "title": "What the auction bought, and what it missed",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "PJM secured 131,466 MW of unforced capacity and demand response in the auction. Fixed Resource Requirement entities committed another 10,933 MW outside the auction, bringing total procured capacity to 142,399 MW. That total was 16,313 MW short of the reliability requirement ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-16-gw-capacity-shortfall/fig-1.webp",
+            "alt": "Chart showing PJM secured 131,466 MW in the auction and 10,933 MW outside it, 16,313 MW short of the reliability requirement",
+            "caption": "Capacity secured in and outside PJM's December 2026 auction fell 16,313 MW short of the reliability requirement for 2029/2030. Chart: ODC Matrix · Source: PJM, Dec 22, 2026",
+            "width": 1400,
+            "height": 788
+          },
+          {
+            "type": "p",
+            "text": "Prices cleared at the federally approved cap of $337.83 per megawatt-day. PJM said the price collar has been in place for four consecutive auctions. The auction's cleared-supply value was $16.2 billion, down from $16.4 billion in the previous auction ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+          },
+          {
+            "type": "p",
+            "text": "The target installed reserve margin was 20.4%. PJM reported an actual margin of 7.1% for the capacity market and 8.0% for the total region ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+          }
+        ]
+      },
+      {
+        "id": "how-much-of-the-gap-is-data-centers",
+        "title": "How much of the gap is data centers?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "PJM's forecast peak load for 2029/2030 is 171,916 MW, about 6,000 MW higher than the forecast used for the 2028/2029 delivery year. PJM said the load increase was driven primarily, but not entirely, by data center development ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+          },
+          {
+            "type": "p",
+            "text": "Supply moved the wrong way too. Supply offered into the capacity market fell by 6,061 MW, from 139,595 MW to 133,534 MW. The auction cleared 1,344 MW of new generation and generation uprates ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+          },
+          {
+            "type": "p",
+            "text": "\"New demand for electricity for data centers and electrification is happening twice as fast as the infrastructure can be built to serve it,\" PJM president and CEO David Mills said. PJM also said it warned stakeholders in December that areas with limited transmission and generation could face controlled customer outages on peak-load days as early as summer 2027 ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-16-gw-capacity-shortfall/fig-2.webp",
+            "alt": "Electrical substation with transformers, steel gantries and power lines in Manassas Park, Virginia",
+            "caption": "An electrical substation in Manassas Park, Northern Virginia, inside the grid operated by PJM. Photo: Famartin · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2016-10-11_14_27_29_An_electrical_substation_at_the_intersection_of_Conner_Drive_and_Virginia_State_Route_28_%28Centreville_Road%29_in_Manassas_Park,_Virginia.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 1050
+          },
+          {
+            "type": "p",
+            "text": "The geography matters. ODC Matrix maps 190 data center sites in Virginia, 103 of them in Loudoun County ([Virginia](https://odcmatrix.com/data-centers-in-virginia.html); [Loudoun County](https://odcmatrix.com/data-centers-in-loudoun-county-virginia.html)). Those are mapped sites, not a measure of load, but they show why decisions made in PJM's auctions reach so many operators and neighbors at once."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/pjm-16-gw-capacity-shortfall/fig-3.webp",
+            "alt": "Long data center building beyond a grassy slope in Ashburn, Virginia",
+            "caption": "An AWS data center in Ashburn, Virginia, within Loudoun County and PJM territory. Photo: Vahurzpu · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_1.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 1050
+          }
+        ]
+      },
+      {
+        "id": "the-fight-over-who-sets-pjm-s-rules",
+        "title": "The fight over who sets PJM's rules",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 16, Pennsylvania Governor Josh Shapiro and a bipartisan group representing the 13 PJM states, the District of Columbia and the Organization of PJM States filed a complaint asking the Federal Energy Regulatory Commission to reform PJM's governance. The complaint asks for a meaningful role for governors and state regulators, greater independence from financially motivated companies, and faster decisions ([Commonwealth of Pennsylvania, Dec 16, 2026](https://www.pa.gov/governor/newsroom/2026-press-releases/gov--shapiro-leads-lawsuit-to-reform-pjm-and-protect-67-million-))."
+          },
+          {
+            "type": "p",
+            "text": "The complaint says PJM decision-making is held back by \"a pervasive degree of veto control by a small minority of business interests\" ([PJM States complaint](https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/complaint_of_pjmstatesexhibitpackage.pdf))."
+          }
+        ]
+      },
+      {
+        "id": "large-buyers-are-signing-their-own-supply-deals",
+        "title": "Large buyers are signing their own supply deals",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "PJM chief operating officer Stu Bresler said existing generation is being contracted to serve new large electricity customers, which \"puts additional pressure on reliability and prices\" ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html)). On December 21, Vistra disclosed a 20-year agreement to supply Amazon with 1,872 MW from the Beaver Valley nuclear plant, plus agreements to evaluate a 960 MW reactor project at the same site ([Vistra Form 8-K, Dec 21, 2026](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm))."
+          }
+        ]
+      },
+      {
+        "id": "what-to-watch-next",
+        "title": "What to watch next",
+        "blocks": [
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              "**A backstop purchase.** PJM said a proposed reliability backstop auction would commence in March if FERC approves it ([PJM, Dec 22, 2026](https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html)).",
+              "**FERC's response** to the states' governance complaint."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "what-it-means",
+        "title": "What it means",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Engineers and utilities.** Watch offered supply as closely as the auction price. Offered capacity fell by 6,061 MW, and only 1,344 MW of new generation and uprates cleared."
+          },
+          {
+            "type": "p",
+            "text": "**Investors and journalists.** Keep three figures apart: capacity bought in the auction (131,466 MW), total procured capacity including commitments outside it (142,399 MW), and the 16,313 MW shortfall against the reliability requirement. Comparing unlike figures can make the gap look smaller or larger than it is."
+          },
+          {
+            "type": "p",
+            "text": "**Policymakers and neighbors.** The shortfall is a planning figure for 2029/2030, while the warning about controlled outages concerns summer 2027. Ask which year and which measure a claim refers to. The [proposed projects page](https://odcmatrix.com/projects.html) tracks local votes and pauses reported in the news."
+          },
+          {
+            "type": "p",
+            "text": "**Students and technicians.** A capacity market pays resources to be ready, measured in accredited megawatts that reflect how reliably each resource performs when needed. The [power and grid guide](https://odcmatrix.com/learn-power.html) and [Grid Pulse](https://odcmatrix.com/live/grid) show how electricity reaches a data center."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-22"
+  },
+  {
+    "slug": "blog-bring-your-own-power-deals",
+    "headline": "Bring Your Own Power",
+    "subtitle": "December's big data center power deals",
+    "seoTitle": "Bring Your Own Power: December's Big Data Center Deals | ODC Matrix",
+    "deck": "Three announcements in the last ten days of December show data center buyers locking in supply for decades, through existing nuclear plants, a new gas plant and a utility's own build-out. The contracts differ in what they promise and when.",
+    "excerpt": "Amazon, NRG and Xcel signed major power deals for data centers in December 2026. What each contract covers, what is still conditional, and why it matters.",
+    "byline": "ODC Matrix",
+    "category": "Power & energy",
+    "kind": "news",
+    "status": "published",
+    "series": "news-series",
+    "tags": [
+      "power purchase agreements",
+      "nuclear",
+      "natural gas",
+      "utilities",
+      "Amazon",
+      "NRG",
+      "Xcel Energy"
+    ],
+    "related": [],
+    "asOf": "2026-12-31",
+    "published": "2026-12-31",
+    "caption": "Beaver Valley Nuclear Power Plant in Shippingport, Pennsylvania, where Vistra agreed to supply Amazon with 1,872 MW. Photo: United States Nuclear Regulatory Commission · Public domain · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Beaver_Valley_Nuclear_Power_Plant.jpg) · WebP conversion and resizing.",
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
+        "label": "Vistra Corp. · Form 8-K, Dec 21, 2026",
+        "short": "Vistra 8-K"
+      },
+      {
+        "url": "https://www.nrg.com/en/about/newsroom/2026/46251",
+        "label": "NRG Energy · 1.2 GW Texas generation and power purchase agreement, Dec 30, 2026",
+        "short": "NRG release"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
+        "label": "NRG Energy · Form 8-K",
+        "short": "NRG 8-K"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm",
+        "label": "Xcel Energy · Form 8-K, Dec 30, 2026",
+        "short": "Xcel 8-K"
+      },
+      {
+        "url": "https://www.tshaonline.org/handbook/entries/donie-tx",
+        "label": "Texas State Historical Association · Donie, Freestone County",
+        "short": "Donie"
+      },
+      {
+        "url": "https://odcmatrix.com/data-centers-in-texas.html",
+        "label": "ODC Matrix · Data centers in Texas",
+        "short": "Texas catalog"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/bring-your-own-power-deals/hero.webp",
+        "Cover",
+        "Aerial view of the Beaver Valley nuclear power plant with two cooling towers and a switchyard",
+        1300,
+        732
+      ]
+    ],
+    "lead": [
+      {
+        "type": "p",
+        "text": "As grids struggle to connect large new loads, some data center customers are signing long contracts that tie their demand to specific power plants or new generation. Three December announcements show how different those arrangements can be: a nuclear contract for power that already exists, a gas plant built for one customer, and a utility agreement backed by 4.4 GW of new generation."
+      }
+    ],
+    "sections": [
+      {
+        "id": "amazon-and-vistra-a-firm-contract-and-a-conditional-one",
+        "title": "Amazon and Vistra: a firm contract and a conditional one",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 21, 2026, Vistra disclosed agreements with Amazon and X-energy at Vistra's Beaver Valley nuclear plant. The filing describes a firm supply contract and a separate feasibility study. Those are different commitments ([Vistra Form 8-K, Dec 21, 2026](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm))."
+          },
+          {
+            "type": "p",
+            "text": "The firm part covers the existing plant. Vistra agreed to supply Amazon with 1,872 MW of carbon-free energy, capacity and attributes from Beaver Valley for 20 years. The agreement begins January 1, 2027 and ramps fully by January 1, 2029 ([Vistra Form 8-K, Dec 21, 2026](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm))."
+          },
+          {
+            "type": "p",
+            "text": "The conditional part is a feasibility study. Vistra entered a funding development agreement with Amazon to evaluate a 960 MW X-energy small modular reactor project at the Beaver Valley site, and a joint development agreement with X-energy. The filing says those agreements cover development and feasibility work and require minimal investment by Vistra ([Vistra Form 8-K, Dec 21, 2026](https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm))."
+          },
+          {
+            "type": "p",
+            "text": "The 8-K does not give an online date, a construction cost, or a filed Nuclear Regulatory Commission application for the proposed reactors. Until a later filing says otherwise, the 960 MW figure is a project under evaluation, not contracted output."
+          }
+        ]
+      },
+      {
+        "id": "nrg-a-new-gas-plant-for-one-customer-in-texas",
+        "title": "NRG: a new gas plant for one customer in Texas",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 30, 2026, NRG Energy said it had signed a long-term power purchase agreement with \"a leading, investment-grade global cloud and AI hyperscaler\" to serve approximately one GW of new data center load. NRG plans to develop, own and operate a co-located 1.2 GW natural gas plant near Donie, Texas, with excess capacity available to the ERCOT grid ([NRG, Dec 30, 2026](https://www.nrg.com/en/about/newsroom/2026/46251)). Donie is an unincorporated community in Freestone County ([Texas State Historical Association](https://www.tshaonline.org/handbook/entries/donie-tx))."
+          },
+          {
+            "type": "p",
+            "text": "NRG said the plant would use two combined-cycle units totaling 1.2 GW, with equipment from its previously announced venture with GE Vernova and TIC, a Kiewit subsidiary. The first unit is expected online in late 2029, with full contracted capacity by early 2030. The agreement supports the project's expected earnings over a 15-year period from commercial operation. NRG put the investment at about $3.2 billion ([NRG, Dec 30, 2026](https://www.nrg.com/en/about/newsroom/2026/46251); [NRG Form 8-K](https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm))."
+          },
+          {
+            "type": "p",
+            "text": "NRG called this the first project under its Bring Your Own Power data center strategy, \"which pairs new large loads with new dispatchable generation to support grid reliability and energy affordability.\" The company said the plant plans to use dry cooling that uses up to 96% less water than traditional wet cooling, and that it is discussing an additional 2.4 GW of potential projects at a separate Texas site with the same customer ([NRG, Dec 30, 2026](https://www.nrg.com/en/about/newsroom/2026/46251))."
+          },
+          {
+            "type": "p",
+            "text": "Texas is where much of this demand is landing. ODC Matrix maps 124 data center sites in Texas, including 14 frontier AI campuses planned to reach 8.87 GW ([ODC Matrix, Texas](https://odcmatrix.com/data-centers-in-texas.html))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/bring-your-own-power-deals/fig-1.webp",
+            "alt": "High-voltage transmission towers and power lines at sunset in East Texas",
+            "caption": "Transmission lines in East Texas carry electricity across the state, where NRG plans a 1.2 GW gas plant for a data center customer in Freestone County. Photo: Matthew T Rader · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transmission_towers_at_sunset_in_East_Texas.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 934
+          }
+        ]
+      },
+      {
+        "id": "xcel-energy-a-utility-builds-for-a-hyperscaler",
+        "title": "Xcel Energy: a utility builds for a hyperscaler",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "In a Form 8-K dated December 30, 2026 and signed December 31, Xcel Energy said it had entered a 20-year electric service agreement with a hyperscaler for a data center supported by approximately 4,400 MW of new generation: 3,000 MW company-owned and 1,400 MW from power purchase agreements. The filing puts the incremental capital investment at approximately $8 billion. The site customer will be responsible for the incremental costs for the duration of the agreement, with relevant credit protections, consistent with applicable regulatory requirements ([Xcel Energy Form 8-K](https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/bring-your-own-power-deals/fig-2.webp",
+            "alt": "Xcel Energy Sherburne County generating station at sunset with vapor rising from its stacks",
+            "caption": "Xcel Energy's Sherburne County Generating Station in Minnesota, one of the utility's existing power plants. Photo: Tony Webster · CC BY-SA 2.0 · [Image licence](https://creativecommons.org/licenses/by-sa/2.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sherco_Generating_Station_-_Xcel_Energy_Sherburne_County_Coal-Fired_Power_Plant_-_Sunset_%2824077210421%29.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 882
+          },
+          {
+            "type": "p",
+            "text": "Xcel said regulatory filings seeking approval of the agreement and the associated generation are expected in 2027. The 8-K does not name the hyperscaler or the data center location ([Xcel Energy Form 8-K](https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/bring-your-own-power-deals/fig-3.webp",
+            "alt": "Chart comparing announced capacity for four December power arrangements: Xcel 4.4 GW, Vistra to Amazon 1,872 MW, NRG 1.2 GW and proposed new reactors up to 960 MW",
+            "caption": "Four December announcements describe different kinds of capacity: contracted reactor output, a proposed reactor project, a new gas plant and a utility service agreement. Chart: ODC Matrix · Source: Vistra, NRG and Xcel filings",
+            "width": 1400,
+            "height": 788
+          }
+        ]
+      },
+      {
+        "id": "reading-the-deals-side-by-side",
+        "title": "Reading the deals side by side",
+        "blocks": [
+          {
+            "type": "table",
+            "headers": [
+              "Arrangement",
+              "Announced capacity",
+              "Term",
+              "Status"
+            ],
+            "rows": [
+              [
+                "Vistra to Amazon, Beaver Valley",
+                "1,872 MW",
+                "20 years, from Jan 1, 2027",
+                "Contracted"
+              ],
+              [
+                "Vistra, Amazon and X-energy, proposed reactors",
+                "960 MW",
+                "Not disclosed",
+                "Feasibility evaluation"
+              ],
+              [
+                "NRG, new Texas gas plant",
+                "1.2 GW plant, about 1 GW for the data center",
+                "15 years from commercial operation",
+                "First unit expected late 2029"
+              ],
+              [
+                "Xcel Energy, unnamed hyperscaler",
+                "About 4,400 MW of new generation",
+                "20 years",
+                "Regulatory filings expected in 2027"
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "The table shows why a single \"gigawatts signed\" headline can mislead. A contract for an operating plant's output, a plant that has yet to be built, and a reactor design still in feasibility are all measured in megawatts, but they carry very different delivery risk."
+          }
+        ]
+      },
+      {
+        "id": "what-it-means",
+        "title": "What it means",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Engineers and utilities.** The NRG plant pairs about 1 GW of load with 1.2 GW of generation, leaving about 200 MW that could serve the ERCOT grid. Ask of any co-located project how much capacity is reserved for the customer and how much is available to everyone else."
+          },
+          {
+            "type": "p",
+            "text": "**Investors and journalists.** Check whether a nuclear headline describes contracted output from existing reactors or proposed new units. At Beaver Valley, only the 1,872 MW contract is firm."
+          },
+          {
+            "type": "p",
+            "text": "**Policymakers and neighbors.** Xcel says the hyperscaler will be responsible for the roughly $8 billion cost, subject to regulatory requirements, and approval is still to be sought in 2027. The filings in those proceedings will show how costs are allocated."
+          },
+          {
+            "type": "p",
+            "text": "**Students and technicians.** These deals show three ways to supply a large load: buy output from an existing plant, build new generation next to the customer, or have the utility add generation under a long service agreement. The [nuclear and behind-the-meter power page](https://odcmatrix.com/power/nuclear-btm) and the [Build Pipeline](https://odcmatrix.com/pipeline.html) give more context on how campuses secure power."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-31"
+  },
+  {
+    "slug": "blog-cooling-industry-consolidation",
+    "headline": "Cooling Becomes a Deal Business",
+    "subtitle": "Samsung, Trane and Munters",
+    "seoTitle": "Cooling Becomes a Deal Business: Samsung, Trane, Munters | ODC Matrix",
+    "deck": "In December, two large industrial companies agreed to buy cooling suppliers for a combined total of more than $21 billion, and a third booked the largest cooling order in its history. The deals show how much of the AI build-out now depends on the equipment that moves heat.",
+    "excerpt": "Samsung and Trane agreed to buy cooling suppliers for $14.46 billion and $6.75 billion in December 2026, and Munters booked record orders. What it signals.",
+    "byline": "ODC Matrix",
+    "category": "Cooling & hardware",
+    "kind": "news",
+    "status": "published",
+    "series": "news-series",
+    "tags": [
+      "cooling",
+      "liquid cooling",
+      "Samsung",
+      "Trane Technologies",
+      "Baltimore Aircoil",
+      "Munters",
+      "mergers and acquisitions"
+    ],
+    "related": [],
+    "asOf": "2026-12-28",
+    "published": "2026-12-31",
+    "caption": "Rows of cooling units and solar panels cover the roof of a data center. Photo: Rsparks3 · CC0 · [Image licence](http://creativecommons.org/publicdomain/zero/1.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg) · WebP conversion and resizing.",
+    "sources": [
+      {
+        "url": "https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx",
+        "label": "Modexus Solutions · Samsung agreement, Dec 8, 2026",
+        "short": "Modexus"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/67347/000110465926135799/tm2631533d1_8k.htm",
+        "label": "Modexus Solutions · Form 8-K, Dec 9, 2026",
+        "short": "Modexus 8-K"
+      },
+      {
+        "url": "https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2026/Trane-Technologies-to-Acquire-Baltimore-Aircoil-Company-Expanding-Leadership-in-Comprehensive-Thermal-Management-Solutions-for-Commercial-Industrial-and-Data-Center-Markets/default.aspx",
+        "label": "Trane Technologies · Agreement to acquire Baltimore Aircoil, Dec 21, 2026",
+        "short": "Trane"
+      },
+      {
+        "url": "https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7",
+        "label": "Munters · Record data center equipment orders, Dec 28, 2026",
+        "short": "Munters"
+      },
+      {
+        "url": "https://odcmatrix.com/learn-cooling.html",
+        "label": "ODC Matrix · Cooling and water",
+        "short": "Cooling guide"
+      }
+    ],
+    "slides": [
+      [
+        "/static/media/blog/cooling-industry-consolidation/hero.webp",
+        "Cover",
+        "Aerial view of rows of circular cooling fans and solar panels on a data center roof",
+        1400,
+        788
+      ]
+    ],
+    "lead": [
+      {
+        "type": "p",
+        "text": "Almost every watt a data center uses turns into heat, and that heat has to go somewhere ([ODC Matrix, Cooling and water](https://odcmatrix.com/learn-cooling.html)). As AI racks draw more power, the companies that make chillers, cooling towers, dry coolers and coolant distribution units have become strategic assets. December brought three signs of that shift."
+      }
+    ],
+    "sections": [
+      {
+        "id": "samsung-s-largest-acquisition-ever",
+        "title": "Samsung agrees to buy Modexus",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 8, 2026, Modexus Solutions said it had signed a definitive agreement under which Samsung Electronics will acquire Modexus for $267.35 per share in cash, an equity value of approximately $14.5 billion. Both boards unanimously approved the agreement ([Modexus Solutions, Dec 8, 2026](https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx))."
+          },
+          {
+            "type": "p",
+            "text": "Modexus said the deal is not subject to a financing condition and is expected to close in mid-2027, subject to approval by holders of at least two-thirds of its shares, regulatory approvals including Hart-Scott-Rodino and CFIUS clearance, and other customary conditions. After closing, Modexus would operate as a standalone subsidiary and keep its headquarters in Southeast Wisconsin ([Modexus Solutions, Dec 8, 2026](https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx))."
+          },
+          {
+            "type": "p",
+            "text": "Modexus said it has been in thermal management since 1916, is headquartered in Wisconsin, and has manufacturing and technology centers across North America, Europe and Asia. Its portfolio includes commercial HVAC and data center cooling ([Modexus Solutions, Dec 8, 2026](https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cooling-industry-consolidation/fig-1.webp",
+            "alt": "Outdoor air-cooled liquid chiller beside an industrial building",
+            "caption": "An air-cooled liquid chiller, one of the equipment types covered by the Munters orders and the Modexus product range. Photo: Saud · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Air_Cooled_Liquid_Chiller.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 934
+          },
+          {
+            "type": "p",
+            "text": "TM Roh, president and CEO of Samsung Electronics, said HVAC is an important strategic priority for Samsung and that the transaction is a step toward building a global platform in commercial HVAC and mission-critical cooling ([Modexus Solutions, Dec 8, 2026](https://investors.modexussolutions.com/news/news-details/2026/Modexus-Solutions-and-Samsung-Announce-Definitive-Agreement-for-Samsung-to-Acquire-Modexus-for-267-35-Per-Share-in-Cash/default.aspx))."
+          },
+          {
+            "type": "p",
+            "text": "The companies described the combination as joining Modexus's data center cooling and commercial HVAC business with Samsung's scale. They did not say the deal had closed."
+          }
+        ]
+      },
+      {
+        "id": "trane-technologies-buys-baltimore-aircoil",
+        "title": "Trane Technologies agrees to buy Baltimore Aircoil",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 21, Trane Technologies announced a definitive agreement with Amsted Industries to acquire Baltimore Aircoil Company (BAC) for $6.75 billion, or $6.23 billion net of tax benefits ([Trane Technologies, Dec 21, 2026](https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2026/Trane-Technologies-to-Acquire-Baltimore-Aircoil-Company-Expanding-Leadership-in-Comprehensive-Thermal-Management-Solutions-for-Commercial-Industrial-and-Data-Center-Markets/default.aspx))."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cooling-industry-consolidation/fig-2.webp",
+            "alt": "Aerial view of Trane buildings and surrounding city in La Crosse",
+            "caption": "Trane buildings in La Crosse; Trane Technologies agreed to buy Baltimore Aircoil for $6.75 billion. Photo: Wikideas1 · CC0 · [Image licence](http://creativecommons.org/publicdomain/zero/1.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trane_buildings_La_Crosse.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 680
+          },
+          {
+            "type": "p",
+            "text": "BAC makes heat rejection equipment: packaged dry and adiabatic coolers, hybrid and fluid coolers, cooling towers and industrial condensers. Its customers include major hyperscalers and data center operators, and the acquisition includes more than 3,500 employees ([Trane Technologies](https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2026/Trane-Technologies-to-Acquire-Baltimore-Aircoil-Company-Expanding-Leadership-in-Comprehensive-Thermal-Management-Solutions-for-Commercial-Industrial-and-Data-Center-Markets/default.aspx))."
+          },
+          {
+            "type": "p",
+            "text": "Trane said the deal would let it offer customers \"greater flexibility based on local climate conditions, technology requirements, power constraints and need for water conservation,\" combining BAC's heat rejection products with its own mechanical cooling, air handling and controls. It follows Trane's 2026 acquisitions of LiquidStack, Stellar Energy, Cancoil and several channel partners. The net purchase price represents 16.3 times BAC's estimated fiscal 2027 adjusted EBITDA, and the deal is expected to close late in the second quarter of 2027, subject to regulatory approvals ([Trane Technologies](https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2026/Trane-Technologies-to-Acquire-Baltimore-Aircoil-Company-Expanding-Leadership-in-Comprehensive-Thermal-Management-Solutions-for-Commercial-Industrial-and-Data-Center-Markets/default.aspx))."
+          }
+        ]
+      },
+      {
+        "id": "munters-books-a-record-order",
+        "title": "Munters books a record order",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "On December 28, 2026, Munters said its Data Center Technologies business had received orders for chilled-water computer room air handlers, coolant distribution units and high-efficiency air-cooled chillers worth approximately SEK 4.7 billion. The customer is a colocation data center company in the United States. Production will take place at Munters facilities in Texas and Virginia, with deliveries scheduled from the first quarter of 2028 through the second quarter of 2029 ([Munters, Dec 28, 2026](https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7))."
+          },
+          {
+            "type": "p",
+            "text": "Munters called the orders a record. The release describes equipment for the customer's chilled-water infrastructure, covering both air and liquid cooling needs. It does not name the customer ([Munters, Dec 28, 2026](https://www.munters.com/en-us/news-media/press-releases/2026/munters-wins-record-orders-for-data-center-equipment-with-a-total-value-of-bsek-4.7))."
+          }
+        ]
+      },
+      {
+        "id": "why-heat-rejection-matters-as-much-as-the-chip-loop",
+        "title": "Why heat rejection matters as much as the chip loop",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Liquid cooling moves heat off the chips, but the heat still has to leave the building. Cooling towers do that by evaporating water, which uses water but little electricity. Chillers and dry coolers work like a car radiator, using almost no water but more electricity ([ODC Matrix, Cooling and water](https://odcmatrix.com/learn-cooling.html)). That trade-off is why the product lists in these deals span both sides: chillers and coolant distribution units for the liquid loop, and dry, adiabatic and hybrid coolers and cooling towers for rejecting heat outdoors."
+          },
+          {
+            "type": "figure",
+            "src": "/static/media/blog/cooling-industry-consolidation/fig-3.webp",
+            "alt": "Three blue industrial cooling towers with fans on top against a blue sky",
+            "caption": "Industrial counterflow cooling towers at a fruit processing plant, one example of the heat-rejection equipment covered by these deals. Photo: Perfectvinod · CC BY-SA 4.0 · [Image licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Original on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Industrial_Counterflow_Cooling_Towers.jpg) · WebP conversion and resizing.",
+            "width": 1400,
+            "height": 938
+          }
+        ]
+      },
+      {
+        "id": "what-it-means",
+        "title": "What it means",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Engineers and utilities.** Watch lead times. Munters' record orders are scheduled for delivery from early 2028, so equipment ordered now may arrive well after a building is finished. Model cooling choices against local climate and water in the [Rack & Pod Lab](https://odcmatrix.com/tools/rack-lab) or [Campus Builder](https://odcmatrix.com/tools/campus-builder)."
+          },
+          {
+            "type": "p",
+            "text": "**Investors and journalists.** Separate deal value from revenue. The Samsung and Trane figures are acquisition prices, and the Munters figure is order intake. Neither Samsung's nor Trane's deal had closed at announcement."
+          },
+          {
+            "type": "p",
+            "text": "**Policymakers and neighbors.** Cooling choices decide how a facility trades water for electricity. The equipment suppliers being consolidated here make both kinds of system, so local water rules can shape which products a project buys."
+          },
+          {
+            "type": "p",
+            "text": "**Students and technicians.** Coolant distribution units, or CDUs, sit between the facility water loop and the liquid loops that serve racks. Learning where each piece sits in the heat path makes these announcements easier to read. Start with [Cooling and water](https://odcmatrix.com/learn-cooling.html) and the [3D Campus](https://odcmatrix.com/campus-3d.html)."
+          }
+        ]
+      }
+    ],
+    "eventDate": "2026-12-28"
   }
 ]

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";import {readFileSync} from "node:fs";imp
 import * as THREE from "../../../vendor/three.module.min.js";
 import {factory} from "../../cast/loader.js";
 import {KIT,MM,partOf,anchors} from "../../cast/kit.js";
-import {ROWS_VERSION,BUDGET,populate,versions,createRows} from "../../cast/kit-rows.js";
+import {ROWS_VERSION,BUDGET,files,populate,versions,createRows} from "../../cast/kit-rows.js";
 let n=0;const ok=t=>{n++;console.log("ok",t)};
 const here=p=>fileURLToPath(new URL(p,import.meta.url)),{GLTFLoader}=factory(THREE),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const lib={};for(const[k,p]of Object.entries(KIT.parts)){const b=readFileSync(here("../../cast/"+p.file));lib[k]=(await new Promise((res,rej)=>new GLTFLoader().parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),"",res,rej))).scene}
@@ -15,7 +15,7 @@ const tris=o=>{let k=0;o.traverse(m=>{if(m.isMesh){let shows=true;for(let q=m;q;
 const kinds=(o,kind)=>{const a=[];o.traverse(m=>{if(m.userData.kit_kind===kind)a.push(m)});return a},pieces=o=>{let k=0;o.traverse(m=>{if(m.isMesh)k++});return k};
 
 // ---- a rack filled from the kit
-assert(/^ROWS-\d+$/.test(ROWS_VERSION));
+assert(/^ROWS-\d+$/.test(ROWS_VERSION));assert.deepEqual(files("orv3"),{rack:"kit-rack-orv3.glb",chassis:"kit-chassis-4u-orv3.glb",gpu:"kit-gpu-fhfl.glb"});assert.equal(files("eia").rack,"kit-rack-eia.glb");
 const full=populate(THREE,ORV3),chassis=kinds(full,"chassis"),cards=kinds(full,"gpu");
 {assert.equal(chassis.length,11,"44 OU hold eleven 4 OU chassis");assert.equal(cards.length,88);assert.equal(tris(full),1132+11*2090+88*142);
   const a=anchors(full);chassis.forEach((c,i)=>{const want=a["ou"+String(1+i*4).padStart(2,"0")].getWorldPosition(V()),got=anchors(c).mount.getWorldPosition(V());assert(want.distanceTo(got)<1e-6,"chassis "+(i+1)+" sits on its unit");assert.equal(c.userData.rows_position,i+1)});
@@ -73,8 +73,13 @@ const A1=1/1.32471795724474602596,A2=A1*A1,grid=f=>{for(let k=1;k<=NX*NY;k++)f(b
 const ROOM={x:-30,z:-67.4,y:.05},spots=[];for(let b=0;b<11;b++)for(const[d,turn]of[[-1.8,0],[-4.5,Math.PI]])for(const s of[-.9,-.3,.3,.9])spots.push([ROOM.x-14.4+2.7*b+s,ROOM.y,ROOM.z+d,turn]);
 const rows=createRows(THREE,v,{count:spots.length,tier:"high"});spots.forEach((p,i)=>rows.place(i,...p));
 const eye=(x,d)=>V(ROOM.x+x,1.7,ROOM.z+d),HALF=v.near.front.userData.triangles,sum=i=>i.near+i.mid+i.far+i.special;
-{assert.equal(spots.length,88);assert.equal(rows.group.children.length,5,"five instanced meshes for the whole room");for(const m of rows.group.children){assert(m.isInstancedMesh);assert.equal(m.castShadow,false);assert.equal(m.receiveShadow,true)}
-  const DOOR=eye(0,3);assert.equal(rows.update(DOOR),true);let i=rows.info();assert.equal(i.racks,88);assert.equal(i.on,88);assert.equal(sum(i),88);assert(i.near>0&&i.near<=BUDGET.high.near[1]);assert(i.mid<=BUDGET.high.mid[1]);
+{assert.equal(spots.length,88);assert.equal(rows.group.children.length,6,"five instanced meshes for the whole room, and one that only casts its shadows");
+  for(const m of rows.group.children){assert(m.isInstancedMesh);assert.equal(m.receiveShadow,true);const shade=m.name==="kit_rows_shade";assert.equal(m.castShadow,shade);if(shade){assert.equal(m.material.colorWrite,false);assert.equal(m.material.depthWrite,false);assert.equal(m.renderOrder,1);
+      const b=m.geometry.boundingBox||(m.geometry.computeBoundingBox(),m.geometry.boundingBox);assert(b.min.x>v.box.min.x&&b.max.x<v.box.max.x&&b.min.z>v.box.min.z&&b.max.z<v.gear.front-v.slab&&b.max.y<v.box.max.y&&b.min.y>v.box.min.y-1e-6,"the shadow boxes lie inside the rack, behind its front");assert.equal(m.geometry.attributes.position.count,48*3);
+      // nothing of them stands behind the gear's rear faces, where it would shade them: only the thin side and top panels reach back
+      const P=m.geometry.attributes.position;for(let k=0;k<P.count;k++)if(P.getZ(k)<v.gear.rear+v.slab)assert(Math.abs(P.getX(k))>v.box.max.x-.035||P.getY(k)>v.box.max.y-.045,"only panels behind the gear")}else assert.equal(m.material.length||1,m.name==="kit_rows_far"?1:2)}
+  {const plain=createRows(THREE,v,{count:4,shadows:false});assert.equal(plain.group.children.length,5);plain.place(0,0,0,0);plain.update(V(0,1.7,3));assert.equal(plain.info().shadows,0);plain.dispose()}
+  const DOOR=eye(0,3);assert.equal(rows.update(DOOR),true);let i=rows.info();assert.equal(i.racks,88);assert.equal(i.on,88);assert.equal(sum(i),88);assert.equal(i.shadows,88,"every standing rack casts its box");assert(i.near>0&&i.near<=BUDGET.high.near[1]);assert(i.mid<=BUDGET.high.mid[1]);
   // a few steps in from the door every rack near enough is in the front row, which faces the eye: front halves only
   assert.equal(i.instances.nearF,i.near);assert.equal(i.instances.nearR,0,"no rear half is drawn for a rack seen from the front");
   spots.forEach((p,k)=>{const d=Math.hypot(p[0]-DOOR.x,p[2]-DOOR.z),L=rows.level(k);if(d>BUDGET.high.mid[0]*1.13)assert.equal(L,2);if(L===0)assert(d<BUDGET.high.near[0])});
@@ -89,20 +94,24 @@ const eye=(x,d)=>V(ROOM.x+x,1.7,ROOM.z+d),HALF=v.near.front.userData.triangles,s
 
 // ---- what a walk through the room costs, on each tier
 {const walk=[];for(let x=-16;x<=16;x+=.5)for(const d of[4.5,3,1.5,0,-.6,-3.15,-5.45])walk.push(eye(x,d));for(let d=12;d<=60;d+=4)walk.push(eye(0,d));
-  const worst={};let draws=0;for(const tier of["medium","high","ultra"]){rows.setTier(tier);let most=0,at=null,calls=0;for(const e of walk){rows.update(e);const i=rows.info();assert.equal(sum(i),88);assert(i.near<=BUDGET[tier].near[1]&&i.mid<=BUDGET[tier].mid[1]);if(i.triangles>most){most=i.triangles;at=e}calls=Math.max(calls,i.draws);assert(i.meshes<=5)}
-    worst[tier]=most;draws=Math.max(draws,calls);assert(calls<=9,"draws "+calls);assert(most<=BUDGET[tier].near[1]*Math.max(...T.near)+BUDGET[tier].mid[1]*Math.max(...T.mid)+88*T.far,"never more than the tier's racks at their heavier half")}
+  const worst={};let draws=0;for(const tier of["medium","high","ultra"]){rows.setTier(tier);let most=0,at=null,calls=0;for(const e of walk){rows.update(e);const i=rows.info();assert.equal(sum(i),88);assert(i.near<=BUDGET[tier].near[1]&&i.mid<=BUDGET[tier].mid[1]);if(i.triangles>most){most=i.triangles;at=e}calls=Math.max(calls,i.draws);assert(i.meshes<=6)}
+    worst[tier]=most;draws=Math.max(draws,calls);assert(calls<=10,"draws "+calls);assert(most<=BUDGET[tier].near[1]*Math.max(...T.near)+BUDGET[tier].mid[1]*Math.max(...T.mid)+88*T.far,"never more than the tier's racks at their heavier half")}
   assert(worst.medium<=130000,"medium "+worst.medium);assert(worst.high<=260000,"high "+worst.high);assert(worst.ultra<=380000,"ultra "+worst.ultra);assert(worst.medium<worst.high&&worst.high<worst.ultra);
   assert(worst.ultra<88*T.full/8,"a room drawn in rows is under an eighth of the same room in real parts");
   rows.setTier("low");for(const e of walk){rows.update(e);const i=rows.info();assert.equal(i.near,0);assert(i.mid<=8)}
   rows.setTier("high");
-  ok("the most a walk through the room draws: "+worst.medium+" triangles on Medium, "+worst.high+" on High, "+worst.ultra+" on Ultra, in at most "+draws+" draws; the same room in real parts is "+88*T.full+" triangles in "+88*pieces(full)+" draws")}
+  ok("the most a walk through the room draws: "+worst.medium+" triangles on Medium, "+worst.high+" on High, "+worst.ultra+" on Ultra, in at most "+draws+" draws (one of them the shadow boxes, which put nothing in the picture); the same room in real parts is "+88*T.full+" triangles in "+88*pieces(full)+" draws")}
 
 // ---- a rack keeps its version a little past the line, racks can be hidden, and far away nothing is drawn
 {const k=spots.findIndex(p=>p[3]===0&&Math.abs(p[0]-ROOM.x)<.01),[px,,pz]=spots[k],D=BUDGET.high.mid[0],out=d=>V(px,1.7,pz+d);let flips=0,was=null;
   rows.update(out(D+3));assert.equal(rows.level(k),2);for(let s=0;s<40;s++){rows.update(out(D+(s%2?.6:-.6)));const L=rows.level(k);if(was!==null&&L!==was)flips++;was=L}assert.equal(flips,0,"stepping back and forth over a line does not make a rack flicker");assert.equal(rows.level(k),1);
   rows.update(out(D*1.12+.5));assert.equal(rows.level(k),2);
   rows.update(out(2));assert.equal(rows.level(k),0);let i=rows.info();const before=i.near;rows.show(k,false);assert.equal(rows.shown(k),false);assert.equal(rows.update(out(2)),true,"hiding a rack is acted on at once");i=rows.info();assert.equal(i.on,87);assert.equal(sum(i),87);
-  rows.show(k,true);rows.update(out(2));assert.equal(rows.info().on,88);assert.equal(rows.info().near,before);
+  assert.equal(i.shadows,87,"a hidden rack casts nothing");rows.show(k,true);rows.update(out(2));assert.equal(rows.info().on,88);assert.equal(rows.info().near,before);
+  // warming: every mesh is drawn once wherever the eye is, and the next update puts things back
+  {rows.update(eye(0,95));let seen=null;rows.warm(()=>{seen=rows.group.children.filter(m=>m.isInstancedMesh).map(m=>[m.name,m.visible,m.count>0,m.frustumCulled,rows.group.visible])});
+    assert.equal(seen.length,6);for(const s of seen)assert.deepEqual(s.slice(1),[true,true,false,true],s[0]+" is drawn while warming");
+    assert.equal(rows.group.visible,false,"and hidden again afterwards, as it was");for(const m of rows.group.children)if(m.isInstancedMesh)assert.equal(m.frustumCulled,true);rows.update(out(2));assert.equal(rows.info().near,before)}
   // one rack as real parts while it is near
   const real=populate(THREE,ORV3,{leave:[7],open:[6]});rows.special(k,real);rows.update(out(2));i=rows.info();assert.equal(i.special,1);assert.equal(real.visible,true);assert(real.position.distanceTo(V(px,ROOM.y,pz))<1e-9);assert.equal(i.near,before-1,"it takes the place of its near version");
   rows.update(out(9));assert.equal(real.visible,false);assert.equal(rows.info().special,0);assert.equal(rows.level(k),1);rows.update(out(2));rows.show(k,false);rows.update(out(2.3));assert.equal(real.visible,false,"hidden with its rack");rows.show(k,true);

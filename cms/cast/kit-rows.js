@@ -12,11 +12,13 @@
 // Near and mid come as two halves, front and rear, because nobody sees both ends of a rack at once: a rack is drawn with the
 // half on the eye's side of its middle. (Seen from beside, its side panel hides the other half.) Each version of every rack in
 // a room is one instanced mesh, so a room of racks is five meshes and at most nine draws (two materials each, one for far),
-// whatever the number of racks.
+// whatever the number of racks; a sixth mesh, which draws nothing, casts their shadows.
 //
 // Lengths are metres here, as in a loaded model: +X right, +Y up, the front faces +Z.
-import {partOf,mount,seat,MM} from "./kit.js";
+import {KIT,partOf,mount,seat,MM} from "./kit.js";
 export const ROWS_VERSION="ROWS-001";
+// The three kit files one populated rack is made of. std: "orv3" or "eia".
+export const files=std=>({rack:KIT.parts["rack-"+std].file,chassis:KIT.parts["chassis-4u-"+std].file,gpu:KIT.parts["gpu-fhfl"].file});
 // How far each version reaches, in metres, and how many racks may wear it at once. Nearest racks are served first.
 export const BUDGET={low:{near:[0,0],mid:[6,8]},medium:{near:[4,4],mid:[10,16]},high:{near:[6,8],mid:[16,32]},ultra:{near:[8,12],mid:[22,52]}};
 const SLAB=80,SMALL=400,KEEP=1.12,STEP=.25,SHIFT=.15,DARK=[.006,.007,.008];
@@ -102,13 +104,23 @@ export function versions(THREE,rack,o={}){
     triangles:{full:T.length,near:[count(G.near.front),count(G.near.rear)],mid:[count(G.mid.front),count(G.mid.rear)],far:count(G.far)}}}
 
 // A room of racks. count: how many places. tier: which BUDGET to start with. range: metres from the rows beyond which nothing
-// at all is drawn. place(i,x,y,z,turn) stands rack i on the floor at x, y, z, turned about the vertical (0 faces +Z).
-// update(eye) chooses each rack's version from where the eye is; call it every frame, it does nothing until the eye has moved.
+// at all is drawn. shadows: false for racks that cast none. place(i,x,y,z,turn) stands rack i on the floor at x, y, z, turned
+// about the vertical (0 faces +Z). update(eye) chooses each rack's version from where the eye is; call it every frame, it does
+// nothing until the eye has moved. The drawn versions cast no shadow themselves: four plain boxes inside each rack cast it, so
+// a room of racks costs the sun's shadow pass 48 triangles a rack.
 export function createRows(THREE,v,o={}){
   const N=o.count|0,group=new THREE.Group(),M=[v.materials.matte,v.materials.metal],range=o.range??70;group.name="kit_rows";
   const set=(g,m)=>{const im=new THREE.InstancedMesh(g,m,Math.max(1,N));im.count=0;im.visible=false;im.castShadow=false;im.receiveShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);group.add(im);return{im,k:0,tris:g.userData.triangles}};
   const S={nearF:set(v.near.front,M),nearR:set(v.near.rear,M),midF:set(v.mid.front,M),midR:set(v.mid.rear,M),far:set(v.far,v.materials.matte)},sets=Object.values(S);
   for(const k in S)S[k].im.name="kit_rows_"+k;
+  // the shadow caster: the block of gear between the two dark sheets, and the rack's side and top panels, each set a little
+  // inside the real faces so those stay lit. Four boxes; they write nothing to the picture.
+  let shade=null;if(o.shadows!==false){const b=v.box,zf=v.gear.front-v.slab-.02,zr=v.gear.rear+v.slab+.02,top=b.max.y-.02,back=b.min.z+.01,g=new THREE.BufferGeometry();
+    const B=(x0,x1,y0,y1,z0,z1)=>{const q=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0).toNonIndexed();q.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return q};
+    const parts=[B(b.min.x+.02,b.max.x-.02,b.min.y,top,zr,zf),B(b.min.x+.01,b.min.x+.03,b.min.y,top,back,zf),B(b.max.x-.03,b.max.x-.01,b.min.y,top,back,zf),B(b.min.x+.01,b.max.x-.01,top-.02,top,back,zf)];
+    for(const k of["position","normal"]){const a=new Float32Array(parts.reduce((n,p)=>n+p.attributes[k].array.length,0));let at=0;for(const p of parts){a.set(p.attributes[k].array,at);at+=p.attributes[k].array.length}g.setAttribute(k,new THREE.BufferAttribute(a,3))}
+    for(const p of parts)p.dispose();g.computeBoundingBox();g.computeBoundingSphere();g.userData.triangles=48;
+    const m=v.materials.matte.clone();m.name="kit_rows_shade";m.colorWrite=false;m.depthWrite=false;shade=set(g,m);shade.im.name="kit_rows_shade";shade.im.castShadow=true;shade.im.renderOrder=1;shade.tris=0;sets.push(shade)}
   const R=Array.from({length:N},(_,i)=>({i,m:new THREE.Matrix4(),x:0,y:0,z:0,sin:0,cos:1,on:false,put:false,level:2,d:0,special:null})),order=[],last=new THREE.Vector3(1e9,1e9,1e9),centre=new THREE.Vector3(),q=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),ONE=new THREE.Vector3(1,1,1);
   let budget=BUDGET[o.tier]||BUDGET.high,dirty=true,radius=0,drawn={near:0,mid:0,far:0,special:0};
   function place(i,x,y,z,turn=0){const r=R[i];r.x=x;r.y=y;r.z=z;r.sin=Math.sin(turn);r.cos=Math.cos(turn);r.m.compose(new THREE.Vector3(x,y,z),q.setFromAxisAngle(UP,turn),ONE);r.put=r.on=true;
@@ -124,7 +136,7 @@ export function createRows(THREE,v,o={}){
     order.length=0;for(const r of R){if(r.special)r.special.visible=false;if(r.put&&r.on){r.d=Math.hypot(eye.x-r.x,eye.z-r.z);order.push(r)}}order.sort((a,b)=>a.d-b.d);
     for(const s of sets)s.k=0;drawn={near:0,mid:0,far:0,special:0};
     const[dn,cn]=budget.near,[dm,cm]=budget.mid;
-    for(const r of order){
+    for(const r of order){if(shade)shade.im.setMatrixAt(shade.k++,r.m);
       // a rack keeps the version it has a little past the line it crossed, so standing on a line does not make it flicker
       const L=r.d<(r.level===0?dn*KEEP:dn)&&drawn.near+drawn.special<cn?0:r.d<(r.level<=1?dm*KEEP:dm)&&drawn.mid<cm?1:2;r.level=L;
       if(L===2){S.far.im.setMatrixAt(S.far.k++,r.m);drawn.far++;continue}
@@ -133,8 +145,13 @@ export function createRows(THREE,v,o={}){
       s.im.setMatrixAt(s.k++,r.m);if(L)drawn.mid++;else drawn.near++}
     for(const s of sets){s.im.count=s.k;s.im.visible=s.k>0;s.im.instanceMatrix.needsUpdate=true;if(s.k)s.im.computeBoundingSphere()}
     return true}
+  // Every mesh drawn once, wherever the eye is, so its shader is built and its buffers are on the card before a game needs them.
+  // draw: the game's own way of drawing a frame. The next update() puts everything back.
+  function warm(draw){const was=group.visible;group.visible=true;for(const s of sets){if(!s.k&&R[0])s.im.setMatrixAt(0,R[0].m);s.im.count=Math.max(1,s.k);s.im.visible=true;s.im.frustumCulled=false;s.im.instanceMatrix.needsUpdate=true}
+    try{draw()}finally{for(const s of sets){s.im.frustumCulled=true;s.im.count=s.k;s.im.visible=s.k>0}group.visible=was;dirty=true}}
   const info=()=>({version:ROWS_VERSION,racks:N,on:R.filter(r=>r.put&&r.on).length,visible:group.visible,...drawn,meshes:sets.filter(s=>s.im.visible).length,
     draws:group.visible?sets.reduce((a,s)=>a+(s.im.visible?Array.isArray(s.im.material)?s.im.geometry.groups.length:1:0),0):0, // one draw for each material of each mesh in use
-    triangles:group.visible?sets.reduce((a,s)=>a+s.k*s.tris,0):0,instances:Object.fromEntries(Object.entries(S).map(([k,s])=>[k,s.k])),budget});
-  return{group,place,special,show,shown,update,info,level:i=>R[i].level,setTier(t){budget=BUDGET[t]||budget;dirty=true},get budget(){return budget},
-    dispose(){for(const s of sets){s.im.geometry.dispose();s.im.dispose()}group.removeFromParent()}}}
+    triangles:group.visible?sets.reduce((a,s)=>a+s.k*s.tris,0):0,instances:Object.fromEntries(Object.entries(S).map(([k,s])=>[k,s.k])),shadows:shade?shade.k:0,budget});
+  return{group,place,special,show,shown,update,warm,info,level:i=>R[i].level,setTier(t){budget=(t&&typeof t==="object"?t:BUDGET[t])||budget;dirty=true},get budget(){return budget}, // a tier's name, or {near:[metres,racks],mid:[metres,racks]}
+   
+    dispose(){for(const s of sets){s.im.geometry.dispose();s.im.dispose()}shade?.im.material.dispose();group.removeFromParent()}}}

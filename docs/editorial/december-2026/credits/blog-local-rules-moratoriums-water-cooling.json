@@ -1,0 +1,34 @@
+[
+  {
+    "file": "hero.jpg",
+    "target": "/static/media/blog/local-rules-moratoriums-water-cooling/hero.webp",
+    "type": "photo",
+    "credit": "Photo: Jeff Hitchcock · CC BY 2.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "Toronto City Hall at Nathan Phillips Square, where the city council voted in December to pause large-scale data center developments. Photo: Jeff Hitchcock · CC BY 2.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nathan_Phillips_Square_%2833343114810%29.jpg)"
+  },
+  {
+    "file": "fig-1.jpg",
+    "target": "/static/media/blog/local-rules-moratoriums-water-cooling/fig-1.webp",
+    "type": "photo",
+    "credit": "Photo: Cathy Cline · CC BY-SA 3.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": "The historic Pima County Courthouse in Tucson, Arizona, in the county that approved new zoning rules for data centers on December 15. Photo: Cathy Cline · CC BY-SA 3.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Morecourthouse.JPG)"
+  },
+  {
+    "file": "fig-2.jpg",
+    "target": "/static/media/blog/local-rules-moratoriums-water-cooling/fig-2.webp",
+    "type": "photo",
+    "credit": "Photo: Jason Villanueva · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Downtown Houston, where a proposed ordinance would restrict large data centers from using city drinking water for cooling. Photo: Jason Villanueva · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Buildings-city-houston-skyline-1870617.jpg)"
+  },
+  {
+    "file": "fig-3.png",
+    "target": "/static/media/blog/local-rules-moratoriums-water-cooling/fig-3.webp",
+    "type": "chart",
+    "credit": "Chart: ODC Matrix · Source: ODC Matrix proposed projects data, Dec 31, 2026",
+    "licence": "—",
+    "caption": "Proposed data center projects across 42 states, grouped by the latest reported status of 156 county-level entries. Chart: ODC Matrix · Source: ODC Matrix proposed projects data, Dec 31, 2026"
+  }
+]

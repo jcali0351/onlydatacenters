@@ -1,0 +1,34 @@
+[
+  {
+    "file": "hero.jpg",
+    "target": "/static/media/blog/pjm-16-gw-capacity-shortfall/hero.webp",
+    "type": "photo",
+    "credit": "Photo: Jakec · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "The Susquehanna nuclear plant in Luzerne County, Pennsylvania, one of the generating stations in the PJM region. Photo: Jakec · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Susquehanna_Steam_Electric_Station_from_Council_Cup_1.JPG)"
+  },
+  {
+    "file": "fig-1.png",
+    "target": "/static/media/blog/pjm-16-gw-capacity-shortfall/fig-1.webp",
+    "type": "chart",
+    "credit": "Chart: ODC Matrix · Source: DCD and Energy Ventures Analysis",
+    "licence": "—",
+    "caption": "Capacity secured in and outside PJM's December 2026 auction fell 16.3 GW short of the reliability requirement for 2029/2030. Chart: ODC Matrix · Source: DCD and Energy Ventures Analysis"
+  },
+  {
+    "file": "fig-2.jpg",
+    "target": "/static/media/blog/pjm-16-gw-capacity-shortfall/fig-2.webp",
+    "type": "photo",
+    "credit": "Photo: Famartin · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "An electrical substation in Manassas Park, Northern Virginia, inside the grid operated by PJM. Photo: Famartin · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2016-10-11_14_27_29_An_electrical_substation_at_the_intersection_of_Conner_Drive_and_Virginia_State_Route_28_%28Centreville_Road%29_in_Manassas_Park,_Virginia.jpg)"
+  },
+  {
+    "file": "fig-3.jpg",
+    "target": "/static/media/blog/pjm-16-gw-capacity-shortfall/fig-3.webp",
+    "type": "photo",
+    "credit": "Photo: Vahurzpu · CC BY-SA 4.0 · Wikimedia Commons",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "An AWS data center in Ashburn, Virginia, within Loudoun County and PJM territory. Photo: Vahurzpu · CC BY-SA 4.0 · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_1.jpg)"
+  }
+]

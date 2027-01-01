@@ -32,7 +32,9 @@ New posts, including a news series or development-journal series, drop in as `po
 | Batch 2b lane A news | 25 | `news-series` | 2026-10-01 to 2026-12-30 |
 | Batch 2c lane D news | 25 | `news-series` | 2026-10-06 to 2026-12-31 |
 
-Images live in `static/media/blog/<slug>/` as WebP, max 1600px wide. Image pass: the 100 library posts now use 384 WebP images (73,049,562 bytes), with licence credits in each figure caption. `static/media/blog/` holds 417 WebP files, 77,262,686 bytes, including the December and Development Journal images. The original Texas story uses existing site images outside `static/media/blog/`. `VALIDATION-ABCD.md` was not in `content/images-library.tgz`, so `docs/editorial/VALIDATION-ABCD.md` was not added.
+Images live in `static/media/blog/<slug>/` as WebP. Final batch: the 9 Development Journal entries, the 4 December entries and the Texas entry were replaced by slug, and their images were converted to WebP under `static/media/blog/<slug>/`. Post 09 now treats `game-023c-look` as merged in `3c7982b`. `docs/editorial/VALIDATION-ABCD.md` and the two `IMAGES-README.md` files are included, along with the December and Texas credit records from the batch manifest.
+
+Slimming: every blog image is WebP quality 72, with the long edge at most 1400 px. Before this batch, `static/media/blog/` held 417 files and 77,262,686 bytes. After the batch and before slimming the earlier library images, it held 440 files and 77,535,826 bytes. After slimming, it holds 440 files and 51,729,400 bytes. Width and height in each `slides[0]` and figure block match the slimmed files. The Texas story now uses `/static/media/blog/texas-ai-data-center-powered-land-180-mw/`.
 
 Article bodies, source lists, image captions and photo credits were taken from each `post.md`. Template copy does not say a post was AI-assisted.
 
@@ -46,7 +48,8 @@ Article bodies, source lists, image captions and photo credits were taken from e
 ## Changed files
 
 - `data/editorial/posts.json` — Texas story plus 113 later posts
-- `static/media/blog/` — compressed WebP images, including the 384 library images from the image pass
+- `static/media/blog/` — WebP images for every Journal post, slimmed to quality 72 and a 1400 px long edge
+- `docs/editorial/` — `VALIDATION-ABCD.md`, both `IMAGES-README.md` files, and the December and Texas credit records
 - `tools/journal-render.js` — article hero loads eagerly; inline figures stay lazy
 - `static/css/odc-blog.css` — inline figures keep their natural aspect ratio and show caption credits
 - `data/editorial/journal.json` — hub copy, series, library cards, calculator constants, news feed URL
@@ -224,7 +227,7 @@ Every post in `data/editorial/posts.json`, with its backdate and image folder.
 | 2026-12-31 | `blog-morgan-county-indiana-wins-google-data-center-lawsuit` | Indiana Judge Sides With Morgan County in Google Data Center Suit | `news-series` | `/static/media/blog/morgan-county-indiana-wins-google-data-center-lawsuit` |
 | 2026-12-31 | `blog-ohio-dewine-signs-data-center-reform-tax-law` | Ohio Governor Signs HB 176, Halving Data Center Tax Breaks | `news-series` | `/static/media/blog/ohio-dewine-signs-data-center-reform-tax-law` |
 | 2026-12-31 | `blog-pjm-16-gw-capacity-shortfall` | PJM's 16.3 GW Capacity Shortfall | `news-series` | `/static/media/blog/pjm-16-gw-capacity-shortfall` |
-| 2026-12-31 | `blog-texas-ai-data-center-powered-land-180-mw` | Beyond the Megawatt | `issue-01` | `/static/media/directory` |
+| 2026-12-31 | `blog-texas-ai-data-center-powered-land-180-mw` | Beyond the Megawatt | `issue-01` | `/static/media/blog/texas-ai-data-center-powered-land-180-mw` |
 | 2026-12-31 | `blog-virginia-senator-proposes-strict-data-center-regulation-package` | Virginia GOP Senator Proposes Strict Data Center Bill Package | `news-series` | `/static/media/blog/virginia-senator-proposes-strict-data-center-regulation-package` |
 | 2026-12-31 | `blog-wisconsin-residents-sue-over-secret-data-center-ndas` | Wisconsin Residents Sue Over 16 Secret Data Center NDAs | `news-series` | `/static/media/blog/wisconsin-residents-sue-over-secret-data-center-ndas` |
 | 2026-12-31 | `devjournal-07-journal-chip-gallery-and-resource-hubs` | Expanding the Knowledge Graph: ODC Matrix Journal, Chip Gallery, and Six Resource Hubs | `development-journal` | `/static/media/blog/devjournal-07-journal-chip-gallery-and-resource-hubs` |

@@ -23,6 +23,7 @@ import {createPad} from "./gamepad.js";
 import {createMissions} from "./missions.js";
 import {RIVALS,createRivals} from "./rivals.js";
 import {createLook} from "./look.js";
+import {createSurfaces,roofKind} from "./surfaces.js";
 const $=id=>document.getElementById(id),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const TOUCH=matchMedia("(pointer:coarse)").matches||location.hash==="#touch",STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,6 +47,8 @@ const hemi=new THREE.HemisphereLight(0xbfd9f2,0x5d5a48,1.15);scene.add(hemi);
 const flash=new THREE.PointLight(0xffa040,0,38,1.6);scene.add(flash);
 // GAME-023C: light, air, glow and quality tiers. It wraps renderer.render; see look.js. Remove this line and its import to go back.
 const gfx=createLook({THREE,renderer,scene,cam,sun,hemi,touch:TOUCH,storage:(()=>{try{return localStorage}catch{return null}})()});gfx.menu();
+// GAME-MATERIALS-001: photographed surfaces for walls, roofs and ground; see surfaces.js. Without it (or on Low) the formulas below draw as before.
+const surf=createSurfaces({THREE,renderer,gfx});
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener("resize",resize);resize();
 
@@ -85,10 +88,11 @@ else diffuseColor.rgb*=mix(.4,1.,smoothstep(0.,1.55,vP.y));`)
   .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nif(vK>3.5&&vK<4.5&&e>.09){roughnessFactor=.24;}if(vK>4.5&&vK<5.5){roughnessFactor=.5;}")
   .replace("#include <metalnessmap_fragment>","#include <metalnessmap_fragment>\nif(vK>4.5&&vK<5.5)metalnessFactor=.35;")
   .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=led*vec3(.1,.8,1.)*2.6;");
+  surf.chunk(s);
 };
 const dummy=new THREE.Object3D(),M4=new THREE.Matrix4(),ZERO=new THREE.Matrix4().makeScale(0,0,0),Q=new THREE.Quaternion(),E3=new THREE.Euler(),col=new THREE.Color();
 // rubble never fades out for the camera, only standing walls do
-const matBits=mat.clone(),noSee={value:new THREE.Vector4()};matBits.onBeforeCompile=s=>{mat.onBeforeCompile(s);s.uniforms.uSee=noSee};
+const matBits=mat.clone(),noSee={value:new THREE.Vector4()};matBits.onBeforeCompile=s=>{mat.onBeforeCompile(s);s.uniforms.uSee=noSee};surf.attach(mat,matBits);
 function chunkMesh(n,m0=mat,shape){
   const g=shape||new THREE.BoxGeometry(1,1,1);
   g.setAttribute("aOrig",new THREE.InstancedBufferAttribute(new Float32Array(n*3),3));g.setAttribute("aSize",new THREE.InstancedBufferAttribute(new Float32Array(n*4),4));
@@ -249,7 +253,7 @@ function pieceMesh(c,parts=1){const m=c.mark,g=m.mesh.geometry,P=g.attributes.po
   return out.filter(o=>o.p.length>8).map(o=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(o.p,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(o.q,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(o.u,2));g.computeBoundingBox();const b=g.boundingBox,mid=b.getCenter(V()),size=b.getSize(V());g.translate(-mid.x,-mid.y,-mid.z);const h=new THREE.Mesh(g,torn(m.mesh.material));h.position.set(c.x+mid.x,c.y+mid.y,c.z+mid.z);h.castShadow=!TOUCH;return[h,g,Math.min(size.x,size.y,size.z)*.35+.14]})}
 const TOTAL=S.reduce((n,s)=>n+s.value,0);
 const statics=chunkMesh(C.length);
-function paint(mesh,i,c,sx,sy,sz){mesh.setColorAt(i,col.set(c.color));mesh.geometry.attributes.aOrig.setXYZ(i,c.x,c.y,c.z);mesh.geometry.attributes.aSize.setXYZW(i,sx,sy,sz,c.kind)}
+function paint(mesh,i,c,sx,sy,sz){mesh.setColorAt(i,col.set(c.color));mesh.geometry.attributes.aOrig.setXYZ(i,c.x,c.y,c.z);mesh.geometry.attributes.aSize.setXYZW(i,sx,sy,sz,roofKind(c.kind,c.rx,c.rz))}
 function place(i){const c=C[i];if(c.mark?.mesh){showPiece(c,true);statics.setMatrixAt(i,ZERO);return}dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(c.rx,0,c.rz);dummy.scale.set(c.sx,c.sy,c.sz);dummy.updateMatrix();statics.setMatrixAt(i,dummy.matrix)}
 C.forEach((c,i)=>{place(i);paint(statics,i,c,c.sx,c.sy,c.sz)});
 const CELL=2.5,NC=Math.ceil((X1-X0+30)/CELL),NR=Math.ceil((Z1-Z0+40)/CELL),grid=Array.from({length:NC*NR},()=>[]),gi=v=>clamp(Math.floor((v-X0+15)/CELL),0,NC-1),gk=v=>clamp(Math.floor((v-Z0+25)/CELL),0,NR-1);
@@ -1708,7 +1712,7 @@ function board(){return boards??=sheet(true)}
 function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s=>{s.uniforms.ink={value:signs};s.vertexShader="varying vec3 sl;varying float cell;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nsl=position;cell=mod(who+${first}.,${SIGNS.length}.);`);s.fragmentShader="varying vec3 sl;varying float cell;uniform sampler2D ink;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\nvec2 st=(sl.xy-vec2(0.,${y}))/vec2(.45,.27)+.5;if(sl.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){float cn=floor(cell+.5);vec4 p=texture2D(ink,vec2((mod(cn,${SC}.)+st.x)/${SC}.,1.-(floor(cn/${SC}.)+1.-st.y)/${SR}.));diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}`)};m.customProgramCacheKey=()=>"sign"+y+first;return m}
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
 (async()=>{
-  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);
+  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();
   await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);
   {const f=fitting(gltf["town-light"],2),p=f.g.attributes.position,n=f.g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const lit=p.getX(i)<-.55&&p.getY(i)>4.9&&n.getY(i)<-.35;col.set(lit?0xfff3d0:p.getY(i)<.45?0x4c565e:0x77838c).toArray(c,i*3)}f.g.setAttribute("color",new THREE.BufferAttribute(c,3));propMesh.lamp.geometry=f.g;propMesh.lamp.material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.55,roughness:.45,envMapIntensity:.7})}
@@ -2015,4 +2019,4 @@ function overFoe(){cam.getWorldDirection(wd);for(const f of foes)if(f.on&&!f.dea
 missions=createMissions({THREE,scene,touch:TOUCH,still:STILL,man,cam,$,load:u=>L.loadAsync(u),camp,gear,xp,say:t=>say(t),sound,puff,toast,money:n=>money(n),label,who,driving:()=>driving,running:()=>run,pad:()=>pad,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},reward:(x,z,l)=>loot.spill(x,z,l),
   using:()=>!driving&&!!(keys.KeyX||keys.tUse),sync(){if(camp.state.on)camp.store()},hold(){freeze();$("touch").hidden=$("pause").hidden=true},go(){resume()}});camp.story=missions;
 $("mBoard").onclick=()=>{if(run&&mode==="camp")missions.open()};{const b=$("tUse");b.addEventListener("pointerdown",e=>{keys.tUse=true;b.setPointerCapture(e.pointerId)});for(const q of["pointerup","pointercancel"])b.addEventListener(q,()=>keys.tUse=false)}
-window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx};
+window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx,surf};

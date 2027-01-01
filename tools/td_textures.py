@@ -27,21 +27,26 @@ BUILT = ROOT / "tools" / "td-textures.built.json"
 CAST = ROOT / "cms" / "cast"
 MODULE = ROOT / "cms" / "rampage" / "surfaces.js"
 SIZE = 1024
-# The order is the layer number the game uses. tint: how far the surface takes the colour the game paints it
-# (0 keeps the photograph, 1 keeps only its light and dark). ao: how much ambient occlusion goes into the colour.
+# The order is the layer number the game uses.
+#  tint   how far the surface takes the colour the game paints it (0 keeps the photograph, 1 keeps only its light and dark)
+#  ao     how much of the source's ambient occlusion goes into the colour
+#  scale  the repeat in the game, as a multiple of the photographed size: bricks and slates a little larger than life read better from the street
+#  rows   the rows of the 2K original to keep (the slate picture has a flashing strip and a cut course along its top)
+#  green  how far the colour is pulled toward lawn green, keeping its light and dark (the grass scans are autumn-brown)
 LAYERS = [
     dict(key="asphalt", src="asphalt_02", tint=0.0, ao=0.45, metal=0.0),
     dict(key="concrete", src="concrete_floor_worn_001", tint=0.55, ao=0.4, metal=0.0),
-    dict(key="brick", src="red_brick_03", tint=0.5, ao=0.5, metal=0.0),
-    dict(key="slate", src="roof_slates_03", tint=0.6, ao=0.5, metal=0.0),
-    dict(key="metal", src="corrugated_iron_02", tint=0.85, ao=0.4, metal=0.55),
-    dict(key="plaster", src="white_plaster_02", tint=1.0, ao=0.3, metal=0.0),
-    dict(key="lawn", src="leafy_grass", tint=0.0, ao=0.35, metal=0.0),
-    dict(key="turf", src="grass_ground", tint=0.0, ao=0.35, metal=0.0),
-    dict(key="soil", src="brown_mud_03", tint=0.0, ao=0.4, metal=0.0),
+    dict(key="brick", src="red_brick_03", tint=0.55, ao=0.5, metal=0.0, scale=1.25),
+    dict(key="slate", src="roof_slates_03", tint=0.78, ao=0.5, metal=0.0, scale=1.8, rows=(136, 2046)),
+    dict(key="metal", src="corrugated_iron_02", tint=0.85, ao=0.4, metal=0.4),
+    dict(key="plaster", src="white_plaster_02", tint=1.0, ao=0.3, metal=0.0, scale=2.0),
+    dict(key="lawn", src="leafy_grass", tint=0.0, ao=0.35, metal=0.0, green=0.55),
+    dict(key="turf", src="grass_ground", tint=0.0, ao=0.35, metal=0.0, green=0.3),
+    dict(key="soil", src="brown_mud_03", tint=0.0, ao=0.4, metal=0.0, scale=1.5),
     dict(key="gravel", src="gravel_floor_02", tint=0.0, ao=0.45, metal=0.0),
     dict(key="siding", src=None, tint=1.0, ao=0.0, metal=0.0, tile=1.44),  # made here, see siding()
 ]
+LAWN = (0.685, 1.16, 0.33)  # lawn green with a luminance of one
 
 
 def sha256(p):
@@ -106,18 +111,21 @@ def to_srgb(c):
     return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
 
 
-def load(p, mode, size):
+def load(p, mode, size, rows=None):
     from PIL import Image
     import numpy as np
     im = Image.open(p).convert(mode)
+    if rows:
+        im = im.crop((0, rows[0], im.size[0], rows[1]))
     if im.size != (size, size):
-        im = im.reduce(im.size[0] // size) if im.size[0] % size == 0 and im.size[0] == im.size[1] else im.resize((size, size), Image.Resampling.LANCZOS)
+        im = im.reduce(im.size[0] // size) if im.size[0] == im.size[1] and im.size[0] % size == 0 else im.resize((size, size), Image.Resampling.LANCZOS)
     return np.asarray(im, dtype=np.float32) / 255.0
 
 
 def save(arr, p, quality, **kw):
-    from PIL import Image
+    from PIL import Image, ImageFile
     import numpy as np
+    ImageFile.MAXBLOCK = max(ImageFile.MAXBLOCK, arr.shape[0] * arr.shape[1] * 4)  # room for an optimised high-quality JPEG in one pass
     a = np.clip(arr * 255.0 + 0.5, 0, 255).astype(np.uint8)
     Image.fromarray(a, "L" if a.ndim == 2 else "RGB").save(p, "JPEG", quality=quality, optimize=True, **kw)
 
@@ -186,22 +194,27 @@ def build(cache):
             for k, e in a["files"].items():
                 if not files[k].exists() or md5(files[k]) != e["md5"]:
                     raise SystemExit("missing or changed original: " + str(files[k]) + " (run fetch)")
-            colour = to_linear(load(files["diff"], "RGB", SIZE))
-            arm = load(files["arm"], "RGB", SIZE)
-            nor = load(files["nor_gl"], "RGB", SIZE) * 2.0 - 1.0
+            rows = L.get("rows")
+            colour = to_linear(load(files["diff"], "RGB", SIZE, rows))
+            arm = load(files["arm"], "RGB", SIZE, rows)
+            nor = load(files["nor_gl"], "RGB", SIZE, rows) * 2.0 - 1.0
             length = np.sqrt((nor ** 2).sum(-1, keepdims=True)) + 1e-6
             nor = nor / length
             nx, ny, rough = nor[..., 0], nor[..., 1], arm[..., 1]
             colour = colour * (1.0 - L["ao"] * (1.0 - arm[..., :1]))
-            h = load(files["disp"], "L", SIZE)
+            if L.get("green"):
+                lum = (colour * np.array([0.2126, 0.7152, 0.0722], np.float32)).sum(-1, keepdims=True)
+                colour = colour + (lum * np.array(LAWN, np.float32) - colour) * L["green"]
+            h = load(files["disp"], "L", SIZE, rows)
             lo, hi = np.percentile(h, 0.5), np.percentile(h, 99.5)
             height = np.clip((h - lo) / max(hi - lo, 1e-4), 0, 1)
-            tile = a["size_m"][0]
+            k = L.get("scale", 1.0)
+            tile = [a["size_m"][0] * k, a["size_m"][1] * k * ((rows[1] - rows[0]) / 2048 if rows else 1.0)]
             origin = {"asset": L["src"], "page": a["page"], "authors": a["authors"], "licence": src["licence"],
                       "originals": {k: {"file": files[k].name, "bytes": files[k].stat().st_size, "md5": a["files"][k]["md5"], "sha256": sha256(files[k])} for k in files}}
         else:
             colour, nx, ny, rough, height = siding(SIZE, L["tile"])
-            tile = L["tile"]
+            tile = [L["tile"], L["tile"]]
             origin = {"asset": None, "made": "tools/td_textures.py siding()", "licence": "Original work for this project"}
         out = {s: CAST / f"surf-{key}-{s}.jpg" for s in "cnh"}
         save(to_srgb(colour), out["c"], 86)
@@ -210,14 +223,16 @@ def build(cache):
         digests = {s: sha256(p) for s, p in out.items()}
         version = hashlib.sha256("".join(digests[s] for s in "cnh").encode()).hexdigest()[:8]
         mean = [round(float(v), 4) for v in colour.reshape(-1, 3).mean(0)]
-        table.append(dict(key=key, tile=round(tile, 3), mean=mean, rough=round(float(rough.mean()), 3), tint=L["tint"], metal=L["metal"], v=version))
-        record["layers"][key] = {"index": i, "tile_m": round(tile, 3), "from": origin,
+        table.append(dict(key=key, tile=[round(t, 3) for t in tile], mean=mean, rough=round(float(rough.mean()), 3), tint=L["tint"], metal=L["metal"], v=version))
+        record["layers"][key] = {"index": i, "tile_m": [round(t, 3) for t in tile], "from": origin,
                                  "files": {p.name: {"bytes": p.stat().st_size, "sha256": digests[s]} for s, p in out.items()},
                                  "steps": ("Made in code, %d px." % SIZE) if not L["src"] else
-                                 ("2K JPEG originals box-filtered to %d px. Colour: %d%% of the ambient occlusion folded in, JPEG quality 86. "
+                                 ("2K JPEG originals%s reduced to %d px. Colour: %d%% of the ambient occlusion folded in%s, JPEG quality 86. "
                                   "Normal (red, green) renormalised and roughness (blue) from the ARM map's green channel, JPEG quality 92 at 4:4:4. "
-                                  "Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86." % (SIZE, round(L["ao"] * 100)))}
-        print("%-9s tile %.2f m  mean %s  rough %.2f  %s" % (key, tile, mean, rough.mean(), "  ".join("%s %d KB" % (s, out[s].stat().st_size // 1024) for s in "cnh")))
+                                  "Height: displacement stretched from its 0.5th to 99.5th percentile, JPEG quality 86. Repeat in the game: %s times the photographed size."
+                                  % ((", rows %d to %d only," % L["rows"]) if L.get("rows") else "", SIZE, round(L["ao"] * 100),
+                                     (", then pulled %d%% toward lawn green at the same brightness" % round(L["green"] * 100)) if L.get("green") else "", L.get("scale", 1.0)))}
+        print("%-9s tile %s m  mean %s  rough %.2f  %s" % (key, tile, mean, rough.mean(), "  ".join("%s %d KB" % (s, out[s].stat().st_size // 1024) for s in "cnh")))
     BUILT.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     js = "export const LAYERS=[\n" + ",\n".join("  " + json.dumps(t, separators=(",", ":")) for t in table) + "];"
     if MODULE.exists():

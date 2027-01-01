@@ -1,0 +1,138 @@
+// GAME-MATERIALS-001 · surfaces for Total Demolition: photographed colour, relief and roughness for walls, roofs and ground.
+// Owner: Fable (visual direction). Looks only: nothing here is read by movement, aiming, damage, scoring or saves.
+//
+// The town's buildings are boxes drawn by one material that paints brick, boards and shingles by formula, flat to the light.
+// This module gives that material real surfaces. Every layer below has a colour picture, a normal map, a roughness map and a
+// height map, and repeats in metres, so a brick is the same size on every wall. A chunk keeps its own colour: the layer supplies
+// the variation around its average, so the town's palette does not change.
+//
+// Tiers: Low draws the old formulas and downloads nothing. Medium loads the layers at 512 px, High and Ultra at 1024 px.
+// If a file fails to load, or a shader anchor has moved, the old formulas stay. Nothing in the game waits for this module.
+// Sources and licences are recorded in cms/rampage/TEXTURES.md. tools/td_textures.py builds the layers from pinned originals.
+export const SURF_VERSION="MAT-001";
+/* LAYERS: written by tools/td_textures.py build, do not edit by hand */
+export const LAYERS=[
+  {"key":"asphalt","tile":[3.0,3.0],"mean":[0.0979,0.0963,0.0856],"rough":0.771,"tint":0.0,"metal":0.0,"v":"1fdeda95"},
+  {"key":"concrete","tile":[3.0,3.0],"mean":[0.0916,0.0934,0.0877],"rough":0.542,"tint":0.55,"metal":0.0,"v":"2d892e86"},
+  {"key":"brick","tile":[1.25,1.25],"mean":[0.1375,0.0872,0.0724],"rough":0.532,"tint":0.55,"metal":0.0,"v":"9b28cc01"},
+  {"key":"slate","tile":[5.4,5.036],"mean":[0.1499,0.1441,0.1269],"rough":0.513,"tint":0.78,"metal":0.0,"v":"6b516bdc"},
+  {"key":"metal","tile":[2.7,2.7],"mean":[0.0945,0.0929,0.0787],"rough":0.522,"tint":0.85,"metal":0.4,"v":"53f1f769"},
+  {"key":"plaster","tile":[2.0,2.0],"mean":[0.2469,0.2237,0.1806],"rough":0.908,"tint":1.0,"metal":0.0,"v":"46b49515"},
+  {"key":"lawn","tile":[2.0,2.0],"mean":[0.2158,0.2394,0.0841],"rough":0.686,"tint":0.0,"metal":0.0,"v":"5bb1fa9b"},
+  {"key":"turf","tile":[2.51,2.51],"mean":[0.127,0.1175,0.0435],"rough":0.937,"tint":0.0,"metal":0.0,"v":"4fd6a38a"},
+  {"key":"soil","tile":[1.95,1.95],"mean":[0.0868,0.068,0.0446],"rough":0.524,"tint":0.0,"metal":0.0,"v":"e330bd99"},
+  {"key":"gravel","tile":[2.0,2.0],"mean":[0.3677,0.3495,0.3016],"rough":0.474,"tint":0.0,"metal":0.0,"v":"b62a7daa"},
+  {"key":"siding","tile":[1.44,1.44],"mean":[0.7777,0.7777,0.7777],"rough":0.57,"tint":1.0,"metal":0.0,"v":"c2216b18"}];
+/* /LAYERS */
+export const SIZES={low:0,medium:512,high:1024,ultra:1024};
+const at=k=>LAYERS.findIndex(l=>l.key===k);
+
+// ---- the chunk material (walls, roofs, rubble). Kinds are the game's K table: plain 0, brick 1, siding 2, shingle 3, glass 4, ribs 5, concrete 6, rack 7.
+const PARS_V=`
+#ifdef SURFACES
+varying vec3 vTl;varying vec3 vBl;varying vec3 vT3;varying vec3 vB3;varying vec3 vO;
+#endif
+`;
+// Which way a layer runs on each face. Walls: across and up. Tops: along x and z. Roof slopes carry their fall line in the kind
+// (3.0 up the chunk's +x, 3.1 -x, 3.2 +z, 3.3 -z), so courses run along the ridge and lap downhill on both sides of it.
+const MAIN_V=`
+#ifdef SURFACES
+{vec3 a3=abs(normal);vec3 tl=a3.x>.5?vec3(0.,0.,1.):vec3(1.,0.,0.),bl=a3.y>.5?vec3(0.,0.,1.):vec3(0.,1.,0.);
+ if(aSize.w>2.5&&aSize.w<3.5&&a3.y>.5){float rc=floor(fract(aSize.w)*10.+.5);if(rc<.5){tl=vec3(0.,0.,1.);bl=vec3(1.,0.,0.);}else if(rc<1.5){tl=vec3(0.,0.,1.);bl=vec3(-1.,0.,0.);}else if(rc>2.5&&rc<3.5){bl=vec3(0.,0.,-1.);}}
+ vTl=tl;vBl=bl;vO=aOrig;
+ #ifdef USE_INSTANCING
+ mat3 m3=mat3(modelViewMatrix)*mat3(instanceMatrix);
+ #else
+ mat3 m3=mat3(modelViewMatrix);
+ #endif
+ vT3=normalize(m3*tl);vB3=normalize(m3*bl);}
+#endif
+`;
+const parsF=n=>`
+#ifdef SURFACES
+uniform sampler2DArray uSC;uniform sampler2DArray uSN;uniform vec4 uSurf;uniform vec3 uSMean[${n}];uniform vec4 uSInfo[${n}];
+varying vec3 vTl;varying vec3 vBl;varying vec3 vT3;varying vec3 vB3;varying vec3 vO;
+vec2 surfN=vec2(0.);float surfR=-1.,surfM=0.,surfGlass=0.;
+#endif
+`;
+// Runs where the formulas ran. q and e are the game's own: the face's two axes in metres and the distance to the chunk's edge.
+const colorF=L=>`
+{float sk=floor(vK+.5);int sl=-1;
+ if(sk<.5)sl=${L.plaster};else if(sk<1.5)sl=an.y<.5?${L.brick}:${L.concrete};else if(sk<2.5)sl=an.y<.5?${L.siding}:${L.plaster};else if(sk<3.5)sl=${L.slate};else if(sk>4.5&&sk<5.5)sl=${L.metal};else if(sk>5.5&&sk<6.5)sl=${L.concrete};
+ if(sl>=0){vec4 si=uSInfo[sl];vec3 suv=vec3(vec2(dot(vP,vTl),dot(vP,vBl))/si.xy,float(sl));vec4 sc=texture(uSC,suv),sn=texture(uSN,suv);
+  vec3 own=diffuseColor.rgb,rel=sc.rgb/uSMean[sl];if(sl==${L.brick})own=mix(own,vec3(.16,.097,.067),.2);else if(sl==${L.plaster})rel=mix(vec3(1.),rel,.5); // paint and trim: half the plaster's blotches
+  float hi=max(sc.r,max(sc.g,sc.b)),lo=min(sc.r,min(sc.g,sc.b)),tint=si.z;if(sl==${L.brick})tint*=smoothstep(.1,.3,(hi-lo)/max(hi,.02)); // mortar stays grey
+  diffuseColor.rgb=mix(sc.rgb,own*rel,tint)*(.91+.18*ns(q*.31+vec2(3.1,7.7)));
+  if(sk<.5)diffuseColor.rgb*=mix(.78,1.,smoothstep(0.,.05,e));else if(sk>5.5)diffuseColor.rgb*=mix(.76,1.,smoothstep(0.,.03,e));
+  surfN=sn.xy*2.-1.;surfR=sn.z;surfM=si.w;}
+ else if(sk<4.5){ // glass: a dark room behind a reflection of the sky, stronger at a glancing angle
+  float gf=pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.);
+  diffuseColor.rgb=e>.09?vec3(.5,.58,.64)*mix(.2,1.,gf):vec3(.03,.034,.038);surfGlass=e>.09?1.:0.;}
+ else{float row=floor(q.y/.16);float f=fract(q.y/.16);diffuseColor.rgb*=mix(.4,1.,step(.12,f));vec2 c=vec2(floor(q.x/.09),row);
+  led=step(.72,h2(c))*step(.4,f)*step(f,.7)*step(fract(q.x/.09),.55)*step(.35,h2(c+floor(uT*(2.+3.*h2(c)))));}
+}
+`;
+const ROUGH_F=`
+#ifdef SURFACES
+if(surfR>=0.)roughnessFactor=clamp(surfR,.09,1.);if(surfGlass>.5)roughnessFactor=.045;
+#endif
+`;
+const METAL_F=`
+#ifdef SURFACES
+if(surfR>=0.)metalnessFactor=surfM;if(surfGlass>.5)metalnessFactor=1.;
+#endif
+`;
+const NORMAL_F=`
+#ifdef SURFACES
+if(surfR>=0.){vec2 sxy=surfN*uSurf.x;normal=normalize(vT3*sxy.x+vB3*sxy.y+normal*sqrt(max(.05,1.-dot(sxy,sxy))));}
+#endif
+`;
+// Exact pieces of the game's chunk shader that this module builds on. If one is missing the shader is left alone.
+export const CHUNK_ANCHORS={
+  vertex:"vP=position*aSize.xyz+aOrig;vE=(.5-abs(position))*aSize.xyz;vN2=normal;vK=aSize.w;",
+  formulas:"diffuseColor.rgb*=.84+.24*ns(q*1.7)+.08*ns(q*9.);",
+  after:"float raw=smoothstep(.985,.9,max(an.x,max(an.y,an.z)));",
+  rough:"if(vK>3.5&&vK<4.5&&e>.09){roughnessFactor=.24;}if(vK>4.5&&vK<5.5){roughnessFactor=.5;}",
+  metal:"if(vK>4.5&&vK<5.5)metalnessFactor=.35;",
+  normal:"#include <normal_fragment_maps>"};
+export function patchChunk(vertex,fragment,layers=LAYERS){
+  const A=CHUNK_ANCHORS,L=Object.fromEntries(["plaster","brick","concrete","siding","slate","metal"].map(k=>[k,layers.findIndex(l=>l.key===k)]));
+  if(Object.values(L).some(i=>i<0)||!vertex.includes(A.vertex)||[A.formulas,A.after,A.rough,A.metal,A.normal].some(a=>!fragment.includes(a)))return null;
+  return{vertex:PARS_V+vertex.replace(A.vertex,A.vertex+MAIN_V),
+    fragment:parsF(layers.length)+fragment.replace(A.formulas,"#ifdef SURFACES\n"+colorF(L)+"#else\n"+A.formulas).replace(A.after,"\n#endif\n"+A.after)
+      .replace(A.rough,A.rough+ROUGH_F).replace(A.metal,A.metal+METAL_F).replace(A.normal,A.normal+NORMAL_F)}}
+// A roof chunk's fall line, packed into its kind for the shader. rx and rz are the chunk's tilt, as the game stores them.
+export const roofKind=(kind,rx=0,rz=0)=>kind!==3?kind:rz?(rz>0?3:3.1):rx?(rx<0?3.2:3.3):3.4;
+
+export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>console.warn(m)}){
+  const n=LAYERS.length,mats=new Set(),state={size:0,ready:false,loading:0,failed:null,bytes:0,ms:0,patched:0,skipped:0};
+  const uniforms={uSC:{value:null},uSN:{value:null},uSurf:{value:new THREE.Vector4(1,0,0,0)}, // x relief strength, y wet, z night
+    uSMean:{value:new Float32Array(LAYERS.flatMap(l=>l.mean))},uSInfo:{value:new Float32Array(LAYERS.flatMap(l=>[l.tile[0],l.tile[1],l.tint,l.metal]))}};
+  const want=()=>SIZES[gfx?.tier||"high"]||0;
+  function flag(on){for(const m of mats){const has=m.defines&&"SURFACES"in m.defines;if(on===has)continue;m.defines={...(m.defines||{})};if(on)m.defines.SURFACES="";else delete m.defines.SURFACES;m.needsUpdate=true}}
+  function drop(){flag(false);for(const k of["uSC","uSN"]){uniforms[k].value?.dispose();uniforms[k].value=null}state.ready=false;state.size=0}
+  const picture=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+" "+r.status);const b=await r.blob();state.bytes+=b.size;return createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})};
+  // Fetch, decode and pack: colour with height in alpha, and normal x, y with roughness. Rows are turned so up in a picture is up on a wall.
+  async function load(size=want()){
+    if(!n||size===state.size||size===state.loading)return state.ready;if(!size){state.loading=0;drop();return false}
+    state.loading=size;const t0=performance.now(),px=size*size*4,C=new Uint8Array(px*n),N=new Uint8Array(px*n),cv=document.createElement("canvas");cv.width=cv.height=size;const g=cv.getContext("2d",{willReadFrequently:true});
+    const read=img=>{g.clearRect(0,0,size,size);g.drawImage(img,0,0,size,size);img.close?.();return g.getImageData(0,0,size,size).data};
+    try{state.bytes=0;
+      for(let i=0;i<n;i++){const l=LAYERS[i],[c,m,h]=(await Promise.all(["c","n","h"].map(s=>picture(`${base}surf-${l.key}-${s}.jpg?v=${l.v}`)))).map(read);
+        if(state.loading!==size)return false; // a newer request took over
+        for(let y=0;y<size;y++){let s=(size-1-y)*size*4,d=i*px+y*size*4;for(let x=0;x<size;x++,s+=4,d+=4){C[d]=c[s];C[d+1]=c[s+1];C[d+2]=c[s+2];C[d+3]=h[s];N[d]=m[s];N[d+1]=m[s+1];N[d+2]=m[s+2];N[d+3]=255}}}
+      const make=(data,srgb)=>{const t=new THREE.DataArrayTexture(data,size,size,n);t.format=THREE.RGBAFormat;t.type=THREE.UnsignedByteType;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=Math.min(size>512?8:4,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;return t};
+      const old=[uniforms.uSC.value,uniforms.uSN.value];uniforms.uSC.value=make(C,true);uniforms.uSN.value=make(N,false);for(const t of old)t?.dispose();
+      state.size=size;state.ready=true;state.failed=null;state.ms=Math.round(performance.now()-t0);flag(true);return true}
+    catch(e){state.failed=String(e.message||e);warn("Surfaces did not load, the town keeps its painted look: "+state.failed);drop();return false}
+    finally{if(state.loading===size)state.loading=0}}
+  // Called from the chunk material's onBeforeCompile, after the game's own edits.
+  function chunk(shader){const p=patchChunk(shader.vertexShader,shader.fragmentShader);if(!p){state.skipped++;if(state.skipped===1)warn("Surfaces: the chunk shader has changed, keeping the painted look");return false}
+    shader.vertexShader=p.vertex;shader.fragmentShader=p.fragment;Object.assign(shader.uniforms,uniforms);state.patched++;return true}
+  function attach(...list){for(const m of list)mats.add(m);if(state.ready)flag(true)}
+  function mood(wet=0,night=0){uniforms.uSurf.value.y=wet;uniforms.uSurf.value.z=night}
+  const info=()=>({version:SURF_VERSION,layers:n,size:state.size,ready:state.ready,failed:state.failed,patched:state.patched,downloadMB:+(state.bytes/1048576).toFixed(2),loadMs:state.ms,
+    textureMB:state.ready?+(2*n*state.size*state.size*4*4/3/1048576).toFixed(1):0,wet:uniforms.uSurf.value.y,night:uniforms.uSurf.value.z});
+  gfx?.onChange?.(()=>{load()});
+  return{uniforms,load,chunk,attach,mood,info,layer:at};
+}

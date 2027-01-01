@@ -1,14 +1,15 @@
 // node kit.test.cjs http://localhost:PORT/ path/to/playwright-core [folder for a picture] : the rack kit in the real game.
 // The five files come over HTTP through the game's own loader, are joined by cast/kit.js, stand in the game's own scene and are drawn by
-// the game's renderer with its sky, sun, shadows and look. Nothing in the game loads the kit by itself yet, and this test takes it out again.
+// the game's renderer with its sky, sun, shadows and look. The game's own use of the kit (the rack room, see kit-rows.test.cjs) is switched
+// off here with ?racks=0, so what is measured is the kit alone; this test takes its own models out again.
 const base=process.argv[2],{chromium}=require(process.argv[3]||"playwright-core"),assert=require("node:assert/strict"),fs=require("fs"),path=require("path"),shots=process.argv[4];let n=0;const ok=t=>{n++;console.log("ok",t)};
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||"/usr/bin/google-chrome",args:["--no-sandbox","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
   const LONG={timeout:240000,polling:100},p=await(await b.newContext({viewport:{width:1600,height:1000},deviceScaleFactor:1})).newPage(),bad=[],asked=[];
   p.on("pageerror",e=>bad.push(e.message));p.on("console",m=>{if(/shader error|WebGL: INVALID|kit/i.test(m.text())&&m.type()!=="log")bad.push(m.text())});p.on("request",r=>{if(/\/cast\/kit/.test(r.url()))asked.push(r.url().split("/").pop())});
   await p.addInitScript(()=>{Element.prototype.requestPointerLock=function(){return Promise.resolve()}}); // no mouse to capture here; without this a lost capture pauses the game
-  await p.goto(base+"rampage.html?calm&q=high");await p.waitForFunction(()=>document.body.dataset.ready==="1",null,LONG);await p.waitForFunction(()=>__demo.scenery.done,null,LONG);
-  assert.deepEqual(asked,[],"the game asks for no kit file of its own accord");assert.deepEqual(bad,[]);
-  ok("the game opens as before and fetches nothing of the kit by itself");
+  await p.goto(base+"rampage.html?calm&q=high&racks=0");await p.waitForFunction(()=>document.body.dataset.ready==="1",null,LONG);await p.waitForFunction(()=>__demo.scenery.done,null,LONG);
+  assert.deepEqual(asked,[],"with ?racks=0 the game asks for no kit file");assert.deepEqual(bad,[]);assert.equal(await p.evaluate(()=>__demo.racks.info().state),"off");
+  ok("with ?racks=0 the game opens as it did before the rack room and fetches nothing of the kit");
 
   const r=await p.evaluate(async()=>{const T=await import("./vendor/three.module.min.js"),{factory}=await import("./cast/loader.js"),K=await import("./cast/kit.js"),{GLTFLoader}=factory(T),d=__demo,R=d.renderer;
     let scene=d.cam;while(scene.parent)scene=scene.parent;

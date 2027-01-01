@@ -2974,6 +2974,7 @@ export function mount(container, options = {}) {
       catalog: engine.catalog || null,
       canSetConnected: typeof engine.setClusterConnected === 'function',
       canCommitCluster: typeof engine.commitAssembly === 'function',
+      canExpandCluster: typeof engine.expandCluster === 'function',
       canInstallRack: typeof engine.installPart === 'function',
       canRemoveRack: typeof engine.removePart === 'function',
       canNavigate: typeof engine.selectAssembly === 'function'
@@ -2992,6 +2993,13 @@ export function mount(container, options = {}) {
     if (pending.kind === 'interconnect_enable') return Boolean(ws.interconnectControl?.canEnable);
     if (pending.kind === 'interconnect_disable') return Boolean(ws.interconnectControl?.canDisable);
     if (pending.kind === 'commission') return Boolean(ws.commissionControl?.canCommission);
+    if (pending.kind === 'expand') {
+      return Boolean(
+        pending.rackId
+        && ws.expansionControl?.canExpand
+        && ws.expansionControl.eligibleRackIds.includes(pending.rackId)
+      );
+    }
     return false;
   }
 
@@ -3004,7 +3012,8 @@ export function mount(container, options = {}) {
       renderClusterPanel();
       if (restoreFocus) {
         focusClusterControl(
-          clusterActions.querySelector('#trw-cluster-review-commission')
+          clusterActions.querySelector('#trw-cluster-review-expand')
+          || clusterActions.querySelector('#trw-cluster-review-commission')
           || clusterActions.querySelector('#trw-cluster-review-link')
           || clusterPanel.querySelector('#trw-cluster-close')
         );
@@ -3013,57 +3022,71 @@ export function mount(container, options = {}) {
     return true;
   }
 
-  function requestClusterActionReview(kind, clusterId = null, { focusPanel = true } = {}) {
+  function requestClusterActionReview(kind, clusterId = null, { focusPanel = true, rackId = null } = {}) {
     if (destroyed) return { ok: false, mutated: false, pendingReview: false };
     const ws = refreshClusterWorkspaceSnapshot();
     const targetId = clusterId || ws.cluster.id;
-    const candidate = { kind, clusterId: targetId };
+    const targetRackId = kind === 'expand' ? (rackId || ws.expansionControl?.nextRack?.rackId || null) : null;
+    const candidate = { kind, clusterId: targetId, rackId: targetRackId };
 
     if (!isPendingClusterActionStillValid(ws, candidate)) {
       openClusterPanel({ focusPanel, pendingAction: null });
       const code = kind === 'commission'
         ? (ws.commissionControl.blockReason || 'NOT_ELIGIBLE')
-        : (ws.interconnectControl.blockReason || 'NOT_ELIGIBLE');
+        : kind === 'expand'
+          ? (!ws.cluster.commissioned ? 'CLUSTER_NOT_COMMISSIONED' : 'NOT_ELIGIBLE')
+          : (ws.interconnectControl.blockReason || 'NOT_ELIGIBLE');
       const msg = kind === 'commission'
         ? (ws.commissionControl.blockMessage || 'Cluster is not ready to commission yet.')
-        : (ws.interconnectControl.blockMessage || 'Optical interconnect cannot be toggled right now.');
+        : kind === 'expand'
+          ? 'No cluster-ready commissioned 42U rack is available to expand this cluster.'
+          : (ws.interconnectControl.blockMessage || 'Optical interconnect cannot be toggled right now.');
       setFeedback('warn', code, msg);
-      return { ok: false, mutated: false, pendingReview: false, clusterId: targetId, code };
+      return { ok: false, mutated: false, pendingReview: false, clusterId: targetId, rackId: targetRackId, code };
     }
 
     // Repeated trigger while pending review is ALREADY armed (e.g. pressing Gamepad Y or CTA again)
     // MUST NEVER auto-confirm — keep explicit review open until fresh deliberate Confirm activation.
-    if (clusterPanelOpen && pendingClusterAction?.kind === kind && pendingClusterAction?.clusterId === targetId) {
+    if (
+      clusterPanelOpen
+      && pendingClusterAction?.kind === kind
+      && pendingClusterAction?.clusterId === targetId
+      && (kind !== 'expand' || pendingClusterAction?.rackId === targetRackId)
+    ) {
       setFeedback('info', 'CONFIRM_REQUIRED', 'Review cluster action below — press Confirm to execute, or Cancel.');
       if (focusPanel) {
         focusClusterControl(clusterActions.querySelector('#trw-cluster-confirm-action'));
       }
-      return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId };
+      return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId, rackId: targetRackId };
     }
 
     openClusterPanel({ focusPanel, pendingAction: candidate });
     const desc = kind === 'commission'
       ? `Review commissioning ${targetId} (${ws.totals.rackCount} racks · ${ws.totals.computeDisplay}) — press Confirm to lock & score, or Cancel.`
-      : kind === 'interconnect_enable'
-        ? `Review enabling optical ToR interconnect on ${targetId} (${ws.totals.switchCount} switches) — press Confirm or Cancel.`
-        : `Review disabling optical ToR interconnect on ${targetId} — press Confirm or Cancel.`;
+      : kind === 'expand'
+        ? `Review expanding ${targetId} with ${targetRackId} (${ws.totals.rackCount} → ${ws.totals.rackCount + 1} racks) — press Confirm to lock rack into cluster, or Cancel.`
+        : kind === 'interconnect_enable'
+          ? `Review enabling optical ToR interconnect on ${targetId} (${ws.totals.switchCount} switches) — press Confirm or Cancel.`
+          : `Review disabling optical ToR interconnect on ${targetId} — press Confirm or Cancel.`;
     setFeedback('info', 'REVIEW_CLUSTER_ACTION', desc);
-    return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId };
+    return { ok: true, mutated: false, pendingReview: true, kind, clusterId: targetId, rackId: targetRackId };
   }
 
-  function confirmPendingClusterAction(expectedKind, expectedClusterId, expectedNonce) {
+  function confirmPendingClusterAction(expectedKind, expectedClusterId, expectedNonce, expectedRackId = null) {
     if (destroyed || busy) return { ok: false, mutated: false, code: 'BUSY' };
     if (
       !clusterPanelOpen
       || !pendingClusterAction
       || pendingClusterAction.kind !== expectedKind
       || pendingClusterAction.clusterId !== expectedClusterId
+      || (expectedKind === 'expand' && pendingClusterAction.rackId !== expectedRackId)
       || expectedNonce !== pendingClusterNonce
     ) {
       return { ok: false, mutated: false, code: 'CONFIRM_REQUIRED' };
     }
     const ws = refreshClusterWorkspaceSnapshot();
     const stillValid = isPendingClusterActionStillValid(ws, pendingClusterAction);
+    const rackToExpand = pendingClusterAction.rackId || expectedRackId || null;
     pendingClusterAction = null;
     pendingClusterNonce++;
     if (!stillValid) {
@@ -3076,6 +3099,19 @@ export function mount(container, options = {}) {
         return { ok: false, mutated: false, code: 'UNSUPPORTED' };
       }
       return runAction(() => engine.commitAssembly({ assemblyId: expectedClusterId }), 'assembly_committed');
+    }
+    if (expectedKind === 'expand') {
+      if (typeof engine.expandCluster !== 'function' || !rackToExpand) {
+        renderClusterPanel();
+        return { ok: false, mutated: false, code: 'UNSUPPORTED' };
+      }
+      const nextBayId = ws.cluster.nextOpenBayId || null;
+      if (nextBayId) selectedSlotId = nextBayId;
+      return runAction(
+        () => engine.expandCluster({ clusterId: expectedClusterId, rackId: rackToExpand }),
+        'assembly_committed',
+        nextBayId ? { slotId: nextBayId, animateSlotId: nextBayId } : {}
+      );
     }
     if (expectedKind === 'interconnect_enable' || expectedKind === 'interconnect_disable') {
       if (typeof engine.setClusterConnected !== 'function') {
@@ -3109,13 +3145,14 @@ export function mount(container, options = {}) {
     }
     const ws = refreshClusterWorkspaceSnapshot();
     pendingClusterAction = (pendingAction && isPendingClusterActionStillValid(ws, pendingAction))
-      ? { kind: pendingAction.kind, clusterId: pendingAction.clusterId }
+      ? { kind: pendingAction.kind, clusterId: pendingAction.clusterId, rackId: pendingAction.rackId || null }
       : null;
     pendingClusterNonce++;
     clusterPanelOpen = true;
     renderClusterPanel();
     if (focusPanel) {
       const focusTarget = (pendingClusterAction ? clusterActions.querySelector('#trw-cluster-confirm-action') : null)
+        || clusterActions.querySelector('#trw-cluster-review-expand')
         || clusterActions.querySelector('#trw-cluster-review-commission')
         || clusterActions.querySelector('#trw-cluster-review-link')
         || clusterPanel.querySelector('#trw-cluster-close');
@@ -3139,7 +3176,8 @@ export function mount(container, options = {}) {
     const ws = lastClusterWorkspace || refreshClusterWorkspaceSnapshot();
     const cl = ws.cluster;
     const tot = ws.totals;
-    const isReadyAction = !cl.commissioned && (ws.commissionControl.canCommission || ws.interconnectControl.canEnable);
+    const isReadyAction = (!cl.commissioned && (ws.commissionControl.canCommission || ws.interconnectControl.canEnable))
+      || (cl.commissioned && Boolean(ws.expansionControl?.canExpand));
     clusterToggleBtn.textContent = `Topology (${tot.rackCount}/${tot.minRacks})`;
     clusterToggleBtn.setAttribute('aria-expanded', String(clusterPanelOpen));
     clusterToggleBtn.classList.toggle('is-active', clusterPanelOpen);
@@ -3155,7 +3193,11 @@ export function mount(container, options = {}) {
       pendingClusterNonce++;
     }
 
-    const stateTag = cl.commissioned ? 'COMMISSIONED' : ws.commissionControl.canCommission ? 'READY TO COMMISSION' : 'BUILDING';
+    const stateTag = cl.commissioned
+      ? (ws.expansionControl?.canExpand ? `COMMISSIONED · TIER ${cl.hallTier} · EXPANDABLE` : `COMMISSIONED · TIER ${cl.hallTier}`)
+      : ws.commissionControl.canCommission
+        ? 'READY TO COMMISSION'
+        : 'BUILDING';
     clusterHeadingEl.textContent = `Cluster Topology · ${cl.id} [${stateTag}]`;
     clusterSubtitleEl.textContent =
       `Optical ToR Fabric: ${cl.connected ? 'LINKED' : 'UNLINKED'} · ${ws.gateEval.metCount}/${ws.gateEval.totalCount} cluster gates met · ` +
@@ -3318,6 +3360,8 @@ export function mount(container, options = {}) {
         ));
       } else {
         const canSeatHere = Boolean(nextReadyRack && nextReadyRack.canSeat && !cl.commissioned);
+        const expandRack = cl.commissioned ? (ws.expansionControl?.nextRack || null) : null;
+        const canExpandHere = Boolean(expandRack && expandRack.canExpand && bay.slotId === cl.nextOpenBayId);
         baysGrid.append(el('div', { class: 'trw-bay-col' },
           el('div', { class: stemCls, 'aria-hidden': 'true' }),
           el('article', {
@@ -3326,11 +3370,13 @@ export function mount(container, options = {}) {
           },
             el('div', { class: 'trw-bay-head' },
               el('span', { class: 'trw-bay-id' }, bay.slotId),
-              el('span', { class: 'trw-compat-pill' }, 'OPEN')
+              el('span', { class: 'trw-compat-pill' }, canExpandHere ? 'EXPAND' : 'OPEN')
             ),
             el('p', { class: 'trw-bay-empty-note' },
               cl.commissioned
-                ? 'Cluster locked (commissioned).'
+                ? (canExpandHere
+                  ? `${expandRack.rackId} ready in Rack Pool (${expandRack.serverCount} srv · ${expandRack.computePts} pts). Review to expand ${cl.id}.`
+                  : 'Expansion bay — build & commission a qualified 42U rack (2+ servers) to expand this cluster.')
                 : canSeatHere
                   ? `${nextReadyRack.rackId} ready in Rack Pool (${nextReadyRack.serverCount} srv · ${nextReadyRack.computePts} pts).`
                   : 'Empty 42U bay — commission a 42U rack to seat here.'
@@ -3352,7 +3398,17 @@ export function mount(container, options = {}) {
                   }
                 }, `+ Seat ${nextReadyRack.rackId}`)
               )
-              : null
+              : canExpandHere
+                ? el('div', { class: 'trw-bay-ops' },
+                  el('button', {
+                    type: 'button',
+                    class: 'trw-btn trw-btn-chip trw-btn-primary',
+                    dataset: { topologyExpandBay: bay.slotId, topologyExpandRack: expandRack.rackId },
+                    'aria-label': `Review expanding ${cl.id} with ${expandRack.rackId} into ${bay.slotId}`,
+                    onClick: () => requestClusterActionReview('expand', cl.id, { rackId: expandRack.rackId, focusPanel: true })
+                  }, `Review Expand +${expandRack.rackId}`)
+                )
+                : null
           )
         ));
       }
@@ -3386,6 +3442,8 @@ export function mount(container, options = {}) {
                   'part_installed',
                   { slotId: act.slotId, animateSlotId: act.slotId }
                 );
+              } else if (act.type === 'review_expand_cluster') {
+                requestClusterActionReview('expand', act.clusterId, { rackId: act.rackId, focusPanel: true });
               } else if (act.type === 'open_challenges') {
                 openChallengeBoard(act.contractId, { focusPanel: true });
               }
@@ -3473,7 +3531,15 @@ export function mount(container, options = {}) {
                       );
                     }
                   }, `Seat → ${r.targetBayId}`)
-                  : null,
+                  : r.canExpand && r.targetBayId
+                    ? el('button', {
+                      type: 'button',
+                      class: 'trw-btn trw-btn-chip trw-btn-primary',
+                      dataset: { poolExpandRack: r.rackId },
+                      'aria-label': `Review expanding ${cl.id} with ${r.rackId} into ${r.targetBayId}`,
+                      onClick: () => requestClusterActionReview('expand', cl.id, { rackId: r.rackId, focusPanel: true })
+                    }, `Review Expand → ${r.targetBayId}`)
+                    : null,
                 r.canInspectRack
                   ? el('button', {
                     type: 'button',
@@ -3518,21 +3584,29 @@ export function mount(container, options = {}) {
       )
     ));
 
-    // 7. Pinned Action Footer: Explicit Two-Step Review -> Confirm / Cancel for Interconnect & Commission!
+    // 7. Pinned Action Footer: Explicit Two-Step Review -> Confirm / Cancel for Interconnect, Commission & Expansion!
     if (pendingClusterAction) {
       const armedNonce = pendingClusterNonce;
       const actKind = pendingClusterAction.kind;
       const actClusterId = pendingClusterAction.clusterId;
+      const actRackId = pendingClusterAction.rackId || null;
+      const expandRackInfo = actKind === 'expand'
+        ? ws.rackPool.readyToSeat.find(r => r.rackId === actRackId) || null
+        : null;
       const promptText = actKind === 'commission'
         ? `Confirm permanently commissioning ${actClusterId} (${ws.commissionControl.summaryText})? Locks cluster & member racks.`
-        : actKind === 'interconnect_enable'
-          ? `Confirm enabling optical ToR interconnect on ${actClusterId} across ${tot.rackCount} racks (${tot.switchCount} ToR switches)?`
-          : `Confirm disabling optical ToR interconnect on ${actClusterId}? Commissioning requires optical interconnect.`;
+        : actKind === 'expand'
+          ? `Confirm permanently expanding ${actClusterId} with ${actRackId}${expandRackInfo ? ` (${expandRackInfo.serverCount} srv · +${expandRackInfo.computePts} pts)` : ''}? Locks ${actRackId} into ${actClusterId} (${tot.rackCount} → ${tot.rackCount + 1} racks) and updates Hall Tier.`
+          : actKind === 'interconnect_enable'
+            ? `Confirm enabling optical ToR interconnect on ${actClusterId} across ${tot.rackCount} racks (${tot.switchCount} ToR switches)?`
+            : `Confirm disabling optical ToR interconnect on ${actClusterId}? Commissioning requires optical interconnect.`;
       const confirmLabel = actKind === 'commission'
         ? `Confirm & Commission ${actClusterId}`
-        : actKind === 'interconnect_enable'
-          ? `Confirm Enable Interconnect · ${actClusterId}`
-          : `Confirm Disable Interconnect · ${actClusterId}`;
+        : actKind === 'expand'
+          ? `Confirm Expand ${actClusterId} +${actRackId}`
+          : actKind === 'interconnect_enable'
+            ? `Confirm Enable Interconnect · ${actClusterId}`
+            : `Confirm Disable Interconnect · ${actClusterId}`;
 
       clusterActions.append(
         el('span', { class: 'trw-confirm-prompt', id: 'trw-cluster-confirm-prompt' }, promptText),
@@ -3540,14 +3614,19 @@ export function mount(container, options = {}) {
           type: 'button',
           class: 'trw-btn trw-btn-chip trw-btn-primary',
           id: 'trw-cluster-confirm-action',
-          dataset: { confirmClusterAction: actKind, confirmClusterId: actClusterId },
+          'aria-describedby': 'trw-cluster-confirm-prompt',
+          dataset: {
+            confirmClusterAction: actKind,
+            confirmClusterId: actClusterId,
+            ...(actRackId ? { confirmRackId: actRackId } : {})
+          },
           onKeydown: e => {
             if (e.repeat) {
               e.preventDefault();
               e.stopPropagation();
             }
           },
-          onClick: () => confirmPendingClusterAction(actKind, actClusterId, armedNonce)
+          onClick: () => confirmPendingClusterAction(actKind, actClusterId, armedNonce, actRackId)
         }, confirmLabel),
         el('button', {
           type: 'button',
@@ -3555,7 +3634,7 @@ export function mount(container, options = {}) {
           id: 'trw-cluster-cancel-action',
           onClick: () => cancelPendingClusterAction({
             restoreFocus: true,
-            reasonMessage: `Canceled ${actClusterId} review — no cluster link or commission state changed.`
+            reasonMessage: `Canceled ${actClusterId} review — no cluster link, expansion, or commission state changed.`
           })
         }, 'Cancel')
       );
@@ -3605,7 +3684,7 @@ export function mount(container, options = {}) {
             : 'Seat Racks to Enable Interconnect'));
       }
 
-      // Commission button
+      // Commission or Expansion button
       const cc = ws.commissionControl;
       if (cc.mode === 'ready_review') {
         clusterActions.append(el('button', {
@@ -3630,12 +3709,23 @@ export function mount(container, options = {}) {
           }
         }, `Verify Commission via Engine (${cc.blockReason || 'UNMET'})`));
       } else if (cc.mode === 'completed') {
-        clusterActions.append(el('button', {
-          type: 'button',
-          class: 'trw-btn trw-btn-chip trw-btn-ghost',
-          id: 'trw-cluster-commission-disabled',
-          disabled: true
-        }, `Commissioned · Rival Score ${tot.rivalScoreDisplay} ✓`));
+        if (ws.expansionControl?.canExpand && ws.expansionControl.nextRack) {
+          const nextExpand = ws.expansionControl.nextRack;
+          clusterActions.append(el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-primary',
+            id: 'trw-cluster-review-expand',
+            dataset: { reviewClusterExpand: cl.id, expandRackId: nextExpand.rackId },
+            onClick: () => requestClusterActionReview('expand', cl.id, { rackId: nextExpand.rackId, focusPanel: true })
+          }, `Review & Expand ${cl.id} +${nextExpand.rackId}`));
+        } else {
+          clusterActions.append(el('button', {
+            type: 'button',
+            class: 'trw-btn trw-btn-chip trw-btn-ghost',
+            id: 'trw-cluster-commission-disabled',
+            disabled: true
+          }, `Commissioned · Tier ${cl.hallTier} · Score ${tot.rivalScoreDisplay} ✓`));
+        }
       } else {
         clusterActions.append(el('button', {
           type: 'button',
@@ -3706,27 +3796,49 @@ export function mount(container, options = {}) {
         const targetSlot = (selectedSlot && !selectedSlot.occupied && selectedSlot.slotKind === item.slotKind)
           ? selectedSlot
           : slots.find(s => !s.occupied && s.slotKind === item.slotKind) || null;
-        const canInstall = Number(item.qty) > 0 && Boolean(assembly && targetSlot);
+        const isClusterExpandCandidate = Boolean(
+          assembly?.kind === 'cluster_row'
+          && assembly.commissioned
+          && item.slotKind === 'commissioned_rack'
+          && typeof engine.expandCluster === 'function'
+          && targetSlot
+        );
+        const isUncommServerOnRack = Boolean(
+          assembly?.kind === 'rack_42u'
+          && item.slotKind === 'server'
+          && item.commissioned === false
+        );
+        const canInstall = Number(item.qty) > 0 && Boolean(assembly && targetSlot) && !isUncommServerOnRack;
         const isPicked = selectedPartId === item.partId;
         const isInspected = inspectOpen && inspectPartKey === rec.key;
         const specs = (item.specs || []).map(sp => el('span', { class: 'trw-spec' }, `${sp.label}: ${sp.value}`));
         const compatTag = el('span', {
-          class: `trw-compat-pill trw-tone-${rec.compat.tone}`
-        }, rec.compat.status === 'compatible'
-          ? `Fits ${targetSlot?.slotId || rec.compat.firstOpenSlotId}`
-          : rec.compat.status === 'incompatible_socket'
-            ? 'Socket Mismatch'
-            : rec.compat.status === 'stage_mismatch'
-              ? rec.compat.requiredStageLabel
-              : 'Restricted');
+          class: `trw-compat-pill trw-tone-${isClusterExpandCandidate ? 'ok' : rec.compat.tone}`
+        }, isClusterExpandCandidate
+          ? `Expand → ${targetSlot.slotId}`
+          : rec.compat.status === 'compatible'
+            ? `Fits ${targetSlot?.slotId || rec.compat.firstOpenSlotId}`
+            : rec.compat.status === 'uncommissioned_server'
+              ? 'Commission Server First'
+              : rec.compat.status === 'incompatible_socket'
+                ? 'Socket Mismatch'
+                : rec.compat.status === 'stage_mismatch'
+                  ? rec.compat.requiredStageLabel
+                  : 'Restricted');
         const installBtn = el('button', {
           type: 'button',
-          class: `trw-btn ${rec.compat.status === 'incompatible_socket' ? 'trw-btn-danger' : 'trw-btn-accent'}`,
+          class: `trw-btn ${isClusterExpandCandidate ? 'trw-btn-primary' : rec.compat.status === 'incompatible_socket' ? 'trw-btn-danger' : 'trw-btn-accent'}`,
           disabled: !canInstall,
-          'aria-label': `Install ${item.name}${targetSlot ? ' into ' + targetSlot.label : ''}`,
+          'aria-label': isClusterExpandCandidate
+            ? `Review expanding ${assembly.id} with ${item.name} into ${targetSlot.label}`
+            : `Install ${item.name}${targetSlot ? ' into ' + targetSlot.label : ''}`,
           dataset: { installPart: item.partId, targetSlot: targetSlot?.slotId || '' },
           onClick: () => {
-            if (!assembly || !targetSlot) return;
+            if (!assembly || !targetSlot || isUncommServerOnRack) return;
+            if (isClusterExpandCandidate) {
+              requestClusterActionReview('expand', assembly.id, { rackId: item.partId, focusPanel: true });
+              return;
+            }
             selectedPartId = item.partId;
             selectedSlotId = targetSlot.slotId;
             runAction(
@@ -3735,7 +3847,11 @@ export function mount(container, options = {}) {
               { slotId: targetSlot.slotId, animateSlotId: targetSlot.slotId }
             );
           }
-        }, targetSlot ? `Install → ${targetSlot.slotId}` : 'No Open Slot');
+        }, isUncommServerOnRack
+          ? 'Commission First'
+          : isClusterExpandCandidate
+            ? `Review Expand → ${targetSlot.slotId}`
+            : targetSlot ? `Install → ${targetSlot.slotId}` : 'No Open Slot');
 
         const inspectBtn = el('button', {
           type: 'button',
@@ -3961,6 +4077,12 @@ export function mount(container, options = {}) {
         return runAction(() => engine.selectAssembly(action.assemblyId), 'state');
       }
       return null;
+    }
+    if (action.type === 'expand_cluster') {
+      // Expanding a commissioned cluster permanently locks the added rack into the cluster:
+      // every expansion path (including mission-bar CTA and Gamepad Y shortcut)
+      // MUST route through the explicit two-step Cluster Topology review confirmation.
+      return requestClusterActionReview('expand', action.clusterId, { rackId: action.rackId, focusPanel: true });
     }
     if (action.type === 'accept_contract') {
       // Every contract claim path (including mission-bar CTA and Gamepad Y shortcut)
@@ -4433,7 +4555,10 @@ export function mount(container, options = {}) {
       }
     }
     viewport.triggerEvent(ev);
-    renderAll({ animateSlotId: ev?.type === 'part_installed' ? ev.payload?.slotId || null : null });
+    const animSlot = (ev?.type === 'part_installed' || ev?.type === 'assembly_committed')
+      ? (ev.payload?.slotId || null)
+      : null;
+    renderAll({ animateSlotId: animSlot });
   });
 
   function handleEscape() {

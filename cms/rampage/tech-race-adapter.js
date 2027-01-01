@@ -22,6 +22,7 @@ import {
   commissionRack,
   createCluster as engineCreateCluster,
   commissionFirstCluster,
+  expandCommissionedCluster,
   computeRivalScore
 } from './tech-race/js/tech_race_engine.mjs';
 
@@ -923,6 +924,7 @@ export function createNativeTechRaceAdapter({
       name: cluster ? `Cluster · ${cluster.id}${cluster.commissioned ? ` [SCORE ${cluster.score}]` : ''}` : 'First Cluster Row · Hall Tier 1',
       commissioned: Boolean(cluster?.commissioned),
       connected: Boolean(cluster?.connected),
+      hallTier: Number(cluster?.hall_tier) || 1,
       score: cluster?.score || 0,
       commitLabel: cluster?.commissioned ? `Cluster Commissioned (Score ${cluster.score})` : 'Commission First Cluster (Gemini Rules)',
       canCommit,
@@ -1120,6 +1122,7 @@ export function createNativeTechRaceAdapter({
       rackIds: [...cl.rack_ids],
       connected: Boolean(cl.connected),
       commissioned: Boolean(cl.commissioned),
+      hallTier: Number(cl.hall_tier) || 1,
       score: cl.score || 0
     }));
     return { servers, racks, clusters };
@@ -1136,7 +1139,7 @@ export function createNativeTechRaceAdapter({
     }
     const clusters = {};
     for (const cl of Object.values(ext.clusters)) {
-      if (cl.commissioned) clusters[cl.id] = { id: cl.id, score: cl.score, rack_ids: [...cl.rack_ids], connected: cl.connected };
+      if (cl.commissioned) clusters[cl.id] = { id: cl.id, score: cl.score, hall_tier: Number(cl.hall_tier) || 1, rack_ids: [...cl.rack_ids], connected: cl.connected };
     }
     return {
       servers,
@@ -1391,6 +1394,9 @@ export function createNativeTechRaceAdapter({
       const cid = clusterId || activeClusterId;
       const cluster = cid ? ext.clusters[cid] : null;
       if (!cluster) throw new Error(`CLUSTER_NOT_FOUND: ${String(cid)}`);
+      if (cluster.commissioned) {
+        throw new Error(`CLUSTER_COMMISSIONED: cannot change optical interconnect on commissioned cluster ${cluster.id}`);
+      }
       if (connected) {
         if (cluster.rack_ids.length < catalog.first_cluster_requirements.min_racks) {
           throw new Error(`CLUSTER_TOO_SMALL: need >= ${catalog.first_cluster_requirements.min_racks} racks to interconnect`);
@@ -1404,6 +1410,41 @@ export function createNativeTechRaceAdapter({
       return {
         cluster,
         payload: { clusterId: cluster.id, connected: cluster.connected, message: `Optical interconnect ${cluster.connected ? 'ENABLED' : 'DISABLED'} on ${cluster.id}.` }
+      };
+    });
+  }
+
+  function expandCluster({ clusterId = null, rackId } = {}) {
+    return runAtomic('assembly_committed', () => {
+      if (typeof rackId !== 'string' || !rackId) {
+        throw new Error('INVALID_RACK_ID: expandCluster requires rackId');
+      }
+      const cid = clusterId || activeClusterId || Object.keys(ext.clusters)[0] || null;
+      if (!cid || !ext.clusters[cid]) {
+        throw new Error(`CLUSTER_NOT_FOUND: ${String(cid)}`);
+      }
+      const result = expandCommissionedCluster(ext, catalog, cid, rackId);
+      activeClusterId = cid;
+      activeStage = 'cluster_row';
+      if (activeRackId === rackId) {
+        activeRackId = Object.keys(ext.racks).find(id => !ext.racks[id].cluster_id) || null;
+      }
+      const slotId = `bay-${result.cluster.rack_ids.length}`;
+      return {
+        assemblyId: cid,
+        slotId,
+        ...result,
+        payload: {
+          assemblyId: cid,
+          clusterId: cid,
+          rackId,
+          slotId,
+          kind: 'cluster_row',
+          rackCount: result.cluster.rack_ids.length,
+          hallTier: result.hallTier,
+          score: result.score,
+          message: `Expanded ${cid} with ${rackId} (${result.cluster.rack_ids.length} racks · Hall Tier ${result.hallTier} · Score ${result.score}).`
+        }
       };
     });
   }
@@ -1763,6 +1804,7 @@ export function createNativeTechRaceAdapter({
     createRack,
     createCluster,
     setClusterConnected,
+    expandCluster,
     computeClusterContractMetrics,
     validateRackAssetAnchors: (slots) => validateRackAssetAnchors(slots || buildRackAssemblyView().slots.filter(s => s.occupied)),
     validateChassisInterior: (slots) => validateEiaChassisInterior(slots || buildChassisAssemblyView().slots),

@@ -650,17 +650,18 @@
 }
 .trw-mission-cta{
   flex-direction:row;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  padding:5px 8px;
+  gap:6px 8px;
+  padding:6px 8px;
   border-radius:8px;
   background:#06192c;
   border:1px solid #1e5276;
 }
 .trw-next-copy{
   min-width:0;
-  flex:1;
+  flex:1 1 190px;
   display:flex;
   flex-direction:column;
   gap:1px;

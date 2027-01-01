@@ -17,7 +17,7 @@ function isPlainObject(v) {
 export function defaultTechRaceExt() {
   return {
     schema_ver: '1.0',
-    credits: 60000,
+    credits: 70000,
     inventory: [],
     servers: {},
     racks: {},

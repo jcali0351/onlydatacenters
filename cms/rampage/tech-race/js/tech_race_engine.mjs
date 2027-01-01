@@ -13,7 +13,7 @@ export function createSeededRng(seed = 1337) {
 export function defaultTechRaceExt() {
   return {
     schema_ver: '1.0',
-    credits: 60000,
+    credits: 70000,
     inventory: [],       // [{ uid, item_id, rarity, durability }]
     servers: {},         // { [server_id]: { id, chassis_uid, chassis_item_id, asset_id, socket, u_height, slots, installed, commissioned } }
     racks: {},           // { [rack_id]: { id, asset_id, u_total, placements, commissioned, cluster_id } }
@@ -249,6 +249,9 @@ export function mountRackItem(ext, catalog, rackId, kind, refId, uStart) {
   if (kind === 'server') {
     const srv = ext.servers[refId];
     if (!srv) throw new Error(`SERVER_NOT_FOUND: ${refId}`);
+    if (!srv.commissioned) {
+      throw new Error(`SERVER_NOT_COMMISSIONED: server ${refId} must be commissioned before mounting in a rack`);
+    }
     uHeight = srv.u_height;
     assetId = srv.asset_id;
   } else {
@@ -380,6 +383,63 @@ export function createCluster(ext, clusterId, rackIds = [], connected = false) {
   return cluster;
 }
 
+export function computeHallTierForRacks(catalog, rackCount) {
+  const tiers = Array.isArray(catalog?.hall_race_tiers) ? catalog.hall_race_tiers : [];
+  let hallTier = 1;
+  for (const t of tiers) {
+    if (Number.isFinite(Number(t?.racks_required)) && rackCount >= Number(t.racks_required)) {
+      hallTier = Math.max(hallTier, Number(t.tier) || hallTier);
+    }
+  }
+  return hallTier;
+}
+
+function validateAndAggregateClusterRacks(ext, catalog, rackIds, req) {
+  let totalCompute = 0;
+  let totalCost = 0;
+  let totalHeat = 0;
+  let totalCooling = 0;
+  let effSum = 0;
+
+  for (const rid of rackIds) {
+    const rack = ext.racks[rid];
+    if (!rack) throw new Error(`RACK_NOT_FOUND: ${rid}`);
+    if (!rack.commissioned) throw new Error(`RACK_NOT_COMMISSIONED: ${rid}`);
+    const m = computeRackMetrics(ext, catalog, rid);
+    if (m.serverCount < req.min_servers_per_rack) {
+      throw new Error(`INSUFFICIENT_SERVERS: ${rid} has ${m.serverCount}, need >= ${req.min_servers_per_rack}`);
+    }
+    if (m.switchCount < req.min_switches_per_rack) {
+      throw new Error(`MISSING_SWITCH: ${rid} needs >= ${req.min_switches_per_rack} switch`);
+    }
+    if (m.pduCount < req.min_pdus_per_rack) {
+      throw new Error(`MISSING_PDU: ${rid} needs >= ${req.min_pdus_per_rack} PDU`);
+    }
+    if (m.powerDrawW > m.powerSupplyW) {
+      throw new Error(`INSUFFICIENT_POWER: ${rid} draw ${m.powerDrawW}W > supply ${m.powerSupplyW}W`);
+    }
+    if (m.heatW > m.coolingCapW) {
+      throw new Error(`INSUFFICIENT_COOLING: ${rid} heat ${m.heatW}W > cooling ${m.coolingCapW}W`);
+    }
+    totalCompute += m.computePts;
+    totalCost += m.totalCost;
+    totalHeat += m.heatW;
+    totalCooling += m.coolingCapW;
+    effSum += m.avgEfficiency;
+  }
+
+  if (totalCompute <= 0) throw new Error('EMPTY_PROP_CLUSTER: zero compute output');
+
+  return {
+    computePts: totalCompute,
+    totalCost,
+    heatW: totalHeat,
+    coolingCapW: totalCooling,
+    avgEfficiency: effSum / rackIds.length,
+    uptimePct: 99.95,
+  };
+}
+
 export function commissionFirstCluster(ext, catalog, clusterId) {
   const cluster = ext.clusters[clusterId];
   if (!cluster) throw new Error(`CLUSTER_NOT_FOUND: ${clusterId}`);
@@ -391,44 +451,55 @@ export function commissionFirstCluster(ext, catalog, clusterId) {
     throw new Error('CLUSTER_NOT_CONNECTED: Racks must be interconnected via optical switches');
   }
 
-  let totalCompute = 0;
-  let totalCost = 0;
-  let totalHeat = 0;
-  let totalCooling = 0;
-  let effSum = 0;
+  const aggMetrics = validateAndAggregateClusterRacks(ext, catalog, cluster.rack_ids, req);
+  const score = computeRivalScore(aggMetrics, 14);
+  const hallTier = computeHallTierForRacks(catalog, cluster.rack_ids.length);
+  cluster.commissioned = true;
+  cluster.hall_tier = hallTier;
+  cluster.score = score;
+  emitEvent(ext, 'CLUSTER_COMMISSIONED', { cluster_id: clusterId, hall_tier: hallTier, score, metrics: aggMetrics });
+  return { score, hallTier, metrics: aggMetrics };
+}
 
-  for (const rid of cluster.rack_ids) {
-    const rack = ext.racks[rid];
-    if (!rack.commissioned) throw new Error(`RACK_NOT_COMMISSIONED: ${rid}`);
-    const m = computeRackMetrics(ext, catalog, rid);
-    if (m.serverCount < req.min_servers_per_rack) {
-      throw new Error(`INSUFFICIENT_SERVERS: ${rid} has ${m.serverCount}, need >= ${req.min_servers_per_rack}`);
-    }
-    if (m.switchCount < req.min_switches_per_rack) {
-      throw new Error(`MISSING_SWITCH: ${rid} needs >= ${req.min_switches_per_rack} switch`);
-    }
-    totalCompute += m.computePts;
-    totalCost += m.totalCost;
-    totalHeat += m.heatW;
-    totalCooling += m.coolingCapW;
-    effSum += m.avgEfficiency;
+// Additive, non-destructive expansion of an already-commissioned cluster row.
+// Preserves all existing locked member racks, validates every cluster invariant BEFORE mutating,
+// updates existing hall_tier & score fields without adding save schema keys or minting credits.
+export function expandCommissionedCluster(ext, catalog, clusterId, rackId) {
+  const cluster = ext.clusters[clusterId];
+  if (!cluster) throw new Error(`CLUSTER_NOT_FOUND: ${clusterId}`);
+  if (!cluster.commissioned) {
+    throw new Error(`CLUSTER_NOT_COMMISSIONED: ${clusterId} is still in staging; seat racks normally before commissioning`);
+  }
+  const req = catalog.first_cluster_requirements;
+  if (req.require_interconnect && !cluster.connected) {
+    throw new Error('CLUSTER_NOT_CONNECTED: Racks must be interconnected via optical switches');
+  }
+  const rack = ext.racks[rackId];
+  if (!rack) throw new Error(`RACK_NOT_FOUND: ${rackId}`);
+  if (!rack.commissioned) throw new Error(`RACK_NOT_COMMISSIONED: ${rackId}`);
+  if (rack.cluster_id || cluster.rack_ids.includes(rackId)) {
+    throw new Error(`DUPLICATE_RACK_IN_CLUSTER: ${rackId} is already in ${rack.cluster_id || clusterId}`);
   }
 
-  if (totalCompute <= 0) throw new Error('EMPTY_PROP_CLUSTER: zero compute output');
-
-  const aggMetrics = {
-    computePts: totalCompute,
-    totalCost,
-    heatW: totalHeat,
-    coolingCapW: totalCooling,
-    avgEfficiency: effSum / cluster.rack_ids.length,
-    uptimePct: 99.95,
-  };
+  const nextRackIds = [...cluster.rack_ids, rackId];
+  const aggMetrics = validateAndAggregateClusterRacks(ext, catalog, nextRackIds, req);
   const score = computeRivalScore(aggMetrics, 14);
-  cluster.commissioned = true;
+  const hallTier = computeHallTierForRacks(catalog, nextRackIds.length);
+
+  // Mutate ONLY after every validation passes
+  cluster.rack_ids.push(rackId);
+  rack.cluster_id = cluster.id;
+  cluster.hall_tier = hallTier;
   cluster.score = score;
-  emitEvent(ext, 'CLUSTER_COMMISSIONED', { cluster_id: clusterId, score, metrics: aggMetrics });
-  return { score, metrics: aggMetrics };
+  emitEvent(ext, 'CLUSTER_EXPANDED', {
+    cluster_id: clusterId,
+    rack_id: rackId,
+    rack_count: cluster.rack_ids.length,
+    hall_tier: hallTier,
+    score,
+    metrics: aggMetrics,
+  });
+  return { cluster, rackId, hallTier, score, metrics: aggMetrics };
 }
 
 export function computeRivalScore(metrics, buildTicks = 10) {

@@ -304,8 +304,8 @@ test('GAME-TECH-RACE-005: engine remains sole authority across GPU/server remove
   const rackCommit = adapter.commitAssembly({ assemblyId: 'rack_01' });
   assert.equal(rackCommit.ok, true);
   assert.equal(rackCommit.metrics.computePts, 660);
-  // Exact credits unchanged vs GAME-TECH-RACE-004 (60000 - 4200 - 1400 - 5400 - 700 - 650 - 1100 - 950 - 800 - 300 - 2500 - 900 - 1660 = 39440)
-  assert.equal(adapter.getState().credits, 39440);
+  // Exact part prices unchanged vs GAME-TECH-RACE-004, with 011B 70000 fresh-start balance (70000 - 20560 = 49440)
+  assert.equal(adapter.getState().credits, 49440);
 
   // Confirm ZERO visual occupancy / Three.js / kit fields ever leak into authoritative ext!
   const serializedExt = JSON.stringify(adapter.exportExt());

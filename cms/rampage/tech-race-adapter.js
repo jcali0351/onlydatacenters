@@ -1744,13 +1744,22 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
   document.body.append(modal);
 
   let closed = false;
+  const onWinKey = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+    }
+  };
   function close() {
     if (closed) return;
     closed = true;
+    if (typeof window !== 'undefined') window.removeEventListener('keydown', onWinKey, true);
     adapter.unmountWorkbench();
     modal.remove();
     if (typeof onClose === 'function') onClose();
   }
+  if (typeof window !== 'undefined') window.addEventListener('keydown', onWinKey, true);
   closeBtn.addEventListener('click', close);
   modal.addEventListener('pointerdown', e => e.stopPropagation());
   modal.addEventListener('keydown', e => {
@@ -1764,6 +1773,7 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
     assetBaseUrl: resolvedAssetBase,
     onClose: close
   });
+  try { closeBtn.focus({ preventScroll: true }); } catch {}
 
   const overlay = { modal, host, adapter, handle, close, pausedByOverlay };
   if (typeof window !== 'undefined') window.__odcTechRaceOverlay = overlay;

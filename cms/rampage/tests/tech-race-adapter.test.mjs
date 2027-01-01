@@ -635,3 +635,114 @@ test('GAME-TECH-RACE-004: GAME-TECH-RACE-001F adapter v4 load->write nullable-si
     globalThis.window = prevWin;
   }
 });
+
+test('GAME-TECH-RACE-004: preserves validated additive top-level site fields (future_ext:{proof:37}) on load/store/slots/portable, clears cleanly on wipe/reset without resurrection, and keeps character bytes exact', async () => {
+  const pkg = await loadTechRacePackageData();
+  const baseSite = {
+    ...startingSite(),
+    cash: 118000,
+    raids: 1,
+    contract: 1,
+    mission_ext: { v: 1, completed: ['M01'] },
+    future_ext: { proof: 37, tags: ['rtx-review', 'v2'], ok: true },
+    invalid_fn_like: undefined
+  };
+  // Also inject a parsed JSON __proto__ key and invalid deep/non-finite key directly into storage to verify sanitization
+  const h1 = createRealCampaignHarness({ initialSite: baseSite });
+  try {
+    const charBeforeBytes = JSON.stringify(h1.gear.state);
+    const rawSiteJson = JSON.stringify(baseSite).replace(
+      '"future_ext"',
+      '"__proto__":{"polluted":true},"bad_key with spaces":1,"future_ext"'
+    );
+    h1.map.set(CURRENT, JSON.stringify([rawSiteJson, charBeforeBytes]));
+
+    // 1. Load + store (without Tech Race attached) preserves future_ext:{proof:37} and drops unsafe keys
+    assert.equal(h1.campaign.begin(), true);
+    assert.equal(h1.campaign.store(), true);
+    const stored1 = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
+    assert.deepEqual(stored1.future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
+    assert.equal(Object.hasOwn(stored1, '__proto__'), false);
+    assert.equal(Object.hasOwn(stored1, 'bad_key with spaces'), false);
+    assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
+
+    // 2. Attach Tech Race adapter, procure & commit -> autosave preserves BOTH tech_race_ext AND future_ext AND exact char bytes
+    const adapter1 = createNativeTechRaceAdapter({ ...pkg, campaign: h1.campaign });
+    assert.equal(adapter1.procurePart({ skuId: 'chassis_4u_gpu', qty: 1 }).ok, true);
+    const stored2 = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
+    assert.deepEqual(stored2.future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
+    assert.ok(stored2.tech_race_ext);
+    assert.equal(stored2.tech_race_ext.credits, 60000 - 4200);
+    assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
+
+    // 3. Save to all 3 slots + portable export -> verify future_ext + tech_race_ext + exact char bytes in every copy
+    for (const i of [0, 1, 2]) {
+      assert.equal(h1.saves.save(i), true);
+      const slotParsed = JSON.parse(h1.map.get(SLOT + i));
+      assert.equal(slotParsed.data[1], charBeforeBytes);
+      assert.deepEqual(JSON.parse(slotParsed.data[0]).future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
+    }
+    const portableText = h1.saves.text();
+    const portableObj = JSON.parse(portableText);
+    assert.equal(portableObj.data[1], charBeforeBytes);
+    assert.deepEqual(JSON.parse(portableObj.data[0]).future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
+
+    // 4. Reset via campaign.wipe() -> site becomes null, character bytes remain exact, AND starting a fresh site NEVER resurrects old future_ext or old tech_race_ext!
+    assert.equal(h1.campaign.wipe(), true);
+    assert.equal(h1.map.get(CURRENT), JSON.stringify([null, charBeforeBytes]));
+    const loadedReset = loadTechRaceFromCheckpoint(h1.map.get(CURRENT));
+    assert.equal(writeTechRaceToCheckpoint(h1.map.get(CURRENT), loadedReset.tech_race_ext), h1.map.get(CURRENT));
+
+    // Begin brand-new site right after wipe -> store -> must NOT contain resurrected future_ext or old credits!
+    assert.equal(h1.campaign.begin(), false);
+    assert.equal(h1.campaign.store(), true);
+    const freshSite = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
+    assert.equal(Object.hasOwn(freshSite, 'future_ext'), false, 'Reset MUST NOT resurrect old future_ext!');
+    assert.equal(freshSite.cash, 60000);
+    assert.equal(freshSite.tech_race_ext.credits, 60000);
+    assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
+
+    // 5. Restore portable export in fresh session -> future_ext:{proof:37} and tech_race_ext come back cleanly across begin()+store()
+    assert.equal(h1.saves.restore(portableText), true);
+    assert.equal(h1.campaign.begin(), true);
+    assert.equal(h1.campaign.store(), true);
+    const restoredSite = JSON.parse(JSON.parse(h1.map.get(CURRENT))[0]);
+    assert.deepEqual(restoredSite.future_ext, { proof: 37, tags: ['rtx-review', 'v2'], ok: true });
+    assert.equal(restoredSite.tech_race_ext.credits, 60000 - 4200);
+    assert.equal(JSON.parse(h1.map.get(CURRENT))[1], charBeforeBytes);
+  } finally {
+    h1.cleanup();
+  }
+});
+
+test('GAME-TECH-RACE-004: studio.py publishes exact scoped Tech Race runtime files (excluding tests) and rampage.js wires visible #mBench pause entry while keeping Fable surfaces & voice', () => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+  const studioPy = fs.readFileSync(path.join(repoRoot, 'cms/midnight/studio.py'), 'utf8');
+  const rampageJs = fs.readFileSync(path.join(repoRoot, 'cms/rampage/rampage.js'), 'utf8');
+
+  const requiredPublished = [
+    'tech-race-adapter.js',
+    'tech-race-ui.js',
+    'tech-race-ui.css',
+    'tech-race/js/tech_race_engine.mjs',
+    'tech-race/js/checkpoint_v2_adapter_v4.mjs',
+    'tech-race/js/contract_rewards_v3.mjs',
+    'tech-race/data/tech_catalog_v1.json',
+    'tech-race/data/tech_catalog_v1_001c.patch.json',
+    'tech-race/data/engineering_contracts_v1.json'
+  ];
+  for (const rel of requiredPublished) {
+    assert.ok(studioPy.includes(`"${rel}"`), `studio.py missing required Tech Race runtime asset: ${rel}`);
+    assert.ok(fs.existsSync(path.join(repoRoot, 'cms/rampage', rel)), `Missing file on disk: cms/rampage/${rel}`);
+  }
+  assert.equal(studioPy.includes('test_001f.mjs'), false, 'studio.py must not publish test files');
+  assert.equal(studioPy.includes('tech-race-native-harness.html'), false, 'studio.py must not publish harness files');
+
+  // Verify Fable surfaces opt-in & voice remain intact in studio.py and rampage.js, and pause-menu #mBench is wired
+  assert.ok(studioPy.includes('"surfaces.js"'), 'studio.py must preserve Fable surfaces.js');
+  assert.ok(studioPy.includes('"voice-bridge.mjs"'), 'studio.py must preserve voice-bridge.mjs');
+  assert.ok(rampageJs.includes('from "./surfaces.js"'), 'rampage.js must preserve Fable surfaces.js import');
+  assert.ok(rampageJs.includes('id="mBench"') || rampageJs.includes('wb.id="mBench"'), 'rampage.js must render visible #mBench pause entry');
+  assert.ok(rampageJs.includes('camp.openWorkbench()'), 'rampage.js #mBench must open Campaign Workbench');
+});
+

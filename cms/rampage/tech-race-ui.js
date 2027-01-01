@@ -347,40 +347,17 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.04, 60);
 
-  // Subtle PMREM studio reflection environment so metallic real GLBs read clearly
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x0c2138);
-  const envPlanes = [
-    [-4, 5, 4, 5, 3, 2.6, 0xfff5e8],
-    [5, 2, 2, 2, 4, 2.4, 0x6ce3ff],
-    [0, 3, -5, 6, 2, 2.8, 0x3ebfff],
-    [0, 6, 0, 4, 4, 1.8, 0xd9f7ff]
-  ];
-  const envDisposables = [];
-  for (const [x, y, z, pw, ph, intensity, tint] of envPlanes) {
-    const g = new THREE.PlaneGeometry(pw, ph);
-    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(intensity), side: THREE.DoubleSide });
-    const mesh = new THREE.Mesh(g, m);
-    mesh.position.set(x, y, z);
-    mesh.lookAt(0, 0, 0);
-    envScene.add(mesh);
-    envDisposables.push(g, m);
-  }
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTarget = pmrem.fromScene(envScene, 0.04);
-  scene.environment = envTarget.texture;
-  pmrem.dispose();
-  envDisposables.forEach(d => d.dispose());
-
-  // Studio Lights
-  scene.add(new THREE.HemisphereLight(0xdff5ff, 0x162b42, 1.4));
-  const keyLight = new THREE.DirectionalLight(0xfff6ec, 1.9);
+  // Multi-point studio lighting (zero procedural textures; preserves Fable TEXTURES.json ledger cleanly)
+  scene.add(new THREE.HemisphereLight(0xe4f7ff, 0x1a3450, 2.0));
+  const keyLight = new THREE.DirectionalLight(0xfff7ee, 2.4);
   keyLight.position.set(-4, 7, 5);
-  const rimLight = new THREE.DirectionalLight(0x4ad8ff, 1.5);
+  const rimLight = new THREE.DirectionalLight(0x52dcff, 1.9);
   rimLight.position.set(5, 3, -4);
-  const fillLight = new THREE.DirectionalLight(0x7cc8ff, 1.1);
+  const fillLight = new THREE.DirectionalLight(0x88d2ff, 1.5);
   fillLight.position.set(3, 4, 5);
-  scene.add(keyLight, rimLight, fillLight);
+  const topLight = new THREE.DirectionalLight(0xdff8ff, 1.1);
+  topLight.position.set(0, 8, -1);
+  scene.add(keyLight, rimLight, fillLight, topLight);
 
   const stageGroup = new THREE.Group();
   const socketsGroup = new THREE.Group();
@@ -969,7 +946,6 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
         p.then(root => { if (root) disposeTree(root, false); }).catch(() => {});
       }
       protoCache.clear();
-      envTarget.dispose();
       renderer.dispose();
     }
   };

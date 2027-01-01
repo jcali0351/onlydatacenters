@@ -444,7 +444,7 @@ None of these is a file. Each is drawn or computed by the game's own code, so ea
 | `cms/rampage/rampage.js:1733` | `PMREMGenerator(renderer)` | Blurred copies of the sky that surfaces mirror. | computed from the sky panorama |
 | `cms/rampage/rampage.js:1755` | `WebGLRenderTarget(Math.min(W` | A photograph of each skyline tower, taken in the game and shown in place of the tower. | rendered from cms/cast/sky-*.glb |
 | `cms/rampage/robot-bay.js:52` | `PMREMGenerator(renderer)` | The same blurred sky, in the Robot Bay viewer. | computed from the sky panorama |
-| `cms/rampage/surfaces.js:264` | `DataArrayTexture(data,size,size,n)` | The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks). | the 33 cms/cast/surf-*.jpg files |
+| `cms/rampage/surfaces.js:285` | `DataArrayTexture(data,size,size,n)` | The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks). | the 33 cms/cast/surf-*.jpg files |
 
 ## Keeping this record true
 

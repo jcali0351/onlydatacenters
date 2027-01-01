@@ -27,7 +27,7 @@ const STD=THREE.ShaderLib.standard,include=s=>s.startsWith("#include <");
     if(include(a))assert(count(STD.fragmentShader,a)===1||count(STD.vertexShader,a)===1,`${name}.${k}: three r${THREE.REVISION} no longer has ${a}`);
     else assert(count(game,a)>=1,`${name}.${k}: rampage.js no longer contains "${a}"; the patch would be skipped and the old look kept`)}
   for(const a of[CHUNK_ANCHORS.vertex,CHUNK_ANCHORS.formulas,CHUNK_ANCHORS.after,CHUNK_ANCHORS.rough,CHUNK_ANCHORS.metal,GROUND_ANCHORS.grit,FITTING_ANCHORS.vertex])assert.equal(count(game,a),1,`"${a.slice(0,40)}" must be in the game once`);
-  for(const call of["surf.chunk(s)","surf.ground(s,200,gc.width/200)","surf.fitting(shader)","surf.attach(mat,matBits)","surf.attach(ground.material)","surf.load()","surf.frame(cam.position)","surf.onChange("])assert(game.includes(call),"the game no longer calls "+call);
+  for(const call of["surf.chunk(s)","surf.ground(s,200,gc.width/200)","surf.fitting(shader)","surf.attach(mat,matBits)","surf.attach(ground.material)","surf.load()","surf.frame(cam.position,!run)","surf.plan(lawn,7,512/7)","surf.plan(tile,M,k)","surf.onChange("])assert(game.includes(call),"the game no longer calls "+call);
   assert(game.indexOf(CHUNK_ANCHORS.formulas)<game.indexOf(CHUNK_ANCHORS.after),"the chunk patch wraps everything from the first line to the second, so they must stay in this order");
   assert(game.indexOf("createLook(")<game.indexOf("createSurfaces(")&&game.indexOf("createSurfaces(")<game.indexOf("surf.chunk(s)"));
   assert(readFileSync(here("../../midnight/studio.py"),"utf8").includes('"surfaces.js"'),"the publisher ships surfaces.js");
@@ -54,7 +54,18 @@ const within=(was,now,what)=>{let i=0;const lines=was.split("\n").map(s=>s.trim(
   const fv=put(STD.vertexShader,"#include <begin_vertex>",[FITTING_ANCHORS.vertex]),ff=FITTING_ANCHORS.pars+"\n"+STD.fragmentShader;
   const f=patchFitting(fv,ff);assert(f,"the fittings patch applies");within(fv,off(f.vertex),"fitting vertex");within(ff,off(f.fragment),"fitting fragment");assert.equal(patchFitting(STD.vertexShader,ff),null);
   for(const s of[c,g,p,f])for(const t of[s.vertex,s.fragment]){assert.equal(count(t,"#ifdef SURFACES")+count(t,"#if ")+count(t,"#ifdef ")+count(t,"#ifndef ")-count(t,"#ifdef SURFACES"),count(t,"#endif"),"every #if is closed")}
-  ok("with the layers off (Low tier, or a failed load) each patched shader keeps every original line in order; a changed shader is left alone")}
+  // Rain and night are built in only on request: the shader the game builds by default has no lamp loop and no rain in it.
+  const pick=(t,defs)=>{const out=[],st=[];for(const line of t.split("\n")){const s=line.trim(),m=/^#ifdef\s+(SURFACES|SURF_MOOD)\b/.exec(s);
+      if(m){st.push({ours:true,keep:defs.includes(m[1])});continue}
+      if(/^#if/.test(s))st.push({ours:false,keep:true});
+      else if(/^#else\b/.test(s)&&st.length&&st[st.length-1].ours){st[st.length-1].keep=!st[st.length-1].keep;continue}
+      else if(/^#endif\b/.test(s)&&st.length){if(st.pop().ours)continue}
+      if(st.every(b=>b.keep))out.push(s)}assert.equal(st.length,0);return out.join("\n")};
+  for(const[name,s]of[["chunk",c],["town ground",g],["plain ground",p],["fitting",f]]){const day=pick(s.fragment,["SURFACES"]),mood=pick(s.fragment,["SURFACES","SURF_MOOD"]);
+    assert(day.includes(name==="fitting"?"surfWindow(":"sampler2DArray"),name+" keeps its day look");assert(!/surfLamps|uLamp|uSurf\.y/.test(day),name+": the default shader holds no lamp loop and no rain");
+    if(name!=="fitting"){assert.equal(count(mood,"vec3 surfLamps("),1,name+": the lamps are built in once asked for");assert(count(mood,"surfLamps(")>=2&&/uSurf\.y/.test(mood),name+": lamp light and rain are there on request")}
+    assert.equal(pick(s.fragment,["SURF_MOOD"]),pick(s.fragment,[]),name+": the mood switch does nothing while the layers are off");assert.equal(pick(s.vertex,["SURFACES","SURF_MOOD"]),pick(s.vertex,["SURFACES"]))}
+  ok("with the layers off (Low tier, or a failed load) each patched shader keeps every original line in order; a changed shader is left alone; rain and night code is built in only on request")}
 
 // ---- loading, packing and switching, with a stand-in browser
 const SIZE=4,asked=[];let fail=null;
@@ -65,7 +76,7 @@ globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,get
     for(let r=0;r<h;r++)for(let q=0;q<w;q++){const o=(r*w+q)*4;d[o]=LAYERS.findIndex(l=>l.key===m[1])*10;d[o+1]="cnh".indexOf(m[2])+1;d[o+2]=r;d[o+3]=255}return{data:d}}})}}};
 {const warned=[],tier={tier:"high",onChange(f){this.changed=f}},mat={defines:{KEEP:1},needsUpdate:false},seen=[];
   const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn:m=>warned.push(m)});surf.attach(mat);surf.onChange(on=>seen.push(on));
-  assert.deepEqual(surf.info(),{version:SURF_VERSION,layers:LAYERS.length,size:0,ready:false,failed:null,patched:0,downloadMB:0,loadMs:0,textureMB:0,wet:0,night:0});assert(!surf.on);
+  assert.deepEqual(surf.info(),{version:SURF_VERSION,layers:LAYERS.length,size:0,ready:false,on:false,waiting:false,wanted:true,failed:null,patched:0,downloadMB:0,loadMs:0,textureMB:0,wet:0,night:0,mood:false});assert(!surf.on);
   assert.equal(await surf.load(SIZE),true);
   assert.deepEqual(asked.slice().sort(),LAYERS.flatMap(l=>["c","h","n"].map(s=>`cast/surf-${l.key}-${s}.jpg?v=${l.v}`)).sort(),"three files for each layer, each with its version so a changed file is fetched again");
   const C=surf.uniforms.uSC.value,N=surf.uniforms.uSN.value;assert(C.isDataArrayTexture&&N.isDataArrayTexture);assert.deepEqual([C.image.width,C.image.height,C.image.depth],[SIZE,SIZE,LAYERS.length]);
@@ -80,9 +91,31 @@ globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,get
   // a file that will not load: warn once, keep the painted look
   fail=`cast/surf-${LAYERS[2].key}-n.jpg?v=${LAYERS[2].v}`;assert.equal(await surf.load(SIZE),false);assert.equal(warned.length,1);assert(/painted look/.test(warned[0]));assert(!("SURFACES"in mat.defines));assert(surf.info().failed.includes("404"));
   fail=null;assert.equal(await surf.load(SIZE),true);assert("SURFACES"in mat.defines);assert.equal(surf.info().failed,null);
+  // rain asked for: its code is switched into the shaders once, stays through changes of weather, and goes with the layers
+  assert(!("SURF_MOOD"in mat.defines)&&!surf.info().mood,"day and dry builds no rain or night code");mat.needsUpdate=false;surf.mood(1,0);assert("SURF_MOOD"in mat.defines&&mat.needsUpdate&&surf.info().mood);
+  mat.needsUpdate=false;surf.mood(0,0);surf.mood(.5,0);assert("SURF_MOOD"in mat.defines&&!mat.needsUpdate,"built once, not again for each change of weather");
+  const later={};surf.attach(later);assert("SURFACES"in later.defines&&"SURF_MOOD"in later.defines);
+  tier.tier="low";tier.changed();await 0;assert(!("SURFACES"in mat.defines)&&!("SURF_MOOD"in mat.defines)&&mat.defines.KEEP===1);tier.tier="high";surf.mood(0,0);
   // what the real sizes cost on the graphics card: two stacks, four bytes a pixel, a third more for the smaller copies
   const mb=s=>2*LAYERS.length*s*s*4*4/3/1048576;assert(mb(SIZES.ultra)<130&&mb(SIZES.medium)<33,"texture memory stays inside the budget the report states");
   ok(`loads ${LAYERS.length*3} files into two stacks, turns rows, switches materials on, and falls back cleanly on Low and on a failed file`)}
+
+// ---- layers that arrive while someone is playing wait for the menu or a pause; outer ground is patched only while they show
+{const tier={tier:"medium",onChange(f){this.changed=f}},mat={defines:{}},seen=[],at=new THREE.Vector3();
+  const lawn=new THREE.MeshStandardMaterial(),plain=new THREE.MeshStandardMaterial(),own=lawn.onBeforeCompile,v0=lawn.version;
+  const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn(){}});surf.attach(mat);surf.plan(lawn,7,512/7);surf.onChange(on=>seen.push(on));
+  assert.equal(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),plain.customProgramCacheKey());assert.deepEqual(lawn.defines,plain.defines);assert.equal(lawn.version,v0,"until the layers show, outer ground is the plain material it was");
+  surf.frame(at,false);assert.equal(await surf.load(SIZE),true);let i=surf.info();assert(i.ready&&!i.on&&i.waiting&&!surf.on);assert(!("SURFACES"in mat.defines));assert.deepEqual(seen,[]);
+  surf.frame(at,false);assert(!surf.on&&lawn.onBeforeCompile===own,"still playing: still the painted look, and no shader is built");
+  surf.frame(at,true);i=surf.info();assert(i.on&&!i.waiting&&surf.on);assert("SURFACES"in mat.defines&&"SURFACES"in lawn.defines);assert.deepEqual(seen,[true]);
+  assert.notEqual(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),"surf-plan");assert(lawn.version>v0);
+  const s={vertexShader:STD.vertexShader,fragmentShader:STD.fragmentShader,uniforms:{}};lawn.onBeforeCompile(s);assert(s.fragmentShader.includes("sampler2DArray"));assert.equal(s.uniforms.uPlan.value.x,7);
+  surf.frame(at,false);assert(surf.on,"once on they stay on through play");
+  const tile=new THREE.MeshStandardMaterial();surf.plan(tile,200,2);assert.equal(tile.customProgramCacheKey(),"surf-plan","ground planned later is patched at once");
+  const v1=lawn.version;tier.tier="low";tier.changed();await 0;assert(!surf.on);assert.equal(lawn.onBeforeCompile,own);assert.equal(lawn.customProgramCacheKey(),plain.customProgramCacheKey());assert.deepEqual(lawn.defines,plain.defines);assert(lawn.version>v1);assert.deepEqual(seen,[true,false]);
+  // and layers asked for behind the menu come on at once
+  tier.tier="medium";surf.frame(at,true);assert.equal(await surf.load(SIZE),true);assert(surf.on&&!surf.info().waiting);assert.deepEqual(seen,[true,false,true]);
+  ok("layers that arrive during play wait for the menu or a pause; outer ground is the plain material until they show, and again after")}
 
 // ---- the chunk, ground and fitting hooks
 {const warned=[],surf=createSurfaces({THREE,renderer:null,warn:m=>warned.push(m)}),sh=(v,f)=>({vertexShader:v,fragmentShader:f,uniforms:{}});
@@ -97,8 +130,12 @@ globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,get
   scene.add(sun,hemi,new THREE.Mesh(new THREE.BoxGeometry(),wall),new THREE.Mesh(new THREE.BoxGeometry(),board),new THREE.Mesh(new THREE.BoxGeometry(),flash));
   const posts=Array.from({length:40},(_,i)=>[i*10,0]),surf=createSurfaces({THREE,renderer:null,scene,sun,hemi,lamps:()=>posts});
   const state=()=>JSON.stringify([sun.color.getHex(),sun.intensity,hemi.color.getHex(),hemi.groundColor.getHex(),hemi.intensity,scene.backgroundIntensity,scene.fog.color.getHex(),wall.envMapIntensity,board.color.getHex(),flash.color.getHex()]),day=state();
-  surf.mood(1,0);assert.equal(state(),day,"rain alone changes no light");assert.equal(surf.info().wet,1);assert([...surf.uniforms.uLamp.value].every(v=>v===0),"no lamps lit by day");
+  const haze=function(s){s.fragmentShader=s.fragmentShader.replace("void main","/*haze*/void main")},early={userData:{},onBeforeCompile:haze},head=new THREE.MeshStandardMaterial({vertexColors:true}),headWas=head.onBeforeCompile,headV=head.version;
+  surf.dim(early,.3);surf.glow(head);assert(early.userData.surfDim);
+  surf.mood(1,0);assert.equal(state(),day,"rain alone changes no light");
+  assert(early.onBeforeCompile===haze&&!("customProgramCacheKey"in early)&&head.onBeforeCompile===headWas&&head.version===headV,"until the first night, self-lit materials and lamp heads are left exactly as they were");assert.equal(surf.info().wet,1);assert([...surf.uniforms.uLamp.value].every(v=>v===0),"no lamps lit by day");
   surf.frame(new THREE.Vector3(200,2,0));surf.mood(1,1);
+  assert(early.onBeforeCompile!==haze&&early.customProgramCacheKey().startsWith("surf-dim")&&head.onBeforeCompile!==headWas&&head.version>headV,"the first night patches them");
   assert(Math.abs(sun.intensity-2.4*.11)<1e-9);assert(hemi.intensity<.63*.4);assert(scene.backgroundIntensity<.71*.1);assert(Math.abs(wall.envMapIntensity-.07)<1e-9);assert(board.color.r<new THREE.Color(0x8fa0b0).r*.2);
   assert.equal(flash.color.getHex(),0xffffff,"muzzle flashes and other added light keep their colour");assert(sun.color.b>sun.color.r,"the sun turns into a moon");
   const L=surf.uniforms.uLamp.value,lit=[];for(let i=0;i<L.length;i+=3)if(L[i+2])lit.push(L[i]);assert.equal(lit.length,16);assert.deepEqual(lit.slice().sort((a,b)=>a-b),posts.map(p=>p[0]).sort((a,b)=>Math.abs(a-200)-Math.abs(b-200)).slice(0,16).sort((a,b)=>a-b),"the sixteen nearest lamps");

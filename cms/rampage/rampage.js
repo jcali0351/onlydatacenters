@@ -340,7 +340,7 @@ function outland(grass,asphalt){
   const lc=document.createElement("canvas");lc.width=lc.height=512;const field=grass=>{const q=lc.getContext("2d");if(grass)q.drawImage(grass,0,0,512,512);else{q.fillStyle="#5f7d3c";q.fillRect(0,0,512,512)}};field(grass);
   const lt=tex(lc);lt.wrapS=lt.wrapT=THREE.RepeatWrapping;
   const lawn=new THREE.MeshStandardMaterial({map:lt,roughness:1,envMapIntensity:.48}),tile=new THREE.MeshStandardMaterial({map:tex(c),roughness:.95,envMapIntensity:.48});
-  lawn.onBeforeCompile=s=>{surf.ground(s,7,512/7)};tile.onBeforeCompile=s=>{surf.ground(s,M,k)};surf.attach(lawn,tile);
+  surf.plan(lawn,7,512/7);surf.plan(tile,M,k);
   outland.again=(grass,asphalt)=>{block(grass,asphalt);field(grass);tile.map.needsUpdate=lt.needsUpdate=true};
   // streets: every block between two roads, except what the painted town already covers
   const xs=[-220,...RX,220],zs=[1,40,80,124,168,212,256,300],quads=[];for(let a=0;a+1<xs.length;a++)for(let b=0;b+1<zs.length;b++){const x=xs[a],X=xs[a+1],z=zs[b],Z=zs[b+1];if(x>=-88&&X<=88&&Z<=80)continue;const u0=a?0:.5-0,u1=a+2<xs.length?1:.5;quads.push([x,z,X,Z,[a?0:0,0,u1===1?1:1,0,1,1,0,1]])}
@@ -1249,7 +1249,7 @@ function step(dt,draw=true){
   if(shake>.05&&!STILL&&opt.shake){const s=(shake-.05)*(driving?.3:.075);cam.position.x+=Math.sin(TT*61)*s;cam.position.y+=Math.sin(TT*47+1.3)*s;cam.rotation.z+=Math.sin(TT*39+.7)*s*.06}
   const w=mode?who():{x:0,z:0},sx=Math.round(w.x/3)*3,sz=Math.round(w.z/3)*3;sun.target.position.set(sx,0,sz);sun.position.set(sx-58,50,sz+48);
   stepTrain();botT+=dt;if(draw){stepSkyline();stepTrees();stepRobots(botT);botT=0}stepLabels(dt);if(run&&(hudT-=dt)<0){hudT=.09;hud()}
-  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position);renderer.render(scene,cam)}
+  seeU.value.set(who().x,2+(who().y||0),who().z,mode&&driving?1:0);if(draw){drawTown?.();surf.frame(cam.position,!run);renderer.render(scene,cam)}
 }
 
 
@@ -1724,7 +1724,7 @@ function board(){return boards??=sheet(true)}
 function placard(m,y,first){signs??=sheet(false);m=m.clone();m.onBeforeCompile=s=>{s.uniforms.ink={value:signs};s.vertexShader="varying vec3 sl;varying float cell;\n"+s.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nsl=position;cell=mod(who+${first}.,${SIGNS.length}.);`);s.fragmentShader="varying vec3 sl;varying float cell;uniform sampler2D ink;\n"+s.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>\nvec2 st=(sl.xy-vec2(0.,${y}))/vec2(.45,.27)+.5;if(sl.z>.16&&all(greaterThanEqual(st,vec2(0.)))&&all(lessThanEqual(st,vec2(1.)))){float cn=floor(cell+.5);vec4 p=texture2D(ink,vec2((mod(cn,${SC}.)+st.x)/${SC}.,1.-(floor(cn/${SC}.)+1.-st.y)/${SR}.));diffuseColor.rgb=mix(diffuseColor.rgb,p.rgb,p.a);}`)};m.customProgramCacheKey=()=>"sign"+y+first;return m}
 function firstMesh(g){let m;g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});const geo=m.geometry.clone().applyMatrix4(m.matrixWorld);return[geo,m.material]}
 (async()=>{
-  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>paintGround(on?null:grass,on?null:asphalt,true));
+  const [grass,asphalt]=await Promise.all([img("cast/grass_ground_Diffuse.jpg"),img("cast/asphalt_02_Diffuse.jpg")]);paintGround(grass,asphalt);surf.load();surf.onChange(on=>{paintGround(on?null:grass,on?null:asphalt,true);if(on&&scenery.done&&!TOUCH)warm()}); // layers that come on after everyone was drawn once behind the menu get that drawing again, so their shaders are built before play needs them
   {const m=new URLSearchParams(location.search).get("mood")||"";if(m)surf.mood(/wet/.test(m)?1:0,/night/.test(m)?1:0)} // for review: ?mood=wet, night or night-wet
   await Promise.all(names.map(async n=>{for(let k=0;k<3&&!gltf[n];k++)try{gltf[n]=await L.loadAsync("cast/"+n+".glb")}catch(e){if(k===2)throw e;await new Promise(r=>setTimeout(r,500))}$("load").textContent="Loading the town… "+Math.round(++got/names.length*100)+"%"}));
   for(const[k,mode]of[["door",0],["window",0],["porch",1],["window-far",0]])fittings[k]=fitting(gltf["town-"+k],mode);

@@ -83,6 +83,8 @@ function serve(){const game=path.resolve(GAME),staged=fs.existsSync(path.join(ga
   const heroIn=await page.evaluate(async()=>{const T=await import("./vendor/three.module.min.js"),{factory}=await import("./cast/loader.js"),{GLTFLoader,clone}=factory(T);const g=await new GLTFLoader().loadAsync("cast/hero-john.glb");__demo.hero.dress(g,clone);return true}).then(()=>Date.now()-t0).catch(e=>{errors.push("hero: "+e);return null});
   // For timing, wait until the game is through its opening work: the late scenery has all arrived, everyone has been drawn once behind
   // the menu, and no shader program has been built for six seconds. Until then frames stall while the card builds some 200 programs.
+  // The layers come on only while nobody is playing, so they must be showing before the first scene starts a game.
+  await page.waitForFunction(()=>{const s=window.__demo?.surf?.info?.();return!s||!("wanted"in s)||s.on||!s.wanted||!!s.failed},null,{timeout:180000,polling:250});
   let settled=null;
   if(process.env.BENCH){await page.waitForFunction(()=>window.__demo?.scenery?.done,null,{timeout:300000});const scenery=Date.now()-t0;
     await page.evaluate(async()=>{const r=__demo.renderer;let n=r.info.programs.length,t=performance.now();while(performance.now()-t<6000){await new Promise(q=>setTimeout(q,500));if(r.info.programs.length!==n){n=r.info.programs.length;t=performance.now()}}});

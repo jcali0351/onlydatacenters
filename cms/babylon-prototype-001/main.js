@@ -259,7 +259,9 @@ async function boot(){
  $('view').onclick=view;
  $('reset').onclick=()=>{stop();body.setPosition(start.clone());body.setVelocity(V.Zero());yaw=0;pitch=-.085};
  if(expansion){
-  try{site=buildLot({scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
+  try{
+  const models=await Promise.all(['kit2-gpu-fhfl','kit2-dimm-ddr5','hall-switch'].map(n=>load(n).catch(()=>null)))
+  site=buildLot({hardware:models.map(m=>m?.root),cdu:cdu.root,scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
   catch(e){console.error(e);$('job').textContent='Complete 04A first. If your save is unavailable, reload.';return}
  }
  onblur=stop;onresize=()=>engine.resize();

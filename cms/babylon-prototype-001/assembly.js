@@ -1,8 +1,8 @@
 import * as B from '@babylonjs/core'
-import {plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
-export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
+export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
  const panel=$('job');panel.hidden=false;document.querySelector('aside').hidden=true
  $('mode').href='?mode=build';$('mode').textContent='Hall 04'
  document.querySelector('header small').textContent='05B · ASSEMBLY'
@@ -24,6 +24,7 @@ export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,i
    const node=src.clone(name,root);node.parent=root;node.position.set(a,b,c);node.setEnabled(true)
    if(scale){node.rotationQuaternion=null;node.rotation.y=0;node.scaling.set(...scale)}
    for(const m of node.getChildMeshes()){m.isVisible=true;m.isPickable=false;if(preview)m.material=ghost}
+   return node
   }
   return {box,glb,root,dispose(){bodies.forEach(b=>b.dispose());root.dispose()}}
  }
@@ -69,15 +70,23 @@ export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,i
    case 'floor_panel':b(mat('DcFloor'),0,.065,0,3.986,.034,3.986,true);b(steel,0,.084,-1.92,3.9,.002,.03);break
    case 'light_fixture':for(const a of [-1,1]){b(trim,a*.8,3.56,0,.24,.25,3);b(warm,a*.8,3.42,0,.18,.04,2.94)}break
    case 'utility_pod':
-    g.root.position.x-=1.36;b(wall,0,1.1,0,.84,2.04,.84,true)
-    for(let j=0;j<15;j++)b(steel,0,.45+j*.065,-.43,.67,.018,.035)
-    b(ice,0,1.8,-.43,.5,.04,.02);break
+    g.root.position.x-=1.36
+    g.glb(cdu,0,.36,0,[.44,.43,-.47])
+    b(wall,0,.365,0,.84,.565,.84,true).isVisible=false
+    break
    case 'stockroom_bay':
+    if(!preview)supply.length=0
     b(trim,0,1.03,.43,1.8,1.9,.08,true)
     for(const a of [-1,1])b(steel,a*.87,1.03,0,.06,1.9,.9,true)
     for(let j=0;j<4;j++){
      b(trim,0,.28+j*.48,0,1.76,.06,.9,true)
-     if(j<3)for(const a of [-1,1])g.glb(four,a*.4,.4+j*.48,0,[.3,.25,-.34])
+     if(j<3)g.glb(four,-.4,.4+j*.48,0,[.3,.25,-.34])
+     if(!preview&&hardware.every(Boolean)){
+      if(j===0)supply.push([0,g.glb(unit,.4,.31,-.406,[1,1,-1])])
+      if(j===1)for(let k=0;k<8;k++)supply.push([1,g.glb(gpu,.25+k*.042,.81,-.12,[1,1,-1])])
+      if(j===2)for(let k=0;k<16;k++)supply.push([2,g.glb(ram,.4,1.274,-.14+k*.013,[1,1,-1])])
+      if(j===3)supply.push([3,g.glb(sw,.4,1.774,0,[.232,.185,-.21])])
+     }
     }break
    case 'server_rack_bay':
     g.glb(rack,0,.085,0);const boundary=b(trim,0,1.05,0,.59,1.94,1.12,true)
@@ -92,11 +101,81 @@ export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,i
   debris.root.setEnabled(!count())
   while(records.length>count())records.pop().dispose()
   while(records.length<count())records.push(piece(records.length,state.list[records.length],false))
-  lamp.intensity=count()>=35?14:5
+  hardwareSync();lamp.intensity=count()>=35?14:5
  }
  const button=(id,text)=>{const a=document.createElement('button');a.id=id;a.textContent=text;panel.append(a);return a}
  const rotate=button('rotate','Rotate'),variant=button('variant','Wall / glass'),visit=button('visit','Enter site')
  const action=$('act'),back=$('back')
+ const [gpu,ram,sw]=hardware
+ const service=button('service','Rack A'),buy=button('buy',''),remove=button('remove','Undo part'),angle=button('angle','')
+ let focus=false,confirm=null,detail=true,kit=null,leds=[],lastFlash=0
+ const anchors=(src,n)=>{const a=src.getDescendants().find(m=>m.name===n);if(!a)throw Error('Missing '+n);return a.position}
+ const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
+ const y=.085+u.y,z=-u.z
+ const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
+ function hardwareSync(){
+  kit?.dispose();kit=null;leds=[]
+  for(const [,m] of supply)if(!m.isDisposed())m.setEnabled(true)
+  if(count()!==41||!hardware.every(Boolean))return
+  const a=records[39].root
+  kit=group('A-fit',58,0,6,a.rotation.y*180/Math.PI,false)
+  const n=state.installed
+  function part(src,x,h,d,scale=[1,1,-1]){
+   const node=kit.glb(src,x,h,d,scale)
+   node.getChildMeshes().forEach(m=>{if(m.name.includes('part_cover'))m.isVisible=false})
+   return node
+  }
+  if(n>=1)part(unit,0,y,z)
+  if(n>=2)for(let k=1;k<=8;k++){
+   const t=anchors(unit,'snap_gpu'+k)
+   part(gpu,t.x,y+t.y,z-t.z)
+  }
+  if(n>=3)for(let k=0;k<16;k++)part(ram,(k-7.5)*.0075,y+.016,z+.3545).rotation.y=Math.PI/2
+  if(n>=4)kit.switchNode=part(sw,0,.085+top.y+.022,-top.z+.106,[.232,.185,-.21])
+  for(let j=0;j<n*5;j++)leds.push(kit.box(j%3?ice:gold,-.19+.018*j,y+.156,z-.013,.006,.004,.004))
+  for(const [idx,m] of supply)m.setEnabled(n<=idx)
+ }
+ const supply=[]
+ function serviceUI(){
+  const n=state.installed,active=count()===41&&walk&&near
+  if(!hardware.every(Boolean)){service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
+  service.hidden=!active;service.textContent=focus?'Return':'Rack A'
+  buy.hidden=!focus||n===4&&confirm===null;remove.hidden=!focus||!n;angle.hidden=!focus||confirm!==null
+  if(!focus){
+   if(state.installed&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+n+'/4 kits   /   Rack B · empty';$('sim').textContent='Enter the hall to inspect or undo parts'}
+   if(active)$('sim').textContent='Choose Rack A to fit components from stock'
+   return
+  }
+  visit.hidden=true;$('view').hidden=true;$('reset').hidden=true;$('stick').style.visibility='hidden'
+  $('phase').textContent='05B   /   A    ·    EIA 42U    /    '+n+' of 4'
+  $('desc').textContent=n===4?'Hardware installed':n===3&&!state.paid?'Regional contract · cycle 2':parts[n][0]
+  $('sim').textContent=confirm!==null?'Confirm this transaction':n===4?detail?'Tray view · Switch hidden':'U25–28 · Compute   /   U37 · Switch':n===3&&!state.paid?'Earn $6,500 and 600 cr once':n===3?'Stockroom → U37':'Stockroom → U25–28'
+  buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':n<4?'Install · '+parts[n][1]+' cr':''
+  remove.textContent=confirm!==null?'Cancel':'Undo part';remove.hidden=!n&&confirm===null
+  angle.textContent=detail?'Front':'Open tray'
+ }
+ function leave(){focus=false;confirm=null;draw()}
+ service.onclick=()=>{if(focus)return leave();if(!walk||!ready())return;focus=true;detail=state.installed>0&&state.installed<4;draw()}
+ angle.onclick=()=>{detail=!detail;draw()}
+ function transact(op){
+  if(!focus||!ready())return
+  if(confirm===null){confirm=op;draw();return}
+  if(op==='undo'){confirm=null;draw();return}
+  try{state=fit(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=state.installed>0&&state.installed<4;hardwareSync();draw()}
+  catch{panel.textContent='Progress changed. Reload before continuing.'}
+ }
+ buy.onclick=()=>transact(state.installed===3&&!state.paid?'cycle':state.installed)
+ remove.onclick=()=>transact('undo')
+ function inspect(){
+  actor.setEnabled(false);contact.isVisible=false
+  kit.root.computeWorldMatrix(true)
+  const point=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),kit.root.getWorldMatrix())
+  const portrait=scene.getEngine().getAspectRatio(cam)<.8
+  cam.position.copyFrom(detail?(portrait?point(.015,2.015,-.18):point(.08,2.045,-.32)):(portrait?point(0,1.62,-1.94):point(.02,1.60,-1.27)))
+  cam.setTarget(detail?point(0,1.26,portrait?.035:-.11):point(0,portrait?1.64:1.5,-.45))
+  keyLight.position.copyFrom(point(.12,1.81,-.24));keyLight.intensity=.44
+ }
+
  function ready(){const p=body.getPosition();return p.x>56.4&&p.x<63.6&&p.z>.5&&p.z<7.6}
  function draw(){
   preview?.dispose();preview=null
@@ -113,6 +192,7 @@ export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,i
   variant.hidden=!pending||choices(i).length===1
   visit.hidden=!!pending||i<29;visit.textContent=walk?'Plan view':'Enter site'
   $('view').hidden=!walk;$('reset').hidden=!walk;$('stick').style.visibility=walk?'':'hidden'
+  serviceUI()
   for(const r of records)if(r.root.metadata.asset==='roof_section')r.root.setEnabled(walk||i<=29)
  }
  function save(value){
@@ -129,9 +209,15 @@ export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,i
  rotate.onclick=()=>{const a=rotations(plan[count()],pending[0]);pending[1]=a[(a.indexOf(pending[1])+1)%a.length];draw()}
  variant.onclick=()=>{pending[0]=choices(count()).find(x=>x!==pending[0]);draw()}
  visit.onclick=()=>{walk=!walk;reset();near=false;draw()}
- panel.onkeydown=e=>{if(e.repeat)e.preventDefault();if(e.key==='Escape'){pending=null;draw()}}
+ panel.onkeydown=e=>{if(e.repeat)e.preventDefault();if(e.key==='Escape'){pending=null;leave()}}
+ window.addEventListener('keydown',e=>{if(focus&&e.key==='Escape'){leave();e.preventDefault()}})
  sync();draw()
- return {get walking(){return walk},tick(third){
+ return {get walking(){return walk&&!focus},tick(third){
+  if(performance.now()-lastFlash>270&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   lastFlash=performance.now();leds.forEach((m,i)=>m.isVisible=(Math.floor(lastFlash/270)+i*3)%7!==0)
+  }
+  if(kit?.switchNode)kit.switchNode.setEnabled(!(focus&&detail));if(focus){inspect();return}
+  keyLight.intensity=0
   if(walk){
    actor.setEnabled(third);contact.isVisible=false
    if(near!==ready()){near=!near;pending=null;draw()}
@@ -142,3 +228,4 @@ export function buildLot({scene,body,actor,cam,contact,rack,four,unit,mat,trim,i
   }
  }}
 }
+

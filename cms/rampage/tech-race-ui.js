@@ -1,11 +1,21 @@
-// GAME-TECH-RACE-003 — Isolated Component-by-Component Assembly Workbench UI & 3D Visual Event Bridge
+// GAME-TECH-RACE-005 — Isolated Component-by-Component Assembly Workbench UI & Measured EIA-310 Kit Bridge
 // Ownership: Antigravity (isolated new module only; zero edits to rampage.js, hero.js, panel.js, saves.js, or rules).
 // Strict Dependency Injection:
 //   - Zero duplicated game rules, economy math, credit balances, thermal/power formulas, or contract logic.
 //   - Renders strictly from injected `engine.getState()` and real engine result events (`engine.subscribe`).
-//   - Uses ONLY verified existing repository GLBs via `assets` registry (no invented Meshy rack or fused model).
+//   - Uses Fable KIT-001 measured 1:1 physical GLBs via cast/kit.js snap anchors with graceful legacy GLB fallback.
 
-export const TECH_RACE_UI_VERSION = 'game-tech-race-003.v1';
+import {
+  EIA_PROFILE,
+  cloneKitPart,
+  setKitCutawayVisible,
+  validateKitNodeMount,
+  mountKitChassisIntoRack,
+  seatKitGpuInChassis,
+  gpuSlotIndexToKitAnchorNumber
+} from './tech-race-kit-bridge.js';
+
+export const TECH_RACE_UI_VERSION = 'game-tech-race-005.v1';
 
 // Verified existing repository GLB registry under cms/cast/ (origin/main 4e16762).
 // Fable or the game host may inject an updated registry via options.assets without changing UI code.
@@ -312,30 +322,64 @@ function defaultSlotPose(stageKind, slot, index, total) {
 // 3D Assembly Viewport Controller (Real Existing GLBs, On-Demand Render, Clean Dispose)
 // =============================================================================
 
-function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUrl, reducedMotion, onPickSlot, onMetrics }) {
+function createAssemblyViewport({ canvas, THREE, gltfLoader, kit = null, assets, assetBaseUrl, reducedMotion, onPickSlot, onMetrics }) {
   if (!canvas || !THREE) {
     return {
       renderAssembly() {},
       triggerEvent() {},
       setCameraPreset() {},
       zoom() {},
-      toggleRackShell() {},
-      getMetrics: () => ({ webgl: false, realGlbCount: 0, loadedUrls: [], failedUrls: [], animating: false, drawCalls: 0 }),
+      toggleRackShell() { return false; },
+      getMetrics: () => ({
+        webgl: false,
+        realGlbCount: 0,
+        occupiedSlots: 0,
+        loadedUrls: [],
+        failedUrls: [],
+        animating: false,
+        drawCalls: 0,
+        triangles: 0,
+        programs: 0,
+        kitActive: false,
+        kitVersion: kit?.KIT_VERSION || null,
+        kitStageLoaded: false,
+        kitMountedCount: 0,
+        fallbackCount: 0,
+        maxSnapErrorM: 0,
+        activeStandard: EIA_PROFILE.standard
+      }),
       dispose() {}
     };
   }
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   } catch {
     return {
       renderAssembly() {},
       triggerEvent() {},
       setCameraPreset() {},
       zoom() {},
-      toggleRackShell() {},
-      getMetrics: () => ({ webgl: false, realGlbCount: 0, loadedUrls: [], failedUrls: [], animating: false, drawCalls: 0 }),
+      toggleRackShell() { return false; },
+      getMetrics: () => ({
+        webgl: false,
+        realGlbCount: 0,
+        occupiedSlots: 0,
+        loadedUrls: [],
+        failedUrls: [],
+        animating: false,
+        drawCalls: 0,
+        triangles: 0,
+        programs: 0,
+        kitActive: false,
+        kitVersion: kit?.KIT_VERSION || null,
+        kitStageLoaded: false,
+        kitMountedCount: 0,
+        fallbackCount: 0,
+        maxSnapErrorM: 0,
+        activeStandard: EIA_PROFILE.standard
+      }),
       dispose() {}
     };
   }
@@ -360,53 +404,59 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
   scene.add(keyLight, rimLight, fillLight, topLight);
 
   const stageGroup = new THREE.Group();
+  const kitStageGroup = new THREE.Group();
   const socketsGroup = new THREE.Group();
   const partsGroup = new THREE.Group();
   const shellGroup = new THREE.Group();
   const fxGroup = new THREE.Group();
-  scene.add(stageGroup, socketsGroup, partsGroup, shellGroup, fxGroup);
+  scene.add(stageGroup, kitStageGroup, socketsGroup, partsGroup, shellGroup, fxGroup);
 
   const protoCache = new Map(); // resolvedUrl -> Promise<THREE.Object3D | null>
   const loadedUrls = new Set();
   const failedUrls = new Set();
-  const mountedParts = new Map(); // slotId -> { group, targetPos, anim, assetKey, url }
-  const socketMeshes = new Map(); // slotId -> { mesh, wire, mat, wireMat, slot }
+  const mountedParts = new Map(); // slotId -> { group, sig, targetPos, anim, assetKey, url, loaded, isKit, usedFallback, snapChecks }
+  const socketMeshes = new Map(); // slotId -> { mesh, wire, mat, wireMat, slot, pose }
   const activePulses = []; // { mesh, mat, start, dur }
 
   let disposed = false;
   let rafId = 0;
   let lastTime = 0;
   let activeStageKind = '';
+  let activeHostStateKey = '';
+  let activeKitHostRoot = null;
+  let activeKitHostKind = ''; // 'chassis' | 'rack' | ''
+  let kitHostPromise = Promise.resolve(null);
+  let kitHostToken = 0;
+  let fallbackHostActive = false;
   let lastAssembly = null;
-  let lastSelectedSlotId = null;
-  let lastSelectedPartKind = null;
   let showRackShell = false;
   let w = 1, h = 1;
 
   // Spherical orbit camera state
-  const camTarget = new THREE.Vector3(0, 0.14, 0);
-  const camGoalTarget = new THREE.Vector3(0, 0.14, 0);
-  const camSph = { yaw: 0.56, pitch: 0.42, radius: 1.05 };
-  const camGoal = { yaw: 0.56, pitch: 0.42, radius: 1.05 };
+  const camTarget = new THREE.Vector3(0, 0.12, 0);
+  const camGoalTarget = new THREE.Vector3(0, 0.12, 0);
+  const camSph = { yaw: 0.62, pitch: 0.44, radius: 1.18 };
+  const camGoal = { yaw: 0.62, pitch: 0.44, radius: 1.18 };
 
+  // Camera presets tuned for true 1:1 physical EIA-310 geometry (438x174x800mm chassis, 600x2000x1200mm rack)
   const PRESETS = {
     chassis_4u: {
-      angle: { yaw: 0.56, pitch: 0.44, radius: 0.96, target: [0, 0.08, 0] },
-      front: { yaw: 0.0, pitch: 0.18, radius: 0.88, target: [0, 0.09, 0] },
-      top: { yaw: 0.0, pitch: 1.34, radius: 0.92, target: [0, 0.05, 0] },
-      rear: { yaw: Math.PI, pitch: 0.25, radius: 0.92, target: [0, 0.09, 0] }
+      angle: { yaw: 0.64, pitch: 0.48, radius: 1.18, target: [0, 0.08, 0] },
+      front: { yaw: 0.0, pitch: 0.22, radius: 1.04, target: [0, 0.09, 0] },
+      top: { yaw: 0.0, pitch: 1.38, radius: 1.12, target: [0, 0.05, 0] },
+      rear: { yaw: Math.PI, pitch: 0.30, radius: 1.10, target: [0, 0.09, -0.05] }
     },
     rack_42u: {
-      angle: { yaw: 0.46, pitch: 0.2, radius: 3.15, target: [0, 1.04, 0] },
-      front: { yaw: 0.0, pitch: 0.05, radius: 2.95, target: [0, 1.04, 0] },
-      top: { yaw: 0.0, pitch: 1.15, radius: 3.3, target: [0, 1.04, 0] },
-      rear: { yaw: Math.PI, pitch: 0.12, radius: 3.05, target: [0, 1.04, 0] }
+      angle: { yaw: 0.52, pitch: 0.20, radius: 3.45, target: [0, 1.00, 0] },
+      front: { yaw: 0.0, pitch: 0.06, radius: 3.15, target: [0, 1.00, 0] },
+      top: { yaw: 0.0, pitch: 1.18, radius: 3.60, target: [0, 1.00, 0] },
+      rear: { yaw: Math.PI, pitch: 0.14, radius: 3.25, target: [0, 1.00, 0] }
     },
     cluster_row: {
-      angle: { yaw: 0.62, pitch: 0.42, radius: 7.4, target: [0.25, 0.88, 0.1] },
-      front: { yaw: 0.0, pitch: 0.2, radius: 6.8, target: [0.25, 0.88, 0.1] },
-      top: { yaw: 0.0, pitch: 1.28, radius: 7.6, target: [0.25, 0.5, 0.1] },
-      rear: { yaw: Math.PI, pitch: 0.26, radius: 7.0, target: [0.25, 0.88, 0.1] }
+      angle: { yaw: 0.62, pitch: 0.40, radius: 6.4, target: [0.0, 0.92, -0.3] },
+      front: { yaw: 0.0, pitch: 0.18, radius: 5.8, target: [0.0, 0.92, -0.3] },
+      top: { yaw: 0.0, pitch: 1.28, radius: 6.8, target: [0.0, 0.5, -0.2] },
+      rear: { yaw: Math.PI, pitch: 0.24, radius: 6.2, target: [0.0, 0.92, -0.3] }
     }
   };
 
@@ -447,10 +497,8 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
     rafId = requestAnimationFrame(tick);
   }
 
-  function loadPrototype(assetKey) {
-    const spec = assets[assetKey];
-    if (!spec || !gltfLoader) return Promise.resolve(null);
-    const url = resolveAssetUrl(spec.glbUrl, assetBaseUrl);
+  function loadRawUrl(url) {
+    if (!url || !gltfLoader) return Promise.resolve(null);
     if (protoCache.has(url)) return protoCache.get(url);
     const p = gltfLoader.loadAsync(url).then(gltf => {
       if (disposed) return null;
@@ -470,44 +518,81 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
     return p;
   }
 
+  // Loads an asset with KIT-001 native preference and graceful fallback to legacy cms/cast/*.glb when a kit GLB fails.
+  function loadAsset(assetKey) {
+    const spec = assets[assetKey];
+    if (!spec || !gltfLoader) return Promise.resolve(null);
+    const primaryUrl = resolveAssetUrl(spec.glbUrl, assetBaseUrl);
+    const fallbackUrl = spec.fallbackGlbUrl ? resolveAssetUrl(spec.fallbackGlbUrl, assetBaseUrl) : '';
+    const wantsKit = Boolean(spec.useNativeKitScale && kit);
+
+    if (spec.useNativeKitScale && !kit && fallbackUrl) {
+      return loadRawUrl(fallbackUrl).then(root => root
+        ? { root, isKit: false, usedFallback: true, url: fallbackUrl, spec }
+        : null);
+    }
+
+    return loadRawUrl(primaryUrl).then(root => {
+      if (root) {
+        if (wantsKit) {
+          try {
+            kit.partOf(root);
+            return { root, isKit: true, usedFallback: false, url: primaryUrl, spec };
+          } catch {
+            // Asset was not a kit GLB; continue to fallback if present or use fitted legacy mode
+          }
+        }
+        return { root, isKit: false, usedFallback: false, url: primaryUrl, spec };
+      }
+      if (fallbackUrl && fallbackUrl !== primaryUrl) {
+        return loadRawUrl(fallbackUrl).then(fbRoot => fbRoot
+          ? { root: fbRoot, isKit: false, usedFallback: true, url: fallbackUrl, spec }
+          : null);
+      }
+      return null;
+    });
+  }
+
+  // Used ONLY for non-kit legacy models (switches, PDUs, CPU, DIMM, SSD, NIC, PSU, cooling, rails)
+  // or legacy fallback GLBs when a kit GLB fails to load. NEVER applied to native 1:1 KIT-001 GLBs!
   function cloneFitted(proto, fitBox, rotY = 0, alignBottom = false) {
     const clone = proto.clone(true);
     clone.rotation.set(0, rotY, 0);
-    clone.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(clone);
+    // Apply rotation BEFORE scaling so fitBox axes always match post-rotation world X/Y/Z bounds
+    const rotWrap = new THREE.Group();
+    rotWrap.add(clone);
+    rotWrap.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(rotWrap);
     const size = new THREE.Vector3();
     box.getSize(size);
     const sx = size.x > 1e-5 ? fitBox[0] / size.x : 1;
     const sy = size.y > 1e-5 ? fitBox[1] / size.y : 1;
     const sz = size.z > 1e-5 ? fitBox[2] / size.z : 1;
-    // Uniform-biased fit keeps authentic industrial proportions while ensuring zero socket overflow
     const uni = Math.min(sx, sy, sz);
     const blend = (a, b) => a * 0.72 + b * 0.28;
-    clone.scale.set(
+    rotWrap.scale.set(
       Math.min(sx, blend(uni, sx)),
       Math.min(sy, blend(uni, sy)),
       Math.min(sz, blend(uni, sz))
     );
-    clone.updateMatrixWorld(true);
-    const b2 = new THREE.Box3().setFromObject(clone);
+    rotWrap.updateMatrixWorld(true);
+    const b2 = new THREE.Box3().setFromObject(rotWrap);
     const c2 = new THREE.Vector3();
     b2.getCenter(c2);
-    clone.position.x -= c2.x;
-    clone.position.z -= c2.z;
+    rotWrap.position.x -= c2.x;
+    rotWrap.position.z -= c2.z;
     if (alignBottom) {
-      // Rest base flush against bottom of socket / floor (y = -fitBox[1]/2)
-      clone.position.y += -fitBox[1] / 2 - b2.min.y;
+      rotWrap.position.y += -fitBox[1] / 2 - b2.min.y;
     } else {
-      clone.position.y -= c2.y;
+      rotWrap.position.y -= c2.y;
     }
     const wrap = new THREE.Group();
-    wrap.add(clone);
+    wrap.add(rotWrap);
     return wrap;
   }
 
-  function buildStageFrame(kind) {
+  function buildStageGridAndFallbackFrame(kind, { showFallbackFrame = true } = {}) {
     clearGroup(stageGroup);
-    clearGroup(shellGroup, true);
     const gridColor1 = 0x164a70;
     const gridColor2 = 0x0b253d;
     const metalMat = new THREE.MeshStandardMaterial({ color: 0x1b3048, metalness: 0.75, roughness: 0.36 });
@@ -518,55 +603,50 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       const grid = new THREE.GridHelper(2.4, 24, gridColor1, gridColor2);
       grid.position.y = -0.002;
       stageGroup.add(grid);
-      // Open precision 4U aluminum server chassis tray (side walls + rear I/O bracket + bottom pan — top 100% open!)
-      const pan = new THREE.Mesh(new THREE.BoxGeometry(0.49, 0.012, 0.66), metalMat);
-      pan.position.set(0, 0.006, 0);
-      const wallL = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.178, 0.66), metalMat);
-      wallL.position.set(-0.245, 0.089, 0);
-      const wallR = wallL.clone();
-      wallR.position.x = 0.245;
-      const wallBack = new THREE.Mesh(new THREE.BoxGeometry(0.49, 0.178, 0.012), metalMat);
-      wallBack.position.set(0, 0.089, -0.33);
-      const frontLip = new THREE.Mesh(new THREE.BoxGeometry(0.51, 0.022, 0.014), railMat);
-      frontLip.position.set(0, 0.016, 0.33);
-      const wire = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.495, 0.18, 0.665)),
-        new THREE.LineBasicMaterial({ color: 0x2ec8f2, transparent: true, opacity: 0.4 })
-      );
-      wire.position.set(0, 0.09, 0);
-      stageGroup.add(pan, wallL, wallR, wallBack, frontLip, wire);
+      if (showFallbackFrame) {
+        // Measured EIA-310 4U outline (438 x 174 x 800 mm) used before chassis is seated or on GLB fallback
+        const [bw, bh, bd] = EIA_PROFILE.chassis.bodyMeters;
+        const pan = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.008, bd), metalMat);
+        pan.position.set(0, 0.004, 0);
+        const wire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(bw + 0.004, bh + 0.004, bd + 0.004)),
+          new THREE.LineBasicMaterial({ color: 0x2ec8f2, transparent: true, opacity: 0.38 })
+        );
+        wire.position.set(0, bh / 2 + 0.002, 0);
+        stageGroup.add(pan, wire);
+      }
     } else if (kind === 'rack_42u') {
       const grid = new THREE.GridHelper(6.0, 24, gridColor1, gridColor2);
       grid.position.y = 0;
       stageGroup.add(grid);
-      const totalH = 0.09 + 42 * U_HEIGHT_M + 0.07;
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.09, 1.06), metalMat);
-      plinth.position.set(0, 0.045, 0);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 1.06), metalMat);
-      cap.position.set(0, totalH - 0.03, 0);
-      stageGroup.add(plinth, cap);
-      // Four EIA-310 steel corner posts + mounting rails
-      const postGeo = new THREE.BoxGeometry(0.036, totalH, 0.036);
-      for (const sx of [-0.275, 0.275]) {
-        for (const sz of [-0.47, 0.47]) {
-          const post = new THREE.Mesh(postGeo, sx < 0 ? railMat : metalMat);
-          post.position.set(sx, totalH / 2, sz);
-          stageGroup.add(post);
+      if (showFallbackFrame) {
+        const [rw, rh, rd] = EIA_PROFILE.rack.outerMeters; // exact 0.600 x 2.000 x 1.200 m
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.066, rd), metalMat);
+        plinth.position.set(0, 0.033, 0);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.060, rd), metalMat);
+        cap.position.set(0, rh - 0.030, 0);
+        stageGroup.add(plinth, cap);
+        const postGeo = new THREE.BoxGeometry(0.034, rh, 0.034);
+        for (const sx of [-rw / 2 + 0.02, rw / 2 - 0.02]) {
+          for (const sz of [-rd / 2 + 0.02, rd / 2 - 0.02]) {
+            const post = new THREE.Mesh(postGeo, sx < 0 ? railMat : metalMat);
+            post.position.set(sx, rh / 2, sz);
+            stageGroup.add(post);
+          }
         }
+        const frameWire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(rw, rh, rd)),
+          new THREE.LineBasicMaterial({ color: 0x25b7e0, transparent: true, opacity: 0.32 })
+        );
+        frameWire.position.set(0, rh / 2, 0);
+        stageGroup.add(frameWire);
       }
-      const frameWire = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.61, totalH, 1.04)),
-        new THREE.LineBasicMaterial({ color: 0x25b7e0, transparent: true, opacity: 0.35 })
-      );
-      frameWire.position.set(0, totalH / 2, 0);
-      stageGroup.add(frameWire);
     } else {
       const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), floorMat);
       floor.rotation.x = -Math.PI / 2;
       floor.position.y = -0.004;
       const grid = new THREE.GridHelper(12, 24, gridColor1, gridColor2);
       stageGroup.add(floor, grid);
-      // Overhead cold-aisle busway guide rails
       const busMat = new THREE.MeshStandardMaterial({ color: 0x22a6d4, emissive: 0x09354a, metalness: 0.7, roughness: 0.35 });
       for (const z of [-1.0, 1.0]) {
         const rail = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.06, 0.09), busMat);
@@ -576,14 +656,30 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
     }
   }
 
-  function updateRackShell() {
+  function updateCutawayShell() {
+    // 1. If a real Fable KIT-001 host is active, toggle its native part_sides (rack) or part_cover (chassis)!
+    if (activeKitHostRoot && activeKitHostKind === 'rack') {
+      setKitCutawayVisible(activeKitHostRoot, EIA_PROFILE.rack.cutawayPart, showRackShell);
+      clearGroup(shellGroup, true);
+      invalidate();
+      emitMetrics();
+      return;
+    }
+    if (activeKitHostRoot && activeKitHostKind === 'chassis') {
+      setKitCutawayVisible(activeKitHostRoot, EIA_PROFILE.chassis.cutawayPart, showRackShell);
+      clearGroup(shellGroup, true);
+      invalidate();
+      emitMetrics();
+      return;
+    }
+
+    // 2. Fallback path (when kit-rack-eia.glb failed or kit.js is absent): translucent legacy rack shell
     clearGroup(shellGroup, true);
     if (activeStageKind !== 'rack_42u' || !showRackShell) return;
-    loadPrototype('rack').then(proto => {
-      if (disposed || activeStageKind !== 'rack_42u' || !showRackShell || !proto) return;
+    loadAsset('rack').then(res => {
+      if (disposed || activeStageKind !== 'rack_42u' || !showRackShell || !res || activeKitHostRoot) return;
       clearGroup(shellGroup, true);
-      const spec = assets.rack;
-      const fitted = cloneFitted(proto, spec.fitBox, spec.rotY || 0);
+      const fitted = cloneFitted(res.root, EIA_PROFILE.rack.outerMeters, res.spec?.rotY || 0);
       fitted.traverse(n => {
         if (n.isMesh && n.material) {
           const mat = n.material.clone();
@@ -593,11 +689,94 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
           n.material = mat;
         }
       });
-      fitted.position.set(0, 1.01, 0);
+      fitted.position.set(0, 1.0, 0);
       shellGroup.add(fitted);
       invalidate();
       emitMetrics();
     });
+  }
+
+  function setupStageHost(assembly) {
+    const kind = assembly.kind;
+    const hasChassis = kind === 'chassis_4u' ? assembly.hasChassis !== false : false;
+    const hasFrame = kind === 'rack_42u' ? assembly.hasFrame !== false : false;
+    const nextHostKey = `${kind}:${hasChassis ? 1 : 0}:${hasFrame ? 1 : 0}`;
+    if (nextHostKey === activeHostStateKey) return;
+
+    const stageChanged = kind !== activeStageKind;
+    activeStageKind = kind;
+    activeHostStateKey = nextHostKey;
+    kitHostToken++;
+    const myToken = kitHostToken;
+
+    // Clear all mounted parts and prior host cleanly so zero stale occupancy ever remains
+    for (const rec of mountedParts.values()) {
+      rec.group.removeFromParent();
+      disposeTree(rec.group, true);
+    }
+    mountedParts.clear();
+    clearGroup(partsGroup, true);
+    clearGroup(kitStageGroup, true);
+    clearGroup(shellGroup, true);
+    activeKitHostRoot = null;
+    activeKitHostKind = '';
+    fallbackHostActive = false;
+
+    buildStageGridAndFallbackFrame(kind, { showFallbackFrame: true });
+    if (stageChanged) setCameraPreset('angle', true);
+
+    if (kind === 'chassis_4u' && hasChassis) {
+      kitHostPromise = loadAsset('ai_server').then(res => {
+        if (disposed || myToken !== kitHostToken) return null;
+        if (res && res.isKit && kit) {
+          const chassisRoot = cloneKitPart(kit, res.root);
+          const [ox, oy, oz] = EIA_PROFILE.chassis.benchStageOffsetM;
+          chassisRoot.position.set(ox, oy, oz);
+          chassisRoot.updateMatrixWorld(true);
+          setKitCutawayVisible(chassisRoot, EIA_PROFILE.chassis.cutawayPart, showRackShell);
+          clearGroup(kitStageGroup, true);
+          kitStageGroup.add(chassisRoot);
+          activeKitHostRoot = chassisRoot;
+          activeKitHostKind = 'chassis';
+          fallbackHostActive = false;
+          // Hide procedural fallback box now that real 1:1 kit-chassis-4u-eia.glb is on stage
+          buildStageGridAndFallbackFrame('chassis_4u', { showFallbackFrame: false });
+          invalidate();
+          emitMetrics();
+          return chassisRoot;
+        }
+        fallbackHostActive = true;
+        emitMetrics();
+        return null;
+      });
+    } else if (kind === 'rack_42u' && hasFrame) {
+      kitHostPromise = loadAsset('rack').then(res => {
+        if (disposed || myToken !== kitHostToken) return null;
+        if (res && res.isKit && kit) {
+          const rackRoot = cloneKitPart(kit, res.root);
+          rackRoot.position.set(0, 0, 0);
+          rackRoot.updateMatrixWorld(true);
+          setKitCutawayVisible(rackRoot, EIA_PROFILE.rack.cutawayPart, showRackShell);
+          clearGroup(kitStageGroup, true);
+          kitStageGroup.add(rackRoot);
+          activeKitHostRoot = rackRoot;
+          activeKitHostKind = 'rack';
+          fallbackHostActive = false;
+          // Hide procedural fallback posts now that real 1:1 kit-rack-eia.glb is on stage
+          buildStageGridAndFallbackFrame('rack_42u', { showFallbackFrame: false });
+          invalidate();
+          emitMetrics();
+          return rackRoot;
+        }
+        fallbackHostActive = true;
+        updateCutawayShell();
+        emitMetrics();
+        return null;
+      });
+    } else {
+      kitHostPromise = Promise.resolve(null);
+      updateCutawayShell();
+    }
   }
 
   function spawnPulse(pos, colorHex) {
@@ -629,18 +808,25 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
     if (typeof onMetrics === 'function') onMetrics(getMetrics());
   }
 
+  function slotSignature(assembly, slot) {
+    const p = slot.installedPart;
+    if (!p) return '';
+    if (assembly.kind === 'rack_42u' && slot.slotKind === 'server') {
+      return `${p.assetKey}:${p.partId}:u${slot.u}:g${(p.installedGpuAnchors || []).join(',')}`;
+    }
+    if (assembly.kind === 'cluster_row' && slot.slotKind === 'commissioned_rack') {
+      const sSig = (p.mountedServers || []).map(s => `${s.u}[${(s.gpuAnchors || []).join('.')}]`).join('|');
+      const lSig = (p.mountedLegacy || []).map(l => `${l.u}:${l.assetKey}`).join('|');
+      return `${p.assetKey}:${p.partId}:${sSig}:${lSig}`;
+    }
+    return `${p.assetKey}:${p.uid || p.partId}:${slot.kitGpuAnchorNumber ?? ''}`;
+  }
+
   function renderAssembly(assembly, { selectedSlotId = null, selectedPartKind = null, animateSlotId = null } = {}) {
     lastAssembly = assembly;
-    lastSelectedSlotId = selectedSlotId;
-    lastSelectedPartKind = selectedPartKind;
     if (!assembly) return;
 
-    if (assembly.kind !== activeStageKind) {
-      activeStageKind = assembly.kind;
-      buildStageFrame(activeStageKind);
-      updateRackShell();
-      setCameraPreset('angle', true);
-    }
+    setupStageHost(assembly);
 
     clearGroup(socketsGroup);
     socketMeshes.clear();
@@ -655,13 +841,13 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       const isSelected = slot.slotId === selectedSlotId;
       const isCompat = !slot.occupied && selectedPartKind && slot.slotKind === selectedPartKind;
 
-      // Translucent socket indicator (hidden/faint when occupied unless selected)
+      // Translucent socket indicator aligned directly to measured kit anchor / interior box
       const geo = new THREE.BoxGeometry(boxDims[0], boxDims[1], boxDims[2]);
       const color = isSelected ? 0xffd166 : isCompat ? 0x58ffd0 : slot.occupied ? 0x1e6f99 : 0x1c7ea8;
       const mat = new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        opacity: isSelected ? 0.24 : isCompat ? 0.18 : slot.occupied ? 0.0 : 0.09,
+        opacity: isSelected ? 0.24 : isCompat ? 0.18 : slot.occupied ? 0.0 : 0.08,
         depthWrite: false
       });
       const mesh = new THREE.Mesh(geo, mat);
@@ -671,7 +857,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       const wireMat = new THREE.LineBasicMaterial({
         color: isSelected ? 0xffe082 : isCompat ? 0x6bffd8 : 0x2ea5d4,
         transparent: true,
-        opacity: isSelected ? 0.95 : isCompat ? 0.72 : slot.occupied ? 0.18 : 0.42
+        opacity: isSelected ? 0.95 : isCompat ? 0.72 : slot.occupied ? 0.10 : 0.36
       });
       const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireMat);
       wire.position.copy(mesh.position);
@@ -681,51 +867,243 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       if (slot.occupied && slot.installedPart) {
         wantedSlotIds.add(slot.slotId);
         const assetKey = slot.installedPart.assetKey;
+        const sig = slotSignature(assembly, slot);
         const existing = mountedParts.get(slot.slotId);
-        if (!existing || existing.assetKey !== assetKey) {
+
+        if (!existing || existing.sig !== sig) {
           if (existing) {
-            partsGroup.remove(existing.group);
+            existing.group.removeFromParent();
             disposeTree(existing.group, true);
             mountedParts.delete(slot.slotId);
           }
+
           const holder = new THREE.Group();
-          const dropOffset = animateSlotId === slot.slotId && !reducedMotion()
-            ? (assembly.kind === 'rack_42u' ? [0, 0, 0.55] : [0, 0.35, 0])
+          const shouldAnimate = animateSlotId === slot.slotId && !reducedMotion();
+          const rec = {
+            group: holder,
+            sig,
+            assetKey,
+            url: resolveAssetUrl(spec?.glbUrl || '', assetBaseUrl),
+            targetPos: [...pose.pos],
+            anim: null,
+            loaded: false,
+            isKit: false,
+            usedFallback: false,
+            snapChecks: []
+          };
+          mountedParts.set(slot.slotId, rec);
+
+          // Case A: 4U Bench GPU -> snap real 1:1 kit-gpu-fhfl.glb onto kit-chassis-4u-eia.glb snap_gpu{k}
+          if (assembly.kind === 'chassis_4u' && slot.slotKind === 'gpu') {
+            Promise.all([kitHostPromise, loadAsset('gpu')]).then(([hostChassis, gpuRes]) => {
+              if (disposed || mountedParts.get(slot.slotId) !== rec || !gpuRes) return;
+              rec.url = gpuRes.url;
+              rec.usedFallback = gpuRes.usedFallback;
+
+              if (hostChassis && gpuRes.isKit && kit) {
+                const anchorNum = slot.kitGpuAnchorNumber ?? gpuSlotIndexToKitAnchorNumber(slot.slotIndex ?? idx, 4) ?? 1;
+                const gpuNode = cloneKitPart(kit, gpuRes.root);
+                seatKitGpuInChassis(THREE, kit, hostChassis, gpuNode, anchorNum);
+                const settled = gpuNode.position.toArray();
+                rec.group = gpuNode;
+                rec.targetPos = settled;
+                rec.isKit = true;
+                rec.loaded = true;
+                const parentAnchor = kit.anchors(hostChassis)[`gpu${anchorNum}`];
+                if (parentAnchor) rec.snapChecks.push({ parentAnchor, childNode: gpuNode });
+                if (shouldAnimate) {
+                  const from = [settled[0], settled[1] + 0.16, settled[2]];
+                  gpuNode.position.set(from[0], from[1], from[2]);
+                  rec.anim = { start: performance.now(), dur: 420, from };
+                }
+                invalidate();
+                emitMetrics();
+                return;
+              }
+
+              // Graceful legacy fallback when kit-gpu-fhfl.glb or kit-chassis-4u-eia.glb failed
+              const fitted = cloneFitted(gpuRes.root, boxDims, gpuRes.spec?.fallbackRotY ?? Math.PI / 2, false);
+              holder.add(fitted);
+              holder.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
+              partsGroup.add(holder);
+              rec.usedFallback = true;
+              rec.loaded = true;
+              if (shouldAnimate) {
+                const from = [pose.pos[0], pose.pos[1] + 0.25, pose.pos[2]];
+                holder.position.set(from[0], from[1], from[2]);
+                rec.anim = { start: performance.now(), dur: 420, from };
+              }
+              invalidate();
+              emitMetrics();
+            });
+            return;
+          }
+
+          // Case B: 42U EIA Rack 4U Server -> snap real 1:1 kit-chassis-4u-eia.glb onto kit-rack-eia.glb snap_u{u} + seat its GPUs!
+          if (assembly.kind === 'rack_42u' && slot.slotKind === 'server') {
+            const gpuAnchors = Array.isArray(slot.installedPart.installedGpuAnchors)
+              ? slot.installedPart.installedGpuAnchors
+              : [];
+            const gpuPromise = gpuAnchors.length ? loadAsset('gpu') : Promise.resolve(null);
+            Promise.all([kitHostPromise, loadAsset('ai_server'), gpuPromise]).then(([hostRack, chRes, gpuRes]) => {
+              if (disposed || mountedParts.get(slot.slotId) !== rec || !chRes) return;
+              rec.url = chRes.url;
+              rec.usedFallback = chRes.usedFallback;
+
+              if (hostRack && chRes.isKit && kit) {
+                const chNode = cloneKitPart(kit, chRes.root);
+                const check = validateKitNodeMount(kit, hostRack, chNode, slot.u);
+                if (check.ok) {
+                  mountKitChassisIntoRack(THREE, kit, hostRack, chNode, slot.u);
+                  const settled = chNode.position.toArray();
+                  rec.group = chNode;
+                  rec.targetPos = settled;
+                  rec.isKit = true;
+                  rec.loaded = true;
+                  const unitKey = `u${String(slot.u).padStart(2, '0')}`;
+                  const parentAnchor = kit.anchors(hostRack)[unitKey];
+                  if (parentAnchor) rec.snapChecks.push({ parentAnchor, childNode: chNode });
+
+                  // Seat engine-authoritative GPUs inside this mounted chassis via kit.seat()
+                  if (gpuRes && gpuRes.isKit) {
+                    for (const anchorNum of gpuAnchors) {
+                      const gpuNode = cloneKitPart(kit, gpuRes.root);
+                      seatKitGpuInChassis(THREE, kit, chNode, gpuNode, anchorNum);
+                      const ga = kit.anchors(chNode)[`gpu${anchorNum}`];
+                      if (ga) rec.snapChecks.push({ parentAnchor: ga, childNode: gpuNode });
+                    }
+                  }
+                  if (shouldAnimate) {
+                    const from = [settled[0], settled[1], settled[2] + 0.52];
+                    chNode.position.set(from[0], from[1], from[2]);
+                    rec.anim = { start: performance.now(), dur: 460, from };
+                  }
+                  invalidate();
+                  emitMetrics();
+                  return;
+                }
+              }
+
+              // Graceful legacy fallback when kit-rack-eia.glb or kit-chassis-4u-eia.glb failed
+              const fitted = cloneFitted(chRes.root, boxDims, chRes.spec?.rotY || 0, false);
+              holder.add(fitted);
+              holder.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
+              partsGroup.add(holder);
+              rec.usedFallback = true;
+              rec.loaded = true;
+              if (shouldAnimate) {
+                const from = [pose.pos[0], pose.pos[1], pose.pos[2] + 0.52];
+                holder.position.set(from[0], from[1], from[2]);
+                rec.anim = { start: performance.now(), dur: 460, from };
+              }
+              invalidate();
+              emitMetrics();
+            });
+            return;
+          }
+
+          // Case C: Cluster Row Commissioned 42U Rack -> real 1:1 kit-rack-eia.glb + mounted servers & legacy gear
+          if (assembly.kind === 'cluster_row' && slot.slotKind === 'commissioned_rack') {
+            const mountedServers = slot.installedPart.mountedServers || [];
+            const mountedLegacy = slot.installedPart.mountedLegacy || [];
+            Promise.all([
+              loadAsset('site_rack'),
+              mountedServers.length ? loadAsset('ai_server') : Promise.resolve(null),
+              mountedServers.some(s => (s.gpuAnchors || []).length) ? loadAsset('gpu') : Promise.resolve(null)
+            ]).then(([rackRes, chRes, gpuRes]) => {
+              if (disposed || mountedParts.get(slot.slotId) !== rec || !rackRes) return;
+              rec.url = rackRes.url;
+              rec.usedFallback = rackRes.usedFallback;
+
+              if (rackRes.isKit && kit) {
+                const rackNode = cloneKitPart(kit, rackRes.root);
+                rackNode.position.set(pose.pos[0], 0, pose.pos[2]);
+                partsGroup.add(rackNode);
+                rec.group = rackNode;
+                rec.targetPos = [pose.pos[0], 0, pose.pos[2]];
+                rec.isKit = true;
+                rec.loaded = true;
+                if (chRes && chRes.isKit) {
+                  for (const ms of mountedServers) {
+                    const chNode = cloneKitPart(kit, chRes.root);
+                    if (validateKitNodeMount(kit, rackNode, chNode, ms.u).ok) {
+                      mountKitChassisIntoRack(THREE, kit, rackNode, chNode, ms.u);
+                      if (gpuRes && gpuRes.isKit) {
+                        for (const gk of ms.gpuAnchors || []) {
+                          seatKitGpuInChassis(THREE, kit, chNode, cloneKitPart(kit, gpuRes.root), gk);
+                        }
+                      }
+                    }
+                  }
+                }
+                for (const leg of mountedLegacy) {
+                  loadAsset(leg.assetKey).then(lRes => {
+                    if (disposed || mountedParts.get(slot.slotId) !== rec || !lRes) return;
+                    const fitted = cloneFitted(lRes.root, leg.pose.fitBox, lRes.spec?.rotY || 0, false);
+                    fitted.position.set(leg.pose.position3d[0], leg.pose.position3d[1], leg.pose.position3d[2]);
+                    rackNode.add(fitted);
+                    invalidate();
+                  });
+                }
+                if (shouldAnimate) {
+                  const from = [pose.pos[0], 0.35, pose.pos[2]];
+                  rackNode.position.set(from[0], from[1], from[2]);
+                  rec.anim = { start: performance.now(), dur: 460, from };
+                }
+                invalidate();
+                emitMetrics();
+                return;
+              }
+
+              // Fallback to legacy rack.glb
+              const fitted = cloneFitted(rackRes.root, boxDims, rackRes.spec?.rotY || 0, true);
+              holder.add(fitted);
+              holder.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
+              partsGroup.add(holder);
+              rec.usedFallback = true;
+              rec.loaded = true;
+              invalidate();
+              emitMetrics();
+            });
+            return;
+          }
+
+          // Case D: Existing verified legacy component models where kit geometry is absent (CPU, DIMM, SSD, NIC, PSU, cooling, rails, switch, PDU)
+          const dropOffset = shouldAnimate
+            ? (assembly.kind === 'rack_42u' ? [0, 0, 0.50] : [0, 0.28, 0])
             : [0, 0, 0];
           holder.position.set(pose.pos[0] + dropOffset[0], pose.pos[1] + dropOffset[1], pose.pos[2] + dropOffset[2]);
           partsGroup.add(holder);
-          const rec = {
-            group: holder,
-            assetKey,
-            url: resolveAssetUrl(spec?.glbUrl || '', assetBaseUrl),
-            targetPos: pose.pos,
-            anim: animateSlotId === slot.slotId && !reducedMotion()
-              ? { start: performance.now(), dur: 460, from: [pose.pos[0] + dropOffset[0], pose.pos[1] + dropOffset[1], pose.pos[2] + dropOffset[2]] }
-              : null,
-            loaded: false
-          };
-          mountedParts.set(slot.slotId, rec);
-          loadPrototype(assetKey).then(proto => {
+          if (shouldAnimate) {
+            rec.anim = { start: performance.now(), dur: 440, from: holder.position.toArray() };
+          }
+          loadAsset(assetKey).then(res => {
             if (disposed || mountedParts.get(slot.slotId) !== rec) return;
-            if (proto) {
-              const fitted = cloneFitted(proto, boxDims, pose.rot?.[1] || spec?.rotY || 0, Boolean(pose.alignBottom));
+            if (res && res.root) {
+              const fitted = cloneFitted(res.root, boxDims, pose.rot?.[1] || res.spec?.rotY || 0, Boolean(pose.alignBottom));
               holder.add(fitted);
+              rec.url = res.url;
+              rec.usedFallback = res.usedFallback;
               rec.loaded = true;
               invalidate();
               emitMetrics();
             }
           });
         } else if (animateSlotId === slot.slotId && !reducedMotion()) {
-          const offset = assembly.kind === 'rack_42u' ? [0, 0, 0.45] : [0, 0.28, 0];
-          existing.anim = { start: performance.now(), dur: 420, from: [pose.pos[0] + offset[0], pose.pos[1] + offset[1], pose.pos[2] + offset[2]] };
+          const offset = assembly.kind === 'rack_42u' ? [0, 0, 0.45] : [0, 0.22, 0];
+          existing.anim = {
+            start: performance.now(),
+            dur: 420,
+            from: [existing.targetPos[0] + offset[0], existing.targetPos[1] + offset[1], existing.targetPos[2] + offset[2]]
+          };
         }
       }
     });
 
-    // Remove parts from slots no longer occupied
+    // Remove parts from slots no longer occupied in engine state (zero stale occupancy!)
     for (const [slotId, rec] of [...mountedParts.entries()]) {
       if (!wantedSlotIds.has(slotId)) {
-        partsGroup.remove(rec.group);
+        rec.group.removeFromParent();
         disposeTree(rec.group, true);
         mountedParts.delete(slotId);
       }
@@ -782,7 +1160,7 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       camTarget.copy(camGoalTarget);
     }
 
-    // Step component placement animations
+    // Step component placement animations (settles to exact snapped targetPos on completion)
     for (const rec of mountedParts.values()) {
       if (rec.anim) {
         const t = clamp((now - rec.anim.start) / rec.anim.dur, 0, 1);
@@ -792,8 +1170,12 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
           rec.anim.from[1] + (rec.targetPos[1] - rec.anim.from[1]) * ease,
           rec.anim.from[2] + (rec.targetPos[2] - rec.anim.from[2]) * ease
         );
-        if (t >= 1) rec.anim = null;
-        else active = true;
+        if (t >= 1) {
+          rec.group.position.set(rec.targetPos[0], rec.targetPos[1], rec.targetPos[2]);
+          rec.anim = null;
+        } else {
+          active = true;
+        }
       }
     }
 
@@ -894,12 +1276,39 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
   ro?.observe(canvas);
   size();
 
+  const tmpV1 = new THREE.Vector3();
+  const tmpV2 = new THREE.Vector3();
+  const tmpBox = new THREE.Box3();
+
   function getMetrics() {
     let realGlbCount = 0;
+    let kitMountedCount = 0;
+    let fallbackCount = fallbackHostActive ? 1 : 0;
     let animating = activePulses.length > 0;
+    let maxSnapErrorM = 0;
+    let maxMountedHalfWidthM = 0;
+    if (activeKitHostRoot || mountedParts.size) scene.updateMatrixWorld(true);
     for (const rec of mountedParts.values()) {
-      if (rec.loaded) realGlbCount++;
-      if (rec.anim) animating = true;
+      if (rec.loaded) {
+        realGlbCount++;
+        tmpBox.setFromObject(rec.group);
+        if (!tmpBox.isEmpty()) {
+          maxMountedHalfWidthM = Math.max(maxMountedHalfWidthM, Math.abs(tmpBox.min.x), Math.abs(tmpBox.max.x));
+        }
+      }
+      if (rec.isKit) kitMountedCount++;
+      if (rec.usedFallback) fallbackCount++;
+      if (rec.anim) {
+        animating = true;
+      } else if (kit && rec.snapChecks && rec.snapChecks.length) {
+        for (const sc of rec.snapChecks) {
+          const ma = kit.anchors(sc.childNode)?.mount;
+          if (ma && sc.parentAnchor) {
+            const err = ma.getWorldPosition(tmpV1).distanceTo(sc.parentAnchor.getWorldPosition(tmpV2));
+            if (err > maxSnapErrorM) maxSnapErrorM = err;
+          }
+        }
+      }
     }
     return {
       webgl: true,
@@ -909,7 +1318,18 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       failedUrls: [...failedUrls],
       animating,
       drawCalls: renderer.info?.render?.calls ?? 0,
-      rackShellVisible: showRackShell
+      triangles: renderer.info?.render?.triangles ?? 0,
+      programs: renderer.info?.programs?.length ?? 0,
+      rackShellVisible: showRackShell,
+      kitActive: Boolean(kit && (activeKitHostRoot || kitMountedCount > 0)),
+      kitVersion: kit?.KIT_VERSION || null,
+      kitStageLoaded: Boolean(activeKitHostRoot),
+      kitStageKind: activeKitHostKind,
+      kitMountedCount,
+      fallbackCount,
+      maxSnapErrorM: Number(maxSnapErrorM.toExponential(3)),
+      maxMountedHalfWidthM: Number(maxMountedHalfWidthM.toFixed(4)),
+      activeStandard: lastAssembly?.standard || EIA_PROFILE.standard
     };
   }
 
@@ -923,13 +1343,14 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
     },
     toggleRackShell() {
       showRackShell = !showRackShell;
-      updateRackShell();
+      updateCutawayShell();
       return showRackShell;
     },
     getMetrics,
     dispose() {
       if (disposed) return;
       disposed = true;
+      kitHostToken++;
       cancelAnimationFrame(rafId);
       ro?.disconnect();
       canvas.removeEventListener('pointerdown', onPointerDown);
@@ -937,7 +1358,13 @@ function createAssemblyViewport({ canvas, THREE, gltfLoader, assets, assetBaseUr
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
       canvas.removeEventListener('wheel', onWheel);
+      for (const rec of mountedParts.values()) {
+        rec.group.removeFromParent();
+        disposeTree(rec.group, true);
+      }
+      mountedParts.clear();
       clearGroup(stageGroup);
+      clearGroup(kitStageGroup, true);
       clearGroup(socketsGroup);
       clearGroup(partsGroup, true);
       clearGroup(shellGroup, true);
@@ -1042,6 +1469,24 @@ export function mount(container, options = {}) {
   // Center Column: 3D Assembly Stage
   const assemblyTitle = el('h2', { class: 'trw-stage-title', id: 'trw-assembly-title' }, '—');
   const glbBadge = el('span', { class: 'trw-pill trw-pill-glb', id: 'trw-glb-badge' }, '0 Real GLBs');
+  let cutawayOn = false;
+  function syncCutawayButton(assembly) {
+    if (!assembly) {
+      shellToggleBtn.hidden = true;
+      return;
+    }
+    if (assembly.kind === 'rack_42u') {
+      shellToggleBtn.hidden = false;
+      shellToggleBtn.setAttribute('aria-pressed', String(cutawayOn));
+      shellToggleBtn.textContent = cutawayOn ? 'Shell: On' : 'Shell: Off';
+    } else if (assembly.kind === 'chassis_4u' && assembly.hasChassis !== false) {
+      shellToggleBtn.hidden = false;
+      shellToggleBtn.setAttribute('aria-pressed', String(cutawayOn));
+      shellToggleBtn.textContent = cutawayOn ? 'Cover: On' : 'Cover: Off';
+    } else {
+      shellToggleBtn.hidden = true;
+    }
+  }
   const shellToggleBtn = el('button', {
     type: 'button',
     class: 'trw-btn trw-btn-chip',
@@ -1049,9 +1494,8 @@ export function mount(container, options = {}) {
     'aria-pressed': 'false',
     hidden: true,
     onClick: () => {
-      const on = viewport.toggleRackShell();
-      shellToggleBtn.setAttribute('aria-pressed', String(on));
-      shellToggleBtn.textContent = on ? 'Shell: On' : 'Shell: Off';
+      cutawayOn = viewport.toggleRackShell();
+      syncCutawayButton(getActiveAssembly());
     }
   }, 'Shell: Off');
 
@@ -1116,11 +1560,12 @@ export function mount(container, options = {}) {
   root.append(fixtureBanner, header, grid);
   container.replaceChildren(root);
 
-  // Initialize 3D Viewport (strictly injected THREE + GLTFLoader, zero hidden global coupling)
+  // Initialize 3D Viewport (strictly injected THREE + GLTFLoader + optional Fable cast/kit.js, zero hidden global coupling)
   const viewport = createAssemblyViewport({
     canvas,
     THREE: options.three || null,
     gltfLoader: options.gltfLoader || null,
+    kit: options.kit || null,
     assets,
     assetBaseUrl,
     reducedMotion,
@@ -1130,9 +1575,16 @@ export function mount(container, options = {}) {
       renderAll();
     },
     onMetrics(m) {
-      glbBadge.textContent = m.webgl
-        ? `${m.realGlbCount}/${m.occupiedSlots} Real GLBs`
-        : '2D Slot Mode (No WebGL)';
+      if (!m.webgl) {
+        glbBadge.textContent = '2D Slot Mode (No WebGL)';
+      } else if (m.kitActive) {
+        const fb = m.fallbackCount > 0 ? ` · ${m.fallbackCount} Fallback` : '';
+        glbBadge.textContent = `${m.realGlbCount}/${m.occupiedSlots} Real GLBs · EIA Kit${fb}`;
+      } else if (m.fallbackCount > 0) {
+        glbBadge.textContent = `${m.realGlbCount}/${m.occupiedSlots} Real GLBs · Fallback`;
+      } else {
+        glbBadge.textContent = `${m.realGlbCount}/${m.occupiedSlots} Real GLBs`;
+      }
     }
   });
 
@@ -1431,7 +1883,7 @@ export function mount(container, options = {}) {
     }
 
     assemblyTitle.textContent = assembly.name || STAGE_META[assembly.kind]?.label || assembly.id;
-    shellToggleBtn.hidden = assembly.kind !== 'rack_42u';
+    syncCutawayButton(assembly);
 
     const slots = assembly.slots || [];
     if (!selectedSlotId || !slots.some(s => s.slotId === selectedSlotId)) {

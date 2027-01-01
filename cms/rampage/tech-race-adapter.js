@@ -46,7 +46,23 @@ import {
   validateAssetRegistry
 } from './tech-race-ui.js';
 
-export const TECH_RACE_ADAPTER_VERSION = 'game-tech-race-004.v2';
+import {
+  KIT_BRIDGE_VERSION,
+  KIT_EXPECTED_VERSION,
+  KIT_PROFILES,
+  EIA_PROFILE,
+  ORV3_PROFILE,
+  getKitProfile,
+  loadKitModule,
+  gpuSlotIndexToKitAnchorNumber,
+  checkProfileMountCompatibility,
+  computeEiaRackBayPose,
+  computeEiaChassisBenchSlotPose,
+  validateEiaRackPlacements,
+  validateEiaChassisInterior
+} from './tech-race-kit-bridge.js';
+
+export const TECH_RACE_ADAPTER_VERSION = 'game-tech-race-005.v1';
 
 // Upstream reset/nullable-site load->write gate resolved & verified via verbatim GAME-TECH-RACE-001F adapter v4.
 export const UPSTREAM_RESET_STATUS = Object.freeze({
@@ -56,56 +72,125 @@ export const UPSTREAM_RESET_STATUS = Object.freeze({
   zipSha256: '6831862933545539916a13dec7818006d09013a4b26cbf486bf1e7d459f0f992'
 });
 
-export const EIA310_U_HEIGHT_M = 0.04445;
+export const EIA310_U_HEIGHT_M = EIA_PROFILE.rack.uPitchM; // 0.04445 m
 
-// Measured existing repository GLB envelope for cms/cast/rack.glb (raw: 0.7709 x 2.000 x 0.807 m, bottom y=0).
-// EIA-310 42U interior spans 42 * 0.04445 = 1.8669m inside the 2.02m cabinet (plinth 0.0765m, header 0.0766m).
+// Measured Fable KIT-001 EIA-310 rack envelope (cms/cast/kit-rack-eia.glb: 600 x 1200 x 2000 mm, bottom y=0).
+// 42U interior spans 42 * 44.45mm = 1.8669m starting at first_unit_z = 0.06655m (top 1.93345m <= 2.000m),
+// front rail face at z = +0.500m, rear rail face at z = -0.2366m, opening = 450.85mm.
 export const VALIDATED_RACK_ENVELOPE = Object.freeze({
   assetKey: 'rack',
   assetId: 'asset_rack_42u_existing',
-  source: 'cms/cast/rack.glb',
-  rawBoundsMeters: Object.freeze({ w: 0.7709, h: 2.0, d: 0.807, minY: 0.0, maxY: 2.0 }),
-  fitBox: Object.freeze([0.62, 2.02, 0.92]),
-  uTotal: 42,
-  uPitchM: EIA310_U_HEIGHT_M,
-  plinthTopY: 0.0765,
-  headerBottomY: Number((0.0765 + 42 * EIA310_U_HEIGHT_M).toFixed(4)), // 1.9434 <= 2.02
-  frontBezelZ: 0.44,
-  innerWidthM: 0.50, // 19-inch rail opening (0.4826m) within 0.62m frame
-  innerDepthM: 0.86
+  standard: EIA_PROFILE.standard,
+  kitVersion: KIT_EXPECTED_VERSION,
+  kitPartKey: EIA_PROFILE.rack.partKey,
+  source: EIA_PROFILE.rack.source,
+  legacyFallbackSource: 'cms/cast/rack.glb',
+  rawBoundsMeters: Object.freeze({ w: 0.600, h: 2.000, d: 1.200, minY: 0.0, maxY: 2.000 }),
+  fitBox: EIA_PROFILE.rack.outerMeters, // exact [0.600, 2.000, 1.200] (NOT legacy 0.92m)
+  uTotal: EIA_PROFILE.rack.units, // 42
+  uPitchM: EIA_PROFILE.rack.uPitchM, // 0.04445
+  plinthTopY: EIA_PROFILE.rack.firstUnitYM, // 0.06655
+  headerBottomY: EIA_PROFILE.rack.topUnitYM, // 1.93345
+  frontBezelZ: EIA_PROFILE.rack.frontRailZM, // +0.500
+  frontRailZM: EIA_PROFILE.rack.frontRailZM, // +0.500
+  rearRailZM: EIA_PROFILE.rack.rearRailZM, // -0.2366
+  innerWidthM: EIA_PROFILE.rack.openingM, // 0.45085
+  innerDepthM: Number((EIA_PROFILE.rack.railDepthMm * 0.001).toFixed(4)), // 0.7366
+  chassisDepthM: EIA_PROFILE.chassis.bodyMeters[2] // 0.800 (NOT legacy 0.74m)
 });
 
-// Verified existing repository GLBs only (no invented Meshy rack or fused model).
-// Native dimensions measured directly from GLB binary POSITION accessor bounds.
+// Verified repository GLBs only: Fable KIT-001 1:1 physical assets for EIA rack/chassis/GPU (+ separate ORv3 profile)
+// with graceful fallback to existing cms/cast/*.glb models, plus existing 11 models where kit geometry is absent.
 export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/models/glb' } = {}) {
-  const sm = String(staticModelsBaseUrl || '/static/models/glb').replace(/\/+$/, '');
+  void staticModelsBaseUrl;
   return Object.freeze({
     rack: Object.freeze({
       assetKey: 'rack',
       assetId: 'asset_rack_42u_existing',
-      glbUrl: 'cast/rack.glb',
-      label: '42U Enterprise Rack Cabinet (Existing GLB)',
-      fitBox: [0.62, 2.02, 0.92],
-      nativeSize: [0.7709, 2.0, 0.807],
+      glbUrl: EIA_PROFILE.rack.glbUrl, // cast/kit-rack-eia.glb (1:1 physical metres)
+      fallbackGlbUrl: 'cast/rack.glb',
+      kitPartKey: EIA_PROFILE.rack.partKey,
+      kitProfile: EIA_PROFILE.id,
+      kitStandard: EIA_PROFILE.standard,
+      useNativeKitScale: true,
+      label: '42U EIA-310 Rack Cabinet (KIT-001 600×1200×2000 mm)',
+      fitBox: [...EIA_PROFILE.rack.outerMeters],
+      nativeSize: [...EIA_PROFILE.rack.outerMeters],
       rotY: 0,
-      source: 'cms/cast/rack.glb'
+      source: EIA_PROFILE.rack.source,
+      fallbackSource: 'cms/cast/rack.glb'
     }),
     ai_server: Object.freeze({
       assetKey: 'ai_server',
       assetId: 'asset_chassis_4u_gpu_meshy',
-      glbUrl: 'cast/ai_server.glb',
-      label: '4U Modular GPU Chassis',
-      fitBox: [0.482, 0.174, 0.74],
-      nativeSize: [0.3606, 0.15, 0.5613],
+      glbUrl: EIA_PROFILE.chassis.glbUrl, // cast/kit-chassis-4u-eia.glb (1:1 physical metres)
+      fallbackGlbUrl: 'cast/ai_server.glb',
+      kitPartKey: EIA_PROFILE.chassis.partKey,
+      kitProfile: EIA_PROFILE.id,
+      kitStandard: EIA_PROFILE.standard,
+      useNativeKitScale: true,
+      label: '4U EIA-310 GPU Chassis (KIT-001 438×174×800 mm)',
+      fitBox: [...EIA_PROFILE.chassis.bodyMeters],
+      nativeSize: [...EIA_PROFILE.chassis.bodyMeters],
       rotY: 0,
-      source: 'cms/cast/ai_server.glb'
+      source: EIA_PROFILE.chassis.source,
+      fallbackSource: 'cms/cast/ai_server.glb'
     }),
+    gpu: Object.freeze({
+      assetKey: 'gpu',
+      assetId: 'asset_gpu_tensor_a4',
+      glbUrl: EIA_PROFILE.gpu.glbUrl, // cast/kit-gpu-fhfl.glb (1:1 PCIe FHFL metres)
+      fallbackGlbUrl: 'cast/gpu.glb',
+      kitPartKey: EIA_PROFILE.gpu.partKey,
+      kitProfile: EIA_PROFILE.id,
+      kitStandard: EIA_PROFILE.gpu.standard,
+      useNativeKitScale: true,
+      label: 'Tensor A4 PCIe FHFL Accelerator (KIT-001 267×111.15×39 mm)',
+      fitBox: [...EIA_PROFILE.gpu.outerMeters],
+      nativeSize: [...EIA_PROFILE.gpu.outerMeters],
+      rotY: 0,
+      fallbackRotY: Math.PI / 2,
+      source: EIA_PROFILE.gpu.source,
+      fallbackSource: 'cms/cast/gpu.glb'
+    }),
+    // Separate Open Rack V3 kit assets (44 OU x 48 mm) — NEVER mixed into 42U EIA-310 racks
+    rack_orv3: Object.freeze({
+      assetKey: 'rack_orv3',
+      assetId: 'asset_rack_44ou_orv3',
+      glbUrl: ORV3_PROFILE.rack.glbUrl,
+      fallbackGlbUrl: 'cast/rack.glb',
+      kitPartKey: ORV3_PROFILE.rack.partKey,
+      kitProfile: ORV3_PROFILE.id,
+      kitStandard: ORV3_PROFILE.standard,
+      useNativeKitScale: true,
+      label: '44 OU ORv3 Open Rack (KIT-001 600×1068×2286 mm — Separate Profile)',
+      fitBox: [...ORV3_PROFILE.rack.outerMeters],
+      nativeSize: [...ORV3_PROFILE.rack.outerMeters],
+      rotY: 0,
+      source: ORV3_PROFILE.rack.source
+    }),
+    chassis_orv3: Object.freeze({
+      assetKey: 'chassis_orv3',
+      assetId: 'asset_chassis_4ou_orv3',
+      glbUrl: ORV3_PROFILE.chassis.glbUrl,
+      fallbackGlbUrl: 'cast/ai_server.glb',
+      kitPartKey: ORV3_PROFILE.chassis.partKey,
+      kitProfile: ORV3_PROFILE.id,
+      kitStandard: ORV3_PROFILE.standard,
+      useNativeKitScale: true,
+      label: '4 OU ORv3 GPU Chassis (KIT-001 533.4×174×770 mm — Separate Profile)',
+      fitBox: [...ORV3_PROFILE.chassis.bodyMeters],
+      nativeSize: [...ORV3_PROFILE.chassis.bodyMeters],
+      rotY: 0,
+      source: ORV3_PROFILE.chassis.source
+    }),
+    // Existing verified legacy cms/cast/*.glb models retained where kit geometry is absent
     switch: Object.freeze({
       assetKey: 'switch',
       assetId: 'asset_switch_tor_1u_meshy',
       glbUrl: 'cast/switch.glb',
       label: '1U Top-of-Rack Optical Switch',
-      fitBox: [0.482, 0.042, 0.34],
+      fitBox: [0.442, 0.041, 0.36],
       nativeSize: [0.4816, 0.044, 0.2727],
       rotY: 0,
       source: 'cms/cast/switch.glb'
@@ -115,7 +200,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_pdu_2u_20kw',
       glbUrl: 'cast/psu.glb',
       label: '2U Intelligent Metered PDU',
-      fitBox: [0.44, 0.085, 0.32],
+      fitBox: [0.436, 0.085, 0.32],
       nativeSize: [0.063, 0.04, 0.3739],
       rotY: Math.PI / 2,
       source: 'cms/cast/psu.glb'
@@ -125,27 +210,17 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_cpu_nexus_x8',
       glbUrl: 'cast/mainboard.glb',
       label: 'Host Processor Module',
-      fitBox: [0.11, 0.032, 0.11],
+      fitBox: [0.105, 0.028, 0.105],
       nativeSize: [0.4243, 0.04, 0.3347],
       rotY: 0,
       source: 'cms/cast/mainboard.glb'
-    }),
-    gpu: Object.freeze({
-      assetKey: 'gpu',
-      assetId: 'asset_gpu_tensor_a4',
-      glbUrl: 'cast/gpu.glb',
-      label: 'Tensor A4 Compute Accelerator',
-      fitBox: [0.064, 0.118, 0.27],
-      nativeSize: [0.3051, 0.11, 0.0347],
-      rotY: Math.PI / 2,
-      source: 'cms/cast/gpu.glb'
     }),
     dimm: Object.freeze({
       assetKey: 'dimm',
       assetId: 'asset_dimm_ecc_64',
       glbUrl: 'cast/dimm.glb',
       label: '64G Sim-ECC Memory Module',
-      fitBox: [0.018, 0.042, 0.135],
+      fitBox: [0.016, 0.040, 0.115],
       nativeSize: [0.1165, 0.03, 0.0051],
       rotY: Math.PI / 2,
       source: 'cms/cast/dimm.glb'
@@ -155,7 +230,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_ssd_nvme_4t',
       glbUrl: 'cast/server.glb',
       label: '4T Enterprise NVMe Blade',
-      fitBox: [0.09, 0.034, 0.16],
+      fitBox: [0.082, 0.032, 0.110],
       nativeSize: [0.5726, 0.09, 0.6748],
       rotY: 0,
       source: 'cms/cast/server.glb'
@@ -165,7 +240,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_nic_opt_200',
       glbUrl: 'cast/switch.glb',
       label: '200G Optical Spine NIC',
-      fitBox: [0.11, 0.038, 0.17],
+      fitBox: [0.105, 0.036, 0.115],
       nativeSize: [0.4816, 0.044, 0.2727],
       rotY: 0,
       source: 'cms/cast/switch.glb'
@@ -175,7 +250,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_psu_plat_2400',
       glbUrl: 'cast/psu.glb',
       label: '2400W Platinum Hot-Swap PSU',
-      fitBox: [0.082, 0.082, 0.22],
+      fitBox: [0.072, 0.040, 0.178],
       nativeSize: [0.063, 0.04, 0.3739],
       rotY: 0,
       source: 'cms/cast/psu.glb'
@@ -185,7 +260,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_cool_manifold_1800',
       glbUrl: 'cast/cdu.glb',
       label: 'Direct-Plate Cooling Loop',
-      fitBox: [0.095, 0.075, 0.21],
+      fitBox: [0.095, 0.068, 0.115],
       nativeSize: [0.7338, 2.0, 0.6781],
       rotY: 0,
       source: 'cms/cast/cdu.glb'
@@ -195,7 +270,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_rails_4u_slide',
       glbUrl: 'cast/server.glb',
       label: '4U Tool-Less Rack Rail Kit',
-      fitBox: [0.43, 0.024, 0.56],
+      fitBox: [0.410, 0.016, 0.560],
       nativeSize: [0.5726, 0.09, 0.6748],
       rotY: 0,
       source: 'cms/cast/server.glb'
@@ -205,7 +280,7 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
       assetId: 'asset_chassis_4u_gpu_meshy',
       glbUrl: 'cast/mainboard.glb',
       label: '4U Server Mainboard Base',
-      fitBox: [0.43, 0.04, 0.56],
+      fitBox: [0.42, 0.036, 0.56],
       nativeSize: [0.4243, 0.04, 0.3347],
       rotY: 0,
       source: 'cms/cast/mainboard.glb'
@@ -213,91 +288,35 @@ export function buildVerifiedAssetRegistry({ staticModelsBaseUrl = '/static/mode
     site_rack: Object.freeze({
       assetKey: 'site_rack',
       assetId: 'asset_rack_42u_existing',
-      glbUrl: 'cast/rack.glb',
-      label: 'Cluster Row 42U Rack',
-      fitBox: [0.62, 2.02, 0.92],
-      nativeSize: [0.7709, 2.0, 0.807],
+      glbUrl: EIA_PROFILE.rack.glbUrl,
+      fallbackGlbUrl: 'cast/rack.glb',
+      kitPartKey: EIA_PROFILE.rack.partKey,
+      kitProfile: EIA_PROFILE.id,
+      kitStandard: EIA_PROFILE.standard,
+      useNativeKitScale: true,
+      label: 'Cluster Row 42U EIA-310 Rack (KIT-001)',
+      fitBox: [...EIA_PROFILE.rack.outerMeters],
+      nativeSize: [...EIA_PROFILE.rack.outerMeters],
       rotY: 0,
-      source: 'cms/cast/rack.glb'
+      source: EIA_PROFILE.rack.source,
+      fallbackSource: 'cms/cast/rack.glb'
     })
   });
 }
 
 export const TECH_RACE_VERIFIED_ASSETS = buildVerifiedAssetRegistry();
 
-// Compute validated EIA-310 rack slot 3D anchor with exact front-bezel alignment and 1U=0.04445m pitch.
+// Compute measured EIA-310 rack slot pose in kit-rack-eia.glb coordinates (600x2000x1200mm, rail z=+0.500m).
 export function computeValidatedRackSlotPose(uStart, uSpan, kind, env = VALIDATED_RACK_ENVELOPE) {
-  const height = Number((uSpan * env.uPitchM - 0.0038).toFixed(4));
-  const yCenter = Number((env.plinthTopY + (uStart - 1 + uSpan / 2) * env.uPitchM).toFixed(4));
-  const width = kind === 'pdu' ? 0.44 : 0.472; // Clears EIA-310 corner posts (0.514m inner width) cleanly
-  const depth = kind === 'server' ? 0.74 : kind === 'switch' ? 0.34 : 0.32;
-  const zCenter = Number((env.frontBezelZ - depth / 2).toFixed(4)); // Front bezel flush at z = +0.44m
-  return {
-    position3d: [0, yCenter, zCenter],
-    rotation3d: [0, 0, 0],
-    fitBox: [width, height, depth]
-  };
+  void env;
+  return computeEiaRackBayPose(uStart, uSpan, kind, EIA_PROFILE);
 }
 
-// Validates 001C rack anchor requirements: 42U pitch, front bezel rail alignment, cabinet interior clearance,
-// and zero 3D AABB collisions across all mounted items (including 2x 4U chassis + 1U switch + 2U PDU).
+// Validates EIA-310 rack placements against measured KIT-001 kit-rack-eia.glb dimensions,
+// 44.45mm unit pitch, 450.85mm rail opening, front rail alignment (+0.500m/+0.502m), and zero 3D AABB collisions.
 export function validateRackAssetAnchors(slots, env = VALIDATED_RACK_ENVELOPE) {
-  const errors = [];
-  const boxes = [];
-  const halfCabW = env.fitBox[0] / 2;
-  const halfCabD = env.fitBox[2] / 2;
-
-  for (const s of slots || []) {
-    const u = Number(s.u ?? s.u_start);
-    const span = Number(s.uSpan ?? s.u_height);
-    if (!Number.isInteger(u) || !Number.isInteger(span) || u < 1 || u + span - 1 > env.uTotal) {
-      errors.push(`Slot ${s.slotId || s.ref_id}: U${u}..U${u + span - 1} exceeds 1..${env.uTotal}`);
-      continue;
-    }
-    const pose = s.position3d && s.fitBox
-      ? { position3d: s.position3d, fitBox: s.fitBox }
-      : computeValidatedRackSlotPose(u, span, s.kind || s.slotKind || 'server', env);
-    const [cx, cy, cz] = pose.position3d;
-    const [w, h, d] = pose.fitBox;
-    const minY = cy - h / 2;
-    const maxY = cy + h / 2;
-    const expectedMinY = env.plinthTopY + (u - 1) * env.uPitchM;
-    const expectedMaxY = env.plinthTopY + (u - 1 + span) * env.uPitchM;
-    const frontZ = cz + d / 2;
-
-    if (Math.abs(frontZ - env.frontBezelZ) > 0.002) {
-      errors.push(`Slot ${s.slotId || s.ref_id}: front bezel z=${frontZ.toFixed(4)}m misaligned with rail z=${env.frontBezelZ}m`);
-    }
-    if (minY < env.plinthTopY - 0.001 || maxY > env.headerBottomY + 0.001) {
-      errors.push(`Slot ${s.slotId || s.ref_id}: vertical bounds [${minY.toFixed(4)}, ${maxY.toFixed(4)}] exceed 42U rails [${env.plinthTopY}, ${env.headerBottomY}]`);
-    }
-    if (minY < expectedMinY - 0.001 || maxY > expectedMaxY + 0.001) {
-      errors.push(`Slot ${s.slotId || s.ref_id}: exceeds 1U=${env.uPitchM}m slot envelope [${expectedMinY.toFixed(4)}, ${expectedMaxY.toFixed(4)}]`);
-    }
-    if (Math.abs(cx) + w / 2 > halfCabW || cz - d / 2 < -halfCabD || frontZ > halfCabD + 0.001) {
-      errors.push(`Slot ${s.slotId || s.ref_id}: protrudes outside rack cabinet envelope [${env.fitBox.join('x')}]`);
-    }
-
-    const box = { id: s.slotId || s.ref_id || `u${u}`, minX: cx - w / 2, maxX: cx + w / 2, minY, maxY, minZ: cz - d / 2, maxZ: frontZ };
-    for (const prev of boxes) {
-      const overlapX = box.minX < prev.maxX - 1e-4 && box.maxX > prev.minX + 1e-4;
-      const overlapY = box.minY < prev.maxY - 1e-4 && box.maxY > prev.minY + 1e-4;
-      const overlapZ = box.minZ < prev.maxZ - 1e-4 && box.maxZ > prev.minZ + 1e-4;
-      if (overlapX && overlapY && overlapZ) {
-        errors.push(`3D AABB collision between ${prev.id} and ${box.id}`);
-      }
-    }
-    boxes.push(box);
-  }
-
-  return {
-    ok: errors.length === 0,
-    uPitchM: env.uPitchM,
-    frontBezelZ: env.frontBezelZ,
-    cabinetEnvelope: env.fitBox,
-    checkedCount: boxes.length,
-    errors
-  };
+  void env;
+  return validateEiaRackPlacements(slots, EIA_PROFILE);
 }
 
 // Applies Gemini 001C asset rebind patch cleanly on an in-memory clone without mutating on-disk JSON.
@@ -401,36 +420,9 @@ function itemSpecs(itemDef) {
   return out;
 }
 
-// Explicit non-overlapping 3D socket poses inside the 4U GPU Chassis (0.48m x 0.178m x 0.62m)
-function chassisSlotPose(slotType, slotIndex) {
-  if (slotType === 'chassis') {
-    return { position3d: [0, 0.088, 0], rotation3d: [0, 0, 0], fitBox: [0.44, 0.15, 0.56] };
-  }
-  if (slotType === 'cpu') {
-    return { position3d: [-0.095 + slotIndex * 0.19, 0.056, -0.05], rotation3d: [0, 0, 0], fitBox: [0.11, 0.032, 0.11] };
-  }
-  if (slotType === 'gpu') {
-    return { position3d: [-0.135 + slotIndex * 0.09, 0.105, 0.06], rotation3d: [0, Math.PI / 2, 0], fitBox: [0.062, 0.115, 0.24] };
-  }
-  if (slotType === 'dimm') {
-    return { position3d: [-0.155 + slotIndex * 0.032, 0.062, -0.155], rotation3d: [0, Math.PI / 2, 0], fitBox: [0.018, 0.042, 0.13] };
-  }
-  if (slotType === 'ssd') {
-    return { position3d: [-0.13 + slotIndex * 0.10, 0.056, 0.205], rotation3d: [0, 0, 0], fitBox: [0.085, 0.034, 0.11] };
-  }
-  if (slotType === 'nic') {
-    return { position3d: [0.04, 0.06, -0.19], rotation3d: [0, 0, 0], fitBox: [0.11, 0.038, 0.16] };
-  }
-  if (slotType === 'psu') {
-    return { position3d: [0.115 + slotIndex * 0.088, 0.082, -0.18], rotation3d: [0, 0, 0], fitBox: [0.082, 0.082, 0.21] };
-  }
-  if (slotType === 'cooling') {
-    return { position3d: [-0.095 + slotIndex * 0.19, 0.115, -0.05], rotation3d: [0, 0, 0], fitBox: [0.095, 0.075, 0.19] };
-  }
-  if (slotType === 'rails') {
-    return { position3d: [0, 0.028, 0], rotation3d: [0, 0, 0], fitBox: [0.43, 0.024, 0.56] };
-  }
-  return { position3d: [0, 0.08, 0], rotation3d: [0, 0, 0], fitBox: [0.1, 0.08, 0.18] };
+// Measured non-overlapping 3D socket poses inside KIT-001 EIA-310 4U Chassis (435.6 x 171.6 x 797.6 mm interior)
+function chassisSlotPose(slotType, slotIndex, totalSlotsOfType = 4) {
+  return computeEiaChassisBenchSlotPose(slotType, slotIndex, totalSlotsOfType, EIA_PROFILE);
 }
 
 // Standard EIA-310 rack bay template supporting C01..C12 (up to 3x 4U servers, 2x 1U ToR switches, 2x 2U PDUs)
@@ -601,16 +593,19 @@ export function createNativeTechRaceAdapter({
       return {
         id: 'bench-new-chassis',
         kind: 'chassis_4u',
-        name: '4U GPU Server Bench · Seat Chassis to Begin',
+        kitProfile: EIA_PROFILE.id,
+        standard: EIA_PROFILE.standard,
+        hasChassis: false,
+        name: '4U EIA-310 Server Bench · Seat Chassis to Begin',
         commitLabel: 'Commit 4U GPU Server',
         canCommit: false,
         slots: [{
           slotId: 'chassis-0',
-          label: '4U Modular GPU Chassis Bay',
+          label: '4U EIA-310 Modular GPU Chassis Bay (438×174×800 mm)',
           slotKind: 'chassis',
           occupied: false,
           installedPart: null,
-          ...chassisSlotPose('chassis', 0)
+          ...chassisSlotPose('chassis', 0, 1)
         }],
         telemetry: [
           { id: 'servers', label: 'Assembled Servers', value: `${Object.keys(ext.servers).length}`, tone: 'info' },
@@ -631,10 +626,12 @@ export function createNativeTechRaceAdapter({
       for (let i = 0; i < count; i++) {
         const installed = srv.installed.find(c => c.slot_type === slotType && c.slot_index === i) || null;
         const def = installed ? itemById.get(installed.item_id) : null;
-        const pose = chassisSlotPose(slotType, i);
+        const pose = chassisSlotPose(slotType, i, count);
         slots.push({
           slotId: `${slotType}-${i}`,
-          label: `${slotType.toUpperCase()} Bay ${i + 1}`,
+          label: slotType === 'gpu' && pose.anchorName
+            ? `GPU Bay ${i + 1} (snap_${pose.anchorName})`
+            : `${slotType.toUpperCase()} Bay ${i + 1}`,
           slotKind: slotType,
           slotType,
           slotIndex: i,
@@ -679,7 +676,10 @@ export function createNativeTechRaceAdapter({
     return {
       id: srv.id,
       kind: 'chassis_4u',
-      name: `4U GPU Server · ${srv.id}${srv.commissioned ? ' [COMMISSIONED]' : ''}`,
+      kitProfile: EIA_PROFILE.id,
+      standard: EIA_PROFILE.standard,
+      hasChassis: true,
+      name: `4U EIA-310 Server · ${srv.id}${srv.commissioned ? ' [COMMISSIONED]' : ''}`,
       commissioned: srv.commissioned,
       mountedRackId: stats.mountedRackId,
       commitLabel: srv.commissioned ? `Server ${srv.id} Commissioned` : `Commission ${srv.id} → Rack Pool`,
@@ -695,30 +695,42 @@ export function createNativeTechRaceAdapter({
     };
   }
 
+  function serverGpuAnchors(srv) {
+    if (!srv) return [];
+    const total = srv.slots?.gpu || 4;
+    return srv.installed
+      .filter(c => c.slot_type === 'gpu')
+      .map(c => gpuSlotIndexToKitAnchorNumber(c.slot_index, total))
+      .filter(n => Number.isInteger(n));
+  }
+
   function buildRackAssemblyView() {
     if (!activeRackId || !ext.racks[activeRackId]) {
       return {
         id: 'bench-new-rack',
         kind: 'rack_42u',
-        name: '42U Rack Bay · Seat Cabinet Frame to Begin',
+        kitProfile: EIA_PROFILE.id,
+        standard: EIA_PROFILE.standard,
+        hasFrame: false,
+        name: '42U EIA-310 Rack Bay · Seat Cabinet Frame to Begin',
         capacityUnits: 42,
         commitLabel: 'Commission 42U Rack',
         canCommit: false,
         slots: [{
           slotId: 'frame-0',
-          label: '42U Enterprise Rack Frame (cms/cast/rack.glb)',
+          label: '42U EIA-310 Rack Cabinet (600×1200×2000 mm · kit-rack-eia.glb)',
           slotKind: 'rack_frame',
           u: 1,
           uSpan: 42,
           occupied: false,
           installedPart: null,
-          position3d: [0, 1.01, 0],
+          position3d: [0, 1.0, 0],
           rotation3d: [0, 0, 0],
           fitBox: [...VALIDATED_RACK_ENVELOPE.fitBox]
         }],
         telemetry: [
           { id: 'racks', label: 'Racks Built', value: `${Object.keys(ext.racks).length}`, tone: 'info' },
-          { id: 'pitch', label: 'EIA-310 Pitch', value: '1U = 44.45 mm', tone: 'info' }
+          { id: 'pitch', label: 'EIA-310 Pitch', value: '42U · 44.45 mm', tone: 'info' }
         ],
         diagnostics: [{
           code: 'NO_ACTIVE_RACK',
@@ -742,6 +754,8 @@ export function createNativeTechRaceAdapter({
             partId: placed.ref_id,
             name: `4U Server ${placed.ref_id}`,
             assetKey: 'ai_server',
+            standard: EIA_PROFILE.standard,
+            installedGpuAnchors: serverGpuAnchors(srv),
             metrics: sStats ? [{ label: 'Compute', value: `${sStats.computePts} pts` }, { label: 'Draw', value: `${sStats.powerDrawW}W` }] : []
           };
         } else {
@@ -750,6 +764,7 @@ export function createNativeTechRaceAdapter({
             partId: placed.ref_id,
             name: def?.name || placed.ref_id,
             assetKey: assetKeyForItem(def),
+            standard: EIA_PROFILE.standard,
             metrics: itemSpecs(def || {})
           };
         }
@@ -792,7 +807,10 @@ export function createNativeTechRaceAdapter({
     return {
       id: rack.id,
       kind: 'rack_42u',
-      name: `42U Rack · ${rack.id}${rack.commissioned ? ' [COMMISSIONED]' : ''}`,
+      kitProfile: EIA_PROFILE.id,
+      standard: EIA_PROFILE.standard,
+      hasFrame: true,
+      name: `42U EIA-310 Rack · ${rack.id}${rack.commissioned ? ' [COMMISSIONED]' : ''}`,
       capacityUnits: rack.u_total,
       commissioned: rack.commissioned,
       anchorValidation: anchorCheck,
@@ -818,20 +836,43 @@ export function createNativeTechRaceAdapter({
       const rid = rackIds[i] || null;
       const rack = rid ? ext.racks[rid] : null;
       const metrics = rack ? computeRackMetrics(ext, catalog, rack.id) : null;
-      const x = -1.35 + (i % 5) * 0.78;
-      const z = i < 5 ? -0.85 : 0.85;
+      const x = -1.26 + (i % 5) * 0.72;
+      const z = i < 5 ? -1.0 : 1.0;
+      const mountedServers = rack
+        ? rack.placements
+            .filter(p => p.kind === 'server')
+            .map(p => ({ u: p.u_start, gpuAnchors: serverGpuAnchors(ext.servers[p.ref_id]) }))
+        : [];
+      const mountedLegacy = rack
+        ? rack.placements
+            .filter(p => p.kind !== 'server')
+            .map(p => {
+              const def = itemById.get(p.ref_id);
+              return {
+                u: p.u_start,
+                uSpan: p.u_height,
+                slotKind: p.kind,
+                assetKey: assetKeyForItem(def),
+                pose: computeValidatedRackSlotPose(p.u_start, p.u_height, p.kind)
+              };
+            })
+        : [];
       slots.push({
         slotId: `bay-${i + 1}`,
-        label: `Cluster Bay ${i + 1} (42U Rack)`,
+        label: `Cluster Bay ${i + 1} (42U EIA-310 Rack)`,
         slotKind: 'commissioned_rack',
+        standard: EIA_PROFILE.standard,
+        kitProfile: EIA_PROFILE.id,
         occupied: Boolean(rack),
         installedPart: rack ? {
           partId: rack.id,
           name: `42U Rack ${rack.id}${rack.commissioned ? ' ✓' : ''}`,
           assetKey: 'site_rack',
+          mountedServers,
+          mountedLegacy,
           metrics: metrics ? [{ label: 'Compute', value: `${metrics.computePts} pts` }, { label: 'Servers', value: `${metrics.serverCount}` }] : []
         } : null,
-        position3d: [x, 1.01, z],
+        position3d: [x, 1.0, z],
         rotation3d: [0, 0, 0],
         fitBox: [...VALIDATED_RACK_ENVELOPE.fitBox]
       });
@@ -868,6 +909,8 @@ export function createNativeTechRaceAdapter({
     return {
       id: cluster ? cluster.id : 'cluster_01',
       kind: 'cluster_row',
+      kitProfile: EIA_PROFILE.id,
+      standard: EIA_PROFILE.standard,
       name: cluster ? `Cluster · ${cluster.id}${cluster.commissioned ? ` [SCORE ${cluster.score}]` : ''}` : 'First Cluster Row · Hall Tier 1',
       commissioned: Boolean(cluster?.commissioned),
       connected: Boolean(cluster?.connected),
@@ -1275,10 +1318,13 @@ export function createNativeTechRaceAdapter({
     });
   }
 
-  function installPart({ assemblyId, slotId, partId } = {}) {
+  function installPart({ assemblyId, slotId, partId, kitProfile = null, standard = null } = {}) {
     return runAtomic('part_installed', () => {
       if (typeof slotId !== 'string' || !slotId) throw new Error('INVALID_SLOT_ID: missing slotId');
       if (typeof partId !== 'string' || !partId) throw new Error('INVALID_PART_ID: missing partId');
+      if (kitProfile === 'orv3' || standard === 'ORv3') {
+        throw new Error('STANDARD_MISMATCH: ORv3 gear (44 OU / 48 mm) does not mount in an EIA-310 assembly');
+      }
 
       // Stage 1: 4U Server Chassis bench or active server
       if (assemblyId === 'bench-new-chassis' || slotId === 'chassis-0') {
@@ -1311,6 +1357,9 @@ export function createNativeTechRaceAdapter({
 
       // Stage 2: 42U Rack frame or active rack mounting
       if (assemblyId === 'bench-new-rack' || slotId === 'frame-0') {
+        if (kitProfile === 'orv3' || standard === 'ORv3') {
+          throw new Error('STANDARD_MISMATCH: ORv3 44 OU rack is separate from 42U EIA-310 rack');
+        }
         const idx = ext.inventory.findIndex(p => p.uid === partId || (p.item_id === partId && p.item_id === 'rack_42u_frame'));
         if (idx === -1) throw new Error(`RACK_FRAME_NOT_FOUND: ${partId}`);
         const frame = ext.inventory[idx];
@@ -1332,6 +1381,16 @@ export function createNativeTechRaceAdapter({
         if (!bp) throw new Error(`INVALID_RACK_SLOT: ${slotId}`);
 
         if (bp.slotKind === 'server') {
+          const chassisProfileId = kitProfile || (standard === 'ORv3' ? 'orv3' : 'eia-310');
+          const compat = checkProfileMountCompatibility({
+            rackProfileId: 'eia-310',
+            chassisProfileId,
+            uStart: bp.u,
+            chassisUnits: bp.uSpan
+          });
+          if (!compat.ok) {
+            throw new Error(`${compat.code}: ${compat.reason}`);
+          }
           const srv = ext.servers[partId];
           if (!srv) throw new Error(`SERVER_NOT_FOUND: ${partId}`);
           const placement = mountRackItem(ext, catalog, assemblyId, 'server', srv.id, bp.u);
@@ -1609,6 +1668,10 @@ export function createNativeTechRaceAdapter({
     setClusterConnected,
     computeClusterContractMetrics,
     validateRackAssetAnchors: (slots) => validateRackAssetAnchors(slots || buildRackAssemblyView().slots.filter(s => s.occupied)),
+    validateChassisInterior: (slots) => validateEiaChassisInterior(slots || buildChassisAssemblyView().slots),
+    checkProfileMountCompatibility,
+    kitProfiles: KIT_PROFILES,
+    kitBridgeVersion: KIT_BRIDGE_VERSION,
     // Campaign persistence & lifecycle hooks
     save,
     begin,
@@ -1636,11 +1699,18 @@ export {
   preserveTechRaceOnSiteSave,
   loadFromPortableExport,
   writeToPortableExport,
-  validateTechRaceExt
+  validateTechRaceExt,
+  KIT_PROFILES,
+  EIA_PROFILE,
+  ORV3_PROFILE,
+  getKitProfile,
+  loadKitModule,
+  checkProfileMountCompatibility,
+  validateEiaChassisInterior
 };
 
-// Lazy, isolated in-game overlay for real rampage.html Campaign HUD (#trBenchBtn).
-// Zero edits required to rampage.html, rampage.js, hero.js, panel.js, or saves.js.
+// Lazy, isolated in-game overlay for real rampage.html Campaign HUD (#trBenchBtn / #mBench / KeyU).
+// Zero auto-fetching outside Workbench: cast/kit.js and kit-*.glb only load after the player opens Workbench.
 let cachedPackagePromise = null;
 export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseUrl = null, onClose = null } = {}) {
   if (typeof document === 'undefined') return null;
@@ -1669,8 +1739,9 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
     adapter = createNativeTechRaceAdapter({ ...pkg, campaign });
   }
 
-  // Auto-resolve cast/loader.js in both published /studio/rampage.html (./cast/loader.js) and repo checkout (../cast/loader.js)
+  // Auto-resolve cast/loader.js and Fable cast/kit.js ONLY inside Workbench (published ./cast/* or repo ../cast/*)
   let gltfLoader = null;
+  let kitMod = null;
   let resolvedAssetBase = assetBaseUrl;
   if (THREE) {
     for (const [modRel, base] of [['./cast/loader.js', ''], ['../cast/loader.js', '../']]) {
@@ -1684,6 +1755,9 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
         }
       } catch {}
     }
+    kitMod = await loadKitModule({
+      moduleCandidates: resolvedAssetBase === '../' ? ['../cast/kit.js', './cast/kit.js'] : ['./cast/kit.js', '../cast/kit.js']
+    });
   }
   if (resolvedAssetBase === null) resolvedAssetBase = '';
 
@@ -1720,7 +1794,7 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
     font: '600 13px/1.3 Inter, system-ui, sans-serif'
   });
   const title = document.createElement('span');
-  title.textContent = 'Total Demolition · Hardware Assembly Workbench (Authoritative Tech Race)';
+  title.textContent = 'Total Demolition · Hardware Assembly Workbench (Authoritative Tech Race · EIA-310 Kit)';
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.id = 'trBenchClose';
@@ -1770,12 +1844,13 @@ export async function openCampaignWorkbenchOverlay({ campaign, THREE, assetBaseU
   const handle = adapter.mountWorkbench(host, {
     three: THREE,
     gltfLoader,
+    kit: kitMod,
     assetBaseUrl: resolvedAssetBase,
     onClose: close
   });
   try { closeBtn.focus({ preventScroll: true }); } catch {}
 
-  const overlay = { modal, host, adapter, handle, close, pausedByOverlay };
+  const overlay = { modal, host, adapter, handle, kit: kitMod, close, pausedByOverlay };
   if (typeof window !== 'undefined') window.__odcTechRaceOverlay = overlay;
   return overlay;
 }

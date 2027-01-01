@@ -220,12 +220,21 @@ test('GAME-TECH-RACE-004: satisfies full TECH_RACE_UI_CONTRACT, 001C GLB rebind,
     const abs = path.join(REPO_ROOT, rel);
     assert.equal(fs.existsSync(abs), true, `Verified GLB missing on disk for ${key}: ${abs}`);
     assert.ok(fs.statSync(abs).size > 1000, `GLB file too small for ${key}: ${abs}`);
+    if (entry.fallbackGlbUrl) {
+      const fbAbs = path.join(REPO_ROOT, 'cms', entry.fallbackGlbUrl);
+      assert.equal(fs.existsSync(fbAbs), true, `Fallback GLB missing on disk for ${key}: ${fbAbs}`);
+    }
   }
 
-  // 001C rack rebinding applied
+  // 001C rack rebinding + 005 Fable KIT-001 measured EIA-310 primary with legacy fallback
   const rackItem = adapter.catalog.items.find(i => i.id === 'rack_42u_frame');
   assert.equal(rackItem.asset_id, 'asset_rack_42u_existing');
-  assert.equal(adapter.assets.rack.source, 'cms/cast/rack.glb');
+  assert.equal(adapter.assets.rack.source, 'cms/cast/kit-rack-eia.glb');
+  assert.equal(adapter.assets.rack.fallbackSource, 'cms/cast/rack.glb');
+  assert.equal(adapter.assets.ai_server.source, 'cms/cast/kit-chassis-4u-eia.glb');
+  assert.equal(adapter.assets.gpu.source, 'cms/cast/kit-gpu-fhfl.glb');
+  assert.deepEqual([...VALIDATED_RACK_ENVELOPE.fitBox], [0.600, 2.000, 1.200]);
+  assert.equal(VALIDATED_RACK_ENVELOPE.chassisDepthM, 0.800);
 
   // Authoritative state flag (NOT synthetic fixture)
   const st = adapter.getState();
@@ -234,7 +243,7 @@ test('GAME-TECH-RACE-004: satisfies full TECH_RACE_UI_CONTRACT, 001C GLB rebind,
   assert.equal(st.contracts.length, 12);
   assert.equal(st.procurement.length, 13);
 
-  // 001C rack anchor validation gate: 2x 4U chassis + 1U switch + 2U PDU fit inside 42U 1U=0.04445m envelope with flush front bezel
+  // 001C/005 rack anchor validation gate: 2x 4U chassis + 1U switch + 2U PDU fit inside 42U 1U=0.04445m measured EIA envelope with flush front bezel
   const validAnchors = validateRackAssetAnchors([
     { slotId: 'u01', u: 1, uSpan: 2, kind: 'pdu', ...computeValidatedRackSlotPose(1, 2, 'pdu') },
     { slotId: 'u03', u: 3, uSpan: 4, kind: 'server', ...computeValidatedRackSlotPose(3, 4, 'server') },
@@ -253,7 +262,7 @@ test('GAME-TECH-RACE-004: satisfies full TECH_RACE_UI_CONTRACT, 001C GLB rebind,
   ]);
   assert.equal(collidingAnchors.ok, false);
   const misalignedBezel = validateRackAssetAnchors([
-    { slotId: 'u03', u: 3, uSpan: 4, kind: 'server', position3d: [0, 0.2543, 0.0], fitBox: [0.482, 0.174, 0.74] }
+    { slotId: 'u03', u: 3, uSpan: 4, kind: 'server', position3d: [0, 0.24435, 0.0], fitBox: [0.438, 0.174, 0.800] }
   ]);
   assert.equal(misalignedBezel.ok, false);
 });
@@ -721,6 +730,7 @@ test('GAME-TECH-RACE-004: studio.py publishes exact scoped Tech Race runtime fil
   const rampageJs = fs.readFileSync(path.join(repoRoot, 'cms/rampage/rampage.js'), 'utf8');
 
   const requiredPublished = [
+    'tech-race-kit-bridge.js',
     'tech-race-adapter.js',
     'tech-race-ui.js',
     'tech-race-ui.css',

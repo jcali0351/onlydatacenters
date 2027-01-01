@@ -6,7 +6,7 @@
 // Env: PLAYWRIGHT=path to playwright or playwright-core, CHROME=path to a browser, SOFTWARE_GL=1 for machines with no graphics card,
 //      HEADED=1 shows the window, W,H viewport, SET=tour|street, ONLY=02,05 scene filter, MOODS=day-dry,night-wet filter,
 //      WAITMS time given to late scenery (default 20000; a software renderer needs about 200000),
-//      BENCH=1 also times frames with the frame-rate cap off, PROBE=1 also lists the buildings of the first town.
+//      BENCH=1 also times frames with the frame-rate cap off (SYNC=1: and makes the card finish every frame), PROBE=1 also lists the buildings of the first town.
 // A scene with its own camera is drawn by the game itself from that camera, so what is culled or streamed by view matches the picture.
 // Frame times mean something only on a real graphics card. With SOFTWARE_GL they compare two runs on the same machine and nothing else.
 const http=require("http"),fs=require("fs"),path=require("path");
@@ -81,10 +81,16 @@ function serve(){const game=path.resolve(GAME),staged=fs.existsSync(path.join(ga
   // Late models arrive one after another behind the menu and the hero is near the end of that queue. So the harness dresses him itself,
   // with the game's own loader and file, and then gives the rest of the scenery a fixed time.
   const heroIn=await page.evaluate(async()=>{const T=await import("./vendor/three.module.min.js"),{factory}=await import("./cast/loader.js"),{GLTFLoader,clone}=factory(T);const g=await new GLTFLoader().loadAsync("cast/hero-john.glb");__demo.hero.dress(g,clone);return true}).then(()=>Date.now()-t0).catch(e=>{errors.push("hero: "+e);return null});
-  await page.waitForTimeout(+process.env.WAITMS||20000);
-  const out={label:LABEL,query:QUERY,set:SET,staged,viewport:[W,H],readyMs:ready,heroMs:heroIn,scenes:{},errors};
+  // For timing, wait until the game is through its opening work: the late scenery has all arrived, everyone has been drawn once behind
+  // the menu, and no shader program has been built for six seconds. Until then frames stall while the card builds some 200 programs.
+  let settled=null;
+  if(process.env.BENCH){await page.waitForFunction(()=>window.__demo?.scenery?.done,null,{timeout:300000});const scenery=Date.now()-t0;
+    await page.evaluate(async()=>{const r=__demo.renderer;let n=r.info.programs.length,t=performance.now();while(performance.now()-t<6000){await new Promise(q=>setTimeout(q,500));if(r.info.programs.length!==n){n=r.info.programs.length;t=performance.now()}}});
+    settled={sceneryMs:scenery,quietMs:Date.now()-t0-6000,programs:await page.evaluate(()=>__demo.renderer.info.programs.length)}}
+  await page.waitForTimeout(+process.env.WAITMS||(settled?2000:20000));
+  const out={label:LABEL,query:QUERY,set:SET,staged,viewport:[W,H],readyMs:ready,heroMs:heroIn,settled,scenes:{},errors};
   out.look=await page.evaluate(()=>__demo.gfx?.info?.()||null);out.surfaces=await page.evaluate(()=>__demo.surf?.info?.()||null);
-  out.gl=await page.evaluate(()=>{const g=__demo.renderer.getContext(),e=g.getExtension("WEBGL_debug_renderer_info");return{renderer:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"?",pixelRatio:__demo.renderer.getPixelRatio(),shadows:__demo.renderer.shadowMap.enabled,maxLayers:g.getParameter(g.MAX_ARRAY_TEXTURE_LAYERS),maxTexture:g.getParameter(g.MAX_TEXTURE_SIZE)}});
+  out.gl=await page.evaluate(()=>{const g=__demo.renderer.getContext(),e=g.getExtension("WEBGL_debug_renderer_info");return{renderer:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"?",pixelRatio:__demo.renderer.getPixelRatio(),shadows:__demo.renderer.shadowMap.enabled,maxLayers:g.getParameter(g.MAX_ARRAY_TEXTURE_LAYERS),maxTexture:g.getParameter(g.MAX_TEXTURE_SIZE),buffer:[g.drawingBufferWidth,g.drawingBufferHeight]}});
   console.log("graphics:",out.gl.renderer);
   if(process.env.PROBE)out.town=await page.evaluate(()=>{const d=__demo,hex=c=>"#"+c.toString(16).padStart(6,"0");return d.S.map((s,i)=>({i,type:s.type,name:s.name,x:+s.x.toFixed(1),z:+s.z.toFixed(1),face:s.face,chunks:s.ids.length})).filter(s=>Math.abs(s.x)<=90&&s.z>-100&&s.z<90&&!["fence"].includes(s.type)).map(s=>{const k={},c={};for(const id of d.S[s.i].ids){const q=d.C[id];k[q.kind]=(k[q.kind]||0)+1;if(q.kind===1||q.kind===2)c[hex(q.color)]=(c[hex(q.color)]||0)+1}return{...s,kinds:k,wall:Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]}})});
   const moods=await page.evaluate(()=>!!__demo.surf?.mood);
@@ -118,7 +124,21 @@ function serve(){const game=path.resolve(GAME),staged=fs.existsSync(path.join(ga
   if(process.env.BENCH){out.bench={};for(const sc of SCENES.filter(s=>s.bench)){if(ONLY&&!ONLY.some(o=>sc.name.includes(o)))continue;
     for(const v of SET==="street"?VARIANTS.filter(v=>moods||v.k==="day-dry"):[{k:"",wet:0,night:0}]){
       await shoot({...sc,...v,setup:true});await release();
-      const b=await page.evaluate(async()=>{const raf=()=>new Promise(r=>requestAnimationFrame(r)),ft=[];for(let i=0;i<40;i++)await raf();let t=performance.now();for(let i=0;i<400;i++){await raf();const n=performance.now();ft.push(n-t);t=n}ft.sort((a,b)=>a-b);const at=q=>+ft[Math.min(ft.length-1,Math.floor(ft.length*q))].toFixed(2);return{median:at(.5),p95:at(.95),p99:at(.99),worst:+ft[ft.length-1].toFixed(2),frames:ft.length,tier:__demo.gfx?.info?.().tier}});
+      // SYNC=1 reads one pixel back after every frame. The browser then has to wait until the card has finished that frame, so the time
+      // counts the card's work as well as the game's own. Without it the browser runs ahead of the card and only the game's own work shows.
+      // Frames over 50 ms, and frames in which a shader program was built, are listed with what arrived during them: programs (with the
+      // object that needed each one), textures and models.
+      const b=await page.evaluate(async sync=>{const r=__demo.renderer,g=r.getContext(),px=new Uint8Array(4),raf=()=>new Promise(f=>requestAnimationFrame(f)),ft=[],long=[];
+        const seen=new Set(r.info.programs.map(p=>p.id)),draw=r.render;let world=null;r.render=function(s,c){if(s.isScene&&(!world||s.children.length>world.children.length))world=s;return draw.call(this,s,c)};
+        const who=p=>{let by=null;world?.traverse(o=>{if(by||!o.material)return;for(const m of[].concat(o.material))if(r.properties.get(m).currentProgram===p)by=[o.name,o.parent?.name,m.name,m.type].filter(Boolean).join(" / ")});return by};
+        const fresh=()=>r.info.programs.filter(p=>!seen.has(p.id)).map(p=>{seen.add(p.id);const f=g.getShaderSource(p.fragmentShader)||"";return{shader:p.name,chars:f.length,layers:/#define SURFACES/.test(f),by:who(p)}});
+        const wait=()=>{if(!sync)return;const rd=g.getParameter(g.READ_FRAMEBUFFER_BINDING);if(rd)g.bindFramebuffer(g.READ_FRAMEBUFFER,null);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);if(rd)g.bindFramebuffer(g.READ_FRAMEBUFFER,rd)};
+        const count=()=>[r.info.programs.length,r.info.memory.textures,r.info.memory.geometries];
+        for(let i=0;i<40;i++){await raf();wait()}let t=performance.now(),c=count();
+        for(let i=0;i<400;i++){await raf();wait();const n=performance.now(),k=count();ft.push(n-t);const built=fresh();if(n-t>50||built.length)long.push({frame:i,ms:+(n-t).toFixed(1),programs:built,textures:k[1]-c[1],geometries:k[2]-c[2]});t=n;c=k}
+        r.render=draw;
+        const mean=+(ft.reduce((a,b)=>a+b,0)/ft.length).toFixed(2);ft.sort((a,b)=>a-b);const at=q=>+ft[Math.min(ft.length-1,Math.floor(ft.length*q))].toFixed(2);
+        return{median:at(.5),mean,p95:at(.95),p99:at(.99),worst:+ft[ft.length-1].toFixed(2),frames:ft.length,tier:__demo.gfx?.info?.().tier,sync:!!sync,long}},!!process.env.SYNC);
       out.bench[sc.name+(v.k?"-"+v.k:"")]=b;console.log("bench",sc.name,v.k,JSON.stringify(b))}}
     await page.evaluate(()=>{window.__hold=null;__demo.surf?.mood?.(0,0)})}
   out.lookAfter=await page.evaluate(()=>__demo.gfx?.info?.()||null);

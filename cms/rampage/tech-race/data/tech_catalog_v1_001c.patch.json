@@ -1,0 +1,24 @@
+{
+  "patch_id": "GAME-TECH-RACE-001C",
+  "target_catalog": "data/tech_catalog_v1.json",
+  "meshy_bound_assets": [
+    "asset_gpu_tensor_a4",
+    "asset_chassis_4u_gpu_meshy",
+    "asset_switch_tor_1u_meshy"
+  ],
+  "existing_game_rack_rebinding": {
+    "item_id": "rack_42u_frame",
+    "deprecated_asset_id": "asset_rack_42u_meshy",
+    "new_asset_id": "asset_rack_42u_existing",
+    "source_type": "existing_game_asset_not_meshy",
+    "candidate_glbs": [
+      "cms/cast/rack.glb",
+      "static/models/glb/compute_rack.glb"
+    ],
+    "requires_integrator_validation": [
+      "Verify 42U vertical slot height matches 1U = 0.04445m pitch",
+      "Verify rail origin/pivot anchor aligns with server front bezel",
+      "Confirm bounding box clearance for 2x 4U chassis + 1U switch + 2U PDU"
+    ]
+  }
+}

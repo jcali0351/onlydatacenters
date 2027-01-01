@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAME-TECH-RACE-004 · Native Gemini Engine + Campaign Persistence Workbench</title>
+  <link rel="stylesheet" href="../tech-race-ui.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #040d18;
+      color: #eaf7ff;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+    #tr-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    #tr-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #07192c;
+      border: 1px solid #1b4d70;
+      font-size: 12px;
+      color: #a9d6f0;
+    }
+    #tr-status-bar strong { color: #7ef2ff; }
+    #tr-status-bar code {
+      background: #0b2640;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #d7f6ff;
+    }
+    #tr-workbench-host {
+      min-height: 760px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tr-shell">
+    <div id="tr-status-bar">
+      <strong>GAME-TECH-RACE-004 Native Harness</strong>
+      <span id="tr-mode">Authoritative Gemini 001B/001C/002/001F/002C + Real campaign.js &amp; saves.js</span>
+      <span id="tr-reset-note"><code>001F adapter v4: VERIFIED</code></span>
+    </div>
+    <div id="tr-workbench-host"></div>
+  </div>
+  <script type="module">
+    import * as THREE from '/vendor/three.module.min.js';
+    import { factory } from '/cms/cast/loader.js';
+    import * as gearRules from '../gear.js';
+    import { createCampaign, startingSite } from '../campaign.js';
+    import { createSaves, CURRENT } from '../saves.js';
+    import {
+      loadTechRacePackageData,
+      createNativeTechRaceAdapter,
+      UPSTREAM_RESET_STATUS
+    } from '../tech-race-adapter.js';
+
+    const { GLTFLoader } = factory(THREE);
+    const gltfLoader = new GLTFLoader();
+
+    // Minimal WebGL-ready DOM/scene wiring for real createCampaign() in browser
+    const dummyHud = document.createElement('div');
+    dummyHud.hidden = true;
+    document.body.append(dummyHud);
+    const ids = new Map([['hud', dummyHud]]);
+    const getEl = id => {
+      if (!ids.has(id)) { const el = document.createElement('span'); ids.set(id, el); }
+      return ids.get(id);
+    };
+
+    const saves = createSaves({ storage: window.localStorage, rules: gearRules, startingSite });
+    const gear = gearRules.createGear({ storage: saves.character });
+    if (!gear.recall()) {
+      gear.take(gear.make({ kind: 'helmet', l: 2, r: 1 }));
+      gear.gain(150);
+    }
+    if (!saves.site()) {
+      const seedSite = { ...startingSite(), cash: 125000, raids: 2, contract: 1, mission_ext: { v: 1, stage: 'pilot' } };
+      saves.checkpoint(seedSite, gear.state);
+    }
+
+    const campaign = createCampaign({
+      squads: () => [],
+      crowd: 10,
+      THREE,
+      scene: new THREE.Scene(),
+      cam: new THREE.PerspectiveCamera(),
+      hand: new THREE.Group(),
+      touch: false,
+      $: getEl,
+      man: { x: 0, z: 0 },
+      C: [],
+      S: [],
+      foes: [],
+      place() {},
+      solid: () => false,
+      spawn: () => null,
+      hurtFoe() {},
+      BLOW: {},
+      explode() {},
+      puff() {},
+      sparks() {},
+      dust() {},
+      sound() {},
+      say() {},
+      label() {},
+      money: n => `$${Math.round(n)}`,
+      trace() {},
+      col: () => false,
+      rayChunks: () => ({ i: -1 }),
+      load: () => Promise.resolve({ scene: new THREE.Group() }),
+      gear,
+      saves,
+      bonus: () => ({ special: new Set(), build: 0, unit: 0, wall: 0, cash: 0, plant: 0, dense: 0, pay: 0, warn: 0, srange: 0, srate: 0, sentry: 0, reach: 0, repair: 0, rise: 0 }),
+      driving: () => false,
+      roleChanged() {},
+      dirty() {}
+    });
+
+    const pkg = await loadTechRacePackageData({ baseUrl: '../tech-race/data' });
+    const adapter = createNativeTechRaceAdapter({ ...pkg, campaign });
+    campaign.begin();
+
+    const host = document.getElementById('tr-workbench-host');
+    const mountOpts = {
+      three: THREE,
+      gltfLoader,
+      assetBaseUrl: '/cms',
+      title: 'ODC Tech Race · Authoritative Assembly Workbench'
+    };
+    const handle = adapter.mountWorkbench(host, mountOpts);
+
+    window.__TECH_RACE_004__ = {
+      adapter,
+      campaign,
+      saves,
+      gear,
+      handle,
+      THREE,
+      CURRENT_KEY: CURRENT,
+      UPSTREAM_RESET_STATUS,
+      unmount: () => adapter.unmountWorkbench(),
+      remount: () => {
+        const next = adapter.mountWorkbench(host, mountOpts);
+        window.__TECH_RACE_004__.handle = next;
+        return next;
+      }
+    };
+  </script>
+</body>
+</html>

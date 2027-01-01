@@ -1,0 +1,489 @@
+{
+  "$schema_version": "engineering_contracts_v1.0",
+  "expansion_id": "GAME-TECH-RACE-002",
+  "simulation_notice": "All stats, capacities, thermals, and rewards are fictional teaching abstractions for game simulation only; not real-world engineering specifications.",
+  "checkpoint_compat": "checkpoint.v2",
+  "namespace_key": "tech_race_ext",
+  "depends_on_catalog": "data/tech_catalog_v1.json (GAME-TECH-RACE-001B)",
+  "verified_item_ids_ref": [
+    "chassis_4u_gpu",
+    "rack_42u_frame",
+    "cpu_nexus_x8",
+    "gpu_tensor_a4",
+    "dimm_ecc_64",
+    "ssd_nvme_4t",
+    "nic_opt_200",
+    "psu_plat_2400",
+    "cool_manifold_1800",
+    "rails_4u_slide",
+    "switch_tor_1u",
+    "pdu_zero_u_20kw"
+  ],
+  "verified_meshy_assets_ref": [
+    "asset_chassis_4u_gpu_meshy",
+    "asset_rack_42u_meshy",
+    "asset_switch_tor_1u_meshy"
+  ],
+  "verified_rarities_ref": [
+    "common",
+    "rare",
+    "epic"
+  ],
+  "bounded_progression": {
+    "max_stat_multiplier": 1.48,
+    "max_cost_multiplier": 1.85,
+    "max_upgrade_tiers": 3,
+    "max_contract_credits": 95000,
+    "min_contract_credits": 8000,
+    "rarity_tiers": {
+      "common": {
+        "tier": 1,
+        "stat_mult": 1.0,
+        "cost_mult": 1.0,
+        "salvage_ratio": 0.45
+      },
+      "rare": {
+        "tier": 2,
+        "stat_mult": 1.22,
+        "cost_mult": 1.35,
+        "salvage_ratio": 0.55
+      },
+      "epic": {
+        "tier": 3,
+        "stat_mult": 1.48,
+        "cost_mult": 1.85,
+        "salvage_ratio": 0.65
+      }
+    }
+  },
+  "educational_tooltips": {
+    "chassis_4u_gpu": "Fictional teaching abstraction: A 4U chassis groups compute, memory, storage, power, and cooling into one serviceable rack-mounted node.",
+    "cpu_nexus_x8": "Fictional teaching abstraction: Host processors coordinate workloads, memory access, and I/O across the server node.",
+    "gpu_tensor_a4": "Fictional teaching abstraction: Compute accelerators deliver high parallel throughput but drive higher power and thermal loads.",
+    "dimm_ecc_64": "Fictional teaching abstraction: Error-correcting memory helps keep simulated long-running workloads stable.",
+    "ssd_nvme_4t": "Fictional teaching abstraction: Fast local flash blades reduce queueing delays for staging and scratch data.",
+    "nic_opt_200": "Fictional teaching abstraction: Optical network interface cards link each server to the Top-of-Rack switch fabric.",
+    "psu_plat_2400": "Fictional teaching abstraction: Higher-efficiency power supplies convert input power with less wasted heat.",
+    "cool_manifold_1800": "Fictional teaching abstraction: Direct-plate cooling removes heat closer to the source, raising the safe thermal ceiling.",
+    "rails_4u_slide": "Fictional teaching abstraction: Tool-less slide rails let crews safely install and service heavy 4U nodes inside a 42U rack.",
+    "switch_tor_1u": "Fictional teaching abstraction: Top-of-Rack switches aggregate server links inside a cabinet and interconnect racks into a cluster.",
+    "pdu_zero_u_20kw": "Fictional teaching abstraction: Metered power distribution units supply and monitor rack electrical capacity before commissioning.",
+    "rack_42u_frame": "Fictional teaching abstraction: A 42U cabinet organizes standardized vertical slots (1U = 0.04445m pitch) for airflow and cabling."
+  },
+  "contracts": [
+    {
+      "id": "C01",
+      "title": "First Light Cluster",
+      "tier": 1,
+      "requires": [],
+      "objective_summary": "Commission a connected 2-rack starter cluster using 2 assembled 4U GPU servers, 1 ToR switch, and 1 PDU per rack.",
+      "gates": {
+        "min_commissioned_racks": 2,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 1200,
+        "min_avg_efficiency": 0.85,
+        "max_heat_to_cooling_ratio": 1.0
+      },
+      "recommended_items": [
+        "chassis_4u_gpu",
+        "rack_42u_frame",
+        "switch_tor_1u",
+        "pdu_zero_u_20kw"
+      ],
+      "rewards": {
+        "credits": 12000,
+        "loot_pool": [
+          "cpu_nexus_x8",
+          "dimm_ecc_64",
+          "ssd_nvme_4t"
+        ],
+        "guaranteed_rarity": "common",
+        "claim_key": "contract_c01_first_light"
+      },
+      "success_criteria": "Both racks pass power/cooling checks, interconnect is active, and cluster compute exceeds 1,200 pts.",
+      "failure_criteria": "Missing PDU/switch, unlinked racks, empty chassis, or heat draw exceeding cooling capacity."
+    },
+    {
+      "id": "C02",
+      "title": "Memory Bandwidth Audit",
+      "tier": 1,
+      "requires": [
+        "C01"
+      ],
+      "objective_summary": "Upgrade starter nodes with additional Sim-ECC memory modules while holding thermal headroom.",
+      "gates": {
+        "min_commissioned_racks": 2,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 1450,
+        "min_avg_efficiency": 0.88,
+        "max_heat_to_cooling_ratio": 0.95
+      },
+      "recommended_items": [
+        "dimm_ecc_64",
+        "cool_manifold_1800"
+      ],
+      "rewards": {
+        "credits": 15000,
+        "loot_pool": [
+          "dimm_ecc_64",
+          "cool_manifold_1800"
+        ],
+        "guaranteed_rarity": "common",
+        "claim_key": "contract_c02_memory_audit"
+      },
+      "success_criteria": "Cluster averages >= 0.88 efficiency with >= 1,450 compute pts and heat <= 95% of cooling cap.",
+      "failure_criteria": "Adding accelerators without memory balance or letting efficiency dip below 0.88."
+    },
+    {
+      "id": "C03",
+      "title": "Optical Spine Tie-In",
+      "tier": 1,
+      "requires": [
+        "C02"
+      ],
+      "objective_summary": "Standardize 200G optical NICs across all mounted 4U nodes and verify clean rack-to-rack switching.",
+      "gates": {
+        "min_commissioned_racks": 2,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 1600,
+        "min_avg_efficiency": 0.89,
+        "max_heat_to_cooling_ratio": 0.95
+      },
+      "recommended_items": [
+        "nic_opt_200",
+        "switch_tor_1u"
+      ],
+      "rewards": {
+        "credits": 18000,
+        "loot_pool": [
+          "nic_opt_200",
+          "rails_4u_slide"
+        ],
+        "guaranteed_rarity": "rare",
+        "claim_key": "contract_c03_optical_spine"
+      },
+      "success_criteria": "Interconnected racks pass commissioning at >= 0.89 avg efficiency with >= 1,600 compute pts.",
+      "failure_criteria": "Unconnected switch fabric or duplicate server mounting across racks."
+    },
+    {
+      "id": "C04",
+      "title": "Thermal Margin Proof",
+      "tier": 2,
+      "requires": [
+        "C03"
+      ],
+      "objective_summary": "Commission a 3-rack row engineered to keep total simulated heat below 85% of cooling capacity.",
+      "gates": {
+        "min_commissioned_racks": 3,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 2600,
+        "min_avg_efficiency": 0.9,
+        "max_heat_to_cooling_ratio": 0.85
+      },
+      "recommended_items": [
+        "cool_manifold_1800",
+        "psu_plat_2400"
+      ],
+      "rewards": {
+        "credits": 24000,
+        "loot_pool": [
+          "cool_manifold_1800",
+          "psu_plat_2400"
+        ],
+        "guaranteed_rarity": "rare",
+        "claim_key": "contract_c04_thermal_margin"
+      },
+      "success_criteria": "3 commissioned racks hold heat <= 85% of cooling cap and >= 0.90 avg efficiency.",
+      "failure_criteria": "Any rack exceeds 85% thermal load or misses a cooling manifold."
+    },
+    {
+      "id": "C05",
+      "title": "High-Efficiency Compute Sprint",
+      "tier": 2,
+      "requires": [
+        "C04"
+      ],
+      "objective_summary": "Expand to 4 commissioned racks using rare-tier accelerators without tripping power limits.",
+      "gates": {
+        "min_commissioned_racks": 4,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 4200,
+        "min_avg_efficiency": 0.9,
+        "max_heat_to_cooling_ratio": 0.9
+      },
+      "recommended_items": [
+        "gpu_tensor_a4",
+        "psu_plat_2400"
+      ],
+      "rewards": {
+        "credits": 32000,
+        "loot_pool": [
+          "gpu_tensor_a4",
+          "cpu_nexus_x8"
+        ],
+        "guaranteed_rarity": "rare",
+        "claim_key": "contract_c05_compute_sprint"
+      },
+      "success_criteria": "4 interconnected racks achieve >= 4,200 compute pts at >= 0.90 efficiency.",
+      "failure_criteria": "Overdrawing PDU supply or commissioning unpopulated chassis."
+    },
+    {
+      "id": "C06",
+      "title": "NVMe Scratch Fabric",
+      "tier": 2,
+      "requires": [
+        "C05"
+      ],
+      "objective_summary": "Outfit a 4-rack row with fast NVMe blades and tool-less rails for rapid serviceability.",
+      "gates": {
+        "min_commissioned_racks": 4,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 4600,
+        "min_avg_efficiency": 0.91,
+        "max_heat_to_cooling_ratio": 0.88
+      },
+      "recommended_items": [
+        "ssd_nvme_4t",
+        "rails_4u_slide"
+      ],
+      "rewards": {
+        "credits": 36000,
+        "loot_pool": [
+          "ssd_nvme_4t",
+          "nic_opt_200"
+        ],
+        "guaranteed_rarity": "rare",
+        "claim_key": "contract_c06_nvme_fabric"
+      },
+      "success_criteria": "4 racks pass commissioning with >= 4,600 compute pts and >= 0.91 efficiency.",
+      "failure_criteria": "Efficiency below 0.91 or rack U-slot collisions during mounting."
+    },
+    {
+      "id": "C07",
+      "title": "Balanced Power Row",
+      "tier": 2,
+      "requires": [
+        "C06"
+      ],
+      "objective_summary": "Commission a 5-rack pod keeping every cabinet powered by metered PDUs with zero overload.",
+      "gates": {
+        "min_commissioned_racks": 5,
+        "min_servers_per_rack": 2,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 6000,
+        "min_avg_efficiency": 0.91,
+        "max_heat_to_cooling_ratio": 0.88
+      },
+      "recommended_items": [
+        "pdu_zero_u_20kw",
+        "psu_plat_2400"
+      ],
+      "rewards": {
+        "credits": 42000,
+        "loot_pool": [
+          "psu_plat_2400",
+          "cool_manifold_1800"
+        ],
+        "guaranteed_rarity": "rare",
+        "claim_key": "contract_c07_balanced_power"
+      },
+      "success_criteria": "5 commissioned racks reach >= 6,000 compute pts with zero power deficits.",
+      "failure_criteria": "Any single rack missing a PDU or exceeding supply wattage."
+    },
+    {
+      "id": "C08",
+      "title": "Hall A Consolidation",
+      "tier": 3,
+      "requires": [
+        "C07"
+      ],
+      "objective_summary": "Scale to 6 commissioned racks with 3 servers per rack to prove dense vertical layout discipline.",
+      "gates": {
+        "min_commissioned_racks": 6,
+        "min_servers_per_rack": 3,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 1,
+        "require_interconnect": true,
+        "min_compute_pts": 9800,
+        "min_avg_efficiency": 0.91,
+        "max_heat_to_cooling_ratio": 0.88
+      },
+      "recommended_items": [
+        "chassis_4u_gpu",
+        "rack_42u_frame",
+        "switch_tor_1u"
+      ],
+      "rewards": {
+        "credits": 52000,
+        "loot_pool": [
+          "gpu_tensor_a4",
+          "cool_manifold_1800"
+        ],
+        "guaranteed_rarity": "epic",
+        "claim_key": "contract_c08_hall_a"
+      },
+      "success_criteria": "6 interconnected racks hold 3+ servers each with >= 9,800 compute pts.",
+      "failure_criteria": "Fewer than 3 assembled servers in any rack or thermal ratio > 0.88."
+    },
+    {
+      "id": "C09",
+      "title": "Dual-PDU Resiliency Prep",
+      "tier": 3,
+      "requires": [
+        "C08"
+      ],
+      "objective_summary": "Install dual metered PDUs per rack across a 6-rack row to prepare for redundant hall operation.",
+      "gates": {
+        "min_commissioned_racks": 6,
+        "min_servers_per_rack": 3,
+        "min_switches_per_rack": 1,
+        "min_pdus_per_rack": 2,
+        "require_interconnect": true,
+        "min_compute_pts": 10500,
+        "min_avg_efficiency": 0.92,
+        "max_heat_to_cooling_ratio": 0.85
+      },
+      "recommended_items": [
+        "pdu_zero_u_20kw",
+        "psu_plat_2400"
+      ],
+      "rewards": {
+        "credits": 60000,
+        "loot_pool": [
+          "psu_plat_2400",
+          "nic_opt_200"
+        ],
+        "guaranteed_rarity": "epic",
+        "claim_key": "contract_c09_dual_pdu"
+      },
+      "success_criteria": "Every rack carries >= 2 PDUs, >= 0.92 efficiency, and >= 10,500 compute pts.",
+      "failure_criteria": "Single-PDU rack configuration or unlinked cabinet."
+    },
+    {
+      "id": "C10",
+      "title": "Dual-Switch Fabric Drill",
+      "tier": 3,
+      "requires": [
+        "C09"
+      ],
+      "objective_summary": "Upgrade all 6 racks to dual ToR optical switches for resilient switching pathways.",
+      "gates": {
+        "min_commissioned_racks": 6,
+        "min_servers_per_rack": 3,
+        "min_switches_per_rack": 2,
+        "min_pdus_per_rack": 2,
+        "require_interconnect": true,
+        "min_compute_pts": 11200,
+        "min_avg_efficiency": 0.92,
+        "max_heat_to_cooling_ratio": 0.85
+      },
+      "recommended_items": [
+        "switch_tor_1u",
+        "nic_opt_200"
+      ],
+      "rewards": {
+        "credits": 70000,
+        "loot_pool": [
+          "switch_tor_1u",
+          "gpu_tensor_a4"
+        ],
+        "guaranteed_rarity": "epic",
+        "claim_key": "contract_c10_dual_switch"
+      },
+      "success_criteria": "All 6 racks pass commissioning with 2 ToR switches and 2 PDUs each.",
+      "failure_criteria": "Missing second switch or efficiency falling below 0.92."
+    },
+    {
+      "id": "C11",
+      "title": "Cool-Aisle Expansion (8 Racks)",
+      "tier": 3,
+      "requires": [
+        "C10"
+      ],
+      "objective_summary": "Bring an 8-rack redundant pod online while holding heat below 82% of cooling capacity.",
+      "gates": {
+        "min_commissioned_racks": 8,
+        "min_servers_per_rack": 3,
+        "min_switches_per_rack": 2,
+        "min_pdus_per_rack": 2,
+        "require_interconnect": true,
+        "min_compute_pts": 15000,
+        "min_avg_efficiency": 0.92,
+        "max_heat_to_cooling_ratio": 0.82
+      },
+      "recommended_items": [
+        "cool_manifold_1800",
+        "chassis_4u_gpu",
+        "gpu_tensor_a4"
+      ],
+      "rewards": {
+        "credits": 82000,
+        "loot_pool": [
+          "cool_manifold_1800",
+          "gpu_tensor_a4"
+        ],
+        "guaranteed_rarity": "epic",
+        "claim_key": "contract_c11_cool_aisle"
+      },
+      "success_criteria": "8 interconnected dual-PDU/dual-switch racks reach >= 15,000 compute pts at <= 82% heat ratio.",
+      "failure_criteria": "Thermal ratio above 0.82 or fewer than 8 commissioned racks."
+    },
+    {
+      "id": "C12",
+      "title": "Redundant Hall Sign-Off",
+      "tier": 3,
+      "requires": [
+        "C11"
+      ],
+      "objective_summary": "Commission the full 10-rack redundant hall with dual PDUs, dual ToR switches, and peak efficiency.",
+      "gates": {
+        "min_commissioned_racks": 10,
+        "min_servers_per_rack": 3,
+        "min_switches_per_rack": 2,
+        "min_pdus_per_rack": 2,
+        "require_interconnect": true,
+        "min_compute_pts": 20000,
+        "min_avg_efficiency": 0.93,
+        "max_heat_to_cooling_ratio": 0.8
+      },
+      "recommended_items": [
+        "rack_42u_frame",
+        "chassis_4u_gpu",
+        "switch_tor_1u",
+        "pdu_zero_u_20kw"
+      ],
+      "rewards": {
+        "credits": 95000,
+        "loot_pool": [
+          "gpu_tensor_a4",
+          "cpu_nexus_x8",
+          "cool_manifold_1800"
+        ],
+        "guaranteed_rarity": "epic",
+        "claim_key": "contract_c12_redundant_hall"
+      },
+      "success_criteria": "10 interconnected redundant racks deliver >= 20,000 compute pts at >= 0.93 efficiency and <= 80% thermal ratio.",
+      "failure_criteria": "Any rack lacks dual PDU/switch redundancy or exceeds 80% cooling utilization."
+    }
+  ]
+}

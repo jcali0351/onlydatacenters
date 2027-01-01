@@ -4,7 +4,7 @@
 import {campus} from "./campus-plot.js";
 export const TOOLS=[
   {id:"fix",name:"Repair torch",note:"Hold on a fault or a damaged hall"},
-  {id:"pod",name:"Server pod",cost:40000,note:"Pause → Site construction"},
+  {id:"pod",name:"Server pod",cost:40000,note:"Construction · H"},
   {id:"cool",name:"Cooling unit",cost:25000,note:"Cools 4 MW"},
   {id:"power",name:"Generator",cost:30000,note:"Powers 4 MW"},
   {id:"sentry",name:"Sentry gun",cost:35000,note:"Fires on raiders by itself"},
@@ -216,7 +216,7 @@ export function createCampaign(g){
   function ghostly(kind,ok){if(!ghost||ghost.kind!==kind){if(ghost)scene.remove(ghost.o);const g2=model(kind),m=new THREE.MeshBasicMaterial({color:0x55ffb0,transparent:true,opacity:.42,depthWrite:false});g2.traverse(q=>{if(q.isMesh){q.material=m;q.castShadow=q.receiveShadow=false}});scene.add(g2);ghost={kind,o:g2,m}}ghost.o.visible=true;ghost.o.position.set(spot.x,.02,spot.z);ghost.o.rotation.y=s.spin;ghost.m.color.set(ok?0x55ffb0:0xff5a3a)}
   function weld(x,y,z){for(let i=0;i<2;i++)puff(x+R(-.1,.1),y+R(-.1,.1),z+R(-.1,.1),R(-3,3),R(0,4),R(-3,3),R(.02,.05),0,R(.2,.5),pick([0xbfe9ff,0xfff0c8,0xffc266]),1,1,12);puff(x,y,z,0,0,0,.34,0,.05,0xaee4ff,.8,1);sound("weld",x,z)}
   function useTool(dt,down,press){
-    look();const t=TOOLS[s.tool];hint="";if(t.id==="pod"){if(ghost)ghost.o.visible=false;hint="Pause → Site construction to build a hall";return}const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
+    look();const t=TOOLS[s.tool];hint="";if(t.id==="pod"){if(ghost)ghost.o.visible=false;hint="Construction · H to build a hall";return}const build=t.cost;if(!build&&ghost)ghost.o.visible=false;
     if(build){const x=Math.round(spot.x*2)/2,z=Math.round(spot.z*2)/2;spot.set(x,0,z);const ok=free(t.id,x,z),cost=price(t),rich=s.cash>=cost;ghostly(t.id,ok&&rich);hint=!rich?"Need "+money(cost)+" for a "+t.name.toLowerCase():ok?(touch?"Fire":"Click")+" to build, "+money(cost)+(touch?"":" · R turns it"):z>-39.5||z<-59?"Build inside the site, in front of the halls":"No room here";if(press&&ok&&rich){s.cash-=cost;add(t.id,x,z,s.spin).paid=cost;note("built");xp(25);store();dust(x,.2,z,10,1.4);cue("build");say(t.name+" going up")}else if(press)cue("denied");return}
     if(t.id==="sell"){if(aimUnit){hint=(touch?"Fire":"Click")+" to remove this "+aimUnit.name.toLowerCase()+", +"+money((aimUnit.paid??price(TOOLS.find(q=>q.id===aimUnit.kind)))/2);if(press){s.cash+=(aimUnit.paid??price(TOOLS.find(q=>q.id===aimUnit.kind)))/2;dust(aimUnit.x,.4,aimUnit.z,12,1.5);drop(aimUnit)}}else hint="Point at something you built";return}
     // repair: a unit first, then whatever is missing from a hall
@@ -224,15 +224,23 @@ export function createCampaign(g){
     let near=null,dn=9;const p=V(o.x+d.x*4.5,Math.max(.4,o.y+d.y*4.5),o.z+d.z*4.5);for(const h of halls){if(Math.hypot(h.x-p.x,h.z-p.z)>30)continue;for(const i of broken(h)){const c=C[i],q=Math.hypot(c.x-p.x,(c.y-p.y)*.7,c.z-p.z)+c.y*.12;if(q<dn){dn=q;near=[h,i]}}}
     if(near){const[h,i]=near,c=C[i];hint="Hold to rebuild "+h.name;if(down){weld(c.x,c.y,c.z);s.work=(s.work||0)+dt*(1+B().repair/100)*(perk("tool_phase_wrench_or_pulse_baton")&&story.ledger.state.role_choices.M01==="engineer"?1.2:1);if(s.work>.1){s.work=0;const cost=250;if(s.cash<cost){hint="Out of money";return}s.cash-=cost;note("panels");xp(2);c.alive=true;c.hp=c.hp0;place(i);g.dirty();h.gone=Math.max(0,h.gone-c.val);if(h.gone<h.value*.5)h.down=false}}}
     else hint=s.units.some(u=>u.fault)?"Find the warning sign":"Nothing to repair here"}
-  function role(r){if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;bootAge=-1;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
+  function role(r){leaveBuild();if(!s.on||r===s.role)return;s.role=r;const e=r==="engineer";tablet.visible=e;bootAge=-1;if(ghost)ghost.o.visible=false;g.roleChanged(e);chips();say(e?"Engineer: tools out":"Security: weapons hot");sound("reload")}
   function pickTool(i){s.tool=(i+TOOLS.length)%TOOLS.length;screenT=0;cue("tool")}
 
   // ------------------------------------------------------------ on screen
-  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd><button type="button" id="trBenchBtn" data-tr="workbench" title="Open Hardware Assembly Workbench (U)">Workbench</button><kbd>U</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(b.dataset.tr==="workbench")openWorkbench();else role(b.dataset.r)});$("hud").append(bar);
+  const bar=document.createElement("div");bar.id="role";bar.hidden=true;bar.setAttribute("role","group");bar.setAttribute("aria-label","Loadout");bar.innerHTML='<button type="button" data-r="engineer">Engineer</button><button type="button" data-r="security">Security</button><kbd>Q</kbd><button type="button" data-r="construction" title="Construction (H / D-pad left)">Construction</button><kbd>H</kbd><button type="button" id="trBenchBtn" data-tr="workbench" title="Open Hardware Assembly Workbench (U)">Workbench</button><kbd>U</kbd>';for(const b of bar.querySelectorAll("button"))b.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();if(b.dataset.tr==="workbench")openWorkbench();else if(b.dataset.r==="construction")buildMode();else role(b.dataset.r)});$("hud").append(bar);
   const tip=document.createElement("p");tip.id="job";tip.hidden=true;$("hud").append(tip);
-  function chips(){for(const b of bar.querySelectorAll("button[data-r]"))b.setAttribute("aria-pressed",b.dataset.r===s.role)}
+  function leaveBuild(){if(plots.building){plots.leave();chips()}}
+  function buildMode(){
+    if(!s.on||g.driving()||$("hud").hidden||trOverlay||trOpening)return;
+    if(plots.building)return leaveBuild();
+    role("engineer");plots.open(true);chips();
+  }
+  bar.addEventListener("click",e=>{if(e.detail===0&&e.target.matches("button"))e.target.dispatchEvent(new Event("pointerdown"))});
+  function chips(){for(const b of bar.querySelectorAll("button[data-r]"))b.setAttribute("aria-pressed",b.dataset.r===(plots.building?"construction":s.role))}
   let trOverlay=null,trOpening=null;
   async function openWorkbench(){
+    leaveBuild();
     if(!s.on)return null;
     if(trOverlay)return trOverlay;
     if(trOpening)return trOpening;
@@ -266,9 +274,13 @@ export function createCampaign(g){
   function board(){if(!race)return;raceEl.hidden=!s.on;raceEl.replaceChildren(...race.standing().map(q=>{const li=document.createElement("li"),a=document.createElement("b"),b=document.createElement("span"),i=document.createElement("i"),u=document.createElement("u");li.style.setProperty("--c",q.color);if(q.you)li.className="you";a.textContent=q.name;b.textContent=q.state||q.agi.toFixed(1)+"%";u.style.width=q.agi+"%";i.append(u);li.append(a,b,i);return li}))}
   function step(dt,down){if(!s.on)return;clock+=dt;operate(dt);raid(dt);sentries(dt);race?.step(dt,s.served);if((boardT-=dt)<0){boardT=.5;board()}
     for(const u of s.units){if(u.rise<1){u.rise=Math.min(1,u.rise+dt/1.1*(1+B().rise/100));const e=1-Math.pow(1-u.rise,3);u.node.position.y=-2.4*(1-e);if(Math.random()<dt*16)dust(u.x+R(-1.4,1.4),.1,u.z+R(-1,1),1,.6)}if(u.node.fan&&!u.fault)u.node.fan.rotation.z+=dt*11;const l=u.node.lamp;if(l)l.material=u.fault?(clock*3%1<.5?lampBad:M.dark):lampOn;u.sign.visible=!!u.fault;if(u.fault){u.sign.position.y=(u.kind==="pod"?3.35:2.65)+Math.sin(clock*3)*.08;if(Math.random()<dt*3)puff(u.x+R(-.8,.8),1.8,u.z,R(-.2,.2),1.3,R(-.2,.2),.25,.8,1.3,u.kind==="cool"?0xdff4ff:0x3a3633,.35)}else if(u.node.stack&&Math.random()<dt*5){const p=u.node.stack.clone().applyAxisAngle(V(0,1,0),u.ry);puff(u.x+p.x,p.y,u.z+p.z,R(-.1,.1)+.2,1.3,R(-.1,.1),.12,.5,1.1,0x5a5652,.25)}}
-    if(s.role==="engineer"&&!g.driving()){useTool(dt,down,down&&!wasDown);displayStep(dt)}else{bootAge=-1;hint="";if(ghost)ghost.o.visible=false}wasDown=down}
+    if(g.driving())leaveBuild();
+    if(s.role==="engineer"&&!g.driving()){
+      if(plots.building){plots.update(dt);hint="";if(ghost)ghost.o.visible=false}
+      else useTool(dt,down,down&&!wasDown);
+      displayStep(dt)}else{bootAge=-1;hint="";if(ghost)ghost.o.visible=false}wasDown=down}
   // units are solid to walk into
   const blocks=(x,z,r)=>s.on&&(plots.blocks(x,z,r)||s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r}));
-  const api={suspendDisplay(){lastDisplay=0},openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  const api={buildMode,advanceBuild:plots.advance,get building(){return plots.building},suspendDisplay(){leaveBuild();lastDisplay=0},openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
   return api;
 }

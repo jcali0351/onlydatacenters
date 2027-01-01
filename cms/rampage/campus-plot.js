@@ -137,10 +137,16 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
       return link.reason?link:{...link,next:{...plot,phase:power?"power":"cooling"}};
     }
     if(p.next?.phase==="mounted"&&(!hall||man.y>1.6||Math.abs(man.x-hall.position.x)>3.2||Math.abs(man.z-hall.position.z)>2.35))
-      return {reason:"Enter the cyan doorway from the +Z side. Pause inside, facing the rack preview."};
+      return {reason:"Enter the cyan doorway from the +Z side. Stand inside, facing the rack preview."};
     return p;
   }
-  function open(){
+  let tick=null;
+  function leave(){
+    if(!tick)return;
+    tick=null;
+    const old=dialog;dialog=null;old.close();old.remove();
+  }
+  function open(live=false){
     if(!s.on||dialog)return;
     const d=dialog=document.createElement("dialog");
     d.style.cssText="padding:24px;width:min(400px,84vw);box-sizing:border-box;background:#091927;color:#e5f8ff;border:1px solid #289abe;border-radius:16px;font:16px/1.5 system-ui";
@@ -148,11 +154,16 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     const [balance,details,status]=d.querySelectorAll("p"),[action,back]=d.querySelectorAll("button");
     for(const b of [action,back])b.style.cssText="padding:12px;border-radius:8px;margin-top:8px;background:#7be4ff;color:#062134;font-weight:bold;min-height:44px";
     d.style.maxHeight="85dvh";d.style.overflow="auto";
+    if(live){d.id="buildHUD";d.setAttribute("aria-label","Hall 01 construction");back.textContent="Close"}
     d.onclose=()=>{d.remove();if(dialog===d)dialog=null};
-    back.onclick=()=>d.close();
-    d.addEventListener("keydown",e=>{e.stopPropagation();if(e.repeat)e.preventDefault()});
+    back.onclick=()=>live?leave():d.close();
+    d.addEventListener("keydown",e=>{if(!live)e.stopPropagation();if(e.repeat&&(!live||e.code==="Enter"||e.code==="Space"))e.preventDefault()});
+    let reviewing=false,stamp="",refreshIn=0;
     function show(review=false){
       const t=tech(),base=proposal(t),upgrade=indoor(s,plot,t),p=upgrade||base;
+      const signature=JSON.stringify(p);
+      if(live&&review&&reviewing&&signature!==stamp)review=false;
+      reviewing=review;stamp=signature;
       balance.textContent="Site cash $"+Math.floor(s.cash).toLocaleString("en-US")+" · Workbench "+(t?.credits??"unopened")+(t?" credits":"");
       details.textContent=plot&&hall?"Hall 01 · X "+hall.position.x+" / Z "+hall.position.z+" · "+s.power.toFixed(1)+" MW power / "+s.cooling.toFixed(1)+" MW cooling / "+s.load.toFixed(1)+" MW load. A fitted hall adds one 2 MW game load. Add power and cooling to serve it.":"Reserve the nearest clear 8 × 6 m lot. Existing pods stay online. Site cash pays for construction.";
       status.textContent=review?"Confirm this change to your saved site.":(base.reason||"")+(online(plot,t)?" · Indoor additions: "+(plot.indoor||0)+(s.cash<price?" · $40,000 per additional 2 MW":""):"");
@@ -162,10 +173,16 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
         const dx=hall.position.x-man.x,dz=hall.position.z+3-man.z;
         const angle=Math.atan2(dx,-dz)+man.yaw;
         const turn=Math.round(Math.atan2(Math.sin(angle),Math.cos(angle))*180/Math.PI);
-        details.textContent="Cyan entrance · "+Math.round(Math.hypot(dx,dz))+" m away · "+(Math.abs(turn)<8?"ahead":Math.abs(turn)+"° "+(turn>0?"right":"left"))+". Pause inside to fit the rack. Parts display through the amber doorway on the right.";
+        details.textContent="Cyan entrance · "+Math.round(Math.hypot(dx,dz))+" m away · "+(Math.abs(turn)<8?"ahead":Math.abs(turn)+"° "+(turn>0?"right":"left"))+". Stand inside to fit the rack. Parts display through the amber doorway on the right.";
       }
       if(phase==="shell"&&!p.next)details.textContent+=" Use Hardware Workbench to seat and commit two 4U servers, then a 42U frame with PDU, servers and switch. Commit the rack before fitting.";
       if(phase==="online")details.textContent+=" Serving "+s.served.toFixed(1)+" MW across the site.";
+      if(live){
+        balance.textContent="$"+Math.floor(s.cash).toLocaleString("en-US")+" site cash · "+s.served.toFixed(1)+" MW served";
+        details.textContent=phase==="shell"?details.textContent.split(". Stand")[0]:phase==="start"?"Reserve a clear lot. Existing pods stay online.":phase==="lot"?"Enclose the marked pad, then walk inside.":phase==="online"?"Hall online · "+plot.rack:"Power "+s.power.toFixed(1)+" / Cooling "+s.cooling.toFixed(1)+" MW";
+        status.textContent=review?"Confirm or close to cancel":phase==="online"?"Site income active · "+(plot.indoor||0)+" indoor additions":p.reason||"";
+      }
+      if(live&&phase==="shell"&&p.next)details.textContent="Inside Hall 01 · Rack ready to fit";
       action.hidden=!p.next;
       action.disabled=!p.next;
       if(p.install)status.textContent=review?"Install and link this utility using site cash?":"Additional site capacity required.";
@@ -185,7 +202,11 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
         if(saved){if(!hall||old?.phase==="lot")draw();show()}
       };
     }
-    show();document.body.append(d);d.showModal();
+    show();
+    if(live){
+      document.getElementById("hud").append(d);d.show();if(d.contains(document.activeElement))document.activeElement.blur();
+      tick=dt=>{if((refreshIn-=dt)<=0){refreshIn=.45;show(reviewing)}};
+    }else{document.body.append(d);d.showModal()}
   }
-  return {open,blocks,load:()=>fitted&&(plot.v===1||plot.phase==="online")?2*(1+(plot.indoor||0)):0,refresh(t){const next=mounted(plot,t);if(next!==fitted){fitted=next;draw()}if(hall)hall.userData.standby=!online(plot,t)},save:()=>plot,begin(value){plot=value;fitted=mounted(plot,tech());draw()},clear(){dialog?.close();plot=undefined;fitted=false;remove()}};
+  return {open,leave,get building(){return !!tick},update:dt=>tick?.(dt),advance(){if(tick)dialog.querySelector("button").click()},blocks,load:()=>fitted&&(plot.v===1||plot.phase==="online")?2*(1+(plot.indoor||0)):0,refresh(t){const next=mounted(plot,t);if(next!==fitted){fitted=next;draw()}if(hall)hall.userData.standby=!online(plot,t)},save:()=>plot,begin(value){plot=value;fitted=mounted(plot,tech());draw()},clear(){leave();dialog?.close();plot=undefined;fitted=false;remove()}};
 }

@@ -113,8 +113,8 @@ export function* stages(THREE,rack,o={}){
     triangles:{full:T.length,near:[count(G.near.front),count(G.near.rear)],mid:[count(G.mid.front),count(G.mid.rear)],far:count(G.far)}}}
 
 // A room of racks. count: how many places. tier: which BUDGET to start with. range: metres from the rows beyond which nothing
-// at all is drawn. shadows: false for racks that cast none. place(i,x,y,z,turn) stands rack i on the floor at x, y, z, turned
-// about the vertical (0 faces +Z). update(eye,camera) chooses each rack's version; call it every frame, it does nothing until
+// at all is drawn. shadows: false for racks that cast none. shadeMaterial: another room's, to share it. place(i,x,y,z,turn,scale)
+// stands rack i on the floor at x, y, z, turned about the vertical (0 faces +Z), optionally scaled (a Vector3) to fit its block. update(eye,camera) chooses each rack's version; call it every frame, it does nothing until
 // something has moved. With a camera (its world matrix up to date), the racks it cannot see wear the far version and take
 // no place in the budget, so the detail goes where the player looks; without one, every rack competes by distance alone.
 // The drawn versions cast no shadow themselves: four plain boxes inside each rack cast it, so a room of racks costs the sun's
@@ -131,11 +131,11 @@ export function createRows(THREE,v,o={}){
     const parts=[B(b.min.x+.02,b.max.x-.02,b.min.y,top,zr,zf),B(b.min.x+.01,b.min.x+.03,b.min.y,top,back,zf),B(b.max.x-.03,b.max.x-.01,b.min.y,top,back,zf),B(b.min.x+.01,b.max.x-.01,top-.02,top,back,zf)];
     for(const k of["position","normal"]){const a=new Float32Array(parts.reduce((n,p)=>n+p.attributes[k].array.length,0));let at=0;for(const p of parts){a.set(p.attributes[k].array,at);at+=p.attributes[k].array.length}g.setAttribute(k,new THREE.BufferAttribute(a,3))}
     for(const p of parts)p.dispose();g.computeBoundingBox();g.computeBoundingSphere();g.userData.triangles=48;
-    const m=v.materials.matte.clone();m.name="kit_rows_shade";m.side=THREE.FrontSide;m.colorWrite=false;m.depthWrite=false;shade=set(g,m);shade.im.name="kit_rows_shade";shade.im.castShadow=true;shade.im.renderOrder=1;shade.tris=0;sets.push(shade)}
+    const m=o.shadeMaterial||v.materials.matte.clone();if(!o.shadeMaterial){m.name="kit_rows_shade";m.side=THREE.FrontSide;m.colorWrite=false;m.depthWrite=false}shade=set(g,m);shade.own=!o.shadeMaterial;shade.im.name="kit_rows_shade";shade.im.castShadow=true;shade.im.renderOrder=1;shade.tris=0;sets.push(shade)}
   const R=Array.from({length:N},(_,i)=>({i,m:new THREE.Matrix4(),box:new THREE.Box3(),x:0,y:0,z:0,sin:0,cos:1,on:false,put:false,level:2,next:2,d:0,rank:0,seen:false,slot:-1,special:null})),order=[],last=new THREE.Vector3(1e9,1e9,1e9),centre=new THREE.Vector3(),q=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),ONE=new THREE.Vector3(1,1,1);
   const frustum=new THREE.Frustum(),wide=new THREE.Frustum(),vp=new THREE.Matrix4(),proj=new THREE.Matrix4(),grown=new THREE.Box3(),view=new Float64Array(18).fill(1e9),all=[...Object.values(S)];
   let budget=BUDGET[o.tier]||BUDGET.high,dirty=true,radius=0,drawn={near:0,mid:0,far:0,special:0,unseen:0};
-  function place(i,x,y,z,turn=0){const r=R[i];r.x=x;r.y=y;r.z=z;r.sin=Math.sin(turn);r.cos=Math.cos(turn);r.m.compose(new THREE.Vector3(x,y,z),q.setFromAxisAngle(UP,turn),ONE);r.box.copy(v.box).applyMatrix4(r.m);r.put=r.on=true;
+  function place(i,x,y,z,turn=0,scale=ONE){const r=R[i];r.x=x;r.y=y;r.z=z;r.sin=Math.sin(turn);r.cos=Math.cos(turn);r.m.compose(new THREE.Vector3(x,y,z),q.setFromAxisAngle(UP,turn),scale);r.box.copy(v.box).applyMatrix4(r.m);r.put=r.on=true;
     if(r.special){r.special.position.set(x,y,z);r.special.quaternion.copy(q);r.special.updateMatrixWorld(true)}
     const put=R.filter(k=>k.put);centre.set(0,0,0);for(const k of put)centre.add(new THREE.Vector3(k.x,k.y,k.z));centre.divideScalar(put.length);radius=Math.max(...put.map(k=>Math.hypot(k.x-centre.x,k.z-centre.z)));dirty=true}
   // One rack may be real kit parts when it is near: a Group that replaces its near version, so an open chassis can be looked into.
@@ -179,4 +179,5 @@ export function createRows(THREE,v,o={}){
     triangles:group.visible?sets.reduce((a,s)=>a+s.k*s.tris,0):0,instances:Object.fromEntries(Object.entries(S).map(([k,s])=>[k,s.k])),shadows:shade?shade.k:0,budget});
   return{group,place,special,show,shown,update,warm,info,level:i=>R[i].level,seen:i=>R[i].seen,
     setTier(t){budget=(t&&typeof t==="object"?t:BUDGET[t])||budget;dirty=true},get budget(){return budget}, // a tier's name, or {near:[metres,racks],mid:[metres,racks]}
-    dispose(){for(const s of sets){s.im.geometry.dispose();s.im.dispose()}shade?.im.material.dispose();group.removeFromParent()}}}
+    get shadeMaterial(){return shade?shade.im.material:null}, // pass as o.shadeMaterial to further rooms, so all of them share one
+    dispose(){for(const s of sets){s.im.geometry.dispose();s.im.dispose()}if(shade?.own)shade.im.material.dispose();group.removeFromParent()}}}

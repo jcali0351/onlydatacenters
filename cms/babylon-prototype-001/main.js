@@ -1,3 +1,4 @@
+import {key as saveKey,read,commit,replay,steps} from './route.js';
 import {Color3,DirectionalLight,DynamicTexture,HemisphericLight,Mesh,MeshBuilder,PBRMaterial,PhysicsAggregate,PhysicsShapeType,PointLight,SpotLight,StandardMaterial,Texture,TransformNode,Vector3} from '@babylonjs/core';
 import * as B from '@babylonjs/core';
 import '@babylonjs/loaders/glTF';
@@ -5,6 +6,7 @@ import Havok from '@babylonjs/havok';
 import {buildBenchmarkScene} from './hall';
 const $=id=>document.getElementById(id),V=B.Vector3,canvas=$('world');
 async function boot(){
+ const campaign=new URLSearchParams(location.search).get('mode')==='build'
  const hk=await Havok({locateFile:()=>new URL('HavokPhysics.wasm',document.baseURI).href});
  const engine=new B.Engine(canvas,true,{stencil:true}),scene=new B.Scene(engine);
  const gravity=new V(0,-9.81,0),down=new V(0,-1,0);
@@ -37,7 +39,7 @@ async function boot(){
  aisle.root.setEnabled(false);frame.root.setEnabled(false);
  const [four,duct,cdu]=await Promise.all(['hall-four','env-duct','hall-cdu'].map(load));
  rack.root.position.set(0,.75,17.5);
- for(let i=1;i<=37;i+=4){
+ if(!campaign)for(let i=1;i<=37;i+=4){
   const a=rack.g.transformNodes.find(t=>t.name==='snap_u'+String(i).padStart(2,'0'));
   a.computeWorldMatrix(true);const q=a.getAbsolutePosition();
   if(i===1||i===5)unit.root.clone('4U').position.copyFrom(q);
@@ -115,8 +117,8 @@ async function boot(){
    }
   }
   bar(ice,s*1.45,.754,12.75,.014,.005,6.3);
-  bar(trim,s*.28,1.75,16.906,.038,2,.042);
-  for(let i=0;i<10;i++)bar(i===7?gold:green,s*.278,.96+i*.178,16.878,.016,.01,.013);
+  if(!campaign)bar(trim,s*.28,1.75,16.906,.038,2,.042);
+  if(!campaign)for(let i=0;i<10;i++)bar(i===7?gold:green,s*.278,.96+i*.178,16.878,.016,.01,.013);
   for(let i=0;i<14;i++)bar(trim,s*(i+.5),4.95,23.12,.035,4.3,.16);
   for(let i=0;i<8;i++)bar(warm,s*4.5,6.48,-1+i*3.25,6.4,.038,.105)
  }
@@ -137,6 +139,86 @@ async function boot(){
  const contact=B.MeshBuilder.CreateGround('footprint',{width:1.08,height:.94},scene);
  contact.isPickable=false;contact.material=sm;
  const start=new V(0,.96,-15),body=new B.PhysicsCharacterController(start.clone(),{capsuleHeight:1.8,capsuleRadius:.32},scene);
+ let stage=15,update=()=>{}
+ if(campaign){
+ const panel=$('job');panel.hidden=false;document.querySelector('aside').hidden=true;
+ $('mode').textContent='Free walk';$('mode').href='./index.html'
+ $('reset').textContent='Street';$('fps').parentElement.lastChild.textContent='Build mode'
+ let raw,ctrl
+ try{raw=localStorage.getItem(saveKey);stage=read(raw);ctrl=replay(stage)}
+ catch{panel.textContent='Save unavailable or newer version. Progress protected. Choose Free walk.';return}
+ const shell=scene.meshes.filter(m=>m.isVisible&&!m.isDescendantOf(actor)&&!/^skyDome|street|crosswalk|laneDash|lamp|footprint|southSidewalk/.test(m.name))
+ const boxes=(name,x,y,z,w,h,d,m)=>{let a=B.MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);a.position.set(x,y,z);a.material=m;a.isPickable=false;return a}
+ const lot=[boxes('parcel',0,.011,10,28,.02,27,mat('Concrete'))],debris=[],lines=[]
+ for(let i=0;i<12;i++)debris.push(boxes('packing',Math.sin(i*11)*9,.29,Math.cos(i*7)*5+3,.94,.56,.84,mat('FacadeWall')))
+ for(let x of [-14,14])lines.push(boxes('outline',x,.032,10,.08,.02,27,ice))
+ lines.push(boxes('edge',0,.032,-3.46,28,.02,.08,ice))
+ for(let i=-3;i<=3;i++)lot.push(boxes('fence',i*4,.48,-8.3,3.9,.14,.12,trim),boxes('post',i*4,.39,-8.3,.12,.78,.12,solid('#edac43')))
+ const pad=boxes('pad',0,.379,10,28,.75,27,mat('Concrete'))
+ const [memory,sw]=await Promise.all(['kit2-dimm-ddr5-lod1','hall-switch'].map(load))
+ const installed=[[rack.root],[],[],[],[],[],[]]
+ const stock=[]
+ addBox('stock stop',{w:1.1,h:1.85,d:.90,x:1.38,y:1.675,z:17.39,visible:false})
+ for(const x of [.86,1.90])stock.push(boxes('post',x,1.68,17.39,.045,1.85,.90,trim))
+ for(const y of [.79,1.17,1.55,1.93,2.31,2.59])stock.push(boxes('bin',1.38,y,17.39,1.08,.035,.90,mat('BrushedSteel')))
+ label('PARTS   /   W1',1.38,2.52,17,1,.16);stock.push(scene.meshes.at(-1))
+ stock.push(boxes('W1 reserved bay',0,.794,17.5,.61,.088,1.2,trim),boxes('W1 guide',0,.84,16.92,.59,.012,.034,ice))
+ const parts=[]
+ function item(src,i,x,y,z,scale,home){
+  const a=src.clone('kit');a.setEnabled(true)
+  if(!scale&&src===unit.root){a.rotationQuaternion=null;a.rotation.y=0}if(scale){a.rotationQuaternion=null;a.rotation.y=0;a.scaling.set(...scale)}
+  const dest=new V(x,y,z);a.position.copyFrom(dest);parts.push({a,i,dest,home:new V(...home)});stock.push(a)
+ }
+ item(four.root,1,0,2.12,17.21,[.293,.248,-.32],[1.38,1.66,17.33])
+ item(unit.root,2,0,1.84,16.955,null,[1.38,1.96,16.96])
+ for(let j=0;j<16;j++)item(memory.root,2,(j%2-.5)*.158,2.02,16.99+Math.floor(j/2)*.036,null,[1.38+(j%2-.5)*.158,2.16,17.15+Math.floor(j/2)*.036])
+ item(unit.root,3,0,1.57,16.955,null,[1.38,.82,16.96])
+ item(sw.root,4,0,2.32,17.056,[.23,.19,-.19],[1.38,1.24,17.33])
+ memory.root.setEnabled(false);sw.root.setEnabled(false)
+ for(const s of [-1,1]){
+  const i=s<0?5:6
+  installed[i].push(boxes('feed',s*.235,1.74,16.92,.016,1.8,.022,s<0?gold:ice),boxes('bus',s*6.2,3.16,17.51,12.38,.035,.035,s<0?gold:ice),boxes('drop',s*.245,2.88,17.51,.03,.55,.03,s<0?gold:ice))
+ }
+ const active=boxes('online',0,2.67,16.89,.48,.016,.024,green)
+ let pending=false,near=false,prior='',started=-1000,lastStep=0,allowed=false
+ function sync(){
+  for(const a of shell)a.isVisible=stage>=4
+  for(const a of lot)a.isVisible=stage<4
+  for(const a of lines)a.isVisible=stage===1||stage===2
+  for(const a of debris)a.isVisible=stage<2
+  pad.isVisible=stage===3
+  for(const a of stock)a.setEnabled(stage>=4)
+  for(const [i,list] of installed.entries())for(const a of list)a.setEnabled(stage>=5+i)
+  active.setEnabled(stage>=12)
+ }
+ sync()
+ function draw(){
+  const w=ctrl.getState().wallets,r=ctrl.getClusterEvaluation()
+  $('phase').textContent=(stage<2?'01   /   PARCEL':stage<4?'02   /   CONSTRUCTION':stage<11?'03   /   STOCKROOM':stage===11?'04   /   COMMISSION':'05   /   CONTRACT')+'    ·    04A'
+  $('fund').textContent='$'+w.siteCash.toLocaleString('en-US')+' site   ·   '+w.componentCredits.toLocaleString('en-US')+' cr'
+  $('desc').textContent=stage===15?'05B unlocked · End of preview':!near?'Enter Hall 04 and approach the center rack bay.':pending?steps[stage]:stage<4?['Vacant lot · West campus','Remove packing debris','Prepare the foundation','Build Hall 04 and its shared aisles'][stage]:stage<9?'Buy and mount at bay W1':stage<11?'Connect shared utilities':stage===11?'Ready · Commission for +$12,000':stage===12?'Regional batch · +$18,000 / 2,500 cr':stage===13?'First cycle complete':'Expand for $25,000'
+  $('sim').textContent=stage<5?'':('Sim power '+r.simPowerDrawUnits+'/'+r.simPowerCapacityUnits+' · Heat '+r.simHeatLoadUnits+'/'+r.simCoolingCapacityUnits+' · Score '+r.simComputeScore)
+  $('act').hidden=!near||stage===15;$('act').textContent=pending?'Confirm':steps[stage]||''
+  $('back').hidden=!pending&&(!near||![1,3,5,6,7,8,9,10,11].includes(stage));$('back').textContent=pending?'Cancel':'Undo'
+ }
+ function advance(to){
+  try{[ctrl,raw]=commit(localStorage,raw,stage,to);stage=to;started=performance.now();lastStep=to;pending=false;sync();draw()}
+  catch{panel.textContent='Save unavailable or changed. Reload to continue.';allowed=false}
+ }
+ function atBay(){const p=body.getPosition();return stage<4||p.z>13.3&&p.z<16.95&&Math.abs(p.x)<1.4}
+ $('act').onclick=()=>{if(!allowed||!atBay()||stage>=15)return;if(pending)advance(stage+1);else{pending=true;draw()}}
+ $('back').onclick=()=>{if(!allowed)return;if(pending){pending=false;draw()}else if(atBay())advance(stage-1)}
+ panel.onkeydown=e=>{if(e.repeat)e.preventDefault();if(e.key==='Escape'){pending=false;draw()}}
+ update=()=>{
+  const here=atBay()
+  if(prior!==here||!allowed&&prior===''){near=here;prior=here;pending=false;allowed=true;draw()}
+  const t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(performance.now()-started)/480)
+  for(const {a,i,home,dest} of parts){
+   const f=stage<5+i?0:lastStep===5+i?t:1
+   V.LerpToRef(home,dest,f,a.position);a.position.z-=Math.sin(f*Math.PI)*.85
+  }
+ }
+ }
  body.keepDistance=.025;
  let yaw=0,pitch=-.085,third=true,stickX=0,stickZ=0,keys=new Set(),drag=null,moving=false,last=0;
  function view(){third=!third;actor.setEnabled(third);$('view').textContent=third?'First person':'Third person'}
@@ -160,10 +242,11 @@ async function boot(){
   let v=new V(x*Math.cos(yaw)+z*Math.sin(yaw),0,z*Math.cos(yaw)-x*Math.sin(yaw)).scale(speed);
   if(sup.supportedState===B.CharacterSupportedState.SUPPORTED)v.y=-(v.x*sup.averageSurfaceNormal.x+v.z*sup.averageSurfaceNormal.z)/Math.max(.55,sup.averageSurfaceNormal.y);
   else v.y=body.getVelocity().y-9.81*dt;
+  if(stage<4&&v.z>0)v.z=Math.min(v.z,Math.max(0,(-8.75-body.getPosition().z)/dt));
   body.setVelocity(v);body.integrate(dt,sup,gravity);
  });
  scene.onBeforeRenderObservable.add(()=>{
-  const p=body.getPosition(),run=V.DistanceSquared(actor.position,new V(p.x,p.y-.925,p.z))>.00001;
+  update();const p=body.getPosition(),run=V.DistanceSquared(actor.position,new V(p.x,p.y-.925,p.z))>.00001;
   actor.position.set(p.x,p.y-.925,p.z);actor.rotation.y=yaw;contact.position.set(p.x,p.z< -7.5?.004:p.z< -5.4?.15*(1+Math.floor((p.z+7.5)/.42))+.009:.758,p.z);contact.isVisible=third&&Math.abs(actor.position.y-contact.position.y)<.09;
   if(run!==moving){moving=run;if(run)walk.play(true);else {walk.goToFrame(walk.from+(walk.to-walk.from)*.02);walk.pause()}}
   const eye=new V(p.x,p.y+.69,p.z),dir=new V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
@@ -185,3 +268,5 @@ async function boot(){
  document.body.dataset.ready='yes';engine.runRenderLoop(()=>scene.render());
 }
 boot().catch(e=>{console.error(e);$('title').textContent='Walkthrough unavailable';$('hint').textContent='Check WebAssembly and reload.'});
+
+

@@ -1,0 +1,159 @@
+/* DOT-ARCHITECT-CAMPUS-001A — Inline Matrix Navy/Cyan Campus Studio Controls (No Fixed Overlay Collisions) */
+.dca-fab,
+.dc-campus3d .studio-head .files .dca-fab{
+  position:static;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:8px 13px;
+  min-height:39px;
+  border-radius:9px;
+  border:1px solid #35b4df;
+  background:linear-gradient(135deg,#08243d,#0f4868);
+  color:#e8f9ff;
+  font:650 14px/1.2 Inter,'Source Sans 3',system-ui,sans-serif;
+  white-space:nowrap;
+  box-shadow:0 2px 10px rgba(2,16,34,.22);
+  cursor:pointer;
+  scroll-margin-top:calc(var(--odc-top,90px) + 14px);
+  scroll-margin-bottom:calc(var(--odc-bottom,0px) + 84px);
+}
+.dca-fab:hover,
+.dc-campus3d .studio-head .files .dca-fab:hover:enabled{
+  border-color:#7befff;
+  background:linear-gradient(135deg,#0b3253,#135d85);
+  color:#fff;
+}
+.dca-fab[aria-expanded="true"],
+.dc-campus3d .studio-head .files .dca-fab[aria-expanded="true"]{
+  border-color:#7befff;
+  background:linear-gradient(135deg,#0d3d64,#007fb2);
+  color:#fff;
+  box-shadow:0 0 0 2px rgba(94,223,255,.28);
+}
+.dca-panel,
+.dc-campus3d .panel .dca-panel{
+  position:static;
+  width:100%;
+  max-width:100%;
+  flex:0 1 56%;
+  min-height:230px;
+  max-height:min(410px,58%);
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg,#06182c,#04101e);
+  border:0;
+  border-bottom:1px solid #2b6e94;
+  border-radius:0;
+  color:#e7f5ff;
+  font:450 12.5px/1.42 Inter,system-ui,sans-serif;
+  box-shadow:inset 0 -1px 0 rgba(94,223,255,.15);
+  overflow:hidden;
+  scroll-margin-top:calc(var(--odc-top,90px) + 12px);
+  scroll-margin-bottom:calc(var(--odc-bottom,0px) + 92px);
+}
+.dca-panel[hidden],
+.dc-campus3d .panel .dca-panel[hidden]{display:none!important}
+.dca-panel button,
+.dca-panel input{
+  scroll-margin-top:calc(var(--odc-top,90px) + 12px);
+  scroll-margin-bottom:calc(var(--odc-bottom,0px) + 92px);
+}
+.dca-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 11px;
+  background:#071f36;
+  border-bottom:1px solid #1b4969;
+  flex:none;
+}
+.dca-head strong{font-size:13.5px;margin-right:auto;color:#eefaff}
+.dca-pill{
+  padding:3px 7px;
+  border-radius:999px;
+  border:1px solid #2e84ad;
+  background:#092a43;
+  color:#8fe9ff;
+  font:700 10px/1.2 Inter,system-ui,sans-serif;
+}
+.dca-tools{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  padding:6px 11px;
+  background:#051526;
+  border-bottom:1px solid #153852;
+  flex:none;
+}
+.dca-note{font-size:10.5px;color:#8cb0ca;margin-left:auto}
+.dca-captions{
+  margin:0;padding:6px 11px;background:#07243b;border-bottom:1px solid #1d577c;color:#c8f4ff;font-size:11.5px;flex:none;
+}
+.dca-thread{
+  flex:1 1 auto;min-height:104px;overflow-y:auto;overscroll-behavior:contain;padding:8px 11px;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin;
+}
+.dca-msg{padding:7px 9px;border-radius:9px;word-break:break-word}
+.dca-user{align-self:flex-end;background:#0e3e60;border:1px solid #2b79a8;color:#eefaff;max-width:88%}
+.dca-bot{background:#081e33;border:1px solid #1c4766;color:#d9f1ff}
+.dca-card{padding:8px 9px;border-radius:9px;background:#07223a;border:1px solid #2c7aa3;display:flex;flex-direction:column;gap:6px}
+.dca-card.is-stale{border-color:#b8742a;background:#1b1a18}
+.dca-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dca-badge{padding:2px 6px;border-radius:999px;font:700 9.5px/1.2 ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;background:#09324e;border:1px solid #2f85ad;color:#8eeeff;flex:none}
+.dca-badge-ok{background:#0b3e33;border-color:#2d9e84;color:#7cffd6}
+.dca-badge-stale{background:#472210;border-color:#c96e2c;color:#ffd099}
+.dca-badge-muted{background:#122436;border-color:#33536d;color:#9bb6cc}
+.dca-card p{margin:0;font-size:11.5px;color:#aad2eb}
+.dca-row{display:flex;flex-wrap:wrap;gap:6px}
+.dca-primary,
+.dc-campus3d .panel .dca-panel .dca-primary{
+  padding:6px 10px;border-radius:7px;border:1px solid #82eeff;background:linear-gradient(135deg,#76ebff,#00c7f6);color:#031826;font-weight:750;font-size:12px;cursor:pointer;min-height:32px;
+}
+.dca-primary:hover:enabled,
+.dc-campus3d .panel .dca-panel .dca-primary:hover:enabled{
+  background:linear-gradient(135deg,#a5f3ff,#22d5ff);border-color:#bdf7ff;color:#021320;
+}
+.dca-primary:disabled,
+.dc-campus3d .panel .dca-panel .dca-primary:disabled{opacity:.45;cursor:not-allowed}
+.dca-muted,
+.dc-campus3d .panel .dca-panel .dca-muted{
+  padding:4px 8px;border-radius:7px;border:1px solid #295978;background:#092136;color:#cce8fb;font-size:11px;cursor:pointer;min-height:28px;white-space:nowrap;
+}
+.dca-muted:hover:enabled,
+.dc-campus3d .panel .dca-panel .dca-muted:hover:enabled{border-color:#68ebff;background:#0d304e;color:#fff}
+.dca-muted:disabled,
+.dc-campus3d .panel .dca-panel .dca-muted:disabled{opacity:.45;cursor:not-allowed}
+.dca-close,
+.dc-campus3d .panel .dca-panel .dca-close{
+  width:28px;height:28px;min-height:28px;padding:0;border-radius:7px;border:1px solid #25506d;background:#0a2237;color:#d6eefc;cursor:pointer;font-size:16px;line-height:1;
+}
+.dca-close:hover:enabled,
+.dc-campus3d .panel .dca-panel .dca-close:hover:enabled{border-color:#68ebff;background:#123856;color:#fff}
+.dca-quick{display:flex;gap:5px;overflow-x:auto;padding:6px 11px;border-top:1px solid #153852;background:#051424;scrollbar-width:none;flex:none}
+.dca-chip,
+.dc-campus3d .panel .dca-panel .dca-chip{
+  white-space:nowrap;padding:4px 9px;min-height:28px;border-radius:999px;border:1px solid #265d7f;background:#0a253d;color:#cdeeff;font-size:11px;cursor:pointer;flex:none;
+}
+.dca-chip:hover:enabled,
+.dc-campus3d .panel .dca-panel .dca-chip:hover:enabled{border-color:#68ebff;background:#0f3454;color:#fff}
+.dca-form,
+.dc-campus3d .panel .dca-panel .dca-form{display:flex;align-items:center;gap:6px;padding:7px 11px 9px;margin:0;background:#04101d;border:0;border-top:1px solid #163b57;flex:none}
+.dca-form input,
+.dc-campus3d .panel .dca-panel .dca-form input{flex:1;min-width:0;width:auto;padding:6px 8px;min-height:32px;border-radius:7px;border:1px solid #2b5f80;background:#081c30;color:#eef9ff;font-size:12px}
+.dc-campus3d .panel .dca-panel .dca-form .dca-primary{flex:none;width:auto}
+@media(max-width:940px){
+  .dc-campus3d .studio-head .files .dca-fab{min-height:44px;font-size:14px;padding:8px 12px}
+  .dc-campus3d .panel .dca-panel{flex:none;min-height:0;max-height:none}
+  .dc-campus3d .panel .dca-panel .dca-thread{max-height:220px}
+}
+@media(max-width:640px){
+  .dc-campus3d .studio-head .files .dca-fab{font-size:13px;padding:6px 10px}
+  .dc-campus3d .panel .dca-panel .dca-form input{font-size:16px;min-height:40px}
+  .dc-campus3d .panel .dca-panel .dca-primary,
+  .dc-campus3d .panel .dca-panel .dca-muted,
+  .dc-campus3d .panel .dca-panel .dca-chip,
+  .dc-campus3d .panel .dca-panel .dca-close{min-height:36px}
+}
+

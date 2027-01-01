@@ -55,13 +55,13 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
   function remove(){
     if(!hall)return;
     group.remove(hall);
-    hall.traverse(o=>{if(o.name==="Aisle equipment")return;o.geometry?.dispose();o.material?.dispose()});
+    hall.traverse(o=>{if(o.name==="Aisle equipment"||o.name==="Display stock")return;if(o.isInstancedMesh)o.dispose();o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()});
     hall=null;
   }
   function draw(){
     remove();
     if(!valid(plot))return;
-    const {x,z}=lots[plot.lot];hall=new T.Group();hall.position.set(x,0,z);group.add(hall);
+    const {x,z}=lots[plot.lot];hall=new T.Group();hall.position.set(x,0,z);group.add(hall);hall.userData.standby=!online(plot,tech());
     let parent=hall;
     const box=(a,b,c,w,h,d,color,lit=false)=>{
       const o=new T.Mesh(new T.BoxGeometry(w,h,d),lit?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,roughness:.58,metalness:.25}));
@@ -71,6 +71,34 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     if(plot.phase==="lot"){
       for(const i of [-1,1])for(const j of [-1,1])box(i*3.9,.45,j*2.9,.09,.9,.09,0xffc75c,true);
       return;
+    }
+    // Right-hand parts store. One instanced batch, independent of paid inventory.
+    const pieces=[];
+    function piece(x,y,z,w,h,d,color){pieces.push([x,y,z,w,h,d,color])}
+    for(const [z,d] of [[-1.72,2.16],[2.22,1.16]])piece(1.76,1.75,z,.12,3.4,d,0x253f53);
+    piece(1.76,3,.5,.12,.9,2.28,0x253f53);
+    for(const z of [-.64,1.64])piece(1.76,1.31,z,.15,2.52,.05,0xffb842);
+    piece(2.78,.059,0,1.9,.012,5.48,0x344a59);
+    for(const x of [1.96,3.61])for(const z of [-2.63,-1.78])piece(x,1.24,z,.06,2.4,.06,0x7691a4);
+    for(const y of [.22,.71,1.2,1.69,2.18]){
+      piece(2.78,y,-2.2,1.65,.05,.87,0x526e85);
+      piece(2.78,y,-1.756,1.65,.052,.02,0xffa832);
+    }
+    for(const y of [.245,1.715])for(let i=0;i<4;i++){
+      const x=2.22+.37*i;
+      piece(x,y+.136,-2.15,.34,.27,.62,i%2?0x237aa3:0x275170);
+      piece(x,y+.21,-1.83,.36,.025,.036,0x52c2e1);
+      piece(x,y+.13,-1.833,.16,.064,.02,0xecf3f3);
+    }
+    const bins=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.65}),pieces.length);
+    pieces.forEach(([x,y,z,w,h,d,c],i)=>{bins.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));bins.setColorAt(i,new T.Color(c))});
+    bins.name="Stockroom";hall.add(bins);
+    const sign=document.createElement("canvas");sign.width=512;sign.height=96;
+    const ctx=sign.getContext("2d");ctx.fillStyle="#102536";ctx.fillRect(0,0,512,96);
+    ctx.fillStyle="#ffbe42";ctx.font="bold 52px system-ui";ctx.textAlign="center";ctx.fillText("01   /   STORES",256,67);
+    for(const [x,y,z,r] of [[1.69,2.84,.5,-Math.PI/2],[2.78,2.36,-1.76,0]]){
+      const label=new T.Mesh(new T.PlaneGeometry(1.62,.304),new T.MeshBasicMaterial({map:new T.CanvasTexture(sign)}));
+      label.position.set(x,y,z);label.rotation.y=r;hall.add(label);
     }
     if(!fitted){
       const ghost=new T.Mesh(new T.BoxGeometry(.6,2.06,1.1),new T.MeshBasicMaterial({color:0x46eaff,transparent:true,opacity:.25,depthWrite:false}));
@@ -97,6 +125,8 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     const a=Math.abs(x-hall.position.x),b=z-hall.position.z;
     if(a>=4+r||Math.abs(b)>=3+r)return false;
     if(plot.phase==="lot")return reserve;
+    const dx=x-hall.position.x;
+    if(Math.abs(dx-1.76)<.06+r&&(b<-.64+r||b>1.64-r)||dx>1.92-r&&b< -1.74+r)return true;
     return reserve||a>3.8-r||b< -2.8+r||(b>2.8-r&&a>1.6-r)||!!(fitted&&a<.3+r&&Math.abs(b+1)<.55+r);
   }
   function proposal(t){
@@ -132,7 +162,7 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
         const dx=hall.position.x-man.x,dz=hall.position.z+3-man.z;
         const angle=Math.atan2(dx,-dz)+man.yaw;
         const turn=Math.round(Math.atan2(Math.sin(angle),Math.cos(angle))*180/Math.PI);
-        details.textContent="Cyan entrance · "+Math.round(Math.hypot(dx,dz))+" m away · "+(Math.abs(turn)<8?"ahead":Math.abs(turn)+"° "+(turn>0?"right":"left"))+". Pause inside to fit the rack.";
+        details.textContent="Cyan entrance · "+Math.round(Math.hypot(dx,dz))+" m away · "+(Math.abs(turn)<8?"ahead":Math.abs(turn)+"° "+(turn>0?"right":"left"))+". Pause inside to fit the rack. Parts display through the amber doorway on the right.";
       }
       if(phase==="shell"&&!p.next)details.textContent+=" Use Hardware Workbench to seat and commit two 4U servers, then a 42U frame with PDU, servers and switch. Commit the rack before fitting.";
       if(phase==="online")details.textContent+=" Serving "+s.served.toFixed(1)+" MW across the site.";
@@ -157,5 +187,5 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     }
     show();document.body.append(d);d.showModal();
   }
-  return {open,blocks,load:()=>fitted&&(plot.v===1||plot.phase==="online")?2*(1+(plot.indoor||0)):0,refresh(t){const next=mounted(plot,t);if(next!==fitted){fitted=next;draw()}},save:()=>plot,begin(value){plot=value;fitted=mounted(plot,tech());draw()},clear(){dialog?.close();plot=undefined;fitted=false;remove()}};
+  return {open,blocks,load:()=>fitted&&(plot.v===1||plot.phase==="online")?2*(1+(plot.indoor||0)):0,refresh(t){const next=mounted(plot,t);if(next!==fitted){fitted=next;draw()}if(hall)hall.userData.standby=!online(plot,t)},save:()=>plot,begin(value){plot=value;fitted=mounted(plot,tech());draw()},clear(){dialog?.close();plot=undefined;fitted=false;remove()}};
 }

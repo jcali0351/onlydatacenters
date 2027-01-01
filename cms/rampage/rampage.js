@@ -1500,6 +1500,67 @@ const enh=(()=>{const lab=document.createElement("label"),box=document.createEle
 const aisle=(()=>{
   let template=null,tried=false,blocks=[],previous=null,next=0,site=null,plot=null,fit=null;
   const matrix=new THREE.Matrix4(),at=new THREE.Vector3(),scale=new THREE.Vector3(),rot=new THREE.Quaternion();
+  // Reuse triangle runs from hall-aisle GLB e2e7f7e4904a. Each source triangle
+  // was baked once per copy in sequence. Keep one chassis, four cards and one switch.
+  let parts;
+  function samples(g){
+    if(parts)return parts;
+    const pos=g.attributes.position,col=g.attributes.color,idx=g.index;
+    if(!idx||idx.count!==79119||pos.count!==20113||!col)return null;
+    const xyz=[],rgb=[];
+    function part(first,end,stride,x,y,z,side=false){
+      for(let i=first;i<end;i+=stride)for(let j=0;j<3;j++){
+        const k=idx.getX(i*3+j);
+        if(side)xyz.push(pos.getZ(k)-.308+x,pos.getY(k)+y,-pos.getX(k)-.205+z);
+        else xyz.push(pos.getX(k)+x,pos.getY(k)+y,pos.getZ(k)+z);
+        rgb.push(col.getX(k),col.getY(k),col.getZ(k));
+      }
+    }
+    part(1132,11582,5,2.4,.615,-2.30);
+    part(14990,20432,2,3.16,-1.0677,-2.29);
+    for(let i=0;i<4;i++)part(11582,14990,24,2.25+i*.35,.1682,-1.84,true);
+    part(14990,20432,2,2.78,-.5777,-2.58);
+    parts=new THREE.BufferGeometry();
+    parts.setAttribute("position",new THREE.Float32BufferAttribute(xyz,3));
+    parts.setAttribute("color",new THREE.Float32BufferAttribute(rgb,3));
+    parts.computeVertexNormals();
+    return parts;
+  }
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let sequence=0;
+  function indicators(n=1){
+    const pts=[],seeds=[];
+    function led(x,y,z){pts.push(x,y,z);seeds.push((++sequence*.61803398875)%1)}
+    for(let r=0;r<n;r++){
+      const offset=(r-(n-1)/2)*.6;
+      for(let i=0;i<5;i++)for(let j=0;j<16;j++)led(offset-.225+j*.03,.233+i*.18,.496);
+      for(let i=0;i<3;i++)for(let j=0;j<8;j++)led(offset-.21+j*.06,1.144+i*.255,.466);
+      for(let i=0;i<2;i++)for(let j=0;j<16;j++)for(let k=0;k<2;k++)led(offset-.204+j*.025,1.848+i*.13+k*.053,.487);
+    }
+    const g=new THREE.BufferGeometry(),colors=new THREE.BufferAttribute(new Float32Array(seeds.length*3),3);
+    g.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));g.setAttribute("color",colors);
+    const o=new THREE.Points(g,new THREE.PointsMaterial({size:.011,vertexColors:true,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    o.name="Rack activity";
+    let due=0,was="";
+    o.onBeforeRender=()=>{
+      const now=performance.now(),standby=o.parent?.userData.standby===true;
+      const mode=standby?"standby":reduce.matches||gfx.tier==="low"?"steady":"active";
+      if(mode===was&&(mode!=="active"||now<due||!run))return;
+      was=mode;due=now+98;
+      for(let i=0;i<seeds.length;i++){
+        const f=seeds[i],t=Math.floor(now/(110+f*420)+f*40);
+        const a=f<.23?.88:mode!=="active"?.58:Math.sin(t*17.3+i*9.2)>f-.35?.96:.16;
+        if(standby)colors.setXYZ(i,a,.38*a,.028*a);
+        else colors.setXYZ(i,.05*a,(f>.7?.58:1)*a,(f>.7?1:.31)*a);
+      }
+      colors.needsUpdate=true;
+    };
+    return o;
+  }
+  let rowLights;
+  function detail(){
+    const o=template.clone();o.add(indicators());return o;
+  }
   function load(){
     tried=true;
     L.load("cast/hall-aisle.glb",g=>{
@@ -1517,7 +1578,7 @@ const aisle=(()=>{
   }
   function reset(){
     if(previous&&previous.c.alive&&!previous.c.mark){place(previous.i);statics.instanceMatrix.needsUpdate=true}
-    if(fit)fit.visible=false;
+    if(fit)fit.visible=false;if(rowLights)rowLights.visible=false;
     previous=null;
   }
   function index(){
@@ -1540,18 +1601,29 @@ const aisle=(()=>{
     site??=scene.children.find(o=>o.name==="Site");
     const anchor=site?.getObjectByName("Fitted rack");
     const eye=cam.position;
+    const bins=site?.getObjectByName("Stockroom");
+    if(bins){
+      bins.getWorldPosition(at);
+      const near=eye.distanceTo(at)<9;
+      if(near&&!tried)load();
+      let stock=bins.getObjectByName("Display stock");
+      if(near&&template&&!stock&&samples(template.geometry)){
+        stock=new THREE.Mesh(parts,template.material);stock.name="Display stock";bins.add(stock);
+      }
+      if(stock)stock.visible=near;
+    }
     if(anchor){
       anchor.getWorldPosition(at);
       if(eye.distanceTo(at)<8){
         if(!tried)load();
         if(template&&plot?.parent!==anchor.parent){
-          plot=template.clone();
+          plot=detail();
           plot.scale.set(.997,2.06/2.286,1.098/1.068);
           plot.position.copy(anchor.position);
           anchor.parent.add(plot);
         }
       }
-      if(plot){plot.visible=eye.distanceTo(at)<9;anchor.visible=!plot.visible}
+      if(plot){plot.userData.standby=anchor.parent.userData.standby;plot.visible=eye.distanceTo(at)<9;anchor.visible=!plot.visible}
     }
     let closest=null,best=6;
     for(const r of blocks){
@@ -1567,7 +1639,7 @@ const aisle=(()=>{
       const h=racks.halls?.find(h=>h.ids.includes(closest.i));
       if(!h||closest.owner===h)return;
       const c=closest.c;
-      const o=template.clone();
+      const o=detail();
       o.scale.set(.997,Math.min(1,c.sy/2.286),c.sz/1.068);
       h.rows.special(h.ids.indexOf(closest.i)*4+2,o);closest.owner=h;
       return;
@@ -1579,6 +1651,8 @@ const aisle=(()=>{
     scale.set(.997,Math.min(1,c.sy/2.286),c.sz/1.068);
     rot.setFromAxisAngle(at.set(0,1,0),turn);
     for(let j=0;j<4;j++)fit.setMatrixAt(j,matrix.compose(at.set(c.x+(j-1.5)*.6,c.y-c.sy/2,c.z),rot,scale));
+    if(!rowLights){rowLights=indicators(4);scene.add(rowLights)}
+    rowLights.position.set(c.x,c.y-c.sy/2,c.z);rowLights.quaternion.copy(rot);rowLights.scale.copy(scale);rowLights.visible=true;
     fit.instanceMatrix.needsUpdate=true;fit.visible=true;previous=closest;
   }
   return frame;

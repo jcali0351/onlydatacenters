@@ -21,6 +21,7 @@ import {createVehicles} from "./vehicles.js";
 import {createHero} from "./hero.js";
 import {createPad} from "./gamepad.js";
 import {createMissions} from "./missions.js";
+import {mountVictorServices} from "./victor-services.js";
 import {RIVALS,createRivals} from "./rivals.js";
 import {createLook} from "./look.js";
 import {createSurfaces,roofKind} from "./surfaces.js";
@@ -2124,12 +2125,14 @@ const victor=(()=>{
     const id=p?p.index+"/"+p.id:null;
     const hit=i=>id===lastPad&&pressed[i]&&!down[i];
     const close=hit(1),pauseKey=hit(9),go=hit(0),dir=hit(12)?-1:hit(13)?1:0;
+    const tab=hit(4)||hit(14)?-1:hit(5)||hit(15)?1:0;
     lastPad=id;down=pressed;
     if(!shop){
       controlsHeld=pressed.some(Boolean)||!!p?.axes.some(v=>Math.abs(v)>.2);
       return true;
     }
     if(!inRange()||close||pauseKey){finish(shop,pauseKey?"pause":"street");return true}
+    if(tab&&shop.services){shop.services.move(tab);return true}
     const buttons=Array.from(shop.querySelectorAll("button:enabled"));
     if(dir)buttons[(Math.max(0,buttons.indexOf(document.activeElement))+dir+buttons.length)%buttons.length]?.focus();
     else if(go&&buttons.includes(document.activeElement))document.activeElement.click();
@@ -2141,6 +2144,7 @@ const victor=(()=>{
       return;
     }
     heldKeys.add(e.code);e.stopImmediatePropagation();
+    if(!e.repeat&&shop.services?.key(e.code)){e.preventDefault();return}
     if(e.repeat||!["Tab","Enter","Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();
     if(!e.repeat&&(e.code==="Escape"||e.code==="KeyP"))finish(shop,e.code==="KeyP"?"pause":"street");
   },true);
@@ -2173,6 +2177,9 @@ const victor=(()=>{
       const b=document.createElement("button");b.type="button";b.style.cssText=style;
       b.textContent=label;b.onclick=fn;b.dataset.offer=id||"";body.append(b);return b;
     }
+    // Briefings only. Leave the optional quest provider disconnected.
+    let relist=null;
+    d.services=mountVictorServices(d,{status,section:body,onShop(){try{relist?.()}catch{status.textContent="Workbench unavailable. No order placed."}}});
     try{
       const m=await import("./tech-race-adapter.js");
       data??=camp.techRace?{catalog:camp.techRace.catalog,contractsPack:camp.techRace.contractsPack,assets:camp.techRace.assets}:await m.loadTechRacePackageData();
@@ -2209,7 +2216,7 @@ const victor=(()=>{
         },"confirm");
         buy.style.background="#00c7f6";buy.style.color="#041922";
       }
-      list();
+      relist=list;list();
     }catch{status.textContent="Workbench unavailable. No order placed."}
   }
   tick.colleague=colleague.visible;

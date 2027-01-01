@@ -72,7 +72,7 @@ SPEC = {
             "rail_depth": 736.6,                                         # its slide rails reach a rear rail 29 in back
             "gpu_slots": 8, "gpu_pitch": 2 * SLOT, "gpu_first_x": -188.68, "gpu_seat_z": 53.0, "gpu_bay_min": 312.0,
             "power": "four AC supplies at the rear, 73.5 x 40 x 185 mm each",
-            "mount": "ears with four holes a side and a pair of slide rails",
+            "mount": "ears with four holes a side, bolted to the front rails, and a pair of slide rails that reach the rear rails",
         },
         "chassis-4u-orv3": {
             "file": "kit-chassis-4u-orv3.glb", "root": "kit_chassis_4u_orv3", "kind": "chassis", "standard": "ORv3",
@@ -317,6 +317,7 @@ def chassis(mats, key):
         for s in (-1, 1):
             holes = [(*sorted((s * (hc - h), s * (hc + h))), z - h, z + h) for z in S["ear_holes"]]
             assert p.plate(m, "sheet", "d", df, sorted((s * hw, s * pw / 2)), (ez, ez + ph), holes, -1) == 4
+            for z in S["ear_holes"]: p.box("part_bolts", "steel", s * hc - 4.5, s * hc + 4.5, df - 3, df, z - 4.5, z + 4.5)   # the bolts, a piece of their own: leave them out for a chassis on the bench
             for z in (50.0, 120.0): p.box(m, "steel", s * 224, s * 232, df - 33, df, z, z + 8)
             p.box(m, "steel", s * 224, s * 232, df - 33, df - 25, 58, 120)
             rd = S["rail_depth"]; p.box(m, "zinc", s * hw, s * (hw + 3), 30, 700, 66, 110); p.box(m, "zinc", s * (hw + 3), s * (hw + 12), 4, rd - 4, 64, 112)

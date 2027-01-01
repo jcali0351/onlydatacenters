@@ -1,0 +1,113 @@
+{
+ "size": [
+  1600,
+  1000
+ ],
+ "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "shots": [
+  {
+   "shot": "01-racks-front",
+   "triangles": 34064,
+   "meshes": 180,
+   "materials": 10,
+   "calls": 181,
+   "programs": 3
+  },
+  {
+   "shot": "02-racks-rear",
+   "triangles": 34064,
+   "meshes": 180,
+   "materials": 10,
+   "calls": 181,
+   "programs": 3
+  },
+  {
+   "shot": "03-eia-mount",
+   "triangles": 20028,
+   "meshes": 91,
+   "materials": 6,
+   "calls": 70,
+   "programs": 3
+  },
+  {
+   "shot": "04-orv3-mount",
+   "triangles": 14036,
+   "meshes": 89,
+   "materials": 6,
+   "calls": 69,
+   "programs": 3
+  },
+  {
+   "shot": "05-eia-side-cutaway",
+   "triangles": 20004,
+   "meshes": 90,
+   "materials": 6,
+   "calls": 91,
+   "programs": 3
+  },
+  {
+   "shot": "06-orv3-busbar",
+   "triangles": 14012,
+   "meshes": 88,
+   "materials": 6,
+   "calls": 72,
+   "programs": 3
+  },
+  {
+   "shot": "07-chassis-eia-front",
+   "triangles": 3520,
+   "meshes": 21,
+   "materials": 4,
+   "calls": 22,
+   "programs": 3
+  },
+  {
+   "shot": "08-chassis-eia-rear",
+   "triangles": 3520,
+   "meshes": 21,
+   "materials": 4,
+   "calls": 22,
+   "programs": 3
+  },
+  {
+   "shot": "09-chassis-eia-cutaway",
+   "triangles": 3508,
+   "meshes": 20,
+   "materials": 4,
+   "calls": 21,
+   "programs": 3
+  },
+  {
+   "shot": "10-chassis-orv3-front",
+   "triangles": 3226,
+   "meshes": 21,
+   "materials": 4,
+   "calls": 22,
+   "programs": 3
+  },
+  {
+   "shot": "11-chassis-orv3-rear",
+   "triangles": 3226,
+   "meshes": 21,
+   "materials": 4,
+   "calls": 22,
+   "programs": 3
+  },
+  {
+   "shot": "12-chassis-orv3-cutaway",
+   "triangles": 3214,
+   "meshes": 20,
+   "materials": 4,
+   "calls": 21,
+   "programs": 3
+  },
+  {
+   "shot": "13-gpu",
+   "triangles": 142,
+   "meshes": 2,
+   "materials": 2,
+   "calls": 3,
+   "programs": 3
+  }
+ ]
+}

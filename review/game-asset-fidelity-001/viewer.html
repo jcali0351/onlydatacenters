@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Total Demolition · rack, chassis and GPU kit</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#b9bec6;color:#14171b;font:13px/1.45 system-ui,"Segoe UI",sans-serif}
+canvas{display:block;width:100vw;height:100vh;cursor:grab}
+nav{position:fixed;left:0;top:0;right:0;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#14171b;text-decoration:none;padding:3px 9px;border:1px solid #7d848e;border-radius:4px;background:#e9ecf0cc}
+nav a.on{background:#1f5fd6;border-color:#1f5fd6;color:#fff}
+p{position:fixed;left:12px;right:12px;bottom:8px;margin:0;max-width:92ch;background:#e9ecf0cc;padding:6px 9px;border-radius:4px}
+.still nav,.still p{display:none}
+</style></head><body>
+<canvas id="c"></canvas><nav id="bar"></nav><p id="note">Loading…</p>
+<script type="module">
+// Review page for GAME-ASSET-FIDELITY-001. Serve the repository root and open review/game-asset-fidelity-001/viewer.html.
+// The five kit files come through the game's own loader (cms/cast/loader.js), are joined by the game's kit helpers (cms/cast/kit.js),
+// and are lit by the game's own sky. Drag to turn, wheel to zoom. ?shot=NAME picks a view; &still hides the page furniture for a capture.
+import * as THREE from "../../vendor/three.module.min.js";
+import {factory} from "../../cms/cast/loader.js";
+import {KIT,KIT_VERSION,partOf,mount,seat} from "../../cms/cast/kit.js";
+const {GLTFLoader,RGBELoader}=factory(THREE),CAST="../../cms/cast/",query=new URLSearchParams(location.search);
+if(query.has("still"))document.body.className="still";
+
+// name: [set, camera from, camera to, field of view, nodes left out, what to look at]
+const SHOTS={
+  "01-racks-front":["pair",[2.7,1.7,4.7],[0,1.13,0],32,[],"Left, the 19 inch EIA-310 rack: 42 units, square-hole rails, gear bolted on by its ears. Right, the 21 inch Open Rack V3: 44 taller units, wider gear, no ears."],
+  "02-racks-rear":["pair",[-2.7,1.7,-4.7],[0,1.13,0],32,[],"From behind. The ORv3 rack (now on the left) feeds its gear from one busbar up the rear centre; the EIA rack has a power strip and each chassis its own supplies."],
+  "03-eia-mount":["eia",[-.62,.80,1.12],[-.2,.66,.5],30,[],"EIA-310 mounting: three square holes to each 44.45 mm unit, and a 4U chassis bolted through the first and third hole of its lowest and highest unit."],
+  "04-orv3-mount":["orv3",[-.66,.88,1.12],[-.24,.73,.53],30,[],"ORv3 mounting: one latch slot every 48 mm in each post. The chassis fills the bay, rests on ledges and is held by two front latches."],
+  "05-eia-side-cutaway":["eia",[4.7,1.0,0],[0,1.0,0],30,["part_sides"],"Side panels off, front of the rack on the left. Each chassis hangs from the front rails by its ears and its slide rails run back to the rear rails, 736.6 mm (29 in) behind."],
+  "06-orv3-busbar":["orv3",[1.5,.95,-.62],[0,.74,-.26],26,["part_sides"],"Side panels off, from the rear quarter. Each ORv3 chassis ends in a clip that meets the copper busbar 800 mm behind the post fronts."],
+  "07-chassis-eia-front":["chassis-eia",[.62,.42,.72],[0,.09,-.28],32,["part_bolts"],"The EIA 4U chassis: a 482.6 mm front with ears and handles, a 438 mm body, slide rails on its sides."],
+  "08-chassis-eia-rear":["chassis-eia",[-.62,.42,-1.52],[0,.09,-.52],32,["part_bolts"],"Its rear: eight double-width card brackets and four AC supplies."],
+  "09-chassis-eia-cutaway":["chassis-eia",[.55,.95,.30],[0,.05,-.42],32,["part_cover","part_bolts"],"Cover off: the fan wall, two processors with memory, and eight cards seated in the GPU board at the rear."],
+  "10-chassis-orv3-front":["chassis-orv3",[.62,.42,.72],[0,.09,-.28],32,[],"The ORv3 4U chassis: 533.4 mm wide, no ears, latches at the front corners and a ledge under each side."],
+  "11-chassis-orv3-rear":["chassis-orv3",[-.62,.42,-1.52],[0,.09,-.52],32,[],"Its rear: eight card brackets and, low at the centre, the busbar clip. No supplies of its own."],
+  "12-chassis-orv3-cutaway":["chassis-orv3",[.55,.95,.30],[0,.05,-.42],32,["part_cover"],"Cover off: the same boards in a wider body, with a 48 V power board where the supplies would be."],
+  "13-gpu":["gpu",[.30,.22,.48],[0,.05,.13],30,[],"The card: full height, 267 mm long, two slots wide. Its bracket is at the rear and its tab folds out over the chassis lip."],
+};
+const name=SHOTS[query.get("shot")]?query.get("shot"):"01-racks-front",[setName,from,to,fov,hide,note]=SHOTS[name];
+const bar=document.getElementById("bar");for(const k in SHOTS){const a=document.createElement("a");a.href="?shot="+k;a.textContent=k;if(k===name)a.className="on";bar.append(a)}
+
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("c"),antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.74;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xc9ced6);
+const cam=new THREE.PerspectiveCamera(fov,1,.02,60),target=new THREE.Vector3(...to);cam.position.set(...from);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0xa9afb8,roughness:.95,metalness:0}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6a707a,.4));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.004;scene.add(key,key.target);
+
+const lib={},make=k=>partOf(lib[k].scene.clone(true));
+const chassis=std=>{const c=make("chassis-4u-"+std);for(let k=1;k<=KIT.parts["chassis-4u-"+std].gpu_slots;k++)seat(THREE,c,make("gpu-fhfl"),k);return c};
+const rack=(std,units)=>{const r=make("rack-"+std);for(const n of units)mount(THREE,r,chassis(std),n);return r};
+const SETS={
+  pair(){const g=new THREE.Group(),a=rack("eia",[5,9,13,30]),b=rack("orv3",[5,9,13,30]);a.position.x=-.42;b.position.x=.42;g.add(a,b);return g},
+  eia:()=>rack("eia",[5,9,13,30]),orv3:()=>rack("orv3",[5,9,13,30]),
+  "chassis-eia":()=>chassis("eia"),"chassis-orv3":()=>chassis("orv3"),
+  gpu(){const g=make("gpu-fhfl");g.position.y=.012;return g}};
+
+let dirty=true,frames=0;
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+addEventListener("resize",size);
+{let drag=null;const c=renderer.domElement,s=new THREE.Spherical();
+  c.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});c.addEventListener("pointerup",()=>drag=null);
+  c.addEventListener("pointermove",e=>{if(!drag)return;s.setFromVector3(cam.position.clone().sub(target));s.theta-=(e.clientX-drag[0])*.006;s.phi=Math.min(3.1,Math.max(.05,s.phi-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];cam.position.setFromSpherical(s).add(target);dirty=true});
+  c.addEventListener("wheel",e=>{e.preventDefault();cam.position.sub(target).multiplyScalar(Math.exp(e.deltaY*.001)).add(target);dirty=true},{passive:false})}
+
+(async()=>{
+  const sky=await new RGBELoader().loadAsync(CAST+"kloofendal_48d_partly_cloudy_puresky_hdri.hdr");sky.mapping=THREE.EquirectangularReflectionMapping;
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(sky).texture;sky.dispose();pm.dispose();
+  await Promise.all(Object.entries(KIT.parts).map(async([k,p])=>{lib[k]=await new GLTFLoader().loadAsync(CAST+p.file)}));
+  const set=SETS[setName]();scene.add(set);let triangles=0,meshes=0;const mats=new Set();
+  set.traverse(o=>{if(hide.includes(o.name))o.visible=false});
+  set.traverse(o=>{let v=true;for(let p=o;p&&v;p=p.parent)v=p.visible;if(!o.isMesh||!v)return;o.castShadow=o.receiveShadow=true;meshes++;triangles+=o.geometry.index.count/3;mats.add(o.material);o.material.envMapIntensity=.85});
+  // the light comes over the viewer's shoulder, and its shadow box is fitted to what is shown
+  const box=new THREE.Box3().setFromObject(set),mid=box.getCenter(new THREE.Vector3()),r=box.getSize(new THREE.Vector3()).length()/2,side=new THREE.Vector3().subVectors(cam.position,target).setY(0).normalize();
+  key.target.position.copy(mid);key.position.copy(mid).addScaledVector(side,r*1.6).add(new THREE.Vector3(-side.z,0,side.x).multiplyScalar(r*1.1)).add(new THREE.Vector3(0,r*2.4,0));
+  Object.assign(key.shadow.camera,{left:-r*1.3,right:r*1.3,top:r*1.3,bottom:-r*1.3,near:.05,far:r*8});key.shadow.camera.updateProjectionMatrix();
+  document.getElementById("note").textContent=KIT_VERSION+" · "+name+" · "+note+" ("+triangles+" triangles in "+meshes+" meshes)";
+  size();const errors=[];renderer.debug.onShaderError=(gl,prog,vs,fs)=>errors.push(gl.getProgramInfoLog(prog)||"shader error");
+  (function loop(){requestAnimationFrame(loop);if(!dirty&&frames>3)return;dirty=false;cam.lookAt(target);renderer.render(scene,cam);
+    if(++frames===4)window.__kit={ready:true,shot:name,version:KIT_VERSION,triangles,meshes,materials:mats.size,calls:renderer.info.render.calls,programs:renderer.info.programs.length,errors}})();
+})().catch(e=>{document.getElementById("note").textContent="Could not load the kit: "+e.message;window.__kit={ready:true,failed:String(e&&e.stack||e)}});
+window.__shots=Object.keys(SHOTS);
+</script></body></html>

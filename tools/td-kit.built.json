@@ -18,9 +18,9 @@
   },
   "kit-chassis-4u-eia.glb": {
    "part": "chassis-4u-eia",
-   "triangles": 2384,
-   "bytes": 184780,
-   "sha256": "bb2400c6293a59ff84caf426b4d9c25ce3539996e6db595d770910bb956f0e81",
+   "triangles": 2480,
+   "bytes": 193144,
+   "sha256": "c878dea6033f6b6af22deb5efe7a44c574f594ea2836bea98acbad765f342618",
    "anchors": 10
   },
   "kit-chassis-4u-orv3.glb": {

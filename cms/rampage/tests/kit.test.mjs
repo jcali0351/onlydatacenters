@@ -106,14 +106,14 @@ function cuts(r,things,d,xlo,xhi){let k=0;const v=V();for(const t of[].concat(th
     for(const s of[-1,1])for(const h of S.ear_holes){assert.equal(reach(r,[...rails,...gear],s*hc,F-40,z+h,"d",1,80),Infinity,`a bolt at unit ${u}, ${h} mm up`);
       assert(R.hole_offsets.some(o=>[0,1,2,3].some(k=>Math.abs(k*R.unit+o-h)<1e-9)),"an ear hole is at the height of a rail hole")}
     // the ears lie on the front of the rails, and nothing of the chassis cuts through a rail
-    near(reach(r,gear,hc+6,F-40,z+90,"d",1,80),40+S.front,"the ear's face");assert.equal(cuts(r,own(c),F,R.opening/2,R.panel/2),0,"through a front rail");assert.equal(cuts(r,own(c),B,R.opening/2,R.panel/2),0,"through a rear rail");
+    near(reach(r,gear,hc+6,F-40,z+90,"d",1,80),40+S.front,"the ear's face");for(const s of[-1,1])for(const h of S.ear_holes)near(reach(r,own(c,"part_bolts"),s*hc,F-40,z+h,"d",1,80),40+S.front-3,"a bolt head in each ear hole");assert.equal(cuts(r,own(c),F,R.opening/2,R.panel/2),0,"through a front rail");assert.equal(cuts(r,own(c),B,R.opening/2,R.panel/2),0,"through a rear rail");
     const b=span(r,own(c,"part_body","part_cover")),all=span(r,own(c));assert(b.x[0]>-R.opening/2&&b.x[1]<R.opening/2,"the body passes the opening");assert(all.d[0]>=0&&all.d[1]<=R.depth-50,"inside the frame, front to rear");
     // its slide rails end on the inside of the rear rails, whose steel is 2 mm
     near(mm(r,a.rail_rear).d,B,"slide rail anchor on the rear rail");near(mm(r,a.rail_rear).z,z,"at its own height");
     for(const s of[-1,1])near(B-(F+760-reach(r,gear,s*(hc+6),F+760,z+88,"d",-1)),2,"slide rail bracket against the rear rail")}
   near(span(r,own(placed[1])).z[0]-span(r,own(placed[0])).z[1],.8,"the gap between two stacked panels");assert(span(r,own(placed[2])).z[0]>span(r,own(placed[1])).z[1]);
   const c=make("chassis-4u-eia");for(const u of[0,40,43,2.5])assert(refusal(r,c,u),"unit "+u+" is refused");assert.throws(()=>mount(THREE,r,c,40),/not all in a 42 unit rack/);assert.equal(c.parent,null);
-  ok("19 inch chassis: mounts at units 1, 5, 9, 20 and 39; all eight ear holes meet rail holes; the 438 mm body passes the 450.85 mm opening; its slide rails reach the rear rails; stacked panels leave 0.8 mm")}
+  ok("19 inch chassis: mounts at units 1, 5, 9, 20 and 39; all eight ear holes meet rail holes and carry a bolt; the 438 mm body passes the 450.85 mm opening; its slide rails reach the rear rails; stacked panels leave 0.8 mm")}
 
 // ---- the 21 inch Open Rack: taller units, slotted posts, an open bay and a busbar
 {const r=make("rack-orv3"),S=P["rack-orv3"],a=anchors(r),posts=own(r,"part_posts"),bars=own(r,"part_busbar"),sc=(S.bay+S.width)/4;

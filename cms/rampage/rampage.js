@@ -22,6 +22,7 @@ import {createHero} from "./hero.js";
 import {createPad} from "./gamepad.js";
 import {createMissions} from "./missions.js";
 import {RIVALS,createRivals} from "./rivals.js";
+import {createLook} from "./look.js";
 const $=id=>document.getElementById(id),V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp,lerp=THREE.MathUtils.lerp,R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const TOUCH=matchMedia("(pointer:coarse)").matches||location.hash==="#touch",STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,6 +44,8 @@ const sun=new THREE.DirectionalLight(0xffdfb4,3.42);sun.castShadow=true;sun.shad
 Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:10,far:190});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;scene.add(sun,sun.target);
 const hemi=new THREE.HemisphereLight(0xbfd9f2,0x5d5a48,1.15);scene.add(hemi);
 const flash=new THREE.PointLight(0xffa040,0,38,1.6);scene.add(flash);
+// GAME-023C: light, air, glow and quality tiers. It wraps renderer.render; see look.js. Remove this line and its import to go back.
+const gfx=createLook({THREE,renderer,scene,cam,sun,hemi,touch:TOUCH,storage:(()=>{try{return localStorage}catch{return null}})()});gfx.menu();
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener("resize",resize);resize();
 
@@ -474,13 +477,8 @@ function hitProp(p,dx,dz,f=6,mine=true){if(p.down)return;p.down=.01;const a=Math
 // ---------------------------------------------------------------- particles
 const PN=TOUCH?900:2600,pp=new Float32Array(PN*3),pc=new Float32Array(PN*4),ps=new Float32Array(PN*2),parts=Array.from({length:PN},()=>({t:9,d:0}));let pi=0;
 const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pp,3));pg.setAttribute("aC",new THREE.BufferAttribute(pc,4));pg.setAttribute("aS",new THREE.BufferAttribute(ps,2));
-const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{h:{value:600}},
-  vertexShader:"attribute vec4 aC;attribute vec2 aS;varying vec4 c;varying float g;uniform float h;void main(){c=aC;g=aS.y;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(aS.x*h/max(.3,-m.z),420.);}",
-  fragmentShader:`varying vec4 c;varying float g;
-  float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-  void main(){vec2 q=gl_PointCoord-.5;float d=length(q)*2.;
-    if(g>1.5){float k=c.r*37.+c.g*91.+floor(gl_FragCoord.w*0.);vec2 s=q*vec2(5.,3.6)+vec2(k,c.a*5.);float n=n2(s)*.62+n2(s*2.3)*.38,e=clamp((1.-d)*1.5-(1.-n)*.95,0.,1.);if(e<=0.)discard;float hot=smoothstep(.05,.62,e);vec3 f=mix(c.rgb*vec3(.85,.42,.3),c.rgb,smoothstep(0.,.3,e));f=mix(f,vec3(1.,.86,.5),hot*hot);float a=smoothstep(0.,.16,e)*c.a;gl_FragColor=vec4(f*a,a*.72);return;}
-    float a=(g>.5?smoothstep(1.,.1,d):g<-.5?step(d,.8):pow(max(0.,1.-d),1.3))*c.a;gl_FragColor=vec4(c.rgb*a,g>.5?0.:a);}`});
+// GAME-023C: the particle picture (lit smoke, stretched sparks, glowing fire) lives in look.js. px holds each particle's velocity and age.
+const pm=gfx.particles(),px=gfx.particleData(pg,PN);
 const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;pts.renderOrder=5;scene.add(pts);
 // kind g: 0 smoke, 1 glow, -1 solid drop
 function puff(x,y,z,vx,vy,vz,size,grow,life,c,a,g=0,grav=0,o){const p=parts[pi],i=pi;pi=(pi+1)%PN;col.set(c);Object.assign(p,{x,y,z,vx,vy,vz,size,grow,d:life,t:0,r:col.r,g:col.g,b:col.b,a,k:g,grav,i,stain:o});}
@@ -503,7 +501,7 @@ function stepParts(dt){
   for(let i=0;i<PN;i++){const p=parts[i];if(p.t>=p.d){if(ps[i*2]){ps[i*2]=0}continue}
     p.t+=dt;p.vy-=p.grav*dt;const dr=p.k===0?Math.exp(-dt*1.9):1;p.vx*=dr;p.vz*=dr;if(p.k===0)p.vy*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
     if(p.y<.03&&p.grav){if(p.stain==="blood")stain(p.x,p.z,R(.12,.62),0x6a0205);else if(p.stain==="oil")stain(p.x,p.z,R(.3,.9),0x090807);p.t=p.d}
-    const f=1-p.t/p.d;pp[i*3]=p.x;pp[i*3+1]=p.y;pp[i*3+2]=p.z;pc[i*4]=p.r;pc[i*4+1]=p.g;pc[i*4+2]=p.b;pc[i*4+3]=p.a*(p.k<0?1:f);ps[i*2]=p.t>=p.d?0:p.size+p.grow*p.t;ps[i*2+1]=p.k}
+    const f=1-p.t/p.d;pp[i*3]=p.x;pp[i*3+1]=p.y;pp[i*3+2]=p.z;px[i*4]=p.vx;px[i*4+1]=p.vy;px[i*4+2]=p.vz;px[i*4+3]=p.t/p.d;pc[i*4]=p.r;pc[i*4+1]=p.g;pc[i*4+2]=p.b;pc[i*4+3]=p.a*(p.k<0?1:f);ps[i*2]=p.t>=p.d?0:p.size+p.grow*p.t;ps[i*2+1]=p.k}
   pm.uniforms.h.value=renderer.domElement.height*.9;for(const k in pg.attributes)pg.attributes[k].needsUpdate=true;
 }
 
@@ -1734,7 +1732,7 @@ const scenery={towers:0,train:null,failed:[]};
 // Each tower is photographed from where the camera stands and shown as that photo, then photographed
 // again once the view of it has turned by about a degree. Same tower, same light, far less to draw.
 const stage=new THREE.Scene(),stageSun=new THREE.DirectionalLight(sun.color,sun.intensity),stageSky=new THREE.HemisphereLight(hemi.color,hemi.groundColor,hemi.intensity),hoards=[],lens=new THREE.PerspectiveCamera(20,.5,20,700),toBoard=V();
-stageSun.position.set(-58,50,48);stage.add(stageSun,stageSky);
+stageSun.position.set(-58,50,48);stage.add(stageSun,stageSky);gfx.follow(stageSun);
 function skyBoard(g){
   const box=new THREE.Box3().setFromObject(g),mid=box.getCenter(V()),s=box.getSize(V()),wide=Math.hypot(s.x,s.z)*.5+1,tall=s.y*.5+1,H=TOUCH?512:1024,W=Math.max(64,Math.ceil(H*wide/tall/4)*4);
   const shot=new THREE.WebGLRenderTarget(Math.min(W,H*2),H,{type:THREE.HalfFloatType,samples:4,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
@@ -2017,4 +2015,4 @@ function overFoe(){cam.getWorldDirection(wd);for(const f of foes)if(f.on&&!f.dea
 missions=createMissions({THREE,scene,touch:TOUCH,still:STILL,man,cam,$,load:u=>L.loadAsync(u),camp,gear,xp,say:t=>say(t),sound,puff,toast,money:n=>money(n),label,who,driving:()=>driving,running:()=>run,pad:()=>pad,cue:k=>{if(mix&&opt.sound&&run)mix.cue(k)},reward:(x,z,l)=>loot.spill(x,z,l),
   using:()=>!driving&&!!(keys.KeyX||keys.tUse),sync(){if(camp.state.on)camp.store()},hold(){freeze();$("touch").hidden=$("pause").hidden=true},go(){resume()}});camp.story=missions;
 $("mBoard").onclick=()=>{if(run&&mode==="camp")missions.open()};{const b=$("tUse");b.addEventListener("pointerdown",e=>{keys.tUse=true;b.setPointerCapture(e.pointerId)});for(const q of["pointerup","pointercancel"])b.addEventListener(q,()=>keys.tUse=false)}
-window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam};
+window.__demo={missions,pad,hero,vehicles,rubble,bigBoom,get seat(){return seat},doors,locals,props,scenery,cars,step,start,S,C,foes,folk,dozer,man,keys,spawn,explode,hurtFoe,sever,breakChunk,fire,getOut,swapGun,say,hitCar,camp,remains,guns,arms,dolls,gibs,takeOff,gear,loot,saves,panel,RULES,tune,reload,squads,get white(){return whiteV},get gun(){return guns[gi2]},set firing(v){firing=v},set aiming(v){aiming=v},get mix(){return mix},get ac(){return ac},get state(){return{score,wave,uptime,heatV,driving,run,mode,stats,falls:falls.length,bits:rubble.count,chunks:C.length,cars:cars.length,time}},renderer,cam,gfx};

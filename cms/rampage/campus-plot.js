@@ -55,7 +55,7 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
   function remove(){
     if(!hall)return;
     group.remove(hall);
-    hall.traverse(o=>{if(o.name==="GPU blade shelf"){o.dispose();return}if(o.name==="Aisle equipment"||o.name==="Display stock")return;if(o.isInstancedMesh)o.dispose();o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()});
+    hall.traverse(o=>{if(o.userData.sharedStock){if(o.isInstancedMesh)o.dispose();return}if(o.name==="GPU blade shelf"){o.dispose();return}if(o.name==="Aisle equipment"||o.name==="Display stock")return;if(o.isInstancedMesh)o.dispose();o.material?.map?.dispose();o.geometry?.dispose();o.material?.dispose()});
     hall=null;
   }
   function draw(){
@@ -79,10 +79,10 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     piece(1.76,3,.5,.12,.9,2.28,0x253f53);
     for(const z of [-.64,1.64])piece(1.76,1.31,z,.15,2.52,.05,0xffb842);
     piece(2.78,.059,0,1.9,.012,5.48,0x344a59);
-    for(const x of [1.96,3.61])for(const z of [-2.63,-1.78])piece(x,1.24,z,.06,2.4,.06,0x7691a4);
+    for(const x of [1.96,3.61])for(const z of [-2.63,-1.78])piece(x,1.24,z,.06,2.4,.06,0x85909b);
     for(const y of [.22,.71,1.2,1.69,2.18]){
-      piece(2.78,y,-2.2,1.65,.05,.87,0x526e85);
-      piece(2.78,y,-1.756,1.65,.052,.02,0xffa832);
+      piece(2.78,y,-2.2,1.65,.05,.87,0x455663);
+      piece(2.78,y,-1.756,1.65,.052,.02,0xc98632);
     }
     for(const y of [.245,1.715])for(let i=0;i<4;i++){
       const x=2.22+.37*i;
@@ -126,6 +126,7 @@ export function campus({THREE:T,group,s,man,solid,story,tech,store,utility}){
     if(a>=4+r||Math.abs(b)>=3+r)return false;
     if(plot.phase==="lot")return reserve;
     const dx=x-hall.position.x;
+    if(hall.userData.cart&&Math.abs(dx-2.78)<.69+r&&Math.abs(b-2.22)<.475+r)return true;
     if(Math.abs(dx-1.76)<.06+r&&(b<-.64+r||b>1.64-r)||dx>1.92-r&&b< -1.74+r)return true;
     return reserve||a>3.8-r||b< -2.8+r||(b>2.8-r&&a>1.6-r)||!!(fitted&&a<.3+r&&Math.abs(b+1)<.55+r);
   }

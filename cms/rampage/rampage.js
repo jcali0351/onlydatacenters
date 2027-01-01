@@ -1513,6 +1513,62 @@ const aisle=(()=>{
   // was baked once per copy in sequence. Keep one chassis, four cards and one switch.
   let parts;
   let bladeSource,bladeStarted=false,lowerCount;
+  // Poly Haven CC0, 1K. Shared GPU resources survive hall rebuilds.
+  const furnishings=new Map();
+  let contact;
+  function prop(name){
+    if(!furnishings.has(name)){
+      furnishings.set(name,null);
+      L.load("cast/"+name+".glb",g=>{
+        const m=g.scene.children[0];
+        if(!m?.isMesh)return;
+        if(name==="service-cart"){
+          // A little diffuse fill for the recessed drawers under the worktop.
+          m.material.emissiveMap=m.material.map;
+          m.material.emissive.setRGB(.18,.18,.18);
+        }
+        furnishings.set(name,m);
+      },undefined,()=>{});
+    }
+    return furnishings.get(name);
+  }
+  function shade(parent,x,y,z,w,d){
+    if(!contact){
+      const c=document.createElement("canvas");c.width=c.height=64;
+      const ctx=c.getContext("2d"),a=ctx.createRadialGradient(32,32,4,32,32,32);
+      a.addColorStop(0,"rgba(0,0,0,.69)");a.addColorStop(.72,"rgba(0,0,0,.44)");a.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=a;ctx.fillRect(0,0,64,64);
+      contact=new THREE.Mesh(new THREE.PlaneGeometry(),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+      contact.rotation.x=-Math.PI/2;contact.userData.sharedStock=true;
+    }
+    const o=contact.clone();o.scale.set(w,d,1);o.position.set(x,y,z);parent.add(o);
+  }
+  function furnish(bins,near){
+    const h=bins.parent;
+    if(bins.userData.stockNear!==near){
+      bins.userData.stockNear=near;
+      for(const o of bins.children)if(o.userData.sharedStock)o.visible=near;
+      if(bins.userData.cartons)bins.count=bins.instanceMatrix.count-(near?6:0);
+    }
+    if(!near||Math.abs(man.x-h.position.x)>3.85||Math.abs(man.z-h.position.z)>2.85)return;
+    const cart=prop("service-cart"),box=prop("stock-carton");
+    if(cart&&!h.userData.cart&&man.z-h.position.z<1.1){
+      const o=cart.clone();o.name="Service cart";o.userData.sharedStock=true;
+      o.rotation.y=Math.PI;o.scale.setScalar(.86);o.position.set(2.78,.063,2.22);
+      bins.add(o);shade(bins,2.78,.068,2.22,1.71,1.14);h.userData.cart=true;
+    }
+    if(box&&!bins.userData.cartons){
+      const pair=new THREE.InstancedMesh(box.geometry,box.material,2);
+      pair.name="Packed spares";pair.userData.sharedStock=true;
+      for(let i=0;i<2;i++){
+        const x=2.96+.37*i;
+        pair.setMatrixAt(i,new THREE.Matrix4().makeRotationY(i?Math.PI:.04).scale(new THREE.Vector3(.86,.86,.86)).setPosition(x,1.873,-2.14));
+        shade(bins,x,1.718,-2.14,.48,.66);
+      }
+      bins.count-=6; // Replace the last two blue bins, their handles and labels.
+      bins.add(pair);bins.userData.cartons=true;
+    }
+  }
   function shelf(bins,stock,near){
     const close=near&&cam.position.distanceTo(at)<6;
     if(close&&!bladeStarted){
@@ -1636,6 +1692,7 @@ const aisle=(()=>{
     if(bins){
       bins.getWorldPosition(at);
       const near=eye.distanceTo(at)<9;
+      furnish(bins,near);
       if(near&&!tried)load();
       let stock=bins.getObjectByName("Display stock");
       if(near&&template&&!stock&&samples(template.geometry)){

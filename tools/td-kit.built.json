@@ -1,0 +1,41 @@
+{
+ "version": "KIT-001",
+ "blender": "5.3.0",
+ "files": {
+  "kit-rack-eia.glb": {
+   "part": "rack-eia",
+   "triangles": 5564,
+   "bytes": 441172,
+   "sha256": "47cff55d58f5b4e20217c7111a99b2fb0ab5a537e8f49555bf22909ffb6a53b6",
+   "anchors": 43
+  },
+  "kit-rack-orv3.glb": {
+   "part": "rack-orv3",
+   "triangles": 1132,
+   "bytes": 97052,
+   "sha256": "bb1a85ff894cbbbf819d21be4988cc4dd4428a4681a75b89e6218440fc49d69e",
+   "anchors": 45
+  },
+  "kit-chassis-4u-eia.glb": {
+   "part": "chassis-4u-eia",
+   "triangles": 2384,
+   "bytes": 184780,
+   "sha256": "bb2400c6293a59ff84caf426b4d9c25ce3539996e6db595d770910bb956f0e81",
+   "anchors": 10
+  },
+  "kit-chassis-4u-orv3.glb": {
+   "part": "chassis-4u-orv3",
+   "triangles": 2090,
+   "bytes": 161244,
+   "sha256": "1855933e9fba8cbd85c0474140afb7b31a3719d8e613ee0c887ec7f8c5f5dae6",
+   "anchors": 10
+  },
+  "kit-gpu-fhfl.glb": {
+   "part": "gpu-fhfl",
+   "triangles": 142,
+   "bytes": 13052,
+   "sha256": "3d45b04111f7394351424fa14cda740101afb7e0684abadd44d37b0d41b7bea6",
+   "anchors": 1
+  }
+ }
+}

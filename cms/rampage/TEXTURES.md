@@ -19,7 +19,7 @@ Not covered: the campaign's own code and its two atlases (`cms/campus3d-assets.m
 | Missing | The repository does not say where it came from. Needs John's confirmation. | 2 | 26 | 28 |
 | Total | | 44 | 136 | 226 |
 
-25 more models in `cms/cast` carry no picture at all (plain colours only), so they have nothing to record here.
+30 more models in `cms/cast` carry no picture at all (plain colours only), so they have nothing to record here.
 
 ## Needs John's confirmation
 
@@ -413,7 +413,7 @@ A model's pictures came with the model, so they carry the model's source and ter
 
 ### Models with no picture
 
-`breaker.glb`, `cab-heli.glb`, `cab-tank.glb`, `dc-chiller.glb`, `dc-core.glb`, `dc-drums.glb`, `dc-fence.glb`, `dc-gate.glb`, `dc-hall-door.glb`, `dc-mast.glb`, `dc-pipes.glb`, `dc-switchgear.glb`, `dc-tank.glb`, `dc-tower.glb`, `dc-transformer.glb`, `dc-turret.glb`, `dc-ups.glb`, `dc-vent.glb`, `gear.glb`, `gun-launcher.glb`, `gun-rifle.glb`, `gun-shotgun.glb`, `hands.glb`, `raider-drone.glb`, `town-light.glb`.
+`breaker.glb`, `cab-heli.glb`, `cab-tank.glb`, `dc-chiller.glb`, `dc-core.glb`, `dc-drums.glb`, `dc-fence.glb`, `dc-gate.glb`, `dc-hall-door.glb`, `dc-mast.glb`, `dc-pipes.glb`, `dc-switchgear.glb`, `dc-tank.glb`, `dc-tower.glb`, `dc-transformer.glb`, `dc-turret.glb`, `dc-ups.glb`, `dc-vent.glb`, `gear.glb`, `gun-launcher.glb`, `gun-rifle.glb`, `gun-shotgun.glb`, `hands.glb`, `kit-chassis-4u-eia.glb`, `kit-chassis-4u-orv3.glb`, `kit-gpu-fhfl.glb`, `kit-rack-eia.glb`, `kit-rack-orv3.glb`, `raider-drone.glb`, `town-light.glb`.
 
 ## Textures the game makes while it runs
 

@@ -33,7 +33,7 @@
    "partial": 157,
    "missing": 28
   },
-  "models_without_pictures": 25,
+  "models_without_pictures": 30,
   "textures_made_in_code": 24
  },
  "picture_files": [
@@ -4599,6 +4599,46 @@
    ],
    "group": "hero",
    "record": "missing"
+  },
+  {
+   "file": "cms/cast/kit-chassis-4u-eia.glb",
+   "bytes": 184780,
+   "sha256": "bb2400c6293a59ff84caf426b4d9c25ce3539996e6db595d770910bb956f0e81",
+   "pictures": [],
+   "group": null,
+   "record": null
+  },
+  {
+   "file": "cms/cast/kit-chassis-4u-orv3.glb",
+   "bytes": 161244,
+   "sha256": "1855933e9fba8cbd85c0474140afb7b31a3719d8e613ee0c887ec7f8c5f5dae6",
+   "pictures": [],
+   "group": null,
+   "record": null
+  },
+  {
+   "file": "cms/cast/kit-gpu-fhfl.glb",
+   "bytes": 13052,
+   "sha256": "3d45b04111f7394351424fa14cda740101afb7e0684abadd44d37b0d41b7bea6",
+   "pictures": [],
+   "group": null,
+   "record": null
+  },
+  {
+   "file": "cms/cast/kit-rack-eia.glb",
+   "bytes": 441172,
+   "sha256": "47cff55d58f5b4e20217c7111a99b2fb0ab5a537e8f49555bf22909ffb6a53b6",
+   "pictures": [],
+   "group": null,
+   "record": null
+  },
+  {
+   "file": "cms/cast/kit-rack-orv3.glb",
+   "bytes": 97052,
+   "sha256": "bb1a85ff894cbbbf819d21be4988cc4dd4428a4681a75b89e6218440fc49d69e",
+   "pictures": [],
+   "group": null,
+   "record": null
   },
   {
    "file": "cms/cast/leena.glb",

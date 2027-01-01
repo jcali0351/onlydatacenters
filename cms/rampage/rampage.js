@@ -778,6 +778,12 @@ function slain(f,blast){if(!geared)return;const L=gear.state.level,b=RULES.BOUNT
 const toastEl=document.createElement("ol");toastEl.id="got";toastEl.setAttribute("aria-live","polite");$("hud").append(toastEl);
 function toast({text,note,color,up,big}){const li=document.createElement("li"),b=document.createElement("b");li.style.setProperty("--c",color);if(big){for(const e of toastEl.querySelectorAll(".big"))e.remove();li.className="big"}b.textContent=text;li.append(b);if(note){const s=document.createElement("span");s.textContent=note;li.append(s)}if(up){const u=document.createElement("em");u.textContent="Better";li.append(u)}toastEl.prepend(li);while(toastEl.children.length>(TOUCH?3:6))toastEl.lastChild.remove();setTimeout(()=>li.classList.add("gone"),big?4200:2900);setTimeout(()=>li.remove(),big?4700:3400)}
 let gi2=0,cool=0;const hand=new THREE.Group();cam.add(hand);
+// The gun's flash light hangs on the hand, and the hand is hidden at the main menu and in a vehicle. three.js builds a separate shader for
+// each number of lights in the picture, so every material needed a second shader the first time it was drawn with the hand showing: a
+// stall at the start of a game on foot whenever the menu had not yet drawn it that way (a slow line, layers that came on late). A dark
+// light stands in for the flash light while the hand is hidden, so the number never changes and the shader the menu builds is the one a
+// game uses. Not on touch, which is left as it was until it can be measured on a device.
+const spare=TOUCH?null:new THREE.PointLight(0,0,1);if(spare){scene.add(spare);scene.onBeforeRender=()=>{spare.visible=!hand.visible}}
 let smawMesh=null;const rockets=[],tracers=[];const tracerMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.018,.018,1),new THREE.MeshBasicMaterial({color:0xffe0a0,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}),60);tracerMesh.frustumCulled=false;tracerMesh.count=0;scene.add(tracerMesh);
 const rocketMesh=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.09,.4,4,8).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x4b5258,emissive:0xff5a10,emissiveIntensity:.8}),20);rocketMesh.frustumCulled=false;rocketMesh.count=0;scene.add(rocketMesh);
 function trace(a,b,t=.07){tracers.push({a:a.clone(),b:b.clone(),t})}

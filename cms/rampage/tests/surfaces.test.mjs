@@ -1,0 +1,112 @@
+// node surfaces.test.mjs : the material layers' promises to the rest of the game, without a browser or a graphics card
+import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {fileURLToPath} from "node:url";
+import * as THREE from "../../../vendor/three.module.min.js";
+import {createSurfaces,patchChunk,patchGround,patchFitting,roofKind,LAYERS,SIZES,SURF_VERSION,CHUNK_ANCHORS,GROUND_ANCHORS,FITTING_ANCHORS} from "../surfaces.js";
+import {TIERS} from "../look.js";let n=0;const ok=t=>{n++;console.log("ok",t)};
+const here=p=>fileURLToPath(new URL(p,import.meta.url)),game=readFileSync(here("../rampage.js"),"utf8"),count=(t,s)=>t.split(s).length-1;
+const STD=THREE.ShaderLib.standard,include=s=>s.startsWith("#include <");
+
+// ---- the layer table
+{assert(/^MAT-\d+$/.test(SURF_VERSION));assert(LAYERS.length>=11&&LAYERS.length<=256);assert.equal(new Set(LAYERS.map(l=>l.key)).size,LAYERS.length);
+  for(const l of LAYERS){assert(/^[a-z]+$/.test(l.key));assert(l.tile.length===2&&l.tile.every(v=>v>.2&&v<20),l.key+" repeat in metres");assert(l.mean.length===3&&l.mean.every(v=>v>0&&v<1),l.key+" mean colour");
+    assert(l.rough>0&&l.rough<=1);assert(l.tint>=0&&l.tint<=1);assert(l.metal>=0&&l.metal<=1);assert(/^[0-9a-f]{8}$/.test(l.v),l.key+" version")}
+  for(const k of["asphalt","concrete","brick","slate","metal","plaster","lawn","turf","soil","siding"])assert(LAYERS.some(l=>l.key===k),k+" is used by a shader and must exist");
+  assert.deepEqual(Object.keys(SIZES).sort(),Object.keys(TIERS).sort(),"one size for every quality tier");assert.equal(SIZES.low,0,"Low loads no layers");
+  for(const v of Object.values(SIZES))assert(v===0||(v>=256&&v<=1024&&(v&(v-1))===0));assert(SIZES.medium<=SIZES.high&&SIZES.high<=SIZES.ultra);
+  ok(`${LAYERS.length} layers, a size for each of the ${Object.keys(SIZES).length} tiers, none on Low`)}
+
+// ---- roofs
+{for(const k of[0,1,2,4,5,6,7])for(const[rx,rz]of[[0,0],[.4,0],[0,-.4]])assert.equal(roofKind(k,rx,rz),k,"only shingle carries a fall line");
+  assert.equal(roofKind(3,0,.5),3);assert.equal(roofKind(3,0,-.5),3.1);assert.equal(roofKind(3,-.5,0),3.2);assert.equal(roofKind(3,.5,0),3.3);assert.equal(roofKind(3,0,0),3.4);assert.equal(roofKind(3),3.4);
+  for(const[rx,rz]of[[0,.5],[0,-.5],[-.5,0],[.5,0],[0,0]]){const v=roofKind(3,rx,rz);assert(v>2.5&&v<3.5,"still shingle to every test the shader makes")}
+  assert(game.includes("roofKind(c.kind,c.rx,c.rz)"),"the game packs each roof piece's fall line");
+  ok("a roof piece keeps its kind and carries which way it falls")}
+
+// ---- the game still has every line the patches hold on to
+{for(const[name,A]of[["chunk",CHUNK_ANCHORS],["ground",GROUND_ANCHORS],["fitting",FITTING_ANCHORS]])for(const[k,a]of Object.entries(A)){
+    if(include(a))assert(count(STD.fragmentShader,a)===1||count(STD.vertexShader,a)===1,`${name}.${k}: three r${THREE.REVISION} no longer has ${a}`);
+    else assert(count(game,a)>=1,`${name}.${k}: rampage.js no longer contains "${a}"; the patch would be skipped and the old look kept`)}
+  for(const a of[CHUNK_ANCHORS.vertex,CHUNK_ANCHORS.formulas,CHUNK_ANCHORS.after,CHUNK_ANCHORS.rough,CHUNK_ANCHORS.metal,GROUND_ANCHORS.grit,FITTING_ANCHORS.vertex])assert.equal(count(game,a),1,`"${a.slice(0,40)}" must be in the game once`);
+  for(const call of["surf.chunk(s)","surf.ground(s,200,gc.width/200)","surf.fitting(shader)","surf.attach(mat,matBits)","surf.attach(ground.material)","surf.load()","surf.frame(cam.position)","surf.onChange("])assert(game.includes(call),"the game no longer calls "+call);
+  assert(game.indexOf(CHUNK_ANCHORS.formulas)<game.indexOf(CHUNK_ANCHORS.after),"the chunk patch wraps everything from the first line to the second, so they must stay in this order");
+  assert(game.indexOf("createLook(")<game.indexOf("createSurfaces(")&&game.indexOf("createSurfaces(")<game.indexOf("surf.chunk(s)"));
+  assert(readFileSync(here("../../midnight/studio.py"),"utf8").includes('"surfaces.js"'),"the publisher ships surfaces.js");
+  ok("every shader line the patches hold on to is still in the game and in three, and the game still calls each hook")}
+
+// ---- a patched shader with the layers off is the shader it was
+// Stand-ins: three's own standard shader with the game's lines put where the game puts them.
+const put=(t,after,lines)=>{assert.equal(count(t,after),1);return t.replace(after,after+"\n"+lines.join("\n"))};
+const off=t=>{const out=[],st=[];for(const line of t.split("\n")){const s=line.trim();
+    if(/^#if/.test(s)){const ours=/^#ifdef\s+SURFACES\b/.test(s);st.push({ours,keep:!ours});if(ours)continue}
+    else if(/^#else\b/.test(s)&&st.length&&st[st.length-1].ours){st[st.length-1].keep=true;continue}
+    else if(/^#endif\b/.test(s)&&st.length){if(st.pop().ours)continue}
+    if(st.every(b=>!b.ours||b.keep))out.push(s)}assert.equal(st.length,0,"unbalanced #if");return out.filter(Boolean)};
+const within=(was,now,what)=>{let i=0;const lines=was.split("\n").map(s=>s.trim()).filter(Boolean);for(const l of now)if(l===lines[i])i++;assert.equal(i,lines.length,`${what}: with the layers off, "${lines[i]}" is gone or out of place`)};
+{const cv=put(STD.vertexShader,"#include <begin_vertex>",[CHUNK_ANCHORS.vertex]);
+  let cf=put(STD.fragmentShader,"#include <map_fragment>",[CHUNK_ANCHORS.formulas,"/* the game's own patterns */",CHUNK_ANCHORS.after]);cf=put(cf,"#include <roughnessmap_fragment>",[CHUNK_ANCHORS.rough]);cf=put(cf,"#include <metalnessmap_fragment>",[CHUNK_ANCHORS.metal]);
+  const c=patchChunk(cv,cf);assert(c,"the chunk patch applies");within(cv,off(c.vertex),"chunk vertex");within(cf,off(c.fragment),"chunk fragment");
+  assert(c.fragment.includes("sampler2DArray")&&count(c.fragment,"#ifdef SURFACES")>=5);assert.equal(patchChunk(cv,cf.replace(CHUNK_ANCHORS.formulas,"")),null,"a changed shader is left alone");
+  assert.equal(patchChunk(cv,cf,LAYERS.filter(l=>l.key!=="brick")),null,"a missing layer leaves the shader alone");
+  const gv=put(STD.vertexShader,"#include <begin_vertex>",[GROUND_ANCHORS.vertex]),gf=put(STD.fragmentShader,"#include <map_fragment>",[GROUND_ANCHORS.grit]);
+  const g=patchGround(gv,gf);assert(g,"the town ground patch applies");within(gv,off(g.vertex),"ground vertex");within(gf,off(g.fragment),"ground fragment");
+  const p=patchGround(STD.vertexShader,STD.fragmentShader);assert(p,"a plain ground material can be patched too");within(STD.vertexShader,off(p.vertex),"plain ground vertex");within(STD.fragmentShader,off(p.fragment),"plain ground fragment");
+  assert.equal(patchGround(p.vertex,p.fragment),null,"never patched twice");assert.equal(patchGround(gv,gf.replace(GROUND_ANCHORS.emissive,"")),null);
+  const fv=put(STD.vertexShader,"#include <begin_vertex>",[FITTING_ANCHORS.vertex]),ff=FITTING_ANCHORS.pars+"\n"+STD.fragmentShader;
+  const f=patchFitting(fv,ff);assert(f,"the fittings patch applies");within(fv,off(f.vertex),"fitting vertex");within(ff,off(f.fragment),"fitting fragment");assert.equal(patchFitting(STD.vertexShader,ff),null);
+  for(const s of[c,g,p,f])for(const t of[s.vertex,s.fragment]){assert.equal(count(t,"#ifdef SURFACES")+count(t,"#if ")+count(t,"#ifdef ")+count(t,"#ifndef ")-count(t,"#ifdef SURFACES"),count(t,"#endif"),"every #if is closed")}
+  ok("with the layers off (Low tier, or a failed load) each patched shader keeps every original line in order; a changed shader is left alone")}
+
+// ---- loading, packing and switching, with a stand-in browser
+const SIZE=4,asked=[];let fail=null;
+globalThis.fetch=async u=>{asked.push(u);return{ok:u!==fail,status:u===fail?404:200,blob:async()=>({size:1000,u})}};
+globalThis.createImageBitmap=async b=>({u:b.u,close(){}});
+// Each stand-in picture holds its layer number in red, its kind (c 1, n 2, h 3) in green and its row in blue.
+globalThis.document={createElement:()=>{let img=null;return{width:0,height:0,getContext:()=>({clearRect(){},drawImage(i){img=i},getImageData(x,y,w,h){const m=/surf-([a-z]+)-([cnh])\.jpg/.exec(img.u),d=new Uint8ClampedArray(w*h*4);
+    for(let r=0;r<h;r++)for(let q=0;q<w;q++){const o=(r*w+q)*4;d[o]=LAYERS.findIndex(l=>l.key===m[1])*10;d[o+1]="cnh".indexOf(m[2])+1;d[o+2]=r;d[o+3]=255}return{data:d}}})}}};
+{const warned=[],tier={tier:"high",onChange(f){this.changed=f}},mat={defines:{KEEP:1},needsUpdate:false},seen=[];
+  const surf=createSurfaces({THREE,renderer:{capabilities:{getMaxAnisotropy:()=>16}},gfx:tier,warn:m=>warned.push(m)});surf.attach(mat);surf.onChange(on=>seen.push(on));
+  assert.deepEqual(surf.info(),{version:SURF_VERSION,layers:LAYERS.length,size:0,ready:false,failed:null,patched:0,downloadMB:0,loadMs:0,textureMB:0,wet:0,night:0});assert(!surf.on);
+  assert.equal(await surf.load(SIZE),true);
+  assert.deepEqual(asked.slice().sort(),LAYERS.flatMap(l=>["c","h","n"].map(s=>`cast/surf-${l.key}-${s}.jpg?v=${l.v}`)).sort(),"three files for each layer, each with its version so a changed file is fetched again");
+  const C=surf.uniforms.uSC.value,N=surf.uniforms.uSN.value;assert(C.isDataArrayTexture&&N.isDataArrayTexture);assert.deepEqual([C.image.width,C.image.height,C.image.depth],[SIZE,SIZE,LAYERS.length]);
+  assert.equal(C.colorSpace,THREE.SRGBColorSpace);assert.equal(N.colorSpace,THREE.NoColorSpace);assert.equal(C.wrapS,THREE.RepeatWrapping);assert(C.generateMipmaps&&N.generateMipmaps);assert.equal(C.anisotropy,4);
+  for(let i=0;i<LAYERS.length;i++)for(let y=0;y<SIZE;y++){const o=(i*SIZE*SIZE+y*SIZE)*4,row=SIZE-1-y;
+    assert.deepEqual([...C.image.data.slice(o,o+4)],[i*10,1,row,i*10],"colour, with the height picture's red in alpha, rows turned");assert.deepEqual([...N.image.data.slice(o,o+4)],[i*10,2,row,255],"normal and roughness, rows turned")}
+  assert("SURFACES"in mat.defines&&mat.defines.KEEP===1&&mat.needsUpdate,"attached materials are switched on, their own defines kept");assert.deepEqual(seen,[true]);assert(surf.on);
+  const i=surf.info();assert.equal(i.ready,true);assert.equal(i.size,SIZE);assert.equal(i.downloadMB,+(LAYERS.length*3*1000/1048576).toFixed(2));assert.equal(i.textureMB,+(2*LAYERS.length*SIZE*SIZE*4*4/3/1048576).toFixed(1));
+  const late={};surf.attach(late);assert("SURFACES"in late.defines,"a material attached later is switched on at once");
+  // the player drops to Low: the layers go, the painted look comes back
+  tier.tier="low";tier.changed();await 0;assert(!("SURFACES"in mat.defines)&&mat.defines.KEEP===1);assert.equal(surf.uniforms.uSC.value,null);assert.deepEqual(seen,[true,false]);assert.equal(surf.info().ready,false);
+  // a file that will not load: warn once, keep the painted look
+  fail=`cast/surf-${LAYERS[2].key}-n.jpg?v=${LAYERS[2].v}`;assert.equal(await surf.load(SIZE),false);assert.equal(warned.length,1);assert(/painted look/.test(warned[0]));assert(!("SURFACES"in mat.defines));assert(surf.info().failed.includes("404"));
+  fail=null;assert.equal(await surf.load(SIZE),true);assert("SURFACES"in mat.defines);assert.equal(surf.info().failed,null);
+  // what the real sizes cost on the graphics card: two stacks, four bytes a pixel, a third more for the smaller copies
+  const mb=s=>2*LAYERS.length*s*s*4*4/3/1048576;assert(mb(SIZES.ultra)<130&&mb(SIZES.medium)<33,"texture memory stays inside the budget the report states");
+  ok(`loads ${LAYERS.length*3} files into two stacks, turns rows, switches materials on, and falls back cleanly on Low and on a failed file`)}
+
+// ---- the chunk, ground and fitting hooks
+{const warned=[],surf=createSurfaces({THREE,renderer:null,warn:m=>warned.push(m)}),sh=(v,f)=>({vertexShader:v,fragmentShader:f,uniforms:{}});
+  const plain=sh(STD.vertexShader,STD.fragmentShader);assert.equal(surf.ground(plain,7,512/7),true);assert.equal(plain.uniforms.uSC,surf.uniforms.uSC);assert.equal(plain.uniforms.uPlan.value.x,7);assert.equal(plain.uniforms.uPlan.value.z,512);
+  const odd=sh("void main(){}","void main(){}");assert.equal(surf.chunk(odd),false);assert.equal(surf.chunk(odd),false);assert.equal(odd.fragmentShader,"void main(){}");assert.equal(warned.length,1,"says once that the chunk shader changed");
+  assert.equal(surf.fitting(odd),false);assert.equal(surf.ground(odd),false);assert.equal(surf.info().patched,1);
+  ok("a shader the hooks do not recognise is left untouched, with one warning")}
+
+// ---- wet and night, and back
+{const scene=new THREE.Scene(),sun=new THREE.DirectionalLight(0xfff1d6,2.4),hemi=new THREE.HemisphereLight(0xbcd3ee,0x6b6a55,.63);scene.fog=new THREE.Fog(0xa9c2dc,80,600);scene.backgroundIntensity=.71;
+  const wall=new THREE.MeshStandardMaterial({envMapIntensity:.7}),board=new THREE.MeshBasicMaterial({color:0x8fa0b0}),flash=new THREE.MeshBasicMaterial({color:0xffffff,blending:THREE.AdditiveBlending});
+  scene.add(sun,hemi,new THREE.Mesh(new THREE.BoxGeometry(),wall),new THREE.Mesh(new THREE.BoxGeometry(),board),new THREE.Mesh(new THREE.BoxGeometry(),flash));
+  const posts=Array.from({length:40},(_,i)=>[i*10,0]),surf=createSurfaces({THREE,renderer:null,scene,sun,hemi,lamps:()=>posts});
+  const state=()=>JSON.stringify([sun.color.getHex(),sun.intensity,hemi.color.getHex(),hemi.groundColor.getHex(),hemi.intensity,scene.backgroundIntensity,scene.fog.color.getHex(),wall.envMapIntensity,board.color.getHex(),flash.color.getHex()]),day=state();
+  surf.mood(1,0);assert.equal(state(),day,"rain alone changes no light");assert.equal(surf.info().wet,1);assert([...surf.uniforms.uLamp.value].every(v=>v===0),"no lamps lit by day");
+  surf.frame(new THREE.Vector3(200,2,0));surf.mood(1,1);
+  assert(Math.abs(sun.intensity-2.4*.11)<1e-9);assert(hemi.intensity<.63*.4);assert(scene.backgroundIntensity<.71*.1);assert(Math.abs(wall.envMapIntensity-.07)<1e-9);assert(board.color.r<new THREE.Color(0x8fa0b0).r*.2);
+  assert.equal(flash.color.getHex(),0xffffff,"muzzle flashes and other added light keep their colour");assert(sun.color.b>sun.color.r,"the sun turns into a moon");
+  const L=surf.uniforms.uLamp.value,lit=[];for(let i=0;i<L.length;i+=3)if(L[i+2])lit.push(L[i]);assert.equal(lit.length,16);assert.deepEqual(lit.slice().sort((a,b)=>a-b),posts.map(p=>p[0]).sort((a,b)=>Math.abs(a-200)-Math.abs(b-200)).slice(0,16).sort((a,b)=>a-b),"the sixteen nearest lamps");
+  surf.frame(new THREE.Vector3(20,2,0));const moved=[];for(let i=0;i<L.length;i+=3)moved.push(L[i]);assert(moved.includes(0)&&!moved.includes(390),"the lamps follow the camera");
+  wall.envMapIntensity=.5;surf.mood(1,1);assert(Math.abs(wall.envMapIntensity-.05)<1e-9,"a value the game sets during the night becomes the new day value");
+  surf.mood(0,0);wall.envMapIntensity=.7;assert.equal(state(),day,"day comes back exactly");assert([...L].every(v=>v===0));
+  // a self-lit material is turned down at night by one added line, and its own shader edit still runs
+  const ridge={userData:{},onBeforeCompile(s){s.fragmentShader=s.fragmentShader.replace("void main","/*haze*/void main")}},s={uniforms:{},fragmentShader:THREE.ShaderLib.basic.fragmentShader};
+  surf.dim(ridge,.1);ridge.onBeforeCompile(s);assert(s.fragmentShader.includes("/*haze*/"));assert.equal(count(s.fragmentShader,"gl_FragColor.rgb*=mix(vec3(1.),vec3(.85,.95,1.25)*0.100,uSurf.z);"),1);assert.equal(s.uniforms.uSurf,surf.uniforms.uSurf);assert(ridge.userData.surfDim&&ridge.customProgramCacheKey().startsWith("surf-dim"));
+  ok("rain changes no light; night dims sun, sky, fog and reflections, lights the sixteen nearest lamps, and day comes back exactly")}
+console.log(n+" passed");

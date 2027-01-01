@@ -6797,7 +6797,7 @@
   },
   {
    "file": "cms/rampage/surfaces.js",
-   "line": 263,
+   "line": 264,
    "call": "DataArrayTexture(data,size,size,n)",
    "what": "The material layers packed for the graphics card: colour with height, and normal with roughness (one maker, two stacks).",
    "made_from": "the 33 cms/cast/surf-*.jpg files"

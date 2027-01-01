@@ -253,7 +253,8 @@ export function createSurfaces({THREE,renderer,gfx=null,base="cast/",warn=m=>con
   const picture=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+" "+r.status);const b=await r.blob();state.bytes+=b.size;return createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"})};
   // Fetch, decode and pack: colour with height in alpha, and normal x, y with roughness. Rows are turned so up in a picture is up on a wall.
   async function load(size=want()){
-    if(!n||size===state.size||size===state.loading)return state.ready;if(!size){state.loading=0;drop();return false}
+    if(!n)return false;if(!size){state.loading=0;drop();return false} // Low, or a tier with no layers: let them go. Asked first, because "not loading" is also 0.
+    if(size===state.size||size===state.loading)return state.ready;
     state.loading=size;const t0=performance.now(),px=size*size*4,C=new Uint8Array(px*n),N=new Uint8Array(px*n),cv=document.createElement("canvas");cv.width=cv.height=size;const g=cv.getContext("2d",{willReadFrequently:true});
     const read=img=>{g.clearRect(0,0,size,size);g.drawImage(img,0,0,size,size);img.close?.();return g.getImageData(0,0,size,size).data};
     try{state.bytes=0;

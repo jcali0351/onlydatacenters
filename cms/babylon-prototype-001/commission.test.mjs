@@ -1,0 +1,54 @@
+import {fit,fitB,lot,remainingCash,write,reserve} from './lot.js'
+import {record} from './campaign.mjs'
+import assert from 'node:assert/strict'
+import {plan,choices} from './lot.js'
+let raw=JSON.stringify({v:1,n:15,lot05B:plan.map((s,i)=>[choices(i)[0],s.defaultRotation])})
+const orig=raw,st={getItem:()=>raw,setItem:(k,v)=>raw=v}
+const deny=f=>{let prev=raw;assert.throws(f);assert.equal(prev,raw)}
+deny(()=>remainingCash(4199,1))
+deny(()=>fitB(st,raw,1))
+deny(()=>fitB(st,raw,'validate'))
+raw=JSON.stringify({...JSON.parse(orig),lot05B:JSON.parse(orig).lot05B.slice(0,40)})
+deny(()=>fitB(st,raw,0))
+for(let v of [[1,0,false],[1,3,true],[1,5,false],[2,4,true],null])deny(()=>lot(JSON.stringify({...JSON.parse(orig),rackB:v})))
+raw=orig
+fitB(st,raw,0)
+deny(()=>write(st,raw,null));deny(()=>fitB(st,orig,0));deny(()=>fitB(st,raw,0))
+fitB(st,raw,'undo');assert.equal(raw,orig)
+raw=JSON.stringify({...JSON.parse(orig),hardware:[4,true],story:3,supply:1,rush:{v:1,count:1,rep:-10,remaining:62000}})
+const old=raw
+for(const x of [0,1,2,3,'validate'])fitB(st,raw,x)
+deny(()=>fitB(st,raw,'validate'))
+assert.equal(lot(old).funds.siteCash-lot(raw).funds.siteCash,9350)
+assert.equal(lot(old).funds.componentCredits,lot(raw).funds.componentCredits)
+for(let j=0;j<4;j++){fitB(st,raw,'undo');assert.equal(lot(raw).checked,false)}
+assert.equal(raw,old)
+raw=orig
+fitB(st,raw,0);reserve(st,raw,0);fit(st,raw,0);fitB(st,raw,1);record(st,raw,'secured');record(st,raw,'arrival')
+assert.equal(lot(raw).bCount,2);assert.equal(lot(raw).installed,1);assert.equal(lot(raw).supply,1)
+console.log('PASS stale, duplicate, insufficient funds, malformed, completed A, undo parity, mixed reservation and story')
+import {activate,capacity} from './lot.js'
+raw=old
+for(const x of [0,1,2,3,'validate'])fitB(st,raw,x)
+const base=raw,balance=lot(raw).funds.siteCash
+const start=x=>activate(st,raw,x)
+deny(()=>start('commission'));deny(()=>start('cool'))
+fit(st,raw,'undo');deny(()=>start('feed'));fit(st,raw,3);assert.equal(raw,base)
+start('feed');deny(()=>start('commission'));deny(()=>start('feed'))
+start('cool');assert.deepEqual(lot(raw).audit,{power:82,heat:72,supply:90,cooling:75,ready:true})
+start('commission');deny(()=>start('commission'));deny(()=>activate(st,base,'feed'))
+const final=raw
+assert.equal(lot(raw).funds.siteCash,balance+2500)
+for(let i=0;i<3;i++){
+ fitB(st,raw,'undo');assert(!lot(raw).online);fitB(st,raw,3);fitB(st,raw,'validate')
+ fit(st,raw,'undo');assert(!lot(raw).online);fit(st,raw,3)
+ assert.equal(raw,final);deny(()=>start('commission'))
+}
+for(let i=0;i<4;i++){fit(st,raw,'undo');fitB(st,raw,'undo')}
+write(st,raw,null);assert.equal(lot(raw).grid,4)
+write(st,raw,JSON.parse(final).lot05B.at(-1))
+for(let i=0;i<4;i++){fit(st,raw,i);fitB(st,raw,i)}
+fitB(st,raw,'validate');start('feed');start('cool')
+assert.equal(raw,final);assert(lot(raw).online);deny(()=>start('commission'))
+for(let a=0;a<=4;a++)for(let b=0;b<=4;b++)for(let flag of [0,1,2,3])assert.equal(capacity(a,b,flag).ready,a===4&&b===4&&flag===3)
+console.log('PASS 100 loadouts, stale, missing utilities, duplicate, rebuild, reinstall, Rush and story')

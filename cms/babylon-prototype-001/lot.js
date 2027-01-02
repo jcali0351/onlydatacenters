@@ -27,7 +27,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB,grid:a.grid}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -50,13 +50,19 @@ export function lot(raw){
  const b=a.rackB
  if(b!==undefined&&(!Array.isArray(b)||b.length!==3||b[0]!==1||!Number.isInteger(b[1])||b[1]<1||b[1]>4||typeof b[2]!=='boolean'||b[2]&&b[1]!==4||list.length!==41))throw Error('Invalid Rack B')
  const bCount=b?.[1]??0
+ // v1 optional flags: feed, cooling, historical B settlement. Live state is derived.
+ const grid=a.grid===undefined?0:a.grid
+ if(a.grid!==undefined&&(![1,3,4,5,7].includes(grid)||((grid&3)&&list.length!==41)||((grid&4)&&!paid)))throw Error('Invalid services')
+ if(grid&4)funds.siteCash+=commissionBonus
+ const audit=capacity(installed,bCount,grid)
+ const online=Boolean((grid&4)&&audit.ready&&b?.[2])
  funds.siteCash=remainingCash(funds.siteCash,bCount)
- return {list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
+ return {grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
 }
 export function write(storage,raw,item){
  const {list,installed,paid,bCount}=lot(raw);if(installed||bCount)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -79,7 +85,7 @@ export function fit(storage,raw,action){
  else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
  const story=JSON.parse(raw).story
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
 }
@@ -87,7 +93,7 @@ export function fit(storage,raw,action){
 export function reserve(storage,raw,i){
  const {installed,supply,paid}=lot(raw)
  if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
- const {rush,rackB,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB})
+ const {rush,rackB,grid,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB,grid})
  lot(next)
  if(storage.getItem(key)!==raw)throw Error('Refresh')
  storage.setItem(key,next)
@@ -111,7 +117,32 @@ export function fitB(storage,raw,action){
  else if(action===n&&n<4)n++
  else if(action==='validate'&&n===4&&!checked)verified=true
  else throw Error('Invalid Rack B operation')
- const next=JSON.stringify({...JSON.parse(raw),rackB:n?[1,n,verified]:undefined})
+ const {grid,...data}=JSON.parse(raw);const next=JSON.stringify({...data,rackB:n?[1,n,verified]:undefined,grid})
+ const state=lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Stale')
+ storage.setItem(key,next)
+ return {...state,raw:next}
+}
+
+// Sim units only. The utility pod includes both services in its build cost.
+export const commissionBonus=2500
+export function capacity(a,b,grid){
+ const feed=prices['SKU-PDU-FEED-90U'],air=prices['SKU-COOL-AIR-75U']
+ const line=['RACK-STD-42U','GPU-TENSOR-X8','DIMM-DDR5-KIT','SWITCH-FABRIC-400G'].map(k=>prices['SKU-'+k])
+ const loads=[...line.slice(0,a),...line.slice(0,b)]
+ if(grid&1)loads.push(feed)
+ if(grid&2)loads.push(air)
+ const power=loads.reduce((n,m)=>n+m.simPowerDrawUnits,0)
+ const heat=loads.reduce((n,m)=>n+m.simHeatLoadUnits,0)
+ const supply=grid&1?feed.simPowerCapacityUnits:0,cooling=grid&2?air.simCoolingCapacityUnits:0
+ return {power,heat,supply,cooling,ready:a===4&&b===4&&power<=supply&&heat<=cooling}
+}
+export function activate(storage,raw,action){
+ const {list,installed,checked,grid,audit}=lot(raw)
+ if(!checked||installed!==4||!list.some(([id])=>id==='utility_pod')||storage.getItem(key)!==raw)throw Error('Not ready')
+ const step=!(grid&1)?'feed':!(grid&2)?'cool':audit.ready&&!(grid&4)?'commission':null
+ if(!step||step!==action)throw Error('Unavailable')
+ const next=JSON.stringify({...JSON.parse(raw),grid:grid|({feed:1,cool:2,commission:4})[step]})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)

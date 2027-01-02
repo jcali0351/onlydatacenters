@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -152,6 +152,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
    case 'utility_pod':
     g.root.position.x-=1.36
     g.glb(cdu,0,.36,0,[.44,.43,-.47])
+    if(!preview)g.status=[1,2].map((_,i)=>b(trim,0,.69+i*.04,0,.17,.02,.17))
     b(wall,0,.365,0,.84,.565,.84,true).isVisible=false
     break
    case 'stockroom_bay':
@@ -198,6 +199,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  const y=.085+u.y,z=-u.z
  const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
  function hardwareSync(){
+  for(const g of records)g.status?.forEach((m,i)=>m.material=(state.grid&(1<<i))?ice:trim)
   kits.forEach(k=>k.dispose());kits=[];kit=null;leds=[]
   for(const [,m] of supply)if(!m.isDisposed())m.setEnabled(true)
   if(count()!==41||!hardware.every(Boolean))return
@@ -226,10 +228,10 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   for(const [idx,m] of supply)m.setEnabled(state.installed<=idx)
  }
  const supply=[]
- function fitted(){
-  const nodes=kits[1]?.parts
+ function fitted(i=1){
+  const nodes=kits[i]?.parts
   return state.bCount===4&&nodes?.length===26&&new Set(nodes).size===26&&nodes.every(node=>
-   !node.isDisposed()&&node.parent===kits[1].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
+   !node.isDisposed()&&node.parent===kits[i].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
  }
  function serviceUI(){
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
@@ -240,7 +242,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   service.hidden=!active;service.textContent=focus?'Return':'Rack A'
   buy.hidden=!focus||n===4&&confirm===null;remove.hidden=!focus||!n;angle.hidden=!focus||!n||confirm!==null
   if(!focus){
-   if((state.installed||state.bCount)&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+state.installed+'/4   /   Rack B · '+state.bCount+'/4'+(state.checked?' · Fit verified':'');$('sim').textContent='Enter the hall to inspect or undo parts'}
+   if((state.installed||state.bCount)&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+state.installed+'/4   /   Rack B · '+state.bCount+'/4'+(state.online?' · Fit verified · Online':state.checked?' · Fit verified':'');$('sim').textContent='Enter the hall to inspect or undo parts'}
    if(count()===41)$('sim').textContent=!walk?'Enter site → walk inside → select Rack A or B':!near?'Walk inside to access both racks':'A · component credits / B · site cash. Install chassis → Open tray'
    return
   }
@@ -257,9 +259,21 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
    remove.hidden=!n&&confirm===null
    remove.textContent=confirm!==null?'Cancel':'Return part'
    $('sim').textContent=undo?'Refund '+amount(sitePrices[n-1])+' to site cash. Fit check resets.':
-    full?(!fitted()?'Models unavailable · Reload':detail?'Tray view · Switch hidden':'8 GPUs · 16 DIMMs · 1 switch · No bonus'):
+    full?(!fitted()?'Models unavailable · Reload':detail?'Tray view · Switch hidden':'8 GPUs · 16 DIMMs · 1 switch'):
     buy.disabled?'Insufficient site cash':confirm!==null?'Site cash '+amount(state.funds.siteCash)+' → '+amount(state.funds.siteCash-quote):
     'Site order · '+amount(quote)+' · Return for full refund'
+   const {power,heat,supply,cooling,ready}=state.audit
+   const label='Sim · Power '+power+'/'+supply+' · Cooling '+heat+'/'+cooling
+   if(confirm===null&&!detail)$('sim').textContent+=' · '+label
+   if(state.checked&&!undo){
+    const step=nextStep()
+    const both=fitted(0)&&fitted()
+    buy.hidden=state.online||!both||step==='commission'&&!ready
+    const payout=amount(commissionBonus)
+    buy.textContent=confirm?'Confirm':step==='feed'?'Enable power':step==='cool'?'Start cooling':'Commission · +'+payout
+    $('desc').textContent=state.online?'Rack B · Fit verified · Both racks online':!both?'Finish Rack A first':step==='commission'?'Fit verified · One-time site bonus '+payout:'Fit verified · Utility pod included'
+    $('sim').textContent=label+(detail?' · Tray view':'')+(state.grid&4?' · Bonus paid':'')
+   }
    return
   }
   $('phase').textContent='05B   /   A    ·    EIA 42U    /    '+n+' of 4'
@@ -278,15 +292,18 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  service.onclick=()=>focus?leave():select(0)
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw()}
+ function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
  function transact(op){
   if(!focus||!ready())return
   if(confirm===null){confirm=op;draw();return}
   if(op==='undo'){confirm=null;draw();return}
   if(side&&confirm==='validate'&&!fitted()){confirm=null;draw();return}
-  try{state=(side?fitB:fit)(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=false;hardwareSync();draw()}
+  const utility=side&&state.checked&&confirm!=='undo'
+  if(utility&&(!fitted(0)||!fitted())){confirm=null;draw();return}
+  try{state=(utility?activate:side?fitB:fit)(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=false;hardwareSync();draw()}
   catch{panel.textContent='Progress changed. Reload before continuing.'}
  }
- buy.onclick=()=>transact(side?(state.bCount===4?'validate':state.bCount):state.installed===3&&!state.paid?'cycle':state.installed)
+ buy.onclick=()=>transact(side?(state.checked?nextStep():state.bCount===4?'validate':state.bCount):state.installed===3&&!state.paid?'cycle':state.installed)
  remove.onclick=()=>transact('undo')
  function inspect(){
   actor.setEnabled(false);contact.isVisible=false

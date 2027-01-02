@@ -64,6 +64,63 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  for(let i=0;i<9;i++)debris.box(mat('BrushedSteel'),(i%3-1)*2,.18,Math.floor(i/3)*2-2,1.7,.5,.72)
  for(let j=0;j<6;j++){Y(trim,5,1.9,-2+j*1.5,.13,3.9,.13);Y(warm,5,3.85,-2+j*1.5,.35,.085,.35)}
  const lamp=new B.PointLight('worklight',new V(60,3,4),scene);lamp.intensity=5;lamp.diffuse=B.Color3.FromHexString('#ffedd9')
+ // Preserve commissioned layout and physics. Replace only visible proxy surfaces.
+ const shells=new Map()
+ function model(kind){
+  if(!shells.has(kind)){
+   const lite=kind!=='foundation'&&matchMedia('(pointer:coarse), (max-width:700px)').matches
+   const file='arch6-'+kind+(lite?'-lod1':'')+'.glb'
+   shells.set(kind,B.SceneLoader.LoadAssetContainerAsync('./',file,scene).catch(()=>null))
+  }
+  return shells.get(kind)
+ }
+ function facade(g,id,s){
+  const mid=id==='frame_beam'&&('NS'.includes(s.edge)?!s.x:!s.z)
+  const kind=mid?'column':({foundation_tile:'foundation',frame_column:'column',door_module:'door',window_panel:'window',wall_panel:'wall'})[id]
+  if(!kind)return
+  const old=g.root.getChildMeshes()
+  const panel=['door','window','wall'].includes(kind)
+  Promise.all([model(kind),panel?model('column'):true]).then(([src,support])=>{
+   if(!src||!support||g.root.isDisposed())return
+   const mount=new B.TransformNode('05B '+kind,scene)
+   mount.parent=g.root
+   mount.position.y=.048
+   if(kind==='foundation'){
+    mount.position.y=-.707
+    mount.scaling.set(.993,1,.993)
+   }else if(kind==='column'){
+    // Four end posts plus one shared joint on each elevation, tied to its first beam.
+    const x=mid?('NS'.includes(s.edge)?60:g.root.position.x):s.x?64:56
+    const z=mid?('NS'.includes(s.edge)?g.root.position.z:4):s.z?8:0
+    g.root.computeWorldMatrix(true)
+    mount.position.copyFrom(V.TransformCoordinates(new V(x,.048,z),B.Matrix.Invert(g.root.getWorldMatrix())))
+    mount.scaling.y=.76
+   }else{
+    if(kind!=='door')mount.scaling.y=.76
+    if(s.edge==='N'||s.edge==='S')mount.rotation.y=Math.PI
+   }
+   try{
+    const copy=src.instantiateModelsToScene(n=>'05B '+kind+' '+n,false)
+    for(const root of copy.rootNodes)root.parent=mount
+    if(kind==='door'){
+     for(const [side,sign] of [['l',-1],['r',1]]){
+      const leaf=mount.getDescendants().find(n=>n.name.endsWith('door_leaf_'+side))
+      leaf.rotationQuaternion=null;leaf.rotation.y=sign*Math.PI/2
+     }
+    }
+    for(const mesh of mount.getChildMeshes())mesh.isPickable=false
+    if(!mid)for(const mesh of old)mesh.isVisible=false
+   }catch{mount.dispose()}
+  })
+ }
+ function visitorNote(){
+  try{
+   const a=JSON.parse(localStorage.getItem('odc.story.gala.mei.v1'))
+   const notes={public:'Mei Ying · Public terrace',declined:'Mei Ying · Access declined',reported:'Mei Ying · Report logged at site desk'}
+   if(a?.v===1&&a.points===150&&Object.keys(a).length===3&&typeof a.node==='string'&&Object.hasOwn(notes,a.node))return notes[a.node]
+  }catch{}
+  return ''
+ }
  function piece(i,[id,rot],preview){
   const s=plan[i],x=58+s.x*4,z=2+s.z*4
   const g=group(s.slotId,x+(s.edge==='W'?-2:s.edge==='E'?2:0),0,z+(s.edge==='N'?-2:s.edge==='S'?2:0),rot,preview)
@@ -117,6 +174,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
     b(ice,0,2.12,-.48,.54,.025,.03);break
   }
   if(!preview&&id==="roof_section")clad(g)
+  if(!preview)facade(g,id,s)
   return g
  }
  let pending=null,preview=null,walk=false,near=false
@@ -164,10 +222,10 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   const n=state.installed,active=count()===41&&walk&&near
   if(!hardware.every(Boolean)){service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
   service.hidden=!active;service.textContent=focus?'Return':'Rack A'
-  buy.hidden=!focus||n===4&&confirm===null;remove.hidden=!focus||!n;angle.hidden=!focus||confirm!==null
+  buy.hidden=!focus||n===4&&confirm===null;remove.hidden=!focus||!n;angle.hidden=!focus||!n||confirm!==null
   if(!focus){
    if(state.installed&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+n+'/4 kits   /   Rack B · empty';$('sim').textContent='Enter the hall to inspect or undo parts'}
-   if(active)$('sim').textContent='Choose Rack A to fit components from stock'
+   if(count()===41)$('sim').textContent=!walk?'Enter site → walk through the double doors → Rack A':!near?'Walk inside to access Rack A':n?'Rack A → Open tray to inspect the installed parts':'Rack A → Install chassis → Open tray'
    return
   }
   visit.hidden=true;$('view').hidden=true;$('reset').hidden=true;$('stick').style.visibility='hidden'
@@ -176,16 +234,17 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   $('sim').textContent=confirm!==null?'Confirm this transaction':n===4?detail?'Tray view · Switch hidden':'U25–28 · Compute   /   U37 · Switch':n===3&&!state.paid?'Earn $6,500 and 600 cr once':n===3?'Stockroom → U37':'Stockroom → U25–28'
   buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':n<4&&(state.supply&(1<<n))?'Install · prepaid':n<4?'Install · '+parts[n][1]+' cr':''
   remove.textContent=confirm!==null?'Cancel':'Undo part';remove.hidden=!n&&confirm===null
+  if(n&&!detail&&confirm===null)$('sim').textContent+=' · Open tray for a top view'
   angle.textContent=detail?'Front':'Open tray'
  }
  function leave(){focus=false;confirm=null;draw()}
- service.onclick=()=>{if(focus)return leave();if(!walk||!ready())return;focus=true;detail=state.installed>0&&state.installed<4;draw()}
+ service.onclick=()=>{if(focus)return leave();if(!walk||!ready())return;focus=true;detail=false;draw()}
  angle.onclick=()=>{detail=!detail;draw()}
  function transact(op){
   if(!focus||!ready())return
   if(confirm===null){confirm=op;draw();return}
   if(op==='undo'){confirm=null;draw();return}
-  try{state=fit(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=state.installed>0&&state.installed<4;hardwareSync();draw()}
+  try{state=fit(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=false;hardwareSync();draw()}
   catch{panel.textContent='Progress changed. Reload before continuing.'}
  }
  buy.onclick=()=>transact(state.installed===3&&!state.paid?'cycle':state.installed)
@@ -217,7 +276,13 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   visit.hidden=!!pending||i<29;visit.textContent=walk?'Plan view':'Enter site'
   $('view').hidden=!walk;$('reset').hidden=!walk;$('stick').style.visibility=walk?'':'hidden'
   serviceUI()
-  $('routeText').textContent=brief(raw).title
+  const route=$('routeText'),note=visitorNote()
+  route.textContent=brief(raw).title
+  if(note){
+   const line=document.createElement('div');line.textContent=note
+   line.style.cssText='color:#8de8f7;font-size:12px;margin-bottom:3px'
+   route.prepend(line)
+  }
   if(state.installed===4&&!focus)$('desc').textContent='Hall 05B · Rack A fitted'
   for(const r of records)if(r.root.metadata.asset==='roof_section')r.root.setEnabled(walk||i<=29)
  }

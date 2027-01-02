@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {fitBoard,boardPrice,fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {fitOptic,opticPrice,fitBoard,boardPrice,fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -581,7 +581,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    const matrix=k.root.computeWorldMatrix(true),sw=k.switchNode.position
    const local=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),matrix)
    const hand=i?-1:1
-   const path=[local(hand*.126,sw.y,sw.z-.109),local(hand*.126,sw.y,-.57),
+   const path=[local(hand*.126,sw.y+(k.optic?.isEnabled()?.006:0),sw.z-(k.optic?.isEnabled()?.154:.109)),local(hand*.126,sw.y,-.57),
     local(hand*.17,sw.y-.024,-.64),local(hand*.283,sw.y,-.65),
     local(hand*.318,sw.y+.05,-.65),local(hand*.318,2.31,-.65),
     local(hand*.318,2.39,-.608)]
@@ -590,7 +590,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     new V(end.x+hand*.1,2.61,5.73))
    return path
   })
-  cable=B.MeshBuilder.CreateTube('05B · A ↔ B',{path:[...tails[0],...tails[1].reverse()],radius:.006,tessellation:8},scene)
+  cable=B.MeshBuilder.CreateTube('05B · A ↔ B',{path:[...tails[0],...tails[1].reverse()],radiusFunction:j=>(j===0&&kits[0].optic?.isEnabled()||j===tails[0].length+tails[1].length-1&&kits[1].optic?.isEnabled())?.002:.006,tessellation:8},scene)
   cable.material=ice;cable.isPickable=false
  }
  let focus=false,confirm=null,detail=true,kit=null
@@ -598,6 +598,67 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
  const y=.085+u.y,z=-u.z
  const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
+ const opticTab=button('opticTab','Switch optic'),swapOptic=button('swapOptic','')
+ let opticView=false,opticReview=false,opticSource,opticLoading=false,opticFailed=false
+ function loadOptic(){
+  if(opticLoading||opticSource||opticFailed)return
+  opticLoading=true
+  B.SceneLoader.ImportMeshAsync('','./','optic-041.glb',scene).then(g=>{
+   const root=g.meshes[0];root.setEnabled(false)
+   if(!root.getChildMeshes().some(m=>m.getTotalVertices()>0))throw Error('Empty optic')
+   opticSource=root
+  }).catch(()=>{opticFailed=true}).finally(()=>{
+   opticLoading=false
+   if(!scene.isDisposed){syncOptic();if(opticView)draw()}
+  })
+ }
+ function opticPanel(){
+  for(const b of [buy,remove,angle,visit,second,$('view'),$('reset')])b.hidden=true
+  $('stick').style.visibility='hidden'
+  const owned=!!(state.optics&(1<<side)),short=!owned&&state.funds.siteCash<opticPrice
+  service.hidden=false;service.textContent=opticReview?'Cancel':'Back to tray'
+  $('phase').textContent='05B / Rack '+(side?'B':'A')+' · Switch optic'
+  $('desc').textContent=owned?'Optic fitted · Refund restores standard':'Optional optic · Inspect fit'
+  $('sim').textContent=opticFailed||opticSource&&!kit?.optic?'Model unavailable · Reload to retry':!opticSource?'Loading optic…':short?'Insufficient site cash':opticReview?'Site cash $'+state.funds.siteCash+' → $'+(state.funds.siteCash+(owned?opticPrice:-opticPrice)):''+(owned?'Fitted':'Preview')+' · Standard link retained · No capacity change'
+  validateOptic.hidden=!owned||opticReview||!kit?.optic
+  swapOptic.hidden=false;swapOptic.disabled=!owned&&(!kit?.optic||short)
+  swapOptic.textContent=(opticReview?'Confirm ':'')+(owned?'Refund':'Install')+' $'+opticPrice
+ }
+ opticTab.onclick=()=>{
+  if(opticTab.hidden||!ready())return
+  opticView=true;detail=false;opticReview=false;loadOptic();syncOptic();draw()
+ }
+ swapOptic.onclick=()=>{
+  if(!opticView||swapOptic.disabled||!ready())return
+  if(!opticReview){opticReview=true;draw();return}
+  try{
+   state=fitOptic(localStorage,raw,side,!(state.optics&(1<<side)));raw=state.raw
+   opticReview=false;opticView=false;syncOptic();draw();cue('latch')
+  }catch{opticReview=false;swapOptic.disabled=true;$('sim').textContent='Save changed · Reload before continuing'}
+ }
+
+
+ const validateOptic=button('testOptic','Check pair')
+ validateOptic.onclick=()=>{
+  if(!opticView||validateOptic.hidden||localStorage.getItem(key)!==raw)return
+  $('sim').textContent=state.optics!==3?'Fit optics on both switches':!state.linked?'Pair fitted · Fabric offline':
+   fitted(0)&&fitted(1)&&kits.every(k=>k.optic?.isEnabled())?'Sim check passed · A ↔ B linked':'Check both switch mounts'
+ }
+ // Blender GLB export of static/models/glb/network_optics.glb (28d614f8516d).
+ // Long axis points into switch. Route the existing tail to the exposed connector.
+ function syncOptic(){
+  kits.forEach((k,i)=>{
+   if(!k.switchNode)return
+   const on=!!(state.optics&(1<<i))||opticView&&side===i
+   if(on&&opticSource&&!k.optic){
+    const p=k.switchNode.position
+    k.optic=k.glb(opticSource,i?-.126:.126,p.y+.001,p.z-.129,[.018,.018,-.018])
+    k.optic.rotation.y=-Math.PI/2
+   }
+   k.optic?.setEnabled(on)
+  })
+  cable?.dispose();cable=null;drawCable()
+ }
  const boardTab=button('boardTab','Mainboard'),swapBoard=button('swapBoard','')
  let boardView=false,boardReview=false,boardSource,boardLoading=false,boardFailed=false
  function loadBoard(){
@@ -765,9 +826,10 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(n>=3)for(let k=0;k<16;k++){const dimm=part(ram,(k-7.5)*.0075,y+.016,z+.3545);dimm.rotation.y=Math.PI/2;kit.memory.push(dimm)}
   if(n>=4)kit.switchNode=part(sw,0,.085+top.y+.022,-top.z+.106,[.232,.185,-.21])
   if(n)kit.panel=panelLights(kit,i,false)
+  if(state.optics&(1<<i))loadOptic()
   if(n===4)kit.ports=panelLights(kit,i,true)
   }
-  syncBoard();syncPsu();drawCable()
+  syncBoard();syncPsu();syncOptic()
   kit=kits[side]
   for(const [idx,m] of supply)m.setEnabled(state.installed<=idx&&!pendingKit(0,idx))
  }
@@ -812,7 +874,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    !node.isDisposed()&&node.parent===kits[i].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
  }
  function serviceUI(){
-  boardTab.hidden=swapBoard.hidden=psuTab.hidden=checkPsu.hidden=swapPsu.hidden=true
+  opticTab.hidden=validateOptic.hidden=swapOptic.hidden=boardTab.hidden=swapBoard.hidden=psuTab.hidden=checkPsu.hidden=swapPsu.hidden=true
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
   shelf.hidden=!active||focus||!hardware.every(Boolean)
   target.hidden=pick[1].hidden=pick[2].hidden=true
@@ -868,6 +930,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    if(eligible)drawWork()
    return
   }
+  if(opticView){opticPanel();return}
   if(boardView){boardPanel();return}
   if(psuView){psuPanel();return}
   second.hidden=!active||focus
@@ -933,7 +996,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
  function leave(){
-  boardView=boardReview=false;syncBoard();psuView=psuReview=false;syncPsu();shopping=false;order=0
+  opticView=opticReview=false;syncOptic();boardView=boardReview=false;syncBoard();psuView=psuReview=false;syncPsu();shopping=false;order=0
   for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
   storageView=false;trial=null;if(cabinet)syncBattery()
   powerView=bay=review=false;syncStrip();syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
@@ -941,7 +1004,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>{if(boardView){if(boardReview)boardReview=false;else boardView=false;syncBoard();draw();return}if(psuView){if(psuReview)psuReview=false;else psuView=false;syncPsu();draw();return}if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
+ service.onclick=()=>{if(opticView){if(opticReview)opticReview=false;else opticView=false;syncOptic();draw();return}if(boardView){if(boardReview)boardReview=false;else boardView=false;syncBoard();draw();return}if(psuView){if(psuReview)psuReview=false;else psuView=false;syncPsu();draw();return}if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -999,6 +1062,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   kit.root.computeWorldMatrix(true)
   const point=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),kit.root.getWorldMatrix())
   const portrait=scene.getEngine().getAspectRatio(cam)<.8
+  if(opticView){
+   const p=kit.switchNode.position,x=side?-.126:.126,h=side?-1:1
+   cam.position.copyFrom(point(x-h*(portrait?.103:.067),p.y+(portrait?.075:.041),p.z-(portrait?.23:.182)))
+   cam.setTarget(point(x,p.y+(portrait?.026:.002),p.z-.14))
+   keyLight.position.copyFrom(point(x-h*.05,p.y+.06,p.z-.20));keyLight.intensity=.009;return
+  }
   if(boardView){
    cam.position.copyFrom(point(.025,y+(portrait?.82:.43),z+.29))
    cam.setTarget(point(0,y+.03,z+(portrait?.45:.3545)))
@@ -1035,6 +1104,11 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(!angle.hidden){
    const installed=!!(state.psu&(1<<side))
    const upgraded=!!(state.board&(1<<side))
+   if((side?state.bCount:state.installed)===4){
+    const present=!!(state.optics&(1<<side))
+    opticTab.hidden=false;opticTab.textContent=present?'Optic · Fitted':'Switch optic'
+    if(present){remove.hidden=true;$('sim').textContent='Refund optic before returning switch'}
+   }
    boardTab.hidden=false;boardTab.textContent=upgraded?'Mainboard · Fitted':'Mainboard'
    psuTab.hidden=false;psuTab.textContent=installed?'Reserve PSU · Fitted':'Add reserve PSU'
    if((installed||upgraded)&&(side?state.bCount:state.installed)===1){
@@ -1082,6 +1156,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    const show=walk&&stage>0&&!(focus&&detail&&k===kit)
    if(k.panel)k.panel.isVisible=show
    if(k.ports)k.ports.isVisible=show
+   if(k.optic)k.optic.setEnabled(!(focus&&detail&&k===kit)&&(!!(state.optics&(k===kits[0]?1:2))||opticView&&k===kit))
   }
   if(cable)cable.isVisible=!(focus&&detail)
   for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){advanceWork();tickBattery();inspect();return}

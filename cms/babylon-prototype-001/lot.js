@@ -363,7 +363,8 @@ export const phases=[
  ['Eight posts + beams',8*(cost('frame_column')+cost('frame_beam'))],
  ['Glazing, walls + door',cost('door_module')+3*cost('window_panel')+4*cost('wall_panel')],
  ['Four roof sections',4*cost('roof_section')],
- ['Service floor',cost('floor_panel')],['Empty 42U frame',cost('server_rack_bay')]
+ ['Service floor',cost('floor_panel')],['Empty 42U frame',cost('server_rack_bay')],
+ ...['4U chassis','8 GPU cards','16 DDR5 modules','1U switch'].map((name,i)=>[name,sitePrices[i]])
 ]
 export function buildAnnex(storage,raw,phase){
  const state=lot(raw)

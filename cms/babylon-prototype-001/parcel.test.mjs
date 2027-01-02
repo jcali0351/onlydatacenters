@@ -6,9 +6,10 @@ const db={getItem:()=>raw,setItem:(_,v)=>raw=v}
 assert.throws(()=>buildAnnex(db,raw,0))
 linkRacks(db,raw,true)
 const seed=raw
-for(const v of [null,0,12,-1,1.25,'2'])assert.throws(()=>lot(seed.replace('"lot05B"', '"annex":'+JSON.stringify(v)+',"lot05B"')))
+for(const v of [null,0,16,-1,1.25,'2'])assert.throws(()=>lot(seed.replace('"lot05B"', '"annex":'+JSON.stringify(v)+',"lot05B"')))
 for(const [i,[name,cost]] of phases.entries()){
  if(i===9)assert.equal(lot(raw).funds.siteCash,lot(seed).funds.siteCash-11100)
+ if(i===11)assert.equal(lot(raw).funds.siteCash,lot(seed).funds.siteCash-11730)
  const before=raw
  assert.throws(()=>buildAnnex(db,raw,i+1))
  buildAnnex(db,raw,i)
@@ -20,10 +21,11 @@ for(const [i,[name,cost]] of phases.entries()){
  for(const f of [fitOptic,fitBoard,fitPsu]){f(db,raw,0,true);f(db,raw,0,false)}
  assert.equal(raw,saved)
 }
+assert.equal(lot(raw).funds.siteCash,lot(seed).funds.siteCash-21080)
 linkRacks(db,raw,false);linkRacks(db,raw,true)
-assert.equal(lot(raw).annex,11)
+assert.equal(lot(raw).annex,15)
 assert.equal(lot(raw).workloadScore,450)
 assert.equal(lot(raw).resilience,125)
 assert.equal(lot(raw).funds.componentCredits,lot(seed).funds.componentCredits)
-assert.throws(()=>buildAnnex(db,raw,11))
+assert.throws(()=>buildAnnex(db,raw,15))
 console.log('PASS 06C',lot(seed).funds,lot(raw).funds)

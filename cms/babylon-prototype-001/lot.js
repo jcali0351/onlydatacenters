@@ -27,7 +27,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB,grid:a.grid}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB,grid:a.grid,fabric:a.fabric}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -57,7 +57,10 @@ export function lot(raw){
  const audit=capacity(installed,bCount,grid)
  const online=Boolean((grid&4)&&audit.ready&&b?.[2])
  funds.siteCash=remainingCash(funds.siteCash,bCount)
- return {grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
+ if(a.fabric!==undefined&&(a.fabric!==1||!online))throw Error('Incompatible fabric')
+ const linked=a.fabric===1
+ const clusterGPUs=linked?[installed,bCount].reduce((sum,count)=>sum+(count>=2?8:0),0):0
+ return {linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
 }
 export function write(storage,raw,item){
  const {list,installed,paid,bCount}=lot(raw);if(installed||bCount)throw Error('Remove hardware first')
@@ -93,7 +96,7 @@ export function fit(storage,raw,action){
 export function reserve(storage,raw,i){
  const {installed,supply,paid}=lot(raw)
  if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
- const {rush,rackB,grid,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB,grid})
+ const {rush,rackB,grid,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB,grid,fabric})
  lot(next)
  if(storage.getItem(key)!==raw)throw Error('Refresh')
  storage.setItem(key,next)
@@ -117,7 +120,7 @@ export function fitB(storage,raw,action){
  else if(action===n&&n<4)n++
  else if(action==='validate'&&n===4&&!checked)verified=true
  else throw Error('Invalid Rack B operation')
- const {grid,...data}=JSON.parse(raw);const next=JSON.stringify({...data,rackB:n?[1,n,verified]:undefined,grid})
+ const {grid,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,rackB:n?[1,n,verified]:undefined,grid})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
@@ -143,6 +146,18 @@ export function activate(storage,raw,action){
  const step=!(grid&1)?'feed':!(grid&2)?'cool':audit.ready&&!(grid&4)?'commission':null
  if(!step||step!==action)throw Error('Unavailable')
  const next=JSON.stringify({...JSON.parse(raw),grid:grid|({feed:1,cool:2,commission:4})[step]})
+ const state=lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Stale')
+ storage.setItem(key,next)
+ return {...state,raw:next}
+}
+
+// A and B undo rebuild the canonical record without fabric. Restoring hardware
+// never reconnects the switches without another explicit player action.
+export function linkRacks(storage,raw,connect){
+ const {online,linked}=lot(raw)
+ if(!online||typeof connect!=='boolean'||linked===connect||storage.getItem(key)!==raw)throw Error('Link unavailable')
+ const next=JSON.stringify({...JSON.parse(raw),fabric:connect?1:undefined})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)

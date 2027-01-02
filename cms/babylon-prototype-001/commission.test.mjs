@@ -52,3 +52,27 @@ fitB(st,raw,'validate');start('feed');start('cool')
 assert.equal(raw,final);assert(lot(raw).online);deny(()=>start('commission'))
 for(let a=0;a<=4;a++)for(let b=0;b<=4;b++)for(let flag of [0,1,2,3])assert.equal(capacity(a,b,flag).ready,a===4&&b===4&&flag===3)
 console.log('PASS 100 loadouts, stale, missing utilities, duplicate, rebuild, reinstall, Rush and story')
+import {linkRacks} from './lot.js'
+const connect=on=>linkRacks(st,raw,on)
+const untouched=raw
+assert.equal(lot(raw).clusterGPUs,0)
+for(const value of [null,false,0,2,'1',{}])deny(()=>lot(JSON.stringify({...JSON.parse(raw),fabric:value})))
+deny(()=>connect(false));deny(()=>connect(1))
+connect(true)
+assert.equal(lot(raw).clusterGPUs,16)
+assert.deepEqual(lot(raw).funds,lot(untouched).funds)
+deny(()=>connect(true));deny(()=>linkRacks(st,untouched,true))
+connect(false);assert.equal(raw,untouched)
+for(const undo of [fit,fitB]){
+ connect(true)
+ undo(st,raw,'undo')
+ assert.equal(lot(raw).clusterGPUs,0)
+ deny(()=>connect(true))
+ undo(st,raw,3)
+ if(undo===fitB){deny(()=>connect(true));fitB(st,raw,'validate')}
+ assert.equal(raw,untouched)
+}
+raw=base
+deny(()=>connect(true))
+start('feed');start('cool');deny(()=>connect(true))
+console.log('PASS explicit A/B fabric, malformed, stale, switch pulls, no automatic reconnect, wallet parity')

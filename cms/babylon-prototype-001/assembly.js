@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -192,7 +192,29 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  const [gpu,ram,sw]=hardware
  const service=button('service','Rack A'),buy=button('buy',''),remove=button('remove','Undo part'),angle=button('angle','')
  const second=button('serviceB','Rack B')
- let side=0,kits=[]
+ const fabric=button('fabric','Fabric'),toggle=button('toggleLink','')
+ const walkFov=cam.fov
+ let side=0,kits=[],overview=false,cable
+ function drawCable(){
+  if(!state.linked||!fitted(0)||!fitted(1))return
+  // Switch face is 0.112 m forward of the mount. Follow the rotated
+  // cabinet edge and cross below the lower lip of the overhead tray.
+  const tails=kits.map((k,i)=>{
+   const matrix=k.root.computeWorldMatrix(true),sw=k.switchNode.position
+   const local=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),matrix)
+   const hand=i?-1:1
+   const path=[local(hand*.126,sw.y,sw.z-.109),local(hand*.126,sw.y,-.57),
+    local(hand*.17,sw.y-.024,-.64),local(hand*.283,sw.y,-.65),
+    local(hand*.318,sw.y+.05,-.65),local(hand*.318,2.31,-.65),
+    local(hand*.318,2.39,-.608)]
+   const end=path.at(-1)
+   path.push(new V(end.x,2.5,end.z),new V(end.x,2.59,5.73),
+    new V(end.x+hand*.1,2.61,5.73))
+   return path
+  })
+  cable=B.MeshBuilder.CreateTube('05B · A ↔ B',{path:[...tails[0],...tails[1].reverse()],radius:.012,tessellation:8},scene)
+  cable.material=ice;cable.isPickable=false
+ }
  let focus=false,confirm=null,detail=true,kit=null,leds=[],lastFlash=0
  const anchors=(src,n)=>{const a=src.getDescendants().find(m=>m.name===n);if(!a)throw Error('Missing '+n);return a.position}
  const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
@@ -200,6 +222,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
  function hardwareSync(){
   for(const g of records)g.status?.forEach((m,i)=>m.material=(state.grid&(1<<i))?ice:trim)
+  cable?.dispose();cable=null
   kits.forEach(k=>k.dispose());kits=[];kit=null;leds=[]
   for(const [,m] of supply)if(!m.isDisposed())m.setEnabled(true)
   if(count()!==41||!hardware.every(Boolean))return
@@ -224,6 +247,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   if(n>=4)kit.switchNode=part(sw,0,.085+top.y+.022,-top.z+.106,[.232,.185,-.21])
   for(let j=0;j<n*5;j++)leds.push(kit.box(j%3?ice:gold,-.19+.018*j,y+.156,z-.013,.006,.004,.004))
   }
+  drawCable()
   kit=kits[side]
   for(const [idx,m] of supply)m.setEnabled(state.installed<=idx)
  }
@@ -235,7 +259,22 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  }
  function serviceUI(){
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
+  fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
+  const eligible=state.online&&fitted(0)&&fitted(1)
+  fabric.hidden=!eligible||!active||focus
+  fabric.textContent=state.linked?'Fabric · Linked':'Link racks'
+  if(overview){
+   service.hidden=false;service.textContent='Return'
+   for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
+   $('stick').style.visibility='hidden'
+   $('phase').textContent='05B / Network fabric · A ↔ B'
+   $('desc').textContent=(state.linked?'Linked':'Disconnected')+' · '+state.clusterGPUs+' GPUs in cluster'
+   $('sim').textContent='A 8 GPUs + B 8 GPUs · No charge or bonus'
+   toggle.hidden=!eligible
+   toggle.textContent=state.linked?'Disconnect':'Connect A + B'
+   return
+  }
   second.hidden=!active||focus
   second.textContent='Rack B · '+state.bCount+'/4'
   buy.disabled=false
@@ -243,7 +282,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   buy.hidden=!focus||n===4&&confirm===null;remove.hidden=!focus||!n;angle.hidden=!focus||!n||confirm!==null
   if(!focus){
    if((state.installed||state.bCount)&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+state.installed+'/4   /   Rack B · '+state.bCount+'/4'+(state.online?' · Fit verified · Online':state.checked?' · Fit verified':'');$('sim').textContent='Enter the hall to inspect or undo parts'}
-   if(count()===41)$('sim').textContent=!walk?'Enter site → walk inside → select Rack A or B':!near?'Walk inside to access both racks':'A · component credits / B · site cash. Install chassis → Open tray'
+   if(count()===41)$('sim').textContent=eligible&&near&&walk?(state.linked?'Cluster · 16 GPUs linked':'Fabric offline · Link both switches'):!walk?'Enter site → walk inside → select Rack A or B':!near?'Walk inside to access both racks':'A · component credits / B · site cash. Install chassis → Open tray'
    return
   }
   visit.hidden=true;$('view').hidden=true;$('reset').hidden=true;$('stick').style.visibility='hidden'
@@ -258,7 +297,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
    buy.textContent=confirm!==null?'Confirm':full?'Validate fit':'Install · '+amount(quote)
    remove.hidden=!n&&confirm===null
    remove.textContent=confirm!==null?'Cancel':'Return part'
-   $('sim').textContent=undo?'Refund '+amount(sitePrices[n-1])+' to site cash. Fit check resets.':
+   $('sim').textContent=undo&&state.linked?'Disconnect fabric and refund '+amount(sitePrices[n-1])+'?':undo?'Refund '+amount(sitePrices[n-1])+' to site cash. Fit check resets.':
     full?(!fitted()?'Models unavailable · Reload':detail?'Tray view · Switch hidden':'8 GPUs · 16 DIMMs · 1 switch'):
     buy.disabled?'Insufficient site cash':confirm!==null?'Site cash '+amount(state.funds.siteCash)+' → '+amount(state.funds.siteCash-quote):
     'Site order · '+amount(quote)+' · Return for full refund'
@@ -281,10 +320,23 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   $('sim').textContent=confirm!==null?'Confirm this transaction':n===4?detail?'Tray view · Switch hidden':'U25–28 · Compute   /   U37 · Switch':n===3&&!state.paid?'Earn $6,500 and 600 cr once':n===3?'Stockroom → U37':'Stockroom → U25–28'
   buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':n<4&&(state.supply&(1<<n))?'Install · prepaid':n<4?'Install · '+parts[n][1]+' cr':''
   remove.textContent=confirm!==null?'Cancel':'Undo part';remove.hidden=!n&&confirm===null
+  if(state.linked&&confirm==='undo')$('sim').textContent='Removing this switch disconnects the fabric'
   if(n&&!detail&&confirm===null)$('sim').textContent+=' · Open tray for a top view'
   angle.textContent=detail?'Front':'Open tray'
  }
- function leave(){focus=false;side=0;kit=kits[0];confirm=null;draw()}
+ fabric.onclick=()=>{
+  if(focus||!walk||!ready()||!state.online||!fitted(0)||!fitted(1))return
+  focus=overview=true;detail=false;draw()
+ }
+ toggle.onclick=()=>{
+  if(!overview||!ready()||!fitted(0)||!fitted(1))return
+  try{
+   state=linkRacks(localStorage,raw,!state.linked);raw=state.raw
+   cable?.dispose();cable=null;drawCable();draw()
+   toggle.disabled=true;setTimeout(()=>{toggle.disabled=false},500)
+  }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
+ }
+ function leave(){cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
  function select(i){
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
@@ -307,6 +359,13 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  remove.onclick=()=>transact('undo')
  function inspect(){
   actor.setEnabled(false);contact.isVisible=false
+  if(overview){
+   const narrow=scene.getEngine().getAspectRatio(cam)<.8
+   cam.fov=narrow?Math.max(walkFov,2*Math.atan(.54/scene.getEngine().getAspectRatio(cam))):walkFov
+   cam.position.set(60,narrow?1.15:1.8,narrow?.45:1.45)
+   cam.setTarget(new V(60,narrow?2.25:1.67,6))
+   keyLight.intensity=0;return
+  }
   kit.root.computeWorldMatrix(true)
   const point=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),kit.root.getWorldMatrix())
   const portrait=scene.getEngine().getAspectRatio(cam)<.8
@@ -363,6 +422,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   if(performance.now()-lastFlash>270&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    lastFlash=performance.now();leds.forEach((m,i)=>m.isVisible=(Math.floor(lastFlash/270)+i*3)%7!==0)
   }
+  if(cable)cable.isVisible=!(focus&&detail)
   for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){inspect();return}
   keyLight.intensity=0
   if(walk){

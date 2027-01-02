@@ -23,11 +23,11 @@ export function replay(n){
 export function read(raw){
  if(raw===null)return 0
  const a=JSON.parse(raw)
- if(raw!==JSON.stringify({v:1,n:a.n}))throw Error('Incompatible save')
+ if((a.story!==undefined&&(a.story!==1||a.n<12))||raw!==JSON.stringify({v:1,n:a.n,story:a.story}))throw Error('Incompatible save')
  replay(a.n);return a.n
 }
 export function commit(storage,raw,n,to){
  if(read(raw)!==n||storage.getItem(key)!==raw||!(to===n+1||to===n-1&&[1,3,5,6,7,8,9,10,11].includes(n)))throw Error('Refresh before continuing')
- const c=replay(to),next=JSON.stringify({v:1,n:to})
+ const c=replay(to),next=JSON.stringify({v:1,n:to,story:JSON.parse(raw)?.story})
  storage.setItem(key,next);return [c,next]
 }

@@ -1,5 +1,6 @@
-import {key,read} from './route.js'
-import {lot} from './lot.js'
+import {brief,record} from './campaign.mjs'
+import {key} from './route.js'
+
 import * as B from '@babylonjs/core'
 const V=B.Vector3,M=B.Matrix,C=B.Color3.FromHexString,pi=Math.PI
 const matrix=(x,y,z,w,h,d,a=0)=>M.Compose(new V(w,h,d),B.Quaternion.RotationYawPitchRoll(a,0,0),new V(x,y,z))
@@ -203,12 +204,14 @@ export function district(scene,mat,addBox,load,travel){
  const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi]]
  const dock=document.createElement('button'),map=document.createElement('dialog')
  dock.id='townmap';dock.setAttribute('aria-label','Open town map');dock.title='Open town map (M)';dock.innerHTML='<canvas width="244" height="222" aria-hidden="true"></canvas><span>Map · M</span>'
- map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p>Choose a destination to travel on foot or jump there.</p><div id="pins"></div><button id="jump">Travel</button>'
+ map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p id="brief"></p><div id="pins"></div><button id="jump">Travel</button>'
  document.body.append(dock,map)
  const build=document.getElementById('mode')
- let unlocked=false
- try{const raw=localStorage.getItem(key);unlocked=JSON.parse(raw)?.lot05B!==undefined?(lot(raw),true):read(raw)===15}catch{}
- let goal=1
+ let raw,path,unlocked=false
+ try{raw=localStorage.getItem(key);path=brief(raw);unlocked=path.stage===15}catch{}
+ const briefing=map.querySelector('#brief')
+ briefing.textContent=path?.title||'Save unavailable · Free walk only'
+ let goal=path?.story===1&&unlocked?6:path?.stage>=12&&!path.story?0:1
  const pins=map.querySelector('#pins'),jump=map.querySelector('#jump')
  stops.forEach(([name],i)=>{
   const b=document.createElement('button');b.textContent=(i+1)+' '+name;b.onclick=()=>{goal=i;draw()};pins.append(b)
@@ -259,9 +262,17 @@ export function district(scene,mat,addBox,load,travel){
    document.getElementById('hint').textContent='Tap map for destinations'
   }
   const near=Math.hypot(p.x-58,p.z+5)<17
+  if(near&&unlocked&&path?.story===1){
+   try{raw=record(localStorage,raw,'arrival');path=brief(raw);briefing.textContent=path.title}
+   catch{path=null;briefing.textContent='Save changed · Refresh before continuing'}
+  }
   build.textContent=near&&unlocked?'Enter 05B →':'Build a hall →'
   build.href=near&&unlocked?'?mode=build&lot=05B':'?mode=build'
   if(near){document.getElementById('title').textContent='05B · Expansion';document.getElementById('hint').textContent=unlocked?'Open your saved construction site':'Unlock in Build mode'}
+  if(path&&Math.hypot(p.x,p.z+12)<10&&path.stage>=12&&!path.story){
+   build.href='?mode=build&mission=security';build.textContent='Security drill'
+  }
+  if(path&&(near||p.z< -8||Math.abs(p.x)>16))document.getElementById('hint').textContent=path.title
   draw()
  }
 }

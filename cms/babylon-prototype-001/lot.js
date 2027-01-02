@@ -26,7 +26,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if(a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -38,13 +38,16 @@ export function lot(raw){
   for(const k of ['siteCash','componentCredits'])funds[k]+=c.getState().wallets[k]-prev[k]
  }
  for(let i=0;i<installed;i++)funds.componentCredits-=parts[i][1]
+ if(a.story===3&&!paid)throw Error('Invalid settlement')
+ if(a.story>=2)funds.componentCredits+=900
+ if(a.story===3)funds.componentCredits+=1750
  if(funds.componentCredits<0)throw Error('Insufficient credits')
  return {list,funds,installed,paid}
 }
 export function write(storage,raw,item){
  const {list,installed,paid}=lot(raw);if(installed)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -64,9 +67,10 @@ export function fit(storage,raw,action){
  let n=installed,p=paid
  if(action==='cycle'&&!paid&&n===3)p=true
  else if(action==='undo'&&n>0)n--
- else if(action===n&&n<4)n++
+ else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p]})
+ const story=JSON.parse(raw).story
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
 }

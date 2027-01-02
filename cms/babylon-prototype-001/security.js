@@ -1,6 +1,6 @@
 import * as B from '@babylonjs/core'
 const V=B.Vector3,$=id=>document.getElementById(id)
-export async function encounter(scene,cam,actor,contact,load){
+export async function encounter(scene,cam,actor,contact,load,settle){
  const hud=document.createElement('section');hud.id='security'
  hud.innerHTML='<div id="shield"></div><div id="signals"><button id="quiet">Sound off</button><button id="motion"></button><button id="hold">Pause</button></div><div id="deck"><strong id="call" aria-live="polite"></strong><div id="tip"></div><button id="start">Start defense</button><div id="keys" hidden><button id="one">1 · Arc</button><button id="two">2 · Ion</button><button id="three">3 · Flux</button></div></div>'
  document.body.append(hud);document.body.classList.add('drill')
@@ -53,7 +53,7 @@ export async function encounter(scene,cam,actor,contact,load){
  })
  const lights=new B.PointLight('fire',new V(0,2,-10),scene);lights.intensity=0;lights.range=4;lights.renderPriority=10;lights.diffuse=new B.Color3(1,.43,.11)
  const names=['Arc','Ion','Flux']
- let phase='ready',wave=0,integrity=5,time=0,delay=0,gap=0,flash=0
+ let outcome='',phase='ready',wave=0,integrity=5,time=0,delay=0,gap=0,flash=0
  function emit(type){window.dispatchEvent(new CustomEvent('odc:babylon:security',{detail:{version:1,mission:'hall04-perimeter',type,wave:wave+1,integrity}}))}
  function render(){
   $('shield').textContent='HALL   '+integrity+'/5     •     WAVE '+(wave+1)+'/2'
@@ -62,7 +62,7 @@ export async function encounter(scene,cam,actor,contact,load){
   $('keys').hidden=phase!=='active';$('start').hidden=!['ready','win','lost'].includes(phase)
   $('start').textContent=phase==='ready'?'Start defense':'Replay'
   $('call').textContent=({ready:'Hold the gate',active:'Match either signal',paused:'Defense paused',break:'Wave clear',win:'Hall secured',lost:'Shield offline'})[phase]
-  $('tip').textContent=phase==='ready'?'Match labels to drain rival shields. Wrong pulses cost one shield.':phase==='active'?'Clear both units before they reach the line.':phase==='win'||phase==='lost'?'Training run · No wallet changes':''
+  $('tip').textContent=phase==='ready'?'Match labels to drain rival shields. Wrong pulses cost one shield.':phase==='active'?'Clear both units before they reach the line.':phase==='win'?outcome:phase==='lost'?'Shield lost · Try again':''
   for(const u of units){
    u.badge.hidden=!u.anchor.isEnabled()||!u.hp
    if(!u.badge.hidden){u.badge.textContent=u.name+' · '+names[u.code];u.badge.style.setProperty('--hp',u.hp/u.max*100+'%')}
@@ -132,6 +132,6 @@ export async function encounter(scene,cam,actor,contact,load){
    }
   }
   pool.forEach(o=>fx(o,dt))
-  if(phase==='break'&&(delay-=dt)<=0){if(wave===1){phase='win';emit('completed');render()}else{wave++;phase='active';spawn()}}
+  if(phase==='break'&&(delay-=dt)<=0){if(wave===1){phase='win';outcome=settle();emit('completed');render()}else{wave++;phase='active';spawn()}}
  }}
 }

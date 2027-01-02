@@ -1,3 +1,4 @@
+import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
 import {fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
@@ -193,6 +194,8 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   visit.hidden=!!pending||i<29;visit.textContent=walk?'Plan view':'Enter site'
   $('view').hidden=!walk;$('reset').hidden=!walk;$('stick').style.visibility=walk?'':'hidden'
   serviceUI()
+  $('routeText').textContent=brief(raw).title
+  if(state.installed===4&&!focus)$('desc').textContent='Hall 05B · Rack A fitted'
   for(const r of records)if(r.root.metadata.asset==='roof_section')r.root.setEnabled(walk||i<=29)
  }
  function save(value){

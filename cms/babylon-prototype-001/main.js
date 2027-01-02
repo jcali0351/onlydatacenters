@@ -1,3 +1,4 @@
+import {record,brief} from './campaign.mjs'
 import {district} from './district.js'
 import {encounter} from './security.js'
 import {buildLot} from './assembly.js';import {lot as expansionData} from './lot.js';
@@ -234,6 +235,11 @@ async function boot(){
   $('desc').textContent=stage===15?'05B unlocked · Continue construction':!near?'Enter Hall 04 and approach the center rack bay.':pending?steps[stage]:stage<4?['Vacant lot · West campus','Remove packing debris','Prepare the foundation','Build Hall 04 and its shared aisles'][stage]:stage<9?'Buy and mount at bay W1':stage<11?'Connect shared utilities':stage===11?'Ready · Commission for +$12,000':stage===12?'Regional batch · +$18,000 / 2,500 cr':stage===13?'First cycle complete':'Expand for $25,000'
   $('sim').textContent=stage<5?'':('Sim power '+r.simPowerDrawUnits+'/'+r.simPowerCapacityUnits+' · Heat '+r.simHeatLoadUnits+'/'+r.simCoolingCapacityUnits+' · Score '+r.simComputeScore)
   $('next').hidden=stage!==15;$('secure').hidden=stage<12
+  const path=brief(raw)
+  $('routeText').textContent=path.title
+  $('secure').textContent=path.story?'Replay defense':'Security drill'
+  $('next').textContent=path.story===1?'Travel to 05B →':'Build 05B →'
+  $('next').href=path.story===1?'?town=1':'?mode=build&lot=05B'
   $('act').hidden=!near||stage===15;$('act').textContent=pending?'Confirm':steps[stage]||''
   $('back').hidden=!pending&&(!near||![1,3,5,6,7,8,9,10,11].includes(stage));$('back').textContent=pending?'Cancel':'Undo'
  }
@@ -262,10 +268,17 @@ async function boot(){
  $('view').onclick=view;
  $('reset').onclick=()=>{stop();body.setPosition(start.clone());body.setVelocity(V.Zero());yaw=0;pitch=-.085};
  if(security){
-  let progress=0
-  try{const raw=localStorage.getItem(saveKey);progress=JSON.parse(raw)?.lot05B!==undefined?(expansionData(raw),15):read(raw);replay(progress)}catch{progress=0}
+  let progress=0,initial
+  try{const raw=initial=localStorage.getItem(saveKey);progress=JSON.parse(raw)?.lot05B!==undefined?(expansionData(raw),15):read(raw);replay(progress)}catch{progress=0}
   if(progress<12){location.replace('?mode=build');return}
-  site=await encounter(scene,cam,actor,contact,load)
+  site=await encounter(scene,cam,actor,contact,load,()=>{
+   try{
+    initial=record(localStorage,initial,'secured')
+    const next=brief(initial),exit=document.querySelector('header a')
+    if(next.stage===15){exit.href='?town=1';exit.textContent='Town map'}
+    return 'Defense logged · '+next.title
+   }catch{return 'Run complete · Save changed or unavailable. Reload.'}
+  })
  }
  if(expansion){
   try{

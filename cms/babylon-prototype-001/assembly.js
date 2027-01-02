@@ -12,6 +12,28 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  const ghost=new B.StandardMaterial('snap',scene)
  ghost.disableLighting=true;ghost.emissiveColor=B.Color3.FromHexString('#12cfff');ghost.alpha=.52
  const records=[]
+ // The roof underside matches the existing 3.70 collider. Keep the snap pair together.
+ let roofKit
+ function clad(g){
+  const suffix=matchMedia('(pointer:coarse), (max-width: 700px)').matches?'-lod1':''
+  const proxy=g.root.getChildMeshes()
+  roofKit??=Promise.all(['roof','overhead'].map(id=>
+   B.SceneLoader.LoadAssetContainerAsync('./','arch6-'+id+suffix+'.glb',scene)
+  )).catch(()=>null)
+  roofKit.then(kit=>{
+   if(!kit||g.root.isDisposed())return
+   const mount=new B.TransformNode('05B ceiling',scene)
+   mount.parent=g.root;mount.position.y=3.744
+   try{
+    for(const src of kit){
+     const copy=src.instantiateModelsToScene(n=>'05B '+n,false)
+     for(const root of copy.rootNodes)root.parent=mount
+    }
+    for(const mesh of mount.getChildMeshes())mesh.isPickable=false
+    for(const m of proxy)m.isVisible=false
+   }catch{mount.dispose()}
+  })
+ }
  function group(name,x,y,z,rot,preview=false){
   const root=new B.TransformNode(name,scene),bodies=[]
   root.position.set(x,y,z);root.rotation.y=rot*Math.PI/180
@@ -94,6 +116,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
     boundary.isVisible=false
     b(ice,0,2.12,-.48,.54,.025,.03);break
   }
+  if(!preview&&id==="roof_section")clad(g)
   return g
  }
  let pending=null,preview=null,walk=false,near=false

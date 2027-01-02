@@ -1,0 +1,34 @@
+{
+  "source": "87dfdc7000a0fe19f409b966ed6831e6278c1807:review/game-babylon-arch-kit-006/",
+  "geometry": "All meshes are original to this kit, built with the KIT-002 modelling kernel. Own work.",
+  "textures": {
+    "concrete-*": {
+      "what": "Concrete colour, normal and roughness",
+      "source": "Poly Haven, Concrete Floor Worn 001, https://polyhaven.com/a/concrete_floor_worn_001",
+      "authors": "Dimitrios Savva, Rico Cilliers",
+      "license": "CC0 1.0 Universal",
+      "originals_sha256": {
+        "concrete_floor_worn_001_arm_2k.jpg": "f239a75b8b816ceb85058933b6115e0fcd92e4709e9210e2b4f834f47d9fa7c6",
+        "concrete_floor_worn_001_diff_2k.jpg": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+        "concrete_floor_worn_001_nor_gl_2k.jpg": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef"
+      },
+      "change": "Resized, toned toward neutral grey, channels repacked; one repeat stretched from 3 m to 4 m"
+    },
+    "paint-*": {
+      "what": "Powder-coat colour, normal and roughness",
+      "source": "Made in code for this kit",
+      "license": "Own work"
+    },
+    "shade-*": {
+      "what": "Ambient shade on UV set 2",
+      "source": "Baked in Blender from these meshes",
+      "license": "Own work"
+    }
+  },
+  "files": {
+    "arch6-roof.glb": "eb772f783a80742ffe4d96ba98da75178c808ddecc7cb29f161adf86beccf8bb",
+    "arch6-roof-lod1.glb": "b7e46bf8503b6b86185f91c7753345523e5122781ca18ffbdf029c2b8c21935b",
+    "arch6-overhead.glb": "dc7ca1ffcf3887901e238fcf2fb3fdae7a058b8509931bcc804a062a422d16a7",
+    "arch6-overhead-lod1.glb": "369b7a39cae872a2483a691e0ab31f867f82c0436f90b74b6a07126947be1201"
+  }
+}

@@ -1,6 +1,6 @@
 # Hero John 007B: arm rebuild
 
-Ticket GAME-BABYLON-HERO-QUALITY-007B. **Proof for John H. Not approved. Do not integrate or publish yet.**
+Ticket GAME-BABYLON-HERO-QUALITY-007B. **John H. approved the 007B arms on 2027-01-01. Astra can integrate. This approval does not cover a live release.**
 
 John rejected v007 because its arms looked like noodles. v007 and the live `cms/cast/hero-john.glb` are unchanged. This folder is the only thing this branch adds.
 
@@ -28,7 +28,7 @@ Upper arm to forearm is now 1.12. The two local human rigs used for reference me
 - The breast pocket was redrawn.
 - Head shape, face, hair, and the normal and roughness maps are the same as 007.
 
-## For Astra, if John approves
+## For Astra
 
 - **Use `relaxed-v007b.json` with this GLB, and only with this GLB.** The live `relaxed.json` will bend these arms wrongly.
 - All 28 original joint names and parents are kept. Two joints are added: `mixamorig:LeftElbow` under `mixamorig:LeftArm`, and `mixamorig:RightElbow` under `mixamorig:RightArm`.
@@ -50,7 +50,7 @@ The sinking and elbow numbers are in `rig-test-v007b.json`.
 
 ## Limits
 
-- Tested in a separate viewer, not in the game. Hall 04, stairs, phones and the Khronos validator were not tested.
+- Tested in a separate viewer, not in the game. Check it in the game before any release. Hall 04, stairs, phones and the Khronos validator were not tested.
 - The clips stay under 104 degrees of elbow bend. At 120 degrees the elbow gets too thick (20 cm).
 - Up close there is a faint line where the new sleeve meets the old one, and a few small light flecks on jacket and trouser seams. The flecks are in the live hero too.
 - Fingers keep one fixed curl. The rig has no working finger animation.

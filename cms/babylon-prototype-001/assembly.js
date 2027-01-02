@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -598,6 +598,67 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
  const y=.085+u.y,z=-u.z
  const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
+ const psuTab=button('psuTab','Reserve PSU'),checkPsu=button('checkPsu','Simulate primary loss'),swapPsu=button('swapPsu','')
+ let psuView=false,psuReview=false,psuSource,psuLoading=false,psuFailed=false
+ function loadPsu(){
+  if(psuLoading||psuSource||psuFailed)return
+  psuLoading=true
+  B.SceneLoader.ImportMeshAsync('','../cast/','psu.glb',scene).then(g=>{
+   const root=g.meshes[0];root.setEnabled(false)
+   if(!root.getChildMeshes().some(m=>m.getTotalVertices()>0))throw Error('Empty supply')
+   psuSource=root
+  }).catch(()=>{psuFailed=true}).finally(()=>{
+   psuLoading=false
+   if(!scene.isDisposed){syncPsu();if(psuView)draw()}
+  })
+ }
+ function syncPsu(){
+  if(!psuSource)return
+  kits.forEach((k,i)=>{
+   if(!(i?state.bCount:state.installed))return
+   const on=!!(state.psu&(1<<i))||psuView&&side===i
+   if(on&&!k.reserve){
+    // Measured free channel above the board, clear of the fixed rear blocks and GPU 8.
+    k.support=k.box(trim,.173,y+.081,z+.415,.090,.008,.38)
+    k.reserve=k.glb(psuSource,.167,y+.085,z+.415,[1,1,-1])
+    k.reserve.name='05B reserve PSU '+(i?'B':'A')
+    k.indicator=k.box(ice,.167,y+.09,z+.226,.029,.004,.004)
+   }
+   if(k.reserve){
+    k.reserve.setEnabled(on);k.support.isVisible=on
+    k.indicator.isVisible=!!(state.psu&(1<<i))&&!!(state.grid&1)
+   }
+  })
+ }
+ function psuPanel(){
+  for(const b of [buy,remove,angle,visit,second,$('view'),$('reset')])b.hidden=true
+  $('stick').style.visibility='hidden'
+  const owned=!!(state.psu&(1<<side)),short=!owned&&state.funds.siteCash<psuPrice
+  service.hidden=false;service.textContent=psuReview?'Cancel':'Back to tray'
+  $('phase').textContent='05B / Rack '+(side?'B':'A')+' · Reserve PSU'
+  $('desc').textContent=owned?(state.grid&1?state.online?'Redundancy ready · Powered':'Reserve fitted · Commission both racks':'Reserve fitted · No power'):'Preview · Optional second supply'
+  $('sim').textContent=psuFailed?'Model unavailable · Reload to retry':!psuSource?'Loading supply…':short?'Insufficient site cash':psuReview?'Site cash $'+state.funds.siteCash+' → $'+(state.funds.siteCash+(owned?psuPrice:-psuPrice)):'Local redundancy only · No extra capacity or score'
+  checkPsu.hidden=psuReview||!owned||!psuSource||!state.online
+  swapPsu.hidden=false;swapPsu.disabled=!owned&&(!psuSource||short)
+  swapPsu.textContent=(psuReview?'Confirm ':'')+(owned?'Refund':'Install')+' $'+psuPrice
+ }
+ checkPsu.onclick=()=>{
+  if(checkPsu.hidden||!psuView||localStorage.getItem(key)!==raw)return
+  const supported=state.online&&!!(state.psu&(1<<side))&&kit.reserve?.isEnabled()&&fitted(side)
+  $('sim').textContent=supported?'Simulated primary loss · Reserve carried rack · Primary restored':'Check the fitted supply'
+ }
+ psuTab.onclick=()=>{
+  if(psuTab.hidden||!ready())return
+  psuView=true;detail=true;psuReview=false;loadPsu();syncPsu();draw()
+ }
+ swapPsu.onclick=()=>{
+  if(!psuView||swapPsu.disabled||!ready())return
+  if(!psuReview){psuReview=true;draw();return}
+  try{
+   state=fitPsu(localStorage,raw,side,!(state.psu&(1<<side)));raw=state.raw
+   psuReview=false;psuView=false;syncPsu();draw();cue('latch')
+  }catch{psuReview=false;swapPsu.disabled=true;$('sim').textContent='Save changed · Reload before continuing'}
+ }
  function hardwareSync(){
   for(const g of records)g.status?.forEach((m,i)=>m.material=(state.grid&(1<<i))?ice:trim)
   cable?.dispose();cable=null
@@ -617,6 +678,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    return node
   }
   if(n>=1)part(unit,0,y,z)
+  if(state.psu&(1<<i))loadPsu()
   if(n>=2)for(let k=1;k<=8;k++){
    const t=anchors(unit,'snap_gpu'+k)
    part(gpu,t.x,y+t.y,z-t.z)
@@ -626,7 +688,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(n)kit.panel=panelLights(kit,i,false)
   if(n===4)kit.ports=panelLights(kit,i,true)
   }
-  drawCable()
+  syncPsu();drawCable()
   kit=kits[side]
   for(const [idx,m] of supply)m.setEnabled(state.installed<=idx&&!pendingKit(0,idx))
  }
@@ -671,6 +733,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    !node.isDisposed()&&node.parent===kits[i].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
  }
  function serviceUI(){
+  psuTab.hidden=checkPsu.hidden=swapPsu.hidden=true
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
   shelf.hidden=!active||focus||!hardware.every(Boolean)
   target.hidden=pick[1].hidden=pick[2].hidden=true
@@ -726,6 +789,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    if(eligible)drawWork()
    return
   }
+  if(psuView){psuPanel();return}
   second.hidden=!active||focus
   second.textContent='Rack B · '+state.bCount+'/4'
   buy.disabled=false
@@ -789,7 +853,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
  function leave(){
-  shopping=false;order=0
+  psuView=psuReview=false;syncPsu();shopping=false;order=0
   for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
   storageView=false;trial=null;if(cabinet)syncBattery()
   powerView=bay=review=false;syncStrip();syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
@@ -797,7 +861,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>{if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
+ service.onclick=()=>{if(psuView){if(psuReview)psuReview=false;else psuView=false;syncPsu();draw();return}if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -855,6 +919,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   kit.root.computeWorldMatrix(true)
   const point=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),kit.root.getWorldMatrix())
   const portrait=scene.getEngine().getAspectRatio(cam)<.8
+  if(psuView){
+   cam.position.copyFrom(point(.158,y+(portrait?.69:.52),z+.337))
+   cam.setTarget(point(.167,y+.103,z+(portrait?.49:.415)))
+   keyLight.position.copyFrom(point(.125,y+.36,z+.32));keyLight.intensity=.24
+   return
+  }
   cam.position.copyFrom(detail?(portrait?point(.015,2.015,-.18):point(.08,2.045,-.32)):(portrait?point(0,1.62,-1.94):point(.02,1.60,-1.27)))
   cam.setTarget(detail?point(0,1.26,portrait?.035:-.11):point(0,portrait?1.64:1.5,-.45))
   keyLight.position.copyFrom(detail?point(.12,1.81,-.24):point(-.24,1.77,-.95));keyLight.intensity=detail?.44:.27
@@ -877,6 +947,13 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   visit.hidden=!!pending||i<29;visit.textContent=walk?'Plan view':'Enter site'
   $('view').hidden=!walk;$('reset').hidden=!walk;$('stick').style.visibility=walk?'':'hidden'
   serviceUI();displayStatus()
+  if(!angle.hidden){
+   const installed=!!(state.psu&(1<<side))
+   psuTab.hidden=false;psuTab.textContent=installed?'Reserve PSU · Fitted':'Add reserve PSU'
+   if(installed&&(side?state.bCount:state.installed)===1){
+    remove.hidden=true;$('sim').textContent='Refund the PSU before removing this chassis'
+   }
+  }
   const route=$('routeText'),note=visitorNote()
   route.textContent=brief(raw).title
   if(note){

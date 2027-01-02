@@ -21,7 +21,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  }
  const assets=new Map(),tiles=[[76,2],[80,2],[76,6],[80,6]]
  const edges=[[76,0,180,'door'],[80,0,180,'window'],[74,2,270,'window'],[74,6,270,'wall'],[82,2,90,'window'],[82,6,90,'wall'],[76,8,0,'wall'],[80,8,0,'wall']]
- const files=[[],[],['foundation'],['foundation'],['foundation'],['foundation'],['column'],['wall','window','door'],['roof','overhead']]
+ const files=[[],[],['foundation'],['foundation'],['foundation'],['foundation'],['column'],['wall','window','door'],['roof','overhead'],[],[]]
  let built=0,loading=false,fault=false,near=false
  function mount(id,x,z,angle=0){
   const node=new B.TransformNode('06C '+id,scene)
@@ -60,9 +60,28 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    }
    label('06C    /    EAST ANNEX',76,3.51,-.31,3.1,.34,0)
   }
+  if(i===9){
+   // Flush service deck with a continuous walking surface and recessed seams.
+   box('deck',80,.062,6,3.68,.028,3.68,'BrushedSteel',true)
+   for(let u=-1.5;u<=1.5;u++)for(let v=-1.5;v<=1.5;v++)
+    box('panel',80+u*.92,.08,6+v*.92,.909,.008,.909,'DcFloor')
+   for(const side of [-1,1]){
+    box('guide',80+side*.39,.086,6,.032,.004,1.4,'Concrete').material=line
+    box('stop',80,.086,6+side*.7,.81,.004,.032,'Concrete').material=line
+   }
+   label('06C    /    BAY 01',80,2.48,7.82,2.22,.35,0)
+  }
+  if(i===10){
+   // The town's display hardware is separate from its bare rack root.
+   const frame=scene.getMeshByName('kit-rack-eia').clone('06C frame',null)
+   frame.position.set(80,.084,6)
+   frame.setEnabled(true)
+   addBox('06C cabinet',{x:80,y:1.084,z:6,w:.6,h:2,d:1.2,visible:false,castShadow:false})
+  }
   if(i===8)for(const [x,z] of tiles){mount('roof',x,z);mount('overhead',x,z)}
  }
- let occupied=false
+ let occupied=false,inBay=false
+ const unsafe=to=>built<9&&occupied||built<11&&to>10&&inBay
  async function fetchKit(ids){
   await Promise.all([...new Set(ids)].filter(id=>!assets.has(id)).map(async id=>{
    const suffix=lite&&id!=='foundation'?'-lod1':''
@@ -72,11 +91,11 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
   }))
  }
  async function prepare(to){
-  if(loading||fault||occupied)return
+  if(loading||fault||unsafe(to))return
   loading=true
   try{
    await fetchKit(files.slice(0,to).flat())
-   if(occupied)return
+   if(unsafe(to))return
    while(built<to){apply(built);built++}
    await fetchKit(files[to]||[])
   }catch{fault=true}
@@ -94,8 +113,8 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
   if(cached!==raw){cached=raw;try{st=lot(raw)}catch{st=null}}
   const i=st?.annex||0
   prompt.hidden=!near||i===phases.length||panel.open
-  prompt.disabled=fault||loading||!i&&!st?.linked
-  const text=fault?'06C · Reload to retry':loading?'06C · Loading kit…':!i&&!st?.linked?'06C · Link both 05B racks first':phases[i]?'06C · '+phases[i][0]+' · $'+phases[i][1]:''
+  prompt.disabled=fault||loading||built!==i||i===10&&inBay||!i&&!st?.linked
+  const text=i===10&&inBay?'Step off the rack outline':fault?'06C · Reload to retry':loading?'06C · Loading kit…':!i&&!st?.linked?'06C · Link both 05B racks first':phases[i]?'06C · '+phases[i][0]+' · $'+phases[i][1]:''
   if(prompt.textContent!==text)prompt.textContent=text
  }
  const confirm=panel.lastElementChild
@@ -106,7 +125,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
   expected=current()
   const [name,price]=phases[st.annex]
   panel.querySelector('h2').textContent=name
-  panel.querySelector('p').textContent='Site cash $'+st.funds.siteCash+' → $'+(st.funds.siteCash-price)+' · Step '+(st.annex+1)+' of 9 · No refunds. Land and shell total $11,100. Equipment excluded.'
+  panel.querySelector('p').textContent='Site cash $'+st.funds.siteCash+' → $'+(st.funds.siteCash-price)+' · No refunds. '+(built<9?'Shell step '+(built+1)+' of 9 · Land and shell $11,100. Indoor fit-out $630 extra.':'Bay 01 · '+(built===9?'Floor first, then $500 for the frame.':'Empty frame only. Server fitting pending.'))
   confirm.disabled=st.funds.siteCash<price
   confirm.textContent=confirm.disabled?'Insufficient site cash':'Confirm $'+price
   panel.showModal();update()
@@ -114,7 +133,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  panel.querySelector('button').onclick=()=>panel.close()
  panel.onclose=()=>{stop();update()}
  confirm.onclick=()=>{
-  if(!panel.open||!near||loading||fault||confirm.disabled)return
+  if(!panel.open||!near||loading||fault||confirm.disabled||unsafe(built+1))return
   confirm.disabled=true
   try{
    const next=buildAnnex(localStorage,expected,built)
@@ -124,12 +143,14 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  return p=>{
   const d=Math.hypot(p.x-78,p.z-4)
   occupied=p.x>73.15&&p.x<82.85&&p.z>-.95&&p.z<8.85
-  near=p.x>69&&p.x<83&&p.z< -1.2&&p.z> -8.5
+  inBay=Math.abs(p.x-80)<.95&&Math.abs(p.z-6)<1.22
+  near=built>=9?p.x>74.55&&p.x<81.45&&p.z>.85&&p.z<7.35&&Math.hypot(p.x-80,p.z-6)<5.8
+   :p.x>69&&p.x<83&&p.z< -1.2&&p.z> -8.5
   update()
   if(d<48&&built<(st?.annex||0))prepare(st.annex)
   if(d<13){
    document.getElementById('title').textContent='06C · East Annex'
-   document.getElementById('hint').textContent=fault?'Kit unavailable · Reload':occupied&&built<st?.annex?'Step outside to restore the shell':loading?'Loading construction kit…':built===9?'Shell complete · Open entrance':built+'/9 · Approach from the street to build'
+   document.getElementById('hint').textContent=fault?'Kit unavailable · Reload':built<9&&occupied&&built<st?.annex?'Step outside to restore the shell':loading?'Loading construction kit…':built===11?'Bay 01 · Empty frame · Offline':built===10?'Floor fitted · Approach Bay 01':built===9?'Shell complete · Enter for Bay 01':built+'/9 · Approach from the street to build'
   }
  }
 }

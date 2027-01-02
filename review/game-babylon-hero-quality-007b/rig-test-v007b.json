@@ -1,0 +1,110 @@
+{
+ "live": {
+  "Walking": {
+   "deepestClipCm": 3.2,
+   "elbowFlexDeg": [
+    4,
+    59
+   ],
+   "upperArmSwingDeg": [
+    -25,
+    29
+   ]
+  },
+  "Running": {
+   "deepestClipCm": 5.8,
+   "elbowFlexDeg": [
+    65,
+    121
+   ],
+   "upperArmSwingDeg": [
+    -95,
+    32
+   ]
+  },
+  "idle": {
+   "deepestClipCm": 1.0
+  },
+  "upperArmCm": 21.9,
+  "forearmCm": 25.0,
+  "elbowThicknessCmByFlexion": {
+   "0": 11.6,
+   "30": 11.9,
+   "60": 10.7,
+   "90": 8.8,
+   "120": 6.5
+  }
+ },
+ "v007": {
+  "Walking": {
+   "deepestClipCm": 0,
+   "elbowFlexDeg": [
+    4,
+    59
+   ],
+   "upperArmSwingDeg": [
+    -25,
+    29
+   ]
+  },
+  "Running": {
+   "deepestClipCm": 0.5,
+   "elbowFlexDeg": [
+    65,
+    121
+   ],
+   "upperArmSwingDeg": [
+    -95,
+    32
+   ]
+  },
+  "idle": {
+   "deepestClipCm": 0.0
+  },
+  "upperArmCm": 21.9,
+  "forearmCm": 25.0,
+  "elbowThicknessCmByFlexion": {
+   "0": 12.4,
+   "30": 12.4,
+   "60": 13.0,
+   "90": 14.5,
+   "120": 16.0
+  }
+ },
+ "v007b": {
+  "Walking": {
+   "deepestClipCm": 0,
+   "elbowFlexDeg": [
+    13,
+    36
+   ],
+   "upperArmSwingDeg": [
+    -21,
+    20
+   ]
+  },
+  "Running": {
+   "deepestClipCm": 0,
+   "elbowFlexDeg": [
+    80,
+    104
+   ],
+   "upperArmSwingDeg": [
+    -46,
+    26
+   ]
+  },
+  "idle": {
+   "deepestClipCm": 0
+  },
+  "upperArmCm": 28.5,
+  "forearmCm": 25.5,
+  "elbowThicknessCmByFlexion": {
+   "0": 11.0,
+   "30": 11.5,
+   "60": 13.3,
+   "90": 15.4,
+   "120": 20.0
+  }
+ }
+}

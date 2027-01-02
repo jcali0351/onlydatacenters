@@ -1,0 +1,231 @@
+{
+ "ticket": "GAME-BABYLON-HERO-QUALITY-007B",
+ "status": "proof, waiting for John H. Not approved.",
+ "replaces": "hero-john-v007.glb, rejected by John H. on its arms",
+ "file": "hero-john-v007b.glb",
+ "bytes": 5157352,
+ "sha256": "136e3030b9976390b2e878b93e6e789f4e98950b8fbd3bc3507b34cdb8fd680b",
+ "idleData": {
+  "file": "relaxed-v007b.json",
+  "sha256": "12b661a1bdbce49f5b57874600b7d977342bc3da26da1acbcc3bef89d08bf627",
+  "use": "only with this GLB"
+ },
+ "unchangedFiles": {
+  "hero-john.glb (live)": "03fafabd021ea4ff8706b7fba8545c9f4efa2bca34ad4d4eafbf1d95f8cff4a0",
+  "hero-john-v007.glb": "c3eb6bf625c7cb01bb7a871bd8e9b4a9ba741cd74833648d19711065b751fa4f"
+ },
+ "mesh": {
+  "parts": 2,
+  "triangles": 46763,
+  "vertices": 37063
+ },
+ "joints": {
+  "count": 30,
+  "added": {
+   "mixamorig:LeftElbow": "child of mixamorig:LeftArm",
+   "mixamorig:RightElbow": "child of mixamorig:RightArm"
+  },
+  "originalNamesAndParents": "unchanged"
+ },
+ "clipChannelsVersusLive": {
+  "Walking": {
+   "added": [
+    "mixamorig:LeftElbow.rotation",
+    "mixamorig:LeftElbow.scale",
+    "mixamorig:LeftElbow.translation",
+    "mixamorig:RightElbow.rotation",
+    "mixamorig:RightElbow.scale",
+    "mixamorig:RightElbow.translation"
+   ],
+   "changed": [
+    "mixamorig:LeftHand.translation",
+    "mixamorig:LeftForeArm.translation",
+    "mixamorig:RightHand.translation",
+    "mixamorig:RightForeArm.translation",
+    "mixamorig:LeftShoulder.rotation",
+    "mixamorig:LeftArm.rotation",
+    "mixamorig:LeftForeArm.rotation",
+    "mixamorig:LeftHand.rotation",
+    "mixamorig:RightShoulder.rotation",
+    "mixamorig:RightArm.rotation",
+    "mixamorig:RightForeArm.rotation",
+    "mixamorig:RightHand.rotation"
+   ]
+  },
+  "Running": {
+   "added": [
+    "mixamorig:LeftElbow.rotation",
+    "mixamorig:LeftElbow.scale",
+    "mixamorig:LeftElbow.translation",
+    "mixamorig:RightElbow.rotation",
+    "mixamorig:RightElbow.scale",
+    "mixamorig:RightElbow.translation"
+   ],
+   "changed": [
+    "mixamorig:LeftHand.translation",
+    "mixamorig:LeftForeArm.translation",
+    "mixamorig:RightHand.translation",
+    "mixamorig:RightForeArm.translation",
+    "mixamorig:LeftShoulder.rotation",
+    "mixamorig:LeftArm.rotation",
+    "mixamorig:LeftForeArm.rotation",
+    "mixamorig:LeftHand.rotation",
+    "mixamorig:RightShoulder.rotation",
+    "mixamorig:RightArm.rotation",
+    "mixamorig:RightForeArm.rotation",
+    "mixamorig:RightHand.rotation"
+   ]
+  }
+ },
+ "babylon": {
+  "version": "9.40.0",
+  "browser": "Edge",
+  "heroes": {
+   "live": {
+    "bones": 28,
+    "clips": [
+     "Walking",
+     "Running"
+    ],
+    "parts": 1,
+    "tris": 45998,
+    "texturesReady": true,
+    "scale": 1.0303
+   },
+   "v007": {
+    "bones": 28,
+    "clips": [
+     "Walking",
+     "Running"
+    ],
+    "parts": 1,
+    "tris": 45998,
+    "texturesReady": true,
+    "scale": 1.0195
+   },
+   "v007b": {
+    "bones": 30,
+    "clips": [
+     "Walking",
+     "Running"
+    ],
+    "parts": 2,
+    "tris": 46763,
+    "texturesReady": true,
+    "scale": 1.0195
+   }
+  },
+  "pageErrors": 0,
+  "consoleMessages": 0
+ },
+ "measured": {
+  "live": {
+   "Walking": {
+    "deepestClipCm": 3.2,
+    "elbowFlexDeg": [
+     4,
+     59
+    ],
+    "upperArmSwingDeg": [
+     -25,
+     29
+    ]
+   },
+   "Running": {
+    "deepestClipCm": 5.8,
+    "elbowFlexDeg": [
+     65,
+     121
+    ],
+    "upperArmSwingDeg": [
+     -95,
+     32
+    ]
+   },
+   "idle": {
+    "deepestClipCm": 1.0
+   },
+   "upperArmCm": 21.9,
+   "forearmCm": 25.0,
+   "elbowThicknessCmByFlexion": {
+    "0": 11.6,
+    "30": 11.9,
+    "60": 10.7,
+    "90": 8.8,
+    "120": 6.5
+   }
+  },
+  "v007": {
+   "Walking": {
+    "deepestClipCm": 0,
+    "elbowFlexDeg": [
+     4,
+     59
+    ],
+    "upperArmSwingDeg": [
+     -25,
+     29
+    ]
+   },
+   "Running": {
+    "deepestClipCm": 0.5,
+    "elbowFlexDeg": [
+     65,
+     121
+    ],
+    "upperArmSwingDeg": [
+     -95,
+     32
+    ]
+   },
+   "idle": {
+    "deepestClipCm": 0.0
+   },
+   "upperArmCm": 21.9,
+   "forearmCm": 25.0,
+   "elbowThicknessCmByFlexion": {
+    "0": 12.4,
+    "30": 12.4,
+    "60": 13.0,
+    "90": 14.5,
+    "120": 16.0
+   }
+  },
+  "v007b": {
+   "Walking": {
+    "deepestClipCm": 0,
+    "elbowFlexDeg": [
+     13,
+     36
+    ],
+    "upperArmSwingDeg": [
+     -21,
+     20
+    ]
+   },
+   "Running": {
+    "deepestClipCm": 0,
+    "elbowFlexDeg": [
+     80,
+     104
+    ],
+    "upperArmSwingDeg": [
+     -46,
+     26
+    ]
+   },
+   "idle": {
+    "deepestClipCm": 0
+   },
+   "upperArmCm": 28.5,
+   "forearmCm": 25.5,
+   "elbowThicknessCmByFlexion": {
+    "0": 11.0,
+    "30": 11.5,
+    "60": 13.3,
+    "90": 15.4,
+    "120": 20.0
+   }
+  }
+ }
+}

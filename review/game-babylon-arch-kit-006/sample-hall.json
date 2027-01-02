@@ -1,0 +1,1115 @@
+{
+"note": "glTF axes, metres and degrees about +Y. Sample only: 5 x 4 bays and a 3 tile apron.",
+"pieces": [
+{
+"module": "arch6-foundation",
+"position": [
+-8,
+0,
+6
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-10.0,
+0.75,
+4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_left"
+},
+{
+"module": "arch6-column",
+"position": [
+-6.0,
+0.75,
+4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-column",
+"position": [
+-10.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_front_left"
+},
+{
+"module": "arch6-column",
+"position": [
+-6.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_front_right"
+},
+{
+"module": "arch6-window",
+"position": [
+-8.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_edge_front"
+},
+{
+"module": "arch6-wall",
+"position": [
+-10.0,
+0.75,
+6.0
+],
+"yaw": -90,
+"joined_to": "foundation.snap_edge_left"
+},
+{
+"module": "arch6-roof",
+"position": [
+-8.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-8.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-8.0,
+0,
+2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-10.0,
+0.75,
+0.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_left"
+},
+{
+"module": "arch6-column",
+"position": [
+-6.0,
+0.75,
+0.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-window",
+"position": [
+-10.0,
+0.75,
+2.0
+],
+"yaw": -90,
+"joined_to": "foundation.snap_edge_left"
+},
+{
+"module": "arch6-roof",
+"position": [
+-8.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-8.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-4.0,
+0,
+6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-2.0,
+0.75,
+4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-column",
+"position": [
+-2.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_front_right"
+},
+{
+"module": "arch6-window",
+"position": [
+-4.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_edge_front"
+},
+{
+"module": "arch6-roof",
+"position": [
+-4.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-4.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-8.0,
+0,
+-2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-10.0,
+0.75,
+-4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_left"
+},
+{
+"module": "arch6-column",
+"position": [
+-6.0,
+0.75,
+-4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-wall",
+"position": [
+-10.0,
+0.75,
+-2.0
+],
+"yaw": -90,
+"joined_to": "foundation.snap_edge_left"
+},
+{
+"module": "arch6-roof",
+"position": [
+-8.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-8.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-4.0,
+0,
+2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-2.0,
+0.75,
+0.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+-4.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-4.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-4.0,
+0,
+10.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-foundation",
+"position": [
+0.0,
+0,
+6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+2.0,
+0.75,
+4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-column",
+"position": [
+2.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_front_right"
+},
+{
+"module": "arch6-door",
+"position": [
+0.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_edge_front"
+},
+{
+"module": "arch6-roof",
+"position": [
+0.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+0.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-8.0,
+0,
+-6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-10.0,
+0.75,
+-8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_left"
+},
+{
+"module": "arch6-column",
+"position": [
+-6.0,
+0.75,
+-8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-wall",
+"position": [
+-8.0,
+0.75,
+-8.0
+],
+"yaw": -180,
+"joined_to": "foundation.snap_edge_back"
+},
+{
+"module": "arch6-wall",
+"position": [
+-10.0,
+0.75,
+-6.0
+],
+"yaw": -90,
+"joined_to": "foundation.snap_edge_left"
+},
+{
+"module": "arch6-roof",
+"position": [
+-8.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-8.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-4.0,
+0,
+-2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-2.0,
+0.75,
+-4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+-4.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-4.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+0.0,
+0,
+2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+2.0,
+0.75,
+0.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+0.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+0.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+0.0,
+0,
+10.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-foundation",
+"position": [
+4.0,
+0,
+6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+6.0,
+0.75,
+4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-column",
+"position": [
+6.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_front_right"
+},
+{
+"module": "arch6-window",
+"position": [
+4.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_edge_front"
+},
+{
+"module": "arch6-roof",
+"position": [
+4.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+4.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+-4.0,
+0,
+-6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+-2.0,
+0.75,
+-8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-wall",
+"position": [
+-4.0,
+0.75,
+-8.0
+],
+"yaw": -180,
+"joined_to": "foundation.snap_edge_back"
+},
+{
+"module": "arch6-roof",
+"position": [
+-4.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+-4.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+0.0,
+0,
+-2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+2.0,
+0.75,
+-4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+0.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+0.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+4.0,
+0,
+2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+6.0,
+0.75,
+0.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+4.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+4.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+4.0,
+0,
+10.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-foundation",
+"position": [
+8.0,
+0,
+6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+10.0,
+0.75,
+4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-column",
+"position": [
+10.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_front_right"
+},
+{
+"module": "arch6-window",
+"position": [
+8.0,
+0.75,
+8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_edge_front"
+},
+{
+"module": "arch6-wall",
+"position": [
+10.0,
+0.75,
+6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_edge_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+8.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+8.0,
+5.55,
+6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+0.0,
+0,
+-6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+2.0,
+0.75,
+-8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-wall",
+"position": [
+0.0,
+0.75,
+-8.0
+],
+"yaw": -180,
+"joined_to": "foundation.snap_edge_back"
+},
+{
+"module": "arch6-roof",
+"position": [
+0.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+0.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+4.0,
+0,
+-2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+6.0,
+0.75,
+-4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+4.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+4.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+8.0,
+0,
+2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+10.0,
+0.75,
+0.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-window",
+"position": [
+10.0,
+0.75,
+2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_edge_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+8.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+8.0,
+5.55,
+2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+4.0,
+0,
+-6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+6.0,
+0.75,
+-8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-wall",
+"position": [
+4.0,
+0.75,
+-8.0
+],
+"yaw": -180,
+"joined_to": "foundation.snap_edge_back"
+},
+{
+"module": "arch6-roof",
+"position": [
+4.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+4.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+8.0,
+0,
+-2.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+10.0,
+0.75,
+-4.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-window",
+"position": [
+10.0,
+0.75,
+-2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_edge_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+8.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+8.0,
+5.55,
+-2.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+},
+{
+"module": "arch6-foundation",
+"position": [
+8.0,
+0,
+-6.0
+],
+"yaw": 0,
+"joined_to": "grid"
+},
+{
+"module": "arch6-column",
+"position": [
+10.0,
+0.75,
+-8.0
+],
+"yaw": 0,
+"joined_to": "foundation.snap_corner_back_right"
+},
+{
+"module": "arch6-wall",
+"position": [
+8.0,
+0.75,
+-8.0
+],
+"yaw": -180,
+"joined_to": "foundation.snap_edge_back"
+},
+{
+"module": "arch6-wall",
+"position": [
+10.0,
+0.75,
+-6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_edge_right"
+},
+{
+"module": "arch6-roof",
+"position": [
+8.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "foundation.snap_roof"
+},
+{
+"module": "arch6-overhead",
+"position": [
+8.0,
+5.55,
+-6.0
+],
+"yaw": 90,
+"joined_to": "roof.snap_overhead"
+}
+]
+}

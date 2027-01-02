@@ -1,0 +1,1814 @@
+{
+ "task": "GAME-BABYLON-ARCH-KIT-006",
+ "status": "REVIEW CANDIDATE. Not live, not wired into any game code.",
+ "notice": "Fictional game architecture, looks only. Not a construction or engineering specification.",
+ "base_commit": "188e226",
+ "made_with": "Blender 5.3.0, headless. No paid generation, no downloads.",
+ "axes": {
+  "units": "metres",
+  "x": "right as you face the outside",
+  "y": "up",
+  "z": "outside faces +Z"
+ },
+ "grid": {
+  "bay": 4.0,
+  "floor_top": 0.75,
+  "roof_line_above_floor": 4.8,
+  "parapet_above_floor": 5.4,
+  "wall_body_half_width": 1.795,
+  "column_width": 0.4
+ },
+ "lod_suggestion_m": {
+  "lod1_from": 14,
+  "lod2_from": 35
+ },
+ "geometry_source": "All meshes are original to this kit, built with the KIT-002 modelling kernel. Own work.",
+ "texture_sources": {
+  "concrete-*": {
+   "what": "Concrete colour, normal and roughness",
+   "source": "Poly Haven, Concrete Floor Worn 001, https://polyhaven.com/a/concrete_floor_worn_001",
+   "authors": "Dimitrios Savva, Rico Cilliers",
+   "license": "CC0 1.0 Universal",
+   "originals_sha256": {
+    "concrete_floor_worn_001_arm_2k.jpg": "f239a75b8b816ceb85058933b6115e0fcd92e4709e9210e2b4f834f47d9fa7c6",
+    "concrete_floor_worn_001_diff_2k.jpg": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4",
+    "concrete_floor_worn_001_nor_gl_2k.jpg": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef"
+   },
+   "change": "Resized, toned toward neutral grey, channels repacked; one repeat stretched from 3 m to 4 m"
+  },
+  "paint-*": {
+   "what": "Powder-coat colour, normal and roughness",
+   "source": "Made in code for this kit",
+   "license": "Own work"
+  },
+  "shade-*": {
+   "what": "Ambient shade on UV set 2",
+   "source": "Baked in Blender from these meshes",
+   "license": "Own work"
+  }
+ },
+ "modules": [
+  {
+   "id": "arch6-foundation",
+   "title": "Foundation and floor section",
+   "nominal_size": [
+    4,
+    0.75,
+    4
+   ],
+   "origin": "Tile centre, on the ground (y = 0). Floor top is y = 0.75.",
+   "mesh_nodes": [
+    "part_body"
+   ],
+   "materials": [
+    "arch_concrete",
+    "arch_black",
+    "arch_cyan",
+    "arch_steel"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:ground or next_*"
+    },
+    {
+     "name": "snap_floor",
+     "position": [
+      0,
+      0.75,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "equipment"
+    },
+    {
+     "name": "snap_roof",
+     "position": [
+      0,
+      5.55,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-roof"
+    },
+    {
+     "name": "snap_edge_front",
+     "position": [
+      0,
+      0.75,
+      2
+     ],
+     "yaw_deg": 0,
+     "mates": [
+      "arch6-wall",
+      "arch6-window",
+      "arch6-door"
+     ]
+    },
+    {
+     "name": "snap_edge_right",
+     "position": [
+      2,
+      0.75,
+      0
+     ],
+     "yaw_deg": 90,
+     "mates": [
+      "arch6-wall",
+      "arch6-window",
+      "arch6-door"
+     ]
+    },
+    {
+     "name": "snap_edge_back",
+     "position": [
+      0,
+      0.75,
+      -2
+     ],
+     "yaw_deg": 180,
+     "mates": [
+      "arch6-wall",
+      "arch6-window",
+      "arch6-door"
+     ]
+    },
+    {
+     "name": "snap_edge_left",
+     "position": [
+      -2,
+      0.75,
+      0
+     ],
+     "yaw_deg": -90,
+     "mates": [
+      "arch6-wall",
+      "arch6-window",
+      "arch6-door"
+     ]
+    },
+    {
+     "name": "snap_corner_front_left",
+     "position": [
+      -2,
+      0.75,
+      2
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_corner_front_right",
+     "position": [
+      2,
+      0.75,
+      2
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_corner_back_right",
+     "position": [
+      2,
+      0.75,
+      -2
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_corner_back_left",
+     "position": [
+      -2,
+      0.75,
+      -2
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_next_front",
+     "position": [
+      0,
+      0,
+      4
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-foundation"
+    },
+    {
+     "name": "snap_next_right",
+     "position": [
+      4,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-foundation"
+    },
+    {
+     "name": "snap_next_back",
+     "position": [
+      0,
+      0,
+      -4
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-foundation"
+    },
+    {
+     "name": "snap_next_left",
+     "position": [
+      -4,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-foundation"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "slab",
+     "min": [
+      -2,
+      0,
+      -2
+     ],
+     "max": [
+      2,
+      0.75,
+      2
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-foundation.glb",
+     "bytes": 1045804,
+     "sha256": "ecf11a06a701b14f4bbf33bd9067c01231d1c4ece39b392c9ed09880a7842221",
+     "triangles": 2524,
+     "primitives": 4,
+     "bounds_min": [
+      -2.013,
+      0,
+      -2.013
+     ],
+     "bounds_max": [
+      2.013,
+      0.7545,
+      2.013
+     ],
+     "textures": [
+      {
+       "name": "concrete-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 141175
+      },
+      {
+       "name": "concrete-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 143961
+      },
+      {
+       "name": "concrete-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 168515
+      },
+      {
+       "name": "shade-foundation-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 111988
+      },
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-foundation-lod2.glb",
+     "bytes": 3672,
+     "sha256": "91aebb9fbdbd4c7f39c1003c4dd6e0cbd301f324c8f6d2b2d175d2df92ab9a30",
+     "triangles": 12,
+     "primitives": 1,
+     "bounds_min": [
+      -2,
+      0,
+      -2
+     ],
+     "bounds_max": [
+      2,
+      0.75,
+      2
+     ],
+     "textures": [],
+     "extensions": []
+    }
+   ]
+  },
+  {
+   "id": "arch6-column",
+   "title": "Column and frame section",
+   "nominal_size": [
+    0.4,
+    5.4,
+    0.4
+   ],
+   "origin": "Grid corner, at floor top. The concrete pier drops 0.75 below the origin to the ground.",
+   "mesh_nodes": [
+    "part_body",
+    "part_fasteners"
+   ],
+   "materials": [
+    "arch_concrete",
+    "arch_frame",
+    "arch_black",
+    "arch_cyan",
+    "arch_steel",
+    "arch_fastener"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:foundation.corner_*"
+    },
+    {
+     "name": "snap_roofline",
+     "position": [
+      0,
+      4.8,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "mark"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "shaft",
+     "min": [
+      -0.2,
+      0,
+      -0.2
+     ],
+     "max": [
+      0.2,
+      4.8,
+      0.2
+     ]
+    },
+    {
+     "name": "pier",
+     "min": [
+      -0.23,
+      -0.75,
+      -0.23
+     ],
+     "max": [
+      0.23,
+      0.04,
+      0.23
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-column.glb",
+     "bytes": 1116952,
+     "sha256": "89d1934867641a4b59866c45a092723010b8df967c3246b53a333b38c18cb437",
+     "triangles": 2304,
+     "primitives": 6,
+     "bounds_min": [
+      -0.232,
+      -0.748,
+      -0.232
+     ],
+     "bounds_max": [
+      0.232,
+      5.392,
+      0.232
+     ],
+     "textures": [
+      {
+       "name": "concrete-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 141175
+      },
+      {
+       "name": "concrete-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 143961
+      },
+      {
+       "name": "concrete-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 168515
+      },
+      {
+       "name": "shade-column-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 180514
+      },
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 1,
+     "file": "glb/arch6-column-lod1.glb",
+     "bytes": 230884,
+     "sha256": "7d724b27b1f2bf963de4983cc8355534a07e299f2675528011ec0321afe0324a",
+     "triangles": 416,
+     "primitives": 4,
+     "bounds_min": [
+      -0.232,
+      -0.748,
+      -0.232
+     ],
+     "bounds_max": [
+      0.232,
+      5.392,
+      0.232
+     ],
+     "textures": [
+      {
+       "name": "concrete-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 35586
+      },
+      {
+       "name": "concrete-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 37562
+      },
+      {
+       "name": "concrete-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 23734
+      },
+      {
+       "name": "shade-column-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 53975
+      },
+      {
+       "name": "paint-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 8412
+      },
+      {
+       "name": "paint-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 19492
+      },
+      {
+       "name": "paint-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 11623
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-column-lod2.glb",
+     "bytes": 14364,
+     "sha256": "b1fdaefd8df9738c4ba33bad85321253c64429506b99bb3277622e18e0520f9a",
+     "triangles": 144,
+     "primitives": 4,
+     "bounds_min": [
+      -0.232,
+      -0.748,
+      -0.232
+     ],
+     "bounds_max": [
+      0.232,
+      5.392,
+      0.232
+     ],
+     "textures": [],
+     "extensions": []
+    }
+   ]
+  },
+  {
+   "id": "arch6-wall",
+   "title": "Wall cladding panel",
+   "nominal_size": [
+    4,
+    5.4,
+    0.3
+   ],
+   "origin": "Tile edge, at floor top, outside facing +Z.",
+   "mesh_nodes": [
+    "part_body",
+    "part_fasteners"
+   ],
+   "materials": [
+    "arch_black",
+    "arch_cladding",
+    "arch_cyan",
+    "arch_liner",
+    "arch_steel",
+    "arch_fastener"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:foundation.edge_*"
+    },
+    {
+     "name": "snap_roofline",
+     "position": [
+      0,
+      4.8,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "mark"
+    },
+    {
+     "name": "snap_end_left",
+     "position": [
+      -2,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_end_right",
+     "position": [
+      2,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "wall",
+     "min": [
+      -2,
+      0,
+      -0.13
+     ],
+     "max": [
+      2,
+      5.4,
+      0.27
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-wall.glb",
+     "bytes": 734324,
+     "sha256": "7586201c5aad55b8b2541f0b580e98029e2a33814d1e849d056427abb5342801",
+     "triangles": 4692,
+     "primitives": 6,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.188
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      0.306
+     ],
+     "textures": [
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      },
+      {
+       "name": "shade-wall-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 145162
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 1,
+     "file": "glb/arch6-wall-lod1.glb",
+     "bytes": 139416,
+     "sha256": "768da094c27697d960e8318699b3cfec7604b5e1aa9142ea098c15ff39148c2c",
+     "triangles": 640,
+     "primitives": 5,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.176
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      0.306
+     ],
+     "textures": [
+      {
+       "name": "paint-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 8412
+      },
+      {
+       "name": "paint-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 19492
+      },
+      {
+       "name": "paint-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 11623
+      },
+      {
+       "name": "shade-wall-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 43933
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-wall-lod2.glb",
+     "bytes": 20304,
+     "sha256": "5798a5728d05028772b9e0782b61443c19b0ea3f5de061becc228605b48bba6d",
+     "triangles": 216,
+     "primitives": 5,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.156
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      0.306
+     ],
+     "textures": [],
+     "extensions": []
+    }
+   ]
+  },
+  {
+   "id": "arch6-window",
+   "title": "Framed clear-glazed window panel",
+   "nominal_size": [
+    4,
+    5.4,
+    0.3
+   ],
+   "origin": "Tile edge, at floor top, outside facing +Z.",
+   "mesh_nodes": [
+    "part_body",
+    "part_fasteners",
+    "part_glass"
+   ],
+   "materials": [
+    "arch_black",
+    "arch_cladding",
+    "arch_cyan",
+    "arch_liner",
+    "arch_steel",
+    "arch_gasket",
+    "arch_fastener",
+    "arch_glass"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:foundation.edge_*"
+    },
+    {
+     "name": "snap_roofline",
+     "position": [
+      0,
+      4.8,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "mark"
+    },
+    {
+     "name": "snap_end_left",
+     "position": [
+      -2,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_end_right",
+     "position": [
+      2,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "window",
+     "min": [
+      -2,
+      0,
+      -0.13
+     ],
+     "max": [
+      2,
+      5.4,
+      0.27
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-window.glb",
+     "bytes": 810004,
+     "sha256": "91a8f91e3d697f3fffc112636befba2ae293d65667c36a754c389a2acb95eaf9",
+     "triangles": 4536,
+     "primitives": 8,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.168
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      0.318
+     ],
+     "textures": [
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      },
+      {
+       "name": "shade-window-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 208089
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 1,
+     "file": "glb/arch6-window-lod1.glb",
+     "bytes": 192176,
+     "sha256": "d6eac06571c29021d979bc472428716df69789cc03ad45d6cec6cc87b1291f85",
+     "triangles": 1144,
+     "primitives": 6,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.168
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      0.318
+     ],
+     "textures": [
+      {
+       "name": "paint-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 8412
+      },
+      {
+       "name": "paint-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 19492
+      },
+      {
+       "name": "paint-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 11623
+      },
+      {
+       "name": "shade-window-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 58937
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-window-lod2.glb",
+     "bytes": 40032,
+     "sha256": "e0892aab5972111a905994c050be2e69872b78faccae32553c38166d1c87689b",
+     "triangles": 480,
+     "primitives": 6,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.168
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      0.318
+     ],
+     "textures": [],
+     "extensions": []
+    }
+   ]
+  },
+  {
+   "id": "arch6-door",
+   "title": "Entrance with two hinged leaves",
+   "nominal_size": [
+    4,
+    5.4,
+    0.3
+   ],
+   "origin": "Tile edge, at floor top, outside facing +Z. The canopy reaches 1.41 m out.",
+   "mesh_nodes": [
+    "door_leaf_l_glass",
+    "door_leaf_l",
+    "door_leaf_r_glass",
+    "door_leaf_r",
+    "part_body",
+    "part_fasteners"
+   ],
+   "materials": [
+    "arch_glass",
+    "arch_black",
+    "arch_steel",
+    "arch_gasket",
+    "arch_frame",
+    "arch_warm",
+    "arch_cladding",
+    "arch_cyan",
+    "arch_liner",
+    "arch_fastener"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:foundation.edge_*"
+    },
+    {
+     "name": "snap_roofline",
+     "position": [
+      0,
+      4.8,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "mark"
+    },
+    {
+     "name": "snap_end_left",
+     "position": [
+      -2,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_end_right",
+     "position": [
+      2,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-column"
+    },
+    {
+     "name": "snap_sign",
+     "position": [
+      0,
+      3.26,
+      0.33
+     ],
+     "yaw_deg": 0,
+     "mates": "runtime label, 3.0 x 0.5 m"
+    },
+    {
+     "name": "snap_hinge_left",
+     "position": [
+      -1.01,
+      0,
+      0.04
+     ],
+     "yaw_deg": 0,
+     "mates": "mark"
+    },
+    {
+     "name": "snap_hinge_right",
+     "position": [
+      1.01,
+      0,
+      0.04
+     ],
+     "yaw_deg": 0,
+     "mates": "mark"
+    },
+    {
+     "name": "snap_threshold",
+     "position": [
+      0,
+      0.012,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "trigger"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "jamb_left",
+     "min": [
+      -2,
+      0,
+      -0.14
+     ],
+     "max": [
+      -1.05,
+      2.7,
+      0.34
+     ]
+    },
+    {
+     "name": "jamb_right",
+     "min": [
+      1.05,
+      0,
+      -0.14
+     ],
+     "max": [
+      2,
+      2.7,
+      0.34
+     ]
+    },
+    {
+     "name": "header",
+     "min": [
+      -2,
+      2.7,
+      -0.14
+     ],
+     "max": [
+      2,
+      5.4,
+      0.34
+     ]
+    },
+    {
+     "name": "canopy",
+     "min": [
+      -1.5,
+      2.78,
+      0.34
+     ],
+     "max": [
+      1.5,
+      2.91,
+      1.41
+     ]
+    },
+    {
+     "name": "leaf_left",
+     "min": [
+      -0.03,
+      0.018,
+      -0.025
+     ],
+     "max": [
+      1.006,
+      2.686,
+      0.025
+     ],
+     "node": "door_leaf_l"
+    },
+    {
+     "name": "leaf_right",
+     "min": [
+      -1.006,
+      0.018,
+      -0.025
+     ],
+     "max": [
+      0.03,
+      2.686,
+      0.025
+     ],
+     "node": "door_leaf_r"
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-door.glb",
+     "bytes": 965240,
+     "sha256": "318686ff124fe622535ad5281e33ac9b351d0e9ad5e40ab0bc4f646a4fdd33a6",
+     "triangles": 6628,
+     "primitives": 16,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.14
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      1.408
+     ],
+     "textures": [
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      },
+      {
+       "name": "shade-door-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 235925
+      }
+     ],
+     "extensions": [
+      "KHR_materials_emissive_strength"
+     ]
+    },
+    {
+     "lod": 1,
+     "file": "glb/arch6-door-lod1.glb",
+     "bytes": 237732,
+     "sha256": "83a03446968a5f83a198c990c77f8f4c2c807afea3a49f8193af52640cb1a62d",
+     "triangles": 1500,
+     "primitives": 13,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.14
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      1.408
+     ],
+     "textures": [
+      {
+       "name": "paint-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 8412
+      },
+      {
+       "name": "paint-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 19492
+      },
+      {
+       "name": "paint-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 11623
+      },
+      {
+       "name": "shade-door-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 63750
+      }
+     ],
+     "extensions": [
+      "KHR_materials_emissive_strength"
+     ]
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-door-lod2.glb",
+     "bytes": 53840,
+     "sha256": "67378adffc767bb282073d21f6c06f939f1ecbe081b6c3c5334023fd4fdea2a6",
+     "triangles": 620,
+     "primitives": 11,
+     "bounds_min": [
+      -1.996,
+      -0.118,
+      -0.14
+     ],
+     "bounds_max": [
+      1.996,
+      5.4,
+      1.408
+     ],
+     "textures": [],
+     "extensions": [
+      "KHR_materials_emissive_strength"
+     ]
+    }
+   ],
+   "door": {
+    "leaves": [
+     "door_leaf_l",
+     "door_leaf_r"
+    ],
+    "pivot": "the leaf node itself, at the hinge",
+    "closed_yaw_deg": 0,
+    "open_yaw_deg_gltf": {
+     "door_leaf_l": -90,
+     "door_leaf_r": 90
+    },
+    "swing": "outward (+Z)"
+   }
+  },
+  {
+   "id": "arch6-roof",
+   "title": "Ceiling and roof bay",
+   "nominal_size": [
+    4,
+    0.43,
+    4
+   ],
+   "origin": "Tile centre, at the roof line (4.8 above floor top, 5.55 above ground).",
+   "mesh_nodes": [
+    "part_body",
+    "part_fasteners"
+   ],
+   "materials": [
+    "arch_frame",
+    "arch_steel",
+    "arch_deck",
+    "arch_membrane",
+    "arch_pipe",
+    "arch_fastener"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:foundation.roof"
+    },
+    {
+     "name": "snap_overhead",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-overhead"
+    },
+    {
+     "name": "snap_next_front",
+     "position": [
+      0,
+      0,
+      4
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-roof"
+    },
+    {
+     "name": "snap_next_right",
+     "position": [
+      4,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-roof"
+    },
+    {
+     "name": "snap_next_back",
+     "position": [
+      0,
+      0,
+      -4
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-roof"
+    },
+    {
+     "name": "snap_next_left",
+     "position": [
+      -4,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-roof"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "roof",
+     "min": [
+      -2,
+      0,
+      -2
+     ],
+     "max": [
+      2,
+      0.43,
+      2
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-roof.glb",
+     "bytes": 629968,
+     "sha256": "eb772f783a80742ffe4d96ba98da75178c808ddecc7cb29f161adf86beccf8bb",
+     "triangles": 1876,
+     "primitives": 6,
+     "bounds_min": [
+      -2,
+      -0.044,
+      -2
+     ],
+     "bounds_max": [
+      2,
+      0.426,
+      2
+     ],
+     "textures": [
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      },
+      {
+       "name": "shade-roof-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 169007
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 1,
+     "file": "glb/arch6-roof-lod1.glb",
+     "bytes": 148032,
+     "sha256": "b7e46bf8503b6b86185f91c7753345523e5122781ca18ffbdf029c2b8c21935b",
+     "triangles": 708,
+     "primitives": 4,
+     "bounds_min": [
+      -2,
+      -0.01,
+      -2
+     ],
+     "bounds_max": [
+      2,
+      0.426,
+      2
+     ],
+     "textures": [
+      {
+       "name": "paint-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 8412
+      },
+      {
+       "name": "paint-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 19492
+      },
+      {
+       "name": "paint-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 11623
+      },
+      {
+       "name": "shade-roof-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 51492
+      }
+     ],
+     "extensions": []
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-roof-lod2.glb",
+     "bytes": 14496,
+     "sha256": "908879710cb436b90f8df4910634127327e606b6379f723b083777e7c55b8964",
+     "triangles": 164,
+     "primitives": 3,
+     "bounds_min": [
+      -2,
+      0,
+      -2
+     ],
+     "bounds_max": [
+      2,
+      0.418,
+      2
+     ],
+     "textures": [],
+     "extensions": []
+    }
+   ]
+  },
+  {
+   "id": "arch6-overhead",
+   "title": "Overhead light and cable tray",
+   "nominal_size": [
+    4,
+    1.16,
+    0.8
+   ],
+   "origin": "Tile centre, at the roof line, hanging down. Runs along X.",
+   "mesh_nodes": [
+    "part_body",
+    "part_fasteners"
+   ],
+   "materials": [
+    "arch_steel",
+    "arch_tray",
+    "arch_cable",
+    "arch_cable_cyan",
+    "arch_cable_pale",
+    "arch_black",
+    "arch_warm",
+    "arch_cyan",
+    "arch_fastener"
+   ],
+   "anchors": [
+    {
+     "name": "snap_base",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "to:roof.overhead"
+    },
+    {
+     "name": "snap_next_left",
+     "position": [
+      -4,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-overhead"
+    },
+    {
+     "name": "snap_next_right",
+     "position": [
+      4,
+      0,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "arch6-overhead"
+    },
+    {
+     "name": "snap_light",
+     "position": [
+      0,
+      -1.12,
+      0
+     ],
+     "yaw_deg": 0,
+     "mates": "runtime light"
+    }
+   ],
+   "collision_boxes": [
+    {
+     "name": "tray",
+     "min": [
+      -2,
+      -1.1,
+      -0.4
+     ],
+     "max": [
+      2,
+      -0.56,
+      0.4
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "lod": 0,
+     "file": "glb/arch6-overhead.glb",
+     "bytes": 857768,
+     "sha256": "dc7ca1ffcf3887901e238fcf2fb3fdae7a058b8509931bcc804a062a422d16a7",
+     "triangles": 4950,
+     "primitives": 9,
+     "bounds_min": [
+      -2.0002,
+      -1.099,
+      -0.395
+     ],
+     "bounds_max": [
+      2.0001,
+      0.063,
+      0.395
+     ],
+     "textures": [
+      {
+       "name": "paint-c-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 51575
+      },
+      {
+       "name": "paint-r-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 119141
+      },
+      {
+       "name": "paint-n-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 157468
+      },
+      {
+       "name": "shade-overhead-1024",
+       "size": [
+        1024,
+        1024
+       ],
+       "bytes": 262667
+      }
+     ],
+     "extensions": [
+      "KHR_materials_emissive_strength"
+     ]
+    },
+    {
+     "lod": 1,
+     "file": "glb/arch6-overhead-lod1.glb",
+     "bytes": 175168,
+     "sha256": "369b7a39cae872a2483a691e0ab31f867f82c0436f90b74b6a07126947be1201",
+     "triangles": 864,
+     "primitives": 8,
+     "bounds_min": [
+      -2.0002,
+      -1.099,
+      -0.395
+     ],
+     "bounds_max": [
+      2.0001,
+      0.063,
+      0.395
+     ],
+     "textures": [
+      {
+       "name": "paint-c-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 8412
+      },
+      {
+       "name": "paint-r-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 19492
+      },
+      {
+       "name": "paint-n-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 11623
+      },
+      {
+       "name": "shade-overhead-512",
+       "size": [
+        512,
+        512
+       ],
+       "bytes": 67215
+      }
+     ],
+     "extensions": [
+      "KHR_materials_emissive_strength"
+     ]
+    },
+    {
+     "lod": 2,
+     "file": "glb/arch6-overhead-lod2.glb",
+     "bytes": 18332,
+     "sha256": "b88d51b7d2da71e3e9b791c4fcdc76ecee5a7bc16af3397d892a31af991bd746",
+     "triangles": 180,
+     "primitives": 6,
+     "bounds_min": [
+      -2,
+      -1.099,
+      -0.395
+     ],
+     "bounds_max": [
+      2,
+      0.063,
+      0.395
+     ],
+     "textures": [],
+     "extensions": [
+      "KHR_materials_emissive_strength"
+     ]
+    }
+   ]
+  }
+ ],
+ "private_sources": {
+  "note": "Kept on this PC, not in the public repository.",
+  "sha256": {
+   "arch6-column.blend": "67aadfce79fa7b2d22a8989cd7117e622c6c3b95d9334d51338f1507a7b13a3c",
+   "arch6-door.blend": "494dbb4d37429ccf6314d724bc1377093d0fa6250067f214ec44fb92f1145bf6",
+   "arch6-foundation.blend": "69401a5066b2882fc0b7ff47701694e3f933e58482871c68f7b2d708644f7213",
+   "arch6-overhead.blend": "11dcd026832cdbbe3f4275b6cc6ef09b76d6b012aaaadd66ae15852db2f1e68b",
+   "arch6-roof.blend": "4e31013f0c981ff78d0f4ec25ab60b695e5161cc2de2adf9ffa01b0fd0f2160c",
+   "arch6-wall.blend": "832c253d4fa26bb2d061683f3c81a85be1c3be8fe85b119718a1bdcf8c0710e3",
+   "arch6-window.blend": "58725bbadc3e6926df593bcc47ce845531a3d82e2e370ea7889730f4d31cba77"
+  }
+ }
+}

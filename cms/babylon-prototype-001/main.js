@@ -1,3 +1,4 @@
+import {roomTone} from '../cast/s22-mix.js'
 import {record,brief} from './campaign.mjs'
 import {district} from './district.js'
 import {encounter} from './security.js'
@@ -203,6 +204,37 @@ async function boot(){
  let site
  const security=campaign&&!expansion&&new URLSearchParams(location.search).get('mission')==='security'
  const start=expansion?new V(58,.96,-4):new V(0,.96,-15),body=new B.PhysicsCharacterController(start.clone(),{capsuleHeight:1.8,capsuleRadius:.32},scene);
+
+ let audioRoom=null,context=null,enabled=false,previous=null,travel=0,bedAt=0
+ if(!security){
+   const toggle=document.createElement('button')
+   toggle.id='foley';toggle.textContent='Audio';toggle.title='Ambient sound and footsteps'
+   toggle.setAttribute('aria-pressed','false')
+   $('view').before(toggle)
+   toggle.onclick=()=>{
+     try{
+       context??=new AudioContext()
+       audioRoom??=roomTone(context,context.destination,'../cast/',campaign)
+       enabled=!enabled
+       if(enabled)context.resume().catch(()=>{})
+       audioRoom.gate(enabled)
+       toggle.setAttribute('aria-pressed',String(enabled))
+       toggle.textContent=enabled?'Mute':'Audio'
+     }catch{toggle.textContent='N/A';toggle.disabled=true}
+   }
+   document.addEventListener('click',e=>{if(e.target!==toggle&&e.target.closest?.('button'))audioRoom?.play('click',.065)})
+ }
+ function listen(p){
+   if(!enabled||document.hidden)return
+   const inside=stage>=4&&Math.abs(p.x)<15&&p.z>-5&&p.z<23
+   if(performance.now()>bedAt){bedAt=performance.now()+120;audioRoom.mix(inside?1:0)}
+   if(previous){
+     const d=Math.hypot(p.x-previous.x,p.z-previous.z)
+     if(d>.001&&d<1)travel+=d
+     if(travel>1.65){travel=0;audioRoom.play(inside?'heavy':'road',.14)}
+   }
+   previous={x:p.x,z:p.z}
+ }
  let stage=15,update=()=>{}
  if(campaign&&!expansion&&!security){
  const panel=$('job');panel.hidden=false;document.querySelector('aside').hidden=true;
@@ -272,7 +304,7 @@ async function boot(){
   $('back').hidden=!pending&&(!near||![1,3,5,6,7,8,9,10,11].includes(stage));$('back').textContent=pending?'Cancel':'Undo'
  }
  function advance(to){
-  try{[ctrl,raw]=commit(localStorage,raw,stage,to);stage=to;started=performance.now();lastStep=to;pending=false;sync();draw()}
+  try{[ctrl,raw]=commit(localStorage,raw,stage,to);const cue=to>stage&&({2:'drop',5:'latch',6:'gpu',8:'tray',9:'latch',10:'power',12:'fan'})[to];stage=to;if(cue)audioRoom?.play(cue,.15);started=performance.now();lastStep=to;pending=false;sync();draw()}
   catch{panel.textContent='Save unavailable or changed. Reload to continue.';allowed=false}
  }
  function atBay(){const p=body.getPosition();return stage<4||p.z>13.3&&p.z<16.95&&Math.abs(p.x)<1.4}
@@ -336,7 +368,7 @@ async function boot(){
   if(document.querySelector('dialog[open]')||site&&!site.walking)v.x=v.z=0;body.setVelocity(v);body.integrate(dt,sup,gravity);
  });
  scene.onBeforeRenderObservable.add(()=>{
-  update();const p=body.getPosition();
+  update();const p=body.getPosition();listen(p);
   actor.position.set(p.x,p.y-.925,p.z);drive(p);contact.position.set(p.x,p.z< -7.5?.004:p.z< -5.4?.15*(1+Math.floor((p.z+7.5)/.42))+.009:.758,p.z);contact.isVisible=third&&Math.abs(actor.position.y-contact.position.y)<.09;
   const eye=new V(p.x,p.y+.69,p.z),dir=new V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
   cam.position.copyFrom(eye);

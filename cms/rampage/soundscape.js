@@ -1,6 +1,7 @@
+import {roomTone} from './cast/s22-mix.js'
 // Everything you hear in Total Demolition that is not a single hit: the mixing desk, the recorded shots and blasts,
 // and the air of the place. Server halls hum and chatter, coolers and generators run, wind, birds, the city, drones,
-// fires and your own boots. The recordings are CC0 (see FOLEY.json and WEAPON-ASSETS.md); every other sound is made here, live.
+// fires and your own boots. See FOLEY.json, WEAPON-ASSETS.md and the S22 Foley inventory.
 // Nothing in this file can stop the game: without audio, or without a recording, the older synthesised sound plays.
 const R=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const SCALE=[0,3,5,7,10,12,15,17,19,22,24]; // minor pentatonic, so any two beeps get along
@@ -16,6 +17,8 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
   const send=gain(.2,limit),tail=ac.createConvolver();{const n=ac.sampleRate*(touch?.9:1.6)|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const t=i/ac.sampleRate,k=.55*Math.exp(-t*5.2)*(t>.012?1:0)+[.085,.17,.29].reduce((a,e,j)=>a+(t>e+c*.011&&t<e+c*.011+.03?.9/(j+1):0),0);lp+=((Math.random()*2-1)-lp)*Math.max(.06,.5*Math.exp(-t*3));d[i]=lp*k}}tail.buffer=b}
   tail.connect(send);
   const echo=ac.createDelay(1);echo.delayTime.value=.23;const eb=gain(.34,echo),el=ac.createBiquadFilter();el.type="lowpass";el.frequency.value=2600;echo.connect(el);el.connect(eb);const wet=gain(.4,duck);el.connect(wet); // a little digital echo for the machines
+  const bed=roomTone(ac,duck,'./cast/')
+  document.addEventListener('click',e=>{if(e.target.closest?.('button'))bed.play('click',.07)})
   const me={x:0,z:0,yaw:0};
   function where(x,z){const dx=x-me.x,dz=z-me.z,d=Math.hypot(dx,dz),r=dx*Math.cos(me.yaw)-dz*Math.sin(me.yaw);return{d,pan:d<1?0:clamp(r/d*.85,-.9,.9)}}
   function strip(to,pan=0,lp=0){const p=ac.createStereoPanner();p.pan.value=pan;p.connect(to);if(!lp)return p;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=lp;f.connect(p);return f}
@@ -27,7 +30,7 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
   // Contact feedback is local to the effects bus. Never queue missed cues.
   const contacts=new Set(),due=new Map();
   let quiet=false,muted=false;
-  function silence(){for(const s of contacts)s.stop();contacts.clear()}
+  function silence(){bed.gate(false);for(const s of contacts)s.stop();contacts.clear()}
   function feedback(k,x,z){
     if(quiet||muted||document.hidden||ac.state!=="running")return;
     const group=k==="hurt"?"body":k==="clang"||k==="ping"?"steel":"stone";
@@ -35,6 +38,7 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
     if(time<(due.get(group)||0)||contacts.size>=4)return;
     due.set(group,time+(group==="body"?.24:group==="steel"?.14:.115));
     const v=({hurt:.44,clang:.24,ping:.12,bonk:.21,thud:.32,crack:.23,crash:.34})[k]??.18;
+    if(k==='thud'&&where(x,z).d<8&&bed.play('drop',.095))return;
     if(!play(group,v,{x,z,wetness:0,rate:k==="ping"?1.12:k==="thud"?.84:1,contact:true})){
       puff(.095,group==="steel"?1350:520,110,v*.48,{type:"lowpass",to:fx});
     }
@@ -86,7 +90,9 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
   function step(dt,w){
     me.x=w.x;me.z=w.z;me.yaw=w.yaw;acc+=dt;if(acc<.1)return;const d=acc;acc=0;const near=(a)=>{let b=null,m=1e9;for(const s of a){const q=(s.x-w.x)**2+(s.z-w.z)**2;if(q<m){m=q;b=s}}return b};
     calm+=((w.quiet?1:0)-calm)*Math.min(1,d*(w.quiet?.25:3));
-    const h=near(w.halls),hk=hall.follow(h,46,.115);if(h)hall.spin(.35+.65*(h.level??1));
+    const h=near(w.halls)
+    if(!quiet&&!muted){bed.gate(true);bed.mix(h?(21-where(h.x,h.z).d)/10:0)}
+    const hk=hall.follow(h,46,.115);if(h)hall.spin(.35+.65*(h.level??1));
     cooler.follow(near(w.coolers),18,.075);diesel.follow(near(w.diesels),24,.1);const dr=near(w.drones),rk=rotor.follow(dr,34,.13);if(dr&&rk){const s=1+(dr.v||0)*.03+Math.sin(now()*3)*.02;glide(rotor.a.frequency,182*s,.1);glide(rotor.b.frequency,189*s,.1)}
     tracks.follow(near(w.tanks),55,.17);train.follow(w.train,120,.16);
     if((gustT-=d)<0){gustT=R(2,6);gust=R(.25,1)}glide(windG.gain,.03+.05*gust,1.6);glide(windF.frequency,260+330*gust,1.6);glide(leafG.gain,(.004+.012*gust)*w.trees,1.2);glide(cityG.gain,.075,2);
@@ -97,7 +103,7 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
     if(w.fault&&(alarmT-=d)<0){alarmT=1.15;const p=where(w.fault.x,w.fault.z),v=.075*clamp(1-p.d/45,0,1);if(v>.004){blip(987,.12,v,{type:"square",pan:p.pan,echoes:.3});blip(784,.16,v,{type:"square",at:.15,pan:p.pan,echoes:.3})}}
   }
   const deck={road:[190,90,.17],grass:[950,300,.1],rubble:[1700,420,.17]};
-  function boot(on,run){const[a,b,v]=deck[on]||deck.road;puff(.075,a*R(.9,1.15),b,v*(run?1.25:.8),{type:on==="road"?"lowpass":"bandpass",q:.8,to:fx,pan:R(-.12,.12)});puff(.028,R(2200,3600),900,.018,{q:1.5,to:fx})}
+  function boot(on,run){if(on==='road'&&bed.play(run?'heavy':'road',.13))return;const[a,b,v]=deck[on]||deck.road;puff(.075,a*R(.9,1.15),b,v*(run?1.25:.8),{type:on==="road"?"lowpass":"bandpass",q:.8,to:fx,pan:R(-.12,.12)});puff(.028,R(2200,3600),900,.018,{q:1.5,to:fx})}
   // The site speaking to you, not to itself
   const cue={tool:()=>{blip(1174,.045,.05,{type:"triangle",to:fx});blip(1568,.05,.045,{type:"triangle",to:fx,at:.05})},build:()=>{puff(.35,300,90,.35,{type:"lowpass",to:fx});[0,2,3,5].forEach((n,i)=>blip(note(n,523),.1,.05,{type:"triangle",at:.18+i*.07,echoes:.5,to:fx}))},fixed:()=>[3,5,8].forEach((n,i)=>blip(note(n,523),.12,.055,{type:"triangle",at:i*.08,echoes:.5,to:fx})),contract:()=>[0,2,3,5,3,5,8].forEach((n,i)=>blip(note(n,523),i===6?.5:.1,.07,{type:"triangle",at:i*.1,echoes:.6,to:fx})),pickup:()=>{blip(1318,.05,.04,{type:"triangle",to:fx});blip(1760,.07,.035,{type:"triangle",to:fx,at:.045})},land:()=>puff(.09,700,180,.12,{type:"lowpass",to:fx}),loot:()=>[0,3,5].forEach((n,i)=>blip(note(n,784),.09,.05,{type:"triangle",at:i*.055,echoes:.35,to:fx})),epic:()=>[0,3,5,8].forEach((n,i)=>blip(note(n,523),.22,.06,{type:"triangle",at:i*.07,echoes:.7,to:fx})),legend:()=>{[0,2,3,5,7,8].forEach((n,i)=>blip(note(n,523),i>4?.7:.16,.07,{type:"triangle",at:i*.075,echoes:.8,to:fx}));blip(130,.9,.12,{type:"sine",to:fx})},level:()=>{[0,3,5,8,5,8].forEach((n,i)=>blip(note(n,392),i===5?.9:.14,.08,{type:"triangle",at:i*.09,echoes:.8,to:fx}));blip(98,.8,.14,{type:"sine",to:fx})},equip:()=>{puff(.06,1800,500,.16,{type:"bandpass",to:fx});blip(660,.05,.04,{type:"triangle",to:fx,at:.05})},learn:()=>[0,5].forEach((n,i)=>blip(note(n,659),.14,.055,{type:"triangle",at:i*.07,echoes:.5,to:fx})),denied:()=>{blip(220,.1,.06,{type:"square",to:fx});blip(174,.16,.06,{type:"square",to:fx,at:.11})}};
   function loud(k=1){const n=now();duck.gain.cancelScheduledValues(n);duck.gain.setTargetAtTime(clamp(1-.75*k,.15,1),n,.015);duck.gain.setTargetAtTime(1,n+.12+.35*k,.5+.5*k)}

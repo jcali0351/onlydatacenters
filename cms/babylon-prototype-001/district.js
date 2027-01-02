@@ -1,5 +1,5 @@
 import {clock as makeRushClock} from '../cast/rush-024.js'
-import {createWardrobe,dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
+import {people,createWardrobe,dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
 import {supplier} from './supplier.js'
 import {brief,record} from './campaign.mjs'
 import {key} from './route.js'
@@ -9,6 +9,56 @@ const V=B.Vector3,M=B.Matrix,C=B.Color3.FromHexString,pi=Math.PI
 const matrix=(x,y,z,w,h,d,a=0)=>M.Compose(new V(w,h,d),B.Quaternion.RotationYawPitchRoll(a,0,0),new V(x,y,z))
 export function district(scene,mat,addBox,load,travel,stop){
  const directory=dossiers(stop),identity=M.Identity(),blocks=[]
+ // Public walking routes only. Costume files supply mesh and rig, never actor logic.
+ const locals=[
+  ['remy','chef',20.96,-29.78,1.48,0,'The pear tart just came out. Give it a minute.',
+   ['Remy Bell','Chef',41,'Wayfarer Café','Pastry chef','Remy learned to bake on the night shift and keeps the reading room open late for second-shift regulars.','Wants later buses and a say for staff in automated scheduling.','Baking','☕']],
+  ['jo','nurse',23.04,-29.78,1.34,2.9,'I get two chapters in before my shift.',
+   ['Jo Lane','Nurse',32,'Valley Clinic','Clinic nurse','Jo trades detective novels with the morning crew and saves the last chapter for the walk home.','Supports a public library levy and privacy rules for health software.','Patient care','✚']],
+  ['ben','mail',-24.7,-24.28,1.52,1.7,'The market gets two deliveries on Fridays.',
+   ['Ben Reed','Courier',37,'Town post','Postal carrier','Ben grew up sorting parcels in the family shop. He knows every porch on Market Street.','Wants covered bus stops and better access for residents who order offline.','Local routes','✉']],
+  ['lee','ranger',-20.4,-24.28,1.47,4.1,'Look for the new map by the trailhead.',
+   ['Lee Moss','Ranger',48,'Valley Parks','Park ranger','Lee sketches birds on lunch breaks and leads weekend walks for first-time hikers.','Favors public trails and independent monitoring of water use.','Conservation','♣']]
+ ].map(([id,asset,x,z,span,time,line,profile])=>{
+  people[id]=profile
+  return {id,asset,x,z,span,time,line,inside:x>0}
+ })
+ async function welcome(a){
+  a.requested=true
+  try{
+   const {root,g}=await load('foe-'+a.asset)
+   root.setEnabled(false)
+   for(const clip of g.animationGroups)clip.stop()
+   const walk=g.animationGroups.find(c=>c.name==='Walking')
+   if(!walk){root.dispose();return}
+   root.rotationQuaternion=null
+   root.name=a.id
+   walk.start(true,.8)
+   Object.assign(a,{root,walk})
+   ready.add(a.id)
+  }catch{console.warn('Resident unavailable',a.id)}
+ }
+ function stroll(a,dt){
+  const near=Math.hypot(here.x-a.x,here.z-a.z)<(touch?15:19)
+  if(!a.root){
+   if(near&&!a.requested)welcome(a)
+   return
+  }
+  const visible=a.root.isEnabled()
+  if(visible!==near){
+   a.root.setEnabled(near)
+   if(near)a.walk.restart();else a.walk.pause()
+  }
+  if(!near)return
+  // Keep a clear central aisle. Slow the clip with travel at each turn.
+  a.time=(a.time+dt)%7.2
+  const t=a.time%3.6,sign=a.time<3.6?1:-1
+  const turn=Math.min(1,Math.max(0,(t-2.74)/.86))
+  const distance=sign*a.span*(2*Math.min(1,t/2.95)-1)
+  a.root.position.set(a.x+(a.inside?0:distance),a.inside?.035:.01,a.z+(a.inside?distance:0))
+  a.root.rotation.y=(a.inside?pi:-pi/2)+(sign<0?pi:0)+pi*turn*turn*(3-2*turn)
+  a.walk.speedRatio=dt?(t<2.95?2*a.span/4.13:.27):0
+ }
  function showPeople(group){
   directory.begin()
   if(!document.querySelector('dialog[open]:not(#cvSheet)')){
@@ -23,6 +73,7 @@ export function district(scene,mat,addBox,load,travel,stop){
     list.push({x,z,d,k,state,v})
    }
    group?.forEach((a,i)=>add(a?.root,['victor','companion-tang','companion-evening'][i],i?'On site':document.getElementById('meet').hidden?'Move closer to trade':'Trade available · J'))
+   for(const a of locals)add(a.root,a.id,'Walking · Community')
    for(const a of team)add(a.root,a.key,a.moving?'Walking · Inquiry':'Available · Inquiry')
    for(const a of residents.concat(walkers))add(a.root,a.root.name.replace(/^town-/,''),a.walking||a.side?'Walking':'Present')
    list.sort((a,b)=>(b.k==='victor')-(a.k==='victor')||a.d-b.d)
@@ -39,7 +90,7 @@ export function district(scene,mat,addBox,load,travel,stop){
      return true
     })
     if(!obscured)
-     directory.tag(k,v.x,v.y-12,state)
+     directory.tag(k,touch&&v.x>0&&v.x<innerWidth&&locals.some(a=>a.id===k)?Math.min(innerWidth-68,Math.max(68,v.x)):v.x,v.y-12,state)
    }
   }
   directory.end()
@@ -335,6 +386,8 @@ export function district(scene,mat,addBox,load,travel,stop){
  let cell='',loading=false
  scene.onBeforeRenderObservable.add(()=>{
   const s=performance.now()/1000
+  const dt=document.querySelector('dialog[open]')?0:Math.min(.08,scene.getEngine().getDeltaTime()/1000)
+  for(const a of locals)stroll(a,dt)
   for(const a of team){
    const near=Math.hypot(here.x-a.x,here.z-a.z)<11.5
    if(near&&!a.requested)loadAgent(a)
@@ -459,6 +512,13 @@ export function district(scene,mat,addBox,load,travel,stop){
   if(path&&(near||p.z< -8||Math.abs(p.x)>16))document.getElementById('hint').textContent=path.title
   const speaker=residents.find(a=>Math.hypot(a.root.position.x-p.x,a.root.position.z-p.z)<3)
   if(speaker)document.getElementById('hint').textContent=speaker.name+' · '+speaker.line
+  let contact,range=2.65
+  for(const a of locals){
+   if(!a.root?.isEnabled()||a.inside&&p.z>=-25.25)continue
+   const d=Math.hypot(a.root.position.x-p.x,a.root.position.z-p.z)
+   if(d<range){range=d;contact=a}
+  }
+  if(contact)document.getElementById('hint').textContent=people[contact.id][0]+' · '+contact.line
   draw()
  }
  districtFrame.rate=rate

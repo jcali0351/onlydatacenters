@@ -151,7 +151,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   $('phase').textContent='05B   /   A    ·    EIA 42U    /    '+n+' of 4'
   $('desc').textContent=n===4?'Hardware installed':n===3&&!state.paid?'Regional contract · cycle 2':parts[n][0]
   $('sim').textContent=confirm!==null?'Confirm this transaction':n===4?detail?'Tray view · Switch hidden':'U25–28 · Compute   /   U37 · Switch':n===3&&!state.paid?'Earn $6,500 and 600 cr once':n===3?'Stockroom → U37':'Stockroom → U25–28'
-  buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':n<4?'Install · '+parts[n][1]+' cr':''
+  buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':n<4&&(state.supply&(1<<n))?'Install · prepaid':n<4?'Install · '+parts[n][1]+' cr':''
   remove.textContent=confirm!==null?'Cancel':'Undo part';remove.hidden=!n&&confirm===null
   angle.textContent=detail?'Front':'Open tray'
  }

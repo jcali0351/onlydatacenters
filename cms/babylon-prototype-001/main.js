@@ -288,7 +288,7 @@ async function boot(){
  }
  const city=campaign?null:district(scene,mat,addBox,load,(x,z,r)=>{stop();body.setPosition(new V(x,.97,z));body.setVelocity(V.Zero());yaw=r;pitch=-.085})
  onblur=stop;onresize=()=>engine.resize();
- onkeydown=e=>{if(security)return;keys.add(e.code);if(e.code==='KeyV'&&!e.repeat)view()};
+ onkeydown=e=>{if(security||document.querySelector('dialog[open]'))return;keys.add(e.code);if(e.code==='KeyV'&&!e.repeat)view()};
  onkeyup=e=>keys.delete(e.code);
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e};
  canvas.onpointermove=e=>{if(drag?.pointerId!==e.pointerId)return;yaw+=(e.clientX-drag.clientX)*.005;pitch=Math.max(-1,Math.min(.85,pitch-(e.clientY-drag.clientY)*.005));drag=e};
@@ -305,7 +305,7 @@ async function boot(){
   if(sup.supportedState===B.CharacterSupportedState.SUPPORTED)v.y=-(v.x*sup.averageSurfaceNormal.x+v.z*sup.averageSurfaceNormal.z)/Math.max(.55,sup.averageSurfaceNormal.y);
   else v.y=body.getVelocity().y-9.81*dt;
   if(stage<4&&v.z>0)v.z=Math.min(v.z,Math.max(0,(-8.75-body.getPosition().z)/dt));
-  if(document.getElementById('valley')?.open||site&&!site.walking)v.x=v.z=0;body.setVelocity(v);body.integrate(dt,sup,gravity);
+  if(document.querySelector('dialog[open]')||site&&!site.walking)v.x=v.z=0;body.setVelocity(v);body.integrate(dt,sup,gravity);
  });
  scene.onBeforeRenderObservable.add(()=>{
   update();const p=body.getPosition();

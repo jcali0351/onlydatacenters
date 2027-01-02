@@ -26,7 +26,8 @@ export function record(storage,raw,event){
  if(story===next)return raw
  const data=JSON.parse(raw)
  if(next===3&&!data.hardware?.[1])throw Error('Missing cycle')
- const out=JSON.stringify({...data,story:next})
+ const {supply,...build}=data
+ const out=JSON.stringify({...build,story:next,supply})
  brief(out)
  storage.setItem(key,out)
  return out

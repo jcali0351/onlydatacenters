@@ -26,7 +26,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -37,17 +37,19 @@ export function lot(raw){
   if(!c.collectRevenueTick({tickId:'05B-cycle-2'}).ok)throw Error('Contract unavailable')
   for(const k of ['siteCash','componentCredits'])funds[k]+=c.getState().wallets[k]-prev[k]
  }
- for(let i=0;i<installed;i++)funds.componentCredits-=parts[i][1]
+ const supply=a.supply??0
+ if(a.supply!==undefined&&(!Number.isInteger(supply)||supply<1||supply>15||((supply&8)&&!paid)))throw Error('Bad supply')
+ for(let i=0;i<4;i++)if(i<installed||(supply&(1<<i)))funds.componentCredits-=parts[i][1]
  if(a.story===3&&!paid)throw Error('Invalid settlement')
  if(a.story>=2)funds.componentCredits+=900
  if(a.story===3)funds.componentCredits+=1750
  if(funds.componentCredits<0)throw Error('Insufficient credits')
- return {list,funds,installed,paid}
+ return {list,funds,installed,paid,supply}
 }
 export function write(storage,raw,item){
  const {list,installed,paid}=lot(raw);if(installed)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -70,7 +72,17 @@ export function fit(storage,raw,action){
  else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
  const story=JSON.parse(raw).story
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
+}
+
+export function reserve(storage,raw,i){
+ const {installed,supply,paid}=lot(raw)
+ if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
+ const next=JSON.stringify({...JSON.parse(raw),supply:supply|(1<<i)})
+ lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Refresh')
+ storage.setItem(key,next)
+ return next
 }

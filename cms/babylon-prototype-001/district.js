@@ -1,3 +1,4 @@
+import {supplier} from './supplier.js'
 import {brief,record} from './campaign.mjs'
 import {key} from './route.js'
 
@@ -201,7 +202,7 @@ export function district(scene,mat,addBox,load,travel){
    root.rotationQuaternion=null;root.rotation.y=t<18?pi/2:-pi/2
   }
  })
- const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi]]
+ const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Victor',-58,-17,pi]]
  const dock=document.createElement('button'),map=document.createElement('dialog')
  dock.id='townmap';dock.setAttribute('aria-label','Open town map');dock.title='Open town map (M)';dock.innerHTML='<canvas width="244" height="222" aria-hidden="true"></canvas><span>Map · M</span>'
  map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p id="brief"></p><div id="pins"></div><button id="jump">Travel</button>'
@@ -211,6 +212,7 @@ export function district(scene,mat,addBox,load,travel){
  try{raw=localStorage.getItem(key);path=brief(raw);unlocked=path.stage===15}catch{}
  const briefing=map.querySelector('#brief')
  briefing.textContent=path?.title||'Save unavailable · Free walk only'
+ const merchant=supplier(scene,load,()=>raw,v=>{raw=v;path=brief(v)})
  let goal=path?.story===1&&unlocked?6:path?.stage>=12&&!path.story?0:1
  const pins=map.querySelector('#pins'),jump=map.querySelector('#jump')
  stops.forEach(([name],i)=>{
@@ -219,7 +221,7 @@ export function district(scene,mat,addBox,load,travel){
  jump.onclick=()=>{const [,x,z,r]=stops[goal];map.close();travel(x,z,r)}
  map.querySelector('#closeMap').onclick=()=>map.close()
  dock.onclick=()=>{map.showModal();draw()}
- addEventListener('keydown',e=>{if(!e.repeat&&e.code==='KeyM'){if(map.open)map.close();else dock.click()}})
+ addEventListener('keydown',e=>{if(!document.getElementById('supply').open&&!e.repeat&&e.code==='KeyM'){if(map.open)map.close();else dock.click()}})
  let angle=0
  function draw(){
   const [title,x,z]=stops[goal]
@@ -247,7 +249,7 @@ export function district(scene,mat,addBox,load,travel){
   }
  }
  return (p,yaw)=>{
-  here=p.clone();angle=yaw
+  here=p.clone();angle=yaw;merchant(p)
   const sun=Math.min(1,Math.max(0,Math.max(Math.abs(p.x)-14,-p.z-6,p.z-23)/7))
   scene.getLightByName('hemiFill').intensity=.44+sun*.61
   scene.getLightByName('sunLight').intensity=1.35+sun*.69

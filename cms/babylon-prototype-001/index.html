@@ -31,8 +31,13 @@
 #routeText{color:#ffdb9c;font-weight:600;font-size:13px;border-bottom:1px solid #375063;padding-bottom:5px;margin-bottom:6px}
 #job{max-height:calc(100dvh - 165px);overflow:auto}
 #brief{color:#87e5ff;font-size:14px}
+#meet{position:fixed;bottom:25%;left:50%;transform:translateX(-50%);background:#8cefff;color:#052233}
+#supply{position:fixed;inset:auto 3vw 11vh auto;margin:0;max-height:75dvh;max-width:94vw;width:350px;color:#effcff;background:#071b29ed;border:1px solid #4699ab;border-radius:16px;padding:16px}
+#supply::backdrop{background:transparent}#supply h2{margin:6px 0}#supply button{margin:3px;padding:9px}
+#supply button:disabled{opacity:.6}#supply #order{background:#8cefff;color:#082132}
+#supply p{line-height:1.5}#supply #balance{color:#ffdc91}
 </style>
 <canvas tabindex="0" id="world" aria-label="Hall 04 walkthrough"></canvas><header><div><strong>ODC <b>MATRIX</b></strong><small>HALL 04 · PREVIEW</small></div><button id="view">First person</button><button id="reset">Reset</button><a href="https://odcmatrix.com/studio/rampage.html">Exit</a></header>
 <a id="mode" href="?mode=build">Build a hall →</a><section hidden id="job"><div id="routeText"></div><small id="phase"></small><div id="fund"></div><div id="desc" aria-live="polite"></div><div id="sim"></div><button id="act"></button><button id="back"></button><a id="next" hidden href="?mode=build&amp;lot=05B">Build 05B →</a> <a id="secure" hidden href="?mode=build&amp;mission=security">Security drill</a></section><aside><small id="zone">BABYLON.JS / HAVOK</small><h2 id="title">Loading the campus…</h2><div id="hint">Preparing local models</div></aside>
 <footer><div id="stick"><i></i></div><span>WASD &nbsp; Jog　 /　 Shift &nbsp; Walk　 /　 Drag to look　 /　 V &nbsp; Camera</span><div><small id="fps">MEMORY ONLY</small>Engineering walk</div></footer>
-<script type="module" src="./main.js?v=e6b184e97337"></script></html>
+<script type="module" src="./main.js?v=6201c5cda201"></script></html>

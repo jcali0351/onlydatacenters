@@ -2278,11 +2278,12 @@ const characterStatus=(()=>{
       if(!p.pose||(!CALM&&!p.drawn)||p.st==="air"||p.st==="settle")continue;
       add(p,2.09*p.sc,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":p.site?"On site":"Visitor");
     }
-    for(const f of foes)if(f.on&&!f.dead&&f.node.visible&&!f.mount&&f.hp>0&&f.hp0>0){
+    for(const f of foes)if(f.on&&!f.dead&&f.node.visible&&(!f.mount||(!f.mount.dead&&f.mount.ride))&&f.hp>0&&f.hp0>0&&Number.isFinite(f.hp/f.hp0)){
       const hp=Math.min(100,Math.ceil(100*f.hp/f.hp0));
       const height=f.human?(f.crawl?1.05:2.16):FLY.has(f.type)?1.05:
         f.type==="tank"?3.1:f.type==="mite"?.85:f.type==="hound"?1.35:2.45*f.k;
-      add(f,height,"HP "+hp+"%",hp);
+      const role=f.human?"Rival":f.type==="tank"?"Armor":FLY.has(f.type)?"Drone":f.type==="boss"?"Boss":"Bot";
+      add(f,height,role+" "+hp+"%",hp);
     }
     choices.sort((a,b)=>(b.label==="Victor Wang")-(a.label==="Victor Wang")||a.d-b.d);
     let n=0;

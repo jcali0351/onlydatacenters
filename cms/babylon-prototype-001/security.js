@@ -10,7 +10,9 @@ export async function encounter(scene,cam,actor,contact,load,settle){
  $('start').disabled=true;$('call').textContent='Preparing the perimeter…'
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,sound=false
  const audio=['steel','body','stone1','stone2'].map(s=>{const a=new Audio('../cast/foley-'+s+'.mp3');a.preload='none';a.volume=.38;return a})
- function stop(){for(const a of audio)a.pause()}
+ const distant=new Audio('../cast/s29-distant.mp3')
+ distant.preload='none';distant.volume=.17
+ function stop(){for(const a of audio)a.pause();distant.pause()}
  function cue(k){if(sound&&!document.hidden){const a=audio[k];a.currentTime=0;a.play().catch(()=>{$('tip').textContent='Audio unavailable'})}}
  $('quiet').onclick=()=>{sound=!sound;$('quiet').textContent=sound?'Sound on':'Sound off';if(!sound)stop();else cue(0)}
  const color=(hex)=>{const m=new B.StandardMaterial(hex,scene);m.disableLighting=true;m.emissiveColor=B.Color3.FromHexString(hex);return m}
@@ -93,6 +95,9 @@ export async function encounter(scene,cam,actor,contact,load,settle){
    if(u.bot){
     const p=u.anchor.position;Object.assign(pool[wave],{x:p.x,y:p.y,z:p.z,time:0})
     lights.position.copyFrom(p);lights.position.y+=1.4;flash=.6;cue(3)
+    if(sound&&!document.hidden&&distant.paused){
+     distant.currentTime=0;distant.play().catch(()=>{})
+    }
    }
    if(!a.some(v=>v.hp)){phase='break';delay=2.5}
   }

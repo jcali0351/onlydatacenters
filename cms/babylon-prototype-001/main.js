@@ -214,7 +214,7 @@ async function boot(){
    toggle.onclick=()=>{
      try{
        context??=new AudioContext()
-       audioRoom??=roomTone(context,context.destination,'../cast/',campaign)
+       audioRoom??=roomTone(context,context.destination,'../cast/',campaign,expansion)
        enabled=!enabled
        if(enabled)context.resume().catch(()=>{})
        audioRoom.gate(enabled)
@@ -226,11 +226,11 @@ async function boot(){
  }
  function listen(p){
    if(!enabled||document.hidden)return
-   const inside=stage>=4&&Math.abs(p.x)<15&&p.z>-5&&p.z<23
-   if(performance.now()>bedAt){bedAt=performance.now()+120;audioRoom.mix(inside?1:0)}
+   const inside=expansion?site?.surface(p):stage>=4&&Math.abs(p.x)<15&&p.z>-5&&p.z<23
+   if(performance.now()>bedAt){bedAt=performance.now()+120;audioRoom.mix(inside?1:0);if(expansion)audioRoom.cooling(inside&&site?.cooling)}
    if(previous){
      const d=Math.hypot(p.x-previous.x,p.z-previous.z)
-     if(d>.001&&d<1)travel+=d
+     if(expansion&&(!site?.walking||d>=1))travel=0;else if(d>.001&&d<1)travel+=d
      if(travel>1.65){travel=0;audioRoom.play(inside?'heavy':'road',.14)}
    }
    previous={x:p.x,z:p.z}
@@ -343,7 +343,7 @@ async function boot(){
  if(expansion){
   try{
   const models=await Promise.all(['kit2-gpu-fhfl','kit2-dimm-ddr5','hall-switch'].map(n=>load(n).catch(()=>null)))
-  site=buildLot({hardware:models.map(m=>m?.root),cdu:cdu.root,scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
+  site=buildLot({cue:k=>audioRoom?.play(k,k==='ding'?.085:.13),hardware:models.map(m=>m?.root),cdu:cdu.root,scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
   catch(e){console.error(e);$('job').textContent='Complete 04A first. If your save is unavailable, reload.';return}
  }
  const city=campaign?null:district(scene,mat,addBox,load,(x,z,r)=>{stop();body.setPosition(new V(x,.97,z));body.setVelocity(V.Zero());yaw=r;pitch=-.085},stop)

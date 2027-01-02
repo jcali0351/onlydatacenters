@@ -3,7 +3,7 @@ import * as B from '@babylonjs/core'
 import {linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
-export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
+export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
  const panel=$('job');panel.hidden=false;document.querySelector('aside').hidden=true
  $('mode').href='?mode=build';$('mode').textContent='Hall 04'
  document.querySelector('header small').textContent='05B · ASSEMBLY'
@@ -332,6 +332,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   if(!overview||!ready()||!fitted(0)||!fitted(1))return
   try{
    state=linkRacks(localStorage,raw,!state.linked);raw=state.raw
+   if(state.linked)cue('ding')
    cable?.dispose();cable=null;drawCable();draw()
    toggle.disabled=true;setTimeout(()=>{toggle.disabled=false},500)
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
@@ -343,7 +344,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  }
  service.onclick=()=>focus?leave():select(0)
  second.onclick=()=>select(1)
- angle.onclick=()=>{detail=!detail;draw()}
+ angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
  function transact(op){
   if(!focus||!ready())return
@@ -418,7 +419,12 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  panel.onkeydown=e=>{if(e.repeat)e.preventDefault();if(e.key==='Escape'){pending=null;leave()}}
  window.addEventListener('keydown',e=>{if(focus&&e.key==='Escape'){leave();e.preventDefault()}})
  sync();draw()
- return {get walking(){return walk&&!focus},tick(third){
+ return {get walking(){return walk&&!focus},
+  get cooling(){return walk&&!!(state.grid&2)},
+  surface(p){
+   if(!walk||p.x<=56||p.x>=64||p.z<=0||p.z>=8)return false
+   return state.list.some(([id],i)=>id==='floor_panel'&&plan[i].x===Math.floor((p.x-56)/4)&&plan[i].z===Math.floor(p.z/4))
+  },tick(third){
   if(performance.now()-lastFlash>270&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    lastFlash=performance.now();leds.forEach((m,i)=>m.isVisible=(Math.floor(lastFlash/270)+i*3)%7!==0)
   }

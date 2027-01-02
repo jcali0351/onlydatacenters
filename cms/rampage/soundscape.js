@@ -25,7 +25,9 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
 
   // ------------------------------------------------------------ recordings
   const clips={};let asked=false,loaded=0;
-  function load(){if(asked||!fetchFile)return;asked=true;for(const k in recordings)for(const f of recordings[k])fetchFile(f).then(b=>ac.decodeAudioData(b)).then(b=>{(clips[k]??=[]).push(b);loaded++}).catch(()=>{})}
+  function load(){if(asked||!fetchFile)return;asked=true;
+    fetchFile('s29-hinge.mp3').then(b=>ac.decodeAudioData(b)).then(buf=>{clips.hinge=[buf]}).catch(()=>{})
+    for(const k in recordings)for(const f of recordings[k])fetchFile(f).then(b=>ac.decodeAudioData(b)).then(b=>{(clips[k]??=[]).push(b);loaded++}).catch(()=>{})}
   const last={};
   // Contact feedback is local to the effects bus. Never queue missed cues.
   const contacts=new Set(),due=new Map();
@@ -107,6 +109,13 @@ export function createSoundscape({ac,noise,touch=false,recordings={},fetchFile})
   // The site speaking to you, not to itself
   const cue={tool:()=>{blip(1174,.045,.05,{type:"triangle",to:fx});blip(1568,.05,.045,{type:"triangle",to:fx,at:.05})},build:()=>{puff(.35,300,90,.35,{type:"lowpass",to:fx});[0,2,3,5].forEach((n,i)=>blip(note(n,523),.1,.05,{type:"triangle",at:.18+i*.07,echoes:.5,to:fx}))},fixed:()=>[3,5,8].forEach((n,i)=>blip(note(n,523),.12,.055,{type:"triangle",at:i*.08,echoes:.5,to:fx})),contract:()=>[0,2,3,5,3,5,8].forEach((n,i)=>blip(note(n,523),i===6?.5:.1,.07,{type:"triangle",at:i*.1,echoes:.6,to:fx})),pickup:()=>{blip(1318,.05,.04,{type:"triangle",to:fx});blip(1760,.07,.035,{type:"triangle",to:fx,at:.045})},land:()=>puff(.09,700,180,.12,{type:"lowpass",to:fx}),loot:()=>[0,3,5].forEach((n,i)=>blip(note(n,784),.09,.05,{type:"triangle",at:i*.055,echoes:.35,to:fx})),epic:()=>[0,3,5,8].forEach((n,i)=>blip(note(n,523),.22,.06,{type:"triangle",at:i*.07,echoes:.7,to:fx})),legend:()=>{[0,2,3,5,7,8].forEach((n,i)=>blip(note(n,523),i>4?.7:.16,.07,{type:"triangle",at:i*.075,echoes:.8,to:fx}));blip(130,.9,.12,{type:"sine",to:fx})},level:()=>{[0,3,5,8,5,8].forEach((n,i)=>blip(note(n,392),i===5?.9:.14,.08,{type:"triangle",at:i*.09,echoes:.8,to:fx}));blip(98,.8,.14,{type:"sine",to:fx})},equip:()=>{puff(.06,1800,500,.16,{type:"bandpass",to:fx});blip(660,.05,.04,{type:"triangle",to:fx,at:.05})},learn:()=>[0,5].forEach((n,i)=>blip(note(n,659),.14,.055,{type:"triangle",at:i*.07,echoes:.5,to:fx})),denied:()=>{blip(220,.1,.06,{type:"square",to:fx});blip(174,.16,.06,{type:"square",to:fx,at:.11})}};
   function loud(k=1){const n=now();duck.gain.cancelScheduledValues(n);duck.gain.setTargetAtTime(clamp(1-.75*k,.15,1),n,.015);duck.gain.setTargetAtTime(1,n+.12+.35*k,.5+.5*k)}
-  return{fx,air,tail,load,play,feedback,step,boot,cue:k=>cue[k]?.(),loud,talk,bird,horn,has:k=>!!clips[k]?.length,get loaded(){return loaded},
+  return{fx,air,tail,load,play,feedback,step,boot,
+    hinge(x,z){
+      if(quiet||muted||document.hidden||ac.state!=='running'||contacts.size>=4||now()<(due.get('hinge')||0))return
+      const d=where(x,z).d
+      if(d>=13)return
+      due.set('hinge',now()+.55)
+      play('hinge',.22*(1-d/13),{x,z,contact:true,wetness:0})
+    },cue:k=>cue[k]?.(),loud,talk,bird,horn,has:k=>!!clips[k]?.length,get loaded(){return loaded},
     volume(v){muted=v<=0;if(muted)silence();glide(master.gain,.9*v,.05)},hush(q){quiet=q;if(q)silence();glide(air.gain,q?0:1.4,q?.08:.4)}};
 }

@@ -639,7 +639,7 @@ const spawnBit=(c,x,y,z,sx,sy,sz,vx,vy,vz)=>rubble.piece(c,x,y,z,sx,sy,Math.max(
 let staticDirty=false;const falls=[];
 // A door or window that loses its wall goes with it, in one piece, while you are near enough to see.
 const fittings={};
-const doors=createDoors({THREE,scene,C,S,marks,place:i=>{place(i);staticDirty=true},hide:i=>{statics.setMatrixAt(i,ZERO);staticDirty=true},fittings,touch:TOUCH,sound:(k,x,z)=>sound(k==="slide"?"slide":"creak",x,z),LANDMARKS});
+const doors=createDoors({THREE,scene,C,S,marks,place:i=>{place(i);staticDirty=true},hide:i=>{statics.setMatrixAt(i,ZERO);staticDirty=true},fittings,touch:TOUCH,sound:(k,x,z)=>k==='hinge'?(run&&opt.sound&&mix?.hinge(x,z)):sound(k==="slide"?"slide":"creak",x,z),LANDMARKS});
 function flingPart(c,vx,vy,vz){const q=c.fling,f=fittings[q.kind];if(!f||Math.hypot(c.x-cam.position.x,c.z-cam.position.z)>(TOUCH?22:55)||q.kind==="window"&&Math.random()>.5)return;const m=new THREE.Mesh(f.g,f.loose);m.scale.set(q.w,q.h,q.t);m.castShadow=!TOUCH;m.position.set(q.x+Math.sin(q.a)*.3,q.y,q.z+Math.cos(q.a)*.3);m.rotation.y=q.a;scene.add(m);const s=Math.min(1,9/(Math.hypot(vx,vz)||1));gibs.push({g:m,hard:true,v:V(vx*s+Math.sin(q.a)*R(1,3),Math.min(7,Math.abs(vy)*.6+R(1.5,4)),vz*s+Math.cos(q.a)*R(1,3)),ax:V(R(-1,1),R(-.3,.3),R(-1,1)).normalize(),w:R(2,7),t:13,low:.1});trimGibs()}
 function breakChunk(i,vx=0,vy=0,vz=0,mine=true){
   const c=C[i];if(!c.alive)return;c.alive=false;statics.setMatrixAt(i,ZERO);staticDirty=true;

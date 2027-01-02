@@ -70,7 +70,10 @@ export function createDoors({THREE,scene,C,S,marks,place,hide,fittings,touch,sou
       if(!want)for(const f of foes)if(f.on&&!f.dead&&!f.fly&&Math.abs(f.x-d.x)<1.9&&Math.abs(f.z-d.z)<1.9){want=true;break}
       const was=d.open;if(want===was>=1&&(want||was<=0))continue;
       if(was<=0&&want){if(!d.leaves.length&&d.at)leaf(d);if(!d.leaves.length)continue;if(d.at)for(const[c,i]of d.at){c.open=true;hide(i)}sound(d.kind,d.x,d.z)}
-      d.open=clamp(was+(want?dt*2.6:-dt*1.8),0,1);if(d.open<=0&&!want)shut(d);else pose(d)}}
+      d.open=clamp(was+(want?dt*2.6:-dt*1.8),0,1);if(d.open<=0&&!want){
+        shut(d)
+        if(was>0&&d.kind!=='slide'&&d.leaves.length)sound('hinge',d.x,d.z)
+      }else pose(d)}}
   // ------------------------------------------------------------ getting through. In the model's own space:
   const local=(m,x,z)=>[(x-m.x)*m.c-(z-m.z)*m.n,(x-m.x)*m.n+(z-m.z)*m.c];
   // 1 inside the room, 2 on the way through an open door or up to one, 0 neither

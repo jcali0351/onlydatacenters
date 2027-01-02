@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -190,21 +190,27 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
  const action=$('act'),back=$('back')
  const [gpu,ram,sw]=hardware
  const service=button('service','Rack A'),buy=button('buy',''),remove=button('remove','Undo part'),angle=button('angle','')
+ const second=button('serviceB','Rack B')
+ let side=0,kits=[]
  let focus=false,confirm=null,detail=true,kit=null,leds=[],lastFlash=0
  const anchors=(src,n)=>{const a=src.getDescendants().find(m=>m.name===n);if(!a)throw Error('Missing '+n);return a.position}
  const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
  const y=.085+u.y,z=-u.z
  const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
  function hardwareSync(){
-  kit?.dispose();kit=null;leds=[]
+  kits.forEach(k=>k.dispose());kits=[];kit=null;leds=[]
   for(const [,m] of supply)if(!m.isDisposed())m.setEnabled(true)
   if(count()!==41||!hardware.every(Boolean))return
-  const a=records[39].root
-  kit=group('A-fit',58,0,6,a.rotation.y*180/Math.PI,false)
-  const n=state.installed
+  for(let i=0;i<2;i++){
+  const a=records[39+i].root
+  const kit=group(i?'B-fit':'A-fit',a.position.x,0,a.position.z,a.rotation.y*180/Math.PI,false)
+  kits.push(kit)
+  kit.parts=[]
+  const n=i?state.bCount:state.installed
   function part(src,x,h,d,scale=[1,1,-1]){
    const node=kit.glb(src,x,h,d,scale)
    node.getChildMeshes().forEach(m=>{if(m.name.includes('part_cover'))m.isVisible=false})
+   kit.parts.push(node)
    return node
   }
   if(n>=1)part(unit,0,y,z)
@@ -215,20 +221,47 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   if(n>=3)for(let k=0;k<16;k++)part(ram,(k-7.5)*.0075,y+.016,z+.3545).rotation.y=Math.PI/2
   if(n>=4)kit.switchNode=part(sw,0,.085+top.y+.022,-top.z+.106,[.232,.185,-.21])
   for(let j=0;j<n*5;j++)leds.push(kit.box(j%3?ice:gold,-.19+.018*j,y+.156,z-.013,.006,.004,.004))
-  for(const [idx,m] of supply)m.setEnabled(n<=idx)
+  }
+  kit=kits[side]
+  for(const [idx,m] of supply)m.setEnabled(state.installed<=idx)
  }
  const supply=[]
+ function fitted(){
+  const nodes=kits[1]?.parts
+  return state.bCount===4&&nodes?.length===26&&new Set(nodes).size===26&&nodes.every(node=>
+   !node.isDisposed()&&node.parent===kits[1].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
+ }
  function serviceUI(){
-  const n=state.installed,active=count()===41&&walk&&near
-  if(!hardware.every(Boolean)){service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
+  const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
+  if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
+  second.hidden=!active||focus
+  second.textContent='Rack B · '+state.bCount+'/4'
+  buy.disabled=false
   service.hidden=!active;service.textContent=focus?'Return':'Rack A'
   buy.hidden=!focus||n===4&&confirm===null;remove.hidden=!focus||!n;angle.hidden=!focus||!n||confirm!==null
   if(!focus){
-   if(state.installed&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+n+'/4 kits   /   Rack B · empty';$('sim').textContent='Enter the hall to inspect or undo parts'}
-   if(count()===41)$('sim').textContent=!walk?'Enter site → walk through the double doors → Rack A':!near?'Walk inside to access Rack A':n?'Rack A → Open tray to inspect the installed parts':'Rack A → Install chassis → Open tray'
+   if((state.installed||state.bCount)&&count()===41){back.hidden=true;$('desc').textContent='Rack A · '+state.installed+'/4   /   Rack B · '+state.bCount+'/4'+(state.checked?' · Fit verified':'');$('sim').textContent='Enter the hall to inspect or undo parts'}
+   if(count()===41)$('sim').textContent=!walk?'Enter site → walk inside → select Rack A or B':!near?'Walk inside to access both racks':'A · component credits / B · site cash. Install chassis → Open tray'
    return
   }
   visit.hidden=true;$('view').hidden=true;$('reset').hidden=true;$('stick').style.visibility='hidden'
+  if(side){
+   const full=n===4,undo=confirm==='undo',quote=sitePrices[n]
+   const amount=v=>'$'+v.toLocaleString('en-US')
+   $('phase').textContent='05B / Rack B · EIA 42U · '+n+'/4'
+   $('desc').textContent=undo?'Return '+parts[n-1][0]:full?(state.checked?'Rack B · Fit verified':'Check all four installed kits'):parts[n][0]
+   angle.textContent=detail?'Front':'Open tray'
+   buy.hidden=state.checked&&confirm===null
+   buy.disabled=confirm===null&&(full?!fitted():state.funds.siteCash<quote)
+   buy.textContent=confirm!==null?'Confirm':full?'Validate fit':'Install · '+amount(quote)
+   remove.hidden=!n&&confirm===null
+   remove.textContent=confirm!==null?'Cancel':'Return part'
+   $('sim').textContent=undo?'Refund '+amount(sitePrices[n-1])+' to site cash. Fit check resets.':
+    full?(!fitted()?'Models unavailable · Reload':detail?'Tray view · Switch hidden':'8 GPUs · 16 DIMMs · 1 switch · No bonus'):
+    buy.disabled?'Insufficient site cash':confirm!==null?'Site cash '+amount(state.funds.siteCash)+' → '+amount(state.funds.siteCash-quote):
+    'Site order · '+amount(quote)+' · Return for full refund'
+   return
+  }
   $('phase').textContent='05B   /   A    ·    EIA 42U    /    '+n+' of 4'
   $('desc').textContent=n===4?'Hardware installed':n===3&&!state.paid?'Regional contract · cycle 2':parts[n][0]
   $('sim').textContent=confirm!==null?'Confirm this transaction':n===4?detail?'Tray view · Switch hidden':'U25–28 · Compute   /   U37 · Switch':n===3&&!state.paid?'Earn $6,500 and 600 cr once':n===3?'Stockroom → U37':'Stockroom → U25–28'
@@ -237,17 +270,23 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   if(n&&!detail&&confirm===null)$('sim').textContent+=' · Open tray for a top view'
   angle.textContent=detail?'Front':'Open tray'
  }
- function leave(){focus=false;confirm=null;draw()}
- service.onclick=()=>{if(focus)return leave();if(!walk||!ready())return;focus=true;detail=false;draw()}
+ function leave(){focus=false;side=0;kit=kits[0];confirm=null;draw()}
+ function select(i){
+  if(!walk||!ready()||!kits[i]||focus)return
+  side=i;kit=kits[i];focus=true;detail=false;draw()
+ }
+ service.onclick=()=>focus?leave():select(0)
+ second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw()}
  function transact(op){
   if(!focus||!ready())return
   if(confirm===null){confirm=op;draw();return}
   if(op==='undo'){confirm=null;draw();return}
-  try{state=fit(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=false;hardwareSync();draw()}
+  if(side&&confirm==='validate'&&!fitted()){confirm=null;draw();return}
+  try{state=(side?fitB:fit)(localStorage,raw,confirm);raw=state.raw;confirm=null;detail=false;hardwareSync();draw()}
   catch{panel.textContent='Progress changed. Reload before continuing.'}
  }
- buy.onclick=()=>transact(state.installed===3&&!state.paid?'cycle':state.installed)
+ buy.onclick=()=>transact(side?(state.bCount===4?'validate':state.bCount):state.installed===3&&!state.paid?'cycle':state.installed)
  remove.onclick=()=>transact('undo')
  function inspect(){
   actor.setEnabled(false);contact.isVisible=false
@@ -283,7 +322,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
    line.style.cssText='color:#8de8f7;font-size:12px;margin-bottom:3px'
    route.prepend(line)
   }
-  if(state.installed===4&&!focus)$('desc').textContent='Hall 05B · Rack A fitted'
+
   for(const r of records)if(r.root.metadata.asset==='roof_section')r.root.setEnabled(walk||i<=29)
  }
  function save(value){
@@ -307,7 +346,7 @@ export function buildLot({hardware,cdu,scene,body,actor,cam,contact,rack,four,un
   if(performance.now()-lastFlash>270&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    lastFlash=performance.now();leds.forEach((m,i)=>m.isVisible=(Math.floor(lastFlash/270)+i*3)%7!==0)
   }
-  if(kit?.switchNode)kit.switchNode.setEnabled(!(focus&&detail));if(focus){inspect();return}
+  for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){inspect();return}
   keyLight.intensity=0
   if(walk){
    actor.setEnabled(third);contact.isVisible=false

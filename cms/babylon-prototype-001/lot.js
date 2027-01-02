@@ -27,7 +27,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -47,12 +47,16 @@ export function lot(raw){
  const rush=readRush(a.rush)
  funds.componentCredits-=price*rush.count
  if(funds.componentCredits<0)throw Error('Insufficient credits')
- return {list,funds,installed,paid,supply,rush:a.rush}
+ const b=a.rackB
+ if(b!==undefined&&(!Array.isArray(b)||b.length!==3||b[0]!==1||!Number.isInteger(b[1])||b[1]<1||b[1]>4||typeof b[2]!=='boolean'||b[2]&&b[1]!==4||list.length!==41))throw Error('Invalid Rack B')
+ const bCount=b?.[1]??0
+ funds.siteCash=remainingCash(funds.siteCash,bCount)
+ return {list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
 }
 export function write(storage,raw,item){
- const {list,installed,paid}=lot(raw);if(installed)throw Error('Remove hardware first')
+ const {list,installed,paid,bCount}=lot(raw);if(installed||bCount)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -75,7 +79,7 @@ export function fit(storage,raw,action){
  else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
  const story=JSON.parse(raw).story
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
 }
@@ -83,9 +87,33 @@ export function fit(storage,raw,action){
 export function reserve(storage,raw,i){
  const {installed,supply,paid}=lot(raw)
  if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
- const {rush,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush})
+ const {rush,rackB,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB})
  lot(next)
  if(storage.getItem(key)!==raw)throw Error('Refresh')
  storage.setItem(key,next)
  return next
+}
+
+// Fixed v1 site-cash quotes. Independent from supplier reservations and contract credits.
+// Replay the installed prefix, never add refunds or bonuses to a stored balance.
+export const sitePrices=Object.freeze([4200,3400,650,1100])
+export function remainingCash(cash,count){
+ if(!Number.isSafeInteger(cash)||!Number.isInteger(count)||count<0||count>4)throw Error('Bad quote')
+ const left=cash-sitePrices.slice(0,count).reduce((sum,cost)=>sum+cost,0)
+ if(left<0)throw Error('Insufficient site cash')
+ return left
+}
+export function fitB(storage,raw,action){
+ const {list,bCount,checked}=lot(raw)
+ if(list.length!==41||storage.getItem(key)!==raw)throw Error('Stale or incomplete')
+ let n=bCount,verified=false
+ if(action==='undo'&&n)n--
+ else if(action===n&&n<4)n++
+ else if(action==='validate'&&n===4&&!checked)verified=true
+ else throw Error('Invalid Rack B operation')
+ const next=JSON.stringify({...JSON.parse(raw),rackB:n?[1,n,verified]:undefined})
+ const state=lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Stale')
+ storage.setItem(key,next)
+ return {...state,raw:next}
 }

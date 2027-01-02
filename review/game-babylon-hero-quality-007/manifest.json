@@ -1,0 +1,106 @@
+{
+ "ticket": "GAME-BABYLON-HERO-QUALITY-007",
+ "status": "proof, waiting for John H.",
+ "file": "hero-john-v007.glb",
+ "bytes": 4564076,
+ "sha256": "c3eb6bf625c7cb01bb7a871bd8e9b4a9ba741cd74833648d19711065b751fa4f",
+ "source": {
+  "file": "cms/cast/hero-john.glb",
+  "gitBlob": "c0e846035584c834c914c9f83fed7233fa192f21",
+  "sha256": "03fafabd021ea4ff8706b7fba8545c9f4efa2bca34ad4d4eafbf1d95f8cff4a0",
+  "changed": false
+ },
+ "mesh": {
+  "vertices": 37453,
+  "triangles": 45998,
+  "uvsAndIndices": "identical to source"
+ },
+ "joints": {
+  "count": 28,
+  "namesAndParents": "identical to source",
+  "restChanged": [
+   "mixamorig:Hips (height)",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:RightUpLeg",
+   "mixamorig:LeftFoot",
+   "mixamorig:RightFoot"
+  ]
+ },
+ "clips": {
+  "Walking": "all 56 channels identical to source",
+  "Running": "54 of 56 channels identical; LeftForeArm and RightForeArm rotation changed"
+ },
+ "textures": "2048 px JPEG: base colour, normal, occlusion/roughness (metal 0)",
+ "babylon": {
+  "version": "9.40.0",
+  "result": {
+   "original": {
+    "scale": 1.0303,
+    "textures": [
+     [
+      "skin (Base Color)",
+      true,
+      2048
+     ],
+     [
+      "skin (Metallic Roughness)",
+      true,
+      2048
+     ],
+     [
+      "skin (Normal)",
+      true,
+      2048
+     ]
+    ],
+    "bones": 28,
+    "clips": [
+     "Walking",
+     "Running"
+    ],
+    "tris": 45998,
+    "idleUpperArmFromVerticalMax": 22.2,
+    "idleFootSlideCm": 0,
+    "poseMinY": 0,
+    "poseMaxY": 1.799
+   },
+   "v007": {
+    "scale": 1.0195,
+    "textures": [
+     [
+      "skin (Base Color)",
+      true,
+      2048
+     ],
+     [
+      "skin (Occlusion)",
+      true,
+      2048
+     ],
+     [
+      "skin (Metallic Roughness)",
+      true,
+      2048
+     ],
+     [
+      "skin (Normal)",
+      true,
+      2048
+     ]
+    ],
+    "bones": 28,
+    "clips": [
+     "Walking",
+     "Running"
+    ],
+    "tris": 45998,
+    "idleUpperArmFromVerticalMax": 14.3,
+    "idleFootSlideCm": 0,
+    "poseMinY": 0,
+    "poseMaxY": 1.799
+   }
+  },
+  "pageErrors": 0,
+  "missingFiles": []
+ }
+}

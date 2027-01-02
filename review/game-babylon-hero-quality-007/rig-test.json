@@ -1,0 +1,56 @@
+{
+ "original": {
+  "idle": {
+   "creasedPercentMax": 8.69,
+   "sleeveSectionMinVsBind": 0.99,
+   "lowestPointM": -0.0
+  },
+  "Walking": {
+   "creasedPercentMax": 8.54,
+   "sleeveSectionMinVsBind": 0.97,
+   "lowestPointM": 0.009
+  },
+  "Running": {
+   "creasedPercentMax": 9.6,
+   "sleeveSectionMinVsBind": 0.85,
+   "lowestPointM": 0.009
+  },
+  "raise side 90": {
+   "creasedPercentMax": 4.1,
+   "sleeveSectionMinVsBind": 1.0,
+   "lowestPointM": -0.0
+  },
+  "raise forward 90": {
+   "creasedPercentMax": 7.15,
+   "sleeveSectionMinVsBind": 0.91,
+   "lowestPointM": -0.0
+  }
+ },
+ "v007": {
+  "idle": {
+   "creasedPercentMax": 3.47,
+   "sleeveSectionMinVsBind": 0.98,
+   "lowestPointM": 0.0
+  },
+  "Walking": {
+   "creasedPercentMax": 3.5,
+   "sleeveSectionMinVsBind": 0.96,
+   "lowestPointM": 0.009
+  },
+  "Running": {
+   "creasedPercentMax": 3.82,
+   "sleeveSectionMinVsBind": 0.93,
+   "lowestPointM": 0.009
+  },
+  "raise side 90": {
+   "creasedPercentMax": 2.3,
+   "sleeveSectionMinVsBind": 0.95,
+   "lowestPointM": 0.0
+  },
+  "raise forward 90": {
+   "creasedPercentMax": 3.09,
+   "sleeveSectionMinVsBind": 0.9,
+   "lowestPointM": 0.0
+  }
+ }
+}

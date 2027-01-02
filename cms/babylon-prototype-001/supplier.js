@@ -1,6 +1,7 @@
+import {offer as rushOffer} from '../cast/rush-024.js'
 import {createVictorTrade,SAFE_BRIEFINGS} from './victorTrade.mjs'
 import {lot,parts,reserve} from './lot.js'
-import {key} from './route.js'
+import {key,replay} from './route.js'
 const $=id=>document.getElementById(id)
 export function supplier(scene,load,current,update,wear){
  const d=document.createElement('dialog'),button=document.createElement('button')
@@ -16,9 +17,26 @@ export function supplier(scene,load,current,update,wear){
   // reserve commits inventory and debit in one validated write
   grantInventory(){},onCampaignEvent:detail=>window.dispatchEvent(new CustomEvent('odc:babylon:supplier',{detail}))
  })
+ const shelf=document.createElement('div')
+ $('cancelBuy').after(shelf)
  function render(){
   const st=state(),i=st?.installed,paid=st&&(st.supply&(1<<i))
   const locked=!st?'Unlock 05B first.':i===4?'Rack A is complete.':paid?parts[i][0]+' reserved. Install at Rack A for no extra charge.':i===3&&!st.paid?'Collect the second regional cycle at Rack A first.':''
+  shelf.replaceChildren()
+  if(st&&!tx){
+   const prev=current(),credits=st.funds.componentCredits
+   let reserve=parts.reduce((sum,part,j)=>sum+(j>=i&&!(st.supply&(1<<j))&&(j<3||st.paid)?part[1]:0),0)
+   if(!st.paid){
+    const cycle=replay(15),before=cycle.getState().wallets.componentCredits
+    const incoming=cycle.collectRevenueTick({tickId:'05B-cycle-2'}).ok?cycle.getState().wallets.componentCredits-before:0
+    reserve+=Math.max(0,parts[3][1]-incoming)
+   }
+   rushOffer(shelf,st.rush,credits,credits-reserve,'Component cr',rush=>{
+    if(!d.open||!available||tx||current()!==prev||localStorage.getItem(key)!==prev)throw Error()
+    const a=JSON.parse(prev),next=JSON.stringify({v:1,n:15,lot05B:a.lot05B??[],hardware:a.hardware,story:a.story,supply:a.supply,rush})
+    lot(next);localStorage.setItem(key,next);update(next);render()
+   })
+  }
   $('balance').textContent=st?st.funds.componentCredits.toLocaleString('en-US')+' cr · Rack A':'Hall 04A contract required'
   $('offer').textContent=locked||(tx?'Confirm reservation for 05B · ':'Next kit · ')+parts[i][0]+' · '+parts[i][1]+' cr'
   $('order').hidden=!!locked;$('order').textContent=tx?'Confirm purchase':'Review purchase';$('cancelBuy').hidden=!tx
@@ -38,7 +56,7 @@ export function supplier(scene,load,current,update,wear){
  function fail(){tx=null;trade.cancelOrder();$('offer').textContent='Order unavailable. Reload to refresh.';$('order').hidden=$('cancelBuy').hidden=true}
  $('cancelBuy').onclick=()=>{tx=null;trade.cancelOrder();render()}
  for(const [id,k] of [['cold','cold_manifest'],['safe','safe_passage']])$(id).onclick=()=>{
-  trade.cancelOrder();tx=null;trade.openBriefing(k);render();$('order').hidden=true;$('offer').textContent=SAFE_BRIEFINGS[k].summary+' Briefing only.'; $('cancelBuy').hidden=false
+  trade.cancelOrder();tx=null;trade.openBriefing(k);render();shelf.replaceChildren();$('order').hidden=true;$('offer').textContent=SAFE_BRIEFINGS[k].summary+' Briefing only.'; $('cancelBuy').hidden=false
  }
  button.onclick=()=>{if(!available||document.querySelector('dialog[open]'))return;trade.openPopup();render();d.showModal()}
  $('leave').onclick=()=>d.close()

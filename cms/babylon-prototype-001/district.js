@@ -1,3 +1,4 @@
+import {clock as makeRushClock} from '../cast/rush-024.js'
 import {createWardrobe,dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
 import {supplier} from './supplier.js'
 import {brief,record} from './campaign.mjs'
@@ -346,7 +347,26 @@ export function district(scene,mat,addBox,load,travel,stop){
    g.translate(here.x,here.z);g.rotate(-angle);g.fillStyle='white';g.beginPath();g.moveTo(0,7);g.lineTo(-5,-5);g.lineTo(5,-5);g.fill()
   }
  }
- return (p,yaw)=>{
+ const tickRush=makeRushClock()
+ let cached,recordRush
+ function flush(next){
+  try{
+   if(raw!==localStorage.getItem(key)){recordRush=null;return false}
+   const updated=JSON.stringify({...JSON.parse(raw),rush:next})
+   localStorage.setItem(key,updated);cached=raw=updated;recordRush=next
+   return true
+  }catch{recordRush=null;return false}
+ }
+ function flushPending(){if(recordRush?.remaining)flush(recordRush)}
+ addEventListener('pagehide',flushPending)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flushPending()})
+ function rate(dt){
+  if(raw!==cached){
+   cached=raw;recordRush=path?.stage===15?JSON.parse(raw)?.rush:null
+  }
+  return tickRush(recordRush,dt,!!document.querySelector('dialog[open]'),flush)
+ }
+ const districtFrame=(p,yaw)=>{
   here=p.clone();angle=yaw;showPeople(merchant(p))
   const sun=Math.min(1,Math.max(0,Math.max(Math.abs(p.x)-14,-p.z-6,p.z-23)/7))
   scene.getLightByName('hemiFill').intensity=.44+sun*.61
@@ -377,4 +397,6 @@ export function district(scene,mat,addBox,load,travel,stop){
   if(speaker)document.getElementById('hint').textContent=speaker.name+' · '+speaker.line
   draw()
  }
+ districtFrame.rate=rate
+ return districtFrame
 }

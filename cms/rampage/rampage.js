@@ -1,3 +1,6 @@
+import {clock as makeRushClock,offer as rushOffer,price as rushPrice} from './cast/rush-024.js';
+const rushClock=makeRushClock();
+let footRate=1;
 import {dress as fitCostume,dossiers,fieldTeam,fieldPose} from "./cast-profiles.js";
 import {createWaveDirector} from "./waveDirector.mjs";
 // ODC Matrix · Total Demolition. A destructible town, a drivable dozer and a first-person security mode.
@@ -1164,7 +1167,7 @@ function walkArchitect(dt,mx,mz){
 }
 function stepMan(dt){
   if(solid(man.x,man.z,man.y,.3))[man.x,man.z]=clearSpot(man.x,man.z,man.y);
-  const a=axis(),sp=(keys.ShiftLeft||a.l>.98&&TOUCH?7.4:5)*(a.l?1:0)*(camp?.engineer?1.1:guns[gi2].move||1)*(1+(guns[gi2].w?.speed||0)/100)*(1-.35*man.aim),s=Math.sin(man.yaw),c=Math.cos(man.yaw);let mx=(-s*a.y+c*a.x)*sp*dt,mz=(-c*a.y-s*a.x)*sp*dt;
+  const a=axis(),sp=footRate*(keys.ShiftLeft||a.l>.98&&TOUCH?7.4:5)*(a.l?1:0)*(camp?.engineer?1.1:guns[gi2].move||1)*(1+(guns[gi2].w?.speed||0)/100)*(1-.35*man.aim),s=Math.sin(man.yaw),c=Math.cos(man.yaw);let mx=(-s*a.y+c*a.x)*sp*dt,mz=(-c*a.y-s*a.x)*sp*dt;
   if(!walkArchitect(dt,mx,mz)){
   if(!solid(man.x+mx,man.z,man.y,.36))man.x+=mx;if(!solid(man.x,man.z+mz,man.y,.36))man.z+=mz;man.x=inX(man.x);man.z=inZ(man.z);
   }
@@ -2397,10 +2400,21 @@ const victor=(()=>{
       data??=camp.techRace?{catalog:camp.techRace.catalog,contractsPack:camp.techRace.contractsPack,assets:camp.techRace.assets}:await m.loadTechRacePackageData();
       if(shop!==d||!d.services||!d.open||!inRange())return;
       const a=camp.techRace||m.createNativeTechRaceAdapter({...data,campaign:camp});
+      const {computePreC01BudgetReserve}=await import('./tech-race/js/tech_race_engine.mjs')
       function list(){
         const state=a.getState();body.replaceChildren();
         status.textContent="“The good parts never stay on the shelf.”";
         const h=document.createElement("p");h.style.color="#66ecff";h.textContent=state.credits.toLocaleString("en-US")+" Workbench credits · Site cash separate";body.append(h);
+        try{
+          const prev=a.exportExt(),budget=computePreC01BudgetReserve(prev,a.catalog)
+          const seen=JSON.stringify(camp.rush)
+          rushOffer(body,camp.rush,prev.credits,budget.applies?budget.discretionaryHeadroom:prev.credits,'Workbench cr',r=>{
+            if(shop!==d||!d.open||!inRange()||JSON.stringify(a.exportExt())!==JSON.stringify(prev)||seen!==JSON.stringify(camp.rush))throw Error()
+            const next={...prev,credits:prev.credits-rushPrice}
+            if(!camp.orderRush(a,prev,next,r))throw Error()
+            list();status.textContent='Rush saved · 30 seconds on foot after closing Trade.'
+          })
+        }catch{status.textContent='Rush unavailable. Existing parts are still available.'}
         for(const sku of state.procurement.filter(s=>["gpu_tensor_a4","chassis_4u_gpu","psu_plat_2400","switch_tor_1u","ssd_nvme_4t"].includes(s.skuId))){
           const b=item((sku.skuId==="chassis_4u_gpu"?"4U GPU blade chassis":sku.name)+"  ·  "+sku.costDisplay,()=>review(sku),sku.skuId);
           if(!sku.affordable){b.disabled=true;b.style.opacity=".65";b.textContent+=" · Insufficient credits"}
@@ -2527,6 +2541,7 @@ const characterStatus=(()=>{
 })();
 
 function step(dt,draw=true){
+  footRate=rushClock(mode==='camp'&&camp?.state.on?camp.rush:null,dt,!run||!!document.querySelector('dialog[open]'));
   victor(dt);staffWalk(dt);
   TT+=dt;clockU.value=TT;frames++;
   if(run){

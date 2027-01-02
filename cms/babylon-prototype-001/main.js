@@ -360,7 +360,7 @@ async function boot(){
  const key=(k,a)=>Number(keys.has('Key'+k)||keys.has('Arrow'+a));
  scene.onBeforePhysicsObservable.add(()=>{
   const dt=Math.max(.001,Math.min(.05,engine.getDeltaTime()/1000)),sup=body.checkSupport(dt,down);
-  let x=stickX+key('D','Right')-key('A','Left'),z=stickZ+key('W','Up')-key('S','Down'),speed=(keys.has("ShiftLeft")||keys.has("ShiftRight")?1.48:3.1)/Math.max(1,Math.hypot(x,z));
+  let x=stickX+key('D','Right')-key('A','Left'),z=stickZ+key('W','Up')-key('S','Down'),speed=(city?.rate(dt)??1)*(keys.has("ShiftLeft")||keys.has("ShiftRight")?1.48:3.1)/Math.max(1,Math.hypot(x,z));
   let v=new V(x*Math.cos(yaw)+z*Math.sin(yaw),0,z*Math.cos(yaw)-x*Math.sin(yaw)).scale(speed);
   if(sup.supportedState===B.CharacterSupportedState.SUPPORTED)v.y=-(v.x*sup.averageSurfaceNormal.x+v.z*sup.averageSurfaceNormal.z)/Math.max(.55,sup.averageSurfaceNormal.y);
   else v.y=body.getVelocity().y-9.81*dt;

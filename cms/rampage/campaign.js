@@ -281,6 +281,16 @@ export function createCampaign(g){
       displayStep(dt)}else{bootAge=-1;hint="";if(ghost)ghost.o.visible=false}wasDown=down}
   // units are solid to walk into
   const blocks=(x,z,r)=>s.on&&(plots.blocks(x,z,r)||s.units.some(u=>{const c=Math.cos(u.ry),q=Math.sin(u.ry),a=x-u.x,b=z-u.z,lx=a*c-b*q,lz=a*q+b*c,w=u.kind==="sentry"?.9:u.kind==="cool"?1.3:u.kind==="wall"?1.6:1.8,h=u.kind==="wall"?.4:u.kind==="sentry"?.9:1.1;return Math.abs(lx)<w+r&&Math.abs(lz)<h+r}));
-  const api={buildMode,advanceBuild:plots.advance,get building(){return plots.building},suspendDisplay(){leaveBuild();lastDisplay=0},openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
+  const api={get rush(){return keptExtra?.rush024},
+    orderRush(a,prev,next,rush){
+      if(!s.on||techRace!==a||(!keptExtra?.rush024&&Object.keys(keptExtra||{}).length>=32))return false
+      const old=keptExtra
+      try{
+        a.begin(next)
+        keptExtra={...old,rush024:rush}
+        if(!store())throw Error()
+        return true
+      }catch{keptExtra=old;a.begin(prev);return false}
+    },buildMode,advanceBuild:plots.advance,get building(){return plots.building},suspendDisplay(){leaveBuild();lastDisplay=0},openPlot:plots.open,set story(v){story=v},set techRace(v){if(v&&s.on&&keptTech!==undefined)v.begin?.(keptTech);techRace=v},get techRace(){return techRace},openWorkbench,closeWorkbench,state:s,get rivals(){return race},trespass:()=>!!race?.trespass(),aimFor,prepare,begin,stop,step,role,pickTool,hud,map,harm,blast,blocks,add,store,recall,turn(){s.spin=(s.spin+Math.PI/4)%(Math.PI*2)},flip(){role(s.role==="engineer"?"security":"engineer")},wipe(){if(!saves.resetSite(gear.state))return false;closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;techRace?.reset?.();this.drop();return true},hit(){s.cash=Math.max(0,s.cash-5000);say("Patched up at the security office: -$5K")},earn(n){pay(n)},drop(){closeWorkbench();kept=undefined;keptTech=undefined;keptExtra=null;story?.stop();race?.stop();raceEl.hidden=true;clear();s.on=false;bar.hidden=tip.hidden=true;tablet.visible=false;bootAge=-1},price:t=>price(t),site:()=>({served:s.served,uptime:s.uptime,units:s.units.length}),get engineer(){return s.on&&s.role==="engineer"},get hint(){return hint}};
   return api;
 }

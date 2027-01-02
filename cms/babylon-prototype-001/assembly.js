@@ -234,7 +234,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  function syncLoop(){
   if(!loopModel)return
   loopModel.mesh.setEnabled(bay||state.manifold)
-  loopModel.lamp.isVisible=state.manifold
+  loopModel.lamp.isVisible=state.manifold&&!!(state.grid&2)
   if(state.manifold&&!loopModel.solid){
    loopModel.solid=loopModel.box(trim,0,1.115,-.166,.784,2.23,.754)
    loopModel.solid.computeWorldMatrix(true)
@@ -257,7 +257,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    mesh.parent=g.root;mesh.rotationQuaternion=null;mesh.rotation.set(0,0,0)
    mesh.scaling.set(.84,.84,-.84);mesh.position.y=-.01764
    mesh.getChildMeshes().forEach(m=>m.isPickable=false)
-   loopModel={...g,mesh,lamp:g.box(ice,0,2.24,-.08,.3,.012,.025)}
+   loopModel={...g,mesh,lamp:g.box(ice,0,2.24,-.08,.08,.009,.018)}
    syncLoop()
   }catch{unavailable=true}
   loading=false
@@ -342,6 +342,97 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    state=handover(localStorage,raw,task);raw=state.raw;draw()
   }catch{panel.textContent='Progress changed or unavailable. Reload to check delivery.'}
  }
+ // Lenses are batched in local panel coordinates. No light sources or new textures.
+ const motion=matchMedia('(prefers-reduced-motion: reduce), (update: slow)')
+ const low=scene.getEngine().getCaps().maxTextureSize<8192||navigator.deviceMemory<=2
+ const face=new B.ShaderMaterial('05B panel lamps',scene,{
+  vertexSource:`
+   precision highp float;
+   attribute vec3 position;
+   attribute vec2 uv,uv2;
+   uniform mat4 worldViewProjection;
+   uniform float clockSeconds,stage;
+   varying vec2 lens;
+   varying vec3 tint;
+   void main(){
+    gl_Position=worldViewProjection*vec4(position,1.);
+    // Retain a small optical footprint beyond inspection distance.
+    float spread=clamp((gl_Position.w-.95)*.55,0.,2.45);
+    gl_Position+=worldViewProjection*vec4(uv*.007*spread,0.,0.);
+    lens=uv;
+    float id=uv2.x;
+    bool network=uv2.y>0.5;
+    bool warning=stage==1.||stage==2.;
+    bool live=stage>=4.;
+    float t=clockSeconds;
+    float wave=.5+.5*sin(id*11.3+t*(2.1+fract(id*.493)*2.8)+sin(t*1.6+id));
+    float pulse=smoothstep(.48,.95,wave);
+    vec3 green=vec3(.19,1.,.53),blue=vec3(.12,.71,1.);
+    tint=green;
+    if(warning)tint=mod(id,4.)<1.?vec3(1.,.53,.09):green*.19;
+    else if(network&&!live)tint=mod(id,12.)<1.?vec3(1.,.49,.06):blue*.075;
+    else if(live){
+     tint=mix(green,blue,step(2.,mod(id,5.)));
+     tint*=stage>4.?(.48+.62*pulse):(.27+.68*pulse);
+    }else tint*=.54;
+   }`,
+  fragmentSource:`
+   precision highp float;
+   varying vec2 lens;
+   varying vec3 tint;
+   void main(){
+    float r=length(lens);
+    float core=1.-smoothstep(.19,.34,r);
+    float soft=1.-smoothstep(.17,1.,r);
+    gl_FragColor=vec4(tint*(.86*core+.23*soft*soft),1.);
+   }`
+ },{attributes:['position','uv','uv2'],uniforms:['worldViewProjection','clockSeconds','stage'],needAlphaBlending:true})
+ face.alphaMode=B.Engine.ALPHA_ONEONE;face.disableDepthWrite=true;face.backFaceCulling=false
+ function panelLights(parent,i,network){
+  const data=new B.VertexData(),positions=[],indices=[],uv=[],uvs2=[]
+  function lamp(x,h,d,r){
+   const k=positions.length/3
+   for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+    positions.push(x+a*r,h+b*r,d);uv.push(a,b);uvs2.push(i*60+k/4,network?1:0)
+   }
+   indices.push(k,k+1,k+2,k,k+2,k+3)
+  }
+  if(network){
+   // The switch is scaled to 442 mm wide. Its face extends 111.54 mm towards the aisle.
+   const p=parent.switchNode.position
+   for(let j=0;j<24;j++)for(const row of [-1,1])lamp(p.x-.129+j*.01145,p.y+row*.014,p.z-.1125,.0068)
+  }else{
+   // Eight drive carriers and the grille crossbar, at the measured 8 and 2 mm faces.
+   for(const x of [-.196,-.091,.014,.119])for(const h of [.024,.054]){
+    lamp(x,y+h,z-.009,.009);lamp(x+.011,y+h,z-.009,.008)
+   }
+   for(let j=0;j<12;j++)lamp(-.185+.033*j,y+.108,z-.004,.008)
+  }
+  const m=new B.Mesh(network?'Switch activity':'Chassis activity',scene)
+  data.positions=positions;data.indices=indices;data.uvs=uv;data.uvs2=uvs2;data.applyToMesh(m)
+  m.parent=parent.root;m.material=face;m.isPickable=false
+  return m
+ }
+ const readout=document.createElement('div')
+ readout.id='rackStatus';readout.setAttribute('role','status')
+ readout.style.cssText='font-size:12px;letter-spacing:.02em;font-weight:600'
+ $('sim').after(readout)
+ function status(){
+  if(!(state.grid&1))return [0,'Offline · No power']
+  if(!(state.grid&2))return [1,'Powered · Cooling offline']
+  if(!state.online)return [2,state.audit.ready&&state.checked?'Powered · Awaiting commission':'Powered · Check rack fit']
+  if(!state.linked)return [3,'Commissioned · Link offline']
+  return elapsed===null?[4,'Commissioned · Linked']:[5,'Linked · Workload running']
+ }
+ let stage=0
+ function displayStatus(){
+  const [level,message]=status()
+  stage=level
+  readout.hidden=count()!==41||!walk||!near||shopping||!(state.installed||state.bCount)
+  readout.textContent=message
+  readout.style.color=level===0?'#cedae5':level<4?'#ffce84':'#8efbc2'
+  face.setFloat('stage',stage)
+ }
  const walkFov=cam.fov
  let side=0,kits=[],overview=false,cable
  function drawCable(){
@@ -361,10 +452,10 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     new V(end.x+hand*.1,2.61,5.73))
    return path
   })
-  cable=B.MeshBuilder.CreateTube('05B · A ↔ B',{path:[...tails[0],...tails[1].reverse()],radius:.012,tessellation:8},scene)
+  cable=B.MeshBuilder.CreateTube('05B · A ↔ B',{path:[...tails[0],...tails[1].reverse()],radius:.006,tessellation:8},scene)
   cable.material=ice;cable.isPickable=false
  }
- let focus=false,confirm=null,detail=true,kit=null,leds=[],lastFlash=0
+ let focus=false,confirm=null,detail=true,kit=null
  const anchors=(src,n)=>{const a=src.getDescendants().find(m=>m.name===n);if(!a)throw Error('Missing '+n);return a.position}
  const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
  const y=.085+u.y,z=-u.z
@@ -372,7 +463,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  function hardwareSync(){
   for(const g of records)g.status?.forEach((m,i)=>m.material=(state.grid&(1<<i))?ice:trim)
   cable?.dispose();cable=null
-  kits.forEach(k=>k.dispose());kits=[];kit=null;leds=[]
+  kits.forEach(k=>k.dispose());kits=[];kit=null
   for(const [,m] of supply)if(!m.isDisposed())m.setEnabled(true)
   if(count()!==41||!hardware.every(Boolean))return
   for(let i=0;i<2;i++){
@@ -394,7 +485,8 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }
   if(n>=3)for(let k=0;k<16;k++)part(ram,(k-7.5)*.0075,y+.016,z+.3545).rotation.y=Math.PI/2
   if(n>=4)kit.switchNode=part(sw,0,.085+top.y+.022,-top.z+.106,[.232,.185,-.21])
-  for(let j=0;j<n*5;j++)leds.push(kit.box(j%3?ice:gold,-.19+.018*j,y+.156,z-.013,.006,.004,.004))
+  if(n)kit.panel=panelLights(kit,i,false)
+  if(n===4)kit.ports=panelLights(kit,i,true)
   }
   drawCable()
   kit=kits[side]
@@ -595,7 +687,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   const portrait=scene.getEngine().getAspectRatio(cam)<.8
   cam.position.copyFrom(detail?(portrait?point(.015,2.015,-.18):point(.08,2.045,-.32)):(portrait?point(0,1.62,-1.94):point(.02,1.60,-1.27)))
   cam.setTarget(detail?point(0,1.26,portrait?.035:-.11):point(0,portrait?1.64:1.5,-.45))
-  keyLight.position.copyFrom(point(.12,1.81,-.24));keyLight.intensity=.44
+  keyLight.position.copyFrom(detail?point(.12,1.81,-.24):point(-.24,1.77,-.95));keyLight.intensity=detail?.44:.27
  }
 
  function ready(){const p=body.getPosition();return p.x>56.4&&p.x<63.6&&p.z>.5&&p.z<7.6}
@@ -614,7 +706,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   variant.hidden=!pending||choices(i).length===1
   visit.hidden=!!pending||i<29;visit.textContent=walk?'Plan view':'Enter site'
   $('view').hidden=!walk;$('reset').hidden=!walk;$('stick').style.visibility=walk?'':'hidden'
-  serviceUI()
+  serviceUI();displayStatus()
   const route=$('routeText'),note=visitorNote()
   route.textContent=brief(raw).title
   if(note){
@@ -649,8 +741,11 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    if(!walk||p.x<=56||p.x>=64||p.z<=0||p.z>=8)return false
    return state.list.some(([id],i)=>id==='floor_panel'&&plan[i].x===Math.floor((p.x-56)/4)&&plan[i].z===Math.floor(p.z/4))
   },tick(third){
-  if(performance.now()-lastFlash>270&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   lastFlash=performance.now();leds.forEach((m,i)=>m.isVisible=(Math.floor(lastFlash/270)+i*3)%7!==0)
+  face.setFloat('clockSeconds',stage>=4&&!motion.matches&&!low?performance.now()*.001:0)
+  for(const k of kits){
+   const show=walk&&stage>0&&!(focus&&detail&&k===kit)
+   if(k.panel)k.panel.isVisible=show
+   if(k.ports)k.ports.isVisible=show
   }
   if(cable)cable.isVisible=!(focus&&detail)
   for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){advanceWork();inspect();return}

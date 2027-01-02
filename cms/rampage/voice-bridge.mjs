@@ -14,8 +14,24 @@ addEventListener("resize",fitCaption);
 const welcome={id:"jh-j007",asset:"voice/jh-j007.wav",subtitle:"Welcome to Total Demolition."};
 let greeted=false;
 const control=globalThis.ODCVoiceCast.create({inventory:[...inventory,welcome,...radio],audioFactory:()=>new Audio(),baseUrl:new URL("cast/",location.href).href,onCaption:c=>{caption.hidden=!c;caption.textContent=c?c.subtitle+(c.zh?" · "+c.zh:""):"";}});
+const greeting={id:"victor-greeting",asset:"voice/victor-greeting.wav",subtitle:"Hey, you want to buy some GPUs?"};
+const vendor=globalThis.ODCVoiceCast.create({inventory:[greeting],audioFactory:()=>new Audio(),baseUrl:new URL("cast/",location.href).href});
+let nextGreeting=0;
+export function tradeVoice(dialog){
+ if(!dialog){vendor.stop();return}
+ const now=performance.now();
+ if(now<nextGreeting)return;
+ const line=document.createElement("div");
+ line.setAttribute("role","status");line.style.cssText="color:#abeafe;font:14px system-ui";
+ line.textContent=greeting.subtitle;
+ dialog.querySelector("h2")?.after(line);
+ if(!enabled())return;
+ nextGreeting=now+30000;
+ control.stop();
+ void vendor.offer(greeting.id,"victor");
+}
 let options={opted:false,running:false,volume:0},elapsed=0,cursor=0;
-export function voiceSync(s){options={...options,...s};if(s.running===true)closeRadio();if(!enabled()){clearLines();if(document.hidden||!options.opted||!options.volume)silence()}control.settings({...options,visible:!document.hidden});
+export function voiceSync(s){options={...options,...s};if(s.running===true)closeRadio();if(!enabled()){clearLines();if(document.hidden||!options.opted||!options.volume)silence()}vendor.settings({...options,visible:!document.hidden});control.settings({...options,visible:!document.hidden});
  if(!greeted && s.running===true && options.opted && options.volume>0 && !document.hidden){
   greeted=true;nextLine=performance.now()+4650;
   void control.offer(welcome.id,"john-h");
@@ -24,11 +40,11 @@ export function voiceSync(s){options={...options,...s};if(s.running===true)close
 export function voiceStop(){voiceSync({running:false});}
 document.addEventListener("visibilitychange",()=>voiceSync({}));
 window.addEventListener("pagehide",()=>{silence();voiceStop()});
-export function voiceAmbient(dt,people,me,campaign){if(!options.running||!options.opted||!options.volume||document.hidden)return;if(campaignRadio(campaign))return;elapsed+=dt;if(elapsed<2||!people.length)return;elapsed=0;
+export function voiceAmbient(dt,people,me,campaign){if(!options.running||!options.opted||!options.volume||document.hidden)return;if(vendor.playing||campaignRadio(campaign))return;elapsed+=dt;if(elapsed<2||!people.length)return;elapsed=0;
  for(let j=0;j<people.length;j++){const p=people[(cursor+j)%people.length];if(p.st!=="idle"||Math.hypot(p.x-me.x,p.z-me.z)>12)continue;const id=control.folk(p.role,p.i);if(!id)continue;cursor=(cursor+j+1)%people.length;nextLine=Math.max(nextLine,performance.now()+4650);void control.offer(id,"folk-"+p.role+"-"+(p.i+1));break;}
 }
 // Explicit fictional presentation cue only; not connected to behavior or inferred identity.
-export function voicePresentation(role,speaker){if(lines.length)return Promise.resolve(false);const id=control.roleCue(role);if(id&&!control.playing)nextLine=performance.now()+4650;return id?control.offer(id,speaker):Promise.resolve(false);}
+export function voicePresentation(role,speaker){if(vendor.playing||lines.length)return Promise.resolve(false);const id=control.roleCue(role);if(id&&!control.playing)nextLine=performance.now()+4650;return id?control.offer(id,speaker):Promise.resolve(false);}
 
 const menu=document.getElementById("menu");
 const sound=document.getElementById("oSound"),volume=document.getElementById("oVol");

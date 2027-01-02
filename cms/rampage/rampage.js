@@ -8,7 +8,7 @@ import {GUNS,HEAVY,createArsenal,straighten} from "./arsenal.js";
 import {createRagdolls} from "./ragdoll.js";
 import {createCampaign,TOOLS,startingSite} from "./campaign.js";
 import {createRemains,ROT} from "./remains.js";
-import {voiceSync,voiceStop,voiceAmbient,voicePresentation,voiceScene} from "./voice-bridge.mjs";
+import {tradeVoice,voiceSync,voiceStop,voiceAmbient,voicePresentation,voiceScene} from "./voice-bridge.mjs";
 import {createSoundscape} from "./soundscape.js";
 import * as RULES from "./gear.js";
 import {createLoot} from "./loot.js";
@@ -2183,7 +2183,7 @@ const victor=(()=>{
   }
   function finish(d,next="street"){
     if(shop!==d)return;
-    shop=null;controlsHeld=true;clearInput();d.close();d.remove();
+    tradeVoice(null);shop=null;controlsHeld=true;clearInput();d.close();d.remove();
     if(!run||mode!=="camp")return;
     if(next==="pause"){pause();return}
     if(next==="bench"){camp.openWorkbench();return}
@@ -2248,7 +2248,7 @@ const victor=(()=>{
     eventButton.textContent="Challenge Victor · Triad signal duel";
     eventButton.onclick=()=>{
       if(!inRange()||shop!==d||relay)return;
-      d.services=null;d.classList.remove("vs");d.setAttribute("aria-label","Triad signal duel with Victor");
+      tradeVoice(null);d.services=null;d.classList.remove("vs");d.setAttribute("aria-label","Triad signal duel with Victor");
       d.replaceChildren();
       const h=document.createElement("h2");h.textContent="Victor Wang · Triad";
       const intro=document.createElement("p");
@@ -2290,6 +2290,7 @@ const victor=(()=>{
     }
     // Briefings only. Leave the optional quest provider disconnected.
     let relist=null;
+    tradeVoice(d);
     d.services=mountVictorServices(d,{status,section:body,onShop(){try{relist?.()}catch{status.textContent="Workbench unavailable. No order placed."}}});
     try{
       const m=await import("./tech-race-adapter.js");

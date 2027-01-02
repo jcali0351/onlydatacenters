@@ -27,7 +27,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB,grid:a.grid,dispatch:a.dispatch,fabric:a.fabric}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,rackB:a.rackB,grid:a.grid,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -61,13 +61,21 @@ export function lot(raw){
  const linked=a.fabric===1
  const clusterGPUs=linked?[installed,bCount].reduce((sum,count)=>sum+(count>=2?8:0),0):0
  if(a.dispatch!==undefined&&(a.dispatch!==1||!(grid&4)))throw Error('Invalid handover')
- const workloadScore=a.dispatch===1?100:0
- return {workloadScore,linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
+ // Optional flags: installed manifold and historical Storm completion.
+ const upgrade=a.upgrade===undefined?0:a.upgrade
+ if(a.upgrade!==undefined&&(![1,2,3].includes(upgrade)||!(grid&4)||((upgrade&1)&&(list.length!==41||grid!==7))))throw Error('Invalid manifold')
+ const manifold=!!(upgrade&1),stormDone=!!(upgrade&2),cityDone=a.dispatch===1
+ if(manifold){
+  funds.siteCash=afterManifold(funds.siteCash)
+  audit.cooling+=2 // game-only redistribution using the commissioned pod
+ }
+ const workloadScore=(cityDone?100:0)+(stormDone?150:0)
+ return {manifold,stormDone,cityDone,workloadScore,linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
 }
 export function write(storage,raw,item){
- const {list,installed,paid,bCount}=lot(raw);if(installed||bCount)throw Error('Remove hardware first')
+ const {list,installed,paid,bCount,manifold}=lot(raw);if(installed||bCount||manifold)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined,dispatch:JSON.parse(raw).dispatch})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -90,7 +98,7 @@ export function fit(storage,raw,action){
  else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
  const story=JSON.parse(raw).story
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid,dispatch:JSON.parse(raw).dispatch})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
 }
@@ -98,7 +106,7 @@ export function fit(storage,raw,action){
 export function reserve(storage,raw,i){
  const {installed,supply,paid}=lot(raw)
  if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
- const {rush,rackB,grid,dispatch,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB,grid,dispatch,fabric})
+ const {rush,rackB,grid,upgrade,dispatch,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,rackB,grid,upgrade,dispatch,fabric})
  lot(next)
  if(storage.getItem(key)!==raw)throw Error('Refresh')
  storage.setItem(key,next)
@@ -122,7 +130,7 @@ export function fitB(storage,raw,action){
  else if(action===n&&n<4)n++
  else if(action==='validate'&&n===4&&!checked)verified=true
  else throw Error('Invalid Rack B operation')
- const {grid,dispatch,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,rackB:n?[1,n,verified]:undefined,grid,dispatch})
+ const {grid,upgrade,dispatch,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,rackB:n?[1,n,verified]:undefined,grid,upgrade,dispatch})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
@@ -167,25 +175,41 @@ export function linkRacks(storage,raw,connect){
 }
 
 // Optional, one-shot simulation. Tickets use spare game units above the
-// installed baseline. Only the first ticket fits the current fixed pod.
+// installed baseline. Storm also requires the manifold.
 export function workloads(state){
  const {power,heat,supply,cooling}=state.audit
  const free=[state.clusterGPUs,Math.max(0,supply-power),Math.max(0,cooling-heat)]
  const online=state.online&&state.linked
  const tickets=[['City render',16,6,2],['Storm model',16,8,5]].map(([name,...need],i)=>{
   const fits=online&&need.every((x,j)=>x<=free[j])
-  const done=i===0&&state.workloadScore>0
-  return {name,need,done,eligible:i===0&&fits&&!done}
+  const done=i===0?state.cityDone:state.stormDone
+  return {name,need,done,eligible:(i===0||state.manifold)&&fits&&!done}
  })
  return {free,tickets}
 }
 export function handover(storage,raw,id){
  const state=lot(raw)
- if(id!==0||!workloads(state).tickets[0].eligible||storage.getItem(key)!==raw)throw Error('Unavailable ticket')
- const {fabric,...data}=JSON.parse(raw)
- const next=JSON.stringify({...data,dispatch:1,fabric})
+ if(![0,1].includes(id)||!workloads(state).tickets[id].eligible||storage.getItem(key)!==raw)throw Error('Unavailable ticket')
+ const {upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,upgrade:id===1?3:upgrade,dispatch:id===0?1:dispatch,fabric})
  const result=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
  return {...result,raw:next}
+}
+
+export const manifoldPrice=1800
+export function afterManifold(cash){
+ if(!Number.isSafeInteger(cash)||cash<manifoldPrice)throw Error('Insufficient site cash')
+ return cash-manifoldPrice
+}
+export function mountManifold(storage,raw,install){
+ const {online,manifold}=lot(raw)
+ if(typeof install!=='boolean'||install===manifold||(install&&!online)||storage.getItem(key)!==raw)throw Error('Unavailable')
+ const {upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,upgrade:((upgrade&2)|(install?1:0))||undefined,dispatch,fabric})
+ const state=lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Stale')
+ storage.setItem(key,next)
+ return {...state,raw:next}
 }

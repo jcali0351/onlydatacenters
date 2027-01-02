@@ -101,3 +101,24 @@ for(const undo of [fit,fitB]){
 }
 connect(false);assert.equal(lot(raw).workloadScore,100);connect(true);assert.equal(raw,delivered)
 console.log('PASS ticket headroom, rejected, stale, delivered, removal, reconnect and score')
+
+import {mountManifold,afterManifold} from './lot.js'
+raw=delivered
+const upgrade=v=>mountManifold(st,raw,v)
+deny(()=>afterManifold(1799));deny(()=>upgrade(false));deny(()=>handover(st,raw,1))
+upgrade(true);deny(()=>upgrade(true))
+assert.equal(lot(raw).funds.siteCash,lot(delivered).funds.siteCash-1800)
+assert.deepEqual(workloads(lot(raw)).free,[16,8,5])
+upgrade(false);assert.equal(raw,delivered)
+upgrade(true);connect(false);deny(()=>handover(st,raw,1));connect(true)
+handover(st,raw,1);assert.equal(lot(raw).workloadScore,250)
+const finalStorm=raw
+deny(()=>handover(st,raw,1));upgrade(false)
+assert.equal(lot(raw).workloadScore,250)
+assert.deepEqual(lot(raw).funds,lot(delivered).funds)
+upgrade(true);assert.equal(raw,finalStorm)
+fitB(st,raw,'undo');upgrade(false);deny(()=>upgrade(true))
+raw=linked;upgrade(true);handover(st,raw,1);assert.equal(lot(raw).workloadScore,150)
+handover(st,raw,0);assert.equal(raw,finalStorm)
+for(const v of [0,4,true,null])deny(()=>lot(JSON.stringify({...JSON.parse(raw),upgrade:v})))
+console.log('PASS both orders, stale, disabled, refund and no duplicate Storm')

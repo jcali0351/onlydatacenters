@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -193,6 +193,59 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const service=button('service','Rack A'),buy=button('buy',''),remove=button('remove','Undo part'),angle=button('angle','')
  const second=button('serviceB','Rack B')
  const fabric=button('fabric','Fabric'),toggle=button('toggleLink','')
+ const cool=button('coolBay','Cooling'),swap=button('swapLoop',''),storm=button('storm','Run Storm model · 150 pts')
+ let bay=false,review=false,loopModel=null,loading=false,unavailable=false
+ // Original Blender manifold, local X ±.466, Y .021..2.674, Z -.249..645.
+ // At .84 scale the west bay clears the floor, wall, pod and doorway.
+ const clearBay=()=>{
+  const p=body.getPosition()
+  return Math.abs(p.x-56.63)>.94||Math.abs(p.z-3.37)>.94
+ }
+ function loopReady(){return !!loopModel?.mesh.isEnabled()&&loopModel.mesh.getChildMeshes().some(m=>m.getTotalVertices()>0&&m.isVisible)}
+ function syncLoop(){
+  if(!loopModel)return
+  loopModel.mesh.setEnabled(bay||state.manifold)
+  loopModel.lamp.isVisible=state.manifold
+  if(state.manifold&&!loopModel.solid){
+   loopModel.solid=loopModel.box(trim,0,1.115,-.166,.784,2.23,.754)
+   loopModel.solid.computeWorldMatrix(true)
+   loopModel.collider=new B.PhysicsAggregate(loopModel.solid,B.PhysicsShapeType.BOX,{mass:0},scene)
+   loopModel.solid.isVisible=false
+  }else if(!state.manifold&&loopModel.solid){
+
+   loopModel.collider.dispose();loopModel.solid.dispose();loopModel.solid=null
+  }
+ }
+ async function loadLoop(){
+  if(loopModel||loading||unavailable)return
+  loading=true
+  try{
+   const src=await B.SceneLoader.LoadAssetContainerAsync('./','cooling_manifold.glb',scene)
+   if(src.meshes.length!==11)throw Error('Unexpected manifold')
+   const g=group('05B manifold',56.46,.085,3.37,-90)
+   const copy=src.instantiateModelsToScene(n=>'manifold '+n,false)
+   const mesh=copy.rootNodes[0]
+   mesh.parent=g.root;mesh.rotationQuaternion=null;mesh.rotation.set(0,0,0)
+   mesh.scaling.set(.84,.84,-.84);mesh.position.y=-.01764
+   mesh.getChildMeshes().forEach(m=>m.isPickable=false)
+   loopModel={...g,mesh,lamp:g.box(ice,0,2.24,-.08,.3,.012,.025)}
+   syncLoop()
+  }catch{unavailable=true}
+  loading=false
+  if(bay||overview)draw()
+ }
+ cool.onclick=()=>{
+  if(focus||!walk||!ready()||!(state.online||state.manifold))return
+  bay=focus=true;detail=false;review=false;syncLoop();loadLoop();draw()
+ }
+ swap.onclick=()=>{
+  if(!bay||!ready()||(!state.manifold&&(!loopReady()||!clearBay()||!fitted(0)||!fitted(1))))return
+  if(!review){review=true;draw();return}
+  try{
+   state=mountManifold(localStorage,raw,!state.manifold);raw=state.raw
+   review=false;syncLoop();cue('latch');draw()
+  }catch{panel.textContent='Site changed. Reload before continuing.'}
+ }
  const showJobs=button('showJobs','Workloads')
  showJobs.setAttribute('aria-controls','workloads')
  let expanded=false
@@ -208,8 +261,8 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const runJob=button('runJob',''),meter=document.createElement('progress')
  meter.max=3000;meter.setAttribute('aria-label','Simulated render progress')
  meter.style.cssText='width:100%;accent-color:#46dce3'
- board.append(table,result,meter,runJob)
- let elapsed=null
+ board.append(table,result,meter,runJob,storm)
+ let task=0,elapsed=null
  function drawWork(){
   const {free,tickets}=workloads(state)
   showJobs.hidden=elapsed!==null
@@ -230,18 +283,22 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   for(const t of tickets)row([t.name,...t.need],'#f1f8ff')
   const running=elapsed!==null
   const short=tickets[1].need[2]-free[2]
-  result.textContent=state.linked?'Storm model needs '+short+' more cooling units. Pod upgrades are unavailable in this build.':'Connect both switches to run a ticket.'
+  result.textContent=!state.linked?'Connect both switches to run a ticket.':
+   short>0?'Storm model needs '+short+' more cooling units. Return → Cooling to fit the manifold.':
+   !loopReady()?'Manifold unavailable · Reload to retry':'Manifold active · +2 cooling · No extra power'
   meter.hidden=!running;meter.value=elapsed??0
-  runJob.hidden=!state.linked||tickets[0].done
-  runJob.disabled=!tickets[0].eligible
-  runJob.textContent=running?'Cancel render':'Run City render · 100 pts'
+  for(const [i,btn] of [runJob,storm].entries()){
+   btn.hidden=!state.linked||tickets[i].done||running&&task!==i
+   btn.disabled=!tickets[i].eligible||i===1&&!loopReady()
+   btn.textContent=running?'Cancel job':'Run '+tickets[i].name+' · '+(i?150:100)+' pts'
+  }
   toggle.hidden=running
-  if(state.workloadScore)$('sim').textContent='City render delivered · 100 workload points'
-  else if(running)$('sim').textContent='Simulating City render · 3 seconds'
+  if(running)$('sim').textContent='Simulating '+tickets[task].name+' · 3 seconds'
+  else if(state.workloadScore)$('sim').textContent=[state.cityDone?'City render':'',state.stormDone?'Storm model':''].filter(Boolean).join(' + ')+' delivered · '+state.workloadScore+' workload points'
  }
- runJob.onclick=()=>{
-  if(!overview||!ready()||!fitted(0)||!fitted(1)||!workloads(state).tickets[0].eligible)return
-  elapsed=elapsed===null?0:null
+ for(const [i,btn] of [runJob,storm].entries())btn.onclick=()=>{
+  if(!overview||!ready()||!fitted(0)||!fitted(1)||!workloads(state).tickets[i].eligible||i===1&&!loopReady())return
+  task=i;elapsed=elapsed===null?0:null
   draw()
  }
  function advanceWork(){
@@ -252,7 +309,8 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   elapsed=null
   if(!overview||!ready()||!fitted(0)||!fitted(1)){draw();return}
   try{
-   state=handover(localStorage,raw,0);raw=state.raw;draw()
+   if(task===1&&!loopReady()){draw();return}
+   state=handover(localStorage,raw,task);raw=state.raw;draw()
   }catch{panel.textContent='Progress changed or unavailable. Reload to check delivery.'}
  }
  const walkFov=cam.fov
@@ -321,9 +379,26 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  }
  function serviceUI(){
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
-  showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
+  swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
   const eligible=state.online&&fitted(0)&&fitted(1)
+  cool.hidden=!active||focus||!(eligible||state.manifold)
+  if(state.manifold)back.hidden=true
+  if(bay){
+   for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
+   service.hidden=false;service.textContent=review?'Cancel':'Return'
+   $('stick').style.visibility='hidden'
+   const fittedNow=state.manifold
+   const cost='$'+manifoldPrice.toLocaleString('en-US')
+   $('phase').textContent='05B / West utility bay'
+   $('desc').textContent=(fittedNow?'Installed':'Preview')+' · Cooling manifold'
+   $('sim').textContent=unavailable?'Model unavailable · Reload to retry':loading?'Loading manifold…':
+    !fittedNow&&!clearBay()?'Step away from the west bay first':fittedNow?'Capacity 77 → 75 on removal · Full refund':'Capacity 75 → 77 · Existing pump · Fully refundable'
+   swap.hidden=false
+   swap.disabled=!fittedNow&&(!loopReady()||!clearBay()||state.funds.siteCash<manifoldPrice)
+   swap.textContent=(review?'Confirm ':'')+(fittedNow?'Refund ':'Install ')+cost
+   return
+  }
   fabric.hidden=!eligible||!active||focus
   fabric.textContent=state.linked?'Workloads · Linked':'Link racks'
   if(overview){
@@ -400,12 +475,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    toggle.disabled=true;setTimeout(()=>{toggle.disabled=false},500)
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
- function leave(){elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
+ function leave(){bay=review=false;syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
  function select(i){
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>focus?leave():select(0)
+ service.onclick=()=>{if(bay&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -429,6 +504,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    cam.position.set(60,narrow?1.15:1.8,narrow?.45:1.45)
    cam.setTarget(new V(60,narrow?2.25:1.67,6))
    keyLight.intensity=0;return
+  }
+  if(bay){
+   const slim=scene.getEngine().getAspectRatio(cam)<.8
+   cam.position.set(slim?60.1:59.1,1.56,slim?4.35:4.6)
+   cam.setTarget(new V(56.55,slim?1.76:1.19,3.11))
+   keyLight.position.set(57.55,1.85,3.55);keyLight.intensity=.55;return
   }
   kit.root.computeWorldMatrix(true)
   const point=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),kit.root.getWorldMatrix())
@@ -482,6 +563,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  panel.onkeydown=e=>{if(e.repeat)e.preventDefault();if(e.key==='Escape'){pending=null;leave()}}
  window.addEventListener('keydown',e=>{if(focus&&e.key==='Escape'){leave();e.preventDefault()}})
  sync();draw()
+ if(state.manifold)loadLoop()
  return {get walking(){return walk&&!focus},
   get cooling(){return walk&&!!(state.grid&2)},
   surface(p){

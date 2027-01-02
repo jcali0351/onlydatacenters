@@ -9,6 +9,29 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  document.querySelector('header small').textContent='05B · ASSEMBLY'
  let raw=localStorage.getItem(key),state=lot(raw)
  for(const m of scene.meshes)if(!m.isDescendantOf(actor)&&m!==contact&&m.name!=='skyDome')m.isVisible=false
+ const compact=matchMedia('(max-width:700px), (pointer:coarse) and (max-height:550px)')
+ const fold=document.createElement('button'),style=document.createElement('style')
+ fold.id='fold05';fold.type='button';fold.setAttribute('aria-controls','job')
+ panel.before(fold);panel.setAttribute('aria-label','Hall 05B construction and inspection')
+ style.textContent=[
+  '#fold05{position:fixed;right:10px;bottom:max(14px,env(safe-area-inset-bottom));min-height:46px;z-index:3;background:#092439;color:#9cecff;border:1px solid #5198b2}',
+  '#fold05:focus-visible{outline:3px solid white}',
+  '@media '+compact.media+'{',
+  'footer>div:last-child,footer>span{display:none}',
+  '#job{top:64px;left:8px;padding:8px;line-height:1.35;max-height:min(33dvh,calc(100dvh - 195px));overscroll-behavior:contain;touch-action:pan-y;scroll-padding:6px}',
+  '#job button{min-height:44px;max-width:100%;margin-top:4px}',
+  '#mode{right:10px;top:auto;bottom:78px}',
+  '}'
+ ].join('')
+ document.head.append(style)
+ function collapse(hidden){
+  panel.hidden=hidden;fold.setAttribute('aria-expanded',String(!hidden))
+  fold.textContent=hidden?'Show controls':'Hide controls'
+ }
+ function resizePanel(){fold.hidden=!compact.matches;collapse(false)}
+ compact.addEventListener('change',resizePanel);resizePanel()
+ fold.onclick=()=>collapse(!panel.hidden)
+ fold.onkeydown=e=>{if(e.repeat&&e.key==='Enter')e.preventDefault()}
  const ghost=new B.StandardMaterial('snap',scene)
  ghost.disableLighting=true;ghost.emissiveColor=B.Color3.FromHexString('#12cfff');ghost.alpha=.52
  const records=[]

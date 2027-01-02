@@ -104,6 +104,7 @@ export function dossiers(clear){
    btn.onclick=()=>{render(k);q('button').focus({preventScroll:true})}
    q('.cvNearby').append(btn)
   }
+  inspect(d,key)
   d.scrollTop=0
  }
  addEventListener('keydown',e=>{
@@ -146,4 +147,115 @@ export function dossiers(clear){
   }
  }
  return {begin,tag,end,open:()=>d.open}
+}
+
+// 013A cosmetic catalog subset. The world and inspector use the same packaged meshes.
+const parts={
+ pack:['gear','pack','Field pack'],radio:['gear','gadget','Site radio'],
+ amber:['gun-ak47-lite','','Amber · stowed prop'],modular:['gun-m4-lite','','Modular · stowed prop']
+}
+// Chest-local *visual* offsets derived from the four bind poses. No simulation state.
+export const wardrobe={
+ 'companion-tang':[-.139,['pack',0,.015,-.233,.76,0],['amber',-.025,.05,-.327,.45,1.04]],
+ associate:[0,['pack',0,.094,-.224,.68,0],['modular',.01,.117,-.332,.425,-1.13]],
+ 'agent-hale':[-.042,['pack',0,-.012,-.218,.86,0],['radio',-.117,.029,.173,.68,-.07]],
+ 'agent-brooks':[-.056,['radio',.104,.022,.133,.61,.07],['pack',0,.026,-.195,.65,0]]
+}
+const base=new URL('/studio/cast/',location.href)
+const objects=new Map()
+function threePart(loader,id){
+ const [file,node]=parts[id]
+ if(!objects.has(file))objects.set(file,loader.loadAsync(new URL(file+'.glb',base).href).then(g=>g.scene))
+ return objects.get(file).then(root=>{
+  const m=(node?root.getObjectByName(node):root.children[0]).clone()
+  m.position.setScalar(0);m.name='Wardrobe · '+id
+  return m
+ })
+}
+export function dress(T,loader,actor,key){
+ const bone=actor.getObjectByName('Chest')
+ if(!bone||!wardrobe[key])return
+ const [pitch,...kit]=wardrobe[key]
+ for(const [id,x,y,z,scale,roll] of kit){
+  threePart(loader,id).then(m=>{
+   const pivot=new T.Group();pivot.rotation.x=-pitch
+   m.scale.multiplyScalar(scale);m.rotation.z=roll;m.position.set(x,y,z)
+   pivot.add(m);bone.add(pivot)
+  }).catch(()=>{})
+ }
+}
+export function createWardrobe(B,load){
+ const cache=new Map()
+ return (g,key)=>{
+  const chest=g.skeletons[0]?.bones.find(b=>b.name==='Chest')?.getTransformNode()
+  if(!chest||!wardrobe[key])return
+  const [pitch,...kit]=wardrobe[key]
+  for(const [id,x,y,z,scale,roll] of kit){
+   const [file,node]=parts[id]
+   if(!cache.has(file))cache.set(file,load(file).then(({root,g})=>{
+    root.setEnabled(false);return g.meshes.slice(1)
+   }))
+   cache.get(file).then(meshes=>{
+    const source=node?meshes.find(m=>m.name===node):meshes[0]
+    if(!source)return
+    const pivot=new B.TransformNode('Costume',chest.getScene())
+    pivot.parent=chest;pivot.rotation.x=-pitch
+    const m=source.clone('Wardrobe · '+id,pivot,true)
+    m.isPickable=false;m.rotationQuaternion=null;m.rotation.set(0,0,roll)
+    m.scaling.scaleInPlace(scale);m.position.set(x,y,z);m.setEnabled(true)
+   }).catch(()=>{})
+  }
+ }
+}
+let renderer
+function inspect(d,key){
+ d.querySelector('.cvKit')?.remove()
+ if(!Object.hasOwn(wardrobe,key))return
+ const card=document.createElement('div'),label=document.createElement('small'),tools=document.createElement('div')
+ card.className='cvKit';card.style.margin='12px 0'
+ label.textContent='INSPECT  /  COSMETIC GEAR'
+ tools.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0'
+ const frame=document.createElement('div')
+ card.append(label,tools,frame);d.querySelector('details').before(card)
+ let sequence=0
+ for(const [id] of wardrobe[key].slice(1).sort((a,b)=>Number(a[0]==='pack')-Number(b[0]==='pack'))){
+  const button=document.createElement('button')
+  button.type='button';button.style.cssText='margin:0;padding:7px 9px;font-size:12px'
+  button.textContent=parts[id][2];tools.append(button)
+  button.onclick=async()=>{
+   const token=++sequence
+   frame.textContent='Opening model…'
+   const active=()=>token===sequence&&d.open&&card.isConnected
+   try{
+    const [T,lib]=await Promise.all([import(new URL('../vendor/three.module.min.js',base).href),import(new URL('loader.js',base).href)])
+    const Loader=lib.factory(T).GLTFLoader
+    const m=await threePart(new Loader(),id)
+    if(!active())return
+    renderer??=new T.WebGLRenderer({antialias:true,alpha:false})
+    const r=renderer,canvas=r.domElement
+    canvas.style.cssText='width:100%;height:auto;aspect-ratio:12/7;display:block;touch-action:pan-y;border-radius:10px;cursor:grab'
+    canvas.setAttribute('aria-label',button.textContent+' · drag to rotate')
+    r.setSize(600,350,false)
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(29,600/350,.01,30)
+    scene.background=new T.Color(0x274254)
+    const sun=new T.DirectionalLight(0xfff3e4,2.6);sun.position.set(3,4,5)
+    const group=new T.Group(),bounds=new T.Box3().setFromObject(m),size=bounds.getSize(new T.Vector3())
+    m.position.sub(bounds.getCenter(new T.Vector3()))
+    group.scale.setScalar(1/Math.max(size.y,size.x*.66,size.z));group.add(m)
+    group.rotation.set(.11,id==='pack'?2.75:.32,.02)
+    scene.add(group,sun,new T.HemisphereLight(0xffffff,0xc4d8e8,2.1));cam.position.z=2.55
+    const turn=by=>{if(active()){group.rotation.y+=by;r.render(scene,cam)}}
+    let start=null
+    canvas.onpointerdown=e=>{start=e.clientX;canvas.setPointerCapture(e.pointerId)}
+    canvas.onpointermove=e=>{if(start!==null){turn((e.clientX-start)*.02);start=e.clientX}}
+    canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{start=null}
+    const controls=document.createElement('div');controls.style.cssText='display:flex;gap:6px;margin-top:5px'
+    for(const [text,fn] of [['↶ Left',()=>turn(-.6)],['Right ↷',()=>turn(.6)],['Hide',()=>frame.replaceChildren()]]){
+     const b=document.createElement('button');b.type='button';b.textContent=text;b.style.margin='0';b.onclick=fn;controls.append(b)
+    }
+    frame.replaceChildren(canvas,controls);turn(0)
+    controls.scrollIntoView({block:'nearest'})
+   }catch{if(active())frame.textContent='Model preview unavailable.'}
+  }
+ }
 }

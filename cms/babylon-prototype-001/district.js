@@ -1,4 +1,4 @@
-import {dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
+import {createWardrobe,dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
 import {supplier} from './supplier.js'
 import {brief,record} from './campaign.mjs'
 import {key} from './route.js'
@@ -194,6 +194,7 @@ export function district(scene,mat,addBox,load,travel,stop){
   l.old=ms;upload(l.mesh,ms.map(o=>o.world))
  }
  const profiles={"morgan": [-22, -19, "Morgan", "I’ll meet the crew at the hall."], "leena": [22, -19, "Leena", "One last review and we can sign off."], "town-activist": [-24, -21, "Community advocate", "Please hear us out."], "town-organizer": [-20, -21, "Organizer", "Everyone gets a turn to speak."], "town-chair": [20, -21, "Chair", "Let’s open the floor for questions."], "town-councilor": [24, -21, "Councilor", "I’ll bring your questions to the council."], "associate": [-54, -21, "Sammy Ying", "Victor has the latest parts list."]};
+ const wear=createWardrobe(B,load)
  const team=fieldTeam(-16.8,-21.25)
  async function loadAgent(a){
   a.requested=true
@@ -207,7 +208,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    idle.start(true);walk.start(true);walk.weight=0;idle.weight=1
    root.rotationQuaternion=null
    Object.assign(a,{root,idle,walk})
-   ready.add(a.key)
+   wear(g,a.key);ready.add(a.key)
   }catch{console.warn('Visitor unavailable',a.key)}
  }
  const residents=[]
@@ -218,6 +219,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    for(const a of g.animationGroups)a.stop()
    const bones=g.skeletons[0]?.bones.map(b=>b.getTransformNode())
    if(n==='associate'){
+    wear(g,n)
     for(const i of [3,8]){
      const sign=i===3?1:-1
      bones[i].rotationQuaternion=null;bones[i].rotation.set(.035,.025*sign,-sign*.315)
@@ -308,7 +310,7 @@ export function district(scene,mat,addBox,load,travel,stop){
  try{raw=localStorage.getItem(key);path=brief(raw);unlocked=path.stage===15}catch{}
  const briefing=map.querySelector('#brief')
  briefing.textContent=path?.title||'Save unavailable · Free walk only'
- const merchant=supplier(scene,load,()=>raw,v=>{raw=v;path=brief(v)})
+ const merchant=supplier(scene,load,()=>raw,v=>{raw=v;path=brief(v)},wear)
  let goal=path?.story===1&&unlocked?6:path?.stage>=12&&!path.story?0:1
  const pins=map.querySelector('#pins'),jump=map.querySelector('#jump')
  stops.forEach(([name],i)=>{

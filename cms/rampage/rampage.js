@@ -1,4 +1,4 @@
-import {dossiers,fieldTeam,fieldPose} from "./cast-profiles.js";
+import {dress as fitCostume,dossiers,fieldTeam,fieldPose} from "./cast-profiles.js";
 import {createWaveDirector} from "./waveDirector.mjs";
 // ODC Matrix · Total Demolition. A destructible town, a drivable dozer and a first-person security mode.
 // Buildings are lists of box "chunks". Every chunk can break. After each hit, anything no longer connected
@@ -816,7 +816,7 @@ function walkInvestigators(dt,me){
     a.root=g.scene;a.root.name=a.name;a.root.visible=false;
     a.mix=new THREE.AnimationMixer(a.root);
     [a.idle,a.walk]=clips.map(c=>a.mix.clipAction(c).play());
-    scene.add(a.root);
+    scene.add(a.root);fitCostume(THREE,L,a.root,a.key);
    },undefined,()=>{if(!lite)request(true)});
    request(TOUCH||innerWidth<650||gfx.tier==="low");
   }
@@ -2050,7 +2050,7 @@ const victor=(()=>{
         mixer=m;clips=actions;actor=g.scene;
         actor.name=gala?"Gala companion":"Street colleague";actor.visible=false;
         actor.traverse(o=>{if(o.isSkinnedMesh)o.castShadow=!lite});
-        scene.add(actor);
+        scene.add(actor);if(!gala)fitCostume(THREE,L,actor,"companion-tang");
       },undefined,()=>{});
     }
     function step(dt,range){
@@ -2106,7 +2106,7 @@ const victor=(()=>{
         guest=actor;guest.visible=false;guest.name="Business associate";
         guest.scale.setScalar(.96);guest.rotation.y=angle;
         skin.castShadow=!TOUCH;
-        scene.add(guest);
+        scene.add(guest);fitCostume(THREE,L,guest,"associate");
       },undefined,()=>{});
     }
     if(!guest)return;

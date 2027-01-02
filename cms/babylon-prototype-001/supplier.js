@@ -2,7 +2,7 @@ import {createVictorTrade,SAFE_BRIEFINGS} from './victorTrade.mjs'
 import {lot,parts,reserve} from './lot.js'
 import {key} from './route.js'
 const $=id=>document.getElementById(id)
-export function supplier(scene,load,current,update){
+export function supplier(scene,load,current,update,wear){
  const d=document.createElement('dialog'),button=document.createElement('button')
  d.id='supply';button.id='meet';button.hidden=true;button.textContent='Victor · Trade [J]'
  d.innerHTML='<small>CEDAR VALLEY  /  SUPPLIER</small><h2>Victor Wang</h2><small>With Phillip Tong, Mei Ying and Sammy Ying</small><div id="balance"></div><p id="offer" role="status"></p><button id="order"></button><button id="cancelBuy">Cancel</button><hr><small>BRIEFINGS ONLY</small><button id="cold">Cold Manifest</button><button id="safe">Safe Passage</button><button id="leave">Return to street</button>'
@@ -52,6 +52,7 @@ export function supplier(scene,load,current,update){
     const {root,g}=await load(n);root.setEnabled(false)
     const b=root.getHierarchyBoundingVectors(true)
     for(const clip of g.animationGroups)clip.stop()
+    if(i===1)wear(g,'companion-tang')
     return {root,g,base:-b.min.y,morph:g.meshes.find(m=>m.morphTargetManager)?.morphTargetManager}
    }catch{return null}
   }))

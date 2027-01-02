@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {fitBoard,boardPrice,fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -598,6 +598,83 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const u=anchors(rack,'snap_u25'),top=anchors(rack,'snap_u37')
  const y=.085+u.y,z=-u.z
  const keyLight=new B.PointLight('bench',new V(58,1.85,5.68),scene);keyLight.intensity=0;keyLight.priority=20;keyLight.range=1.8
+ const boardTab=button('boardTab','Mainboard'),swapBoard=button('swapBoard','')
+ let boardView=false,boardReview=false,boardSource,boardLoading=false,boardFailed=false
+ function loadBoard(){
+  if(boardLoading||boardSource||boardFailed)return
+  boardLoading=true
+  B.SceneLoader.ImportMeshAsync('','../cast/','mainboard.glb',scene).then(g=>{
+   const root=g.meshes[0];root.setEnabled(false)
+   if(!root.getChildMeshes().some(m=>m.getTotalVertices()>0))throw Error('Empty supply')
+   boardSource=root
+  }).catch(()=>{boardFailed=true}).finally(()=>{
+   boardLoading=false
+   if(!scene.isDisposed){syncBoard();if(boardView)draw()}
+  })
+ }
+ function boardPanel(){
+  for(const b of [buy,remove,angle,visit,second,$('view'),$('reset')])b.hidden=true
+  $('stick').style.visibility='hidden'
+  const owned=!!(state.board&(1<<side)),short=!owned&&state.funds.siteCash<boardPrice
+  service.hidden=false;service.textContent=boardReview?'Cancel':'Back to tray'
+  $('phase').textContent='05B / Rack '+(side?'B':'A')+' · Mainboard'
+  $('desc').textContent=owned?'Modular board fitted · Refund restores standard':'Optional modular board · Inspect fit'
+  $('sim').textContent=boardFailed||boardSource&&!kit?.board?'Model unavailable · Reload to retry':!boardSource?'Loading board…':short?'Insufficient site cash':boardReview?'Site cash $'+state.funds.siteCash+' → $'+(state.funds.siteCash+(owned?boardPrice:-boardPrice)):''+(owned?'Fitted':'Preview')+' · Standard board retained · No stat change'
+  swapBoard.hidden=false;swapBoard.disabled=!owned&&(!kit?.board||short)
+  swapBoard.textContent=(boardReview?'Confirm ':'')+(owned?'Refund':'Install')+' $'+boardPrice
+ }
+ boardTab.onclick=()=>{
+  if(boardTab.hidden||!ready())return
+  boardView=true;detail=true;boardReview=false;loadBoard();syncBoard();draw()
+ }
+ swapBoard.onclick=()=>{
+  if(!boardView||swapBoard.disabled||!ready())return
+  if(!boardReview){boardReview=true;draw();return}
+  try{
+   state=fitBoard(localStorage,raw,side,!(state.board&(1<<side)));raw=state.raw
+   boardReview=false;boardView=false;syncBoard();draw();cue('latch')
+  }catch{boardReview=false;swapBoard.disabled=true;$('sim').textContent='Save changed · Reload before continuing'}
+ }
+
+ // Only the measured EIA chassis. Strip the two baked insert groups on private copies.
+ function syncBoard(){
+  if(!boardSource)return
+  kits.forEach((k,i)=>{
+   if(!k.chassis)return
+   const on=!!(state.board&(1<<i))||boardView&&side===i
+   if(on&&!k.board){
+    const cuts=[]
+    for(const m of k.chassis.getChildMeshes()){
+     const src=m.sourceMesh||m
+     if(src.getTotalVertices()!==4048)continue
+     const pos=src.getVerticesData('position'),idx=src.getIndices(),keep=[]
+     const inside=v=>Math.abs(pos[v*3])<.205&&pos[v*3+1]>=.011&&pos[v*3+2]>=-.481&&pos[v*3+2]<=-.229
+     for(let j=0;j<idx.length;j+=3){
+      if(!inside(idx[j])||!inside(idx[j+1])||!inside(idx[j+2]))keep.push(idx[j],idx[j+1],idx[j+2])
+     }
+     if((idx.length===4608&&keep.length===3852)||(idx.length===1728&&keep.length===1224))cuts.push({m,src,keep})
+    }
+    if(cuts.length!==2)return
+    for(const item of cuts){
+     const {m,src,keep}=item
+     const copy=item.copy=src.clone('05B open chassis',m.parent,true)
+     copy.makeGeometryUnique();copy.setIndices(keep)
+     copy.position.copyFrom(m.position);copy.scaling.copyFrom(m.scaling)
+     copy.rotationQuaternion=m.rotationQuaternion?.clone()??null;copy.rotation.copyFrom(m.rotation)
+     copy.setEnabled(true)
+    }
+    k.cuts=cuts
+    k.board=k.glb(boardSource,0,y+.009,z+.3545,[.735,.735,-.735])
+    k.baseplate=k.box(trim,0,y+.006,z+.3545,.305,.006,.235)
+    if(k.memory.length)k.socket=k.box(trim,0,y+.041,z+.3545,.126,.006,.134)
+   }
+   if(!k.board)return
+   for(const {m,copy} of k.cuts){m.isVisible=!on;copy.isVisible=on}
+   k.board.setEnabled(on);k.baseplate.isVisible=on
+   if(k.socket)k.socket.isVisible=on
+   for(const node of k.memory)node.position.y=y+(on?.044:.016)
+  })
+ }
  const psuTab=button('psuTab','Reserve PSU'),checkPsu=button('checkPsu','Simulate primary loss'),swapPsu=button('swapPsu','')
  let psuView=false,psuReview=false,psuSource,psuLoading=false,psuFailed=false
  function loadPsu(){
@@ -677,18 +754,20 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    kit.parts.push(node)
    return node
   }
-  if(n>=1)part(unit,0,y,z)
+  kit.memory=[]
+  if(state.board&(1<<i))loadBoard()
+  if(n>=1)kit.chassis=part(unit,0,y,z)
   if(state.psu&(1<<i))loadPsu()
   if(n>=2)for(let k=1;k<=8;k++){
    const t=anchors(unit,'snap_gpu'+k)
    part(gpu,t.x,y+t.y,z-t.z)
   }
-  if(n>=3)for(let k=0;k<16;k++)part(ram,(k-7.5)*.0075,y+.016,z+.3545).rotation.y=Math.PI/2
+  if(n>=3)for(let k=0;k<16;k++){const dimm=part(ram,(k-7.5)*.0075,y+.016,z+.3545);dimm.rotation.y=Math.PI/2;kit.memory.push(dimm)}
   if(n>=4)kit.switchNode=part(sw,0,.085+top.y+.022,-top.z+.106,[.232,.185,-.21])
   if(n)kit.panel=panelLights(kit,i,false)
   if(n===4)kit.ports=panelLights(kit,i,true)
   }
-  syncPsu();drawCable()
+  syncBoard();syncPsu();drawCable()
   kit=kits[side]
   for(const [idx,m] of supply)m.setEnabled(state.installed<=idx&&!pendingKit(0,idx))
  }
@@ -733,7 +812,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    !node.isDisposed()&&node.parent===kits[i].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
  }
  function serviceUI(){
-  psuTab.hidden=checkPsu.hidden=swapPsu.hidden=true
+  boardTab.hidden=swapBoard.hidden=psuTab.hidden=checkPsu.hidden=swapPsu.hidden=true
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
   shelf.hidden=!active||focus||!hardware.every(Boolean)
   target.hidden=pick[1].hidden=pick[2].hidden=true
@@ -789,6 +868,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    if(eligible)drawWork()
    return
   }
+  if(boardView){boardPanel();return}
   if(psuView){psuPanel();return}
   second.hidden=!active||focus
   second.textContent='Rack B · '+state.bCount+'/4'
@@ -853,7 +933,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
  function leave(){
-  psuView=psuReview=false;syncPsu();shopping=false;order=0
+  boardView=boardReview=false;syncBoard();psuView=psuReview=false;syncPsu();shopping=false;order=0
   for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
   storageView=false;trial=null;if(cabinet)syncBattery()
   powerView=bay=review=false;syncStrip();syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
@@ -861,7 +941,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>{if(psuView){if(psuReview)psuReview=false;else psuView=false;syncPsu();draw();return}if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
+ service.onclick=()=>{if(boardView){if(boardReview)boardReview=false;else boardView=false;syncBoard();draw();return}if(psuView){if(psuReview)psuReview=false;else psuView=false;syncPsu();draw();return}if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -919,6 +999,11 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   kit.root.computeWorldMatrix(true)
   const point=(x,h,d)=>V.TransformCoordinates(new V(x,h,d),kit.root.getWorldMatrix())
   const portrait=scene.getEngine().getAspectRatio(cam)<.8
+  if(boardView){
+   cam.position.copyFrom(point(.025,y+(portrait?.82:.43),z+.29))
+   cam.setTarget(point(0,y+.03,z+(portrait?.45:.3545)))
+   keyLight.position.copyFrom(point(.04,y+.36,z+.32));keyLight.intensity=.20;return
+  }
   if(psuView){
    cam.position.copyFrom(point(.158,y+(portrait?.69:.52),z+.337))
    cam.setTarget(point(.167,y+.103,z+(portrait?.49:.415)))
@@ -949,9 +1034,11 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   serviceUI();displayStatus()
   if(!angle.hidden){
    const installed=!!(state.psu&(1<<side))
+   const upgraded=!!(state.board&(1<<side))
+   boardTab.hidden=false;boardTab.textContent=upgraded?'Mainboard · Fitted':'Mainboard'
    psuTab.hidden=false;psuTab.textContent=installed?'Reserve PSU · Fitted':'Add reserve PSU'
-   if(installed&&(side?state.bCount:state.installed)===1){
-    remove.hidden=true;$('sim').textContent='Refund the PSU before removing this chassis'
+   if((installed||upgraded)&&(side?state.bCount:state.installed)===1){
+    remove.hidden=true;$('sim').textContent='Refund optional kits before removing this chassis'
    }
   }
   const route=$('routeText'),note=visitorNote()

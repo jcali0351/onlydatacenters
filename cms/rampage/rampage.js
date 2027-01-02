@@ -2067,26 +2067,50 @@ const victor=(()=>{
     for(const f of roster)if(f.on&&!f.dead)layDown(f);
     roster.clear();if(suv)suv.visible=false;banner.hidden=true;
   }
-  tick.clearRelay=()=>{endRelay();relay=false;cycle=0;wait=0};
+  const relayKey="odc.night-relay.v1";
+  let left=0;
+  function saveRelay(){
+    try{localStorage.setItem(relayKey,JSON.stringify({left,wait,cycle}));return true}
+    catch{return false}
+  }
+  tick.clearRelay=()=>{
+    endRelay();relay=false;left=cycle=wait=0;
+    try{
+      const s=JSON.parse(localStorage.getItem(relayKey));
+      if(!s||!Number.isFinite(s.left)||s.left<=0||s.left>600||
+        !Number.isFinite(s.wait)||s.wait<0||s.wait>120||
+        !Number.isInteger(s.cycle)||s.cycle<0||s.cycle>5)return;
+      ({left,wait,cycle}=s);relay=true;
+    }catch{}
+  };
   tick.isRelay=f=>roster.has(f);
   tick.forget=f=>roster.delete(f);
   function street(dt,active){
     banner.hidden=true;
     if(!active||!relay||!run||document.hidden)return;
-    wait=Math.max(0,wait-dt);
+    const prev=Math.ceil(left);
+    left=Math.max(0,left-dt);wait=Math.max(0,wait-dt);
+    if(left<=.00001){
+      endRelay();relay=false;left=wait=cycle=rest=0;sold=false;saveRelay();
+      say("Victor is back · Trade open");return;
+    }
+    if(prev!==Math.ceil(left))saveRelay();
     const local=Math.hypot(man.x+11,man.z+38.4)<26&&!camp.building&&!driving&&!panel?.on;
     if(!suv?.visible){
-      if(wait>0||!local||rest||(!shop&&document.querySelector("dialog[open]")))return;
+      if(!local||rest||document.querySelector("dialog[open]"))return;
+      if(wait>0||cycle>=5){
+        banner.hidden=false;banner.textContent="TRIAD   /   Victor returns in "+Math.ceil(left)+"s"+(wait<left&&cycle<5?" · SUV in "+Math.ceil(wait)+"s":"");return;
+      }
       if(shop)finish(shop);
       if(!suv){
         const [geometry,source]=firstMesh(gltf["lite-crossover"]),paint=source.clone();
         paint.color.setHex(0x292e38);paint.roughness=.38;
         suv=new THREE.Mesh(geometry,paint);suv.name="Night Relay SUV";suv.rotation.y=Math.PI/2;suv.castShadow=true;scene.add(suv);
       }
-      suv.visible=true;age=0;cycle++;wait=120;
+      suv.visible=true;age=0;cycle++;wait=120;saveRelay();
     }
     const arriving=age<3;age+=dt;
-    if(age>=35||!local){endRelay();say("Night Relay withdrew · Trade open");return}
+    if(age>=35||!local){endRelay();say("Triad withdrew · Victor away");return}
     const u=Math.min(1,age/3);
     suv.position.set(-17+8*(1-(1-u)**3),0,-34.8);
     if(age>=3&&arriving){
@@ -2096,9 +2120,9 @@ const victor=(()=>{
       }
     }
     const activeCount=[...roster].filter(f=>f.on&&!f.dead).length;
-    if(age>=3&&!activeCount){endRelay();say("Night Relay clear · Trade open");return}
+    if(age>=3&&!activeCount){endRelay();say("Triad clear · Victor away");return}
     banner.hidden=false;
-    banner.textContent="NIGHT RELAY  /  "+cycle+"   ·   "+(age<3?"Black SUV arriving":activeCount+" rivals · "+Math.ceil(35-age)+"s")+"   ·   Trade on hold";
+    banner.textContent="TRIAD  /  "+cycle+"   ·   "+(age<3?"Black SUV arriving":activeCount+" rivals · "+Math.ceil(35-age)+"s")+"   ·   Trade on hold";
   }
 
   function load(){
@@ -2123,7 +2147,7 @@ const victor=(()=>{
     }
     const distance=Math.hypot(man.x-x,man.z+38.4);
     if(active&&run&&!loading&&distance<35)load();
-    root.visible=!!(active&&!suv?.visible&&!rest&&mesh&&distance<48&&(run||paused));
+    root.visible=!!(active&&!relay&&!suv?.visible&&!rest&&mesh&&distance<48&&(run||paused));
     near=root.visible&&run&&!camp?.building&&!driving&&distance<3.6&&man.y<2;
     prompt.hidden=!near||!!shop;
     if(!root.visible&&guest){guest.visible=false;lastX=undefined}
@@ -2221,8 +2245,41 @@ const victor=(()=>{
     pauseButton.style.display=exit.style.display="inline-block";d.append(pauseButton);
     const eventButton=document.createElement("button");eventButton.type="button";eventButton.id="relayJoin";
     eventButton.style.cssText=style+";color:#ffda8a";
-    eventButton.textContent=relay?"End Night Relay · "+Math.ceil(wait)+"s to next SUV":"Start Night Relay · Rivals every 2 min here";
-    eventButton.onclick=()=>{if(!inRange()||shop!==d)return;if(relay)tick.clearRelay();else relay=true;finish(d)};
+    eventButton.textContent="Challenge Victor · Triad signal duel";
+    eventButton.onclick=()=>{
+      if(!inRange()||shop!==d||relay)return;
+      d.services=null;d.classList.remove("vs");d.setAttribute("aria-label","Triad signal duel with Victor");
+      d.replaceChildren();
+      const h=document.createElement("h2");h.textContent="Victor Wang · Triad";
+      const intro=document.createElement("p");
+      intro.textContent="Match three signals to defeat Victor. Two misses end the duel. Win and he leaves for 10 minutes of Campaign play. Rival SUVs visit this block every 2 minutes. No credits at stake.";
+      const meter=document.createElement("progress");meter.max=3;meter.style.cssText="width:100%;accent-color:#00c7f6";meter.setAttribute("aria-label","Victor shield");
+      status.id="duel";status.style.cssText="padding:10px 0;color:#75e8ff;font-weight:bold";
+      body.replaceChildren();body.hidden=false;
+      d.append(h,intro,meter,status,body,exit,pauseButton);
+      d.scrollTop=0;
+      const signals=["Flux","Ion","Arc"];
+      let shield=3,miss=0,code=-1;
+      function round(){
+        code=(code+1+Math.floor(Math.random()*(code<0?3:2)))%3;
+        meter.value=shield;status.dataset.code=code;
+        status.textContent="Shield "+shield+"/3 · Match "+signals[code]+" · Misses "+miss+"/2";
+      }
+      signals.forEach((label,i)=>{
+        const button=item(label,()=>{
+          if(shop!==d||!inRange()||relay||!button.isConnected)return;
+          if(i!==code)miss++;else shield--;
+          if(miss===2){finish(d);say("Victor wins · Trade open");return}
+          if(shield){round();return}
+          left=600;cycle=wait=0;
+          if(!saveRelay()){left=0;body.replaceChildren();status.textContent="Cannot save duel. Trade remains open.";exit.focus();return}
+          relay=true;sold=false;rest=0;near=false;
+          finish(d);say("Victor defeated · Back in 10 active minutes");
+        });
+        button.id="duel"+i;
+      });
+      round();body.firstChild.focus({preventScroll:true});
+    };
     d.insertBefore(eventButton,exit);
     d.oncancel=e=>{e.preventDefault();finish(d)};
     d.onclose=()=>finish(d);
@@ -2237,7 +2294,7 @@ const victor=(()=>{
     try{
       const m=await import("./tech-race-adapter.js");
       data??=camp.techRace?{catalog:camp.techRace.catalog,contractsPack:camp.techRace.contractsPack,assets:camp.techRace.assets}:await m.loadTechRacePackageData();
-      if(shop!==d||!d.open||!inRange())return;
+      if(shop!==d||!d.services||!d.open||!inRange())return;
       const a=camp.techRace||m.createNativeTechRaceAdapter({...data,campaign:camp});
       function list(){
         const state=a.getState();body.replaceChildren();
@@ -2271,7 +2328,7 @@ const victor=(()=>{
         buy.style.background="#00c7f6";buy.style.color="#041922";
       }
       relist=list;list();
-    }catch{status.textContent="Workbench unavailable. No order placed."}
+    }catch{if(d.services)status.textContent="Workbench unavailable. No order placed."}
   }
   tick.galaGuest=galaGuest.visible;
   tick.colleague=colleague.visible;
@@ -2333,7 +2390,7 @@ const characterStatus=(()=>{
       const hp=Math.min(100,Math.ceil(100*f.hp/f.hp0));
       const height=f.human?(f.crawl?1.05:2.16):FLY.has(f.type)?1.05:
         f.type==="tank"?3.1:f.type==="mite"?.85:f.type==="hound"?1.35:2.45*f.k;
-      const role=victor.isRelay(f)?"Relay":f.human?"Rival":f.type==="tank"?"Armor":FLY.has(f.type)?"Drone":f.type==="boss"?"Boss":"Bot";
+      const role=victor.isRelay(f)?"Triad":f.human?"Rival":f.type==="tank"?"Armor":FLY.has(f.type)?"Drone":f.type==="boss"?"Boss":"Bot";
       add(f,height,role+" "+hp+"%",hp);
     }
     choices.sort((a,b)=>(b.label==="Victor Wang")-(a.label==="Victor Wang")||a.d-b.d);

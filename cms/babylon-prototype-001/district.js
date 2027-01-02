@@ -88,16 +88,79 @@ export function district(scene,mat,addBox,load,travel,stop){
   for(let k=0;k<3;k++)block(cross,x,-.053,z+(k-1)*(d-9)/3,9,.094,(d-9)/3)
   for(let k=lo+8;k<hi-6;k+=6)block(paint,x,.001,k,.11,.01,2.5)
  }
+ function cafe(x,z,H){
+  const cream=opaque('plaster','#fff0d4','Concrete'),oak=opaque('oak','#703614'),teal=opaque('velvet','#072628')
+  const brass=opaque('brass','#f2ad58'),bulb=opaque('opal','#ffedcd'),tile=opaque('travertine','#dbbd99','Concrete')
+  bulb.emissiveColor=new B.Color3(1,.72,.4)
+  const pane=new B.StandardMaterial('clear glazing',scene)
+  pane.alpha=.095;pane.diffuseColor=C('#97e8fc');pane.backFaceCulling=false;pane.disableDepthWrite=true
+  // Local depth runs inward from the street. The permanent shell has a 2.12 m opening.
+  const box=(m,u,y,v,w,h,d)=>block(m,x+u,y,z-v,w,h,d)
+  const barrier=(u,v,w,d,h)=>solid(x+u,z-v,w,d,h)
+  box(walls[1],0,(H+3.5)/2,5,26,H-3.5,10)
+  box(teal,0,1.75,8.6,10.4,3.5,2.8);barrier(0,8.6,10.4,2.8,H)
+  box(tile,0,.009,3.6,10.4,.04,7.2)
+  box(cream,0,3.35,3.6,10.4,.3,7.2)
+  for(let k=-6;k<=6;k++)box(oak,k*.8,.03,3.6,.007,.002,7.2)
+  for(let k=1;k<9;k++)box(oak,0,.031,k*.8,10.4,.002,.007)
+  box(teal,0,2.86,0,2.12,.68,.28)
+  for(const sign of [-1,1]){
+   box(walls[1],sign*9.1,1.75,5,7.8,3.5,10);barrier(sign*9.1,5,7.8,10.44,H)
+   box(cream,sign*5.17,1.6,3.6,.06,3.2,7.2)
+   box(oak,sign*5.1,.48,3.6,.09,.96,7.2)
+   box(brass,sign*5.1,.96,3.6,.11,.035,7.2)
+   const u=sign*3.13
+   barrier(u,0,4.14,.32,3.5)
+   box(teal,u,.23,0,4.14,.46,.32)
+   box(teal,u,2.99,0,4.14,.42,.32)
+   for(const j of [-1,1]){
+    box(cream,u+2*j,1.62,0,.14,2.32,.36)
+    box(dark,u+1.90*j,1.62,0,.06,2.32,.2)
+    box(cream,u,1.62+j*1.16,0,4.14,.1,.46)
+    box(dark,u,1.62+j*1.08,0,3.75,.055,.19)
+   }
+   box(dark,u,1.62,0,.046,2.14,.11);box(dark,u,2.23,0,3.76,.053,.11)
+   const sheet=B.MeshBuilder.CreatePlane('shop glass',{width:3.76,height:2.12},scene)
+   sheet.position.set(x+u,1.62,z);sheet.material=pane
+   // Door leaves folded back along the inner reveals.
+   place('town-door',x+sign*1.23,1.26,z-.81,1.23,2.48,.26,-sign*pi/2,45)
+   barrier(sign*1.23,.81,.26,1.23,2.5)
+   for(let k=0;k<17;k++)box(oak,sign*(3.12+k*.12),1.6,7.14,.065,3.2,.09)
+   box(teal,u,.039,4.01,3.27,.014,4.42)
+   box(brass,u,.047,4.01,3.09,.004,4.24);box(teal,u,.05,4.01,3,.004,4.15)
+   for(const v of [2.1,5.3]){
+    box(dark,u,2.9,v,.024,.62,.024)
+    box(brass,u,2.58,v,.61,.09,.61);box(bulb,u,2.5,v,.52,.075,.52)
+   }
+   box(bulb,sign*4.93,3.17,3.7,.065,.05,6.8)
+   box(oak,u,.47,4,1.33,.085,.76);barrier(u,4,1.33,.76,.51)
+   for(const j of [-1,1])box(dark,u+j*.52,.24,4,.06,.38,.68)
+   for(const [id,v,w,h,d,a,off] of [
+    ['Sofa',5.54,2.094,1.148,1.176,0,0],['Chair',2.54,1.01,.86,.87,pi,0],
+    ['Lamp',5.32,.35,1.48,.34,0,sign*1.42],['Shelf',6.91,1.36,1.68,.48,0,0]
+   ]){
+    place('lounge:'+id,x+u+off,(id==='Shelf'?.029:.053)+h/2,z-v,w,h,d,a,52)
+    if(id!=='Shelf')box(dark,u+off,.052,v,w*.99,.002,d*.97)
+    barrier(u+off,v,w,d,h)
+   }
+  }
+  place('lounge:Console',x,.69,z-6.8,1.45,1.32,.61,pi,52)
+  barrier(0,6.8,1.45,.61,1.32)
+  label('WAYFARER    /    READING ROOM',x,2.22,z-7.16,5.52,.66,pi)
+  label('OPEN',x,2.86,z+.17,1.7,.4,pi)
+ }
  function terrace(x,z,dir,i){
   const a=dir>0?pi:0,D=10,W=26,H=7.8+(i%3)*3.15
   const front=z+dir*5
-  solid(x,z,W,D+.44,H);lots.push([x,z,W,D,0])
-  block(walls[i%5],x,H/2,z,W,H,D);block(dark,x,H,z,W+.54,.38,D+.55)
+  lots.push([x,z,W,D,0])
+  if(i===1)cafe(x,front,H)
+  else {solid(x,z,W,D+.44,H);block(walls[i%5],x,H/2,z,W,H,D)}
+  block(dark,x,H,z,W+.54,.38,D+.55)
   block(rail,x,3.68,z,W+.2,.19,D+.21)
   for(const side of [-1,1]){
    const f=z+side*5,r=side>0?pi:0
    for(let k=-3;k<=3;k++){
-    facade(k===0?'Entry':'Store',x+k*3.54,1.63,f+side*.1,k===0?2.35:3.22,3.15,.3,r,78)
+    if(i!==1||side<0||Math.abs(k)>1)facade(k===0?'Entry':'Store',x+k*3.54,1.63,f+side*.1,k===0?2.35:3.22,3.15,.3,r,78)
     for(let y=5.89;y<H-1;y+=3.15)facade(k%3?'Sash':'Bay',x+k*3.54,y,f+side*.15,2.02,2.45,.45,r,66)
    }
    block(slate,x,3.25,f+side*.48,W,.22,1.02)
@@ -239,7 +302,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    const walk=g.animationGroups.find(a=>a.name==='Walk')
    walk.start(true,.84);walkers.push({root,side});ready.add(n);return
   }
-  const multi=n==='town-facades',tree=n.startsWith('tree-')
+  const multi=n==='town-facades'||n==='lounge',tree=n.startsWith('tree-')
   const bounds=root.getHierarchyBoundingVectors(true)
   const originals=g.meshes.slice(1)
   const parts=originals.map(o=>[o,o.computeWorldMatrix(true).clone()])
@@ -263,7 +326,8 @@ export function district(scene,mat,addBox,load,travel,stop){
  const ids=[...new Set([...pending.keys()].map(n=>n.split(':')[0])),'town-neighbor','town-planner',...Object.keys(profiles)]
  async function pump(){
   for(const n of ids){
-   if(busy.has(n)||(profiles[n]?Math.hypot(profiles[n][0]-here.x,profiles[n][1]-here.z)>18:!n.startsWith('town-')&&![...pending.get(n)].some(o=>Math.hypot(o.x-here.x,o.z-here.z)<o.dist+22)))continue
+   if(n==='lounge'&&Math.hypot(here.x-22,here.z+25)>21)continue
+   if(busy.has(n)||(profiles[n]?Math.hypot(profiles[n][0]-here.x,profiles[n][1]-here.z)>18:n!=='lounge'&&!n.startsWith('town-')&&![...pending.get(n)].some(o=>Math.hypot(o.x-here.x,o.z-here.z)<o.dist+22)))continue
    busy.add(n);try{await stream(n)}catch(e){console.warn('District unavailable',n,String(e))}
    await new Promise(resolve=>setTimeout(resolve,95))
   }
@@ -378,7 +442,7 @@ export function district(scene,mat,addBox,load,travel,stop){
   document.body.dataset.district=[...ready].join(',')
   if(p.z>24||p.z< -18||Math.abs(p.x)>16||Math.abs(p.x)<17&&p.z< -8&&Math.cos(yaw)<0){
    document.getElementById('zone').textContent='CEDAR VALLEY  /  FREE WALK'
-   document.getElementById('title').textContent=p.z< -45?'Maple Heights':p.z< -15?'Market Street':p.z>38?'North District':'Campus Way'
+   document.getElementById('title').textContent=Math.abs(p.x-22)<5.2&&p.z< -25.25&&p.z> -32.45?'Wayfarer Café':p.z< -45?'Maple Heights':p.z< -15?'Market Street':p.z>38?'North District':'Campus Way'
    document.getElementById('hint').textContent='Tap map for destinations'
   }
   const near=Math.hypot(p.x-58,p.z+5)<17

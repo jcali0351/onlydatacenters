@@ -1,4 +1,4 @@
-import {dossiers} from '../rampage/cast-profiles.js'
+import {dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
 import {supplier} from './supplier.js'
 import {brief,record} from './campaign.mjs'
 import {key} from './route.js'
@@ -22,6 +22,7 @@ export function district(scene,mat,addBox,load,travel,stop){
     list.push({x,z,d,k,state,v})
    }
    group?.forEach((a,i)=>add(a?.root,['victor','companion-tang','companion-evening'][i],i?'On site':document.getElementById('meet').hidden?'Move closer to trade':'Trade available · J'))
+   for(const a of team)add(a.root,a.key,a.moving?'Walking · Inquiry':'Available · Inquiry')
    for(const a of residents.concat(walkers))add(a.root,a.root.name.replace(/^town-/,''),a.walking||a.side?'Walking':'Present')
    list.sort((a,b)=>(b.k==='victor')-(a.k==='victor')||a.d-b.d)
    for(const {x,z,d,k,state,v} of list){
@@ -193,6 +194,22 @@ export function district(scene,mat,addBox,load,travel,stop){
   l.old=ms;upload(l.mesh,ms.map(o=>o.world))
  }
  const profiles={"morgan": [-22, -19, "Morgan", "I’ll meet the crew at the hall."], "leena": [22, -19, "Leena", "One last review and we can sign off."], "town-activist": [-24, -21, "Community advocate", "Please hear us out."], "town-organizer": [-20, -21, "Organizer", "Everyone gets a turn to speak."], "town-chair": [20, -21, "Chair", "Let’s open the floor for questions."], "town-councilor": [24, -21, "Councilor", "I’ll bring your questions to the council."], "associate": [-54, -21, "Sammy Ying", "Victor has the latest parts list."]};
+ const team=fieldTeam(-16.8,-21.25)
+ async function loadAgent(a){
+  a.requested=true
+  try{
+   const lite=()=>load(a.key+'-lod1')
+   const {root,g}=await (touch||innerWidth<650?lite():load(a.key).catch(lite))
+   root.setEnabled(false)
+   for(const c of g.animationGroups)c.stop()
+   const [idle,walk]=['Idle','Walk'].map(n=>g.animationGroups.find(c=>c.name===n))
+   if(!idle||!walk)return
+   idle.start(true);walk.start(true);walk.weight=0;idle.weight=1
+   root.rotationQuaternion=null
+   Object.assign(a,{root,idle,walk})
+   ready.add(a.key)
+  }catch{console.warn('Visitor unavailable',a.key)}
+ }
  const residents=[]
  async function stream(n){
   const {root,g}=await load(n)
@@ -251,6 +268,19 @@ export function district(scene,mat,addBox,load,travel,stop){
  let cell='',loading=false
  scene.onBeforeRenderObservable.add(()=>{
   const s=performance.now()/1000
+  for(const a of team){
+   const near=Math.hypot(here.x-a.x,here.z-a.z)<11.5
+   if(near&&!a.requested)loadAgent(a)
+   if(!a.root)continue
+   if(a.root.isEnabled()!==near){
+    a.root.setEnabled(near)
+    for(const clip of [a.walk,a.idle])near?clip.restart():clip.pause()
+   }
+   if(!near)continue
+   const {x,angle,w}=fieldPose(a,scene.getEngine().getDeltaTime()/1000)
+   a.root.position.set(x,.01,a.z);a.root.rotation.y=pi+angle
+   a.walk.weight=w;a.idle.weight=1-w
+  }
   for(const {root,x,y,z,walking,bones} of residents){
    const near=Math.hypot(x-here.x,z-here.z)<32
    if(root.isEnabled()!==near)root.setEnabled(near)
@@ -268,7 +298,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    root.rotationQuaternion=null;root.rotation.y=t<18?pi/2:-pi/2
   }
  })
- const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Victor',-58,-17,pi]]
+ const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Agents',-14.55,-15,pi],['Victor',-58,-17,pi]]
  const dock=document.createElement('button'),map=document.createElement('dialog')
  dock.id='townmap';dock.setAttribute('aria-label','Open town map');dock.title='Open town map (M)';dock.innerHTML='<canvas width="244" height="222" aria-hidden="true"></canvas><span>Map · M</span>'
  map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p id="brief"></p><div id="pins"></div><button id="jump">Travel</button>'

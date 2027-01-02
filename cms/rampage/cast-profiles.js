@@ -1,5 +1,27 @@
 // Fictional adult biographies. These never set simulation flags or player stats.
+// Script excerpts are read only in the profile, never directed at a passerby.
+const scripts={
+ 'agent-hale':['Freeze! FBI!','Drop your gun. Now!','Hands where I can see them!',"Damn it! You're not getting away."],
+ 'agent-brooks':["Federal agent! Don't move!",'FBI! Drop your weapon!','Back away. This ends now.',"You're under arrest."]
+}
+export function fieldTeam(x,z){
+ return [{key:'agent-hale',name:'Marcus Hale',x,z,time:0,speed:1.541},{key:'agent-brooks',name:'Evelyn Brooks',x:x+4.5,z,time:2.1,speed:1.491}]
+}
+// An in-place walk cycle, eased into a stationary look at each end of the path.
+export function fieldPose(a,dt){
+ a.time=(a.time+Math.min(dt,.06))%12
+ const t=a.time%6,sign=a.time<6?1:-1,e=.28,T=2.22
+ const w=Math.max(0,Math.min(1,t/e,(T-t)/e))
+ const d=t<e?t*t/(2*e):t<T-e?t-e/2:T-e-Math.max(0,T-t)**2/(2*e)
+ const turn=Math.min(1,Math.max(0,(t-T+.15)/.65))
+ const depart=Math.max(0,Math.min(1,(t-5.32)/.68))
+ const angle=(1-turn*turn*(3-2*turn)-depart*depart*(3-2*depart))*sign*Math.PI/2
+ a.moving=w>.1
+ return {x:a.x+sign*a.speed*(d-(T-e)/2),angle,w}
+}
 export const people={
+ 'agent-hale':['Marcus Hale','FBI agent',46,'FBI','Special Agent · Veteran investigator','Hale keeps a pocket calendar of every promise he makes. He came to Cedar Valley to untangle a string of missing deliveries.','Supports independent oversight and limits on automated surveillance.','Interviews','★'],
+ 'agent-brooks':['Evelyn Brooks','FBI agent',34,'FBI','Special Agent · Cybercrime investigator','A former fraud analyst who remembers voices better than faces. Brooks is helping local shops reconcile disputed orders.','Advocates privacy protections and a right to challenge automated decisions.','Digital evidence','★'],
  victor:['Victor Wang','Broker',42,'Triad','Parts supplier','Former auction clerk who remembers every lot number. Keeps his best leads for repeat customers.','Favors independent trade and public bidding records. Wants small shops to have access to compute.','Negotiation','◇'],
  'companion-evening':['Mei Ying','Visitor',34,'Independent','Guest curator','Collects oral histories of vanished shopfronts. She came to record the last season of the old market.','Supports arts funding and consent for digital archives. Skeptical of synthetic voices.','Oral history','✧'],
  'companion-tang':['Phillip Tong','Enforcer',38,'Triad','Broker’s colleague','A former tournament official with a quiet, exacting manner. He insists on signed agreements.','Favors neighborhood mediation and a human review of automated decisions.','Dispute resolution','♜'],
@@ -59,6 +81,21 @@ export function dossiers(clear){
   q('output').textContent=around.get(current)||'Out of view'
   q('p').textContent=bio;q('b').textContent=job+'  /  '+skill
   q('details p').textContent=current==='victor'?'Supplier relationship · Use Trade nearby to see current stock and prices.':'Community contact · '+group
+  d.querySelector('.cvTranscript')?.remove()
+  if(Object.hasOwn(scripts,key)){
+   const box=document.createElement('div');box.className='cvTranscript'
+   const heading=document.createElement('small');heading.textContent='TRAINING SCRIPT  /  CAPTIONS'
+   const text=document.createElement('p'),next=document.createElement('button');next.type='button'
+   let index=0
+   function line(){
+    text.textContent='“'+scripts[key][index]+'”'
+    next.textContent='Next line · '+(index+1)+' / 4'
+   }
+   next.onclick=()=>{index=(index+1)%4;line()};line()
+   text.setAttribute('aria-live','polite')
+   box.append(heading,text,next);q('details').before(box)
+   box.style.marginBottom='12px'
+  }
   q('details p:last-child').textContent=outlook;q('details').open=false
   q('.cvNearby').replaceChildren()
   for(const k of around.keys()){

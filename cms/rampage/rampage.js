@@ -1,4 +1,4 @@
-import {dossiers} from "./cast-profiles.js";
+import {dossiers,fieldTeam,fieldPose} from "./cast-profiles.js";
 import {createWaveDirector} from "./waveDirector.mjs";
 // ODC Matrix · Total Demolition. A destructible town, a drivable dozer and a first-person security mode.
 // Buildings are lists of box "chunks". Every chunk can break. After each hit, anything no longer connected
@@ -805,7 +805,30 @@ function endReaction(p){
 // Decorative site staff never enter the gameplay actor pools.
 const siteStaff=[{key:"morgan",name:"Morgan",x:15,t:0,line:"I’ll meet the crew at the hall."},
  {key:"leena",name:"Leena",x:20,t:2,line:"One last review and we can sign off."}];
+const investigators=fieldTeam(26,-41.94);
+function walkInvestigators(dt,me){
+ for(const a of investigators){
+  const near=(mode==="camp"||mode==="free")&&Math.hypot(me.x-a.x,me.z-a.z)<19;
+  if(run&&near&&!a.requested){
+   a.requested=true;
+   const request=lite=>L.load("cast/"+a.key+(lite?"-lod1":"")+".glb",g=>{
+    const clips=["Idle","Walk"].map(n=>g.animations.find(c=>c.name===n));if(!clips.every(Boolean))return;
+    a.root=g.scene;a.root.name=a.name;a.root.visible=false;
+    a.mix=new THREE.AnimationMixer(a.root);
+    [a.idle,a.walk]=clips.map(c=>a.mix.clipAction(c).play());
+    scene.add(a.root);
+   },undefined,()=>{if(!lite)request(true)});
+   request(TOUCH||innerWidth<650||gfx.tier==="low");
+  }
+  if(!a.root)continue;
+  a.root.visible=near;if(!near||!run)continue;
+  const {x,angle,w}=fieldPose(a,dt);
+  a.root.position.set(x,.04,a.z);a.root.rotation.y=pi+angle;
+  a.idle.weight=1-w;a.walk.weight=w;a.mix.update(dt);
+ }
+}
 function staffWalk(dt){
+ walkInvestigators(dt,who());
  const me=who();
  for(const a of siteStaff){
   const near=(mode==="camp"||mode==="free")&&Math.hypot(a.x-me.x,me.z+41.9)<26;
@@ -2466,6 +2489,7 @@ const characterStatus=(()=>{
       if(pos.z<0||pos.z>1||x<51||x>w-51||t<Math.min(h*.29,145)||t>h*.73)return;
       choices.push({p,y,label,hp,d,x,t,key,state});
     }
+    for(const a of investigators)if(a.root?.visible)add(a.root.position,2.05,a.name,null,a.key,a.moving?"Walking · Inquiry":"Available · Inquiry");
     for(const a of siteStaff)if(a.root?.visible)add(a.root.position,1.98,a.name,null,a.key,"On rounds");
     if(merchant)add(merchant.position,2.04,"Victor Wang",null,"victor",document.getElementById("victorShop").hidden?"Move closer to trade":"Trade available · J");
     const colleague=victor.colleague();if(colleague)add(colleague.position,1.94,"Phillip Tong",null,"companion-tang");

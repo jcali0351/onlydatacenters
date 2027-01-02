@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {fitOptic,opticPrice,fitBoard,boardPrice,fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {capacity,fitOptic,opticPrice,fitBoard,boardPrice,fitPsu,psuPrice,mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -171,7 +171,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    case 'light_fixture':for(const a of [-1,1]){b(trim,a*.8,3.56,0,.24,.25,3);b(warm,a*.8,3.42,0,.18,.04,2.94)}break
    case 'utility_pod':
     g.root.position.x-=1.36
-    g.glb(cdu,0,.36,0,[.44,.43,-.47])
+    g.original=g.glb(cdu,0,.36,0,[.44,.43,-.47])
     if(!preview)g.status=[1,2].map((_,i)=>b(trim,0,.69+i*.04,0,.17,.02,.17))
     b(wall,0,.365,0,.84,.565,.84,true).isVisible=false
     break
@@ -222,6 +222,50 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const service=button('service','Rack A'),buy=button('buy',''),remove=button('remove','Undo part'),angle=button('angle','')
  const second=button('serviceB','Rack B')
  const fabric=button('fabric','Fabric'),toggle=button('toggleLink','')
+ // 05B utility pod, same 840 mm footprint. Local decode of static/models/glb/liquid_cooling.glb.
+ const inspectPod=button('inspectPod','Thermal check'),closeup=button('podView',''),forecast=button('heatPlan','')
+ let thermal=false,zoom=false,ticket=-1,podAsset,podError=false
+ const pod=()=>records[37]
+ const nearby=()=>{const p=body.getPosition();return Math.hypot(p.x-56.64,p.z-2)<2.25}
+ function loadPod(){
+  const g=pod()
+  if(!g?.original||g.cabinet||g.loading||podError)return
+  g.loading=true
+  podAsset??=B.SceneLoader.LoadAssetContainerAsync('./','liquid-042.glb',scene)
+  podAsset.then(src=>{
+   if(g.root.isDisposed()||g!==pod())return
+   if(src.meshes.length!==17)throw Error('Unexpected CDU')
+   const mount=new B.TransformNode('05B thermal pod',scene)
+   mount.parent=g.root;mount.position.y=.085;mount.scaling.setAll(.65)
+   mount.rotation.y=Math.PI/2-g.root.rotation.y
+   try{
+    const copy=src.instantiateModelsToScene(n=>'05B cooling '+n,false)
+    for(const root of copy.rootNodes)root.parent=mount
+    for(const mesh of mount.getChildMeshes())mesh.isPickable=false
+    g.cabinet=mount;g.original.setEnabled(false)
+    for(const m of g.status)m.isVisible=false
+   }catch(e){mount.dispose();throw e}
+  }).catch(()=>{podError=true}).finally(()=>{if(thermal&&!scene.isDisposed)draw()})
+ }
+ inspectPod.onclick=()=>{
+  if(focus||!walk||!ready()||!nearby()||count()!==41)return
+  thermal=focus=true;detail=zoom=false;ticket=-1;loadPod();draw()
+ }
+ closeup.onclick=()=>{if(thermal){zoom=!zoom;draw()}}
+ forecast.onclick=()=>{if(thermal){ticket=ticket===2?-1:ticket+1;draw()}}
+ function thermalPanel(){
+  for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
+  $('stick').style.visibility='hidden'
+  service.hidden=closeup.hidden=forecast.hidden=false;service.textContent='Return'
+  closeup.textContent=zoom?'Full cabinet':'Close-up'
+  const {heat,cooling}=state.audit,a=capacity(state.installed,0,0).heat,b=capacity(0,state.bCount,0).heat
+  const {tickets}=workloads(state),job=tickets[ticket],extra=job?.need[2]??0
+  const spare=cooling-heat-extra,on=!!(state.grid&2)
+  forecast.textContent=ticket===2?'Base load':'Preview '+tickets[ticket+1].name
+  $('phase').textContent='05B / Thermal check · '+(podError?'Standard pod':pod()?.cabinet?'CDU':'Loading CDU…')
+  $('desc').textContent='Sim heat · A '+a+' + B '+b+' + utilities '+(heat-a-b)+' · Manifold '+(state.manifold?'fitted':'absent')
+  $('sim').textContent=(job?job.name+' forecast +'+extra:'Base load')+' · '+(heat+extra)+' / '+cooling+' cooling · '+(!on?'Cooling offline':spare<0?'Short by '+(-spare):spare+' spare')+(job?' · Thermal only':'')
+ }
  const cool=button('coolBay','Cooling'),swap=button('swapLoop',''),storm=button('storm','Run Storm model · 150 pts')
  let bay=false,review=false,loopModel=null,loading=false,unavailable=false
  // Original Blender manifold, local X ±.466, Y .021..2.674, Z -.249..645.
@@ -874,6 +918,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    !node.isDisposed()&&node.parent===kits[i].root&&node.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0))
  }
  function serviceUI(){
+  forecast.hidden=closeup.hidden=inspectPod.hidden=true
   opticTab.hidden=validateOptic.hidden=swapOptic.hidden=boardTab.hidden=swapBoard.hidden=psuTab.hidden=checkPsu.hidden=swapPsu.hidden=true
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
   shelf.hidden=!active||focus||!hardware.every(Boolean)
@@ -881,6 +926,8 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   if(state.stock)back.hidden=true
   backupBay.hidden=mount.hidden=start.hidden=timer.hidden=powerBay.hidden=swapPower.hidden=swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
+  inspectPod.hidden=!active||focus||!nearby()
+  if(thermal){thermalPanel();return}
   if(shopping){stockUI();return}
   const eligible=state.online&&fitted(0)&&fitted(1)
   cool.hidden=!active||focus||!(eligible||state.manifold)
@@ -996,6 +1043,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
  function leave(){
+  thermal=zoom=false;ticket=-1
   opticView=opticReview=false;syncOptic();boardView=boardReview=false;syncBoard();psuView=psuReview=false;syncPsu();shopping=false;order=0
   for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
   storageView=false;trial=null;if(cabinet)syncBattery()
@@ -1022,6 +1070,14 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  remove.onclick=()=>transact('undo')
  function inspect(){
   actor.setEnabled(false);contact.isVisible=false
+  if(thermal){
+   const narrow=scene.getEngine().getAspectRatio(cam)<.8
+   const full=!!pod()?.cabinet,high=full?1.3:.47
+   cam.fov=narrow?1.18:.88
+   cam.position.set(zoom?(narrow?58.25:57.88):narrow?58.98:59.01,zoom?high+.12:1.23,zoom?1.84:1.48)
+   cam.setTarget(new V(56.81,(zoom?high:full?.85:.42)+(narrow?(zoom?.27:.56):0),2))
+   keyLight.position.set(57.85,1.55,1.9);keyLight.intensity=zoom?.48:.72;return
+  }
   if(powerView){
    const matrix=records[39].root.computeWorldMatrix(true)
    const point=(x,y,z)=>V.TransformCoordinates(new V(x,y,z),matrix)
@@ -1163,6 +1219,11 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   keyLight.intensity=0
   if(walk){
    actor.setEnabled(third);contact.isVisible=false
+   if(near&&count()===41){
+    const show=nearby()
+    if(show&&!pod()?.cabinet&&!podError)loadPod()
+    if(inspectPod.hidden===show)inspectPod.hidden=!show
+   }
    if(near!==ready()){near=!near;pending=null;draw()}
   }else{
    actor.setEnabled(false);contact.isVisible=false

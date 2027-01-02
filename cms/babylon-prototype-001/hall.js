@@ -104,7 +104,7 @@ function createProceduralTextures(BABYLON, scene) {
   return { asphaltTex, tileTex, odcSignTex, nocTex };
 }
 
-export function buildBenchmarkScene({ BABYLON, scene }) {
+export function buildBenchmarkScene({ town=false, BABYLON, scene }) {
   const staticAggregates = [];
   const dynamicPropAggregates = [];
   const shadowCasters = [];
@@ -229,7 +229,7 @@ export function buildBenchmarkScene({ BABYLON, scene }) {
     return mesh;
   }
 
-  const skyDome = BABYLON.MeshBuilder.CreateSphere("skyDome", { diameter: 260, segments: 24, sideOrientation: BABYLON.Mesh.BACKSIDE }, scene);
+  const skyDome = BABYLON.MeshBuilder.CreateSphere("skyDome", { diameter: town?1140:260, segments: 24, sideOrientation: BABYLON.Mesh.BACKSIDE }, scene);
   const skyTex = new BABYLON.DynamicTexture("skyGradTex", { width: 64, height: 256 }, scene, false);
   const skCtx = skyTex.getContext();
   const skGrad = skCtx.createLinearGradient(0, 0, 0, 256);
@@ -287,9 +287,9 @@ export function buildBenchmarkScene({ BABYLON, scene }) {
 
   // ZONE 1: PLAYABLE EXTERIOR STREET & SIDEWALKS
   addBox("streetAsphalt", { w: 40, h: 0.5, d: 22, x: 0, y: -0.25, z: -14.0, mat: mats.asphalt, castShadow: false });
-  addBox("streetBoundSouth", { w: 40, h: 4, d: 0.5, x: 0, y: 2, z: -24.8, collide: true, visible: false, castShadow: false });
-  addBox("streetBoundWest", { w: 0.5, h: 4, d: 50, x: -19.8, y: 2, z: 0, collide: true, visible: false, castShadow: false });
-  addBox("streetBoundEast", { w: 0.5, h: 4, d: 50, x: 19.8, y: 2, z: 0, collide: true, visible: false, castShadow: false });
+  if(!town)addBox("streetBoundSouth", { w: 40, h: 4, d: 0.5, x: 0, y: 2, z: -24.8, collide: true, visible: false, castShadow: false });
+  if(!town)addBox("streetBoundWest", { w: 0.5, h: 4, d: 50, x: -19.8, y: 2, z: 0, collide: true, visible: false, castShadow: false });
+  if(!town)addBox("streetBoundEast", { w: 0.5, h: 4, d: 50, x: 19.8, y: 2, z: 0, collide: true, visible: false, castShadow: false });
 
   const stripeMat = new BABYLON.PBRMaterial("matStripeWhite", scene);
   stripeMat.albedoColor = new BABYLON.Color3(0.92, 0.93, 0.95);
@@ -303,7 +303,7 @@ export function buildBenchmarkScene({ BABYLON, scene }) {
     addBox(`laneDash_${lx}`, { w: 2.1, h: 0.015, d: 0.18, x: lx, y: 0.008, z: -15.5, mat: mats.fiberTray, collide: false, castShadow: false });
   }
 
-  addBox("southSidewalk", { w: 40, h: 0.14, d: 4.5, x: 0, y: 0.07, z: -22.5, mat: mats.concrete, castShadow: false });
+  addBox("southSidewalk", { collide:!town, w: 40, h: town?.02:.14, d: 4.5, x: 0, y: town?0:.07, z: -22.5, mat: mats.concrete, castShadow: false });
   addBox("northLowerCurb", { w: 40, h: 0.02, d: 4.8, x: 0, y: 0.0, z: -6.4, mat: mats.concrete, castShadow: false });
 
   addBox("entrancePlazaLeft", { w: 12.2, h: 0.75, d: 2.8, x: -10.5, y: 0.375, z: -4.4, mat: mats.concrete });

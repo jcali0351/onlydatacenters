@@ -19,8 +19,17 @@
 .unit{transform:translate(-50%,-100%);font-weight:bold;pointer-events:none;font-size:clamp(12px,1vw,16px)}
 .unit:after{content:'';display:block;margin-top:6px;height:5px;background:linear-gradient(to right,#59e2ff var(--hp),#2f485b var(--hp));border-radius:4px}
 @media(max-height:550px){#signals{top:1px}#shield{top:50px}#tip{display:none}#deck{padding:2px}#call{font-size:14px}}
+#townmap{position:fixed;right:15px;top:148px;padding:4px 4px 8px;background:#071e29de;color:#9ceaff;border:1px solid #628594;font:600 12px system-ui}
+#townmap canvas{width:139px;height:auto;border-radius:6px;margin-bottom:4px}
+#valley{width:min(94vw,540px);max-height:92dvh;background:#061925;color:white;border:1px solid #418490;border-radius:16px;padding:18px}
+#valley::backdrop{background:#020910ba}
+#valley button{padding:8px;margin:2px}
+#valley canvas{width:min(100%,48vh);height:auto;margin:auto}
+#valley button[aria-pressed=true],#jump{background:#81e5f8;color:#022332}
+#jump{width:98%}#closeMap{float:right}
+@media(max-width:700px){#townmap{top:76px;right:8px;font-size:10px}#townmap canvas{width:92px}body:has(#townmap) aside{max-width:calc(100vw - 128px);padding:6px 9px}#valley button{font-size:12px}}
 </style>
 <canvas tabindex="0" id="world" aria-label="Hall 04 walkthrough"></canvas><header><div><strong>ODC <b>MATRIX</b></strong><small>HALL 04 · PREVIEW</small></div><button id="view">First person</button><button id="reset">Reset</button><a href="https://odcmatrix.com/studio/rampage.html">Exit</a></header>
 <a id="mode" href="?mode=build">Build a hall →</a><section hidden id="job"><small id="phase"></small><div id="fund"></div><div id="desc" aria-live="polite"></div><div id="sim"></div><button id="act"></button><button id="back"></button><a id="next" hidden href="?mode=build&amp;lot=05B">Build 05B →</a> <a id="secure" hidden href="?mode=build&amp;mission=security">Security drill</a></section><aside><small id="zone">BABYLON.JS / HAVOK</small><h2 id="title">Loading the campus…</h2><div id="hint">Preparing local models</div></aside>
 <footer><div id="stick"><i></i></div><span>WASD &nbsp; Jog　 /　 Shift &nbsp; Walk　 /　 Drag to look　 /　 V &nbsp; Camera</span><div><small id="fps">MEMORY ONLY</small>Engineering walk</div></footer>
-<script type="module" src="./main.js?v=3d53eb48d804"></script></html>
+<script type="module" src="./main.js?v=b171d114c484"></script></html>

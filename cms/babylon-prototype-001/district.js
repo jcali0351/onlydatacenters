@@ -1,0 +1,267 @@
+import {key,read} from './route.js'
+import {lot} from './lot.js'
+import * as B from '@babylonjs/core'
+const V=B.Vector3,M=B.Matrix,C=B.Color3.FromHexString,pi=Math.PI
+const matrix=(x,y,z,w,h,d,a=0)=>M.Compose(new V(w,h,d),B.Quaternion.RotationYawPitchRoll(a,0,0),new V(x,y,z))
+export function district(scene,mat,addBox,load,travel){
+ const xs=[-176,-132,-88,-44,0,44,88,132,176],zs=[-80,-45,-15.5,40,80,124,168,212,250]
+ const touch=matchMedia('(pointer:coarse)').matches
+ const lots=[],pending=new Map(),batches=new Map(),layers=[],walkers=[]
+ const opaque=(name,hex,source)=>{
+  const m=source?mat(source).clone(name):new B.PBRMaterial(name,scene)
+  m.albedoColor=C(hex);m.roughness=.82;m.metallic=.05;return m
+ }
+ const lawn=opaque('park','#677954','Concrete'),pave=opaque('walk','#b2ac9e','Concrete'),road=opaque('avenue','#79797c','Asphalt'),cross=opaque('cross','#76767a','Asphalt')
+ const dark=opaque('soffit','#263342','FacadeWall'),paint=opaque('paint','#e9dcb5'),rail=opaque('trim','#93b0bc'),slate=opaque('slate','#384956','FacadeWall')
+ for(const [m,u,v] of [[road,3,2],[cross,2,3],[lawn,90,90],[pave,7,6]])for(const t of [m.albedoTexture,m.bumpTexture]){t.uScale=u;t.vScale=v}
+ const shadows=[]
+ const shade=(x,z,w,d)=>shadows.push(matrix(x,.022,z,w,1,d))
+ const walls=['#bf876b','#dbceb3','#8da8a5','#ad7961','#989eaa'].map((c,i)=>opaque('masonry'+i,c,'Concrete'))
+ function block(m,x,y,z,w,h,d){
+  if(!batches.has(m))batches.set(m,[])
+  batches.get(m).push(matrix(x,y,z,w,h,d))
+ }
+ function solid(x,z,w,d,h){addBox('district wall',{x,y:h/2,z,w,d,h,visible:false,castShadow:false})}
+ function place(id,x,y,z,w,h,d,a=0,dist=100){
+  if(!pending.has(id))pending.set(id,[])
+  pending.get(id).push({x,z,dist,m:matrix(x,y,z,w,h,d,a)})
+ }
+ function facade(id,...args){place('town-facades:'+id,...args)}
+ function label(text,x,y,z,w,h,a){
+  const t=new B.DynamicTexture(text,{width:1024,height:128},scene,true),ctx=t.getContext()
+  ctx.fillStyle='#112a37';ctx.fillRect(0,0,1024,128);ctx.fillStyle='#55ddec';ctx.fillRect(0,0,12,128)
+  ctx.font='bold 69px Arial';ctx.textAlign='center';ctx.fillStyle='#fff1d4';ctx.fillText(text,512,88,970);t.update()
+  const m=new B.StandardMaterial(text,scene);m.emissiveTexture=t;m.disableLighting=true
+  const o=B.MeshBuilder.CreatePlane(text,{width:w,height:h},scene);o.material=m;o.rotation.y=a;o.position.set(x,y,z);o.isPickable=false
+ }
+ addBox('valley floor',{x:0,y:-.27,z:82,w:380,d:352,h:.5,visible:false,castShadow:false})
+ block(lawn,0,-.117,82,650,.18,640)
+ for(const x of [-190,190])solid(x,82,1,352,4)
+ for(const z of [-94,258])solid(0,z,380,1,4)
+ for(const z of zs){
+  for(let k=0;k<32;k++)block(road,-190+(k+.5)*11.875,-.052,z,11.875,.089,9)
+  for(let x=-186;x<190;x+=6)if(!xs.some(q=>Math.abs(x-q)<6)&&!(z===-15.5&&Math.abs(x)<21))block(paint,x,.001,z,2.4,.01,.113)
+ }
+ for(const x of xs)for(let j=0;j<zs.length-1;j++){
+  const lo=zs[j],hi=zs[j+1],d=hi-lo,z=(hi+lo)/2
+  if(x===0&&j===2)continue
+  for(let k=0;k<3;k++)block(cross,x,-.053,z+(k-1)*(d-9)/3,9,.094,(d-9)/3)
+  for(let k=lo+8;k<hi-6;k+=6)block(paint,x,.001,k,.11,.01,2.5)
+ }
+ function terrace(x,z,dir,i){
+  const a=dir>0?pi:0,D=10,W=26,H=7.8+(i%3)*3.15
+  const front=z+dir*5
+  solid(x,z,W,D+.44,H);lots.push([x,z,W,D,0])
+  block(walls[i%5],x,H/2,z,W,H,D);block(dark,x,H,z,W+.54,.38,D+.55)
+  block(rail,x,3.68,z,W+.2,.19,D+.21)
+  for(const side of [-1,1]){
+   const f=z+side*5,r=side>0?pi:0
+   for(let k=-3;k<=3;k++){
+    facade(k===0?'Entry':'Store',x+k*3.54,1.63,f+side*.1,k===0?2.35:3.22,3.15,.3,r,78)
+    for(let y=5.89;y<H-1;y+=3.15)facade(k%3?'Sash':'Bay',x+k*3.54,y,f+side*.15,2.02,2.45,.45,r,66)
+   }
+   block(slate,x,3.25,f+side*.48,W,.22,1.02)
+  }
+  for(const k of [-1,1])for(let y=2;y<H-1;y+=3.15)for(const q of [-2.4,2.4])facade('Mill',x+k*13.1,y,z+q,2.24,2.52,.32,-k*pi/2,62)
+  if(i%2)facade('Escape',x+13.6,H*.5,z,5,H-.6,1.5,pi/2,42)
+  if(i<8)label(['CEDAR  MARKET','WAYFARER   /   CAFÉ','BRICK & BEAM','CIVIC   /   01','VALLEY  CINEMA','CENTRAL  POST','MAPLE  HOUSE','UNION  SQUARE'][i],x,3.72,front+dir*.61,10,.91,a)
+ }
+ function house(x,z,i){
+  solid(x,z,10,8.44,6);lots.push([x,z,10,8,1])
+  block(walls[i%5],x,2.94,z,10,5.88,8)
+  block(dark,x,.19,z,10.12,.38,8.12)
+  for(const side of [-1,1]){
+   const o=B.MeshBuilder.CreateBox('hip',{width:5.92,height:.24,depth:8.78},scene)
+   o.position.set(x+side*2.65,6.91,z);o.rotation.z=-side*.397;o.material=slate
+   const a=side>0?pi:0
+   for(let k=0;k<12;k++)block(walls[i%5],x,5.96+k*.18,z+side*3.92,10-k*.85,.19,.14)
+   place('town-door',x,1.22,z+side*4.12,1.37,2.39,.33,a,62)
+   for(const k of [-3,0,3])for(const y of [1.63,4.45])if(k||y>2)place('town-window',x+k,y,z+side*4.12,1.75,1.52,.35,a,62)
+   block(dark,x,2.79,z+side*4.49,3,.16,1.26)
+   for(const q of [-2,2])for(const y of [1.63,4.45])place('town-window',x+side*5.1,y,z+q,1.55,1.48,.31,-side*pi/2,52)
+   for(const k of [-1.28,1.28])block(rail,x,1.4,z+side*4.96,.13,2.8,.13)
+  }
+ }
+ function depot(x,z,i){
+  const w=26,d=17
+  solid(x,z,w,d+.7,8);lots.push([x,z,w,d,2])
+  block(slate,x,4,z,w,8,d);block(dark,x,8,z,26.6,.42,17.6)
+  place('dc-hall-door',x,2.2,z-8.65,4.4,4.4,1.2,pi)
+  for(const k of [-9,-5,5,9]){
+   facade('Mill',x+k,3.4,z-8.66,3.54,4.78,.42)
+   place('dc-chiller',x+k,9.4,z,3.22,2.4,6.4)
+   place('dc-vent',x+k,3.8,z+8.65,3.02,2.2,1.2,pi)
+  }
+  label('NORTH   /   HALL  '+(i+1),x,6.6,z-8.61,11,1.4,0)
+ }
+ let shops=2,facilities=0
+ for(let j=0;j<8;j++)for(let i=0;i<8;i++){
+  const x=xs[i]+22,z=(zs[j]+zs[j+1])/2,d=zs[j+1]-zs[j]-9,seed=i+j*8
+  if(j===2&&(i===3||i===4||i===5))continue
+  block(pave,x,-.065,z,35,.124,d-.02)
+  for(const sign of [-1,1]){
+   block(rail,x,-.008,z+sign*(d/2-.15),34.98,.04,.22)
+   block(rail,x+sign*17.35,-.009,z,.22,.04,d-.02)
+  }
+  if((j===3||j===6)&&i%3===0||j===5&&i===4)depot(x,z,facilities++)
+  else if((i+j)%5===0&&j!==1||i===1&&j===1){
+   const h=30+(i%3)*4
+   place(seed%2?'sky-glass':'sky-deco',x,h/2,z,17,h,17,0,235)
+   lots.push([x,z,17,17,3]);solid(x,z,16.8,16.8,h)
+  }else if(j===1||j===3||j===5||j===7)terrace(x,z,1,j===1&&i===3?0:j===1&&i===4?1:shops++)
+  else {
+   block(lawn,x,-.043,z,28,.1,d-6)
+   block(pave,x,-.025,z,3.5,.071,d-5.9)
+   for(const k of [-8,8]){house(x+k,z,seed+(k>0?1:0));block(pave,x+k,-.022,z,3,.067,d-5.9)}
+  }
+  for(const k of [-1,1]){
+   const X=x+k*14.84,Z=z+d/2-2.14
+   shade(X,Z,5,5);place((i+j+k+1)%3?'tree-maple':'tree-pine',X,4.25,Z,5.7,8.5,5.7,0,82)
+   place('town-light',x+k*11,2.71,z-d/2+1.1,1.76,5.42,.47,0,57)
+  }
+  if(seed%3===0||j===1){
+   place('lite-crossover',x-7,.86,z+d/2-1.68,2,1.7,4.52,pi/2,75)
+   shade(x-7,z+d/2-1.68,5.5,2.7);solid(x-7,z+d/2-1.68,4.5,2,1.65)
+  }
+ }
+ for(const x of [-28,28]){
+  block(pave,x,-.07,12,22,.12,44)
+  for(let i=0;i<4;i++)place('tree-pine',x,5,-4+i*11,6,10,6)
+ }
+ block(pave,0,-.082,13,35,.14,45)
+ block(pave,66,-.081,12,35,.14,44)
+ label('05B   /   EXPANSION',58,2,-5,9,1.1,0)
+ for(const x of [54,62])block(dark,x,1,-4.9,.13,2,.13)
+ // Each material gets one instanced draw. Only resubmit transforms after a change of cell.
+ function upload(mesh,ms){
+  if(!ms.length){mesh.setEnabled(false);return}
+  const data=new Float32Array(ms.length*16)
+  ms.forEach((m,i)=>m.copyToArray(data,i*16))
+  mesh.thinInstanceSetBuffer('matrix',data,16,true);mesh.setEnabled(true)
+ }
+ for(const [material,ms] of batches){
+  const mesh=B.MeshBuilder.CreateBox('streets',{size:1},scene)
+  mesh.material=material;mesh.isPickable=false;upload(mesh,ms)
+ }
+ for(const [x,z,w,d] of lots)shade(x,z,w+4,d+4)
+ const shadeMesh=B.MeshBuilder.CreateGround('street shadows',{width:1,height:1},scene)
+ shadeMesh.isPickable=false;shadeMesh.material=scene.getMeshByName('ambient').material.clone('soft');shadeMesh.material.alpha=.52
+ upload(shadeMesh,shadows)
+ let here=new V(0,1,-15)
+ const ready=new Set(),busy=new Set()
+ function refresh(l){
+  const ms=l.items.filter(o=>Math.hypot(o.x-here.x,o.z-here.z)<o.dist*(touch?.85:1))
+  if(ms.length===l.old?.length&&ms.every((m,i)=>m===l.old[i]))return
+  l.old=ms;upload(l.mesh,ms.map(o=>o.world))
+ }
+ async function stream(n){
+  const {root,g}=await load(n)
+  if(n==='town-neighbor'||n==='town-planner'){
+   for(const a of g.animationGroups)a.stop()
+   const side=n==='town-planner'?1:-1
+   const walk=g.animationGroups.find(a=>a.name==='Walk')
+   walk.start(true,.84);walkers.push({root,side});ready.add(n);return
+  }
+  const multi=n==='town-facades',tree=n.startsWith('tree-')
+  const bounds=root.getHierarchyBoundingVectors(true)
+  const originals=g.meshes.slice(1)
+  const parts=originals.map(o=>[o,o.computeWorldMatrix(true).clone()])
+  for(const [mesh,original] of parts){
+   if(mesh.sourceMesh){mesh.dispose();continue}
+   if(!mesh.getTotalVertices()||tree&&mesh.name==='wood'){mesh.setEnabled(false);continue}
+   const items=pending.get(multi?n+':'+mesh.name:n)
+   if(!items){mesh.setEnabled(false);continue}
+   const b=multi?mesh.getBoundingInfo().boundingBox:null
+   const lo=b?b.minimumWorld:bounds.min,hi=b?b.maximumWorld:bounds.max
+   const size=hi.subtract(lo),ctr=hi.add(lo).scale(.5)
+   const norm=M.Translation(-ctr.x,-ctr.y,-ctr.z).multiply(M.Scaling(1/size.x,1/size.y,1/size.z))
+   const local=parts.filter(([m])=>m===mesh||m.sourceMesh===mesh).map(([,w])=>w.multiply(norm))
+   mesh.parent=null;mesh.position.setAll(0);mesh.scaling.setAll(1);mesh.rotationQuaternion=null;mesh.rotation.setAll(0);mesh.isPickable=false
+   if(mesh.material){mesh.material.backFaceCulling=false;if(n==='town-light')mesh.material.albedoColor=C('#495765')}
+   const l={mesh,items:local.flatMap(m=>items.map(o=>({...o,world:m.multiply(o.m)})))}
+   layers.push(l);refresh(l)
+  }
+  ready.add(n)
+ }
+ const ids=[...new Set([...pending.keys()].map(n=>n.split(':')[0])),'town-neighbor','town-planner']
+ async function pump(){
+  for(const n of ids){
+   if(busy.has(n)||!n.startsWith('town-')&&![...pending.get(n)].some(o=>Math.hypot(o.x-here.x,o.z-here.z)<o.dist+22))continue
+   busy.add(n);try{await stream(n)}catch(e){console.warn('District unavailable',n,String(e))}
+   await new Promise(resolve=>setTimeout(resolve,95))
+  }
+ }
+ let cell='',loading=false
+ scene.onBeforeRenderObservable.add(()=>{
+  const s=performance.now()/1000
+  for(const {root,side} of walkers){
+   const t=(s*1.06+20+side*9)%36
+   root.position.set(side*19+9-Math.abs(t-18),.006,-23)
+   root.rotationQuaternion=null;root.rotation.y=t<18?pi/2:-pi/2
+  }
+ })
+ const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi]]
+ const dock=document.createElement('button'),map=document.createElement('dialog')
+ dock.id='townmap';dock.setAttribute('aria-label','Open town map');dock.title='Open town map (M)';dock.innerHTML='<canvas width="244" height="222" aria-hidden="true"></canvas><span>Map · M</span>'
+ map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p>Choose a destination to travel on foot or jump there.</p><div id="pins"></div><button id="jump">Travel</button>'
+ document.body.append(dock,map)
+ const build=document.getElementById('mode')
+ let unlocked=false
+ try{const raw=localStorage.getItem(key);unlocked=JSON.parse(raw)?.lot05B!==undefined?(lot(raw),true):read(raw)===15}catch{}
+ let goal=1
+ const pins=map.querySelector('#pins'),jump=map.querySelector('#jump')
+ stops.forEach(([name],i)=>{
+  const b=document.createElement('button');b.textContent=(i+1)+' '+name;b.onclick=()=>{goal=i;draw()};pins.append(b)
+ })
+ jump.onclick=()=>{const [,x,z,r]=stops[goal];map.close();travel(x,z,r)}
+ map.querySelector('#closeMap').onclick=()=>map.close()
+ dock.onclick=()=>{map.showModal();draw()}
+ addEventListener('keydown',e=>{if(!e.repeat&&e.code==='KeyM'){if(map.open)map.close();else dock.click()}})
+ let angle=0
+ function draw(){
+  const [title,x,z]=stops[goal]
+  const range=Math.round(Math.hypot(x-here.x,z-here.z))
+  dock.lastChild.textContent=title+' · '+range+'m'
+  jump.textContent='Travel to '+title
+  ;[...pins.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(goal===i)))
+  for(const node of map.open?[map,dock]:[dock]){
+   const c=node.querySelector('canvas'),g=c.getContext('2d'),wide=node===map,k=wide?2:1.6
+   g.setTransform(1,0,0,1,0,0);g.fillStyle='#081721';g.fillRect(0,0,c.width,c.height)
+   g.translate(c.width/2,c.height/2);g.scale(k,-k);g.translate(wide?0:-here.x,wide?-82:-here.z)
+   g.fillStyle='#12313b';g.fillRect(-190,-94,380,352)
+   g.fillStyle='#3b555c'
+   for(const X of xs)g.fillRect(X-4,-80,8,330)
+   for(const Z of zs)g.fillRect(-190,Z-4,380,8)
+   g.fillStyle='#12313b';g.fillRect(-4,-11,8,47)
+   for(const [X,Z,w,d,t] of lots){g.fillStyle=['#6d7d82','#799383','#268b98','#82756c'][t];g.fillRect(X-w/2,Z-d/2,w,d)}
+   g.fillStyle='#00c7f6';g.fillRect(-14,-3,28,27);g.strokeStyle='#00c7f6';g.strokeRect(50,-3,16,18)
+   if(wide)for(const [idx,[n,X,Z]] of stops.entries()){
+    g.save();g.translate(X,idx===0?Z+13:Z);g.scale(.5,-.5);g.fillStyle='#051728';g.fillRect(-15,-15,30,30);g.fillStyle='#fff';g.font='bold 25px Arial';g.textAlign='center';g.fillText(String(idx+1),0,9);g.restore()
+   }
+   g.strokeStyle='#ffce74';g.lineWidth=2;g.beginPath();g.arc(x,z,6,0,pi*2);g.stroke()
+   g.setLineDash([3,3]);g.beginPath();g.moveTo(here.x,here.z);g.lineTo(x,z);g.stroke();g.setLineDash([])
+   g.translate(here.x,here.z);g.rotate(-angle);g.fillStyle='white';g.beginPath();g.moveTo(0,7);g.lineTo(-5,-5);g.lineTo(5,-5);g.fill()
+  }
+ }
+ return (p,yaw)=>{
+  here=p.clone();angle=yaw
+  const sun=Math.min(1,Math.max(0,Math.max(Math.abs(p.x)-14,-p.z-6,p.z-23)/7))
+  scene.getLightByName('hemiFill').intensity=.44+sun*.61
+  scene.getLightByName('sunLight').intensity=1.35+sun*.69
+  scene.fogDensity=.012-sun*.005
+  const cellKey=Math.floor(p.x/9)+':'+Math.floor(p.z/9)
+  if(cellKey!==cell){cell=cellKey;layers.forEach(refresh)}
+  if(!loading&&busy.size<ids.length){loading=true;pump().finally(()=>loading=false)}
+  document.body.dataset.district=[...ready].join(',')
+  if(p.z>24||p.z< -18||Math.abs(p.x)>16||Math.abs(p.x)<17&&p.z< -8&&Math.cos(yaw)<0){
+   document.getElementById('zone').textContent='CEDAR VALLEY  /  FREE WALK'
+   document.getElementById('title').textContent=p.z< -45?'Maple Heights':p.z< -15?'Market Street':p.z>38?'North District':'Campus Way'
+   document.getElementById('hint').textContent='Tap map for destinations'
+  }
+  const near=Math.hypot(p.x-58,p.z+5)<17
+  build.textContent=near&&unlocked?'Enter 05B →':'Build a hall →'
+  build.href=near&&unlocked?'?mode=build&lot=05B':'?mode=build'
+  if(near){document.getElementById('title').textContent='05B · Expansion';document.getElementById('hint').textContent=unlocked?'Open your saved construction site':'Unlock in Build mode'}
+  draw()
+ }
+}

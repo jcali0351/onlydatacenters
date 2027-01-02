@@ -1,3 +1,4 @@
+import {district} from './district.js'
 import {encounter} from './security.js'
 import {buildLot} from './assembly.js';import {lot as expansionData} from './lot.js';
 import relaxed from './relaxed.json';
@@ -15,7 +16,7 @@ async function boot(){
  const gravity=new V(0,-9.81,0),down=new V(0,-1,0);
  scene.enablePhysics(gravity,new B.HavokPlugin(true,hk));
  const cam=new B.FreeCamera('Walk',new V(0,2,-18),scene);cam.minZ=.04;cam.fov=1.04;cam.inputs.clear();
- const {addBox,sunLight}=buildBenchmarkScene({BABYLON:{Color3,DirectionalLight,DynamicTexture,HemisphericLight,Mesh,MeshBuilder,PBRMaterial,PhysicsAggregate,PhysicsShapeType,PointLight,SpotLight,StandardMaterial,Texture,TransformNode,Vector3},scene});
+ const {addBox,sunLight}=buildBenchmarkScene({town:!campaign,BABYLON:{Color3,DirectionalLight,DynamicTexture,HemisphericLight,Mesh,MeshBuilder,PBRMaterial,PhysicsAggregate,PhysicsShapeType,PointLight,SpotLight,StandardMaterial,Texture,TransformNode,Vector3},scene});
  const actor=new B.TransformNode('Engineer',scene);
  async function load(n){
   const g=await B.SceneLoader.ImportMeshAsync('', '../cast/',n+'.glb',scene);
@@ -255,7 +256,7 @@ async function boot(){
  }
  }
  body.keepDistance=.025;
- let yaw=0,pitch=-.085,third=true,stickX=0,stickZ=0,keys=new Set(),drag=null,last=0;
+ let yaw=!campaign&&location.search.includes('town=1')?-2.04:0,pitch=-.085,third=true,stickX=0,stickZ=0,keys=new Set(),drag=null,last=0;
  function view(){third=!third;actor.setEnabled(third);$('view').textContent=third?'First person':'Third person'}
  function stop(){keys.clear();drag=null;stickX=stickZ=0;$('stick').firstElementChild.style.transform=''}
  $('view').onclick=view;
@@ -272,6 +273,7 @@ async function boot(){
   site=buildLot({hardware:models.map(m=>m?.root),cdu:cdu.root,scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
   catch(e){console.error(e);$('job').textContent='Complete 04A first. If your save is unavailable, reload.';return}
  }
+ const city=campaign?null:district(scene,mat,addBox,load,(x,z,r)=>{stop();body.setPosition(new V(x,.97,z));body.setVelocity(V.Zero());yaw=r;pitch=-.085})
  onblur=stop;onresize=()=>engine.resize();
  onkeydown=e=>{if(security)return;keys.add(e.code);if(e.code==='KeyV'&&!e.repeat)view()};
  onkeyup=e=>keys.delete(e.code);
@@ -290,7 +292,7 @@ async function boot(){
   if(sup.supportedState===B.CharacterSupportedState.SUPPORTED)v.y=-(v.x*sup.averageSurfaceNormal.x+v.z*sup.averageSurfaceNormal.z)/Math.max(.55,sup.averageSurfaceNormal.y);
   else v.y=body.getVelocity().y-9.81*dt;
   if(stage<4&&v.z>0)v.z=Math.min(v.z,Math.max(0,(-8.75-body.getPosition().z)/dt));
-  if(site&&!site.walking)v.x=v.z=0;body.setVelocity(v);body.integrate(dt,sup,gravity);
+  if(document.getElementById('valley')?.open||site&&!site.walking)v.x=v.z=0;body.setVelocity(v);body.integrate(dt,sup,gravity);
  });
  scene.onBeforeRenderObservable.add(()=>{
   update();const p=body.getPosition();
@@ -304,11 +306,13 @@ async function boot(){
   }
   cam.setTarget(eye.add(dir.scale(4)).addInPlaceFromFloats(0,third?-.55:0,0));
   site?.tick(third);
+  if(city&&(Math.abs(p.x)>17||p.z>24))contact.position.y=0;
   if(performance.now()-last>200){
    last=performance.now();document.body.dataset.pos=JSON.stringify(p.asArray().map(v=>+v.toFixed(3)));const i=p.z< -3?0:p.z<5.5?1:p.z<15?2:3;
    $('zone').textContent=['01 / CAMPUS','02 / OPERATIONS','03 / ORv3 AISLE','04 / EIA-310'][i];
    $('title').textContent=['Enter Hall 04','Cross the operations room','Follow the center aisle','Inspect the 42U rack'][i];
    $('hint').textContent=['Walk up the steps through the glass doors','Continue through the central opening','Look across the 48OU rows','Ten 4U chassis · separate EIA frame'][i];
+   city?.(p,yaw);
    $('fps').textContent='HAVOK  /  '+Math.round(engine.getFps())+' FPS';
   }
  });

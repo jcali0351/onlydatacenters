@@ -1,0 +1,118 @@
+{
+  "base": "f4efb91",
+  "sources": "Existing studio/cast/*.glb only. No redistribution of originals. Distances multiplied by 0.85 on coarse pointers.",
+  "district": [
+    {
+      "id": "town-facades",
+      "sha256": "656f79b8f5df9e3858f1107b39f955ee1147c4f113955ff4e5343252572faf2f",
+      "bytes": 1558420,
+      "source": "Poly Haven CC0 / TOWN-ASSETS.md",
+      "role": "12 facade modules",
+      "lod": "42\u201378 m"
+    },
+    {
+      "id": "tree-pine",
+      "sha256": "ae0df73d182e1ae9d640c25498eaabb081ac7d2043a3bc25a969d9734d047a7c",
+      "bytes": 1078792,
+      "source": "Owner Meshy / TREE-ASSETS.md",
+      "role": "street tree",
+      "lod": "far trunk + leaf cards / 82 m"
+    },
+    {
+      "id": "tree-maple",
+      "sha256": "94073ccd53c6227c819c9d316897dd6e4ba5d1194f98b88f77e13c34c5832928",
+      "bytes": 1650336,
+      "source": "Owner Meshy / TREE-ASSETS.md",
+      "role": "street tree",
+      "lod": "far trunk + leaf cards / 82 m"
+    },
+    {
+      "id": "sky-deco",
+      "sha256": "5b093f27e4a08bdb7fba6152096759753e4cd72f111004a34958ee997030497a",
+      "bytes": 634012,
+      "source": "Owner Meshy / SCENERY-ASSETS.md",
+      "role": "skyline",
+      "lod": "235 m"
+    },
+    {
+      "id": "sky-glass",
+      "sha256": "d53c3cf4248bb0daf3d68dff22a8abbd181c2855e67402a6f969289af150a8df",
+      "bytes": 251436,
+      "source": "Owner Meshy / SCENERY-ASSETS.md",
+      "role": "skyline",
+      "lod": "235 m"
+    },
+    {
+      "id": "town-door",
+      "sha256": "3e6581a92a0c4148c55bead49b8c844cba9ecb528a21d10e9e5b1016ca9150ae",
+      "bytes": 118400,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "house entry",
+      "lod": "62 m"
+    },
+    {
+      "id": "town-window",
+      "sha256": "4449a95b549e1c584b32521ff09b87a4faf0118dc9b9ac2abbc470aeaa701632",
+      "bytes": 265436,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "shutters",
+      "lod": "62 m"
+    },
+    {
+      "id": "town-light",
+      "sha256": "3f00cc980d14aac27cda2bf8c82ab72d859a85a2fde7a67d403711d6e533c095",
+      "bytes": 36416,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "street lamp",
+      "lod": "57 m"
+    },
+    {
+      "id": "lite-crossover",
+      "sha256": "542dea40cd8e21e52d46e1c4c8592dcf68d23f443809eb73de20a2b58644e91d",
+      "bytes": 281188,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "parked car",
+      "lod": "75 m"
+    },
+    {
+      "id": "town-neighbor",
+      "sha256": "47aa39f56ccf9887742b10766b266ac5290211de7ba2f1bb999bf0cfdcb18f99",
+      "bytes": 310064,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "walker",
+      "lod": "animated"
+    },
+    {
+      "id": "town-planner",
+      "sha256": "159cef2c90e15955df652c7676c946b1e64e6c4290e66905eec9a461558c9fa2",
+      "bytes": 310328,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "walker",
+      "lod": "animated"
+    },
+    {
+      "id": "dc-hall-door",
+      "sha256": "334f4650139d1578e909910daa3e336d53bdbb0224af564c2e92524483f94c76",
+      "bytes": 123976,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "hall entrance",
+      "lod": "100 m"
+    },
+    {
+      "id": "dc-chiller",
+      "sha256": "2c188aa68d1a19e1a00af447b7ce9ba7da601db6ea7a98bf1b9f9aa0c4e869c0",
+      "bytes": 365820,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "roof cooler",
+      "lod": "100 m"
+    },
+    {
+      "id": "dc-vent",
+      "sha256": "33fe2ae75db88e504db8b0e8097b48058128441642d3d341306d8af0e21bcc80",
+      "bytes": 147872,
+      "source": "Approved original game reuse / TEXTURES.md",
+      "role": "hall vent",
+      "lod": "100 m"
+    }
+  ]
+}

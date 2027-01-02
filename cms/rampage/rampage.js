@@ -1197,8 +1197,8 @@ function newFoe(type,file){
   if(type==="stalker"){f.body=gltf["lite-stalker"].scene.clone();f.body.traverse(o=>{if(o.isMesh)o.castShadow=true});f.node.add(f.body)}
   foes.push(f);return f;
 }
-function spawn(type,x,z){
-  let f=pick(foes.filter(q=>q.type===type&&!q.on));if(!f){const old=foes.filter(q=>q.type===type&&q.on&&q.rag&&q.dead>1.5);if(!old.length)return;f=old.reduce((a,b)=>a.dead>b.dead?a:b);layDown(f)}dolls.stop(f);f.burn=0;f.mount=f.home=null;f.remains=null;if(f.rot)f.rot.value=0;
+function spawn(type,x,z,relayOnly=false){
+  let f=pick(foes.filter(q=>q.type===type&&!q.on&&(!relayOnly||!q.title)));if(!f){const old=foes.filter(q=>q.type===type&&q.on&&q.rag&&q.dead>1.5);if(!old.length)return;f=old.reduce((a,b)=>a.dead>b.dead?a:b);layDown(f)}dolls.stop(f);victor.forget(f);f.burn=0;f.mount=f.home=null;f.remains=null;if(f.rot)f.rot.value=0;
   Object.assign(f,{on:true,dead:0,hp:HPS[type]*(1+wave*.05)*threat,x,z,y:FLY.has(type)?R(7,11):0,lock:0,vx:0,vz:0,vy:0,t:R(2),cd:R(1.5,3),turn:0,ry:0,ph:R(6),crawl:false,lost:{},limb:type==="tank"?{turret:420}:Object.fromEntries(Object.entries(limbHP).map(([k,v])=>[k,v*(LM[type]||1)])),k:SIZE[type]||1,goal:Math.random()<(mode==="guard"?.6:0)?pick(critical.filter(s=>!s.down))||null:null});
   f.node.visible=true;f.node.rotation.set(0,0,0);f.body.rotation.set(0,0,0);f.body.position.set(0,0,0);if(f.gun)f.gun.visible=true;
   if(f.p)for(const k in f.p){f.p[k].visible=true;f.p[k].rotation.set(0,0,0);f.p[k].position.copy(f.p[k].userData.home)}f.hp0=f.hp;return f;
@@ -1438,6 +1438,7 @@ document.addEventListener("pointerlockchange",()=>{if(run&&!TOUCH&&wasLocked&&do
 
 // ---------------------------------------------------------------- rounds
 function reset(m=mode){
+  victor.clearRelay();
   walkCarry=0;
   doors.shut();  for(let i=0;i<C.length;i++){const c=C[i];if(!c.alive){c.alive=true;place(i)}c.hp=c.hp0}statics.instanceMatrix.needsUpdate=true;for(const s of S){s.gone=s.dirty=0;s.down=false}
   falls.length=0;rubble.clear();vehicles?.begin(m==="free"||m==="camp");di=0;dec.count=0;tn=0;treads.count=0;springs.length=0;rockets.length=0;for(const p of props){p.down=p.rx=p.rz=p.y=0;p.ry=p.yaw;p.smash=0;[p.x,p.z]=p.home;setProp(p)}
@@ -2056,6 +2057,50 @@ const victor=(()=>{
   document.body.append(prompt);
   let mesh,loading=false,near=false,shop=null,x=-13,dir=1,phase=0,turn=0,angle=Math.PI/2;
   let sold=false,rest=0;
+  // Optional street story. No merchant, companion or pedestrian is in the rival pool.
+  const banner=document.createElement("div");banner.id="nightRelay";banner.hidden=true;
+  banner.style.cssText="position:fixed;top:32%;left:50%;transform:translateX(-50%);padding:7px 13px;background:#06141fef;color:#ffda8a;border:1px solid #987844;border-radius:9px;font:bold 13px system-ui;z-index:31;pointer-events:none;text-align:center;width:max-content;max-width:91vw";
+  document.body.append(banner);
+  let relay=false,cycle=0,wait=0,age=0,suv=null;
+  const roster=new Set();
+  function endRelay(){
+    for(const f of roster)if(f.on&&!f.dead)layDown(f);
+    roster.clear();if(suv)suv.visible=false;banner.hidden=true;
+  }
+  tick.clearRelay=()=>{endRelay();relay=false;cycle=0;wait=0};
+  tick.isRelay=f=>roster.has(f);
+  tick.forget=f=>roster.delete(f);
+  function street(dt,active){
+    banner.hidden=true;
+    if(!active||!relay||!run||document.hidden)return;
+    wait=Math.max(0,wait-dt);
+    const local=Math.hypot(man.x+11,man.z+38.4)<26&&!camp.building&&!driving&&!panel?.on;
+    if(!suv?.visible){
+      if(wait>0||!local||rest||(!shop&&document.querySelector("dialog[open]")))return;
+      if(shop)finish(shop);
+      if(!suv){
+        const [geometry,source]=firstMesh(gltf["lite-crossover"]),paint=source.clone();
+        paint.color.setHex(0x292e38);paint.roughness=.38;
+        suv=new THREE.Mesh(geometry,paint);suv.name="Night Relay SUV";suv.rotation.y=Math.PI/2;suv.castShadow=true;scene.add(suv);
+      }
+      suv.visible=true;age=0;cycle++;wait=120;
+    }
+    const arriving=age<3;age+=dt;
+    if(age>=35||!local){endRelay();say("Night Relay withdrew · Trade open");return}
+    const u=Math.min(1,age/3);
+    suv.position.set(-17+8*(1-(1-u)**3),0,-34.8);
+    if(age>=3&&arriving){
+      for(const [type,x] of [["raider",-12],["robot",-6]]){
+        if(!foes.some(f=>f.type===type&&!f.on&&!f.title))continue;
+        const f=spawn(type,x,-33,true);if(f)roster.add(f);
+      }
+    }
+    const activeCount=[...roster].filter(f=>f.on&&!f.dead).length;
+    if(age>=3&&!activeCount){endRelay();say("Night Relay clear · Trade open");return}
+    banner.hidden=false;
+    banner.textContent="NIGHT RELAY  /  "+cycle+"   ·   "+(age<3?"Black SUV arriving":activeCount+" rivals · "+Math.ceil(35-age)+"s")+"   ·   Trade on hold";
+  }
+
   function load(){
     loading=true;
     L.load("cast/victor.glb",g=>{
@@ -2067,6 +2112,7 @@ const victor=(()=>{
   function tick(dt){
     const active=mode==="camp"&&camp?.state.on;
     if(!active){sold=false;rest=0}
+    street(dt,active);
     // Session-only trading break. Never interrupt the shop, a pause or a nearby visit.
     if(active&&run&&!shop){
       if(sold&&Math.hypot(man.x-x,man.z+38.4)>20){sold=false;rest=12}
@@ -2077,7 +2123,7 @@ const victor=(()=>{
     }
     const distance=Math.hypot(man.x-x,man.z+38.4);
     if(active&&run&&!loading&&distance<35)load();
-    root.visible=!!(active&&!rest&&mesh&&distance<48&&(run||paused));
+    root.visible=!!(active&&!suv?.visible&&!rest&&mesh&&distance<48&&(run||paused));
     near=root.visible&&run&&!camp?.building&&!driving&&distance<3.6&&man.y<2;
     prompt.hidden=!near||!!shop;
     if(!root.visible&&guest){guest.visible=false;lastX=undefined}
@@ -2173,6 +2219,11 @@ const victor=(()=>{
     const pauseButton=exit.cloneNode();pauseButton.textContent="Pause";pauseButton.onclick=()=>finish(d,"pause");
     exit.style.width="64%";pauseButton.style.width="33%";pauseButton.style.marginLeft="3%";
     pauseButton.style.display=exit.style.display="inline-block";d.append(pauseButton);
+    const eventButton=document.createElement("button");eventButton.type="button";eventButton.id="relayJoin";
+    eventButton.style.cssText=style+";color:#ffda8a";
+    eventButton.textContent=relay?"End Night Relay · "+Math.ceil(wait)+"s to next SUV":"Start Night Relay · Rivals every 2 min here";
+    eventButton.onclick=()=>{if(!inRange()||shop!==d)return;if(relay)tick.clearRelay();else relay=true;finish(d)};
+    d.insertBefore(eventButton,exit);
     d.oncancel=e=>{e.preventDefault();finish(d)};
     d.onclose=()=>finish(d);
     document.body.append(d);d.showModal();
@@ -2282,7 +2333,7 @@ const characterStatus=(()=>{
       const hp=Math.min(100,Math.ceil(100*f.hp/f.hp0));
       const height=f.human?(f.crawl?1.05:2.16):FLY.has(f.type)?1.05:
         f.type==="tank"?3.1:f.type==="mite"?.85:f.type==="hound"?1.35:2.45*f.k;
-      const role=f.human?"Rival":f.type==="tank"?"Armor":FLY.has(f.type)?"Drone":f.type==="boss"?"Boss":"Bot";
+      const role=victor.isRelay(f)?"Relay":f.human?"Rival":f.type==="tank"?"Armor":FLY.has(f.type)?"Drone":f.type==="boss"?"Boss":"Bot";
       add(f,height,role+" "+hp+"%",hp);
     }
     choices.sort((a,b)=>(b.label==="Victor Wang")-(a.label==="Victor Wang")||a.d-b.d);

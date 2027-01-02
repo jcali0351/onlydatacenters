@@ -365,17 +365,33 @@ export const phases=[
  ['Four roof sections',4*cost('roof_section')],
  ['Service floor',cost('floor_panel')],['Empty 42U frame',cost('server_rack_bay')],
  ...['4U chassis','8 GPU cards','16 DDR5 modules','1U switch'].map((name,i)=>[name,sitePrices[i]]),
- ['Site feed + UPS',batteryPrice],['Cooling station',manifoldPrice],['Commission Bay 01',0]
+ ['Site feed + UPS',batteryPrice],['Cooling station',manifoldPrice],['Commission Bay 01',0],
+ ['Link campus optic',opticPrice],['Cedar Atlas',0]
 ]
 // One rack on its own simulated feed. Backup never increases supply.
 export function annexAudit(phase){
  const count=Math.max(0,Math.min(4,phase-11))
  const load=capacity(count,0,phase>=17?3:phase>=16?1:0)
  const ready=phase>=17&&count===4&&load.power<=load.supply&&load.heat<=load.cooling
- return {...load,ready,online:phase===18&&ready}
+ return {...load,ready,online:phase>=18&&ready}
+}
+// One-shot simulated split render. Headroom cannot be borrowed across halls.
+// The installed optic persists when 05B goes down. Never replay the award.
+export function campus(state){
+ const a=annexAudit(state.annex)
+ const available=state.online&&state.linked&&a.online
+ const linked=available&&state.annex>=19
+ const sites=[
+  {id:'05B',free:workloads(state).free,need:[16,6,2]},
+  {id:'06C',free:[a.online?8:0,a.supply-a.power,a.cooling-a.heat],need:[8,9,5]}
+ ]
+ const points=state.annex===20?300:0
+ const ready=linked&&!points&&sites.every(s=>s.need.every((v,i)=>v<=s.free[i]))
+ return {available,linked,sites,points,ready}
 }
 export function buildAnnex(storage,raw,phase){
  const state=lot(raw)
+ if(phase===18&&!campus(state).available||phase===19&&!campus(state).ready)throw Error('Campus offline or settled')
  if(phase===17&&!annexAudit(state.annex).ready)throw Error('Check utilities')
  if(phase!==state.annex||!phases[phase]||!phase&&!state.linked||storage.getItem(key)!==raw)throw Error('Unavailable')
  const {v,n,psu,board,optics,annex,...rest}=JSON.parse(raw)

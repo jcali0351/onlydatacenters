@@ -1,5 +1,5 @@
 import * as B from '@babylonjs/core'
-import {annexAudit,lot,phases,buildAnnex} from './lot.js'
+import {campus,annexAudit,lot,phases,buildAnnex} from './lot.js'
 import {key} from './route.js'
 
 // East apron between 05B and the avenue at x=88. Four 4 m bays.
@@ -21,7 +21,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  }
  const assets=new Map(),tiles=[[76,2],[80,2],[76,6],[80,6]]
  const edges=[[76,0,180,'door'],[80,0,180,'window'],[74,2,270,'window'],[74,6,270,'wall'],[82,2,90,'window'],[82,6,90,'wall'],[76,8,0,'wall'],[80,8,0,'wall']]
- const files=[[],[],['foundation'],['foundation'],['foundation'],['foundation'],['column'],['wall','window','door'],['roof','overhead'],[],[],[],['kit2-gpu-fhfl'],['kit2-dimm-ddr5'],['hall-switch'],['hall-ups'],['hall-cdu'],[]]
+ const files=[[],[],['foundation'],['foundation'],['foundation'],['foundation'],['column'],['wall','window','door'],['roof','overhead'],[],[],[],['kit2-gpu-fhfl'],['kit2-dimm-ddr5'],['hall-switch'],['hall-ups'],['hall-cdu'],[],['optic-041'],[]]
  let built=0,loading=false,fault=false,near=false
  function mount(id,x,z,angle=0){
   const node=new B.TransformNode('06C '+id,scene)
@@ -65,6 +65,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    const kit=utilities[i-15]
    part(assets.get(kit.id),kit.x,.23+kit.bottom,6,[.49,.49,-.49])
   }
+  if(i===18)part(assets.get('optic-041'),80.126,.084+top.y+.023,6-top.z-.023,[.018,.018,-.018]).rotation.y=-Math.PI/2
   prepared.set(i,parts)
  }
  const utilities=[
@@ -77,6 +78,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    (a.ready?' · Spare '+(a.supply-a.power)+' power / '+(a.cooling-a.heat)+' cooling':'')
  }
  function apply(i){
+  if(i===19)return // Service completion changes status only.
   if(i===17){
    const led=new B.StandardMaterial('06C online',scene)
    led.emissiveColor=B.Color3.FromHexString('#4ee4a6')
@@ -142,8 +144,8 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  const unsafe=to=>built<9&&occupied||built<11&&to>10&&inBay
  async function fetchKit(ids){
   await Promise.all([...new Set(ids)].filter(id=>!assets.has(id)).map(async id=>{
-   if(id.startsWith('hall-')||id.startsWith('kit2-')){
-    const data=await B.SceneLoader.ImportMeshAsync('','../cast/',id+'.glb',scene)
+   if(id==='optic-041'||id.startsWith('hall-')||id.startsWith('kit2-')){
+    const data=await B.SceneLoader.ImportMeshAsync('',id==='optic-041'?'./':'../cast/',id+'.glb',scene)
     const root=data.meshes[0];root.setEnabled(false);root.name=id
     if(!root.getChildMeshes().some(m=>m.getTotalVertices()))throw Error('Missing part')
     assets.set(id,root);return
@@ -162,7 +164,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    if(unsafe(to))return
    while(built<to){apply(built);built++}
    await fetchKit(files[to]||[])
-   if(to>=11&&to<17&&!prepared.has(to))install(to)
+   if((to>=11&&to<17||to===18)&&!prepared.has(to))install(to)
   }catch(e){console.warn('06C unavailable',String(e));fault=true}
   finally{loading=false;update()}
  }
@@ -172,15 +174,19 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  panel.id='confirm06';panel.style.cssText='position:fixed;inset:auto auto 9vh 50%;transform:translateX(-50%);margin:0;background:#041b29f5;color:white;border:1px solid #5de4ff;border-radius:14px;width:min(410px,92vw);padding:18px'
  panel.innerHTML='<small>06C / EAST ANNEX</small><h2></h2><p></p><button>Cancel</button> <button id="place06">Confirm</button>'
  document.body.append(prompt,panel)
- let cached,st,expected
+ let cached,st,expected,service
+ function capacityText(){
+  return 'Simulated · GPUs / spare power / spare cooling\n'+service.sites.map(s=>s.id+'   '+s.free.join(' / ')+' free   ·   '+s.need.join(' / ')+' needed').join('\n')
+ }
+ panel.querySelector('p').style.whiteSpace='pre-line'
  function update(){
   const raw=current()
-  if(cached!==raw){cached=raw;try{st=lot(raw)}catch{st=null}}
+  if(cached!==raw){cached=raw;try{st=lot(raw);service=campus(st)}catch{st=null;service=null}}
   const i=st?.annex||0
   inspect.hidden=!near||built<12||panel.open||sheet.open
   prompt.hidden=sheet.open||!near||i===phases.length||panel.open
-  prompt.disabled=fault||loading||built!==i||i===10&&inBay||i===17&&!annexAudit(i).ready||!i&&!st?.linked
-  const text=i===10&&inBay?'Step off the rack outline':fault?'06C · Reload to retry':loading?'06C · Loading kit…':!i&&!st?.linked?'06C · Link both 05B racks first':phases[i]?'06C · '+phases[i][0]+' · $'+phases[i][1]:''
+  prompt.disabled=i===18&&!service.available||i===19&&!service.ready||fault||loading||built!==i||i===10&&inBay||i===17&&!annexAudit(i).ready||!i&&!st?.linked
+  const text=i>=18&&!service.available?'Reconnect racks in 05B':i===19&&!service.ready?'Check 05B capacity':i===19?'Cedar Atlas · 300 pts':i===10&&inBay?'Step off the rack outline':fault?'06C · Reload to retry':loading?'06C · Loading kit…':!i&&!st?.linked?'06C · Link both 05B racks first':phases[i]?'06C · '+phases[i][0]+' · $'+phases[i][1]:''
   if(prompt.textContent!==text)prompt.textContent=text
  }
  const inspect=document.createElement('button')
@@ -190,19 +196,35 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  sheet.style.cssText=panel.style.cssText+';bottom:2vh;padding:10px;text-align:center'
  sheet.innerHTML='<small>06C / BAY 01 · OFFLINE</small><div></div><button>Close tray</button>'
  document.body.append(inspect,sheet)
- let cameraHook,restoreActor
+ const port=document.createElement('button')
+ port.id='port06'
+ sheet.append(port)
+ let cameraHook,restoreActor,endpoint=false
+ function togglePort(on){
+  endpoint=on
+  tray.position.z=on?0:-.97
+  port.textContent=on?'Tray':'Campus optic'
+  port.hidden=built<19
+  sheet.querySelector('small').textContent=on?'05B ↔ 06C · '+(service.linked?'LINKED':'DISCONNECTED'):'06C / BAY 01 · '+(annexAudit(built).online?'ONLINE':'OFFLINE')
+  sheet.querySelector('div').style.whiteSpace='pre-line'
+  sheet.querySelector('div').textContent=on?capacityText()+'\nCedar Atlas · '+service.points+' campus points':phases.slice(11,Math.min(15,built)).map(p=>p[0]).join(' · ')+(built>=15?' · '+summary(built):'')
+ }
+ port.onclick=()=>togglePort(!endpoint)
  inspect.onclick=()=>{
   if(inspect.hidden||document.querySelector('dialog[open]'))return
   stop()
-  sheet.querySelector('small').textContent='06C / BAY 01 · '+(annexAudit(built).online?'ONLINE':'OFFLINE')
-  sheet.querySelector('div').textContent=phases.slice(11,Math.min(15,built)).map(p=>p[0]).join(' · ')+(built>=15?' · '+summary(built):'')
+  togglePort(false)
   sheet.showModal()
   const actor=scene.getTransformNodeByName('Engineer')
   restoreActor=actor?.isEnabled()?actor:null
   restoreActor?.setEnabled(false)
-  tray.position.z=-.97
   cameraHook=scene.onBeforeRenderObservable.add(()=>{
    const cam=scene.activeCamera
+   if(endpoint){
+    cam.position.set(80.10,1.815,lite?5.13:5.27)
+    cam.setTarget(new B.Vector3(80.118,1.758,5.48))
+    return
+   }
    cam.position.set(80,h+(lite?1.08:.78),z-.78)
    cam.setTarget(new B.Vector3(80,h+.07,z-.49))
   })
@@ -224,8 +246,9 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
   panel.querySelector('h2').textContent=name
   panel.querySelector('p').textContent='Site cash $'+st.funds.siteCash+' → $'+(st.funds.siteCash-price)+' · No refunds. '+(built<9?'Shell step '+(built+1)+' of 9 · Land and shell $11,100. Floor + frame $630. Hardware $9,350 extra.':'Bay 01 · '+(built===9?'Floor first, then $500 for the frame.':built===10?'Empty frame. Hardware sold separately.':'Step '+(built-10)+' of 4 · Offline until utilities and commissioning.'))
   if(built>=15)panel.querySelector('p').textContent=summary(built)+' · '+(built===17?'Checks passed. Bring this rack online. No payout.':'Site cash $'+st.funds.siteCash+' → $'+(st.funds.siteCash-price)+' · No refunds. '+(built===15?'Site feed supplies power. UPS is backup only.':'Dedicated cooling for this rack.'))
+  if(built>=18)panel.querySelector('p').textContent=capacityText()+'\n'+(built===18?'06C switch → 05B cluster · No added capacity.\nSite cash $'+st.funds.siteCash+' → $'+(st.funds.siteCash-price)+' · No refund.':'Linked · Deliver split render once for 300 campus points. No cash charge.')
   confirm.disabled=st.funds.siteCash<price
-  confirm.textContent=confirm.disabled?'Insufficient site cash':built===17?'Bring online':'Confirm $'+price
+  confirm.textContent=confirm.disabled?'Insufficient site cash':built===17?'Bring online':built===19?'Deliver render':'Confirm $'+price
   panel.showModal();update()
  }
  panel.querySelector('button').onclick=()=>panel.close()
@@ -248,7 +271,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
   if(d<48&&built<(st?.annex||0))prepare(st.annex)
   if(d<13){
    document.getElementById('title').textContent='06C · East Annex'
-   document.getElementById('hint').textContent=fault?'Kit unavailable · Reload':built<9&&occupied&&built<st?.annex?'Step outside to restore the shell':loading?'Loading construction kit…':built>=15?(built===18?'Online':built===17?'Offline · Ready':built===16?'Offline · Needs cooling':'Offline · Needs feed')+' · '+(near?summary(built):'Approach Bay 01'):built>=11?'Bay 01 · '+(built-11)+'/4 · Offline'+(near?'':' · Stand in front'):built===10?'Floor fitted · Approach Bay 01':built===9?'Shell complete · Enter for Bay 01':built+'/9 · Approach from the street to build'
+   document.getElementById('hint').textContent=fault?'Kit unavailable · Reload':built<9&&occupied&&built<st?.annex?'Step outside to restore the shell':loading?'Loading construction kit…':built>=19?'Online · '+(service?.linked?'Campus linked':'Campus disconnected')+(built===20?' · Atlas 300 pts':' · Atlas pending'):built>=15?(built===18?'Online':built===17?'Offline · Ready':built===16?'Offline · Needs cooling':'Offline · Needs feed')+' · '+(near?summary(built):'Approach Bay 01'):built>=11?'Bay 01 · '+(built-11)+'/4 · Offline'+(near?'':' · Stand in front'):built===10?'Floor fitted · Approach Bay 01':built===9?'Shell complete · Enter for Bay 01':built+'/9 · Approach from the street to build'
   }
  }
 }

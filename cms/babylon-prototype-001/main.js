@@ -2,7 +2,7 @@ import {record,brief} from './campaign.mjs'
 import {district} from './district.js'
 import {encounter} from './security.js'
 import {buildLot} from './assembly.js';import {lot as expansionData} from './lot.js';
-import relaxed from './relaxed.json';
+import originalIdle from './relaxed.json';
 import {key as saveKey,read,commit,replay,steps} from './route.js';
 import {Color3,DirectionalLight,DynamicTexture,HemisphericLight,Mesh,MeshBuilder,PBRMaterial,PhysicsAggregate,PhysicsShapeType,PointLight,SpotLight,StandardMaterial,Texture,TransformNode,Vector3} from '@babylonjs/core';
 import * as B from '@babylonjs/core';
@@ -25,7 +25,35 @@ async function boot(){
   g.meshes.forEach(m=>{m.isPickable=false;m.receiveShadows=true});
   return {root,g}
  }
- const [hero,aisle,frame,rack,unit]=await Promise.all(['hero-john','hall-aisle','kit-rack-orv3','kit-rack-eia','kit-chassis-4u-eia'].map(load));
+ async function avatar(){
+  // Validate both versioned files before touching the scene.
+  let kit
+  try{
+   async function verified(file,expected){
+    const res=await fetch('./'+file)
+    if(!res.ok)throw Error(file)
+    const bytes=await res.arrayBuffer()
+    const digest=await crypto.subtle.digest('SHA-256',bytes)
+    if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==expected)throw Error(file)
+    return new Uint8Array(bytes)
+   }
+   const [glb,pose]=await Promise.all([
+    verified('hero-john-v007b.glb','136e3030b9976390b2e878b93e6e789f4e98950b8fbd3bc3507b34cdb8fd680b'),
+    verified('relaxed-v007b.json','12b661a1bdbce49f5b57874600b7d977342bc3da26da1acbcc3bef89d08bf627')
+   ])
+   const relaxed=JSON.parse(new TextDecoder().decode(pose))
+   kit=await B.LoadAssetContainerAsync(glb,scene,{pluginExtension:'.glb'})
+   if(!['Walking','Running'].every(n=>kit.animationGroups.some(g=>g.name===n)))throw Error('clips')
+   kit.meshes.forEach(m=>{m.isPickable=false;m.receiveShadows=true})
+   const root=kit.meshes[0];root.name='hero-john'
+   kit.addAllToScene()
+   return {hero:{root,g:kit},relaxed}
+  }catch{
+   kit?.dispose()
+   return {hero:await load('hero-john'),relaxed:originalIdle}
+  }
+ }
+ const [{hero,relaxed},aisle,frame,rack,unit]=await Promise.all([avatar(),...['hall-aisle','kit-rack-orv3','kit-rack-eia','kit-chassis-4u-eia'].map(load)]);
  hero.root.parent=actor;
  const bounds=hero.root.getHierarchyBoundingVectors(true);
  const scale=1.8/(bounds.max.y-bounds.min.y);hero.root.scaling.scaleInPlace(scale);hero.root.position.y=-bounds.min.y*scale;

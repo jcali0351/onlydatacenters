@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -50,6 +50,26 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    return node
   }
   return {box,glb,root,dispose(){bodies.forEach(b=>b.dispose());root.dispose()}}
+ }
+ // Poly Haven CC0 industrial_storage_cart / cardboard_box_01 from the original hall.
+ const props=new Map()
+ function furnish(g){
+  for(const file of ['service-cart','stock-carton']){
+   if(!props.has(file))props.set(file,B.SceneLoader.LoadAssetContainerAsync('../cast/',file+'.glb',scene).catch(()=>null))
+   props.get(file).then(src=>{
+    if(!src||g.root.isDisposed())return
+    const cart=file==='service-cart'
+    for(const h of cart?[.084]:[.796,1.276]){
+     const node=src.instantiateModelsToScene(n=>'05B '+n,false).rootNodes[0]
+     node.parent=g.root;node.rotationQuaternion=null;node.rotation.set(0,0,0)
+     const scale=cart?.535:.93
+     node.scaling.set(scale,scale,-scale)
+     node.position.set(cart?-1.36:-.42,h,cart?0:-.09)
+     for(const m of node.getChildMeshes())m.isPickable=false
+     if(cart)g.box(trim,-1.36,.455,0,.858,.74,.59,true).isVisible=false
+    }
+   })
+  }
  }
  const yard=group('site',60,0,4,0),Y=yard.box
  Y(mat('Asphalt'),0,-.22,0,30,.3,30,true)
@@ -156,16 +176,25 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     b(wall,0,.365,0,.84,.565,.84,true).isVisible=false
     break
    case 'stockroom_bay':
-    if(!preview)supply.length=0
-    b(trim,0,1.03,.43,1.8,1.9,.08,true)
+    if(!preview){
+     supply.length=0;furnish(g)
+     for(const h of [.8,1.28]){
+      b(steel,.4,h,-.18,.72,.02,.48)
+      b(ice,.4,h-.021,-.426,.58,.011,.008)
+     }
+     b(warm,0,1.966,-.36,1.6,.021,.05)
+    }
+    b(wall,0,1.03,.43,1.8,1.9,.08,true)
     for(const a of [-1,1])b(steel,a*.87,1.03,0,.06,1.9,.9,true)
     for(let j=0;j<4;j++){
-     b(trim,0,.28+j*.48,0,1.76,.06,.9,true)
-     if(j<3)g.glb(four,-.4,.4+j*.48,0,[.3,.25,-.34])
+     b(steel,0,.28+j*.48,0,1.76,.06,.9,true)
+     b(wall,0,.28+j*.48,-.456,1.73,.052,.013)
+     b(j===1?gold:ice,.68,.28+j*.48,-.465,.19,.012,.007)
+     if(j===0)g.glb(four,-.4,.4+j*.48,0,[.3,.25,-.34])
      if(!preview&&hardware.every(Boolean)){
       if(j===0)supply.push([0,g.glb(unit,.4,.31,-.406,[1,1,-1])])
-      if(j===1)for(let k=0;k<8;k++)supply.push([1,g.glb(gpu,.25+k*.042,.81,-.12,[1,1,-1])])
-      if(j===2)for(let k=0;k<16;k++)supply.push([2,g.glb(ram,.4,1.274,-.14+k*.013,[1,1,-1])])
+      if(j===1)for(let k=0;k<8;k++)supply.push([1,g.glb(gpu,.17+k*.065,.816,-.13,[1,1,-1])])
+      if(j===2)for(let k=0;k<16;k++)supply.push([2,g.glb(ram,.25+(k%2)*.29,1.291,-.38+Math.floor(k/2)*.038,[1,1,-1])])
       if(j===3)supply.push([3,g.glb(sw,.4,1.774,0,[.232,.185,-.21])])
      }
     }break
@@ -369,9 +398,43 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }
   drawCable()
   kit=kits[side]
-  for(const [idx,m] of supply)m.setEnabled(state.installed<=idx)
+  for(const [idx,m] of supply)m.setEnabled(state.installed<=idx&&!pendingKit(0,idx))
  }
  const supply=[]
+ const shelf=button('shelf','Stockroom'),target=button('targetRack',''),pick=[null,button('pickGpu',''),button('pickRam','')]
+ let shopping=false,dest=0,order=0
+ const pendingKit=(r,i)=>[1,2].includes(i)&&!!(state.stock&kitBit(r,i))
+ function stockUI(){
+  service.hidden=false;service.textContent=order?'Cancel':'Return'
+  for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
+  $('stick').style.visibility='hidden'
+  target.hidden=!!order;target.textContent=dest?'View A':'View B'
+  $('phase').textContent='05B / Stockroom   ·   Rack '+(dest?'B':'A')
+  $('desc').textContent=order?parts[order][0]:'GPU × 8 cards   /   DDR5 × 16 modules'
+  $('sim').textContent=order?'Confirm transfer · Full refund on return':'Pickup prepays the kit. Install at the selected rack.'
+  for(const i of [1,2]){
+   const held=pendingKit(dest,i),installed=(dest?state.bCount:state.installed)>i
+   const reserved=!dest&&(state.supply&(1<<i)),cost=dest?sitePrices[i]:parts[i][1]
+   const price=dest?'$'+cost.toLocaleString('en-US'):cost.toLocaleString('en-US')+' cr'
+   const short=(dest?state.funds.siteCash:state.funds.componentCredits)<cost&&!held
+   const el=pick[i]
+   el.hidden=!!order&&order!==i
+   el.disabled=!!(installed||reserved||short)
+   el.textContent=(i===1?'GPU':'DDR5')+' · '+(installed?'Installed':reserved?'Victor prepaid':short?'Need '+price:(order?'Confirm ':'')+(held?'Return ':'Take ')+price)
+   for(const [idx,m] of supply)if(idx===i)m.setEnabled(!installed&&!held)
+  }
+ }
+ shelf.onclick=()=>{if(!focus&&walk&&ready()&&count()===41){shopping=focus=true;dest=0;order=0;draw()}}
+ target.onclick=()=>{if(shopping&&!order){dest=1-dest;draw()}}
+ for(const i of [1,2])pick[i].onclick=()=>{
+  if(!shopping||!ready()||pick[i].disabled)return
+  if(!order){order=i;draw();return}
+  if(order!==i)return
+  try{
+   state=transfer(localStorage,raw,dest,i,!pendingKit(dest,i));raw=state.raw
+   order=0;cue('latch');draw()
+  }catch{panel.textContent='Stock changed. Reload to refresh.'}
+ }
  function fitted(i=1){
   const nodes=kits[i]?.parts
   return state.bCount===4&&nodes?.length===26&&new Set(nodes).size===26&&nodes.every(node=>
@@ -379,8 +442,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  }
  function serviceUI(){
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
+  shelf.hidden=!active||focus||!hardware.every(Boolean)
+  target.hidden=pick[1].hidden=pick[2].hidden=true
+  if(state.stock)back.hidden=true
   swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
+  if(shopping){stockUI();return}
   const eligible=state.online&&fitted(0)&&fitted(1)
   cool.hidden=!active||focus||!(eligible||state.manifold)
   if(state.manifold)back.hidden=true
@@ -425,19 +492,19 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   }
   visit.hidden=true;$('view').hidden=true;$('reset').hidden=true;$('stick').style.visibility='hidden'
   if(side){
-   const full=n===4,undo=confirm==='undo',quote=sitePrices[n]
+   const full=n===4,undo=confirm==='undo',quote=pendingKit(1,n)?0:sitePrices[n]
    const amount=v=>'$'+v.toLocaleString('en-US')
    $('phase').textContent='05B / Rack B · EIA 42U · '+n+'/4'
    $('desc').textContent=undo?'Return '+parts[n-1][0]:full?(state.checked?'Rack B · Fit verified':'Check all four installed kits'):parts[n][0]
    angle.textContent=detail?'Front':'Open tray'
    buy.hidden=state.checked&&confirm===null
    buy.disabled=confirm===null&&(full?!fitted():state.funds.siteCash<quote)
-   buy.textContent=confirm!==null?'Confirm':full?'Validate fit':'Install · '+amount(quote)
+   buy.textContent=confirm!==null?'Confirm':full?'Validate fit':pendingKit(1,n)?'Fit from stock':'Install · '+amount(quote)
    remove.hidden=!n&&confirm===null
    remove.textContent=confirm!==null?'Cancel':'Return part'
    $('sim').textContent=undo&&state.linked?'Disconnect fabric and refund '+amount(sitePrices[n-1])+'?':undo?'Refund '+amount(sitePrices[n-1])+' to site cash. Fit check resets.':
     full?(!fitted()?'Models unavailable · Reload':detail?'Tray view · Switch hidden':'8 GPUs · 16 DIMMs · 1 switch'):
-    buy.disabled?'Insufficient site cash':confirm!==null?'Site cash '+amount(state.funds.siteCash)+' → '+amount(state.funds.siteCash-quote):
+    pendingKit(1,n)?'Kit in stock · No extra charge':buy.disabled?'Insufficient site cash':confirm!==null?'Site cash '+amount(state.funds.siteCash)+' → '+amount(state.funds.siteCash-quote):
     'Site order · '+amount(quote)+' · Return for full refund'
    const {power,heat,supply,cooling,ready}=state.audit
    const label='Sim · Power '+power+'/'+supply+' · Cooling '+heat+'/'+cooling
@@ -456,7 +523,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   $('phase').textContent='05B   /   A    ·    EIA 42U    /    '+n+' of 4'
   $('desc').textContent=n===4?'Hardware installed':n===3&&!state.paid?'Regional contract · cycle 2':parts[n][0]
   $('sim').textContent=confirm!==null?'Confirm this transaction':n===4?detail?'Tray view · Switch hidden':'U25–28 · Compute   /   U37 · Switch':n===3&&!state.paid?'Earn $6,500 and 600 cr once':n===3?'Stockroom → U37':'Stockroom → U25–28'
-  buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':n<4&&(state.supply&(1<<n))?'Install · prepaid':n<4?'Install · '+parts[n][1]+' cr':''
+  buy.textContent=confirm!==null?'Confirm':n===3&&!state.paid?'Collect':pendingKit(0,n)?'Fit from stock':n<4&&(state.supply&(1<<n))?'Install · prepaid':n<4?'Install · '+parts[n][1]+' cr':''
   remove.textContent=confirm!==null?'Cancel':'Undo part';remove.hidden=!n&&confirm===null
   if(state.linked&&confirm==='undo')$('sim').textContent='Removing this switch disconnects the fabric'
   if(n&&!detail&&confirm===null)$('sim').textContent+=' · Open tray for a top view'
@@ -475,12 +542,15 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    toggle.disabled=true;setTimeout(()=>{toggle.disabled=false},500)
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
- function leave(){bay=review=false;syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
+ function leave(){
+  shopping=false;order=0
+  for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
+  bay=review=false;syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
  function select(i){
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>{if(bay&&review){review=false;draw()}else if(focus)leave();else select(0)}
+ service.onclick=()=>{if(shopping&&order){order=0;draw()}else if(bay&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -498,6 +568,15 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  remove.onclick=()=>transact('undo')
  function inspect(){
   actor.setEnabled(false);contact.isVisible=false
+  if(shopping){
+   const matrix=records.find(g=>g.root.metadata.asset==='stockroom_bay').root.computeWorldMatrix(true)
+   const point=(x,y,z)=>V.TransformCoordinates(new V(x,y,z),matrix)
+   const slim=scene.getEngine().getAspectRatio(cam)<.8
+   cam.fov=slim?1.22:1.2
+   cam.position.copyFrom(point(slim?.05:-.82,1.46,-1.73))
+   cam.setTarget(point(slim?.31:-.32,slim?1.45:1.06,-.19))
+   keyLight.position.copyFrom(point(.12,1.53,-.78));keyLight.intensity=.65;return
+  }
   if(overview){
    const narrow=scene.getEngine().getAspectRatio(cam)<.8
    cam.fov=narrow?Math.max(walkFov,2*Math.atan(.54/scene.getEngine().getAspectRatio(cam))):walkFov

@@ -122,3 +122,28 @@ raw=linked;upgrade(true);handover(st,raw,1);assert.equal(lot(raw).workloadScore,
 handover(st,raw,0);assert.equal(raw,finalStorm)
 for(const v of [0,4,true,null])deny(()=>lot(JSON.stringify({...JSON.parse(raw),upgrade:v})))
 console.log('PASS both orders, stale, disabled, refund and no duplicate Storm')
+
+import {transfer} from './lot.js'
+raw=orig
+const take=(side,i,t=true)=>transfer(st,raw,side,i,t)
+for(const s of [0,1])for(const i of [1,2]){
+ take(s,i);deny(()=>take(s,i));deny(()=>transfer(st,orig,s,i,false))
+ take(s,i,false);assert.equal(raw,orig);deny(()=>take(s,i,false))
+}
+for(const s of [0,1])for(const i of [1,2])take(s,i)
+deny(()=>take(0,3))
+deny(()=>write(st,raw,null))
+reserve(st,raw,0);fit(st,raw,0);fitB(st,raw,0)
+deny(()=>reserve(st,raw,1))
+const held=lot(raw).funds
+for(const i of [1,2])for(const s of [0,1]){
+ (s?fitB:fit)(st,raw,i);assert.deepEqual(lot(raw).funds,held);deny(()=>take(s,i))
+}
+assert.equal(lot(raw).stock,0)
+raw=orig;reserve(st,raw,0);fit(st,raw,0);reserve(st,raw,1);deny(()=>take(0,1))
+for(const stock of [0,1,32,2.1,null,'4'])deny(()=>lot(JSON.stringify({...JSON.parse(orig),stock})))
+raw=JSON.stringify({...JSON.parse(orig),hardware:[1,false],rush:{v:1,count:35,rep:-100,remaining:0}})
+assert.ok(lot(raw).funds.componentCredits<650)
+deny(()=>take(0,2));deny(()=>take(0,1))
+raw=orig
+console.log('PASS both stock wallets, duplicate, stale, inverse, Victor and canonical consumption')

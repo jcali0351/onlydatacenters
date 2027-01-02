@@ -20,12 +20,12 @@ export function supplier(scene,load,current,update,wear){
  const shelf=document.createElement('div')
  $('cancelBuy').after(shelf)
  function render(){
-  const st=state(),i=st?.installed,paid=st&&(st.supply&(1<<i))
+  const st=state(),i=st?.installed,paid=st&&((st.supply|(st.stock&6))&(1<<i))
   const locked=!st?'Unlock 05B first.':i===4?'Rack A is complete.':paid?parts[i][0]+' reserved. Install at Rack A for no extra charge.':i===3&&!st.paid?'Collect the second regional cycle at Rack A first.':''
   shelf.replaceChildren()
   if(st&&!tx){
    const prev=current(),credits=st.funds.componentCredits
-   let reserve=parts.reduce((sum,part,j)=>sum+(j>=i&&!(st.supply&(1<<j))&&(j<3||st.paid)?part[1]:0),0)
+   let reserve=parts.reduce((sum,part,j)=>sum+(j>=i&&!((st.supply|(st.stock&6))&(1<<j))&&(j<3||st.paid)?part[1]:0),0)
    if(!st.paid){
     const cycle=replay(15),before=cycle.getState().wallets.componentCredits
     const incoming=cycle.collectRevenueTick({tickId:'05B-cycle-2'}).ok?cycle.getState().wallets.componentCredits-before:0
@@ -33,7 +33,7 @@ export function supplier(scene,load,current,update,wear){
    }
    rushOffer(shelf,st.rush,credits,credits-reserve,'Component cr',rush=>{
     if(!d.open||!available||tx||current()!==prev||localStorage.getItem(key)!==prev)throw Error()
-    const a=JSON.parse(prev),next=JSON.stringify({v:1,n:15,lot05B:a.lot05B??[],hardware:a.hardware,story:a.story,supply:a.supply,rush,rackB:a.rackB,grid:a.grid,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric})
+    const a=JSON.parse(prev),next=JSON.stringify({v:1,n:15,lot05B:a.lot05B??[],hardware:a.hardware,story:a.story,supply:a.supply,rush,stock:a.stock,rackB:a.rackB,grid:a.grid,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric})
     lot(next);localStorage.setItem(key,next);update(next);render()
    })
   }

@@ -3,8 +3,24 @@
 *{box-sizing:border-box}body{margin:0;color:#f5fbff;background:#061320;font:14px system-ui}canvas{width:100vw;height:100dvh;display:block;touch-action:none;outline:none}header,footer{display:flex;position:fixed;left:0;right:0;align-items:center;gap:9px;padding:20px;background:linear-gradient(#02101df5,transparent);pointer-events:none}header{top:0}footer{bottom:0;background:linear-gradient(transparent,#02101df5);justify-content:space-between}strong{letter-spacing:2px}b,small{color:#55dcff}small{display:block;font:600 11px monospace;letter-spacing:1px;margin-top:4px}button,a{background:#061925e8;border:1px solid #5d8da5;border-radius:9px;color:white;min-height:44px;padding:12px;cursor:pointer;text-decoration:none;font:600 13px system-ui;pointer-events:auto}#view{margin-left:auto}aside{position:fixed;left:20px;top:95px;max-width:85vw;border-left:3px solid #00c7f6;padding:12px 18px;background:#041423dd;border-radius:0 8px 8px 0;pointer-events:none}h2{margin:4px 0;font-size:19px}#stick{display:none;width:110px;height:110px;border-radius:100%;border:1px solid #aad9ef;background:#0c2c4280;touch-action:none;pointer-events:auto;place-items:center}i{background:#6ce0fc;width:38px;height:38px;border-radius:50%}@media(pointer:coarse),(max-width:700px){#stick{display:grid}footer span{display:none}header,footer{padding:10px}aside{left:10px;top:72px;padding:7px 10px}strong{font-size:12px}h2{font-size:16px}button,a{font-size:12px;padding:9px}small{letter-spacing:0;font-size:10px}header{gap:4px}}
 #job{position:fixed;top:82px;left:16px;width:min(330px,94vw);background:#031423f2;padding:16px;border:1px solid #39667a;border-radius:14px;line-height:1.6}#act{background:#60dbfc;color:#031423;margin-right:6px}#sim{font-size:12px;color:#a8d7ec}#job button{margin-top:8px}#mode{position:fixed;right:12px;top:83px;color:#66dbff}#fund{font:13px monospace}#desc{font-weight:650;margin:6px 0}button[hidden]{display:none}@media(max-width:600px){#job{left:8px;top:63px;padding:9px;width:calc(100vw - 16px);font-size:13px}#mode{right:8px;top:auto;bottom:76px}#job button{margin-top:4px}#desc{margin:2px 0}} 
 #next:not([hidden]){display:inline-block}#job button{margin:4px 3px 0 0}#job button[hidden]{display:none}
+
+.drill header{background:#031321f5!important;padding:10px 14px}.drill header a{margin-left:auto}.drill header small{display:block}footer[hidden],aside[hidden],#security [hidden],#secure[hidden],header button[hidden]{display:none!important}
+#secure:not([hidden]){display:inline-block;margin-top:5px}
+#security{text-align:center}
+#shield,#signals,#deck,.unit{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap}
+#shield,.unit,#deck{background:#031321ee;border:1px solid #5993a7;border-radius:10px;padding:9px 14px;box-shadow:0 4px 14px #00162640}
+#shield{top:10dvh;color:#72ebff;white-space:pre;font:bold 14px monospace}
+#signals{top:calc(10dvh + 42px)}
+#security button{min-height:44px;padding:9px 14px;background:#071d2e;color:#defaff;border:1px solid #42869f;border-radius:9px;margin:2px}
+#security button:hover,#security button:focus-visible,#security #start{background:#75eaff;color:#002336}
+#deck{bottom:3dvh;white-space:normal;width:min(94vw,475px);padding:14px 8px}
+#call{font-size:20px}#tip{font-size:13px;color:#bcdcec;margin:5px 0 9px}
+#keys button{width:30%;font-size:15px;padding:6px}
+.unit{transform:translate(-50%,-100%);font-weight:bold;pointer-events:none;font-size:clamp(12px,1vw,16px)}
+.unit:after{content:'';display:block;margin-top:6px;height:5px;background:linear-gradient(to right,#59e2ff var(--hp),#2f485b var(--hp));border-radius:4px}
+@media(max-height:550px){#signals{top:1px}#shield{top:50px}#tip{display:none}#deck{padding:2px}#call{font-size:14px}}
 </style>
 <canvas tabindex="0" id="world" aria-label="Hall 04 walkthrough"></canvas><header><div><strong>ODC <b>MATRIX</b></strong><small>HALL 04 · PREVIEW</small></div><button id="view">First person</button><button id="reset">Reset</button><a href="https://odcmatrix.com/studio/rampage.html">Exit</a></header>
-<a id="mode" href="?mode=build">Build a hall →</a><section hidden id="job"><small id="phase"></small><div id="fund"></div><div id="desc" aria-live="polite"></div><div id="sim"></div><button id="act"></button><button id="back"></button><a id="next" hidden href="?mode=build&amp;lot=05B">Build 05B →</a></section><aside><small id="zone">BABYLON.JS / HAVOK</small><h2 id="title">Loading the campus…</h2><div id="hint">Preparing local models</div></aside>
+<a id="mode" href="?mode=build">Build a hall →</a><section hidden id="job"><small id="phase"></small><div id="fund"></div><div id="desc" aria-live="polite"></div><div id="sim"></div><button id="act"></button><button id="back"></button><a id="next" hidden href="?mode=build&amp;lot=05B">Build 05B →</a> <a id="secure" hidden href="?mode=build&amp;mission=security">Security drill</a></section><aside><small id="zone">BABYLON.JS / HAVOK</small><h2 id="title">Loading the campus…</h2><div id="hint">Preparing local models</div></aside>
 <footer><div id="stick"><i></i></div><span>WASD &nbsp; Jog　 /　 Shift &nbsp; Walk　 /　 Drag to look　 /　 V &nbsp; Camera</span><div><small id="fps">MEMORY ONLY</small>Engineering walk</div></footer>
-<script type="module" src="./main.js?v=a43107810384"></script></html>
+<script type="module" src="./main.js?v=3d53eb48d804"></script></html>

@@ -12,6 +12,57 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const ghost=new B.StandardMaterial('snap',scene)
  ghost.disableLighting=true;ghost.emissiveColor=B.Color3.FromHexString('#12cfff');ghost.alpha=.52
  const records=[]
+ // Only fitted hall surfaces see the aisle lights. No change to snap or body transforms.
+ const aisleMask=0x10000000,C=B.Color3.FromHexString
+ const aisle=[58.48,61.52].map((x,i)=>{
+  const lamp=new B.PointLight('05B aisle',new V(x,2.96,4.51),scene)
+  lamp.includeOnlyWithLayerMask=aisleMask;lamp.renderPriority=2
+  lamp.diffuse=C(i?'#b7e5ff':'#fff0dd');lamp.specular=lamp.diffuse
+  lamp.range=5.6;lamp.radius=.34;lamp.intensity=0
+  return lamp
+ })
+ const tile=new B.PBRMaterial('05B anti-static deck',scene)
+ tile.albedoTexture=mat('DcFloor').albedoTexture;tile.bumpTexture=mat('DcFloor').bumpTexture
+ tile.albedoColor=C('#abc1d7');tile.metallic=.15;tile.roughness=.36
+ const enamel=new B.PBRMaterial('05B graphite',scene)
+ enamel.albedoColor=C('#829eb6');enamel.metallic=.42;enamel.roughness=.33
+ function finish(mesh){
+  mesh.isPickable=false;mesh.layerMask|=aisleMask
+  const m=mesh.material
+  if(m?.name==='arch_liner'){m.albedoColor=C('#394e60').toLinearSpace();m.roughness=.55}
+  if(m?.name==='arch_deck')m.albedoColor=C('#637a8d').toLinearSpace()
+ }
+ // Cache three static floor decals. Each is parented to the corresponding placement.
+ const decals=new Map()
+ function mark(root,id){
+  const rear=id==='UPS'
+  if(!decals.has(id)){
+   const n=matchMedia('(pointer:coarse),(max-width:700px)').matches?256:512
+   const t=new B.DynamicTexture('05B '+id,n,scene,true)
+   const c=t.getContext('2d');c.scale(n/512,n/512)
+   c.save()
+   c.shadowColor='rgba(0,0,0,.85)'
+   for(const blur of [52,12]){
+    c.shadowBlur=blur*n/512;c.fillStyle='rgba(0,0,0,.74)'
+    if(rear){c.fillStyle='rgba(0,0,0,.29)';c.fillRect(132,161,248,200)}
+    else for(const x of [189,311])c.fillRect(x,119,12,274)
+   }
+   c.restore()
+   if(!rear){
+    c.strokeStyle='#73c9d4';c.lineWidth=3;c.strokeRect(160,104,192,305)
+    c.fillStyle='#18313b';c.fillRect(160,410,192,46)
+    c.fillStyle='#bceefa';c.font='bold 29px Arial';c.textAlign='center'
+    c.fillText('05B   /   '+id,256,443)
+   }
+   t.hasAlpha=true;t.update()
+   const m=new B.StandardMaterial('05B floor ink',scene)
+   m.disableLighting=true;m.emissiveColor=C('#ffffff');m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true
+   decals.set(id,m)
+  }
+  const plane=B.MeshBuilder.CreateGround('05B footprint',{width:2.24,height:2.24},scene)
+  plane.parent=root;plane.position.y=rear?-.002:.083;plane.material=decals.get(id);plane.isPickable=false
+  return plane
+ }
  // The roof underside matches the existing 3.70 collider. Keep the snap pair together.
  let roofKit
  function clad(g){
@@ -29,7 +80,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
      const copy=src.instantiateModelsToScene(n=>'05B '+n,false)
      for(const root of copy.rootNodes)root.parent=mount
     }
-    for(const mesh of mount.getChildMeshes())mesh.isPickable=false
+    for(const mesh of mount.getChildMeshes())finish(mesh)
     for(const m of proxy)m.isVisible=false
    }catch{mount.dispose()}
   })
@@ -46,7 +97,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   function glb(src,a,b,c,scale){
    const node=src.clone(name,root);node.parent=root;node.position.set(a,b,c);node.setEnabled(true)
    if(scale){node.rotationQuaternion=null;node.rotation.y=0;node.scaling.set(...scale)}
-   for(const m of node.getChildMeshes()){m.isVisible=true;m.isPickable=false;if(preview)m.material=ghost}
+   for(const m of node.getChildMeshes()){m.isVisible=true;m.isPickable=false;if(preview)m.material=ghost;else m.layerMask|=aisleMask}
    return node
   }
   return {box,glb,root,dispose(){bodies.forEach(b=>b.dispose());root.dispose()}}
@@ -128,7 +179,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
       leaf.rotationQuaternion=null;leaf.rotation.y=sign*Math.PI/2
      }
     }
-    for(const mesh of mount.getChildMeshes())mesh.isPickable=false
+    for(const mesh of mount.getChildMeshes())finish(mesh)
     if(!mid)for(const mesh of old)mesh.isVisible=false
    }catch{mount.dispose()}
   })
@@ -167,7 +218,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     for(let j=-4;j<=4;j++)b(trim,j*.44,1.78,0,.026,3.34,.215)
     b(steel,0,.24,0,3.8,.13,.23);break
    case 'roof_section':b(wall,0,3.8,0,3.995,.2,3.995,true);for(let j=-3;j<=3;j++)b(trim,j*.54,3.91,0,.04,.04,3.96);break
-   case 'floor_panel':b(mat('DcFloor'),0,.065,0,3.986,.034,3.986,true);b(steel,0,.084,-1.92,3.9,.002,.03);break
+   case 'floor_panel':b(tile,0,.065,0,3.986,.034,3.986,true).layerMask|=aisleMask;b(steel,0,.084,-1.92,3.9,.002,.03);break
    case 'light_fixture':for(const a of [-1,1]){b(trim,a*.8,3.56,0,.24,.25,3);b(warm,a*.8,3.42,0,.18,.04,2.94)}break
    case 'utility_pod':
     g.root.position.x-=1.36
@@ -199,7 +250,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
      }
     }break
    case 'server_rack_bay':
-    g.glb(rack,0,.085,0);const boundary=b(trim,0,1.05,0,.59,1.94,1.12,true)
+    const frame=g.glb(rack,0,.085,0)
+    if(!preview){
+     for(const m of frame.getChildMeshes())if(m.material?.name==='kit_matte')m.material=enamel
+     mark(g.root,i===39?'A':'B')
+    }
+    const boundary=b(trim,0,1.05,0,.59,1.94,1.12,true)
     boundary.isVisible=false
     b(ice,0,2.12,-.48,.54,.025,.03);break
   }
@@ -213,6 +269,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   debris.root.setEnabled(!count())
   while(records.length>count())records.pop().dispose()
   while(records.length<count())records.push(piece(records.length,state.list[records.length],false))
+  for(const [i,l] of aisle.entries())l.intensity=count()>34+2*i?22:0
   hardwareSync();lamp.intensity=count()>=35?14:5
  }
  const button=(id,text)=>{const a=document.createElement('button');a.id=id;a.textContent=text;panel.append(a);return a}
@@ -241,7 +298,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    try{
     const copy=src.instantiateModelsToScene(n=>'05B cooling '+n,false)
     for(const root of copy.rootNodes)root.parent=mount
-    for(const mesh of mount.getChildMeshes())mesh.isPickable=false
+    for(const mesh of mount.getChildMeshes())finish(mesh)
     g.cabinet=mount;g.original.setEnabled(false)
     for(const m of g.status)m.isVisible=false
    }catch(e){mount.dispose();throw e}
@@ -336,7 +393,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    mesh.parent=records[39].root;mesh.rotationQuaternion=null;mesh.rotation.set(0,0,0)
    mesh.scaling.set(.1445,.1445,-.1445)
    mesh.position.set(0,.085+pin.y+.004,-pin.z+.064)
-   for(const m of mesh.getChildMeshes())m.isPickable=false
+   for(const m of mesh.getChildMeshes())finish(m)
    stripMesh=mesh;syncStrip()
   }catch{failed=true}
   fetching=false
@@ -373,10 +430,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     const mesh=src.instantiateModelsToScene(n=>'05B reserve '+n,false).rootNodes[0]
     mesh.parent=cabinet.root;mesh.rotationQuaternion=null;mesh.rotation.set(0,0,0)
     mesh.scaling.set(1,1,-1);mesh.position.set(0,0,0)
-    mesh.getChildMeshes().forEach(m=>m.isPickable=false)
+    mesh.getChildMeshes().forEach(finish)
+    cabinet.shade=mark(cabinet.root,'UPS')
     batteryMesh=mesh;syncBattery()
    }).catch(()=>{assetError=true}).finally(()=>{if(storageView)draw()})
   }
+  cabinet.shade?.setEnabled(state.battery)
   batteryMesh?.setEnabled(storageView||state.battery)
   if(state.battery&&!cabinet.solid){
    const m=cabinet.box(trim,0,1.03,-.016,1.09,2.06,.88)

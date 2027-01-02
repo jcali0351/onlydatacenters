@@ -57,6 +57,10 @@ export function dossiers(clear){
  #cvSheet .cvNearby{display:flex;gap:5px;flex-wrap:wrap}
  #cvSheet .cvNearby button{margin:0;padding:7px 10px;font:600 12px system-ui}
  #cvSheet .cvNearby button[aria-pressed=true]{color:#001520;background:#7ae5ff}
+ #cvSheet .cvGala{border-left:2px solid #4adbf9;background:#102939;padding:12px;margin:12px 0}
+ #cvSheet .cvGala small,#cvSheet .cvGala strong{display:block;color:#8deaff;font:700 11px/1.55 system-ui;letter-spacing:.05em}
+ #cvSheet .cvGala button{display:block;width:100%;margin:5px 0;min-height:42px;padding:9px;color:white;background:#173e54;border:1px solid #396077;white-space:normal;text-align:left;font:600 13px/1.3 system-ui;letter-spacing:0;text-transform:none}
+ #cvSheet .cvGala button:hover{background:#20546d}
  #cvSheet summary{padding:12px 0;cursor:pointer;color:#80e7ff;border-top:1px solid #345361;font-weight:bold}
  @media(max-width:600px){button.cvTag{width:122px;font-size:12px}#cvSheet{margin:auto auto 4vh}}
  `
@@ -74,7 +78,62 @@ export function dossiers(clear){
   render(current)
   clear(true);d.showModal()
  }
+ // The two games share one browser-local story record. No wallet mutations.
+ function gala(){
+  const storageKey='odc.story.gala.mei.v1',box=document.createElement('section')
+  box.className='cvGala';box.setAttribute('aria-label','Gala guest check')
+  q('details').before(box)
+  const scene={
+   start:['Evening. Victor said the architecture down that corridor is the best part of the building.',[['How are you enjoying the gala?','talk'],['Check guest pass','pass'],['Explain the hall is restricted','deny']]],
+   talk:['The music is wonderful. Could I take a quick look at the server hall before the quartet starts again?',[['Check guest pass','pass'],['Explain the hall is restricted','deny']]],
+   pass:['Here you go. Grand Ballroom and Terrace. Looks like they left the quietest rooms off my itinerary.',[['Direct Mei to the public terrace','escort'],['Decline hall access','deny'],['Review site report','review']]],
+   deny:['Fair enough. Perhaps the terrace jazz is better company than cooling fans anyway.',[['Direct Mei to the public terrace','escort'],['Review site report','review'],['Finish · Access declined','declined']]],
+   escort:['A view of the city and a little music? I’ll take it. Enjoy the rest of your watch.',[['Finish · Public terrace','public']]],
+   review:['Visitor asked about the server hall. Access remains restricted. Send this note to the fictional site desk?',[['File site report','reported'],['Back to conversation','deny']]],
+   public:['Guest redirected to the public terrace.'],declined:['Restricted access declined.'],reported:['Report filed in the site log. Hall access remains restricted.']
+  }
+  let raw
+  function add(tag,text){
+   const el=document.createElement(tag);el.textContent=text;box.append(el);return el
+  }
+  function draw(focus=false){
+   box.replaceChildren()
+   const title=add('small','GALA   /   GUEST CHECK')
+   title.tabIndex=-1
+   try{
+    raw=localStorage.getItem(storageKey)
+    const record=raw===null?{v:1,node:'start',points:0}:JSON.parse(raw)
+    const k=record.node
+    if(typeof k!=='string'||!Object.hasOwn(scene,k)||record.v!==1||Object.keys(record).length!==3)throw Error()
+    const [line,choices]=scene[k]
+    if(record.points!==(choices?0:150))throw Error()
+    title.textContent+=choices?k==='review'?'   ·   SITE DESK':'   ·   MEI YING':'   ·   CLOSED'
+    add('p',choices&&k!=='review'?'“'+line+'”':line).setAttribute('aria-live','polite')
+    if(!choices)add('strong','150 story points earned · Saved on this browser')
+    for(const [label,to] of choices||[]){
+     const b=add('button',label);b.type='button';b.dataset.gala=to
+     b.onclick=async()=>{
+      if(!box.contains(b)||b.disabled)return
+      box.querySelectorAll('button').forEach(el=>el.disabled=true)
+      const from=raw
+      try{
+       const write=()=>{
+        if(localStorage.getItem(storageKey)===from)
+         localStorage.setItem(storageKey,JSON.stringify({v:1,node:to,points:scene[to][1]?0:150}))
+       }
+       if(navigator.locks)await navigator.locks.request(storageKey,write)
+       else write()
+       if(box.isConnected&&d.open)draw(true)
+      }catch{box.replaceChildren();add('p','Progress could not be saved. Reopen the profile to retry.')}
+     }
+    }
+   }catch{add('p','Story save unavailable. Existing progress has been left untouched.')}
+   if(focus)title.focus()
+  }
+  draw()
+ }
  function render(key){
+  d.querySelector('.cvGala')?.remove()
   current=key
   const [name,role,age,group,job,bio,outlook,skill,icon]=people[current]
   q('i').textContent=icon;q('h2').textContent=name;q('span').textContent=role+'  ·  '+age+' years  ·  '+group
@@ -104,6 +163,7 @@ export function dossiers(clear){
    btn.onclick=()=>{render(k);q('button').focus({preventScroll:true})}
    q('.cvNearby').append(btn)
   }
+  if(key==='companion-evening')gala()
   inspect(d,key)
   d.scrollTop=0
  }

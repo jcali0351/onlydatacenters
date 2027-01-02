@@ -169,3 +169,31 @@ raw=linked;mount(true);upgrade(true);for(const id of [2,0,1])handover(st,raw,id)
 assert.equal(raw,settledPower)
 for(const distribution of [0,4,true,null])deny(()=>lot(JSON.stringify({...JSON.parse(raw),distribution})))
 console.log('PASS reserve isolation, refunds, both orders, stale, invalid fit and one-time Aurora')
+
+import {afterBattery,mountBattery,finishDrill,drill} from './lot.js'
+const cabinet=v=>mountBattery(st,raw,v)
+const finish=t=>finishDrill(st,raw,t)
+raw=orig;deny(()=>cabinet(true));deny(()=>afterBattery(2599))
+for(const baseline of [linked,settledPower]){
+ raw=baseline
+ const before=lot(raw)
+ deny(()=>finish(2500));cabinet(true);deny(()=>cabinet(true))
+ assert.deepEqual(lot(raw).audit,before.audit)
+ assert.deepEqual(workloads(lot(raw)),workloads(before))
+ assert.equal(lot(raw).funds.siteCash,before.funds.siteCash-2600)
+ assert.deepEqual(drill(lot(raw)),{ready:true,load:88,duration:6000})
+ cabinet(false);assert.equal(raw,baseline);cabinet(true)
+ for(const t of [null,NaN,'2500',0,1999,6000,Infinity])deny(()=>finish(t))
+ const live=raw
+ connect(false);deny(()=>finish(2500));deny(()=>finishDrill(st,live,2500))
+ connect(true);assert.equal(raw,live)
+ fitB(st,raw,'undo');deny(()=>finish(2500));fitB(st,raw,3);fitB(st,raw,'validate');connect(true)
+ finish(2000);deny(()=>finish(2345))
+ const win=raw
+ cabinet(false);assert.equal(lot(raw).resilience,125)
+ assert.deepEqual(lot(raw).funds,before.funds)
+ cabinet(true);assert.equal(raw,win);deny(()=>finish(2500))
+ assert.equal(lot(raw).workloadScore,before.workloadScore)
+}
+for(const backup of [null,0,4,true,'1'])deny(()=>lot(JSON.stringify({...JSON.parse(raw),backup})))
+console.log('PASS battery, unchanged capacity, invalid time, stale, refund, two histories, single payout')

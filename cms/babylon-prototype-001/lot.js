@@ -27,7 +27,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,stock:a.stock,rackB:a.rackB,grid:a.grid,distribution:a.distribution,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,stock:a.stock,rackB:a.rackB,grid:a.grid,backup:a.backup,distribution:a.distribution,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -87,12 +87,16 @@ export function lot(raw){
   else funds.componentCredits-=parts[i][1]
  }
  if(funds.siteCash<0||funds.componentCredits<0)throw Error('Insufficient balance')
- return {strip,auroraDone,reservePower,stock,manifold,stormDone,cityDone,workloadScore,linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
+ const backup=a.backup===undefined?0:a.backup
+ if(a.backup!==undefined&&(![1,2,3].includes(backup)||!(grid&4)||((backup&1)&&(list.length!==41||grid!==7))))throw Error('Invalid battery')
+ const battery=!!(backup&1),resilience=backup&2?125:0
+ if(battery)funds.siteCash=afterBattery(funds.siteCash)
+ return {battery,resilience,strip,auroraDone,reservePower,stock,manifold,stormDone,cityDone,workloadScore,linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
 }
 export function write(storage,raw,item){
- const {list,installed,paid,bCount,manifold,strip,stock}=lot(raw);if(installed||bCount||manifold||strip||stock)throw Error('Remove hardware first')
+ const {list,installed,paid,bCount,manifold,strip,stock,battery}=lot(raw);if(installed||bCount||manifold||strip||stock||battery)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined,distribution:JSON.parse(raw).distribution,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined,backup:JSON.parse(raw).backup,distribution:JSON.parse(raw).distribution,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -115,7 +119,7 @@ export function fit(storage,raw,action){
  else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
  const story=JSON.parse(raw).story
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,stock:consume(raw,0,action),rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid,distribution:JSON.parse(raw).distribution,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,stock:consume(raw,0,action),rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid,backup:JSON.parse(raw).backup,distribution:JSON.parse(raw).distribution,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
 }
@@ -123,7 +127,7 @@ export function fit(storage,raw,action){
 export function reserve(storage,raw,i){
  const {installed,supply,paid}=lot(raw)
  if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
- const {rush,stock,rackB,grid,distribution,upgrade,dispatch,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,stock,rackB,grid,distribution,upgrade,dispatch,fabric})
+ const {rush,stock,rackB,grid,backup,distribution,upgrade,dispatch,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,stock,rackB,grid,backup,distribution,upgrade,dispatch,fabric})
  lot(next)
  if(storage.getItem(key)!==raw)throw Error('Refresh')
  storage.setItem(key,next)
@@ -147,7 +151,7 @@ export function fitB(storage,raw,action){
  else if(action===n&&n<4)n++
  else if(action==='validate'&&n===4&&!checked)verified=true
  else throw Error('Invalid Rack B operation')
- const {stock,rackB,grid,distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,stock:consume(raw,1,action),rackB:n?[1,n,verified]:undefined,grid,distribution,upgrade,dispatch})
+ const {stock,rackB,grid,backup,distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,stock:consume(raw,1,action),rackB:n?[1,n,verified]:undefined,grid,backup,distribution,upgrade,dispatch})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
@@ -241,8 +245,8 @@ export function transfer(storage,raw,side,i,take){
  if(![0,1].includes(side)||![1,2].includes(i)||typeof take!=='boolean'||state.list.length!==41)throw Error('Invalid order')
  const bit=kitBit(side,i)
  if(Boolean(state.stock&bit)===take)throw Error('Stale order')
- const {rackB,grid,distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
- const next=JSON.stringify({...data,stock:(state.stock^bit)||undefined,rackB,grid,distribution,upgrade,dispatch,fabric})
+ const {rackB,grid,backup,distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,stock:(state.stock^bit)||undefined,rackB,grid,backup,distribution,upgrade,dispatch,fabric})
  const updated=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale inventory')
  storage.setItem(key,next)
@@ -263,4 +267,38 @@ export function mountStrip(storage,raw,install){
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
  return {...updated,raw:next}
+}
+
+// Only ownership and the one-time result persist. No timer or utility change survives exit.
+export const batteryPrice=2600
+export function afterBattery(cash){
+ if(!Number.isSafeInteger(cash)||cash<batteryPrice)throw Error('Insufficient site cash')
+ return cash-batteryPrice
+}
+export function drill(state){
+ const {power,heat,cooling}=state.audit
+ const {need}=workloads(state).tickets[0]
+ const load=power+need[1]
+ const duration=Math.min(6000,Math.floor(540000/load))
+ const ready=state.online&&state.linked&&state.battery&&!state.resilience&&
+  state.clusterGPUs>=need[0]&&heat+need[2]<=cooling&&load<=90&&duration>2000
+ return {load,duration,ready}
+}
+function saveBattery(storage,raw,value){
+ const {distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,backup:value||undefined,distribution,upgrade,dispatch,fabric})
+ const updated=lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Stale')
+ storage.setItem(key,next)
+ return {...updated,raw:next}
+}
+export function mountBattery(storage,raw,install){
+ const {online,battery,resilience}=lot(raw)
+ if(typeof install!=='boolean'||install===battery||(install&&!online))throw Error('Unavailable')
+ return saveBattery(storage,raw,(resilience?2:0)|(install?1:0))
+}
+export function finishDrill(storage,raw,when){
+ const {ready,duration}=drill(lot(raw))
+ if(!ready||!Number.isFinite(when)||when<2000||when>=duration)throw Error('Invalid handoff')
+ return saveBattery(storage,raw,3)
 }

@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {mountBattery,batteryPrice,drill,finishDrill,mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -310,6 +310,105 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    review=false;syncStrip();cue('latch');draw()
   }catch{panel.textContent='Site changed. Reload before continuing.'}
  }
+ // The original cabinet sits beyond the rack aisle, in front of the rear column.
+ const backupBay=button('backupBay','Battery'),mount=button('mountBattery',''),start=button('rideThrough','')
+ const timer=document.createElement('progress')
+ timer.max=6000;timer.setAttribute('aria-label','Simulated backup time left')
+ timer.style.cssText='width:100%;accent-color:#ffbf62';panel.append(timer)
+ let storageView=false,cabinet,batteryMesh,assetError=false,trial=null,notice=''
+ const available=()=>batteryMesh?.isEnabled()&&batteryMesh.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0)
+ const clearRear=()=>{
+  const p=body.getPosition()
+  return Math.abs(p.x-60)>1.08||Math.abs(p.z-7.2)>.98
+ }
+ function syncBattery(){
+  if(!cabinet){
+   cabinet=group('05B rear reserve',60,.085,7.20,0)
+   B.SceneLoader.LoadAssetContainerAsync('./','battery_storage.glb',scene).then(src=>{
+    if(src.meshes.length!==17)throw Error('Unexpected battery cabinet')
+    const mesh=src.instantiateModelsToScene(n=>'05B reserve '+n,false).rootNodes[0]
+    mesh.parent=cabinet.root;mesh.rotationQuaternion=null;mesh.rotation.set(0,0,0)
+    mesh.scaling.set(1,1,-1);mesh.position.set(0,0,0)
+    mesh.getChildMeshes().forEach(m=>m.isPickable=false)
+    batteryMesh=mesh;syncBattery()
+   }).catch(()=>{assetError=true}).finally(()=>{if(storageView)draw()})
+  }
+  batteryMesh?.setEnabled(storageView||state.battery)
+  if(state.battery&&!cabinet.solid){
+   const m=cabinet.box(trim,0,1.03,-.016,1.09,2.06,.88)
+   m.isVisible=false;m.computeWorldMatrix(true)
+   cabinet.solid=m;cabinet.collider=new B.PhysicsAggregate(m,B.PhysicsShapeType.BOX,{mass:0},scene)
+  }else if(!state.battery&&cabinet.solid){
+   cabinet.collider.dispose();cabinet.solid.dispose();cabinet.solid=null
+  }
+ }
+ backupBay.onclick=()=>{
+  if(focus||!walk||!ready()||!(state.online||state.battery))return
+  storageView=focus=true;detail=review=false;notice='';syncBattery();draw()
+ }
+ mount.onclick=()=>{
+  if(!storageView||trial||!ready()||(!state.battery&&(!available()||!clearRear()||!fitted(0)||!fitted(1))))return
+  if(!review){review=true;notice='';draw();return}
+  try{
+   state=mountBattery(localStorage,raw,!state.battery);raw=state.raw;review=false
+   syncBattery();cue('latch');draw()
+  }catch{panel.textContent='Site changed. Reload before continuing.'}
+ }
+ function canTest(){
+  return storageView&&ready()&&available()&&fitted(0)&&fitted(1)&&drill(state).ready
+ }
+ start.onclick=()=>{
+  if(review||document.hidden||!canTest())return
+  if(!trial){
+   trial={ms:0,window:false,returnAt:null,recovery:0,...drill(state)}
+   notice='';draw()
+  }else if(trial.window&&trial.ms<trial.duration&&trial.returnAt===null){
+   trial.returnAt=trial.ms;draw()
+  }
+ }
+ function tickBattery(){
+  if(!trial||document.hidden)return
+  const dt=Math.min(100,scene.getEngine().getDeltaTime())
+  if(trial.returnAt!==null){
+   trial.recovery+=dt
+   if(trial.recovery<1200)return
+   try{
+    if(!canTest())throw Error('Not ready')
+    state=finishDrill(localStorage,raw,trial.returnAt);raw=state.raw;cue('ding')
+   }catch{notice='Site changed · Reload to verify the result'}
+   trial=null;draw();return
+  }
+  trial.ms+=dt
+  if(trial.ms>=trial.duration){
+   trial=null;notice='Time expired · Utility restored · No points lost';draw();return
+  }
+  if(!trial.window&&trial.ms>=2000){trial.window=true;draw()}
+  timer.value=trial.duration-trial.ms
+  const text='Battery · '+trial.load+' sim load · '+(timer.value/1000).toFixed(1)+' s left'
+  if($('sim').textContent!==text)$('sim').textContent=text
+ }
+ function batteryUI(){
+  for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
+  service.hidden=false;service.textContent=review||trial?'Cancel':'Return'
+  $('stick').style.visibility='hidden'
+  $('phase').textContent='05B / Rear bay · Battery reserve'
+  const installed=state.battery
+  $('desc').textContent=trial?(trial.returnAt!==null?'Utility restored · Checking cluster':trial.window?'Restore utility before time runs out':'Simulated outage · Hold for 2 seconds'):
+   (installed?'Installed':'Preview')+' · Battery cabinet'+(state.resilience?' · 125 resilience pts':'')
+  $('sim').textContent=trial?'Simulated handoff · No changes to site power':notice||
+   (assetError?'Model unavailable · Reload to retry':!available()?'Loading cabinet…':
+   !installed&&!clearRear()?'Step away from the rear bay first':!installed?'Refundable · No increase in power capacity':
+   state.resilience?'Ride-through complete · Utility online':!canTest()?'Commission and link both racks first':
+   '6 s simulation · Restore utility after 2 s for 125 pts')
+  mount.hidden=!!trial
+  mount.disabled=!installed&&(!available()||!clearRear()||state.funds.siteCash<batteryPrice)
+  mount.textContent=(review?'Confirm ':'')+(installed?'Refund ':'Install ')+'$'+batteryPrice.toLocaleString('en-US')
+  start.hidden=review||!installed||!!state.resilience
+  start.disabled=!canTest()||!!trial&&(!trial.window||trial.returnAt!==null)
+  start.textContent=trial?'Restore utility':'Start ride-through'
+  timer.hidden=!trial||trial.returnAt!==null
+  if(trial)timer.value=trial.duration-trial.ms
+ }
  const showJobs=button('showJobs','Workloads')
  showJobs.setAttribute('aria-controls','workloads')
  let expanded=false
@@ -405,7 +504,9 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     float pulse=smoothstep(.48,.95,wave);
     vec3 green=vec3(.19,1.,.53),blue=vec3(.12,.71,1.);
     tint=green;
-    if(warning)tint=mod(id,4.)<1.?vec3(1.,.53,.09):green*.19;
+    if(stage==6.)tint=vec3(1.,.52,.09)*(.58+.36*pulse);
+    else if(stage==7.)tint=vec3(.15,.83,1.)*.85;
+    else if(warning)tint=mod(id,4.)<1.?vec3(1.,.53,.09):green*.19;
     else if(network&&!live)tint=mod(id,12.)<1.?vec3(1.,.49,.06):blue*.075;
     else if(live){
      tint=mix(green,blue,step(2.,mod(id,5.)));
@@ -454,6 +555,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  readout.style.cssText='font-size:12px;letter-spacing:.02em;font-weight:600'
  $('sim').after(readout)
  function status(){
+  if(trial)return trial.returnAt===null?[6,'Simulation · Backup active']:[7,'Simulation · Recovering']
   if(!(state.grid&1))return [0,'Offline · No power']
   if(!(state.grid&2))return [1,'Powered · Cooling offline']
   if(!state.online)return [2,state.audit.ready&&state.checked?'Powered · Awaiting commission':'Powered · Check rack fit']
@@ -466,7 +568,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   stage=level
   readout.hidden=count()!==41||!walk||!near||shopping||!(state.installed||state.bCount)
   readout.textContent=message
-  readout.style.color=level===0?'#cedae5':level<4?'#ffce84':'#8efbc2'
+  readout.style.color=level===0?'#cedae5':level<4||level===6?'#ffce84':'#8efbc2'
   face.setFloat('stage',stage)
  }
  const walkFov=cam.fov
@@ -573,13 +675,15 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   shelf.hidden=!active||focus||!hardware.every(Boolean)
   target.hidden=pick[1].hidden=pick[2].hidden=true
   if(state.stock)back.hidden=true
-  powerBay.hidden=swapPower.hidden=swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
+  backupBay.hidden=mount.hidden=start.hidden=timer.hidden=powerBay.hidden=swapPower.hidden=swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
   if(shopping){stockUI();return}
   const eligible=state.online&&fitted(0)&&fitted(1)
   cool.hidden=!active||focus||!(eligible||state.manifold)
   powerBay.hidden=!active||focus||!(eligible||state.strip)
-  if(state.manifold||state.strip)back.hidden=true
+  backupBay.hidden=!active||focus||!(eligible||state.battery)
+  if(state.manifold||state.strip||state.battery)back.hidden=true
+  if(storageView){batteryUI();return}
   if(powerView){
    for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
    service.hidden=false;service.textContent=review?'Cancel':'Return'
@@ -687,12 +791,13 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  function leave(){
   shopping=false;order=0
   for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
+  storageView=false;trial=null;if(cabinet)syncBattery()
   powerView=bay=review=false;syncStrip();syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
  function select(i){
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>{if(shopping&&order){order=0;draw()}else if((bay||powerView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
+ service.onclick=()=>{if(shopping&&order){order=0;draw()}else if((bay||powerView||storageView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -728,7 +833,13 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    cam.setTarget(point(slim?.31:-.32,slim?1.45:1.06,-.19))
    keyLight.position.copyFrom(point(.12,1.53,-.78));keyLight.intensity=.65;return
   }
-  if(overview){
+  if(storageView&&!trial){
+   const narrow=scene.getEngine().getAspectRatio(cam)<.8
+   cam.position.set(narrow?60:59.46,1.52,narrow?3.05:4.03)
+   cam.setTarget(new V(60,narrow?1.72:1.15,6.95))
+   keyLight.position.set(59.63,1.73,6.08);keyLight.intensity=.53;return
+  }
+  if(overview||trial){
    const narrow=scene.getEngine().getAspectRatio(cam)<.8
    cam.fov=narrow?Math.max(walkFov,2*Math.atan(.54/scene.getEngine().getAspectRatio(cam))):walkFov
    cam.position.set(60,narrow?1.15:1.8,narrow?.45:1.45)
@@ -795,6 +906,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  sync();draw()
  if(state.manifold)loadLoop()
  if(state.strip)loadStrip()
+ if(state.battery)syncBattery()
  return {get walking(){return walk&&!focus},
   get cooling(){return walk&&!!(state.grid&2)},
   surface(p){
@@ -808,7 +920,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    if(k.ports)k.ports.isVisible=show
   }
   if(cable)cable.isVisible=!(focus&&detail)
-  for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){advanceWork();inspect();return}
+  for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){advanceWork();tickBattery();inspect();return}
   keyLight.intensity=0
   if(walk){
    actor.setEnabled(third);contact.isVisible=false

@@ -1201,7 +1201,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  if(state.manifold)loadLoop()
  if(state.strip)loadStrip()
  if(state.battery)syncBattery()
- return {get walking(){return walk&&!focus},
+ return {get busy(){return focus||!!pending},get walking(){return walk&&!focus},
   get cooling(){return walk&&!!(state.grid&2)},
   surface(p){
    if(!walk||p.x<=56||p.x>=64||p.z<=0||p.z>=8)return false

@@ -1,3 +1,4 @@
+import {tablet} from './tablet.js'
 import {roomTone} from '../cast/s22-mix.js'
 import {record,brief} from './campaign.mjs'
 import {district} from './district.js'
@@ -347,6 +348,7 @@ async function boot(){
   catch(e){console.error(e);$('job').textContent='Complete 04A first. If your save is unavailable, reload.';return}
  }
  const city=campaign?null:district(scene,mat,addBox,load,(x,z,r)=>{stop();body.setPosition(new V(x,.97,z));body.setVelocity(V.Zero());yaw=r;pitch=-.085},stop)
+ const padUI=!security&&(!campaign||expansion)?tablet({scene,cam,load,stop,site,expansion,campaign}):null
  onblur=stop;onresize=()=>engine.resize();
  onkeydown=e=>{if(security||document.querySelector('dialog[open]'))return;keys.add(e.code);if(e.code==='KeyV'&&!e.repeat)view()};
  onkeyup=e=>keys.delete(e.code);
@@ -378,7 +380,7 @@ async function boot(){
    cam.position.addInPlace(back.scale(hit?.hit?Math.max(.01,(hit.distance-.16)/back.length()):1));
   }
   cam.setTarget(eye.add(dir.scale(4)).addInPlaceFromFloats(0,third?-.55:0,0));
-  site?.tick(third);
+  site?.tick(third);padUI?.()
   if(city&&(Math.abs(p.x)>17||p.z>24))contact.position.y=0;
   if(performance.now()-last>200){
    last=performance.now();document.body.dataset.pos=JSON.stringify(p.asArray().map(v=>+v.toFixed(3)));const i=p.z< -3?0:p.z<5.5?1:p.z<15?2:3;

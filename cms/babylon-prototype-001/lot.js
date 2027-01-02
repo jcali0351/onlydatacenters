@@ -364,10 +364,19 @@ export const phases=[
  ['Glazing, walls + door',cost('door_module')+3*cost('window_panel')+4*cost('wall_panel')],
  ['Four roof sections',4*cost('roof_section')],
  ['Service floor',cost('floor_panel')],['Empty 42U frame',cost('server_rack_bay')],
- ...['4U chassis','8 GPU cards','16 DDR5 modules','1U switch'].map((name,i)=>[name,sitePrices[i]])
+ ...['4U chassis','8 GPU cards','16 DDR5 modules','1U switch'].map((name,i)=>[name,sitePrices[i]]),
+ ['Site feed + UPS',batteryPrice],['Cooling station',manifoldPrice],['Commission Bay 01',0]
 ]
+// One rack on its own simulated feed. Backup never increases supply.
+export function annexAudit(phase){
+ const count=Math.max(0,Math.min(4,phase-11))
+ const load=capacity(count,0,phase>=17?3:phase>=16?1:0)
+ const ready=phase>=17&&count===4&&load.power<=load.supply&&load.heat<=load.cooling
+ return {...load,ready,online:phase===18&&ready}
+}
 export function buildAnnex(storage,raw,phase){
  const state=lot(raw)
+ if(phase===17&&!annexAudit(state.annex).ready)throw Error('Check utilities')
  if(phase!==state.annex||!phases[phase]||!phase&&!state.linked||storage.getItem(key)!==raw)throw Error('Unavailable')
  const {v,n,psu,board,optics,annex,...rest}=JSON.parse(raw)
  const next=JSON.stringify({v,n,psu,board,optics,annex:phase+1,...rest})

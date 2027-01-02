@@ -233,6 +233,12 @@ greeting=(cms/"cast/voice/victor-greeting.wav").read_bytes()
 if digest(greeting)!="fc0f81d94f569437dfd2d13726cd8be44a98c77ba39a88628c1fdf0519570129":
     raise ValueError("Victor dialogue digest mismatch")
 put("cast/voice/victor-greeting.wav",greeting)
+community=json.loads(files["voice-bridge.mjs"].decode().split("const community=",1)[1].split(";\n",1)[0])
+for line in community:
+    if not re.fullmatch(r"voice/community-[0-9]{2}\.wav",line["asset"]):raise ValueError("Community path")
+    clip=(cms/"cast"/line["asset"]).read_bytes()
+    if digest(clip)!=line["sha256"]:raise ValueError("Community dialogue digest mismatch")
+    put("cast/"+line["asset"],clip)
 # Hardware Assembly Workbench (GAME-TECH-RACE-004 / 005 / 006 / 007 / 008 / 009 / 010): exact scoped runtime modules, data and stylesheet.
 # Tests and standalone harnesses stay out of the production site.
 for part in (

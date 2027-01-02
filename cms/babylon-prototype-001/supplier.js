@@ -33,7 +33,7 @@ export function supplier(scene,load,current,update,wear){
    }
    rushOffer(shelf,st.rush,credits,credits-reserve,'Component cr',rush=>{
     if(!d.open||!available||tx||current()!==prev||localStorage.getItem(key)!==prev)throw Error()
-    const a=JSON.parse(prev),next=JSON.stringify({v:1,n:15,lot05B:a.lot05B??[],hardware:a.hardware,story:a.story,supply:a.supply,rush,stock:a.stock,rackB:a.rackB,grid:a.grid,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric})
+    const a=JSON.parse(prev),next=JSON.stringify({v:1,n:15,lot05B:a.lot05B??[],hardware:a.hardware,story:a.story,supply:a.supply,rush,stock:a.stock,rackB:a.rackB,grid:a.grid,distribution:a.distribution,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric})
     lot(next);localStorage.setItem(key,next);update(next);render()
    })
   }

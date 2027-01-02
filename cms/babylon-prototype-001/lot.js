@@ -27,7 +27,7 @@ export function assemble(list){
 }
 export function lot(raw){
  const a=JSON.parse(raw)
- if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,stock:a.stock,rackB:a.rackB,grid:a.grid,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric}))throw Error('Locked')
+ if((a.story!==undefined&&![1,2,3].includes(a.story))||a.n!==15||a.v!==1||raw!==JSON.stringify({v:1,n:15,lot05B:a.lot05B,hardware:a.hardware,story:a.story,supply:a.supply,rush:a.rush,stock:a.stock,rackB:a.rackB,grid:a.grid,distribution:a.distribution,upgrade:a.upgrade,dispatch:a.dispatch,fabric:a.fabric}))throw Error('Locked')
  const list=a.lot05B===undefined?[]:a.lot05B
  const funds=assemble(list)
  const hw=a.hardware===undefined?[0,false]:a.hardware
@@ -69,7 +69,14 @@ export function lot(raw){
   funds.siteCash=afterManifold(funds.siteCash)
   audit.cooling+=2 // game-only redistribution using the commissioned pod
  }
- const workloadScore=(cityDone?100:0)+(stormDone?150:0)
+ // The 90-unit feed is unchanged. A commissioned secondary route
+ // unlocks a four-unit site reserve only while both racks pass validation.
+ const bits=a.distribution===undefined?0:a.distribution
+ if(a.distribution!==undefined&&(![1,2,3].includes(bits)||!(grid&4)||((bits&1)&&(list.length!==41||grid!==7))))throw Error('Invalid distribution')
+ const strip=!!(bits&1),auroraDone=!!(bits&2)
+ if(strip)funds.siteCash=afterStrip(funds.siteCash)
+ const reservePower=strip&&online?4:0
+ const workloadScore=(cityDone?100:0)+(stormDone?150:0)+(auroraDone?200:0)
  // Only pending kits. On installation the ordinary fitted-prefix debit replaces the hold.
  const stock=a.stock??0
  if(a.stock!==undefined&&(!Number.isInteger(stock)||stock<1||stock>30||stock%2||list.length!==41))throw Error('Invalid stock')
@@ -80,12 +87,12 @@ export function lot(raw){
   else funds.componentCredits-=parts[i][1]
  }
  if(funds.siteCash<0||funds.componentCredits<0)throw Error('Insufficient balance')
- return {stock,manifold,stormDone,cityDone,workloadScore,linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
+ return {strip,auroraDone,reservePower,stock,manifold,stormDone,cityDone,workloadScore,linked,clusterGPUs,grid,audit,online,list,funds,installed,paid,supply,rush:a.rush,bCount,checked:b?.[2]??false}
 }
 export function write(storage,raw,item){
- const {list,installed,paid,bCount,manifold}=lot(raw);if(installed||bCount||manifold||lot(raw).stock)throw Error('Remove hardware first')
+ const {list,installed,paid,bCount,manifold,strip,stock}=lot(raw);if(installed||bCount||manifold||strip||stock)throw Error('Remove hardware first')
  if(item===null){if(!list.length)throw Error('Nothing to undo');list.pop()}else list.push(item)
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:paid?[0,true]:undefined,story:JSON.parse(raw).story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,rackB:JSON.parse(raw).rackB,grid:(JSON.parse(raw).grid&4)||undefined,distribution:JSON.parse(raw).distribution,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next);return {...state,raw:next}
@@ -108,7 +115,7 @@ export function fit(storage,raw,action){
  else if(action===n&&n<4&&(n!==3||paid))n++
  else throw Error('Invalid action')
  const story=JSON.parse(raw).story
- const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,stock:consume(raw,0,action),rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
+ const next=JSON.stringify({v:1,n:15,lot05B:list,hardware:[n,p],story:story===2&&n===4?3:story,supply:JSON.parse(raw).supply,rush:JSON.parse(raw).rush,stock:consume(raw,0,action),rackB:JSON.parse(raw).rackB,grid:JSON.parse(raw).grid,distribution:JSON.parse(raw).distribution,upgrade:JSON.parse(raw).upgrade,dispatch:JSON.parse(raw).dispatch})
  const state=lot(next)
  storage.setItem(key,next);return {...state,raw:next}
 }
@@ -116,7 +123,7 @@ export function fit(storage,raw,action){
 export function reserve(storage,raw,i){
  const {installed,supply,paid}=lot(raw)
  if(i!==installed||i>=4||(supply&(1<<i))||(i===3&&!paid))throw Error('Unavailable')
- const {rush,stock,rackB,grid,upgrade,dispatch,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,stock,rackB,grid,upgrade,dispatch,fabric})
+ const {rush,stock,rackB,grid,distribution,upgrade,dispatch,fabric,...base}=JSON.parse(raw);const next=JSON.stringify({...base,supply:supply|(1<<i),rush,stock,rackB,grid,distribution,upgrade,dispatch,fabric})
  lot(next)
  if(storage.getItem(key)!==raw)throw Error('Refresh')
  storage.setItem(key,next)
@@ -140,7 +147,7 @@ export function fitB(storage,raw,action){
  else if(action===n&&n<4)n++
  else if(action==='validate'&&n===4&&!checked)verified=true
  else throw Error('Invalid Rack B operation')
- const {stock,rackB,grid,upgrade,dispatch,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,stock:consume(raw,1,action),rackB:n?[1,n,verified]:undefined,grid,upgrade,dispatch})
+ const {stock,rackB,grid,distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw);const next=JSON.stringify({...data,stock:consume(raw,1,action),rackB:n?[1,n,verified]:undefined,grid,distribution,upgrade,dispatch})
  const state=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
@@ -188,20 +195,20 @@ export function linkRacks(storage,raw,connect){
 // installed baseline. Storm also requires the manifold.
 export function workloads(state){
  const {power,heat,supply,cooling}=state.audit
- const free=[state.clusterGPUs,Math.max(0,supply-power),Math.max(0,cooling-heat)]
+ const free=[state.clusterGPUs,Math.max(0,supply+state.reservePower-power),Math.max(0,cooling-heat)]
  const online=state.online&&state.linked
- const tickets=[['City render',16,6,2],['Storm model',16,8,5]].map(([name,...need],i)=>{
+ const tickets=[['City render',16,6,2],['Storm model',16,8,5],['Aurora',16,12,5]].map(([name,...need],i)=>{
   const fits=online&&need.every((x,j)=>x<=free[j])
-  const done=i===0?state.cityDone:state.stormDone
-  return {name,need,done,eligible:(i===0||state.manifold)&&fits&&!done}
+  const done=i===0?state.cityDone:i===1?state.stormDone:state.auroraDone
+  return {name,need,done,eligible:(i!==2||state.strip)&&(i===0||state.manifold)&&fits&&!done}
  })
  return {free,tickets}
 }
 export function handover(storage,raw,id){
  const state=lot(raw)
- if(![0,1].includes(id)||!workloads(state).tickets[id].eligible||storage.getItem(key)!==raw)throw Error('Unavailable ticket')
- const {upgrade,dispatch,fabric,...data}=JSON.parse(raw)
- const next=JSON.stringify({...data,upgrade:id===1?3:upgrade,dispatch:id===0?1:dispatch,fabric})
+ if(![0,1,2].includes(id)||!workloads(state).tickets[id].eligible||storage.getItem(key)!==raw)throw Error('Unavailable ticket')
+ const {distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,distribution:id===2?3:distribution,upgrade:id===1?3:upgrade,dispatch:id===0?1:dispatch,fabric})
  const result=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
@@ -234,10 +241,26 @@ export function transfer(storage,raw,side,i,take){
  if(![0,1].includes(side)||![1,2].includes(i)||typeof take!=='boolean'||state.list.length!==41)throw Error('Invalid order')
  const bit=kitBit(side,i)
  if(Boolean(state.stock&bit)===take)throw Error('Stale order')
- const {rackB,grid,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
- const next=JSON.stringify({...data,stock:(state.stock^bit)||undefined,rackB,grid,upgrade,dispatch,fabric})
+ const {rackB,grid,distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,stock:(state.stock^bit)||undefined,rackB,grid,distribution,upgrade,dispatch,fabric})
  const updated=lot(next)
  if(storage.getItem(key)!==raw)throw Error('Stale inventory')
+ storage.setItem(key,next)
+ return {...updated,raw:next}
+}
+
+export const stripPrice=2100
+export function afterStrip(cash){
+ if(!Number.isSafeInteger(cash)||cash<stripPrice)throw Error('Insufficient site cash')
+ return cash-stripPrice
+}
+export function mountStrip(storage,raw,install){
+ const {online,strip}=lot(raw)
+ if(typeof install!=='boolean'||install===strip||(install&&!online)||storage.getItem(key)!==raw)throw Error('Unavailable')
+ const {distribution,upgrade,dispatch,fabric,...data}=JSON.parse(raw)
+ const next=JSON.stringify({...data,distribution:((distribution&2)|(install?1:0))||undefined,upgrade,dispatch,fabric})
+ const updated=lot(next)
+ if(storage.getItem(key)!==raw)throw Error('Stale')
  storage.setItem(key,next)
  return {...updated,raw:next}
 }

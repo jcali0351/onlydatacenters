@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {mountStrip,stripPrice,transfer,kitBit,mountManifold,manifoldPrice,workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -275,6 +275,41 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    review=false;syncLoop();cue('latch');draw()
   }catch{panel.textContent='Site changed. Reload before continuing.'}
  }
+ const powerBay=button('powerBay','Distribution'),swapPower=button('swapPower',''),aurora=button('aurora','Run Aurora · 200 pts')
+ let powerView=false,stripMesh,fetching=false,failed=false
+ const stripReady=()=>!!stripMesh?.isEnabled()&&stripMesh.getChildMeshes().some(m=>m.isVisible&&m.getTotalVertices()>0)
+ function syncStrip(){stripMesh?.setEnabled(powerView||state.strip)}
+ async function loadStrip(){
+  if(fetching||stripMesh||failed)return
+  fetching=true
+  try{
+   const src=await B.SceneLoader.LoadAssetContainerAsync('./','power_distribution.glb',scene)
+   if(src.meshes.length!==14)throw Error('Unexpected distribution model')
+   // Conduit original, unpacked locally. 482 mm across ears, 81 mm high.
+   // The rear lead remains within the cabinet's existing collision volume.
+   const pin=anchors(rack,'snap_u15')
+   const mesh=src.instantiateModelsToScene(n=>'05B distribution '+n,false).rootNodes[0]
+   mesh.parent=records[39].root;mesh.rotationQuaternion=null;mesh.rotation.set(0,0,0)
+   mesh.scaling.set(.1445,.1445,-.1445)
+   mesh.position.set(0,.085+pin.y+.004,-pin.z+.064)
+   for(const m of mesh.getChildMeshes())m.isPickable=false
+   stripMesh=mesh;syncStrip()
+  }catch{failed=true}
+  fetching=false
+  if(powerView||overview)draw()
+ }
+ powerBay.onclick=()=>{
+  if(focus||!walk||!ready()||!(state.online||state.strip))return
+  focus=powerView=true;detail=false;review=false;syncStrip();loadStrip();draw()
+ }
+ swapPower.onclick=()=>{
+  if(!powerView||!ready()||(!state.strip&&(!stripReady()||!fitted(0)||!fitted(1))))return
+  if(!review){review=true;draw();return}
+  try{
+   state=mountStrip(localStorage,raw,!state.strip);raw=state.raw
+   review=false;syncStrip();cue('latch');draw()
+  }catch{panel.textContent='Site changed. Reload before continuing.'}
+ }
  const showJobs=button('showJobs','Workloads')
  showJobs.setAttribute('aria-controls','workloads')
  let expanded=false
@@ -290,7 +325,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const runJob=button('runJob',''),meter=document.createElement('progress')
  meter.max=3000;meter.setAttribute('aria-label','Simulated render progress')
  meter.style.cssText='width:100%;accent-color:#46dce3'
- board.append(table,result,meter,runJob,storm)
+ board.append(table,result,meter,runJob,storm,aurora)
  let task=0,elapsed=null
  function drawWork(){
   const {free,tickets}=workloads(state)
@@ -315,18 +350,19 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   result.textContent=!state.linked?'Connect both switches to run a ticket.':
    short>0?'Storm model needs '+short+' more cooling units. Return → Cooling to fit the manifold.':
    !loopReady()?'Manifold unavailable · Reload to retry':'Manifold active · +2 cooling · No extra power'
+  if(state.linked&&!state.auroraDone)result.textContent+=!state.strip?' · Aurora needs Distribution (+4 reserve)':!stripReady()?' · Distribution unavailable':' · Reserve routed +4'
   meter.hidden=!running;meter.value=elapsed??0
-  for(const [i,btn] of [runJob,storm].entries()){
+  for(const [i,btn] of [runJob,storm,aurora].entries()){
    btn.hidden=!state.linked||tickets[i].done||running&&task!==i
-   btn.disabled=!tickets[i].eligible||i===1&&!loopReady()
-   btn.textContent=running?'Cancel job':'Run '+tickets[i].name+' · '+(i?150:100)+' pts'
+   btn.disabled=!tickets[i].eligible||i>=1&&!loopReady()||i===2&&!stripReady()
+   btn.textContent=running?'Cancel job':'Run '+tickets[i].name+' · '+[100,150,200][i]+' pts'
   }
   toggle.hidden=running
   if(running)$('sim').textContent='Simulating '+tickets[task].name+' · 3 seconds'
-  else if(state.workloadScore)$('sim').textContent=[state.cityDone?'City render':'',state.stormDone?'Storm model':''].filter(Boolean).join(' + ')+' delivered · '+state.workloadScore+' workload points'
+  else if(state.workloadScore)$('sim').textContent=[state.cityDone?'City render':'',state.stormDone?'Storm model':'',state.auroraDone?'Aurora':''].filter(Boolean).join(' + ')+' delivered · '+state.workloadScore+' workload points'
  }
- for(const [i,btn] of [runJob,storm].entries())btn.onclick=()=>{
-  if(!overview||!ready()||!fitted(0)||!fitted(1)||!workloads(state).tickets[i].eligible||i===1&&!loopReady())return
+ for(const [i,btn] of [runJob,storm,aurora].entries())btn.onclick=()=>{
+  if(!overview||!ready()||!fitted(0)||!fitted(1)||!workloads(state).tickets[i].eligible||i>=1&&!loopReady()||i===2&&!stripReady())return
   task=i;elapsed=elapsed===null?0:null
   draw()
  }
@@ -338,7 +374,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   elapsed=null
   if(!overview||!ready()||!fitted(0)||!fitted(1)){draw();return}
   try{
-   if(task===1&&!loopReady()){draw();return}
+   if(task>=1&&!loopReady()||task===2&&!stripReady()){draw();return}
    state=handover(localStorage,raw,task);raw=state.raw;draw()
   }catch{panel.textContent='Progress changed or unavailable. Reload to check delivery.'}
  }
@@ -537,12 +573,26 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   shelf.hidden=!active||focus||!hardware.every(Boolean)
   target.hidden=pick[1].hidden=pick[2].hidden=true
   if(state.stock)back.hidden=true
-  swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
+  powerBay.hidden=swapPower.hidden=swap.hidden=cool.hidden=showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
   if(shopping){stockUI();return}
   const eligible=state.online&&fitted(0)&&fitted(1)
   cool.hidden=!active||focus||!(eligible||state.manifold)
-  if(state.manifold)back.hidden=true
+  powerBay.hidden=!active||focus||!(eligible||state.strip)
+  if(state.manifold||state.strip)back.hidden=true
+  if(powerView){
+   for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
+   service.hidden=false;service.textContent=review?'Cancel':'Return'
+   $('stick').style.visibility='hidden'
+   $('phase').textContent='05B / A · U15–16 · Distribution'
+   $('desc').textContent=(state.strip?'Installed':'Preview')+' · Metered distribution strip'
+   $('sim').textContent=failed?'Preview unavailable · Reload to retry':fetching?'Loading strip…':
+    !state.online?'Reserve offline · Restore both racks':state.strip?'Sim power spare 12 · +4 site reserve · Full refund':'Route site reserve · Sim power spare 8 → 12 · Refundable'
+   swapPower.hidden=false
+   swapPower.disabled=!state.strip&&(!stripReady()||state.funds.siteCash<stripPrice)
+   swapPower.textContent=(review?'Confirm ':'')+(state.strip?'Refund ':'Fit & commission ')+'$'+stripPrice.toLocaleString('en-US')
+   return
+  }
   if(bay){
    for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
    service.hidden=false;service.textContent=review?'Cancel':'Return'
@@ -599,7 +649,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
     pendingKit(1,n)?'Kit in stock · No extra charge':buy.disabled?'Insufficient site cash':confirm!==null?'Site cash '+amount(state.funds.siteCash)+' → '+amount(state.funds.siteCash-quote):
     'Site order · '+amount(quote)+' · Return for full refund'
    const {power,heat,supply,cooling,ready}=state.audit
-   const label='Sim · Power '+power+'/'+supply+' · Cooling '+heat+'/'+cooling
+   const label='Sim · Power '+power+'/'+supply+(state.reservePower?' +4 reserve':'')+' · Cooling '+heat+'/'+cooling
    if(confirm===null&&!detail)$('sim').textContent+=' · '+label
    if(state.checked&&!undo){
     const step=nextStep()
@@ -637,12 +687,12 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  function leave(){
   shopping=false;order=0
   for(const [i,m] of supply)if(!m.isDisposed())m.setEnabled(state.installed<=i&&!pendingKit(0,i))
-  bay=review=false;syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
+  powerView=bay=review=false;syncStrip();syncLoop();elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
  function select(i){
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
  }
- service.onclick=()=>{if(shopping&&order){order=0;draw()}else if(bay&&review){review=false;draw()}else if(focus)leave();else select(0)}
+ service.onclick=()=>{if(shopping&&order){order=0;draw()}else if((bay||powerView)&&review){review=false;draw()}else if(focus)leave();else select(0)}
  second.onclick=()=>select(1)
  angle.onclick=()=>{detail=!detail;draw();cue(detail?'tray':'latch')}
  function nextStep(){return !(state.grid&1)?'feed':!(state.grid&2)?'cool':'commission'}
@@ -660,6 +710,15 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  remove.onclick=()=>transact('undo')
  function inspect(){
   actor.setEnabled(false);contact.isVisible=false
+  if(powerView){
+   const matrix=records[39].root.computeWorldMatrix(true)
+   const point=(x,y,z)=>V.TransformCoordinates(new V(x,y,z),matrix)
+   const narrow=scene.getEngine().getAspectRatio(cam)<.8
+   cam.fov=narrow?1.14:.69
+   cam.position.copyFrom(point(narrow?0:-.102,narrow?.96:.91,narrow?-1.48:-.995))
+   cam.setTarget(point(0,narrow?.94:.817,-.50))
+   keyLight.position.copyFrom(point(-.17,1.01,-.89));keyLight.intensity=.21;return
+  }
   if(shopping){
    const matrix=records.find(g=>g.root.metadata.asset==='stockroom_bay').root.computeWorldMatrix(true)
    const point=(x,y,z)=>V.TransformCoordinates(new V(x,y,z),matrix)
@@ -735,6 +794,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  window.addEventListener('keydown',e=>{if(focus&&e.key==='Escape'){leave();e.preventDefault()}})
  sync();draw()
  if(state.manifold)loadLoop()
+ if(state.strip)loadStrip()
  return {get walking(){return walk&&!focus},
   get cooling(){return walk&&!!(state.grid&2)},
   surface(p){

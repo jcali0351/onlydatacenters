@@ -314,7 +314,7 @@ async function boot(){
   site=buildLot({hardware:models.map(m=>m?.root),cdu:cdu.root,scene,body,actor,cam,contact,rack:rack.root,four:four.root,unit:unit.root,mat,trim,ice,warm,gold,label,reset:()=>{$('reset').click();stop()}})}
   catch(e){console.error(e);$('job').textContent='Complete 04A first. If your save is unavailable, reload.';return}
  }
- const city=campaign?null:district(scene,mat,addBox,load,(x,z,r)=>{stop();body.setPosition(new V(x,.97,z));body.setVelocity(V.Zero());yaw=r;pitch=-.085})
+ const city=campaign?null:district(scene,mat,addBox,load,(x,z,r)=>{stop();body.setPosition(new V(x,.97,z));body.setVelocity(V.Zero());yaw=r;pitch=-.085},stop)
  onblur=stop;onresize=()=>engine.resize();
  onkeydown=e=>{if(security||document.querySelector('dialog[open]'))return;keys.add(e.code);if(e.code==='KeyV'&&!e.repeat)view()};
  onkeyup=e=>keys.delete(e.code);

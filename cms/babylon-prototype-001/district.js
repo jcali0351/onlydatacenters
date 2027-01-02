@@ -1,3 +1,4 @@
+import {dossiers} from '../rampage/cast-profiles.js'
 import {supplier} from './supplier.js'
 import {brief,record} from './campaign.mjs'
 import {key} from './route.js'
@@ -5,7 +6,42 @@ import {key} from './route.js'
 import * as B from '@babylonjs/core'
 const V=B.Vector3,M=B.Matrix,C=B.Color3.FromHexString,pi=Math.PI
 const matrix=(x,y,z,w,h,d,a=0)=>M.Compose(new V(w,h,d),B.Quaternion.RotationYawPitchRoll(a,0,0),new V(x,y,z))
-export function district(scene,mat,addBox,load,travel){
+export function district(scene,mat,addBox,load,travel,stop){
+ const directory=dossiers(stop),identity=M.Identity(),blocks=[]
+ function showPeople(group){
+  directory.begin()
+  if(!document.querySelector('dialog[open]:not(#cvSheet)')){
+   const eye=scene.activeCamera.position,port=new B.Viewport(0,0,innerWidth,innerHeight)
+   const list=[]
+   function add(root,k,state){
+    if(!root?.isEnabled())return
+    const {x,z}=root.position,d=Math.hypot(x-eye.x,z-eye.z)
+    if(d>17||d<.6)return
+    const v=V.Project(new V(x,2.03,z),identity,scene.getTransformMatrix(),port)
+    if(v.z<0||v.z>1)return
+    list.push({x,z,d,k,state,v})
+   }
+   group?.forEach((a,i)=>add(a?.root,['victor','companion-tang','companion-evening'][i],i?'On site':document.getElementById('meet').hidden?'Move closer to trade':'Trade available · J'))
+   for(const a of residents.concat(walkers))add(a.root,a.root.name.replace(/^town-/,''),a.walking||a.side?'Walking':'Present')
+   list.sort((a,b)=>(b.k==='victor')-(a.k==='victor')||a.d-b.d)
+   for(const {x,z,d,k,state,v} of list){
+    const obscured=blocks.some(([lo,hi])=>{
+     let enter=0,leave=.99
+     for(const [axis,end] of [['x',x],['z',z],['y',1.5]]){
+      const o=eye[axis],r=end-o
+      if(Math.abs(r)<1e-6){if(o<lo[axis]||o>hi[axis])return false;continue}
+      const a=(lo[axis]-o)/r,b=(hi[axis]-o)/r
+      enter=Math.max(enter,Math.min(a,b));leave=Math.min(leave,Math.max(a,b))
+      if(enter>leave)return false
+     }
+     return true
+    })
+    if(!obscured)
+     directory.tag(k,v.x,v.y-12,state)
+   }
+  }
+  directory.end()
+ }
  const xs=[-176,-132,-88,-44,0,44,88,132,176],zs=[-80,-45,-15.5,40,80,124,168,212,250]
  const touch=matchMedia('(pointer:coarse)').matches
  const lots=[],pending=new Map(),batches=new Map(),layers=[],walkers=[]
@@ -23,7 +59,7 @@ export function district(scene,mat,addBox,load,travel){
   if(!batches.has(m))batches.set(m,[])
   batches.get(m).push(matrix(x,y,z,w,h,d))
  }
- function solid(x,z,w,d,h){addBox('district wall',{x,y:h/2,z,w,d,h,visible:false,castShadow:false})}
+ function solid(x,z,w,d,h){blocks.push([new V(x-w/2,0,z-d/2),new V(x+w/2,h,z+d/2)]);addBox('district wall',{x,y:h/2,z,w,d,h,visible:false,castShadow:false})}
  function place(id,x,y,z,w,h,d,a=0,dist=100){
   if(!pending.has(id))pending.set(id,[])
   pending.get(id).push({x,z,dist,m:matrix(x,y,z,w,h,d,a)})
@@ -279,7 +315,7 @@ export function district(scene,mat,addBox,load,travel){
   }
  }
  return (p,yaw)=>{
-  here=p.clone();angle=yaw;merchant(p)
+  here=p.clone();angle=yaw;showPeople(merchant(p))
   const sun=Math.min(1,Math.max(0,Math.max(Math.abs(p.x)-14,-p.z-6,p.z-23)/7))
   scene.getLightByName('hemiFill').intensity=.44+sun*.61
   scene.getLightByName('sunLight').intensity=1.35+sun*.69

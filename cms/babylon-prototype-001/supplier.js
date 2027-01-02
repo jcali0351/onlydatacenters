@@ -87,5 +87,6 @@ export function supplier(scene,load,current,update){
   available=!!assets?.[0]&&dist<6
   button.hidden=!available||d.open
   if(d.open&&!available)d.close()
+  return assets
  }
 }

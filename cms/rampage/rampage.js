@@ -1,3 +1,4 @@
+import {dossiers} from "./cast-profiles.js";
 import {createWaveDirector} from "./waveDirector.mjs";
 // ODC Matrix · Total Demolition. A destructible town, a drivable dozer and a first-person security mode.
 // Buildings are lists of box "chunks". Every chunk can break. After each hit, anything no longer connected
@@ -1966,7 +1967,7 @@ function locals(dt){if(CALM||mode!=="free"&&mode!=="camp"||(mobT-=dt)>0)return;c
 // ---------------------------------------------------------------- frame
 let last=performance.now(),slow=0,frames=0;
 function frame(now){
-  requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;if(!victor.controls())pad?.poll(dt);if(panel.on){panel.step(dt);return}step(dt)
+  requestAnimationFrame(frame);let dt=clamp((now-last)/1000,0,.05);last=now;if(!directory.open()&&!victor.controls())pad?.poll(dt);if(panel.on){directory.begin();directory.end();panel.step(dt);return}step(dt)
 }
 // Independent street vendor. Stock and prices come exclusively from the Workbench.
 const victor=(()=>{
@@ -2410,6 +2411,7 @@ const victor=(()=>{
   tick.galaGuest=galaGuest.visible;
   tick.colleague=colleague.visible;
   tick.associate=()=>guest?.visible?guest:null;
+  tick.clearForProfile=clearInput;
   tick.status=()=>shop?null:root.visible?root:false;
   prompt.onclick=open;
   window.addEventListener("keydown",e=>{if(e.code==="KeyJ"&&!e.repeat&&near&&run&&!shop){e.preventDefault();open()}});
@@ -2418,6 +2420,14 @@ const victor=(()=>{
 
 // World-space status cards. Ordinary scene depth hides them behind opaque walls.
 // No screen-space tracker, health simulation or interaction handlers.
+let restoreMouse=false;
+const directory=dossiers(opening=>{
+  victor.clearForProfile();
+  if(opening){
+    restoreMouse=document.pointerLockElement===view;
+    if(restoreMouse){wasLocked=false;document.exitPointerLock()}
+  }else if(restoreMouse&&run&&!TOUCH)view.requestPointerLock()?.catch(()=>{});
+});
 const characterStatus=(()=>{
   const cards=[],pos=new THREE.Vector3(),choices=[];
   function make(){
@@ -2442,27 +2452,28 @@ const characterStatus=(()=>{
   }
   return ()=>{
     for(const c of cards)c.o.visible=false;
+    directory.begin();
     const merchant=victor.status();
-    if(!run||merchant===null||panel?.open===true||camp?.building||document.querySelector("dialog[open]"))return;
+    if(!run||merchant===null||panel?.open===true||camp?.building||document.querySelector("dialog[open]:not(#cvSheet)"))return directory.end();
     const w=view.clientWidth,h=view.clientHeight,limit=w<600?3:6;
-    if(!w||!h)return;
+    if(!w||!h)return directory.end();
     cam.updateMatrixWorld();choices.length=0;
-    function add(p,height,label,hp=null){
+    function add(p,height,label,hp=null,key=null,state="On site"){
       const y=(p.y||0)+height,d=(p.x-cam.position.x)**2+(p.z-cam.position.z)**2+(y-cam.position.y)**2;
       if(d>18*18||d<1)return;
       pos.set(p.x,y,p.z).project(cam);
       const x=(1+pos.x)*w/2,t=(1-pos.y)*h/2;
       if(pos.z<0||pos.z>1||x<51||x>w-51||t<Math.min(h*.29,145)||t>h*.73)return;
-      choices.push({p,y,label,hp,d,x,t});
+      choices.push({p,y,label,hp,d,x,t,key,state});
     }
-    for(const a of siteStaff)if(a.root?.visible)add(a.root.position,1.98,a.name);
-    if(merchant)add(merchant.position,2.04,"Victor Wang");
-    const colleague=victor.colleague();if(colleague)add(colleague.position,1.94,"Phillip Tong");
-    const gala=victor.galaGuest();if(gala)add(gala.position,1.84,"Mei Ying");
-    const visitor=victor.associate();if(visitor)add(visitor.position,1.98,"Sammy Ying");
+    for(const a of siteStaff)if(a.root?.visible)add(a.root.position,1.98,a.name,null,a.key,"On rounds");
+    if(merchant)add(merchant.position,2.04,"Victor Wang",null,"victor",document.getElementById("victorShop").hidden?"Move closer to trade":"Trade available · J");
+    const colleague=victor.colleague();if(colleague)add(colleague.position,1.94,"Phillip Tong",null,"companion-tang");
+    const gala=victor.galaGuest();if(gala)add(gala.position,1.84,"Mei Ying",null,"companion-evening");
+    const visitor=victor.associate();if(visitor)add(visitor.position,1.98,"Sammy Ying",null,"associate");
     for(const p of CALM?folk:visitors){
       if(!p.pose||(!CALM&&!p.drawn)||p.st==="air"||p.st==="settle")continue;
-      add(p,2.09*p.sc,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":p.site?"On site":"Visitor");
+      add(p,2.09*p.sc,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":p.site?"On site":"Visitor",null,p.role,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":"Present");
     }
     for(const f of foes)if(f.on&&!f.dead&&f.node.visible&&(!f.mount||(!f.mount.dead&&f.mount.ride))&&f.hp>0&&f.hp0>0&&Number.isFinite(f.hp/f.hp0)){
       const hp=Math.min(100,Math.ceil(100*f.hp/f.hp0));
@@ -2475,12 +2486,19 @@ const characterStatus=(()=>{
     let n=0;
     const unit=(w<600?22:24)*2/(h*cam.projectionMatrix.elements[5]);
     for(const a of choices){
+      if(a.key){
+        const v=V(a.p.x,a.y-.45,a.p.z).sub(cam.position),length=v.length();
+        if(rayChunks(cam.position,v.normalize(),length-.12).i<0)
+          directory.tag(a.key,a.x,a.t-10,a.state);
+        continue;
+      }
       if(cards.some(c=>c.o.visible&&Math.abs(c.x-a.x)<100&&Math.abs(c.y-a.t)<29))continue;
       const c=cards[n]??(cards[n]=make());c.x=a.x;c.y=a.t;
       c.o.position.set(a.p.x,a.y,a.p.z);c.o.scale.set(unit*4,unit,1);
       c.paint(a.label,a.hp);c.o.visible=true;
       if(++n===limit)break;
     }
+    directory.end();
   };
 })();
 

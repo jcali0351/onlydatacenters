@@ -23,6 +23,43 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  const edges=[[76,0,180,'door'],[80,0,180,'window'],[74,2,270,'window'],[74,6,270,'wall'],[82,2,90,'window'],[82,6,90,'wall'],[76,8,0,'wall'],[80,8,0,'wall']]
  const files=[[],[],['foundation'],['foundation'],['foundation'],['foundation'],['column'],['wall','window','door'],['roof','overhead'],[],[],[],['kit2-gpu-fhfl'],['kit2-dimm-ddr5'],['hall-switch'],['hall-ups'],['hall-cdu'],[],['optic-041'],[]]
  let built=0,loading=false,fault=false,near=false
+ // Reserved upper layer bit keeps these fixtures off the town and other halls.
+ const bayMask=0x10000000
+ const tint=B.Color3.FromHexString
+ function illuminate(){
+  for(const [x,y,z,color,strength] of [[79.23,2.83,4.38,'#ffedd6',22],[80.66,2.87,6.93,'#4bcaff',10]]){
+   const lamp=new B.PointLight('06C task',new B.Vector3(x,y,z),scene)
+   lamp.includeOnlyWithLayerMask=bayMask
+   lamp.renderPriority=2
+   lamp.diffuse=tint(color);lamp.specular=lamp.diffuse
+   lamp.range=4.7;lamp.radius=.34;lamp.intensity=strength
+  }
+ }
+ let contact
+ function ground(i){
+  // One cached contact layer per deck. Redraw only as each footprint is installed.
+  const n=lite?256:512
+  if(!contact){
+   const plane=B.MeshBuilder.CreateGround('06C occlusion',{width:3.68,height:3.68},scene)
+   plane.position.set(80,.085,6);plane.isPickable=false
+   const shade=new B.StandardMaterial('06C contact',scene)
+   contact=new B.DynamicTexture('06C footprints',n,scene,true)
+   contact.hasAlpha=true;shade.diffuseTexture=contact;shade.useAlphaFromDiffuseTexture=true
+   shade.disableLighting=true;shade.emissiveColor=tint('#080f18');plane.material=shade
+  }
+  const ctx=contact.getContext(),k=n/3.68
+  ctx.clearRect(0,0,n,n)
+  function print(x,w,d){
+   for(const [blur,alpha,dz] of [[.34,.74,.075],[.067,.95,0]]){
+    ctx.shadowColor='rgba(0,0,0,'+alpha+')';ctx.shadowBlur=k*blur
+    ctx.fillStyle='rgba(0,0,0,.74)';ctx.fillRect(n/2+(x-w/2)*k,n/2-(d/2+dz)*k,w*k,d*k)
+   }
+  }
+  for(const side of [-1,1])print(.274*side,.059,1.19)
+  if(i>=15)print(-1.06,.99,1)
+  if(i>=16)print(1.06,.99,1)
+  contact.update()
+ }
  function mount(id,x,z,angle=0){
   const node=new B.TransformNode('06C '+id,scene)
   node.position.set(x,id==='foundation'?-.707:['roof','overhead'].includes(id)?3.744:.048,z)
@@ -34,7 +71,15 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    const leaf=node.getDescendants().find(m=>m.name.endsWith('door_leaf_'+side))
    leaf.rotationQuaternion=null;leaf.rotation.y=sign*Math.PI/2
   }
-  for(const mesh of node.getChildMeshes())mesh.isPickable=false
+  for(const mesh of node.getChildMeshes()){
+   mesh.isPickable=false
+   const m=mesh.material
+   if(!m)continue
+   // These materials belong to this parcel's asset containers only.
+   if(m.name==='arch_liner'){m.albedoColor=tint('#394e60').toLinearSpace();m.roughness=.55}
+   if(m.name==='arch_deck')m.albedoColor=tint('#637a8d').toLinearSpace()
+   mesh.layerMask|=bayMask
+  }
  }
  const tray=new B.TransformNode('06C tray',scene)
  const anchor=(source,name)=>source.getDescendants().find(n=>n.name===name).position
@@ -49,7 +94,7 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    if(i<14)node.parent=tray
    node.rotationQuaternion=null;node.rotation.set(0,0,0)
    node.scaling.set(...scale);node.position.set(x,y,d);node.setEnabled(true)
-   for(const m of node.getChildMeshes()){m.isVisible=!m.name.includes('part_cover');m.isPickable=false}
+   for(const m of node.getChildMeshes()){m.isVisible=!m.name.includes('part_cover');m.isPickable=false;m.layerMask|=bayMask}
    node.setEnabled(false);parts.push(node)
    return node
   }
@@ -79,6 +124,8 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
  }
  function apply(i){
   if(i===19)return // Service completion changes status only.
+  if(i===8)illuminate()
+  if(i===10||i===15||i===16)ground(i)
   if(i===17){
    const led=new B.StandardMaterial('06C online',scene)
    led.emissiveColor=B.Color3.FromHexString('#4ee4a6')
@@ -123,11 +170,20 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
   if(i===9){
    // Flush service deck with a continuous walking surface and recessed seams.
    box('deck',80,.062,6,3.68,.028,3.68,'BrushedSteel',true)
+   const marked=new B.StandardMaterial('06C inlay',scene)
+   marked.disableLighting=true;marked.emissiveColor=tint('#58b3c7')
+   const tile=new B.PBRMaterial('06C raised steel tile',scene)
+   const finish=mat('DcFloor')
+   tile.albedoTexture=finish.albedoTexture;tile.bumpTexture=finish.bumpTexture
+   tile.albedoColor=tint('#abc1d7');tile.roughness=.35;tile.metallic=.15
    for(let u=-1.5;u<=1.5;u++)for(let v=-1.5;v<=1.5;v++)
-    box('panel',80+u*.92,.08,6+v*.92,.909,.008,.909,'DcFloor')
+   {
+    const plate=box('panel',80+u*.92,.08,6+v*.92,.909,.008,.909,'DcFloor')
+    plate.material=tile;plate.layerMask|=bayMask
+   }
    for(const side of [-1,1]){
-    box('guide',80+side*.39,.086,6,.032,.004,1.4,'Concrete').material=line
-    box('stop',80,.086,6+side*.7,.81,.004,.032,'Concrete').material=line
+    box('guide',80+side*.39,.086,6,.014,.004,1.4,'Concrete').material=marked
+    box('stop',80,.086,6+side*.7,.795,.004,.014,'Concrete').material=marked
    }
    label('06C    /    BAY 01',80,2.48,7.82,2.22,.35,0)
   }
@@ -136,6 +192,12 @@ export function parcel(scene,mat,addBox,label,stop,current,commit,flush){
    const frame=scene.getMeshByName('kit-rack-eia').clone('06C frame',null)
    frame.position.set(80,.084,6)
    frame.setEnabled(true)
+   const enamel=new B.PBRMaterial('06C graphite',scene)
+   enamel.albedoColor=tint('#829eb6');enamel.metallic=.42;enamel.roughness=.33
+   for(const m of frame.getChildMeshes()){
+    m.layerMask|=bayMask
+    if(m.material?.name==='kit_matte')m.material=enamel
+   }
    addBox('06C cabinet',{x:80,y:1.084,z:6,w:.6,h:2,d:1.2,visible:false,castShadow:false})
   }
   if(i===8)for(const [x,z] of tiles){mount('roof',x,z);mount('overhead',x,z)}

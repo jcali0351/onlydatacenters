@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id)
 export function supplier(scene,load,current,update){
  const d=document.createElement('dialog'),button=document.createElement('button')
  d.id='supply';button.id='meet';button.hidden=true;button.textContent='Victor · Trade [J]'
- d.innerHTML='<small>CEDAR VALLEY  /  SUPPLIER</small><h2>Victor Wang</h2><div id="balance"></div><p id="offer" role="status"></p><button id="order"></button><button id="cancelBuy">Cancel</button><hr><small>BRIEFINGS ONLY</small><button id="cold">Cold Manifest</button><button id="safe">Safe Passage</button><button id="leave">Return to street</button>'
+ d.innerHTML='<small>CEDAR VALLEY  /  SUPPLIER</small><h2>Victor Wang</h2><small>With Phillip Tong, Mei Ying and Sammy Ying</small><div id="balance"></div><p id="offer" role="status"></p><button id="order"></button><button id="cancelBuy">Cancel</button><hr><small>BRIEFINGS ONLY</small><button id="cold">Cold Manifest</button><button id="safe">Safe Passage</button><button id="leave">Return to street</button>'
  document.body.append(d,button)
  let assets,loading=false,available=false,tx=null,seq=0
  const state=()=>{try{return lot(current())}catch{return null}}

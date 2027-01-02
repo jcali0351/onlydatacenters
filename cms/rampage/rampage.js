@@ -801,6 +801,30 @@ function visitorHazard(x,z,r){
 function endReaction(p){
   p.st="idle";p.reaction=0;p.rest=1.5;change(p,p.pro?"protest":"move",.24);
 }
+// Decorative site staff never enter the gameplay actor pools.
+const siteStaff=[{key:"morgan",name:"Morgan",x:15,t:0,line:"I’ll meet the crew at the hall."},
+ {key:"leena",name:"Leena",x:20,t:2,line:"One last review and we can sign off."}];
+function staffWalk(dt){
+ const me=who();
+ for(const a of siteStaff){
+  const near=(mode==="camp"||mode==="free")&&Math.hypot(a.x-me.x,me.z+41.9)<26;
+  if(run&&near&&!a.requested){
+   a.requested=true;
+   L.load("cast/"+a.key+".glb",g=>{
+    const clip=g.animations.find(c=>c.name==="Walking");if(!clip)return;
+    a.root=g.scene;a.root.name=a.name;a.root.visible=false;
+    a.mix=new THREE.AnimationMixer(a.root);a.mix.clipAction(clip).play();scene.add(a.root);
+   },undefined,()=>{});
+  }
+  if(!a.root)continue;
+  a.root.visible=near;if(!run||!near)continue;
+  a.mix.update(dt);const t=a.t+=dt*1.28/Math.hypot(1.65*Math.cos(a.t),.48*Math.sin(a.t));
+  a.root.position.set(a.x+1.65*Math.sin(t),.04,-41.9+.48*Math.cos(t));a.root.rotation.y=Math.atan2(1.65*Math.cos(t),-.48*Math.sin(t));
+  if(!a.spoke&&Math.hypot(me.x-a.root.position.x,me.z-a.root.position.z)<3&&!driving&&!document.querySelector("dialog[open]")){
+   a.spoke=true;say(a.name+" · "+a.line);
+  }
+ }
+}
 function stepVisitors(dt,T){
   const me=who();
   if(driving&&Math.abs(me.v)>1.6)visitorHazard(me.x,me.z,2);
@@ -2431,10 +2455,11 @@ const characterStatus=(()=>{
       if(pos.z<0||pos.z>1||x<51||x>w-51||t<Math.min(h*.29,145)||t>h*.73)return;
       choices.push({p,y,label,hp,d,x,t});
     }
+    for(const a of siteStaff)if(a.root?.visible)add(a.root.position,1.98,a.name);
     if(merchant)add(merchant.position,2.04,"Victor Wang");
-    const colleague=victor.colleague();if(colleague)add(colleague.position,1.94,"Colleague");
-    const gala=victor.galaGuest();if(gala)add(gala.position,1.84,"Guest");
-    const visitor=victor.associate();if(visitor)add(visitor.position,1.98,"Associate");
+    const colleague=victor.colleague();if(colleague)add(colleague.position,1.94,"Phillip Tong");
+    const gala=victor.galaGuest();if(gala)add(gala.position,1.84,"Mei Ying");
+    const visitor=victor.associate();if(visitor)add(visitor.position,1.98,"Sammy Ying");
     for(const p of CALM?folk:visitors){
       if(!p.pose||(!CALM&&!p.drawn)||p.st==="air"||p.st==="settle")continue;
       add(p,2.09*p.sc,p.reaction?"Recovering":p.st==="run"?"Running":p.sp>.2?"Walking":p.site?"On site":"Visitor");
@@ -2460,7 +2485,7 @@ const characterStatus=(()=>{
 })();
 
 function step(dt,draw=true){
-  victor(dt);
+  victor(dt);staffWalk(dt);
   TT+=dt;clockU.value=TT;frames++;
   if(run){
     cool-=dt;if(comboT>0&&(comboT-=dt)<=0)comboN=0;heatV=Math.max(0,heatV-dt*.7);if(mode==="demo"&&(time-=dt)<=0){over("Time's up");}

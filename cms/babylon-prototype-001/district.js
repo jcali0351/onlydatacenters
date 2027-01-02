@@ -156,8 +156,27 @@ export function district(scene,mat,addBox,load,travel){
   if(ms.length===l.old?.length&&ms.every((m,i)=>m===l.old[i]))return
   l.old=ms;upload(l.mesh,ms.map(o=>o.world))
  }
+ const profiles={"morgan": [-22, -19, "Morgan", "I’ll meet the crew at the hall."], "leena": [22, -19, "Leena", "One last review and we can sign off."], "town-activist": [-24, -21, "Community advocate", "Please hear us out."], "town-organizer": [-20, -21, "Organizer", "Everyone gets a turn to speak."], "town-chair": [20, -21, "Chair", "Let’s open the floor for questions."], "town-councilor": [24, -21, "Councilor", "I’ll bring your questions to the council."], "associate": [-54, -21, "Sammy Ying", "Victor has the latest parts list."]};
+ const residents=[]
  async function stream(n){
   const {root,g}=await load(n)
+  if(profiles[n]){
+   const [x,z,name,line]=profiles[n],walking=n==='morgan'||n==='leena'
+   for(const a of g.animationGroups)a.stop()
+   const bones=g.skeletons[0]?.bones.map(b=>b.getTransformNode())
+   if(n==='associate'){
+    for(const i of [3,8]){
+     const sign=i===3?1:-1
+     bones[i].rotationQuaternion=null;bones[i].rotation.set(.035,.025*sign,-sign*.315)
+     bones[i+1].rotationQuaternion=null;bones[i+1].rotation.x=-.17
+    }
+    bones[1].rotationQuaternion=null;bones[2].rotationQuaternion=null
+   }else g.animationGroups.find(a=>a.name===(walking?'Walking':'Idle')).start(true)
+   const y=.01-root.getHierarchyBoundingVectors(true).min.y
+   root.position.set(x,y,z)
+   residents.push({root,x,z,y,name,line,walking,bones:n==='associate'?bones:null})
+   ready.add(n);return
+  }
   if(n==='town-neighbor'||n==='town-planner'){
    for(const a of g.animationGroups)a.stop()
    const side=n==='town-planner'?1:-1
@@ -185,10 +204,10 @@ export function district(scene,mat,addBox,load,travel){
   }
   ready.add(n)
  }
- const ids=[...new Set([...pending.keys()].map(n=>n.split(':')[0])),'town-neighbor','town-planner']
+ const ids=[...new Set([...pending.keys()].map(n=>n.split(':')[0])),'town-neighbor','town-planner',...Object.keys(profiles)]
  async function pump(){
   for(const n of ids){
-   if(busy.has(n)||!n.startsWith('town-')&&![...pending.get(n)].some(o=>Math.hypot(o.x-here.x,o.z-here.z)<o.dist+22))continue
+   if(busy.has(n)||(profiles[n]?Math.hypot(profiles[n][0]-here.x,profiles[n][1]-here.z)>18:!n.startsWith('town-')&&![...pending.get(n)].some(o=>Math.hypot(o.x-here.x,o.z-here.z)<o.dist+22)))continue
    busy.add(n);try{await stream(n)}catch(e){console.warn('District unavailable',n,String(e))}
    await new Promise(resolve=>setTimeout(resolve,95))
   }
@@ -196,6 +215,17 @@ export function district(scene,mat,addBox,load,travel){
  let cell='',loading=false
  scene.onBeforeRenderObservable.add(()=>{
   const s=performance.now()/1000
+  for(const {root,x,y,z,walking,bones} of residents){
+   const near=Math.hypot(x-here.x,z-here.z)<32
+   if(root.isEnabled()!==near)root.setEnabled(near)
+   if(!near)continue
+   if(walking){
+    const a=s*.8
+    root.position.set(x+1.65*Math.sin(a),y,z+1.65*Math.cos(a))
+    root.rotationQuaternion=null;root.rotation.y=a+pi/2
+   }
+   if(bones){bones[1].rotation.y=.06*Math.sin(s);bones[2].rotation.x=.055*Math.sin(s*2)}
+  }
   for(const {root,side} of walkers){
    const t=(s*1.06+20+side*9)%36
    root.position.set(side*19+9-Math.abs(t-18),.006,-23)
@@ -275,6 +305,8 @@ export function district(scene,mat,addBox,load,travel){
    build.href='?mode=build&mission=security';build.textContent='Security drill'
   }
   if(path&&(near||p.z< -8||Math.abs(p.x)>16))document.getElementById('hint').textContent=path.title
+  const speaker=residents.find(a=>Math.hypot(a.root.position.x-p.x,a.root.position.z-p.z)<3)
+  if(speaker)document.getElementById('hint').textContent=speaker.name+' · '+speaker.line
   draw()
  }
 }

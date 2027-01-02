@@ -1,3 +1,4 @@
+import {createWaveDirector} from "./waveDirector.mjs";
 // ODC Matrix · Total Demolition. A destructible town, a drivable dozer and a first-person security mode.
 // Buildings are lists of box "chunks". Every chunk can break. After each hit, anything no longer connected
 // to the ground falls. Models come from cast/. Townspeople bounce and get up; only armed raiders bleed.
@@ -1301,7 +1302,51 @@ function aim(bone,root,target){ // swing a bone so its child points at a target 
 function harm(s,n){if(mode==="camp")return camp.harm(s,n);if(mode!=="guard")return;uptime=Math.max(0,uptime-n*2.2);if(uptime<=0)over("The data center went dark")}
 let wave=0,wavePause=0,queue=[],trouble=6;
 function edge(){const a=R(4);return a<1?[-92,R(-34,82)]:a<2?[92,R(-34,82)]:[pick([-44,0,44]),88]}
+// Pulse Arena borrows Security's world and existing actors. Scores stay local to this run.
+let arena=null;
+function openArena(){
+ const units=new Map(),types={
+  rival_scrapper:["raider","rusher"],rival_rammer:["rusher","raider"],rival_aegis_warden:["raider","rusher"],
+  robo_hopper_drone:["drone","robot","mite"],robo_magnet_strider:["robot","stalker","mite"],robo_crusher_goliath:["stalker","robot","mite"]
+ };
+ const d=createWaveDirector({config:{maxWaves:8,baseWaveBudget:9,maxWaveBudget:22,isMobile:smallCrowd,
+  desktopMaxActive:10,mobileMaxActive:5,spawnCadenceMs:420,interWaveDelayMs:4500},adapter:{
+  onWaveCountChanged({waveNumber}){
+   wave=waveNumber;uptime=Math.min(100,uptime+8);man.hp=100;say("Pulse Arena · "+wave+" / 8")
+  },
+  spawnEnemy({instanceId,roleId}){
+   const type=types[roleId]?.find(t=>foes.some(f=>f.type===t&&!f.on&&!f.title));
+   if(!type)return {accepted:false};
+   const x=R(-60,60),z=pick([-24,4,4]);
+   if(solid(x,z,0,1))return {accepted:false};
+   const f=spawn(type,x,z,true);
+   if(!f)return {accepted:false};
+   units.set(instanceId,f);return {accepted:true}
+  }
+ }});
+ d.start({mode:"arena"});
+ return {
+  tick(dt){
+   if(!run||document.hidden)return;
+   for(const [id,f] of units)if(f.dead||!f.on){units.delete(id);d.notifyDefeated(id)}
+   const a=d.update(dt*1000);
+   if(a.state==="COMPLETED")over("All eight waves clear")
+  },
+  hud(){
+   const a=d.getStatus();
+   $("score").textContent=a.totalScoreGranted+" pts";$("sub").textContent="Pulse Arena";
+   $("clock").textContent=a.phaseRemainingMs>0?"Next · "+Math.ceil(a.phaseRemainingMs/1000)+"s":"Wave "+wave+"/8";
+   $("goal").textContent=a.activeCount+" active · "+a.pendingCount+" queued"
+  },
+  close(){
+   const a=d.getStatus();d.exit();
+   for(const f of units.values())if(f.on&&!f.dead)layDown(f);
+   units.clear();arena=null;return a.totalScoreGranted
+  }
+ }
+}
 function stepWaves(dt){
+  if(arena){arena.tick(dt);return}
   if(mode==="camp")return;const alive=foes.filter(f=>f.on&&!f.dead).length;
   if(mode==="guard"){if(!queue.length&&!alive){wavePause-=dt;if(wavePause<=0){wave++;wavePause=5;uptime=Math.min(100,uptime+(wave>1?8:0));man.hp=100;queue=squads(Math.min(6,wave+1),TOUCH?6+wave*2:9+wave*4);if(wave%3===0)queue.push("boss");if(wave%3===2)queue.unshift("tank");say(wave%3===2?"Wave "+wave+": tank incoming":wave%3===0?"Wave "+wave+": the Overlord":"Wave "+wave);sound("alarm")}}
     else if(queue.length&&(trouble-=dt)<0){trouble=alive<CROWD?.55:1.2;if(alive>=CROWD)return;const[x,z]=wave<2||Math.random()<.5?[R(-60,60),pick([-24,4,4])]:edge();if(!solid(x,z,0,1)&&spawn(queue[0],x,z))queue.shift()}return}
@@ -1399,7 +1444,7 @@ const mapc=$("map").getContext("2d");let hudT=0;
 function hud(){
   $("score").textContent=mode==="guard"?stats.kills+" down":money(score);$("sub").textContent=mode==="guard"?money(score)+" score":"in damage";const bs=foes.find(f=>f.on&&!f.dead&&(f.type==="boss"||f.type==="tank"));$("combo").textContent=mult()>1?"x"+mult()+" combo":"";$("bossbar").hidden=!bs;if(bs)$("bossname").textContent=bs.type==="tank"?"Terminator tank":"Overlord";if(bs)$("bosshp").style.width=clamp(bs.hp/bs.hp0*100,0,100)+"%";
   $("clock").textContent=mode==="demo"?Math.floor(Math.max(0,time)/60)+":"+String(Math.floor(Math.max(0,time)%60)).padStart(2,"0"):mode==="guard"?"Wave "+wave:Math.round(S.reduce((n,s)=>n+s.gone,0)/TOTAL*100)+"%";
-  $("goal").textContent=mode==="demo"?"Flatten everything":mode==="guard"?"Protect the data center":"of the town destroyed";
+  $("goal").textContent=mode==="demo"?"Flatten everything":mode==="guard"?"Protect the data center":"of the town destroyed";arena?.hud();
   $("hp").style.width=clamp(who().hp,0,100)+"%";$("up").style.width=uptime+"%";$("heat").style.width=heatV+"%";
   const g=guns[gi2],vh=driving&&seat!==dozer?vehicles.hud():null;$("gun").textContent=driving?vh?vh.gun:"Cannon":g.name;$("ammo").textContent=driving?vh?vh.ammo:cool>0?"Loading":"Ready":man.rel>0?"Reloading":g.ammo+" / "+g.mag;$("cross").style.setProperty("--g",driving?"12px":man.aim>.6?"3px":Math.round(5+((g.spread||.02)+(man.bloom||0))*340)+"px");
   {const c=gear.state,pts=c.points.security+c.points.engineer,n=c.bag.filter(i=>i.new).length;$("lvl").textContent="Level "+c.level;$("xp").style.width=(c.level>=RULES.MAXLEVEL?100:c.xp/RULES.need(c.level)*100)+"%";$("xpl").hidden=$("kit").hidden=!geared;$("kitn").textContent=pts?pts:n||"";$("kitn").hidden=!pts&&!n;$("kitn").className=pts?"pts":""}$("cross").hidden=driving&&seat!==dozer&&!seat.id||!driving&&!!camp?.engineer&&!!TOOLS[camp.state.tool].cost;if(mode==="camp")camp.hud();
@@ -1446,9 +1491,12 @@ function reset(m=mode){
   resetCars();for(const p of folk){p.home=[...p.home0];calm(p)}for(const f of foes){f.on=f.node.visible=false;f.burn=0;if(f.beam)f.beam.visible=false}dolls.clear();arms.clear();remains.clear();for(const g of gibs){scene.remove(g.g);g.own?.dispose()}gibs.length=0;loot.clear();streak=streakT=windT=0;toastEl.replaceChildren();labs.forEach(l=>l.e.remove());labs.length=0;
 }
 function start(m){
+  arena?.close();
+  const challenge=m==="arena";if(challenge)m="guard";
   mode=m;reset();score=comboN=comboT=heatV=wave=0;uptime=100;queue=[];wavePause=1.5;trouble=m==="demo"?9:2;camp.stop();Object.assign(stats,{down:0,bonk:0,kills:0});time=180;driving=m!=="guard"&&m!=="camp";tune();gear.store();
   Object.assign(dozer,{x:0,z:3,ry:Math.PI/2,v:0,hp:100,red:0});Object.assign(man,{x:0,y:0,z:-40,yaw:Math.PI,pitch:0,vy:0,hp:100,rel:0,aim:0,bloom:0,climb:0,kick:0});aiming=false;guns.forEach(g=>g.ammo=g.mag);camYaw=0;aimPitch=-.27;hand.visible=!driving;let back=false;if(m==="camp"){Object.assign(dozer,{x:30,z:-44,ry:0});Object.assign(man,{x:-9,z:-46,yaw:.75});back=camp.begin();[man.x,man.z]=clearSpot(man.x,man.z)}safeT=TT+1.5;$("tSwap").textContent=driving?"Get out":"Drive";swapGun(0);showGun();
-  audio();engineNoise();resume();if(m==="camp"&&!back)voiceScene("opening");say(m==="demo"?"Flatten everything":m==="guard"?"Hold the gate":m==="camp"?back?"Welcome back to the site":"Two halls, two pods. Build it up":"It's all yours");
+  if(challenge)arena=openArena();
+  audio();engineNoise();resume();if(m==="camp"&&!back)voiceScene("opening");say(challenge?"Pulse Arena · Eight waves":m==="demo"?"Flatten everything":m==="guard"?"Hold the gate":m==="camp"?back?"Welcome back to the site":"Two halls, two pods. Build it up":"It's all yours");
 }
 function resume(){run=true;voiceSync({running:true,opted:opt.sound,volume:opt.vol});ac?.resume?.();mix?.hush(false);$("menu").hidden=true;$("hud").hidden=false;$("pause").hidden=false;$("touch").hidden=!TOUCH;tips();if(!TOUCH)try{view.requestPointerLock()?.catch?.(()=>{})}catch{}}
 let paused=false;
@@ -1467,6 +1515,10 @@ $("kit").onclick=()=>{if(run)panel.open()};$("mChar").onclick=()=>panel.open("me
 function pause(){if(!run)return;freeze();paused=true;menu("Paused","Pick a mode to start over, or carry on.")}
 function menu(h,l){voiceStop();$("menu").hidden=false;$("touch").hidden=$("pause").hidden=true;document.querySelector("h1").textContent=h;$("lead").textContent=l;let r=$("resume");if(paused&&!r){r=document.createElement("button");r.id="resume";r.textContent="Carry on";r.style.cssText="background:#0a84ff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;margin-bottom:14px";r.onclick=()=>{paused=false;r.remove();$("mBench")?.remove();$("mPlot")?.remove();resume()};$("modes").before(r)}let wb=$("mBench");if(paused&&mode==="camp"&&camp.state.on){if(!wb){wb=document.createElement("button");wb.type="button";wb.id="mBench";wb.dataset.tr="pause-workbench";wb.textContent="Hardware Workbench (U)";wb.style.cssText="background:linear-gradient(135deg,#0d3b5c,#07223a);color:#eaf9ff;border:1px solid #6be8ff;border-radius:8px;padding:12px 20px;font-weight:700;margin:0 0 14px 10px;cursor:pointer";wb.onclick=()=>camp.openWorkbench();const plot=wb.cloneNode(false);plot.id="mPlot";plot.removeAttribute("data-tr");plot.textContent="Site construction";plot.onclick=()=>camp.openPlot();$("modes").before(wb,plot)}}else{wb?.remove();$("mPlot")?.remove()}bests()}
 function over(why){
+  if(arena){
+   const points=arena.close();freeze();paused=false;
+   menu("Pulse Arena · "+points+" pts",why+". Choose Pulse Arena to replay.");$("hud").hidden=true;return
+  }
   freeze();paused=false;const k=mode,v=Math.round(k==="guard"?wave:score),old=store.get(k);if(v>old)store.set(k,v);
   menu(k==="guard"?"Held "+(wave-1)+" wave"+(wave===2?"":"s"):money(score)+" in damage",why+". "+(k==="guard"?stats.kills+" enemies down.":stats.down+" buildings flattened, "+stats.kills+" enemies down, "+stats.bonk+" townspeople bounced.")+(v>old?" New best.":""));$("hud").hidden=true;
 }

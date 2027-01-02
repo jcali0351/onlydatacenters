@@ -1,3 +1,4 @@
+import {lot,parts} from './lot.js'
 import {clock as makeRushClock} from '../cast/rush-024.js'
 import {people,createWardrobe,dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
 import {supplier} from './supplier.js'
@@ -139,7 +140,7 @@ export function district(scene,mat,addBox,load,travel,stop){
   for(let k=0;k<3;k++)block(cross,x,-.053,z+(k-1)*(d-9)/3,9,.094,(d-9)/3)
   for(let k=lo+8;k<hi-6;k+=6)block(paint,x,.001,k,.11,.01,2.5)
  }
- function cafe(x,z,H){
+ function storefront(x,z,H,hardware=false){
   const cream=opaque('plaster','#fff0d4','Concrete'),oak=opaque('oak','#703614'),teal=opaque('velvet','#072628')
   const brass=opaque('brass','#f2ad58'),bulb=opaque('opal','#ffedcd'),tile=opaque('travertine','#dbbd99','Concrete')
   bulb.emissiveColor=new B.Color3(1,.72,.4)
@@ -148,15 +149,26 @@ export function district(scene,mat,addBox,load,travel,stop){
   // Local depth runs inward from the street. The permanent shell has a 2.12 m opening.
   const box=(m,u,y,v,w,h,d)=>block(m,x+u,y,z-v,w,h,d)
   const barrier=(u,v,w,d,h)=>solid(x+u,z-v,w,d,h)
-  box(walls[1],0,(H+3.5)/2,5,26,H-3.5,10)
-  box(teal,0,1.75,8.6,10.4,3.5,2.8);barrier(0,8.6,10.4,2.8,H)
+  if(hardware){
+   // Brick & Beam has a single baked exterior. Keep it intact behind the public annex.
+   place('bld-hardware',x,6.025,z-13.34,10.13,12.05,11.99,0,124)
+   barrier(0,13.34,10.13,11.99,12.05)
+   lots.push([x,z-9.67,10.7,19.34,0])
+   box(dark,0,3.66,3.47,10.98,.36,7.86)
+   box(brass,0,3.82,3.47,11,.045,7.91)
+   label('BRICK & BEAM   /   HARDWARE',x,3.55,z+.5,8.25,.84,pi)
+  }else box(walls[1],0,(H+3.5)/2,5,26,H-3.5,10)
+  const back=hardware?.16:2.8
+  box(teal,0,1.75,7.2+back/2,10.4,3.5,back);barrier(0,7.2+back/2,10.4,back,H)
   box(tile,0,.009,3.6,10.4,.04,7.2)
   box(cream,0,3.35,3.6,10.4,.3,7.2)
   for(let k=-6;k<=6;k++)box(oak,k*.8,.03,3.6,.007,.002,7.2)
   for(let k=1;k<9;k++)box(oak,0,.031,k*.8,10.4,.002,.007)
   box(teal,0,2.86,0,2.12,.68,.28)
   for(const sign of [-1,1]){
-   box(walls[1],sign*9.1,1.75,5,7.8,3.5,10);barrier(sign*9.1,5,7.8,10.44,H)
+   if(hardware){
+    box(walls[2],sign*5.28,1.75,3.68,.2,3.5,7.36);barrier(sign*5.28,3.68,.2,7.36,H)
+   }else box(walls[1],sign*9.1,1.75,5,7.8,3.5,10);if(!hardware)barrier(sign*9.1,5,7.8,10.44,H)
    box(cream,sign*5.17,1.6,3.6,.06,3.2,7.2)
    box(oak,sign*5.1,.48,3.6,.09,.96,7.2)
    box(brass,sign*5.1,.96,3.6,.11,.035,7.2)
@@ -184,6 +196,31 @@ export function district(scene,mat,addBox,load,travel,stop){
     box(brass,u,2.58,v,.61,.09,.61);box(bulb,u,2.5,v,.52,.075,.52)
    }
    box(bulb,sign*4.93,3.17,3.7,.065,.05,6.8)
+   if(hardware){
+    // Two open benches. Keep the centre clear all the way to the rear display.
+    box(dark,u,.51,3.6,2.51,.92,1.14)
+    box(oak,u,1.01,3.6,2.64,.08,1.25)
+    box(bulb,u,.94,2.99,2.48,.024,.025)
+    barrier(u,3.6,2.64,1.25,1.05)
+    label(sign<0?'01   /   GPU CARDS':'02   /   4U SERVERS',x+u,.68,z-3,2.15,.29,pi)
+    for(const dx of [-.62,.62]){
+     if(sign<0){
+      box(slate,u+dx,1.10,3.6,.86,.1,.26)
+      place('kit2-gpu-fhfl',x+u+dx,1.33,z-3.6,.114,.36,.774,dx>0?-pi/2:pi/2,24)
+     }else place('hall-four',x+u+dx,1.237,z-3.6,.85,.374,1.045,0,26)
+    }
+    for(const dx of [-1.36,1.36])box(rail,u+dx,1.21,6.53,.065,2.36,1.06)
+    for(const y of [.4,1.03,1.66,2.29]){
+     box(dark,u,y,6.53,2.68,.07,1.05)
+     box(bulb,u,y-.038,6.08,2.49,.014,.035)
+     if(y<2)for(const dx of [-.64,.64]){
+      if(sign<0)place('gpu',x+u+dx,y+.176,z-6.42,.78,.281,.087,0,25)
+      else place('hall-four',x+u+dx,y+.199,z-6.53,.74,.327,.91,pi,25)
+     }
+    }
+    barrier(u,6.53,2.8,1.07,2.4)
+    continue
+   }
    box(oak,u,.47,4,1.33,.085,.76);barrier(u,4,1.33,.76,.51)
    for(const j of [-1,1])box(dark,u+j*.52,.24,4,.06,.38,.68)
    for(const [id,v,w,h,d,a,off] of [
@@ -195,6 +232,19 @@ export function district(scene,mat,addBox,load,travel,stop){
     barrier(u+off,v,w,d,h)
    }
   }
+  if(hardware){
+   label('OPEN',x,2.86,z+.17,1.7,.4,pi)
+   label('03   /   NETWORK',x,2.52,z-7.12,3.1,.4,pi)
+   for(const u of [-1.4,1.4])box(oak,u,1.09,6.55,.08,2.12,1.12)
+   for(const y of [.51,1.11,1.71]){
+    box(rail,0,y,6.55,2.74,.06,1.12)
+    place('hall-switch',x,y+.145,z-6.54,1.87,.23,1.036,0,28)
+   }
+   barrier(0,6.55,2.89,1.12,2.13)
+   place('service-cart',x+3.1,.651,z-1.54,1.45,1.24,.99,pi,25)
+   barrier(3.1,1.54,1.45,.99,1.27)
+   return
+  }
   place('lounge:Console',x,.69,z-6.8,1.45,1.32,.61,pi,52)
   barrier(0,6.8,1.45,.61,1.32)
   label('WAYFARER    /    READING ROOM',x,2.22,z-7.16,5.52,.66,pi)
@@ -202,9 +252,10 @@ export function district(scene,mat,addBox,load,travel,stop){
  }
  function terrace(x,z,dir,i){
   const a=dir>0?pi:0,D=10,W=26,H=7.8+(i%3)*3.15
+  if(i===2){storefront(x,-20.65,3.5,true);return}
   const front=z+dir*5
   lots.push([x,z,W,D,0])
-  if(i===1)cafe(x,front,H)
+  if(i===1)storefront(x,front,H)
   else {solid(x,z,W,D+.44,H);block(walls[i%5],x,H/2,z,W,H,D)}
   block(dark,x,H,z,W+.54,.38,D+.55)
   block(rail,x,3.68,z,W+.2,.19,D+.21)
@@ -274,8 +325,9 @@ export function district(scene,mat,addBox,load,travel,stop){
    place('town-light',x+k*11,2.71,z-d/2+1.1,1.76,5.42,.47,0,57)
   }
   if(seed%3===0||j===1){
-   place('lite-crossover',x-7,.86,z+d/2-1.68,2,1.7,4.52,pi/2,75)
-   shade(x-7,z+d/2-1.68,5.5,2.7);solid(x-7,z+d/2-1.68,4.5,2,1.65)
+   const parking=j===1&&i===0?9:7
+   place('lite-crossover',x-parking,.86,z+d/2-1.68,2,1.7,4.52,pi/2,75)
+   shade(x-parking,z+d/2-1.68,5.5,2.7);solid(x-parking,z+d/2-1.68,4.5,2,1.65)
   }
  }
  for(const x of [-28,28]){
@@ -418,7 +470,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    root.rotationQuaternion=null;root.rotation.y=t<18?pi/2:-pi/2
   }
  })
- const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Agents',-14.55,-15,pi],['Victor',-58,-17,pi]]
+ const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Agents',-14.55,-15,pi],['Victor',-58,-17,pi],['Hardware',-154,-12,pi]]
  const dock=document.createElement('button'),map=document.createElement('dialog')
  dock.id='townmap';dock.setAttribute('aria-label','Open town map');dock.title='Open town map (M)';dock.innerHTML='<canvas width="244" height="222" aria-hidden="true"></canvas><span>Map · M</span>'
  map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p id="brief"></p><div id="pins"></div><button id="jump">Travel</button>'
@@ -437,7 +489,38 @@ export function district(scene,mat,addBox,load,travel,stop){
  jump.onclick=()=>{const [,x,z,r]=stops[goal];map.close();travel(x,z,r)}
  map.querySelector('#closeMap').onclick=()=>map.close()
  dock.onclick=()=>{map.showModal();draw()}
- addEventListener('keydown',e=>{if(!document.getElementById('supply').open&&!e.repeat&&e.code==='KeyM'){if(map.open)map.close();else dock.click()}})
+ addEventListener('keydown',e=>{if(!document.getElementById('supply').open&&!guide.open&&!e.repeat&&e.code==='KeyM'){if(map.open)map.close();else dock.click()}})
+ const inspect=document.createElement('button'),guide=document.createElement('dialog')
+ inspect.id='hardwareGuide';inspect.hidden=true;inspect.textContent='Inspect hardware'
+ inspect.style.cssText='position:fixed;bottom:23%;left:50%;transform:translateX(-50%);background:#97efff;color:#07222a;white-space:nowrap;touch-action:none'
+ guide.id='hardwareSheet';guide.setAttribute('aria-labelledby','displayTitle')
+ guide.style.cssText='background:#071c2cf5;color:white;border:1px solid #518799;border-radius:16px;max-width:min(92vw,380px);max-height:80dvh;padding:22px;line-height:1.5'
+ guide.innerHTML='<small>BRICK & BEAM　 /　 DISPLAY GUIDE</small><h2 id="displayTitle"></h2><p></p><div style="color:#91efff"></div><p>Display samples only. Reserve the next kit with Victor or fit parts inside Hall 05B.</p><button>Find Victor</button> <button>Close</button>'
+ document.body.append(inspect,guide)
+ const exhibits=[
+  ['GPU cards','These are enlarged individual cards. The Rack A sled holds eight. Fit the chassis first.',1],
+  ['4U servers','The chassis houses the sled and memory. Inspect the installed parts in the open tray at 05B.',0],
+  ['Network switches','The Ethernet display illustrates a switch. Each rack needs its own fabric kit. Connect them after commissioning to bring the cluster online.',3]]
+ let exhibit=0
+ inspect.onclick=()=>{
+  if(inspect.hidden||document.querySelector('dialog[open]'))return
+  const [title,copy,index]=exhibits[exhibit]
+  guide.querySelector('h2').textContent=title
+  guide.querySelector('p').textContent=copy
+  let state
+  try{state=lot(raw)}catch{}
+  const status=!state?'Unlock 05B in Build mode':state.installed>index?'Installed':(state.supply|(state.stock&6))&(1<<index)?'Prepaid':state.installed===index?'Next in sequence':'Earlier parts required'
+  guide.querySelector('div').textContent='Rack A · '+parts[index][0]+' · '+parts[index][1].toLocaleString('en-US')+' cr · '+status
+  stop();guide.showModal()
+ }
+ // A swipe on the canvas can suppress the next synthetic click on touch.
+ inspect.onpointerup=e=>{
+  if(e.pointerType!=='touch'||!e.isPrimary||document.elementFromPoint(e.clientX,e.clientY)!==inspect)return
+  e.preventDefault();inspect.click()
+ }
+ guide.lastElementChild.onclick=()=>guide.close()
+ guide.querySelector('button').onclick=()=>{guide.close();goal=stops.findIndex(([n])=>n==='Victor');dock.click()}
+
  let angle=0
  function draw(){
   const [title,x,z]=stops[goal]
@@ -519,6 +602,16 @@ export function district(scene,mat,addBox,load,travel,stop){
    if(d<range){range=d;contact=a}
   }
   if(contact)document.getElementById('hint').textContent=people[contact.id][0]+' · '+contact.line
+  const dx=p.x+154,depth=-20.65-p.z
+  const inShop=Math.abs(dx)<5.15&&depth>0&&depth<7.2
+  inspect.hidden=!inShop
+  if(inShop){
+   exhibit=depth>4.6&&Math.abs(dx)<1.65?2:dx<0?0:1
+   const text='Inspect · '+exhibits[exhibit][0]
+   if(inspect.textContent!==text)inspect.textContent=text
+   document.getElementById('title').textContent='Brick & Beam'
+   document.getElementById('hint').textContent='Cards right · Servers left · Switches ahead'
+  }
   draw()
  }
  districtFrame.rate=rate

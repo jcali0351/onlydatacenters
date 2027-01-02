@@ -1,3 +1,4 @@
+import {parcel} from './parcel.js'
 import {lot,parts} from './lot.js'
 import {clock as makeRushClock} from '../cast/rush-024.js'
 import {people,createWardrobe,dossiers,fieldTeam,fieldPose} from '../rampage/cast-profiles.js'
@@ -470,7 +471,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    root.rotationQuaternion=null;root.rotation.y=t<18?pi/2:-pi/2
   }
  })
- const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Agents',-14.55,-15,pi],['Victor',-58,-17,pi],['Hardware',-154,-12,pi]]
+ const stops=[['Hall 04',0,-15,0],['Market',-20,-13,-2.9],['Café',22,-14,pi],['Homes',8,-44,2.23],['North Hall',-162,37,.36],['Skyline',-83,-14,2.35],['05B',58,-15,0],['East End',132,168,pi/2],['Terminal',176,249,pi],['Agents',-14.55,-15,pi],['Victor',-58,-17,pi],['Hardware',-154,-12,pi],['06C',76,-9,0]]
  const dock=document.createElement('button'),map=document.createElement('dialog')
  dock.id='townmap';dock.setAttribute('aria-label','Open town map');dock.title='Open town map (M)';dock.innerHTML='<canvas width="244" height="222" aria-hidden="true"></canvas><span>Map · M</span>'
  map.id='valley';map.innerHTML='<button id="closeMap">Close</button><strong>Cedar Valley</strong><p>380 × 352 m　/　North ↑</p><canvas width="760" height="704"></canvas><p id="brief"></p><div id="pins"></div><button id="jump">Travel</button>'
@@ -538,7 +539,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    for(const Z of zs)g.fillRect(-190,Z-4,380,8)
    g.fillStyle='#12313b';g.fillRect(-4,-11,8,47)
    for(const [X,Z,w,d,t] of lots){g.fillStyle=['#6d7d82','#799383','#268b98','#82756c'][t];g.fillRect(X-w/2,Z-d/2,w,d)}
-   g.fillStyle='#00c7f6';g.fillRect(-14,-3,28,27);g.strokeStyle='#00c7f6';g.strokeRect(50,-3,16,18)
+   g.fillStyle='#00c7f6';g.fillRect(-14,-3,28,27);g.strokeStyle='#00c7f6';g.strokeRect(50,-3,16,18);g.strokeRect(74,0,8,8)
    if(wide)for(const [idx,[n,X,Z]] of stops.entries()){
     g.save();g.translate(X,idx===0?Z+13:Z);g.scale(.5,-.5);g.fillStyle='#051728';g.fillRect(-15,-15,30,30);g.fillStyle='#fff';g.font='bold 25px Arial';g.textAlign='center';g.fillText(String(idx+1),0,9);g.restore()
    }
@@ -566,6 +567,7 @@ export function district(scene,mat,addBox,load,travel,stop){
   }
   return tickRush(recordRush,dt,!!document.querySelector('dialog[open]'),flush)
  }
+ const annex=parcel(scene,mat,addBox,label,stop,()=>raw,v=>{raw=v;path=brief(v)},flushPending)
  const districtFrame=(p,yaw)=>{
   here=p.clone();angle=yaw;showPeople(merchant(p))
   const sun=Math.min(1,Math.max(0,Math.max(Math.abs(p.x)-14,-p.z-6,p.z-23)/7))
@@ -612,6 +614,7 @@ export function district(scene,mat,addBox,load,travel,stop){
    document.getElementById('title').textContent='Brick & Beam'
    document.getElementById('hint').textContent='Cards right · Servers left · Switches ahead'
   }
+  annex(p)
   draw()
  }
  districtFrame.rate=rate

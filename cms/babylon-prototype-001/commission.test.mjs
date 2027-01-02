@@ -76,3 +76,28 @@ raw=base
 deny(()=>connect(true))
 start('feed');start('cool');deny(()=>connect(true))
 console.log('PASS explicit A/B fabric, malformed, stale, switch pulls, no automatic reconnect, wallet parity')
+
+import {workloads,handover} from './lot.js'
+raw=untouched
+deny(()=>handover(st,raw,0))
+connect(true)
+const linked=raw
+const {free,tickets}=workloads(lot(raw))
+assert.deepEqual(free,[16,8,3])
+assert.deepEqual(tickets.map(t=>t.eligible),[true,false])
+for(const id of [1,-1,null,'0'])deny(()=>handover(st,raw,id))
+connect(false);deny(()=>handover(st,linked,0));connect(true)
+handover(st,raw,0)
+const delivered=raw
+assert.equal(lot(raw).workloadScore,100)
+assert.deepEqual(lot(raw).funds,lot(linked).funds)
+deny(()=>handover(st,raw,0))
+for(const value of [0,null,2,true,'1'])deny(()=>lot(JSON.stringify({...JSON.parse(raw),dispatch:value})))
+for(const undo of [fit,fitB]){
+ undo(st,raw,'undo');assert.equal(lot(raw).workloadScore,100)
+ undo(st,raw,3)
+ if(undo===fitB)fitB(st,raw,'validate')
+ connect(true);assert.equal(raw,delivered);deny(()=>handover(st,raw,0))
+}
+connect(false);assert.equal(lot(raw).workloadScore,100);connect(true);assert.equal(raw,delivered)
+console.log('PASS ticket headroom, rejected, stale, delivered, removal, reconnect and score')

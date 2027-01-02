@@ -1,6 +1,6 @@
 import {brief} from './campaign.mjs'
 import * as B from '@babylonjs/core'
-import {linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
+import {workloads,handover,linkRacks,activate,commissionBonus,fitB,sitePrices,fit,parts,plan,choices,rotations,catalog,lot,write} from './lot.js'
 import {key} from './route.js'
 const V=B.Vector3,$=id=>document.getElementById(id)
 export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,four,unit,mat,trim,ice,warm,gold,label,reset}){
@@ -193,6 +193,68 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  const service=button('service','Rack A'),buy=button('buy',''),remove=button('remove','Undo part'),angle=button('angle','')
  const second=button('serviceB','Rack B')
  const fabric=button('fabric','Fabric'),toggle=button('toggleLink','')
+ const showJobs=button('showJobs','Workloads')
+ showJobs.setAttribute('aria-controls','workloads')
+ let expanded=false
+ showJobs.onclick=()=>{if(overview&&elapsed===null){expanded=!expanded;draw()}}
+ const board=document.createElement('section')
+ board.id='workloads'
+ board.style.cssText='border-top:1px solid #34647a;margin-top:9px;padding-top:7px;font-size:13px'
+ panel.append(board)
+ const table=document.createElement('div'),result=document.createElement('div')
+ table.style.cssText='display:grid;grid-template-columns:1fr auto auto auto;gap:2px 12px;font-variant-numeric:tabular-nums'
+ result.setAttribute('role','status')
+ result.style.cssText='color:#ffda9b;margin:5px 0;font-size:12px'
+ const runJob=button('runJob',''),meter=document.createElement('progress')
+ meter.max=3000;meter.setAttribute('aria-label','Simulated render progress')
+ meter.style.cssText='width:100%;accent-color:#46dce3'
+ board.append(table,result,meter,runJob)
+ let elapsed=null
+ function drawWork(){
+  const {free,tickets}=workloads(state)
+  showJobs.hidden=elapsed!==null
+  showJobs.textContent=expanded?'Hide tickets':'Workloads'
+  showJobs.setAttribute('aria-expanded',String(expanded))
+  if(!expanded)return
+  board.hidden=false
+  table.replaceChildren()
+  const row=(values,color)=>{
+   values.forEach((v,i)=>{
+    const cell=document.createElement('span')
+    cell.textContent=v;cell.style.color=color
+    cell.style.textAlign=i?'right':'left';table.append(cell)
+   })
+  }
+  row(['Sim units','GPU','Power','Cooling'],'#aac5d2')
+  row(['Available',...free],'#6ef3ff')
+  for(const t of tickets)row([t.name,...t.need],'#f1f8ff')
+  const running=elapsed!==null
+  const short=tickets[1].need[2]-free[2]
+  result.textContent=state.linked?'Storm model needs '+short+' more cooling units. Pod upgrades are unavailable in this build.':'Connect both switches to run a ticket.'
+  meter.hidden=!running;meter.value=elapsed??0
+  runJob.hidden=!state.linked||tickets[0].done
+  runJob.disabled=!tickets[0].eligible
+  runJob.textContent=running?'Cancel render':'Run City render · 100 pts'
+  toggle.hidden=running
+  if(state.workloadScore)$('sim').textContent='City render delivered · 100 workload points'
+  else if(running)$('sim').textContent='Simulating City render · 3 seconds'
+ }
+ runJob.onclick=()=>{
+  if(!overview||!ready()||!fitted(0)||!fitted(1)||!workloads(state).tickets[0].eligible)return
+  elapsed=elapsed===null?0:null
+  draw()
+ }
+ function advanceWork(){
+  if(elapsed===null||document.hidden)return
+  elapsed+=Math.min(80,scene.getEngine().getDeltaTime())
+  meter.value=elapsed
+  if(elapsed<3000)return
+  elapsed=null
+  if(!overview||!ready()||!fitted(0)||!fitted(1)){draw();return}
+  try{
+   state=handover(localStorage,raw,0);raw=state.raw;draw()
+  }catch{panel.textContent='Progress changed or unavailable. Reload to check delivery.'}
+ }
  const walkFov=cam.fov
  let side=0,kits=[],overview=false,cable
  function drawCable(){
@@ -259,11 +321,11 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
  }
  function serviceUI(){
   const n=side?state.bCount:state.installed,active=count()===41&&walk&&near
-  fabric.hidden=toggle.hidden=true
+  showJobs.hidden=board.hidden=fabric.hidden=toggle.hidden=true
   if(!hardware.every(Boolean)){second.hidden=service.hidden=buy.hidden=remove.hidden=angle.hidden=true;if(state.installed||state.bCount)back.hidden=true;if(count()===41)$('desc').textContent='Parts offline · Reload to inspect hardware';return}
   const eligible=state.online&&fitted(0)&&fitted(1)
   fabric.hidden=!eligible||!active||focus
-  fabric.textContent=state.linked?'Fabric · Linked':'Link racks'
+  fabric.textContent=state.linked?'Workloads · Linked':'Link racks'
   if(overview){
    service.hidden=false;service.textContent='Return'
    for(const el of [visit,second,buy,remove,angle,$('view'),$('reset')])el.hidden=true
@@ -273,6 +335,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    $('sim').textContent='A 8 GPUs + B 8 GPUs · No charge or bonus'
    toggle.hidden=!eligible
    toggle.textContent=state.linked?'Disconnect':'Connect A + B'
+   if(eligible)drawWork()
    return
   }
   second.hidden=!active||focus
@@ -329,7 +392,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
   focus=overview=true;detail=false;draw()
  }
  toggle.onclick=()=>{
-  if(!overview||!ready()||!fitted(0)||!fitted(1))return
+  if(elapsed!==null||!overview||!ready()||!fitted(0)||!fitted(1))return
   try{
    state=linkRacks(localStorage,raw,!state.linked);raw=state.raw
    if(state.linked)cue('ding')
@@ -337,7 +400,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    toggle.disabled=true;setTimeout(()=>{toggle.disabled=false},500)
   }catch{panel.textContent='Progress changed. Reload to inspect fabric.'}
  }
- function leave(){cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
+ function leave(){elapsed=null;expanded=false;cam.fov=walkFov;overview=false;focus=false;side=0;kit=kits[0];confirm=null;draw()}
  function select(i){
   if(!walk||!ready()||!kits[i]||focus)return
   side=i;kit=kits[i];focus=true;detail=false;draw()
@@ -429,7 +492,7 @@ export function buildLot({cue,hardware,cdu,scene,body,actor,cam,contact,rack,fou
    lastFlash=performance.now();leds.forEach((m,i)=>m.isVisible=(Math.floor(lastFlash/270)+i*3)%7!==0)
   }
   if(cable)cable.isVisible=!(focus&&detail)
-  for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){inspect();return}
+  for(const k of kits)k.switchNode?.setEnabled(!(focus&&detail&&k===kit));if(focus){advanceWork();inspect();return}
   keyLight.intensity=0
   if(walk){
    actor.setEnabled(third);contact.isVisible=false
